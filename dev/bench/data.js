@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796079350072,
+  "lastUpdate": 1796079438503,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -780268,6 +780268,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.38,
             "range": "0.85",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5",
+          "message": "Add robots.txt and a sitemap, keep drafts unindexed\n\nrobots.ts disallows only /api/, so crawlers can fetch every page and\nread its noindex, and points them at the sitemap. sitemap.ts lists\nevery page meant for search, from the sources the routes prerender\nfrom: the home page, tools, and indexes, each docs page and Reference\nchapter, and each published blog post, dated by its frontmatter.\n\nDraft docs pages and posts are still prerendered, for previewing, but\nare now noindex as well as unlisted. markdownPageMetadata() carries\nthat and the description check, shared by both routes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:39:48-05:00",
+          "tree_id": "ebe69426656dc449bc83f3030f67fab284ae4cb2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5"
+        },
+        "date": 1796079333808,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.49,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 23.16,
+            "range": "7.70",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 23.15,
+            "range": "7.69",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 193,
+            "range": "9.11",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 193,
+            "range": "9.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.24,
+            "range": "8.03",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.99,
+            "range": "0.73",
             "unit": "ms"
           }
         ]
