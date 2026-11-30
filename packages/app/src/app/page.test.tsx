@@ -6,6 +6,8 @@ import { render, screen, cleanup, within } from "@testing-library/react";
 import { getMarkdownSlugs } from "@/lib/markdown";
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
 import { REPO_URL } from "@/lib/home";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 // The real content, docs nav, and embedded data, but for the blog, whose only post is a draft
 vi.mock("@/lib/markdown", async (importOriginal) => ({
@@ -26,7 +28,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-const { default: HomePage } = await import("./page");
+const { default: HomePage, metadata } = await import("./page");
 const { getMarkdownSummaries } = await import("@/lib/markdown");
 
 afterEach(() => cleanup());
@@ -35,6 +37,14 @@ afterEach(() => cleanup());
 function linkHref(name: string | RegExp): string | null {
   return screen.getByRole("link", { name }).getAttribute("href");
 }
+
+describe("metadata", () => {
+  it("describes the site as a whole, as its canonical home", () => {
+    expect(metadata).toEqual(
+      pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
+    );
+  });
+});
 
 describe("HomePage", () => {
   it("opens with what Sci-Cream does, and the way into the calculator", async () => {

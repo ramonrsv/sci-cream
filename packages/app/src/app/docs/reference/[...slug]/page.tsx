@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { docsHref } from "@/lib/docs";
 import { getReferenceChapterSlugs, getReferencePage } from "@/lib/docs-reference";
+import { pageMetadata } from "@/lib/metadata";
 import { MarkdownArticle } from "@/app/_elements/markdown-article";
 import { CommentThread } from "@/app/_components/comment-thread";
 
@@ -21,7 +23,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = await getReferencePage(slug.join("/"));
-  return page ? { title: page.frontmatter.title, description: page.frontmatter.description } : {};
+  if (!page) return {};
+  const { title, description } = page.frontmatter;
+  return pageMetadata({ title, description, path: docsHref(page.slug) });
 }
 
 /** Renders the Reference's chapter at `slug`. */

@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { pageMetadata } from "@/lib/metadata";
+
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
@@ -48,22 +50,41 @@ describe("generateStaticParams", () => {
 // ---------------------------------------------------------------------------
 
 describe("generateMetadata", () => {
-  it("returns title and description from frontmatter", async () => {
+  it("returns title and description from frontmatter, credited to the page's route", async () => {
     vi.mocked(getMarkdownPage).mockResolvedValue({
       slug: "intro",
       frontmatter: { title: "Introduction", description: "Get started here." },
     });
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: ["intro"] }) });
-    expect(metadata).toEqual({ title: "Introduction", description: "Get started here." });
+    expect(metadata).toEqual(
+      pageMetadata({
+        title: "Introduction",
+        description: "Get started here.",
+        path: "/docs/intro",
+      }),
+    );
   });
 
   it("joins nested segments back into a slug", async () => {
     vi.mocked(getMarkdownPage).mockResolvedValue({
       slug: "other-resources/science",
-      frontmatter: { title: "Science" },
+      frontmatter: { title: "Science", description: "Where to read more." },
     });
-    await generateMetadata({ params: Promise.resolve({ slug: ["other-resources", "science"] }) });
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ slug: ["other-resources", "science"] }),
+    });
     expect(getMarkdownPage).toHaveBeenCalledWith("docs", "other-resources/science");
+    expect(metadata.alternates?.canonical).toBe("/docs/other-resources/science");
+  });
+
+  it("throws, naming the file, when the frontmatter has no description", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "intro",
+      frontmatter: { title: "Introduction" },
+    });
+    await expect(
+      generateMetadata({ params: Promise.resolve({ slug: ["intro"] }) }),
+    ).rejects.toThrow("content/docs/intro.md has no description");
   });
 
   it("returns an empty object when getMarkdownPage throws", async () => {

@@ -32,6 +32,7 @@ describe("metadata", () => {
   it("names the section, there being no markdown frontmatter to take it from", () => {
     expect(metadata.title).toBe("Documentation");
     expect(metadata.description).toBeDefined();
+    expect(metadata.alternates?.canonical).toBe("/docs");
   });
 });
 

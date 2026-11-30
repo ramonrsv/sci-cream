@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { pageMetadata } from "@/lib/metadata";
+
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
@@ -64,7 +66,13 @@ describe("generateMetadata", () => {
   it("returns the chapter's title and description, joining nested segments back", async () => {
     vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
     const metadata = await generateMetadata(sugarsParams());
-    expect(metadata).toEqual({ title: "Sugars", description: "Mono- and disaccharides." });
+    expect(metadata).toEqual(
+      pageMetadata({
+        title: "Sugars",
+        description: "Mono- and disaccharides.",
+        path: "/docs/reference/sweeteners/sugars",
+      }),
+    );
     expect(getReferencePage).toHaveBeenCalledWith("sweeteners/sugars");
   });
 

@@ -156,4 +156,12 @@ describe("metadata", () => {
         "share recipes, plus science docs and an open-source library.",
     );
   });
+
+  it("resolves relative URLs against the production origin", () => {
+    expect(String(metadata.metadataBase)).toBe("https://www.sci-cream.ca/");
+  });
+
+  it("sets no canonical URL, which every page would inherit", () => {
+    expect(metadata.alternates).toBeUndefined();
+  });
 });

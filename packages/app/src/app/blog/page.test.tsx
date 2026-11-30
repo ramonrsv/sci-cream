@@ -11,8 +11,20 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-const { default: BlogPage } = await import("./page");
+const { default: BlogPage, metadata } = await import("./page");
 const { getMarkdownSummaries } = await import("@/lib/markdown");
+
+// ---------------------------------------------------------------------------
+// metadata
+// ---------------------------------------------------------------------------
+
+describe("metadata", () => {
+  it("describes the blog, credited to its route", () => {
+    expect(metadata.title).toBe("Blog");
+    expect(metadata.description).toBeDefined();
+    expect(metadata.alternates?.canonical).toBe("/blog");
+  });
+});
 
 // ---------------------------------------------------------------------------
 // BlogPage

@@ -4,6 +4,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
 import type { DocsNavNode } from "@/lib/docs";
+import { pageMetadata } from "@/lib/metadata";
 
 vi.mock("@/lib/docs-nav", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/docs-nav")>()),
@@ -37,10 +38,13 @@ function node(slug: string, title: string, children: DocsNavNode[] = []): DocsNa
 
 describe("metadata", () => {
   it("names the Reference as the docs nav does", () => {
-    expect(metadata).toEqual({
-      title: REFERENCE_FRONTMATTER.title,
-      description: REFERENCE_FRONTMATTER.description,
-    });
+    expect(metadata).toEqual(
+      pageMetadata({
+        title: REFERENCE_FRONTMATTER.title,
+        description: REFERENCE_FRONTMATTER.description,
+        path: "/docs/reference",
+      }),
+    );
   });
 });
 

@@ -2,9 +2,16 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import { getMarkdownSummaries } from "@/lib/markdown";
+import { pageMetadata } from "@/lib/metadata";
 
 /** Next.js page metadata for the blog index */
-export const metadata: Metadata = { title: "Blog" };
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  description:
+    "Sci-Cream's blog: news on the software, ice cream experiments, and the science behind ice " +
+    "cream.",
+  path: "/blog",
+});
 
 /** Index page listing all blog posts, newest first. */
 export default function BlogPage() {

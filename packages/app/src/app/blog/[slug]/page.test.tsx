@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { pageMetadata } from "@/lib/metadata";
+
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
@@ -39,13 +41,25 @@ describe("generateStaticParams", () => {
 // ---------------------------------------------------------------------------
 
 describe("generateMetadata", () => {
-  it("returns title and description from frontmatter", async () => {
+  it("returns title and description from frontmatter, credited to the post's route", async () => {
     vi.mocked(getMarkdownPage).mockResolvedValue({
       slug: "my-post",
       frontmatter: { title: "My Post", description: "A great post" },
     });
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: "my-post" }) });
-    expect(metadata).toEqual({ title: "My Post", description: "A great post" });
+    expect(metadata).toEqual(
+      pageMetadata({ title: "My Post", description: "A great post", path: "/blog/my-post" }),
+    );
+  });
+
+  it("throws, naming the file, when the frontmatter has no description", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "my-post",
+      frontmatter: { title: "My Post" },
+    });
+    await expect(
+      generateMetadata({ params: Promise.resolve({ slug: "my-post" }) }),
+    ).rejects.toThrow("content/blog/my-post.md has no description");
   });
 
   it("returns an empty object when getMarkdownPage throws", async () => {

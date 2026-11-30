@@ -14,13 +14,13 @@ import { RetainedStateProvider } from "@/app/_providers/retained-state-provider"
 import { WebVitals } from "@/app/_elements/web-vitals";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
-/** Next.js metadata for the application */
+/** Next.js metadata for the application. No canonical URL, which every page would inherit. */
 export const metadata: Metadata = {
-  title: { default: "Sci-Cream | Ice Cream Calculator & Science", template: "%s | Sci-Cream" },
-  description:
-    "Ice cream recipe software: auto-balance mixes, predict sweetness and texture, compare and " +
-    "share recipes, plus science docs and an open-source library.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
 };
 
 /** Root layout: sets up fonts, session, theme, navbar, and observability providers */

@@ -17,11 +17,14 @@ import { renderHtml, type Frontmatter, type MarkdownPage } from "@/lib/markdown"
 export const REFERENCE_SLUG = "reference";
 
 /** The index's title and blurb, in place of the frontmatter a markdown page carries. */
-export const REFERENCE_FRONTMATTER: Frontmatter = {
+export const REFERENCE_FRONTMATTER = {
   title: "Science Reference",
   description:
     "In-depth ice cream science documentation from the sci-cream crate, citing formal sources.",
-};
+} satisfies Frontmatter;
+
+/** A page of the Reference, whose description, unlike a markdown file's, is always given. */
+export type ReferencePage = MarkdownPage & { frontmatter: { description: string } };
 
 /** A chapter's docs slug, from its slug within the Reference: `reference/sweeteners/sugars`. */
 function docsSlug(slug: string): string {
@@ -29,7 +32,7 @@ function docsSlug(slug: string): string {
 }
 
 /** A chapter rendered as a docs page, under its docs slug. */
-async function renderChapter(chapter: ReferenceChapter): Promise<MarkdownPage> {
+async function renderChapter(chapter: ReferenceChapter): Promise<ReferencePage> {
   const { slug, title, description, html } = chapter;
   return { slug: docsSlug(slug), frontmatter: { title, description }, ...(await renderHtml(html)) };
 }
@@ -45,7 +48,7 @@ export function getReferenceDocsSlugs(): string[] {
 }
 
 /** The chapter at `slug` within the Reference as a docs page, or `undefined` if there is none. */
-export async function getReferencePage(slug: string): Promise<MarkdownPage | undefined> {
+export async function getReferencePage(slug: string): Promise<ReferencePage | undefined> {
   const chapter = referenceChapter(slug);
   return chapter && renderChapter(chapter);
 }

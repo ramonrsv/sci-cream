@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+
+/** What a page says about itself, and the path it is served at. */
+export interface PageMetadataProps {
+  title: string;
+  /** Required: an indexed page needs its own, as an inherited one duplicates the site's. */
+  description: string;
+  /** The page's route, relative to the site's origin, e.g. `/docs/science`. */
+  path: string;
+}
+
+/**
+ * A page's metadata, with the canonical URL search engines credit it to. A page's `openGraph`
+ * replaces its parent's rather than merging with it, so it repeats the title and description.
+ *
+ * Never for the root layout: every page would inherit its canonical URL.
+ */
+export function pageMetadata({ title, description, path }: PageMetadataProps): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path },
+  };
+}

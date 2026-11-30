@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { HomeBlog } from "@/app/_components/home-blog";
 import { HomeDirectory } from "@/app/_components/home-directory";
 import { HomeFooter } from "@/app/_components/home-footer";
@@ -5,17 +7,28 @@ import { HomeHero } from "@/app/_components/home-hero";
 import { getDocsNav } from "@/lib/docs-nav";
 import { getLatestReleases } from "@/lib/home";
 import { getMarkdownSummaries } from "@/lib/markdown";
+import { pageMetadata } from "@/lib/metadata";
 import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 /** How many of the newest blog posts the home page lists. */
 const LATEST_POST_COUNT = 3;
 
 /**
+ * The site's title and description, which describe the site as a whole. The root layout's title
+ * template doesn't apply to a page in its own segment, so the title stands as is.
+ */
+export const metadata: Metadata = pageMetadata({
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
+
+/**
  * Home page: what Sci-Cream is, the way into each part of the site, what's new on the blog, and
  * a footer on the project behind it. The blog section is left out while there are no posts.
  *
- * Static, so its counts and releases are read once, at build time. It keeps the root layout's
- * title and description, which describe the site as a whole.
+ * Static, so its counts and releases are read once, at build time.
  */
 export default async function HomePage() {
   const docsNav = await getDocsNav();
