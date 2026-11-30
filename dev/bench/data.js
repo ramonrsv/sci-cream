@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796077597136,
+  "lastUpdate": 1796077622240,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -778164,6 +778164,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.42,
             "range": "0.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2dea56ccda073cb85ffe00923397f11ac5f3686",
+          "message": "Tidy temperature formatting and minus signs\n\nThe FPD graph's tooltip prints its temperature through formatTemp, so\na point that rounds to zero reads \"0.0°C\", not \"-0.0°C\", and a point\nwith no temperature fails loudly instead of printing \"undefined°C\".\n\nformatTemp writes a hyphen-minus and no space before the unit,\n\"-5.7°C\", as the tables and the crate's docs and labels do. The home\npage's caption uses it too.\n\nComments and docs in the app and the crate use the hyphen for\nsubtraction and negative temperatures, replacing the last U+2212 signs.\n\nAlso fix a vacuous assertion in the tooltip test, which checked for\n\"(Ideal Serving Temperature)\" where the label says \"(Ideal Serving\nTemp)\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:01:48-05:00",
+          "tree_id": "cc959df18c8fb3dfb9fabcf6670c64863d31ea20",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2dea56ccda073cb85ffe00923397f11ac5f3686"
+        },
+        "date": 1796077563889,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 45.88,
+            "range": "4.16",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.79,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.76,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 117,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 117,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 43.09,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.08,
+            "range": "0.35",
             "unit": "ms"
           }
         ]
