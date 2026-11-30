@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796082443173,
+  "lastUpdate": 1796082449585,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -781429,6 +781429,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.91,
             "range": "0.67",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8b6488e7f548490371d1c2bc8356048747ba9c3c",
+          "message": "Define route metadata in server pages, not layouts\n\nThe calculator, recipes, ingredients, sign-in, and sign-up pages were\nclient components, which can't export metadata, so each had a\npass-through layout.tsx to carry it. A layout's metadata applies to\nevery route nested under it, though, canonical URL included.\n\nEach page body moves to _components/ as a client view or form\n(CalculatorView, RecipesView, IngredientsView, SignInForm,\nSignUpForm), with its test, and page.tsx becomes a server component\nexporting the metadata and rendering it, as make-recipe and share\nalready did. The sign-in page keeps the Suspense boundary its form's\nsearch params need.\n\nCLAUDE.md states the convention: metadata lives in page.tsx, and a\nlayout.tsx is for shared UI. The sign-in styles TODO item is dropped.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:30:46-05:00",
+          "tree_id": "e2e15d3908561508f6d81a2fb3f001be932337b7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8b6488e7f548490371d1c2bc8356048747ba9c3c"
+        },
+        "date": 1796082352652,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.89,
+            "range": "8.28",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 26.37,
+            "range": "6.85",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 26.35,
+            "range": "6.83",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 186,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 186,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 73.5,
+            "range": "8.09",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.26,
+            "range": "0.61",
             "unit": "ms"
           }
         ]
