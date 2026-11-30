@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796082954097,
+  "lastUpdate": 1796083085118,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -643216,6 +643216,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 580.13,
             "range": "30.51",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8b6488e7f548490371d1c2bc8356048747ba9c3c",
+          "message": "Define route metadata in server pages, not layouts\n\nThe calculator, recipes, ingredients, sign-in, and sign-up pages were\nclient components, which can't export metadata, so each had a\npass-through layout.tsx to carry it. A layout's metadata applies to\nevery route nested under it, though, canonical URL included.\n\nEach page body moves to _components/ as a client view or form\n(CalculatorView, RecipesView, IngredientsView, SignInForm,\nSignUpForm), with its test, and page.tsx becomes a server component\nexporting the metadata and rendering it, as make-recipe and share\nalready did. The sign-in page keeps the Suspense boundary its form's\nsearch params need.\n\nCLAUDE.md states the convention: metadata lives in page.tsx, and a\nlayout.tsx is for shared UI. The sign-in styles TODO item is dropped.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:30:46-05:00",
+          "tree_id": "e2e15d3908561508f6d81a2fb3f001be932337b7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8b6488e7f548490371d1c2bc8356048747ba9c3c"
+        },
+        "date": 1796083004450,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.75,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.25,
+            "range": "3.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 45.25,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1847.5,
+            "range": "19.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 299.13,
+            "range": "3.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 310.25,
+            "range": "5.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 321,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15456.13,
+            "range": "30.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 14.5,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 748.25,
+            "range": "17.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.75,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.63,
+            "range": "1.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.88,
+            "range": "2.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 114.63,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 57.88,
+            "range": "3.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 40.69,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.42,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 534.63,
+            "range": "33.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 579.25,
+            "range": "15.82",
             "unit": "ms"
           }
         ]
