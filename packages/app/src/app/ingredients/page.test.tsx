@@ -1,114 +1,35 @@
 import "@testing-library/jest-dom/vitest";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen, cleanup } from "@testing-library/react";
 
-import { IngredientSearch, type IngredientSearchProps } from "@/app/_components/ingredient-search";
-import { useSessionResources, type SessionResources } from "@/lib/resources/session";
-import type { IngredientTransfer } from "@/lib/data/ingredients";
-import type { WasmResourcesState } from "@/lib/resources/wasm";
+import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 
-import IngredientsPage from "./page";
+// The view is covered by its own test
+vi.mock("@/app/_components/ingredients-view", () => ({
+  IngredientsView: () => <div data-testid="ingredients-view" />,
+}));
 
-// ---------------------------------------------------------------------------
-// Mocks
-// ---------------------------------------------------------------------------
+const { default: IngredientsPage, metadata } = await import("./page");
 
-vi.mock("@/app/_components/ingredient-search", () => ({ IngredientSearch: vi.fn(() => null) }));
-vi.mock("@/lib/resources/session", () => ({ useSessionResources: vi.fn() }));
+afterEach(() => cleanup());
 
-/** Drive the page's source of ingredient specs via the (mocked) session-resources context. */
-function mockUserIngredientSpecs(userIngredientSpecs: IngredientTransfer[]) {
-  vi.mocked(useSessionResources).mockReturnValue({
-    wasmResourcesState: [] as unknown as WasmResourcesState,
-    savedRecipes: [],
-    userIngredientSpecs,
-    refreshUserRecipes: vi.fn().mockResolvedValue(undefined),
-    refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
-    savedBatches: [],
-    refreshUserBatches: vi.fn().mockResolvedValue(undefined),
-  } satisfies SessionResources);
-}
+describe("metadata", () => {
+  it("titles the ingredients for search, credited to their route", () => {
+    expect(metadata.title).toBe("Ice Cream Ingredients");
+    expect(metadata.alternates?.canonical).toBe("/ingredients");
+  });
 
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-/** Returns the props passed to the most recent IngredientSearch render */
-function capturedProps(): IngredientSearchProps {
-  return vi.mocked(IngredientSearch).mock.calls.at(-1)![0];
-}
-
-// ---------------------------------------------------------------------------
-// IngredientsPage
-// ---------------------------------------------------------------------------
+  it("counts the built-in ingredients, within a search snippet", () => {
+    const { nonAliasIngredientCount } = getEmbeddedDataSummary();
+    expect(metadata.description).toContain(`${nonAliasIngredientCount} ice cream ingredients`);
+    expect(metadata.description?.length).toBeLessThanOrEqual(160);
+  });
+});
 
 describe("IngredientsPage", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockUserIngredientSpecs([]);
-  });
-
-  afterEach(cleanup);
-
-  it("renders an IngredientSearch component", () => {
+  it("renders the ingredients browser", () => {
     render(<IngredientsPage />);
-    expect(IngredientSearch).toHaveBeenCalled();
-  });
-
-  it("starts with an empty savedSpecs array", () => {
-    render(<IngredientsPage />);
-    expect(capturedProps().savedSpecs).toEqual([]);
-  });
-
-  describe("saved-specs adapter", () => {
-    it("passes through specs whose `spec` field is already an object", () => {
-      mockUserIngredientSpecs([
-        {
-          name: "Fructose",
-          user: 1,
-          category: "Sweetener",
-          spec: { name: "Fructose", category: "Sweetener", SweetenerSpec: { sweetness: 1.7 } },
-        },
-      ] as unknown as IngredientTransfer[]);
-
-      render(<IngredientsPage />);
-      expect(capturedProps().savedSpecs).toHaveLength(1);
-      expect(capturedProps().savedSpecs![0].name).toBe("Fructose");
-    });
-
-    it("parses specs whose `spec` field is a JSON-encoded string", () => {
-      mockUserIngredientSpecs([
-        {
-          name: "Fructose",
-          user: 1,
-          category: "Sweetener",
-          spec: JSON.stringify({
-            name: "Fructose",
-            category: "Sweetener",
-            SweetenerSpec: { sweetness: 1.7 },
-          }),
-        },
-      ] as unknown as IngredientTransfer[]);
-
-      render(<IngredientsPage />);
-      expect(capturedProps().savedSpecs).toHaveLength(1);
-      const spec = capturedProps().savedSpecs![0];
-      expect(spec.name).toBe("Fructose");
-      expect(spec.category).toBe("Sweetener");
-    });
-
-    it("filters out rows with malformed `spec` fields", () => {
-      mockUserIngredientSpecs([
-        { name: "Good", user: 1, category: "Sweetener", spec: { name: "Good", category: "X" } },
-        { name: "BadString", user: 1, category: null, spec: "not valid json" },
-        { name: "BadNull", user: 1, category: null, spec: null },
-        { name: "MissingFields", user: 1, category: null, spec: { foo: 1 } },
-      ] as unknown as IngredientTransfer[]);
-
-      render(<IngredientsPage />);
-      expect(capturedProps().savedSpecs).toHaveLength(1);
-      expect(capturedProps().savedSpecs![0].name).toBe("Good");
-    });
+    expect(screen.getByTestId("ingredients-view")).toBeInTheDocument();
   });
 });

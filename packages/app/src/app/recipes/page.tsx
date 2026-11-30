@@ -1,138 +1,24 @@
-"use client";
+import type { Metadata } from "next";
 
-import { useState } from "react";
+import { RecipesView } from "@/app/_components/recipes-view";
+import { pageMetadata } from "@/lib/metadata";
+import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 
-import { RecipeSearch, type GroupedRecipe } from "@/app/_components/recipe-search";
-import { ActionError } from "@/app/_elements/action-error";
-import { RECIPE_ERROR_MESSAGES, RecipeError } from "@/lib/recipe/recipe";
-import type { DataError, Result } from "@/lib/result";
-import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
-import { useSignedIn } from "@/lib/hooks/use-signed-in";
-import { useSessionResources } from "@/lib/resources/session";
-import { MAX_RECIPES } from "@/lib/styles/sizes";
+/** "A, B, and C", for the recipe authors. */
+const LIST_FORMAT = new Intl.ListFormat("en", { type: "conjunction" });
 
-import {
-  getRecipeStoresFromStorage,
-  setRecipeStoresToStorage,
-  type RecipeStore,
-} from "@/lib/recipe/recipe";
-import { verify } from "@/lib/util";
+const { recipeCount, recipeAuthors } = getEmbeddedDataSummary();
 
-import {
-  deleteUserRecipe,
-  deleteUserRecipeVersion,
-  setUserRecipeFavourite,
-  updateUserRecipeVersion,
-  type RecipeVersionMeta,
-  type SavedRecipeVersionJson,
-} from "@/lib/data/recipes";
+/** Route metadata, titled for search, counting the built-in recipes and naming their authors. */
+export const metadata: Metadata = pageMetadata({
+  title: "Ice Cream Recipes",
+  description:
+    `Start from ${recipeCount} built-in ice cream recipes by ${LIST_FORMAT.format(recipeAuthors)}, ` +
+    "or save and share your own.",
+  path: "/recipes",
+});
 
-/** Recipes page: browse and load recipes from embedded data and the user's saved versions */
+/** Recipes route: the built-in and saved recipes, to load into the calculator. */
 export default function RecipesPage() {
-  const openCalculator = useOpenCalculator();
-  const { savedRecipes, refreshUserRecipes } = useSessionResources();
-
-  const signedIn = useSignedIn();
-
-  /** Why the last action was refused; cleared as the next one starts. */
-  const [actionError, setActionError] = useState<DataError | RecipeError | undefined>(undefined);
-
-  /** Run a mutating action, surfacing its refusal or refreshing the list on success. */
-  async function runAction(action: () => Promise<Result<unknown, RecipeError>>) {
-    setActionError(undefined);
-    const result = await action();
-    if (!result.ok) setActionError(result.error);
-    await refreshUserRecipes();
-  }
-
-  /**
-   * Write the chosen version into the given localStorage slot and open the calculator on that slot.
-   * For embedded entries (`recipeId === undefined`) the slot is populated anonymously; for saved
-   * ones the slot carries a `savedRef` so the editor knows it is editing a specific saved version.
-   */
-  function handleLoadRecipe(
-    entry: GroupedRecipe,
-    version: SavedRecipeVersionJson,
-    slotIndex: number,
-  ) {
-    const stores = getRecipeStoresFromStorage();
-
-    const serializedRows = version.recipe.map(([n, q]) => `${n}\t${q}`).join("\n");
-    const store: RecipeStore = {
-      name: entry.name,
-      serializedRows,
-      ...(entry.recipeId !== undefined && {
-        savedRef: { recipeId: entry.recipeId, versionNumber: version.version },
-      }),
-      ...(version.evaporation ? { evaporation: version.evaporation } : {}),
-    };
-    stores[slotIndex] = store;
-
-    setRecipeStoresToStorage(stores);
-    openCalculator(slotIndex);
-  }
-
-  /** Delete the entry (all versions) from the user's saved recipes and refresh the list */
-  async function handleDeleteSavedRecipe(entry: GroupedRecipe) {
-    verify(
-      signedIn && entry.recipeId !== undefined,
-      "handleDeleteSavedRecipe invoked while signed out or entry.recipeId is missing",
-    );
-    const { recipeId } = entry;
-    await runAction(() => deleteUserRecipe(recipeId));
-  }
-
-  /** Delete a single version of a saved recipe and refresh the list */
-  async function handleDeleteSavedRecipeVersion(
-    entry: GroupedRecipe,
-    version: SavedRecipeVersionJson,
-  ) {
-    verify(
-      signedIn && entry.recipeId !== undefined,
-      "handleDeleteSavedRecipeVersion invoked while signed out or entry.recipeId is missing",
-    );
-    const { recipeId } = entry;
-    await runAction(() => deleteUserRecipeVersion(recipeId, version.version));
-  }
-
-  /** Update part of a saved recipe version's editable details, then refresh the list */
-  async function handleUpdateSavedRecipeVersion(
-    entry: GroupedRecipe,
-    version: SavedRecipeVersionJson,
-    meta: RecipeVersionMeta,
-  ) {
-    verify(
-      signedIn && entry.recipeId !== undefined,
-      "handleUpdateSavedRecipeVersion invoked while signed out or entry.recipeId is missing",
-    );
-    const { recipeId } = entry;
-    await runAction(() => updateUserRecipeVersion(recipeId, version.version, meta));
-  }
-
-  /** Star or clear the star on a saved recipe, then refresh the list */
-  async function handleToggleSavedRecipeFavourite(entry: GroupedRecipe, favourite: boolean) {
-    verify(
-      signedIn && entry.recipeId !== undefined,
-      "handleToggleSavedRecipeFavourite invoked while signed out or entry.recipeId is missing",
-    );
-    const { recipeId } = entry;
-    await runAction(() => setUserRecipeFavourite(recipeId, favourite));
-  }
-
-  const slots = Array.from({ length: MAX_RECIPES }, (_, idx) => idx);
-
-  return (
-    <div className="page-gutters mx-auto mt-4 max-w-5xl">
-      <ActionError error={actionError} messages={RECIPE_ERROR_MESSAGES} />
-      <RecipeSearch
-        onLoadRecipe={handleLoadRecipe}
-        savedRecipes={savedRecipes}
-        slots={slots}
-        onDeleteSavedRecipe={signedIn ? handleDeleteSavedRecipe : undefined}
-        onDeleteSavedRecipeVersion={signedIn ? handleDeleteSavedRecipeVersion : undefined}
-        onUpdateSavedRecipeVersion={signedIn ? handleUpdateSavedRecipeVersion : undefined}
-        onToggleSavedRecipeFavourite={signedIn ? handleToggleSavedRecipeFavourite : undefined}
-      />
-    </div>
-  );
+  return <RecipesView />;
 }

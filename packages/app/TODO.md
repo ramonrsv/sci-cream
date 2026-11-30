@@ -157,7 +157,6 @@
 - [ ] Look into possible optimizations for the many `PropKey` accesses; `getMixProperty` is slow.
 - [ ] Investigate why updating pnpm dependencies in 275a906 degraded the performance of `is*Key`.
       275a906: Update /sci-cream & /app pnpm deps to latest
-- [ ] Review the sign-in classes in `globals.css`, used in `/signin/page.tsx` and `/signup/page.tsx`
 - [ ] `BatchBuilder` assumes `batch.recipes[i]` pairs with `selection.items[i]`: the JSX maps the
       batch while `removeAt`/`colorAt`/`versionAt` index the selection. Nothing enforces it beyond
       `makeBatchFromSelection` mapping 1:1; look into pairing them explicitly via row view-models.

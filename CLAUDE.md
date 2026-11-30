@@ -344,8 +344,10 @@ Each kind of file has a consistent home:
   `sci-cream/`, `styles/` — with generic helpers (`local-storage`, `url-payload`, `util`, …) at the
   top level.
 - **`src/app/`** — `.tsx` components and pages, plus route-special files.
-- **`src/app/_components/`** — major/composite components a page renders (calculator panels, the
-  `*-search` composites, `detail-panel`, `make-recipe-view`, `recipe-share-viewer`).
+- **`src/app/_components/`** — major/composite components a page renders: the client view or form
+  a route's `page.tsx` renders (`calculator-view`, `recipes-view`, `ingredients-view`,
+  `make-recipe-view`, `recipe-share-viewer`, `signin-form`, `signup-form`), calculator panels, the
+  `*-search` composites, and `detail-panel`.
 - **`src/app/_elements/`** — smaller reusable JSX widgets and helpers, grouped in `charts/`,
   `tables/`, `selects/`, and `watchers/`, with cross-cutting misc (`popup`, `version-badge`,
   `web-vitals`, `text`, …) at the top level.
@@ -360,6 +362,9 @@ Each kind of file has a consistent home:
   `page.tsx` and route-special files (`layout.tsx`, `route.ts`) — no ad-hoc component files. The
   `layout.tsx`, `navbar.tsx`, `globals.css`, and `favicon.ico` at the `src/app` root are the app
   shell, the one allowed exception.
+- **`page.tsx` is a server component** that exports the route's `metadata` and renders the route,
+  its client part a view from `_components/`. A `layout.tsx` is for UI its pages share (the root,
+  `docs/`), never for metadata alone, which every nested route would inherit.
 
 Pure logic is split out of a `.tsx` when it can stand alone: e.g. `batch-builder`'s reducers live
 in `lib/batch/builder.ts` while its widget lives in `_elements/tables/batch-builder.tsx`.
@@ -383,9 +388,10 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 `lib/batch/builder.ts` (batch/ drops "batch"), its widget `_elements/tables/batch-builder.tsx`
 (tables/ drops "table").
 
-- **`app/calculator/page.tsx`** — main page; root path redirects here. Renders a responsive
-  drag-and-drop grid (`react-grid-layout`) of five `*Panel` composites: `RecipeEditorPanel`,
-  `PropertiesPanel`, `CompositionBreakdownPanel`, `PropertiesChartPanel`, `FpdGraphPanel`.
+- **`app/_components/calculator-view.tsx`** — the calculator, which `calculator/page.tsx` renders
+  at `/calculator`. A responsive drag-and-drop grid (`react-grid-layout`) of five `*Panel`
+  composites: `RecipeEditorPanel`, `PropertiesPanel`, `CompositionBreakdownPanel`,
+  `PropertiesChartPanel`, `FpdGraphPanel`.
 - **`app/_components/`** — major/composite components a page renders. The calculator's `*Panel`
   composites each add grid-layout chrome (drag handle, `grid-component` wrapper, slot filter)
   around a reusable view from `_elements/`; the `*-search` composites, `detail-panel`,
