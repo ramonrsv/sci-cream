@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796070963882,
+  "lastUpdate": 1796071135512,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -638374,6 +638374,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 609.5,
             "range": "25.58",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33047b8fb4fdfae852a1c0f73fedfda4b5043f32",
+          "message": "Add a home page at /\n\nReplace the redirect to /calculator with a static home page:\n\n- A hero with the pitch, the way into the calculator and the docs,\n  and a built-in chocolate recipe's freezing curves, drawn by the\n  calculator's own FpdGraph.\n- A directory of the app's tools and the docs, with counts of the\n  built-in recipes and ingredients taken from the crate's data.\n- The newest blog posts, left out while there are none.\n- A footer on the project: its source, API docs, and latest crate\n  release as a shields-style badge, Patreon and Buy Me a Coffee,\n  and how to get in touch.\n\nThe sidebar items move to lib/nav.ts, shared with the directory,\nand gain a Home item, active on / alone; the header logo links to\nit. The home page also joins the responsive layout visual tests,\nwith its release list masked.\n\nThe e2e and visual tests and the benches reached the calculator\nthrough the redirect, so they now name it: goToPageAndWaitFor\ntakes a URL with no default, and the sign-in helper lands where\nthe app would: back on the page it signed in from, as the header's\nSign in button does, or on the home page from a blank tab.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:15:36-05:00",
+          "tree_id": "d6e27a0e59e7a1f59ad4518098fa61bb592960e4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33047b8fb4fdfae852a1c0f73fedfda4b5043f32"
+        },
+        "date": 1796071074506,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 30.88,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 35.63,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 39.25,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1652,
+            "range": "34.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 229.63,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 241.75,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 256.25,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 11831.13,
+            "range": "255.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 15.35,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 723.25,
+            "range": "20.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 39.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 42.38,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.75,
+            "range": "1.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 32.5,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 111.75,
+            "range": "3.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 53.5,
+            "range": "5.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.57,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.04,
+            "range": "1.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 496.88,
+            "range": "22.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 527,
+            "range": "22.88",
             "unit": "ms"
           }
         ]
