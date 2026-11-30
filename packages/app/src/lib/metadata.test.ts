@@ -9,7 +9,16 @@ describe("pageMetadata", () => {
       title: "Sugars",
       description: "Sweet.",
       alternates: { canonical: "/a/b" },
-      openGraph: { title: "Sugars", description: "Sweet.", url: "/a/b" },
+      openGraph: {
+        siteName: "Sci-Cream",
+        type: "website",
+        title: "Sugars",
+        description: "Sweet.",
+        url: "/a/b",
+        images: [
+          { url: "/opengraph-image?v=1", width: 1200, height: 630, alt: expect.any(String) },
+        ],
+      },
     });
   });
 });

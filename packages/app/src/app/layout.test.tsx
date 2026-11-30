@@ -161,6 +161,14 @@ describe("metadata", () => {
     expect(String(metadata.metadataBase)).toBe("https://www.sci-cream.ca/");
   });
 
+  it("gives link previews the site's name, and no title or URL every page would inherit", () => {
+    expect(metadata.openGraph).toEqual({ siteName: "Sci-Cream", type: "website" });
+  });
+
+  it("asks X for the large card", () => {
+    expect(metadata.twitter).toEqual({ card: "summary_large_image" });
+  });
+
   it("sets no canonical URL, which every page would inherit", () => {
     expect(metadata.alternates).toBeUndefined();
   });

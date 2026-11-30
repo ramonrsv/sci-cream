@@ -13,3 +13,14 @@ export const SITE_TITLE = `${SITE_NAME} | Ice Cream Calculator & Science`;
 export const SITE_DESCRIPTION =
   "Ice cream recipe software: auto-balance mixes, predict sweetness and texture, compare and " +
   "share recipes, plus science docs and an open-source library.";
+
+/**
+ * The link-preview image every page shares, drawn by `app/opengraph-image.tsx` at its route.
+ * Bump `v` whenever the image changes, logo and font included, so preview caches fetch it anew.
+ */
+export const OG_IMAGE = {
+  url: "/opengraph-image?v=1",
+  width: 1200,
+  height: 630,
+  alt: 'The Sci-Cream logo over the headline "The ice cream calculator that shows you the science"',
+};

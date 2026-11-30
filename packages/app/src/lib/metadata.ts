@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import type { MarkdownPage } from "@/lib/markdown";
+import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
 
 /** What a page says about itself, and the path it is served at. */
@@ -14,7 +15,7 @@ export interface PageMetadataProps {
 
 /**
  * A page's metadata, with the canonical URL search engines credit it to. A page's `openGraph`
- * replaces its parent's rather than merging with it, so it repeats the title and description.
+ * replaces its parent's rather than merging with it, image file included, so it states all of it.
  *
  * Never for the root layout: every page would inherit its canonical URL.
  */
@@ -23,7 +24,14 @@ export function pageMetadata({ title, description, path }: PageMetadataProps): M
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path },
+    openGraph: {
+      siteName: SITE_NAME,
+      type: "website",
+      title,
+      description,
+      url: path,
+      images: [OG_IMAGE],
+    },
   };
 }
 
