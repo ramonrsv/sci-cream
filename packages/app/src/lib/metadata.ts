@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 
+import type { MarkdownPage } from "@/lib/markdown";
+import { verifyDefined } from "@/lib/util";
+
 /** What a page says about itself, and the path it is served at. */
 export interface PageMetadataProps {
   title: string;
@@ -22,4 +25,15 @@ export function pageMetadata({ title, description, path }: PageMetadataProps): M
     alternates: { canonical: path },
     openGraph: { title, description, url: path },
   };
+}
+
+/**
+ * A markdown page's metadata, from frontmatter that must give a description.
+ * A draft is served but listed nowhere, so it is kept out of search too.
+ */
+export function markdownPageMetadata(section: string, page: MarkdownPage, path: string): Metadata {
+  const { title, description, draft } = page.frontmatter;
+  verifyDefined(description, `content/${section}/${page.slug}.md has no description`);
+  const metadata = pageMetadata({ title, description, path });
+  return draft ? { ...metadata, robots: { index: false } } : metadata;
 }

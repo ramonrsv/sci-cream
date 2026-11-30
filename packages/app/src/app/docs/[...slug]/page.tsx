@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 
 import { docsHref } from "@/lib/docs";
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
-import { pageMetadata } from "@/lib/metadata";
-import { verifyDefined } from "@/lib/util";
+import { markdownPageMetadata } from "@/lib/metadata";
 import { MarkdownArticle } from "@/app/_elements/markdown-article";
 import { CommentThread } from "@/app/_components/comment-thread";
 
@@ -20,7 +19,7 @@ export async function generateStaticParams() {
   return getMarkdownSlugs("docs").map((slug) => ({ slug: slug.split("/") }));
 }
 
-/** Generates page metadata from the markdown frontmatter, which must give a description. */
+/** Generates page metadata from the markdown frontmatter; a missing page has `{}`. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const key = slug.join("/");
@@ -30,9 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch {
     return {};
   }
-  const { title, description } = page.frontmatter;
-  verifyDefined(description, `content/docs/${key}.md has no description`);
-  return pageMetadata({ title, description, path: docsHref(key) });
+  return markdownPageMetadata("docs", page, docsHref(key));
 }
 
 /** Renders `content/docs/{slug}.md`. */

@@ -52,6 +52,15 @@ describe("generateMetadata", () => {
     );
   });
 
+  it("keeps a draft post out of search", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "my-post",
+      frontmatter: { title: "My Post", description: "A great post", draft: true },
+    });
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: "my-post" }) });
+    expect(metadata.robots).toEqual({ index: false });
+  });
+
   it("throws, naming the file, when the frontmatter has no description", async () => {
     vi.mocked(getMarkdownPage).mockResolvedValue({
       slug: "my-post",
