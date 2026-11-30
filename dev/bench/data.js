@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796070583383,
+  "lastUpdate": 1796070605951,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -740085,6 +740085,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 15.44,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33047b8fb4fdfae852a1c0f73fedfda4b5043f32",
+          "message": "Add a home page at /\n\nReplace the redirect to /calculator with a static home page:\n\n- A hero with the pitch, the way into the calculator and the docs,\n  and a built-in chocolate recipe's freezing curves, drawn by the\n  calculator's own FpdGraph.\n- A directory of the app's tools and the docs, with counts of the\n  built-in recipes and ingredients taken from the crate's data.\n- The newest blog posts, left out while there are none.\n- A footer on the project: its source, API docs, and latest crate\n  release as a shields-style badge, Patreon and Buy Me a Coffee,\n  and how to get in touch.\n\nThe sidebar items move to lib/nav.ts, shared with the directory,\nand gain a Home item, active on / alone; the header logo links to\nit. The home page also joins the responsive layout visual tests,\nwith its release list masked.\n\nThe e2e and visual tests and the benches reached the calculator\nthrough the redirect, so they now name it: goToPageAndWaitFor\ntakes a URL with no default, and the sign-in helper lands where\nthe app would: back on the page it signed in from, as the header's\nSign in button does, or on the home page from a blank tab.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:15:36-05:00",
+          "tree_id": "d6e27a0e59e7a1f59ad4518098fa61bb592960e4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33047b8fb4fdfae852a1c0f73fedfda4b5043f32"
+        },
+        "date": 1796070533632,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 793.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 961.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.3,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.87,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.68,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 722.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.5,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1060.43,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.3,
             "unit": "KB"
           },
           {
