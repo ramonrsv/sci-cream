@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796076950141,
+  "lastUpdate": 1796076954337,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -788917,6 +788917,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/33047b8fb4fdfae852a1c0f73fedfda4b5043f32"
         },
         "date": 1796070609706,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb",
+          "message": "Fill live data counts into docs pages\n\nThe Overview said ~250 ingredient definitions while the crate embeds\n387. Docs pages can now name a count as {{name}}: a remark plugin in\nlib/markdown.ts fills in {{ingredientCount}},\n{{nonAliasIngredientCount}}, and {{recipeCount}} from the crate's\nembedded data when the page is built. An unknown name fails the\nbuild rather than showing on the page; code keeps its placeholders\nas written. Blog posts are left as written, since each records what\nwas true when it was posted.\n\ngetEmbeddedDataSummary moves from lib/home.ts to\nlib/sci-cream/embedded-data.ts, shared by the home page and the\ndocs, with its tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:36:11-05:00",
+          "tree_id": "0b749c5a46578005c8d0d28ad2a171c692242e85",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb"
+        },
+        "date": 1796076953568,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
