@@ -43,25 +43,25 @@ async function locatePanelAndExpectVisible(page: Page, panelId: string) {
 
 test.describe("Visual Regression: Panels, Empty State", () => {
   test("initial page load - empty recipe panel", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
     await expect(panel).toHaveScreenshot("recipe-editor-panel-empty.png");
   });
 
   test("empty properties panel", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
     await expect(panel).toHaveScreenshot("properties-panel-empty.png");
   });
 
   test("empty composition panel", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
     await expect(panel).toHaveScreenshot("composition-breakdown-panel-empty.png");
   });
 
   test("empty properties chart", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
     await expect(panel).toHaveScreenshot("properties-chart-panel-empty.png", {
@@ -70,7 +70,7 @@ test.describe("Visual Regression: Panels, Empty State", () => {
   });
 
   test("empty FPD graph", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
 
     await expect(panel).toHaveScreenshot("fpd-graph-panel-empty.png", {
@@ -79,7 +79,7 @@ test.describe("Visual Regression: Panels, Empty State", () => {
   });
 
   test("empty watchers panel", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#watchers-panel");
 
     await panel.scrollIntoViewIfNeeded();
@@ -233,7 +233,7 @@ test.describe("Visual Regression: Panels, Properties Delta Modes", () => {
 
 test.describe("Visual Regression: Panels, Interactive States", () => {
   test("valid ingredient input focused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const nameInput = getIngredientNameInputAtIdx(page, 0);
     await nameInput.click();
@@ -244,7 +244,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   });
 
   test("invalid ingredient input focused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const nameInput = getIngredientNameInputAtIdx(page, 0);
     await nameInput.click();
@@ -255,7 +255,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   });
 
   test("invalid ingredient input unfocused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const nameInput = getIngredientNameInputAtIdx(page, 0);
     await nameInput.click();
@@ -302,7 +302,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   });
 
   test("valid quantity input focused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const nameInput = getIngredientNameInputAtIdx(page, 0);
     await nameInput.fill("Whole Milk");
@@ -316,7 +316,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   });
 
   test("orphan quantity input focused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     // A quantity on a row with no valid ingredient is an orphan: it isn't counted, so it's flagged.
     const qtyInput = getIngredientQtyInputAtIdx(page, 0);
@@ -328,7 +328,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   });
 
   test("orphan quantity input unfocused", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const qtyInput = getIngredientQtyInputAtIdx(page, 0);
     await qtyInput.click();

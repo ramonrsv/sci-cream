@@ -26,9 +26,12 @@ vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 
+// Passes the rest through, so a test can read a link's classes
 vi.mock("next/link", () => ({
-  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
+  default: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
   ),
 }));
 
@@ -400,5 +403,57 @@ describe("Header / Sidebar — pin and peek", () => {
     expect(sidebar).toHaveClass("w-0");
     fireEvent.mouseEnter(sidebar);
     expect(sidebar).toHaveClass("w-54");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Home
+// ---------------------------------------------------------------------------
+
+describe("Header / Sidebar — home", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    mockPathname = "/";
+  });
+
+  afterEach(() => {
+    cleanup();
+    Reflect.deleteProperty(window, "matchMedia");
+  });
+
+  it("titles the home page Home, and marks its sidebar item active there alone", async () => {
+    const { rerender } = render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    expect(await screen.findByRole("heading", { name: "Home" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("sidebar-item-active");
+
+    // Every path starts with `/`, so Home must not stay lit on the pages under it
+    mockPathname = "/calculator";
+    rerender(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Calculator" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).not.toHaveClass("sidebar-item-active");
+    expect(screen.getByRole("link", { name: "Calculator" })).toHaveClass("sidebar-item-active");
+  });
+
+  it("links the logo to the home page, where the header shows it", async () => {
+    stubViewport({ wide: true, hover: true });
+    render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    const logo = await screen.findByRole("img", { name: "Sci-Cream" });
+    expect(logo.closest("a")).toHaveAttribute("href", "/");
   });
 });

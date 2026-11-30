@@ -1,4 +1,4 @@
-import { test, expect, Page } from "@playwright/test";
+import { test, expect, Locator, Page } from "@playwright/test";
 
 import {
   goToPageAndWaitFor,
@@ -14,6 +14,7 @@ import {
   captureFullContent,
   commentMetaMask,
   getOverflow,
+  releaseListMask,
   setViewportHeightForAllAppContentScreenshot,
   waitForCommentThread,
 } from "@/__tests__/visual/util";
@@ -21,6 +22,14 @@ import {
 /** Waits a short period to let the grid layout settle (width measurement, breakpoint changes). */
 function waitForLayoutStability() {
   return new Promise((resolve) => setTimeout(resolve, 300));
+}
+
+/** How a page's layout screenshots are taken. */
+interface LayoutOptions {
+  /** How the full-content screenshot is captured; see `takeViewportAndFullContentScreenshots`. */
+  fullContent?: "resize" | "stitch";
+  /** Regions to mask besides comment metadata, such as content that changes with each release. */
+  mask?: (page: Page) => Locator[];
 }
 
 /**
@@ -38,9 +47,9 @@ async function takeViewportAndFullContentScreenshots(
   viewport: { width: number; height: number },
   screenshot: string,
   pageSetup: (page: Page) => Promise<void>,
-  options?: { fullContent?: "resize" | "stitch" },
+  options?: LayoutOptions,
 ) {
-  const { fullContent = "resize" } = options ?? {};
+  const { fullContent = "resize", mask: extraMask } = options ?? {};
 
   await page.setViewportSize(viewport);
 
@@ -48,7 +57,7 @@ async function takeViewportAndFullContentScreenshots(
   await waitForLayoutStability();
 
   // Unconditional: it resolves to nothing without a thread, and covers any page that grows one.
-  const mask = commentMetaMask(page);
+  const mask = [...commentMetaMask(page), ...(extraMask?.(page) ?? [])];
   await expect(page).toHaveScreenshot(`${screenshot}.png`, { mask });
 
   // Skip the all-content snapshot if the scroll container has no overflow — e.g. layouts that
@@ -76,7 +85,7 @@ function testViewportLayout(
   asset: ViewportAsset,
   screenshotPrefix: string,
   pageSetup: (page: Page, browserName: string) => Promise<void>,
-  options?: { fullContent?: "resize" | "stitch" },
+  options?: LayoutOptions,
 ) {
   const { name, viewport, hasTouch, screenshot } = asset;
 
@@ -94,6 +103,19 @@ function testViewportLayout(
     });
   });
 }
+
+test.describe("Visual Regression: Responsive Layout, home page", () => {
+  for (const asset of VIEWPORTS) {
+    testViewportLayout(
+      asset,
+      "home",
+      async (page) => {
+        await goToPageAndWaitFor(page, "/");
+      },
+      { mask: releaseListMask },
+    );
+  }
+});
 
 test.describe("Visual Regression: Responsive Layout, calculator page", () => {
   for (const asset of VIEWPORTS) {

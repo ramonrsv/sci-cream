@@ -29,7 +29,7 @@ test.describe("Recipe Paste and Fill", () => {
   }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     for (const recipeId of RECIPE_IDS_WITHOUT_USER_DEFINED)
       await pasteRecipeAndWaitForUpdate(page, browserName, recipeId, undefined, EXPECT_TIMEOUT_MS);
@@ -38,7 +38,7 @@ test.describe("Recipe Paste and Fill", () => {
   test("recipe fill should function correctly for all recipes without user-defined ingredients", async ({
     page,
   }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     for (const recipeId of RECIPE_IDS_WITHOUT_USER_DEFINED)
       await fillRecipeAndWaitForUpdate(page, recipeId, EXPECT_TIMEOUT_MS);
@@ -50,7 +50,7 @@ test.describe("Recipe Paste and Fill", () => {
   }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
 
@@ -61,7 +61,7 @@ test.describe("Recipe Paste and Fill", () => {
   test("recipe fill should function correctly for recipes with user-defined ingredients", async ({
     page,
   }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
 

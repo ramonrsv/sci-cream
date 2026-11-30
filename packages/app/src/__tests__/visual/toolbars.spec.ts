@@ -24,7 +24,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       test("toolbar overflow - calculator - recipe editor", async ({ page }) => {
         page.setViewportSize(viewport);
 
-        await goToPageAndWaitFor(page);
+        await goToPageAndWaitFor(page, "/calculator");
 
         const toolbar = page.locator("#recipe-editor-panel .toolbar");
         await expect(toolbar).toHaveScreenshot(

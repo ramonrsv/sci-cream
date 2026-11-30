@@ -64,7 +64,7 @@ function displayName(name: string): string {
  * to avoid serializing each `Metric`'s non-serializable `entries`.
  */
 async function collectMetrics(page: Page): Promise<Record<string, number>> {
-  await page.goto("");
+  await page.goto("/calculator");
   await page.waitForLoadState("networkidle");
   await page.waitForLoadState("load");
 

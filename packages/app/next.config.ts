@@ -8,9 +8,6 @@ const nextConfig: NextConfig = {
       { hostname: "lh3.googleusercontent.com" },
     ],
   },
-  async redirects() {
-    return [{ source: "/", destination: "/calculator", permanent: true }];
-  },
   // Framing: 'self' everywhere except /share/embed, which is designed for third-party iframes and
   // renders no session-scoped controls. Last same-key match wins, so the embed rule must stay last.
   async headers() {

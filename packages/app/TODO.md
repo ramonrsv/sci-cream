@@ -45,7 +45,7 @@
 - [ ] Add support for starring built-in recipes, stored per user. They are embedded crate data
       rather than `recipes` rows, so it needs a join table keyed by the entry id, not a column.
 - [ ] Add a 'User Guide' navbar item to contain documentation about how to use the app.
-- [ ] Add a home page with a quick intro and overview, pointing to user guide, docs, etc.
+- [ ] Add legal pages, a privacy policy and terms of use, and link them from the home page footer.
 - [ ] Figure out how to show `sci-cream`'s beginner-friendly overview to new users of the app.
 - [ ] Add scoopability and FPD properties component with visuals.
 - [ ] Add Nutrition Facts Table component.
@@ -169,6 +169,7 @@
 
 ## Completed
 
+- [x] Add a home page with a quick intro and overview, pointing to user guide, docs, etc.
 - [x] Migrate every action in `lib/data/` off its `userEmail` argument onto `requireUser()` from
       `lib/data/session.ts` — a caller-supplied email is a claim the client makes about itself, so
       today any user can read or modify another's recipes, ingredients, and batches.

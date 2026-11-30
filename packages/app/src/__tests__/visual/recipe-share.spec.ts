@@ -80,7 +80,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
 
 test.describe("Visual Regression: Share Dialog", () => {
   test("share dialog - popup", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
     await page.getByTestId("share-recipe-button").click();
 
@@ -97,7 +97,7 @@ test.describe("Visual Regression: Share Dialog", () => {
   });
 
   test("share dialog - with custom ingredients", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     // TEST_USER_B owns a "Fructose (User-Defined)" spec; the recipe uses it, so the dialog shows
     // the opt-in consent list for inlining that spec into the link.
     await loginAsTestUserWithCredentials(page, TEST_USER_B);

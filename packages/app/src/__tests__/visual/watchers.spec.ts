@@ -87,7 +87,7 @@ test.describe("Visual Regression: WatcherCard, Empty State", () => {
   test("with range, empty", async ({ page }) => {
     await presetWatcherSelection(page, [KEY_WITH_RANGE]);
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await selectKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITH_RANGE);
@@ -97,7 +97,7 @@ test.describe("Visual Regression: WatcherCard, Empty State", () => {
   test("no range, empty", async ({ page }) => {
     await presetWatcherSelection(page, [KEY_WITHOUT_RANGE]);
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await selectKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITHOUT_RANGE);
@@ -164,7 +164,7 @@ test.describe("Visual Regression: WatchersView, Main and Reference Recipes Popul
 test.describe("Visual Regression: WatcherCard remove button, highlights", () => {
   test("remove button hidden under Auto, shown under Custom", async ({ page }) => {
     await presetWatcherSelection(page, [KEY_IN_AUTO_FILTER]);
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const removeButton = page.locator(`[data-testid="watcher-card-${KEY_IN_AUTO_FILTER}-remove"]`);
 
@@ -197,7 +197,7 @@ test.describe("Visual Regression: WatcherCard remove button, highlights", () => 
 test.describe("Visual Regression: WatcherCard priority toggle", () => {
   test("priority marker at each of the four priority states", async ({ page }) => {
     await presetWatcherSelection(page, [KEY_WITH_RANGE]);
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await selectKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITH_RANGE);

@@ -11,7 +11,7 @@ declare global {
 }
 
 test("should collect web vitals metrics and be good", async ({ page }) => {
-  await page.goto("");
+  await page.goto("/calculator");
 
   await page.waitForLoadState("networkidle");
   await page.waitForLoadState("load");

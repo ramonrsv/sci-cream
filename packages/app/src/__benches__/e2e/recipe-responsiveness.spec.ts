@@ -61,7 +61,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   test("should measure initial page load time", async ({ page }) => {
     await doBenchmarkTimeMeasurements("Initial page load", async () => {
       return timeExecution(async () => {
-        await page.goto("");
+        await page.goto("/calculator");
         await page.waitForLoadState("networkidle");
       });
     });
@@ -69,7 +69,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
   test("should measure recipe ingredient input responsiveness", async ({ page }) => {
     await doBenchmarkTimeMeasurements("Ingredient name input", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       const ingNameInput = getIngredientNameInputAtIdx(page, 0);
@@ -83,7 +83,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
   test("should measure composition grid ingredient input responsiveness", async ({ page }) => {
     await doBenchmarkTimeMeasurements("Ingredient name input to composition", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       const compGridQtyToggle = getCompositionBreakdownPanelQtyToggleSelectInput(page);
@@ -107,7 +107,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
   test("should measure recipe quantity input responsiveness", async ({ page }) => {
     await doBenchmarkTimeMeasurements("Ingredient quantity input", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       const ingQtyInput = getIngredientQtyInputAtIdx(page, 0);
@@ -121,7 +121,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
   test("should measure properties grid quantity input responsiveness", async ({ page }) => {
     await doBenchmarkTimeMeasurements("Ingredient quantity input to mix property", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       const propsGridQtyToggle = getPropertiesPanelQtyToggleSelectInput(page);
@@ -145,7 +145,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
     await doBenchmarkTimeMeasurements("Recipe paste", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       const compGridKeyFilterSelect = getCompositionBreakdownPanelKeyFilterSelectInput(page);
@@ -168,7 +168,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
     await doBenchmarkTimeMeasurements("Recipe switch", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);
@@ -199,7 +199,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     browserName,
   }) => {
     await doBenchmarkTimeMeasurements("Rapid ingredient quantity updates, each", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);
@@ -219,7 +219,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     browserName,
   }) => {
     await doBenchmarkTimeMeasurements("Rapid ingredient quantity updates, final", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);
@@ -244,7 +244,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
     await doBenchmarkTimeMeasurements("Page refresh to paste from storage", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);
@@ -253,7 +253,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
       await sleep_ms(2000);
 
       return timeExecution(async () => {
-        await page.goto("");
+        await page.goto("/calculator");
         await page.waitForLoadState("domcontentloaded");
 
         await expectRecipePasteCompleted(page, RecipeID.Main);
@@ -267,13 +267,13 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
-    await page.goto("");
+    await page.goto("/calculator");
     await page.waitForLoadState("networkidle");
 
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
 
     await doBenchmarkTimeMeasurements("Refresh to paste, with user-defined ings", async () => {
-      await page.goto("");
+      await page.goto("/calculator");
       await page.waitForLoadState("networkidle");
 
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.MainWithUserDefined);
@@ -282,7 +282,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
       await sleep_ms(2000);
 
       return timeExecution(async () => {
-        await page.goto("");
+        await page.goto("/calculator");
         await page.waitForLoadState("domcontentloaded");
 
         await expectRecipePasteCompleted(page, RecipeID.MainWithUserDefined);

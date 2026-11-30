@@ -54,7 +54,7 @@ test("should measure peak memory usage during typical operations", async ({
   test.setTimeout(8 * 60 * 1000);
 
   await doBenchmarkMemoryMeasurements("Peak memory usage during typical ops", async () => {
-    await page.goto("");
+    await page.goto("/calculator");
     await page.waitForLoadState("networkidle");
 
     let maxUsage = 0;

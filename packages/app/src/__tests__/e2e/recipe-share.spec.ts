@@ -104,7 +104,7 @@ test.describe("Recipe Share Links", () => {
   test("the editor's share dialog produces a link that round-trips the recipe", async ({
     page,
   }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await fillRecipeAndWaitForUpdate(page, RecipeID.Main, EXPECT_TIMEOUT_MS);
     await page.getByLabel("Recipe name").fill("Dialog Shared");
 
@@ -119,7 +119,7 @@ test.describe("Recipe Share Links", () => {
   });
 
   test("user-defined specs are inlined only with per-ingredient consent", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await fillRecipeAndWaitForUpdate(page, RecipeID.MainWithUserDefined, EXPECT_TIMEOUT_MS);
 

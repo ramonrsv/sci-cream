@@ -24,7 +24,7 @@ import { expandToFullHeight } from "@/__tests__/visual/util";
 
 test.describe("Visual Regression: QtyToggleSelect", () => {
   test("Select Comp, Qty(g), Qty(%)", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getCompositionBreakdownPanelQtyToggleSelectInput(page);
     const box = getCompositionBreakdownPanelQtyToggleSelectBox(page);
@@ -41,7 +41,7 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
   });
 
   test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getCompositionBreakdownPanelQtyToggleSelectInput(page);
     const box = getCompositionBreakdownPanelQtyToggleSelectBox(page);
@@ -62,7 +62,7 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
 
 test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Select Auto, Active, All, Custom", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     const box = getPropertiesPanelKeyFilterSelectBox(page);
@@ -82,7 +82,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   });
 
   test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     const box = getPropertiesPanelKeyFilterSelectBox(page);
@@ -97,7 +97,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   });
 
   test("Custom popup open", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     await expect(selector).toBeVisible();
@@ -114,7 +114,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   });
 
   test("Custom popup full content", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     await expect(selector).toBeVisible();
@@ -129,7 +129,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   });
 
   test("Custom popup grouped by hierarchy", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
@@ -163,7 +163,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
 
 test.describe("Visual Regression: GroupBySelect", () => {
   test("Select Flat, Grouped once, Grouped repeat", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getGroupBySelectInput(page);
@@ -180,7 +180,7 @@ test.describe("Visual Regression: GroupBySelect", () => {
   });
 
   test("Popup open", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getGroupBySelectInput(page);
@@ -192,7 +192,7 @@ test.describe("Visual Regression: GroupBySelect", () => {
   });
 
   test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getGroupBySelectInput(page);
@@ -213,7 +213,7 @@ test.describe("Visual Regression: GroupBySelect", () => {
 
 test.describe("Visual Regression: RecipeSelect", () => {
   test("Select Main, RefA, RefB", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getRecipeEditorPanelRecipeSelector(page);
     const box = getRecipeEditorPanelRecipeSelectBox(page);
@@ -230,7 +230,7 @@ test.describe("Visual Regression: RecipeSelect", () => {
   });
 
   test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getRecipeEditorPanelRecipeSelector(page);
     const box = getRecipeEditorPanelRecipeSelectBox(page);
@@ -251,7 +251,7 @@ test.describe("Visual Regression: RecipeSelect", () => {
 
 test.describe("Visual Regression: ThemeSelect", () => {
   test("Select Light, Dark, System", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getSelectControl(page, "#theme-select");
@@ -267,7 +267,7 @@ test.describe("Visual Regression: ThemeSelect", () => {
   });
 
   test("Popup open", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getSelectControl(page, "#theme-select");
@@ -279,7 +279,7 @@ test.describe("Visual Regression: ThemeSelect", () => {
   });
 
   test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
     const selector = getSelectControl(page, "#theme-select");

@@ -10,7 +10,7 @@ const DESKTOP_EXPANDED_WIDTH = "232px";
 
 test.describe("Visual Regression: Rail and Expanded Sidebar", () => {
   test("rail sidebar", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const sidebar = page.locator("#sidebar");
     await expect(sidebar).toHaveCSS("width", DESKTOP_RAIL_WIDTH);
@@ -19,7 +19,7 @@ test.describe("Visual Regression: Rail and Expanded Sidebar", () => {
   });
 
   test("expanded sidebar", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const sidebar = page.locator("#sidebar");
     await expect(sidebar).toHaveCSS("width", DESKTOP_RAIL_WIDTH);
@@ -36,7 +36,7 @@ test.describe("Visual Regression: Rail and Expanded Sidebar", () => {
 
 test.describe("Visual Regression: Rail and Expanded Header", () => {
   test("rail header", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const header = page.locator("#header");
     await expect(header).toBeVisible();
@@ -47,7 +47,7 @@ test.describe("Visual Regression: Rail and Expanded Header", () => {
   });
 
   test("expanded header", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const header = page.locator("#header");
     const sidebar = page.locator("#sidebar");
@@ -80,14 +80,14 @@ test.describe("Visual Regression: Sidebar States, Mobile", () => {
   });
 
   test("hidden sidebar", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     // On mobile the unpinned sidebar is hidden (w-0), so there is nothing to screenshot.
     await expect(page.locator("#sidebar")).toHaveCSS("width", "0px");
   });
 
   test("rail sidebar", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const sidebar = page.locator("#sidebar");
 
@@ -101,7 +101,7 @@ test.describe("Visual Regression: Sidebar States, Mobile", () => {
   });
 
   test("expanded sidebar", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const sidebar = page.locator("#sidebar");
 

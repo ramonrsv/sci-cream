@@ -18,7 +18,7 @@ test.describe("Recipe Edge Cases", () => {
   }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     await pasteToClipboard(page, browserName, "Fructose\t100");
     await getPasteButton(page).click();

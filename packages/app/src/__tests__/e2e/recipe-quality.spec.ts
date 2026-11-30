@@ -29,7 +29,7 @@ test.describe("Recipe quality signals", () => {
    * saved ones, so the Saved tab is what makes these names refer to the seeded rows.
    */
   async function openRecipes(page: Page) {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/recipes");
     await page.getByRole("button", { name: "Saved", exact: true }).click();
@@ -196,7 +196,7 @@ test.describe("Batch quality signals", () => {
 
   /** Sign in and land on the make-recipe page with its saved-batch list rendered. */
   async function openBatches(page: Page) {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/make-recipe");
     await expect(page.getByTestId("batch-editor")).toBeVisible();

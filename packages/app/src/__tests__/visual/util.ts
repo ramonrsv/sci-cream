@@ -33,6 +33,11 @@ export function commentMetaMask(page: Page): Locator[] {
   return [page.locator(".comment-meta")];
 }
 
+/** The home page's release list, whose versions and dates change with every release. */
+export function releaseListMask(page: Page): Locator[] {
+  return [page.getByRole("list", { name: "Latest releases" })];
+}
+
 /** The app shell's main scroll container, located by the id the shell publishes for it. */
 export function appContent(page: Page): Locator {
   return page.locator(`#${APP_CONTENT_ID}`);

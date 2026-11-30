@@ -29,7 +29,7 @@ test.describe("Recipe Resources", () => {
   test.describe.configure({ mode: "serial", timeout: 30000 });
 
   test("valid-ingredients datalist is present and has options", async ({ page }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     const datalist = page.locator("#valid-ingredients");
     await expect(datalist).toBeAttached();
@@ -69,7 +69,7 @@ test.describe("Recipe Resources", () => {
     });
 
     const gotoStart = Date.now();
-    await goToPageAndWaitFor(page, "", LoadState.DomContentLoaded);
+    await goToPageAndWaitFor(page, "/calculator", LoadState.DomContentLoaded);
 
     for (const recipeId of [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]) {
       await pasteRecipeIntoEditor(page, browserName, recipeId);
@@ -104,13 +104,13 @@ test.describe("Recipe Resources", () => {
     // for user-defined ingredients has returned, and not just by a slow but non-stalling run.
     await simulateSlowFetchApiResponse(page, 8000);
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
 
     // Anchor timing to the stalled POST's issuance (stall start), not the reload, to exclude
     // page-load jitter. Arm after login so it matches the reload's POST, not the login's.
     const userDataPost = page.waitForRequest(isUserDataServerAction);
-    await goToPageAndWaitFor(page, "", LoadState.DomContentLoaded);
+    await goToPageAndWaitFor(page, "/calculator", LoadState.DomContentLoaded);
     await userDataPost;
     const stallStart = Date.now();
 
@@ -159,13 +159,13 @@ test.describe("Recipe Resources", () => {
 
     // Sign in and land on the calculator; the provider fetches once per session here. Reset the
     // counter afterward so we measure only what navigation and interaction trigger.
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
 
     // Await the provider's per-session fetch explicitly; networkidle can settle before hydration
     // fires the POST under worker contention, leaving the count still 0 at the assert.
     const userDataPost = page.waitForRequest(isUserDataServerAction);
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await userDataPost;
 
     expect(serverActionCount).toBeGreaterThan(0);

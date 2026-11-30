@@ -637,13 +637,19 @@ export async function clearRecipeAndWaitForUpdate(page: Page, recipeId: RecipeID
  * clicks the sign-in button, and waits for the redirect away from `/signin`. A failed sign-in
  * returns to `/signin?error=…`, so it times out rather than passing as signed in.
  *
+ * It lands where the app's own flows would. From a page, it returns there, as the header's Sign in
+ * button does, through NextAuth's `signIn()`. From a blank tab, it visits `/signin` directly and
+ * lands on the home page, as typing the address does.
+ *
  * @param testUser - An object containing the email and password of the test user
  */
 export async function loginAsTestUserWithCredentials(
   page: Page,
   testUser: { email: string; password: string },
 ) {
-  await page.goto("/signin");
+  const onPage = new URL(page.url()).protocol !== "about:";
+  const query = onPage ? `?${new URLSearchParams({ callbackUrl: page.url() })}` : "";
+  await page.goto(`/signin${query}`);
   await getSigninEmailInput(page).fill(testUser.email);
   await getSigninPasswordInput(page).fill(testUser.password);
   await getSigninWithEmailButton(page).click();
@@ -670,7 +676,7 @@ export enum LoadState {
  * Helper function to navigate to a page and wait for a specific load state
  *
  * This function navigates to the given URL and waits for the specified load state to be reached.
- * By default, it navigates to the root URL and waits for `LoadState::NetworkIdle = "networkidle"`.
+ * By default, it waits for `LoadState::NetworkIdle`.
  *
  * It then parks the cursor: a browser may hover whatever loads beneath it, and on the sidebar's
  * hover zone that opens the peek drawer, which overlays the content until it finishes closing,
@@ -679,7 +685,7 @@ export enum LoadState {
  */
 export async function goToPageAndWaitFor(
   page: Page,
-  url: string = "",
+  url: string,
   loadState: LoadState = LoadState.NetworkIdle,
 ) {
   await page.goto(url);
@@ -737,13 +743,13 @@ export async function selectIngredientByName(page: Page, name: string) {
   await expect(page.locator(".search-detail-panel")).toBeVisible();
 }
 
-/** Navigate to the / page and paste the given recipes, with support for missing recipe IDs */
+/** Navigate to the calculator and paste the given recipes, with support for missing recipe IDs */
 export async function goToPageAndPasteRecipes(
   page: Page,
   browserName: string,
   recipeIds: RecipeID[],
 ) {
-  await goToPageAndWaitFor(page);
+  await goToPageAndWaitFor(page, "/calculator");
 
   const populated: RecipeID[] = [];
   for (const recipeId of recipeIds) {

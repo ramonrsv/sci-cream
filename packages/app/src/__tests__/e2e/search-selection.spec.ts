@@ -75,7 +75,7 @@ test.describe("Search selection retention", () => {
   test("/recipes keeps its selected recipe and version across a visit to the calculator, but not a reload", async ({
     page,
   }) => {
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/recipes");
     await waitForHydration(page);

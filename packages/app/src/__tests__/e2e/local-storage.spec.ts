@@ -17,7 +17,7 @@ test.describe("Local Storage Functionality", () => {
   }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
-    await goToPageAndWaitFor(page);
+    await goToPageAndWaitFor(page, "/calculator");
 
     for (const recipeId of [RecipeID.Main, RecipeID.RefA, RecipeID.RefB])
       await pasteRecipeAndWaitForUpdate(page, browserName, recipeId);

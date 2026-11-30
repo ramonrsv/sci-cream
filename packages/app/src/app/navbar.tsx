@@ -9,13 +9,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signIn, signOut } from "next-auth/react";
 import {
-  Calculator,
-  BookOpen,
-  ListChecks,
-  Wheat,
-  Library,
-  Braces,
-  Newspaper,
   PanelLeftClose,
   PanelLeftOpen,
   CircleUserRound,
@@ -23,7 +16,6 @@ import {
   LogOut,
   RotateCcw,
   Menu,
-  type LucideIcon,
 } from "lucide-react";
 
 import {
@@ -46,31 +38,7 @@ import { ThemeSelect } from "@/app/_elements/selects/theme-select";
 import { GroupBySelect } from "@/app/_elements/selects/group-by-select";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout";
-
-/** A sidebar link */
-interface NavItem {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-  /** Opens in a new tab: the target is outside the app, so opening it in place unloads the app */
-  newTab?: boolean;
-}
-
-/** Primary navigation links shown in the sidebar */
-const navItems: NavItem[] = [
-  { href: "/calculator", label: "Calculator", icon: Calculator },
-  { href: "/recipes", label: "Recipes", icon: BookOpen },
-  { href: "/make-recipe", label: "Make", icon: ListChecks },
-  { href: "/ingredients", label: "Ingredients", icon: Wheat },
-  { href: "/docs", label: "Docs", icon: Library },
-  { href: "/rustdoc/sci_cream/index.html", label: "API", icon: Braces, newTab: true },
-  { href: "/blog", label: "Blog", icon: Newspaper },
-];
-
-/** Returns `true` when the current pathname starts with the given nav item href */
-function isNavActive(pathname: string, href: string): boolean {
-  return pathname.startsWith(href);
-}
+import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
 
 /** Routes whose pages render groupable key lists, where the global Group-by control is shown. */
 const GROUP_BY_ROUTES = ["/calculator", "/recipes", "/ingredients"];
@@ -191,7 +159,8 @@ export function Header() {
   const { pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover } =
     useContext(NavbarContext);
 
-  const pageTitle = navItems.find(({ href }) => isNavActive(pathname, href))?.label || "Sci-Cream";
+  const pageTitle =
+    NAV_ITEM_LIST.find(({ href }) => isNavActive(pathname, href))?.label || "Sci-Cream";
   const iconSize = HEADER_ICON_SIZE;
   const logoSize = iconSize + 2;
 
@@ -224,7 +193,9 @@ export function Header() {
           {/* Fixed width keeps the controls positioned; the clipper above reveals them. */}
           <div className={`flex h-full items-center ${HEADER_W_PEEK}`}>
             {canHover ? (
-              <Logo size={logoSize} className="mr-auto ml-4 sm:ml-6" />
+              <Link href={NAV_ITEMS.home.href} className="mr-auto ml-4 flex sm:ml-6">
+                <Logo size={logoSize} />
+              </Link>
             ) : (
               <button
                 title={peek ? "Un-peek sidebar" : "Peek sidebar"}
@@ -303,7 +274,7 @@ export function Sidebar() {
       >
         {/* Nav links */}
         <nav aria-label="Main" className="mt-1 flex flex-1 flex-col gap-1 px-2">
-          {navItems.map(({ href, label, icon: Icon, newTab }) => {
+          {NAV_ITEM_LIST.map(({ href, label, icon: Icon, newTab }) => {
             const active = isNavActive(pathname, href);
             const linkProps = {
               href,

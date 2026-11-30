@@ -540,6 +540,53 @@ body {
     }
   }
 
+  /* Home page */
+
+  /* A directory entry: a block link lit on hover, as a sidebar item is. */
+  .home-entry {
+    @apply rounded-lg;
+    @apply text-txt-prim hover:bg-hov;
+  }
+
+  /* A link in running text: underlined faintly, fully on hover. */
+  .home-inline-link {
+    @apply underline underline-offset-2;
+    @apply text-txt-prim decoration-txt-sec/50 hover:decoration-current;
+  }
+
+  /* A link in a footer column: secondary text, brought up on hover. */
+  .home-footer-link {
+    @apply text-txt-sec hover:text-txt-prim underline-offset-2 hover:underline;
+  }
+
+  /* A release badge in shields.io's flat style: the package's name on grey, its version on shields'
+     blue, or crates.io's orange for the crate. Same in both themes, as a shields badge is. */
+  .release-badge {
+    @apply inline-flex overflow-hidden rounded-[3px] text-[11px] leading-5;
+    @apply text-white text-shadow-[0_1px_0_rgb(1_1_1/0.3)] hover:brightness-110;
+    font-family: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  }
+
+  .release-badge-name,
+  .release-badge-version,
+  .release-badge-crates {
+    @apply bg-linear-to-b from-[#bbb]/10 to-black/10;
+  }
+
+  .release-badge-name {
+    @apply bg-[#555];
+  }
+
+  /* The version on shields' default blue, for the app. */
+  .release-badge-version {
+    @apply bg-[#007ec6];
+  }
+
+  /* The version on crates.io's badge orange, for the crate. */
+  .release-badge-crates {
+    @apply bg-[#ea7233];
+  }
+
   /* Public comment threads, mounted under a blog post or docs page. */
   .comments {
     @apply border-brd mt-10 border-t px-2 py-6 sm:px-6;
