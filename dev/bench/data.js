@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796070636056,
+  "lastUpdate": 1796070723368,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -776196,6 +776196,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.26,
             "range": "1.76",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33047b8fb4fdfae852a1c0f73fedfda4b5043f32",
+          "message": "Add a home page at /\n\nReplace the redirect to /calculator with a static home page:\n\n- A hero with the pitch, the way into the calculator and the docs,\n  and a built-in chocolate recipe's freezing curves, drawn by the\n  calculator's own FpdGraph.\n- A directory of the app's tools and the docs, with counts of the\n  built-in recipes and ingredients taken from the crate's data.\n- The newest blog posts, left out while there are none.\n- A footer on the project: its source, API docs, and latest crate\n  release as a shields-style badge, Patreon and Buy Me a Coffee,\n  and how to get in touch.\n\nThe sidebar items move to lib/nav.ts, shared with the directory,\nand gain a Home item, active on / alone; the header logo links to\nit. The home page also joins the responsive layout visual tests,\nwith its release list masked.\n\nThe e2e and visual tests and the benches reached the calculator\nthrough the redirect, so they now name it: goToPageAndWaitFor\ntakes a URL with no default, and the sign-in helper lands where\nthe app would: back on the page it signed in from, as the header's\nSign in button does, or on the home page from a blank tab.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:15:36-05:00",
+          "tree_id": "d6e27a0e59e7a1f59ad4518098fa61bb592960e4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33047b8fb4fdfae852a1c0f73fedfda4b5043f32"
+        },
+        "date": 1796070637663,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.49,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.55,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.5,
+            "range": "4.26",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150,
+            "range": "10.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150,
+            "range": "10.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.2,
+            "range": "5.76",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.24,
+            "range": "0.48",
             "unit": "ms"
           }
         ]
