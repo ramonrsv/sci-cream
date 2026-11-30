@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796082402206,
+  "lastUpdate": 1796082443173,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -781351,6 +781351,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.99,
             "range": "0.73",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6611c70578ce98b2fa35e519677080df776d0984",
+          "message": "Add a link-preview image and site-wide card tags\n\nopengraph-image.tsx draws the 1200x630 card every page shares: the\nlogo and name over the home page's headline, in the light theme and\nGeist, centered for apps that crop it toward a square.\n\nMetadata merges shallowly, so a page's openGraph replaces the root's,\nimage file included. pageMetadata() therefore states the whole of it,\nsiteName, type, and the image from OG_IMAGE in lib/site.ts, which the\nimage file's size and alt share. Its ?v= is bumped by hand on any\nchange to the image, logo and font included, so previews refetch it.\n\nThe root layout sets the site name and type for pages without the\nhelper, which take the image from the file, and asks X for the large\ncard, whose tags it fills from Open Graph.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:08:52-05:00",
+          "tree_id": "5e42fd32118d8ca00b59d700f93260293fed8e67",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6611c70578ce98b2fa35e519677080df776d0984"
+        },
+        "date": 1796082337866,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.69,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.95,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.88,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 201,
+            "range": "13.38",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 201,
+            "range": "13.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.93,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.91,
+            "range": "0.67",
             "unit": "ms"
           }
         ]
