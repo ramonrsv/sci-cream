@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796082310593,
+  "lastUpdate": 1796082348360,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -689849,6 +689849,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.07%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6611c70578ce98b2fa35e519677080df776d0984",
+          "message": "Add a link-preview image and site-wide card tags\n\nopengraph-image.tsx draws the 1200x630 card every page shares: the\nlogo and name over the home page's headline, in the light theme and\nGeist, centered for apps that crop it toward a square.\n\nMetadata merges shallowly, so a page's openGraph replaces the root's,\nimage file included. pageMetadata() therefore states the whole of it,\nsiteName, type, and the image from OG_IMAGE in lib/site.ts, which the\nimage file's size and alt share. Its ?v= is bumped by hand on any\nchange to the image, logo and font included, so previews refetch it.\n\nThe root layout sets the site name and type for pages without the\nhelper, which take the image from the file, and asks X for the large\ncard, whose tags it fills from Open Graph.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:08:52-05:00",
+          "tree_id": "5e42fd32118d8ca00b59d700f93260293fed8e67",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6611c70578ce98b2fa35e519677080df776d0984"
+        },
+        "date": 1796082244648,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46178,
+            "range": "±1.76%",
+            "unit": "ops/sec",
+            "extra": "85 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 449845,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32110,
+            "range": "±1.17%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 343720,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
