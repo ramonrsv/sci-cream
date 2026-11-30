@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796079999805,
+  "lastUpdate": 1796082305805,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -744830,6 +744830,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/blog/[slug] first-load JS (gzip)",
             "value": 888.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 722.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.5,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1060.45,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.3,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6611c70578ce98b2fa35e519677080df776d0984",
+          "message": "Add a link-preview image and site-wide card tags\n\nopengraph-image.tsx draws the 1200x630 card every page shares: the\nlogo and name over the home page's headline, in the light theme and\nGeist, centered for apps that crop it toward a square.\n\nMetadata merges shallowly, so a page's openGraph replaces the root's,\nimage file included. pageMetadata() therefore states the whole of it,\nsiteName, type, and the image from OG_IMAGE in lib/site.ts, which the\nimage file's size and alt share. Its ?v= is bumped by hand on any\nchange to the image, logo and font included, so previews refetch it.\n\nThe root layout sets the site name and type for pages without the\nhelper, which take the image from the file, and asks X for the large\ncard, whose tags it fills from Open Graph.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:08:52-05:00",
+          "tree_id": "5e42fd32118d8ca00b59d700f93260293fed8e67",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6611c70578ce98b2fa35e519677080df776d0984"
+        },
+        "date": 1796082223508,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 793.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 961.51,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.3,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.87,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.11,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.68,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.92,
             "unit": "KB"
           },
           {
