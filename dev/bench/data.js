@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796077991601,
+  "lastUpdate": 1796078336104,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -639988,6 +639988,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 519.5,
             "range": "19.13",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2dea56ccda073cb85ffe00923397f11ac5f3686",
+          "message": "Tidy temperature formatting and minus signs\n\nThe FPD graph's tooltip prints its temperature through formatTemp, so\na point that rounds to zero reads \"0.0°C\", not \"-0.0°C\", and a point\nwith no temperature fails loudly instead of printing \"undefined°C\".\n\nformatTemp writes a hyphen-minus and no space before the unit,\n\"-5.7°C\", as the tables and the crate's docs and labels do. The home\npage's caption uses it too.\n\nComments and docs in the app and the crate use the hyphen for\nsubtraction and negative temperatures, replacing the last U+2212 signs.\n\nAlso fix a vacuous assertion in the tooltip test, which checked for\n\"(Ideal Serving Temperature)\" where the label says \"(Ideal Serving\nTemp)\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:01:48-05:00",
+          "tree_id": "cc959df18c8fb3dfb9fabcf6670c64863d31ea20",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2dea56ccda073cb85ffe00923397f11ac5f3686"
+        },
+        "date": 1796078234080,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 42.75,
+            "range": "1.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 45.38,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 49.88,
+            "range": "4.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2118.38,
+            "range": "83.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 363.5,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 383,
+            "range": "4.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 391.25,
+            "range": "7.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 18842.38,
+            "range": "111.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 24.8,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 841.13,
+            "range": "10.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 58.88,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56,
+            "range": "1.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 44.75,
+            "range": "3.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.63,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 127.5,
+            "range": "5.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 72.13,
+            "range": "3.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 47.33,
+            "range": "0.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 36.79,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 624,
+            "range": "10.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 704.63,
+            "range": "39.57",
             "unit": "ms"
           }
         ]
