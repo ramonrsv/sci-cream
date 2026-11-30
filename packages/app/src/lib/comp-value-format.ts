@@ -206,7 +206,7 @@ export function applyQtyToggleAndFormat(
 }
 
 /**
- * Computes the `main − reference` delta between two recipes' values for one property.
+ * Computes the `main - reference` delta between two recipes' values for one property.
  *
  * Both values are first converted through {@link applyQtyToggle}, so the delta is expressed in the
  * active display units (g, %, or the raw value for non-quantity properties).

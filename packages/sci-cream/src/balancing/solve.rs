@@ -119,7 +119,7 @@ pub(crate) type SolverFn = fn(
 /// `evaporation` is the fraction `E/T` of the *pre-evaporation* mix lost to preparation (gram-free,
 /// like the rest of this API); `None`/`0.0` is the ordinary solve. Targets keep their natural
 /// *post-evaporation* meaning for every key (including `Water` and the water-denominated ratios):
-/// it is injected as a synthetic locked pure-water line at fraction `−e/(1−e)`, added after lock
+/// it is injected as a synthetic locked pure-water line at fraction `-e/(1-e)`, added after lock
 /// validation and stripped from the result, which is in fractions of the post-evaporation mix.
 ///
 /// The chosen solver is currently always [`balance_compositions_nnls`] (non-negative): negative
@@ -163,7 +163,7 @@ pub fn balance_compositions(
     }
 
     // Model evaporation as a synthetic locked pure-water line contributing the negative fraction
-    // `−e/(1−e)` of the post-evap mix. Injected after user-lock validation (which rejects negative
+    // `-e/(1-e)` of the post-evap mix. Injected after user-lock validation (which rejects negative
     // fractions), it lets the solver keep post-evap target semantics for every key uniformly.
     let mut comps = comps.to_vec();
     comps.push((Composition::new(), Some(-evaporation / (1.0 - evaporation))));
@@ -454,7 +454,7 @@ pub(crate) fn constrainable_targets(
 /// The true `D` is solution-dependent, so this picks the best available signal from `targets`:
 ///   1. the denominator key is itself a target → its target value (exact intent);
 ///   2. otherwise, for `Water`, inferred from a complementary `TotalSolids` target
-///      (`Water = 100 − TotalSolids − Alcohol`);
+///      (`Water = 100 - TotalSolids - Alcohol`);
 ///   3. otherwise a typical finished-mix constant ([`TYPICAL_MIX_WATER`] / [`TYPICAL_MIX_FAT`]).
 ///
 /// This is only a seed: [`balance_with_reweighting`] corrects it against the achieved denominator
@@ -491,8 +491,8 @@ pub fn estimate_ratio_denominator(key: BalanceKey, targets: &[(BalanceKey, f64)]
 /// extensive target row's base weight is `1 / max(|target|, RELATIVE_WEIGHT_FLOOR)`, and the
 /// trailing sum row uses the fixed [`SUM_CONSTRAINT_WEIGHT`] so mass balance stays dominant.
 ///
-/// A ratio target's row is homogeneous (`num − (R/100)·den = 0`, RHS 0), and its residual scales
-/// as `(D/100)·(R_achieved − R)` where `D = Σ aᵢ·denᵢ` is the achieved denominator. To make the
+/// A ratio target's row is homogeneous (`num - (R/100)·den = 0`, RHS 0), and its residual scales
+/// as `(D/100)·(R_achieved - R)` where `D = Σ aᵢ·denᵢ` is the achieved denominator. To make the
 /// weighted residual a relative ratio error, its relative weight is therefore
 /// `100 / (max(D̂, RATIO_DENOMINATOR_FLOOR) · max(|R|, RELATIVE_WEIGHT_FLOOR))`, where `D̂` is the
 /// denominator estimate looked up from `ratio_denominators` (keyed by the ratio key; missing keys

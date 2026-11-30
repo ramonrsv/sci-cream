@@ -224,7 +224,7 @@ export function calculateMixTotal(recipe: Recipe): number | undefined {
 }
 
 /**
- * Final mix mass in grams (`mixTotal − evaporation`), or `undefined` for an empty recipe. Use this,
+ * Final mix mass in grams (`mixTotal - evaporation`), or `undefined` for an empty recipe. Use this,
  * not `mixTotal`, as the denominator when converting a mix property's per-100g value to grams.
  */
 export function effectiveMixTotal(recipe: RecipeSummary): number | undefined {

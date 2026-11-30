@@ -259,7 +259,7 @@ pub(crate) fn root_mean_square(values: &[f64]) -> f64 {
 /// substitute one source for the other while dosing each to the same solids contribution."
 ///
 /// `lhs` / `rhs` are per-100g-of-product values; `ts_lhs` / `ts_rhs` are per-100g-of-product
-/// [`CompKey::TotalSolids`]. The output is `|lhs/ts_lhs − rhs/ts_rhs| × 100`, in percentage
+/// [`CompKey::TotalSolids`]. The output is `|lhs/ts_lhs - rhs/ts_rhs| × 100`, in percentage
 /// points of solids composition. For keys that aren't components-of-solids
 /// ([`CompKey::TotalSolids`] itself, [`CompKey::Water`]), pass the raw 100.0 as the TS values so
 /// the function degenerates to a direct percentage-point diff.

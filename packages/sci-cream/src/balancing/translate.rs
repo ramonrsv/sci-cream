@@ -9,10 +9,10 @@
 //! | `ABV`               | `Alcohol`    | [`abv_to_abw`]                                       |
 //! | `FPD` = T           | `AbsPAC`     | [`compute_pac_from_fpd_curve_point`] at `(0, T)`     |
 //! | `ServingTemp` = T   | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(x_s, T)`   |
-//! | `HardnessAt14C` = h | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(h, −14°C)` |
+//! | `HardnessAt14C` = h | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(h, -14°C)` |
 //!
 //! The FPD keys all invert the same forward curve relation, pinned at each key's defining
-//! `(frozen water, fpd)` point — with `x_s` = [`SERVING_TEMP_X_AXIS`] and −14°C =
+//! `(frozen water, fpd)` point — with `x_s` = [`SERVING_TEMP_X_AXIS`] and -14°C =
 //! [`TARGET_SERVING_TEMP_14C`] — under the fixed methods of [`FPD::compute_from_composition`],
 //! whose readings the translations exactly invert. The resulting PAC per 100 g of mix water is
 //! precisely the proxy's ratio value: the total PAC for `AbsPAC` (frozen-water curve), and the

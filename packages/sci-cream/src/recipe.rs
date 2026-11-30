@@ -326,7 +326,7 @@ impl Recipe {
         let evap_fraction = self.evaporation_fraction(total_amount)?;
 
         // User locks are expressed against the pre-evaporation total `T`; the solver works in the
-        // post-evap mix, so scale each resolved pre-evap fraction by `T / (T − E) = 1 / (1 − E/T)`.
+        // post-evap mix, so scale each resolved pre-evap fraction by `T / (T - E) = 1 / (1 - E/T)`.
         // With no evaporation this is `1`, reducing to the plain path.
         let pre_evap_scale = 1.0 / (1.0 - evap_fraction.unwrap_or(0.0));
 
@@ -364,7 +364,7 @@ impl Recipe {
     ///
     /// Useful for preparations that do not evaporate (e.g. sous vide): the returned recipe's lines
     /// are re-balanced to hit the post-evaporation composition of `self` while summing to the final
-    /// mass `T − E`, with [`evaporation`](Self::evaporation) cleared to `0`. The balance is
+    /// mass `T - E`, with [`evaporation`](Self::evaporation) cleared to `0`. The balance is
     /// overdetermined (all native balancing keys are targeted), but non-negative least squares
     /// recovers the exact reformulation when one exists and the best non-negative fit otherwise.
     ///

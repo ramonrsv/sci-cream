@@ -208,7 +208,7 @@ fn round_to_display_format(value: f64) -> f64 {
 
 /// Relative error of an achieved value against its target, in percentage points.
 ///
-/// `|achieved − target| / max(|target|, FLOOR) × 100`, where `FLOOR` is
+/// `|achieved - target| / max(|target|, FLOOR) × 100`, where `FLOOR` is
 /// [`BALANCE_REL_FLOOR`]. The floor keeps a zero target (e.g. a recipe with no cocoa or
 /// stabilizer) from producing a non-finite result.
 pub(crate) fn balance_rel_error_pp(achieved: f64, target: f64) -> f64 {
@@ -1486,7 +1486,7 @@ fn chocolate_reference() -> Vec<(Composition, f64)> {
 
 #[test]
 fn balance_recovers_abs_net_pac_ratio() {
-    // Cocoa carries a non-zero hardness factor, so NetPAC (= TotalPAC − HF) — and hence the
+    // Cocoa carries a non-zero hardness factor, so NetPAC (= TotalPAC - HF) — and hence the
     // AbsNetPAC ratio — is genuinely distinct from AbsPAC for this palette, not an alias of it.
     let comps = comps_from_names(DAIRY_COCOA_ING);
     let target = achieved_value(&chocolate_reference(), RatioKey::AbsNetPAC);
@@ -1590,7 +1590,7 @@ fn estimate_ratio_denominator_uses_denominator_target_exactly() {
 
 #[test]
 fn estimate_ratio_denominator_infers_water_from_total_solids() {
-    // Absent a Water target, Water is inferred as 100 − TotalSolids − Alcohol.
+    // Absent a Water target, Water is inferred as 100 - TotalSolids - Alcohol.
     assert_eq!(
         estimate_ratio_denominator(RatioKey::AbsPAC.into(), &[(CompKey::TotalSolids.into(), 30.0)]),
         Some(70.0)

@@ -226,7 +226,7 @@ describe("PropertiesTable", () => {
         isPropKeyQuantity(DELTA_PROP_KEY),
       ).trim();
 
-    /** Computed `main − reference` delta for `DELTA_PROP_KEY`, absolute or relative. */
+    /** Computed `main - reference` delta for `DELTA_PROP_KEY`, absolute or relative. */
     const expectedDelta = (main: RecipeSummary, ref: RecipeSummary, relative: boolean) =>
       computeDeltaAndFormat(
         getMixProperty(main.mixProperties, DELTA_PROP_KEY),

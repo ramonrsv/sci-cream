@@ -71,7 +71,7 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
  * caller owns recipe/key filtering, toolbar state, and any scroll/size chrome.
  *
  * When `deltaToggle` is not `Off`, the first recipe (`recipes[0]`) is the baseline: every later
- * (reference) recipe gains an adjacent delta column showing `main − ref`, as absolute or relative.
+ * (reference) recipe gains an adjacent delta column showing `main - ref`, as absolute or relative.
  */
 export function PropertiesTable({
   recipes,
@@ -104,7 +104,7 @@ export function PropertiesTable({
     );
   };
 
-  /** Formats a reference cell as a `main − reference` delta for the given property. */
+  /** Formats a reference cell as a `main - reference` delta for the given property. */
   const formatDeltaCell = (propKey: PropKey, recipe: RecipeSummary) => {
     return computeDeltaAndFormat(
       getMixProperty(main.mixProperties, propKey),

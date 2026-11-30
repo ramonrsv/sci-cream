@@ -10,9 +10,9 @@ import { Select, type SelectOption } from "@/app/_elements/selects/select";
 export enum DeltaToggle {
   /// No delta columns are shown, only the main value columns are displayed
   Off = "Off",
-  /// Deltas included, showing `main − ref` as an absolute diff in active display units
+  /// Deltas included, showing `main - ref` as an absolute diff in active display units
   Absolute = "Absolute",
-  /// Deltas included, showing `main − ref` as a relative percent change between the two values
+  /// Deltas included, showing `main - ref` as a relative percent change between the two values
   Relative = "Relative",
 }
 

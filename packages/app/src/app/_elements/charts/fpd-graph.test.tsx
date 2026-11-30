@@ -392,7 +392,7 @@ describe("FpdGraph", () => {
 
       // datasetIndex 2 = the first reference's Hardness line.
       const text = label({ datasetIndex: 2, dataIndex: 75, parsed: { x: 75, y: -12 } });
-      expect(text).not.toContain("(Ideal Serving Temperature)");
+      expect(text).not.toContain("(Ideal Serving Temp)");
     });
   });
 });

@@ -60,7 +60,6 @@ describe("HomeFigure", () => {
     bridge.free();
 
     render(<HomeFigure />);
-    // Raw text: the matcher would collapse the no-break space `formatTemp` puts before the unit
     expect(screen.getByRole("figure").textContent).toContain(formatTemp(servingTemp));
   });
 

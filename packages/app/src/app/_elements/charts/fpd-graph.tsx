@@ -25,6 +25,8 @@ import {
   TOOLTIP_BODY_FONT,
 } from "@/lib/styles/sizes";
 import { prefersReducedMotion } from "@/lib/styles/motion";
+import { formatTemp } from "@/lib/temperature";
+import { verifyDefined } from "@/lib/util";
 
 import {
   Color,
@@ -219,13 +221,14 @@ export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: Reci
             const meta = datasetMeta[context.datasetIndex];
             const lineType = meta?.lineType ?? "";
             const percent = context.parsed.x;
-            const temp = context.parsed.y?.toFixed(1);
+            const temp = context.parsed.y;
+            verifyDefined(temp, "An FPD curve point has a temperature");
             const ideal =
               meta?.isMain && shouldHighlight(lineType, context.dataIndex)
                 ? " (Ideal Serving Temp)"
                 : "";
 
-            return `${lineType}: ${percent}% at ${temp}°C${ideal}`;
+            return `${lineType}: ${percent}% at ${formatTemp(temp)}${ideal}`;
           },
         },
       },

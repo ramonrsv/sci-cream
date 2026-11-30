@@ -280,9 +280,9 @@ pub fn compute_fpd_curve_point(
 ///
 /// The returned PAC is per 100 g of the mix's total water: the
 /// [`ModifiedGoffHartelCorvitto`](FpdCurvesMethod::ModifiedGoffHartelCorvitto) curves read
-/// `pac2fpd(pac_per_water · 100 / (100 − x))` at `x` percent frozen water (the solutes concentrate
+/// `pac2fpd(pac_per_water · 100 / (100 - x))` at `x` percent frozen water (the solutes concentrate
 /// into the unfrozen fraction; see [`compute_fpd_curve_step_modified_goff_hartel_corvitto`]), so
-/// pinning the point solves to `pac_per_water = pac2fpd⁻¹(fpd) · (100 − x) / 100`. Read against
+/// pinning the point solves to `pac_per_water = pac2fpd⁻¹(fpd) · (100 - x) / 100`. Read against
 /// the hardness curve, the result is the mix's PAC net of the hardness factor; against the
 /// frozen-water curve, its total PAC. Each `pac_to_fpd_method` pairs with its own exact inverse
 /// conversion: [`get_pac_from_fpd_interpolation`] or [`get_pac_from_fpd_polynomial`] — matching
@@ -905,7 +905,7 @@ mod tests {
         }
     }
 
-    /// Integer hardness targets round-trip exactly: the curve crosses −14°C at an integer-`x`
+    /// Integer hardness targets round-trip exactly: the curve crosses -14°C at an integer-`x`
     /// node, where `get_x_axis_at_fpd`'s linearization is exact. 99 and 100 read back `NaN` —
     /// past the last sampled segment (float noise at 99, outright at 100).
     #[test]

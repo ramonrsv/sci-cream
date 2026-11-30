@@ -1255,7 +1255,7 @@ describe("RecipeEditor", () => {
       await user.type(screen.getByTestId("recipe-evaporation-grams"), "150");
       await waitFor(() => {
         expect(recipeContext.recipes[0].evaporation).toBe(150);
-        // Yield readout beside the input: 1000 g − 150 g = 850 g
+        // Yield readout beside the input: 1000 g - 150 g = 850 g
         expect(screen.getByTitle(/Yield/)).toHaveTextContent("850");
       });
     });

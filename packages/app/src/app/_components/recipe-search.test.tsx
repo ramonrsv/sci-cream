@@ -320,7 +320,7 @@ describe("RecipeSearch", () => {
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
 
       // Both figures show inline in the table's Total row: the evaporated amount and the
-      // resulting yield (450 − 150 = 300 g).
+      // resulting yield (450 - 150 = 300 g).
       expect(within(detailPanel).getByTitle(/water evaporated/)).toHaveTextContent("150");
       expect(within(detailPanel).getByTitle(/Yield/)).toHaveTextContent("300");
     });
