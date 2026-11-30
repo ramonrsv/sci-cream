@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796079345746,
+  "lastUpdate": 1796079350072,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -792097,6 +792097,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/eb588df67829be22c83dc5eefa0be6874bb904a8"
         },
         "date": 1796078688371,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5",
+          "message": "Add robots.txt and a sitemap, keep drafts unindexed\n\nrobots.ts disallows only /api/, so crawlers can fetch every page and\nread its noindex, and points them at the sitemap. sitemap.ts lists\nevery page meant for search, from the sources the routes prerender\nfrom: the home page, tools, and indexes, each docs page and Reference\nchapter, and each published blog post, dated by its frontmatter.\n\nDraft docs pages and posts are still prerendered, for previewing, but\nare now noindex as well as unlisted. markdownPageMetadata() carries\nthat and the description check, shared by both routes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:39:48-05:00",
+          "tree_id": "ebe69426656dc449bc83f3030f67fab284ae4cb2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5"
+        },
+        "date": 1796079349249,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
