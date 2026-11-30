@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796077558426,
+  "lastUpdate": 1796077597136,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -687272,6 +687272,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.00%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2dea56ccda073cb85ffe00923397f11ac5f3686",
+          "message": "Tidy temperature formatting and minus signs\n\nThe FPD graph's tooltip prints its temperature through formatTemp, so\na point that rounds to zero reads \"0.0°C\", not \"-0.0°C\", and a point\nwith no temperature fails loudly instead of printing \"undefined°C\".\n\nformatTemp writes a hyphen-minus and no space before the unit,\n\"-5.7°C\", as the tables and the crate's docs and labels do. The home\npage's caption uses it too.\n\nComments and docs in the app and the crate use the hyphen for\nsubtraction and negative temperatures, replacing the last U+2212 signs.\n\nAlso fix a vacuous assertion in the tooltip test, which checked for\n\"(Ideal Serving Temperature)\" where the label says \"(Ideal Serving\nTemp)\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:01:48-05:00",
+          "tree_id": "cc959df18c8fb3dfb9fabcf6670c64863d31ea20",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2dea56ccda073cb85ffe00923397f11ac5f3686"
+        },
+        "date": 1796077524322,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66805,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 594936,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 48431,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 509761,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
