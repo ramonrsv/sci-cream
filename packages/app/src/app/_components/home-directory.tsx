@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 import { docsHref, type DocsNavNode } from "@/lib/docs";
-import type { EmbeddedDataSummary } from "@/lib/home";
 import { NAV_ITEMS, type NavItem } from "@/lib/nav";
+import type { EmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 import { NAVBAR_ICON_SIZE } from "@/lib/styles/sizes";
 import { verifyDefined } from "@/lib/util";
 

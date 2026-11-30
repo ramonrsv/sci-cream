@@ -10,6 +10,7 @@ import {
   renderHtml,
   type MarkdownPage,
 } from "./markdown";
+import { getEmbeddedDataSummary } from "./sci-cream/embedded-data";
 
 const existsSyncSpy = vi.spyOn(fs, "existsSync");
 const readdirSyncSpy = vi.spyOn(fs, "readdirSync") as unknown as MockInstance<() => string[]>;
@@ -314,6 +315,58 @@ describe("getMarkdownPage headings", () => {
     // The permalink is in the HTML, but its `#` never reached the text: collection ran first
     expect(page.contentHtml).toContain('<a class="heading-permalink"');
     expect(page.headings?.every((heading) => !heading.text.includes("#"))).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getMarkdownPage: placeholders
+// ---------------------------------------------------------------------------
+
+describe("getMarkdownPage placeholders", () => {
+  const { recipeCount, ingredientCount, nonAliasIngredientCount } = getEmbeddedDataSummary();
+
+  it("fills a docs page's placeholders with counts of the crate's embedded data", async () => {
+    readFileSyncSpy.mockReturnValue(
+      "---\ntitle: T\n---\n{{recipeCount}} recipes, {{ingredientCount}} entries, " +
+        "{{nonAliasIngredientCount}} ingredients.",
+    );
+
+    const page = await getMarkdownPage("docs", "test");
+    expect(page.contentHtml).toContain(
+      `${recipeCount} recipes, ${ingredientCount} entries, ${nonAliasIngredientCount} ingredients.`,
+    );
+  });
+
+  it("fills placeholders in headings before their ids are made", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\n## {{recipeCount}} recipes");
+
+    const page = await getMarkdownPage("docs", "test");
+    const text = `${recipeCount} recipes`;
+    expect(page.headings).toEqual([{ id: `${recipeCount}-recipes`, text, level: 2 }]);
+  });
+
+  // So a page can show the syntax itself
+  it("leaves placeholders in code as written", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nWrite `{{recipeCount}}`.");
+
+    const page = await getMarkdownPage("docs", "test");
+    expect(page.contentHtml).toContain("<code>{{recipeCount}}</code>");
+  });
+
+  it("fails on a docs page naming an unknown placeholder, rather than showing it", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nAbout {{recipeCnt}} recipes.");
+
+    await expect(getMarkdownPage("docs", "test")).rejects.toThrow(
+      "Unknown placeholder {{recipeCnt}}",
+    );
+  });
+
+  // A post records what was true when it was written, so its counts stay as written
+  it("leaves a blog post's text as written", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nAbout {{recipeCount}} recipes.");
+
+    const page = await getMarkdownPage("blog", "test");
+    expect(page.contentHtml).toContain("About {{recipeCount}} recipes.");
   });
 });
 

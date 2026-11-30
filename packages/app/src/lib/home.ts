@@ -1,14 +1,11 @@
 /**
- * What the home page shows from the crate and the repo, gathered on the server: the embedded
- * data's counts and the latest releases.
+ * The latest releases the home page shows, gathered on the server, and where they are published.
  *
  * Server-only: it reads both changelogs from disk. The page is static, so this runs once, at build
  * time.
  */
 
 import path from "path";
-
-import { allRecipeEntries, allSpecEntries, getNonAliasIngredientSpecs } from "@workspace/sci-cream";
 
 import { readLatestRelease, type Release } from "@/lib/changelog";
 
@@ -17,28 +14,6 @@ export const REPO_URL = "https://github.com/ramonrsv/sci-cream";
 
 /** The crate's page on crates.io, where it is published. */
 export const CRATES_IO_URL = "https://crates.io/crates/sci-cream";
-
-/** What the built-in data holds, as the Recipes and Ingredients pages list it. */
-export interface EmbeddedDataSummary {
-  recipeCount: number;
-  /** Authors of the built-in recipes, in alphabetical order. */
-  recipeAuthors: string[];
-  /** Every ingredient entry, aliases included, as the Ingredients page lists them. */
-  ingredientCount: number;
-  /** The ingredients with a definition of their own: every entry but the aliases. */
-  nonAliasIngredientCount: number;
-}
-
-/** Count the embedded recipes and ingredients, and name the recipes' authors. */
-export function getEmbeddedDataSummary(): EmbeddedDataSummary {
-  const authors = new Set(allRecipeEntries.flatMap(({ author }) => (author ? [author] : [])));
-  return {
-    recipeCount: allRecipeEntries.length,
-    recipeAuthors: [...authors].sort((a, b) => a.localeCompare(b)),
-    ingredientCount: allSpecEntries.length,
-    nonAliasIngredientCount: getNonAliasIngredientSpecs().length,
-  };
-}
 
 /** A package's latest release, and where it is published. */
 export interface PackageRelease extends Release {

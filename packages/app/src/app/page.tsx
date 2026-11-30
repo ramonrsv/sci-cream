@@ -3,8 +3,9 @@ import { HomeDirectory } from "@/app/_components/home-directory";
 import { HomeFooter } from "@/app/_components/home-footer";
 import { HomeHero } from "@/app/_components/home-hero";
 import { getDocsNav } from "@/lib/docs-nav";
-import { getEmbeddedDataSummary, getLatestReleases } from "@/lib/home";
+import { getLatestReleases } from "@/lib/home";
 import { getMarkdownSummaries } from "@/lib/markdown";
+import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 
 /** How many of the newest blog posts the home page lists. */
 const LATEST_POST_COUNT = 3;

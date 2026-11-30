@@ -75,7 +75,8 @@ It provides several utilities for the development and study of ice cream recipes
   - Customizable visualization with key selection, absolute or percentage quantities, deltas, etc.
   - Balancing target visualization panels with per-target balancing quality color coding.
   - Freezing-point-depression graphs, including "Frozen Water" and estimated "Hardness".
-- An extensive [ingredients database](/ingredients) with ~250 ingredient definitions, and growing.
+- An extensive, growing [ingredients database](/ingredients) with {{nonAliasIngredientCount}}
+  ingredients, each defined by hand from labels, data sheets, and the literature.
 - A [recipes database](/recipes) with built-in recipes from your favourite sources, and where you
   can save your own:
   - Easily load any recipe into one of several slots in the calculator.

@@ -13,6 +13,10 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import remarkRehype from "remark-rehype";
 import { unified, type PluggableList } from "unified";
 
+import { DOCS_SECTION } from "@/lib/docs";
+import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
+import { verifyDefined } from "@/lib/util";
+
 /** Root of the authored content tree; `docs`/`blog` sections live directly beneath it. */
 export const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -51,7 +55,7 @@ export interface RenderedContent {
 }
 
 /**
- * Minimal structural view of the hast nodes this module inspects.
+ * Minimal structural view of the hast and mdast nodes this module inspects.
  *
  * The `unist`/`hast` types are not direct dependencies, so these fields are declared locally.
  */
@@ -105,6 +109,40 @@ function rehypeCollectHeadings(into: MarkdownHeading[]) {
         into.push({ id, text: contentText(node), level });
       }
     });
+  };
+}
+
+/** A placeholder in a page's prose, `{{name}}`, which {@link remarkPlaceholders} fills in. */
+const PLACEHOLDER = /\{\{(\w+)\}\}/g;
+
+/**
+ * Remark plugin filling each `{{name}}` in the prose with `values[name]`. A name it lacks is an
+ * error, never text left on the page. Code keeps its placeholders, as a code node is not text.
+ */
+function remarkPlaceholders(values: Record<string, string>) {
+  return (tree: ContentNode) => {
+    walkContentTree(tree, (node) => {
+      if (node.type !== "text" || node.value === undefined) return;
+      node.value = node.value.replace(PLACEHOLDER, (_, name: string) => {
+        const value = values[name];
+        verifyDefined(value, `Unknown placeholder {{${name}}}, not one of: ${Object.keys(values)}`);
+        return value;
+      });
+    });
+  };
+}
+
+/**
+ * The values a docs page can name as `{{name}}`: counts of the crate's embedded data, so its prose
+ * keeps up as entries are added. Blog posts take none, as each records what was true when written.
+ */
+function docsPlaceholders(): Record<string, string> {
+  const { recipeCount, ingredientCount, nonAliasIngredientCount } = getEmbeddedDataSummary();
+  const count = (n: number) => n.toLocaleString("en");
+  return {
+    recipeCount: count(recipeCount),
+    ingredientCount: count(ingredientCount),
+    nonAliasIngredientCount: count(nonAliasIngredientCount),
   };
 }
 
@@ -244,12 +282,16 @@ function rehypePagePlugins(headings: MarkdownHeading[]): PluggableList {
   ];
 }
 
-/** Render a markdown body to HTML. */
-async function renderMarkdown(markdown: string): Promise<RenderedContent> {
+/** Render a markdown body to HTML, filling in `placeholders` where given. */
+async function renderMarkdown(
+  markdown: string,
+  placeholders?: Record<string, string>,
+): Promise<RenderedContent> {
   const headings: MarkdownHeading[] = [];
   const processed = await remark()
     .use(remarkGfm)
     .use(remarkAlert)
+    .use(placeholders ? [[remarkPlaceholders, placeholders]] : [])
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypePagePlugins(headings))
@@ -271,8 +313,14 @@ export async function renderHtml(html: string): Promise<RenderedContent> {
   return { contentHtml: String(processor.stringify(tree)), headings };
 }
 
-/** Read a single markdown file, convert to HTML, and return the result. */
+/**
+ * Read a single markdown file, convert to HTML, and return the result.
+ *
+ * A docs page's `{{name}}` placeholders are filled in; see {@link docsPlaceholders}.
+ */
 export async function getMarkdownPage(section: string, slug: string): Promise<MarkdownPage> {
   const { data, content } = matter(readFileFromContentRoot(section, `${slug}.md`));
-  return { slug, frontmatter: data as Frontmatter, ...(await renderMarkdown(content)) };
+  const placeholders = section === DOCS_SECTION ? docsPlaceholders() : undefined;
+  const rendered = await renderMarkdown(content, placeholders);
+  return { slug, frontmatter: data as Frontmatter, ...rendered };
 }
