@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796082600317,
+  "lastUpdate": 1796082605280,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -793488,6 +793488,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6611c70578ce98b2fa35e519677080df776d0984"
         },
         "date": 1796082309842,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8b6488e7f548490371d1c2bc8356048747ba9c3c",
+          "message": "Define route metadata in server pages, not layouts\n\nThe calculator, recipes, ingredients, sign-in, and sign-up pages were\nclient components, which can't export metadata, so each had a\npass-through layout.tsx to carry it. A layout's metadata applies to\nevery route nested under it, though, canonical URL included.\n\nEach page body moves to _components/ as a client view or form\n(CalculatorView, RecipesView, IngredientsView, SignInForm,\nSignUpForm), with its test, and page.tsx becomes a server component\nexporting the metadata and rendering it, as make-recipe and share\nalready did. The sign-in page keeps the Suspense boundary its form's\nsearch params need.\n\nCLAUDE.md states the convention: metadata lives in page.tsx, and a\nlayout.tsx is for shared UI. The sign-in styles TODO item is dropped.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T18:30:46-05:00",
+          "tree_id": "e2e15d3908561508f6d81a2fb3f001be932337b7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8b6488e7f548490371d1c2bc8356048747ba9c3c"
+        },
+        "date": 1796082604203,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
