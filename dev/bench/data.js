@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796079098906,
+  "lastUpdate": 1796079256996,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -810514,6 +810514,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/eb588df67829be22c83dc5eefa0be6874bb904a8"
         },
         "date": 1796078583573,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 704.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2411.23,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5",
+          "message": "Add robots.txt and a sitemap, keep drafts unindexed\n\nrobots.ts disallows only /api/, so crawlers can fetch every page and\nread its noindex, and points them at the sitemap. sitemap.ts lists\nevery page meant for search, from the sources the routes prerender\nfrom: the home page, tools, and indexes, each docs page and Reference\nchapter, and each published blog post, dated by its frontmatter.\n\nDraft docs pages and posts are still prerendered, for previewing, but\nare now noindex as well as unlisted. markdownPageMetadata() carries\nthat and the description check, shared by both routes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:39:48-05:00",
+          "tree_id": "ebe69426656dc449bc83f3030f67fab284ae4cb2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/49ae317b8aeb6ddab8b8dc9f5aad0a392addedf5"
+        },
+        "date": 1796079195920,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
