@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796076892412,
+  "lastUpdate": 1796076950141,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -741033,6 +741033,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1060.43,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.3,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb",
+          "message": "Fill live data counts into docs pages\n\nThe Overview said ~250 ingredient definitions while the crate embeds\n387. Docs pages can now name a count as {{name}}: a remark plugin in\nlib/markdown.ts fills in {{ingredientCount}},\n{{nonAliasIngredientCount}}, and {{recipeCount}} from the crate's\nembedded data when the page is built. An unknown name fails the\nbuild rather than showing on the page; code keeps its placeholders\nas written. Blog posts are left as written, since each records what\nwas true when it was posted.\n\ngetEmbeddedDataSummary moves from lib/home.ts to\nlib/sci-cream/embedded-data.ts, shared by the home page and the\ndocs, with its tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:36:11-05:00",
+          "tree_id": "0b749c5a46578005c8d0d28ad2a171c692242e85",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb"
+        },
+        "date": 1796076868670,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 793.84,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 961.42,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.3,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.87,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.09,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.67,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 722.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.49,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1060.4,
             "unit": "KB"
           },
           {
