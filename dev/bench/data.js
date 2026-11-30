@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796079256996,
+  "lastUpdate": 1796079325759,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -640795,6 +640795,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 704.63,
             "range": "39.57",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "eb588df67829be22c83dc5eefa0be6874bb904a8",
+          "message": "Give every page a canonical URL and own metadata\n\nGroundwork for search and link previews:\n\n- lib/site.ts holds the production origin, set as metadataBase, and\n  the site's name, title, and description.\n- pageMetadata() gives a page its title and description, a canonical\n  URL, and Open Graph tags repeating both, as a page's openGraph\n  replaces its parent's. Every page with metadata uses it; /share is\n  also noindex, as crawlers only see its empty viewer.\n- The description is required, as an inherited one would duplicate\n  the site's: by type where it's written in code, as for the blog\n  index's new one, and by a build-failing check where it comes from a\n  docs page's or blog post's frontmatter. The Reference's chapters\n  keep the string type their manifest gives them.\n- The client-only calculator, recipes, and ingredients pages get a\n  layout.tsx for metadata of their own, so they stop sharing the home\n  page's title. Recipes and ingredients count the embedded data.\n- Sign-in and sign-up get one too, noindex.\n\nThe root layout sets no canonical URL, which every page would\ninherit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:29:59-05:00",
+          "tree_id": "6312e228a3bdf18c972c6f12d4e7085f84f01b1a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/eb588df67829be22c83dc5eefa0be6874bb904a8"
+        },
+        "date": 1796079243630,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 42.13,
+            "range": "3.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.88,
+            "range": "3.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 50.13,
+            "range": "3.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2014.13,
+            "range": "19.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 301.88,
+            "range": "5.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 314.63,
+            "range": "2.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 333.5,
+            "range": "9.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15845.5,
+            "range": "162.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 14.5,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 794.63,
+            "range": "41.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.25,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.88,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 113.88,
+            "range": "4.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 59.5,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 41.33,
+            "range": "1.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.91,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 522.75,
+            "range": "27.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 576,
+            "range": "17.61",
             "unit": "ms"
           }
         ]
