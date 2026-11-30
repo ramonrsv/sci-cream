@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796076954337,
+  "lastUpdate": 1796076977928,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -686413,6 +686413,58 @@ window.BENCHMARK_DATA = {
             "range": "±2.45%",
             "unit": "ops/sec",
             "extra": "85 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb",
+          "message": "Fill live data counts into docs pages\n\nThe Overview said ~250 ingredient definitions while the crate embeds\n387. Docs pages can now name a count as {{name}}: a remark plugin in\nlib/markdown.ts fills in {{ingredientCount}},\n{{nonAliasIngredientCount}}, and {{recipeCount}} from the crate's\nembedded data when the page is built. An unknown name fails the\nbuild rather than showing on the page; code keeps its placeholders\nas written. Blog posts are left as written, since each records what\nwas true when it was posted.\n\ngetEmbeddedDataSummary moves from lib/home.ts to\nlib/sci-cream/embedded-data.ts, shared by the home page and the\ndocs, with its tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T15:36:11-05:00",
+          "tree_id": "0b749c5a46578005c8d0d28ad2a171c692242e85",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/20da221f5544b7e6f8ce862cbd0c0227c1a1bbdb"
+        },
+        "date": 1796076895527,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 72308,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 571730,
+            "range": "±0.38%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51534,
+            "range": "±1.09%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 415348,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
