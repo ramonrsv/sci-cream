@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796078336104,
+  "lastUpdate": 1796078666533,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -688131,6 +688131,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.88%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "eb588df67829be22c83dc5eefa0be6874bb904a8",
+          "message": "Give every page a canonical URL and own metadata\n\nGroundwork for search and link previews:\n\n- lib/site.ts holds the production origin, set as metadataBase, and\n  the site's name, title, and description.\n- pageMetadata() gives a page its title and description, a canonical\n  URL, and Open Graph tags repeating both, as a page's openGraph\n  replaces its parent's. Every page with metadata uses it; /share is\n  also noindex, as crawlers only see its empty viewer.\n- The description is required, as an inherited one would duplicate\n  the site's: by type where it's written in code, as for the blog\n  index's new one, and by a build-failing check where it comes from a\n  docs page's or blog post's frontmatter. The Reference's chapters\n  keep the string type their manifest gives them.\n- The client-only calculator, recipes, and ingredients pages get a\n  layout.tsx for metadata of their own, so they stop sharing the home\n  page's title. Recipes and ingredients count the embedded data.\n- Sign-in and sign-up get one too, noindex.\n\nThe root layout sets no canonical URL, which every page would\ninherit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T17:29:59-05:00",
+          "tree_id": "6312e228a3bdf18c972c6f12d4e7085f84f01b1a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/eb588df67829be22c83dc5eefa0be6874bb904a8"
+        },
+        "date": 1796078586673,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 71983,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 542495,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52187,
+            "range": "±1.08%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 403096,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
