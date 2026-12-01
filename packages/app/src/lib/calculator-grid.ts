@@ -1,4 +1,4 @@
-import type { LayoutItem, ResizeHandleAxis, ResponsiveLayouts } from "react-grid-layout";
+import type { Layout, LayoutItem, ResizeHandleAxis, ResponsiveLayouts } from "react-grid-layout";
 
 import { REACT_GRID_COMPONENT_HEIGHT } from "@/lib/styles/sizes";
 
@@ -12,13 +12,24 @@ export const GRID_BREAKPOINTS = { xl: 2080, lg: 1600, md: 1120, sm: 720, xs: 0 }
 /** Number of grid columns at each breakpoint */
 export const GRID_COLS = { xl: 32, lg: 24, md: 16, sm: 12, xs: 8 };
 
+/** The key of each of the calculator's panels, in the grid and in its layouts */
+export type GridPanelId =
+  | "recipe"
+  | "watchers"
+  | "props-chart"
+  | "properties"
+  | "fpd-graph"
+  | "composition";
+
 /** Default layout of the calculator's panels at each breakpoint */
 export const DEFAULT_GRID_LAYOUTS: ResponsiveLayouts = makeDefaultLayouts();
 
 /** Build {@link DEFAULT_GRID_LAYOUTS} from a base item per panel and per-breakpoint overrides */
 function makeDefaultLayouts(): ResponsiveLayouts {
   const h = REACT_GRID_COMPONENT_HEIGHT;
-  const fullW = (bp: keyof typeof GRID_COLS) => GRID_COLS[bp];
+
+  /** Full-width `w`, resolved to each breakpoint's column count before returning */
+  const FW = Infinity;
 
   const horizVert = ["e", "w", "s"] as ResizeHandleAxis[];
 
@@ -31,10 +42,10 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     "properties":  { i: "properties",  h, resizeHandles: horizVert, minW: 4 },
     "fpd-graph":   { i: "fpd-graph",   h, resizeHandles: horizVert },
     "composition": { i: "composition", h, resizeHandles: horizVert, minW: 5 },
-  };
+  } satisfies Record<GridPanelId, Partial<LayoutItem>>;
 
   /** Merge override properties into a base layout item, producing a fully-typed `LayoutItem` */
-  const update = (i: keyof typeof base, updates: Partial<LayoutItem>): LayoutItem => {
+  const update = (i: GridPanelId, updates: Partial<LayoutItem>): LayoutItem => {
     return { ...base[i], ...updates } as LayoutItem;
   };
 
@@ -65,7 +76,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("props-chart", { x:  6, y:     7, w:  10, h: 7 }),
     update("properties",  { x:  0, y:     h, w:   6 }),
     update("fpd-graph",   { x:  6, y:    14, w:  10, h: 8 }),
-    update("composition", { x:  0, y: h * 2, w:  fullW("md") }),
+    update("composition", { x:  0, y: h * 2, w:  FW }),
   ];
 
   // prettier-ignore
@@ -80,13 +91,52 @@ function makeDefaultLayouts(): ResponsiveLayouts {
 
   // prettier-ignore
   const xsLayout: LayoutItem[] = [
-    update("recipe",      { x:  0, y:     0, w:  fullW("xs") }),
-    update("watchers",    { x:  0, y:     h, w:  fullW("xs") }),
-    update("props-chart", { x:  0, y: h * 2, w:  fullW("xs") }),
-    update("properties",  { x:  0, y: h * 3, w:  fullW("xs") }),
-    update("fpd-graph",   { x:  0, y: h * 4, w:  fullW("xs"), h: h - 1 }),
-    update("composition", { x:  0, y: h * 5 - 1, w: fullW("xs") }),
+    update("recipe",      { x:  0, y:     0, w:  FW }),
+    update("watchers",    { x:  0, y:     h, w:  FW }),
+    update("props-chart", { x:  0, y: h * 2, w:  FW }),
+    update("properties",  { x:  0, y: h * 3, w:  FW }),
+    update("fpd-graph",   { x:  0, y: h * 4, w:  FW, h: h - 1 }),
+    update("composition", { x:  0, y: h * 5 - 1, w: FW }),
   ];
 
-  return { xl: xlLayout, lg: lgLayout, md: mdLayout, sm: smLayout, xs: xsLayout };
+  /** A layout with each `FW` width resolved to the breakpoint's column count */
+  const resolveFW = (bp: keyof typeof GRID_COLS, layout: LayoutItem[]) =>
+    layout.map((item) => (item.w === FW ? { ...item, w: GRID_COLS[bp] } : item));
+
+  return {
+    xl: resolveFW("xl", xlLayout),
+    lg: resolveFW("lg", lgLayout),
+    md: resolveFW("md", mdLayout),
+    sm: resolveFW("sm", smLayout),
+    xs: resolveFW("xs", xsLayout),
+  };
 }
+
+/**
+ * A breakpoint's layout as the `update(…)` lines {@link makeDefaultLayouts} declares it with,
+ * ordered by row then column, giving `h` only where it differs from the base height, `y` as a
+ * multiple of the base height and a full-width `w` as `FW`.
+ */
+export function formatLayoutItems(layout: Layout, breakpoint: keyof typeof GRID_COLS): string {
+  const keyWidth = Math.max(...layout.map((item) => item.i.length)) + 3; // `"key",`
+  return [...layout]
+    .sort((a, b) => a.y - b.y || a.x - b.x)
+    .map(({ i, x, y, w, h }) => {
+      const key = `"${i}",`.padEnd(keyWidth);
+      const width = w === GRID_COLS[breakpoint] ? "FW" : w;
+      const pos = `x: ${pad(x, 2)}, y: ${pad(formatY(y), 5)}, w: ${pad(width, 3)}`;
+      const height = h === REACT_GRID_COMPONENT_HEIGHT ? "" : `, h: ${h}`;
+      return `update(${key} { ${pos}${height} }),`;
+    })
+    .join("\n");
+}
+
+/** A `y` as `h` or `h * n` where it is a nonzero multiple of the base height `h` */
+function formatY(y: number): string | number {
+  const n = y / REACT_GRID_COMPONENT_HEIGHT;
+  if (y === 0 || !Number.isInteger(n)) return y;
+  return n === 1 ? "h" : `h * ${n}`;
+}
+
+/** Right-align a value in `width` characters */
+const pad = (value: string | number, width: number) => String(value).padStart(width);

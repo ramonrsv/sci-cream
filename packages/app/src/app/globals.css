@@ -347,6 +347,11 @@ body {
     }
   }
 
+  /* The calculator's `?grid-debug` overlay: item labels and the breakpoint bar. */
+  .grid-debug {
+    @apply rounded bg-black/75 font-mono text-xs text-white;
+  }
+
   /* Self-contained rounded data tile (e.g. a panel surface). */
   .data-card {
     @apply overflow-hidden rounded-lg border;

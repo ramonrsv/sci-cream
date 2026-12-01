@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
   ResponsiveGridLayout,
   ResponsiveLayouts,
+  getBreakpointFromWidth,
   useContainerWidth,
   type Layout,
 } from "react-grid-layout";
@@ -21,13 +22,20 @@ import {
   makeUpdatedRecipeContext,
 } from "@/lib/recipe/recipe";
 import { RecipeEditorPanel } from "@/app/_components/recipe-editor-panel";
+import { GridDebugBar, GridDebugLabel } from "@/app/_elements/grid-debug";
 import type { TargetsMap } from "@/app/_elements/watchers/watchers";
 import { useSeededWasmResources } from "@/lib/resources/wasm";
 import { REACT_GRID_ROW_HEIGHT } from "@/lib/styles/sizes";
-import { DEFAULT_GRID_LAYOUTS, GRID_BREAKPOINTS, GRID_COLS } from "@/lib/calculator-grid";
+import {
+  DEFAULT_GRID_LAYOUTS,
+  GRID_BREAKPOINTS,
+  GRID_COLS,
+  type GridPanelId,
+} from "@/lib/calculator-grid";
 import { loadStoredLayouts, onLayoutReset, saveLayouts } from "@/lib/calculator-layout";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
+import { useGridDebug } from "@/lib/hooks/use-grid-debug";
 import { STATE_VAL, STATE_SET } from "@/lib/util";
 
 /**
@@ -110,8 +118,32 @@ export function CalculatorView() {
     return onLayoutReset(() => setLayouts(DEFAULT_GRID_LAYOUTS));
   }, []);
 
+  // `?grid-debug` overlay, outside production: item geometry and the active breakpoint's layout
+  const gridDebug = useGridDebug();
+  const breakpoint = getBreakpointFromWidth(GRID_BREAKPOINTS, width);
+  const layout = layouts[breakpoint] ?? [];
+
+  /** Each grid panel, in render order */
+  // prettier-ignore
+  const panels: Record<GridPanelId, ReactNode> = {
+    "recipe":      <RecipeEditorPanel {...recipeEditorPanelProps} />,
+    "properties":  <PropertiesPanel recipes={recipes} />,
+    "composition": <CompositionBreakdownPanel recipes={recipes} />,
+    "props-chart": <PropertiesChartPanel {...propertiesChartPanelProps} />,
+    "fpd-graph":   <FpdGraphPanel recipes={recipes} />,
+    "watchers":    <WatchersPanel {...watchersPanelProps} />,
+  };
+
   return (
     <div ref={containerRef} className="page-gutters">
+      {mounted && gridDebug && (
+        <GridDebugBar
+          breakpoint={breakpoint}
+          cols={GRID_COLS[breakpoint]}
+          width={width}
+          layout={layout}
+        />
+      )}
       {mounted && (
         <ResponsiveGridLayout
           breakpoints={GRID_BREAKPOINTS}
@@ -124,12 +156,12 @@ export function CalculatorView() {
           containerPadding={[0, 0]}
           dragConfig={{ handle: ".drag-handle" }}
         >
-          <div key="recipe">{<RecipeEditorPanel {...recipeEditorPanelProps} />}</div>
-          <div key="properties">{<PropertiesPanel recipes={recipes} />}</div>
-          <div key="composition">{<CompositionBreakdownPanel recipes={recipes} />}</div>
-          <div key="props-chart">{<PropertiesChartPanel {...propertiesChartPanelProps} />}</div>
-          <div key="fpd-graph">{<FpdGraphPanel recipes={recipes} />}</div>
-          <div key="watchers">{<WatchersPanel {...watchersPanelProps} />}</div>
+          {(Object.entries(panels) as [GridPanelId, ReactNode][]).map(([i, panel]) => (
+            <div key={i}>
+              {panel}
+              {gridDebug && <GridDebugLabel i={i} layout={layout} />}
+            </div>
+          ))}
         </ResponsiveGridLayout>
       )}
     </div>
