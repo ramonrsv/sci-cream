@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796162613421,
+  "lastUpdate": 1796162617691,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -803412,6 +803412,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b52a7e42508c574d82c5651f5db419b7ccbb3a5d"
         },
         "date": 1796101966235,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "59c2fdb89db779decb2b21a6b4c578d230423335",
+          "message": "Check the user guide's screenshots in CI\n\n`visual_tests` runs `test:guide` after the visual run, so a UI change\nthat leaves a shot stale fails CI.\n\nEvery other job building the app skips LFS, leaving each guide shot a\npointer the build can't size. A `fetch-guide-screenshots` action pulls\n`public/images/guide/` alone before each build: in the shared build\naction, and in `bundle_benchmarks`, which builds without it.\n\nCLAUDE.md lists the two scripts and says how the shots are generated,\nnamed, and kept current.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "4be3f7650fc6b6df6880d60f008a97b687ad7d5d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/59c2fdb89db779decb2b21a6b4c578d230423335"
+        },
+        "date": 1796162616865,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
