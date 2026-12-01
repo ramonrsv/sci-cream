@@ -241,8 +241,14 @@ APA, with Wikipedia's link convention: the title carries the link and the URL is
 
 Edit the source `.md`, never a generated copy. Three render targets: rustdoc via
 `docs/references/index/<N>.md` (`pnpm gen:footnotes`), GitHub, and the app via the `comments` and
-file intros resolved into `data/**/generated/full/*.json` (`pnpm gen:data`). Run `pnpm gen:all`
-after editing; the app's print stylesheet appends each `href`.
+file intros resolved into `data/**/generated/full/*.json` (`pnpm gen:data`), and its own docs and
+blog pages, which cite the bibliography through the package's `./bibliography`. Run
+`pnpm gen:all` after editing; the app's print stylesheet appends each `href`.
+
+A numbered footnote, `[^34]`, is always the bibliography's; a named one, `[^my-batch]`, is local
+to the page or note that defines it (`citeBibliography`, `src/ts/citations.ts`). A number the
+bibliography lacks, a named footnote left undefined, or a page defining a number itself is a hard
+error.
 
 #### Derived constants
 
@@ -330,6 +336,9 @@ and `dist/`. Notable helpers:
 - **`reference.ts`** — the Reference's chapters, a separate vite entry
   (`@workspace/sci-cream/reference`) so their HTML stays out of the main entry's client bundles,
   which link into them through `referenceAnchorUrl` (`reference-anchors.ts`).
+- **`bibliography.ts`** — the bibliography `gen:data` writes, with `citeBibliography`
+  (`citations.ts`), a separate vite entry (`@workspace/sci-cream/bibliography`) like the Reference,
+  for the app's pages to cite by number.
 
 ### Next.js app (`packages/app/src/`)
 
@@ -433,7 +442,8 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   crate's Reference instead, its chapters' HTML rendered by `lib/docs-reference.ts`. Its one entry
   in `content/docs/_nav.json`, `reference`, places it and its chapters in the contents. A post's
   frontmatter `author` is its key in `content/blog/_authors.json`, and `updated` the date of its
-  last substantive revision, which its byline, structured data, and Open Graph tags all show.
+  last substantive revision, which its byline, structured data, and Open Graph tags all show. A
+  page citing `[^N]` gets the crate's bibliography entry appended by `getMarkdownPage`.
 
 #### UI layering pattern
 

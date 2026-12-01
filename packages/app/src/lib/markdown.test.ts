@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, type MockInstance } from "vitest";
 import fs from "fs";
 
+import { bibliography } from "@workspace/sci-cream/bibliography";
+
 import {
   getMarkdownSlugs,
   sortMarkdownPages,
@@ -11,6 +13,7 @@ import {
   type MarkdownPage,
 } from "./markdown";
 import { getEmbeddedDataSummary } from "./sci-cream/embedded-data";
+import { verifyDefined } from "./util";
 
 const existsSyncSpy = vi.spyOn(fs, "existsSync");
 const readdirSyncSpy = vi.spyOn(fs, "readdirSync") as unknown as MockInstance<() => string[]>;
@@ -367,6 +370,39 @@ describe("getMarkdownPage placeholders", () => {
 
     const page = await getMarkdownPage("blog", "test");
     expect(page.contentHtml).toContain("About {{recipeCount}} recipes.");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getMarkdownPage: citations
+// ---------------------------------------------------------------------------
+
+describe("getMarkdownPage citations", () => {
+  it("appends the crate bibliography's entry for a numbered footnote", async () => {
+    const entry = bibliography.get("1");
+    verifyDefined(entry, "The bibliography has no [^1]");
+    const url = /\]\((\S+)\)/.exec(entry)?.[1];
+    verifyDefined(url, "[^1] links no title");
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nSweet[^1].");
+
+    const page = await getMarkdownPage("blog", "test");
+    expect(page.contentHtml).toContain("data-footnotes");
+    expect(page.contentHtml).toContain(`href="${url}"`);
+  });
+
+  it("renders a named footnote as the page defines it", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nSweet[^note].\n\n[^note]: Our own.");
+
+    const page = await getMarkdownPage("docs", "test");
+    expect(page.contentHtml).toContain("Our own.");
+  });
+
+  it("fails on a number the bibliography lacks, rather than showing it as text", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nSweet[^99999].");
+
+    await expect(getMarkdownPage("docs", "test")).rejects.toThrow(
+      "'docs/test' misuses the bibliography: cites [^99999], not in it",
+    );
   });
 });
 

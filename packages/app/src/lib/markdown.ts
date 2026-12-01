@@ -13,6 +13,8 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import remarkRehype from "remark-rehype";
 import { unified, type PluggableList } from "unified";
 
+import { bibliography, citeBibliography } from "@workspace/sci-cream/bibliography";
+
 import { DOCS_SECTION } from "@/lib/docs";
 import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 import { verifyDefined } from "@/lib/util";
@@ -321,11 +323,15 @@ export async function renderHtml(html: string): Promise<RenderedContent> {
 /**
  * Read a single markdown file, convert to HTML, and return the result.
  *
- * A docs page's `{{name}}` placeholders are filled in; see {@link docsPlaceholders}.
+ * A page can cite the crate's bibliography by number: `[^34]` renders as a footnote holding entry
+ * 34 of `docs/references/`, without the page defining it. A named footnote, such as `[^my-note]`,
+ * is ordinary markdown the page defines itself (see `citeBibliography`). A docs page's `{{name}}`
+ * placeholders are filled in; see {@link docsPlaceholders}.
  */
 export async function getMarkdownPage(section: string, slug: string): Promise<MarkdownPage> {
   const { data, content } = matter(readFileFromContentRoot(section, `${slug}.md`));
   const placeholders = section === DOCS_SECTION ? docsPlaceholders() : undefined;
-  const rendered = await renderMarkdown(content, placeholders);
+  const cited = citeBibliography(`${section}/${slug}`, content, bibliography);
+  const rendered = await renderMarkdown(cited, placeholders);
   return { slug, frontmatter: data as Frontmatter, ...rendered };
 }

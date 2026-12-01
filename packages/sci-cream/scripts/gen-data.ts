@@ -23,8 +23,10 @@
  * and once per directory `generated/full/intros.json`, each file's title and resolved intro, by
  * file name, for the files with one — app.
  *
- * Footnote definitions are pulled from `docs/references/{literature,ingredients}.md`; a citation
- * with no matching definition is a hard error.
+ * Footnote definitions are pulled from the bibliography, `docs/references/*.md`, under the rules of
+ * `citeBibliography`; a citation with no matching definition is a hard error. The full pass also
+ * writes the bibliography to `docs/generated/bibliography.json`, which the package's
+ * `./bibliography` entry serves for the app's own pages to cite.
  *
  * Comments and intros also cite crate items the way rustdoc resolves them, e.g.
  * `[POD](crate::docs#pod)`. The app renders them outside rustdoc, where those are dead links, so
@@ -48,6 +50,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { type Bibliography, citeBibliography } from "../src/ts/citations";
+import { readBibliography } from "./lib/bibliography";
 import { entryLabel, parseDataSource } from "./lib/data-entries";
 import { DATA_PAGES, comparable, pairDocLinks, readDataPageLinks } from "./lib/doc-links";
 import { findRawHtml, joinCodeGroups } from "./lib/raw-html";
@@ -56,42 +60,7 @@ import type { RenderedLink } from "./lib/rustdoc-html";
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..");
 const SOURCE_DIRS = ["ingredients", "recipes"] as const;
-const REFERENCE_FILES = [
-  "docs/references/literature.md",
-  "docs/references/ingredients.md",
-] as const;
-
-/** Build `{ number -> definition text }` from the ref. bibliographies. Wrapped defs are joined. */
-function loadFootnoteDefs(): Map<string, string> {
-  const defs = new Map<string, string>();
-  for (const rel of REFERENCE_FILES) {
-    const content = fs.readFileSync(path.join(PKG_ROOT, rel), "utf8");
-    for (const block of content.split(/\n\s*\n/)) {
-      const match = block.match(/^\[\^(\d+)\]:\s*([\s\S]+)$/);
-      if (!match) continue;
-      const [, num, body] = match;
-      if (defs.has(num)) throw new Error(`Duplicate footnote definition [^${num}] in ${rel}`);
-      defs.set(num, body.replace(/\s*\n\s*/g, " ").trim());
-    }
-  }
-  return defs;
-}
-
-/** Append the definitions of every `[^N]` a comment cites, so the string is self-contained. */
-function resolveFootnotes(label: string, comment: string, defs: Map<string, string>): string {
-  const cited = [...new Set([...comment.matchAll(/\[\^(\d+)\]/g)].map((m) => m[1]))].sort(
-    (a, b) => Number(a) - Number(b),
-  );
-  if (cited.length === 0) return comment;
-  const missing = cited.filter((n) => !defs.has(n));
-  if (missing.length > 0) {
-    throw new Error(
-      `'${label}' cites undefined footnote(s): ${missing.map((n) => `[^${n}]`).join(", ")}`,
-    );
-  }
-  const block = cited.map((n) => `[^${n}]: ${defs.get(n)}`).join("\n");
-  return `${comment.trimEnd()}\n\n${block}`;
-}
+const BIBLIOGRAPHY_JSON = path.join(PKG_ROOT, "docs", "generated", "bibliography.json");
 
 /** Which variants to emit: `full` (with comments) for the app, `min` (comment-free) for binary. */
 type Kind = "full" | "min";
@@ -107,7 +76,7 @@ interface NotesResolver {
 /** The {@link NotesResolver} of `dir`, pairing links against the page it renders on. */
 function makeNotesResolver(
   dir: (typeof SOURCE_DIRS)[number],
-  defs: Map<string, string>,
+  bibliography: Bibliography,
   reference: Reference,
 ) {
   const page = DATA_PAGES[dir];
@@ -119,7 +88,7 @@ function makeNotesResolver(
     /** Links first, so the pairing sees prose and never the appended bibliography. */
     const paired = pairDocLinks(label, markdown, links);
     /** Then the `<code>` groups, which join around the URLs the pairing wrote. */
-    const resolved = resolveFootnotes(label, joinCodeGroups(label, paired), defs);
+    const resolved = citeBibliography(label, joinCodeGroups(label, paired), bibliography);
     const html = findRawHtml(resolved);
     if (html.length > 0) {
       const found = html.join(", ");
@@ -138,12 +107,17 @@ function makeNotesResolver(
 /** Compute the requested generated files' paths and content without touching disk. */
 function generate(kinds: ReadonlySet<Kind>): Map<string, string> {
   /** The `full` inputs, loaded once — and only for `full`, since `min` precedes the docs build. */
-  const defs = kinds.has("full") ? loadFootnoteDefs() : undefined;
+  const bibliography = kinds.has("full") ? readBibliography() : undefined;
   const reference = kinds.has("full") ? readReference() : undefined;
   const outputs = new Map<string, string>();
 
+  if (bibliography !== undefined) {
+    const json = JSON.stringify(Object.fromEntries(bibliography), null, 2);
+    outputs.set(BIBLIOGRAPHY_JSON, `${json}\n`);
+  }
   for (const dir of SOURCE_DIRS) {
-    const resolver = defs && reference ? makeNotesResolver(dir, defs, reference) : undefined;
+    const resolver =
+      bibliography && reference ? makeNotesResolver(dir, bibliography, reference) : undefined;
     const base = path.join(PKG_ROOT, "data", dir);
     const sources = fs
       .readdirSync(base)

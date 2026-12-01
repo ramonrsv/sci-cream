@@ -17,6 +17,10 @@
     "./reference": {
       "types": "./dist/reference.d.ts",
       "import": "./dist/reference.js"
+    },
+    "./bibliography": {
+      "types": "./dist/bibliography.d.ts",
+      "import": "./dist/bibliography.js"
     }
   },
   "files": [

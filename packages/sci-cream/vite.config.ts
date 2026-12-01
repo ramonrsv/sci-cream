@@ -11,6 +11,8 @@ export default defineConfig({
         index: path.resolve(import.meta.dirname, "src/ts/index.ts"),
         // Apart from the main entry, so the chapters' HTML stays out of client bundles
         reference: path.resolve(import.meta.dirname, "src/ts/reference.ts"),
+        // Likewise for the bibliography's definitions
+        bibliography: path.resolve(import.meta.dirname, "src/ts/bibliography.ts"),
       },
       name: "MyLibrary",
       fileName: (_format, entryName) => `${entryName}.js`,
