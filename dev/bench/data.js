@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796099887709,
+  "lastUpdate": 1796099903886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -694144,6 +694144,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.21%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "21e9a2cfeb25af3a3c265abc6869b112ab0b227c",
+          "message": "Describe docs and pages for search results\n\nThe meta descriptions of the docs pages, the docs index, the Science\nReference index, and /make-recipe now say what each page offers to\nsomeone reading a search result: what the reader can do there, or\nwhat the page covers, named.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:21:12-05:00",
+          "tree_id": "e1902342a504aed023956725a8f55a54fcda5404",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/21e9a2cfeb25af3a3c265abc6869b112ab0b227c"
+        },
+        "date": 1796099795672,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 47089,
+            "range": "±1.40%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 426241,
+            "range": "±1.16%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32221,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 324071,
+            "range": "±2.45%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
           }
         ]
       }
