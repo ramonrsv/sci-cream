@@ -522,6 +522,13 @@ body {
     @apply min-w-0 flex-1 pb-2 sm:pb-10 md:pt-10;
   }
 
+  /* A user guide screenshot. Its edges are captured page background, the same color as the page
+     around it, so a ring marks where the picture ends: a ring, not a border, which would take space
+     inside the image's `width`, shrinking the picture by a pixel each side and blurring it. */
+  .guide-shot {
+    @apply ring-brd rounded-md ring-1;
+  }
+
   /* `md:self-start` is load-bearing: stretched to the row, sticky has no travel. Padding rides
      inside the box, so scrolling never shifts it; compact below `md` to fit `--doc-bar-clearance`.
      `md:w-44` clears the widest entry, 147px across every route. */

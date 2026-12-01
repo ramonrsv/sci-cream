@@ -14,6 +14,7 @@ export default defineConfig({
       ...configDefaults.exclude,
       "**/__tests__/e2e/**",
       "**/__tests__/visual/**",
+      "**/__tests__/guide/**",
       "**/__benches__/e2e/**",
       "dist/**",
       "docs/**",

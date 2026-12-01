@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 import "dotenv/config";
 
+import { GUIDE_SCREENSHOT_SCALE, GUIDE_SCREENSHOTS_SRC } from "./src/lib/guide-screenshots";
+
 const PORT = process.env.PORT || "3000";
 
 // See https://playwright.dev/docs/test-configuration.
@@ -54,6 +56,25 @@ export default defineConfig({
       testDir: "./src/__tests__/visual",
       use: { ...devices["Desktop Chrome"], contextOptions: { reducedMotion: "reduce" } },
       expect: { toHaveScreenshot: { threshold: 0.1 } },
+    },
+
+    /* The user guide's screenshots, written into `public/`, where the docs pages serve them from,
+       rather than beside the spec. Otherwise set up as `visual`, but at a high-DPI scale, which
+       each capture keeps with `scale: "device"`; see `src/__tests__/guide/shot.ts`. */
+    {
+      name: "guide",
+      testDir: "./src/__tests__/guide",
+      use: {
+        ...devices["Desktop Chrome"],
+        deviceScaleFactor: GUIDE_SCREENSHOT_SCALE,
+        contextOptions: { reducedMotion: "reduce" },
+      },
+      expect: {
+        toHaveScreenshot: {
+          threshold: 0.1,
+          pathTemplate: `public${GUIDE_SCREENSHOTS_SRC}{arg}{ext}`,
+        },
+      },
     },
   ],
 

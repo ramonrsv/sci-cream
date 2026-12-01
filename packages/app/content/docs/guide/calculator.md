@@ -1,0 +1,24 @@
+---
+title: "Calculator"
+description: "Developing a recipe in the calculator: the recipe editor, and the panels that
+analyze its mix."
+---
+
+# Calculator
+
+The [calculator](/calculator) is where a recipe is developed. Its panels each show one side of the
+mix as the recipe changes, and can be dragged and resized into the layout that suits the work.
+
+## Recipe editor
+
+![The recipe editor, with a recipe loaded and its parts lettered A to E](/images/guide/calculator/recipe-editor.png)
+
+- **A**: the recipe being edited. **Recipe** is the one under development; **Ref A** and **Ref B**
+  hold references to compare it against, which the other panels show beside it.
+- **B**: evaporation, the grams of water evaporated during preparation, as when a base is cooked
+  down.
+- **C**: the recipe's actions: reformulate it to need no evaporation, copy it to the clipboard,
+  paste one from it, share it, and clear it.
+- **D**: the recipe's name, and saving it, over the version loaded or as a new one. Saving needs
+  signing in, and is for the main recipe.
+- **E**: the ingredients, each by name and quantity in grams.

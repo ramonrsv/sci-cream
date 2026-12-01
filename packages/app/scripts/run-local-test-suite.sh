@@ -78,6 +78,7 @@ fi
 # Playwright launches Chromium with `--disable-dev-shm-usage`, putting its shared memory in TMPDIR.
 # On a disk-backed /tmp, tall full-page captures then stall on writeback; /dev/shm is tmpfs.
 execute env TMPDIR=/dev/shm pnpm test:visual
+execute env TMPDIR=/dev/shm pnpm test:guide
 
 execute pnpm doc
 execute pnpm coverage

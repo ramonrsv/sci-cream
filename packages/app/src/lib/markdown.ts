@@ -16,8 +16,16 @@ import { unified, type PluggableList } from "unified";
 import { bibliography, citeBibliography } from "@workspace/sci-cream/bibliography";
 
 import { DOCS_SECTION } from "@/lib/docs";
+import {
+  GUIDE_SCREENSHOT_SCALE,
+  GUIDE_THEMES,
+  guideScreenshotTheme,
+  guideScreenshotVariant,
+  isGuideScreenshotSrc,
+  type GuideTheme,
+} from "@/lib/guide-screenshots";
 import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
-import { verifyDefined } from "@/lib/util";
+import { verify, verifyDefined } from "@/lib/util";
 
 /** Root of the authored content tree; `docs`/`blog` sections live directly beneath it. */
 export const CONTENT_ROOT = path.join(process.cwd(), "content");
@@ -211,6 +219,92 @@ function rehypeInlineSvg() {
   };
 }
 
+/** The eight bytes every PNG opens with. */
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+/**
+ * A PNG's size in pixels, read from its `IHDR` chunk, which the format puts first.
+ *
+ * Anything else throws, such as the text pointer Git LFS leaves in place of an unfetched file.
+ */
+function pngSize(png: Buffer, src: string): { width: number; height: number } {
+  verify(
+    png.subarray(0, 8).equals(PNG_SIGNATURE) && png.toString("latin1", 12, 16) === "IHDR",
+    `Not a PNG, or a Git LFS pointer left unfetched: ${src}`,
+  );
+  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+}
+
+/** A guide shot capture's size; a missing capture throws, rather than render a broken image. */
+function guideScreenshotSize(src: string): { width: number; height: number } {
+  const filePath = resolvePublicPath(src);
+  verify(
+    fs.existsSync(filePath),
+    `Guide screenshot not captured: ${src}; run \`pnpm test:guide:update\``,
+  );
+  return pngSize(fs.readFileSync(filePath), src);
+}
+
+/** Classes showing a capture only under its own theme, which the root's `.dark` class selects. */
+const GUIDE_THEME_CLASSES: Record<GuideTheme, string[]> = {
+  light: ["dark:hidden"],
+  dark: ["hidden", "dark:block"],
+};
+
+/**
+ * The `<img>` pair a guide shot renders as, a capture per theme; `undefined` for other nodes.
+ *
+ * Each shows only under its theme, by the `.dark` class rather than `prefers-color-scheme`, which
+ * follows the OS where the reader may have picked another theme. Lazy loading keeps the hidden one
+ * from downloading. Both are sized in CSS pixels from the files, so the page holds their place.
+ */
+function guideScreenshotPair(node: ContentNode): ContentNode[] | undefined {
+  if (node.tagName !== "img") return undefined;
+  const { src, ...rest } = node.properties ?? {};
+  if (typeof src !== "string" || !isGuideScreenshotSrc(src)) return undefined;
+  verify(
+    guideScreenshotTheme(src) === undefined,
+    `Name the guide shot without its theme, which the page picks: ${src}`,
+  );
+
+  const [size, ...others] = GUIDE_THEMES.map((theme) =>
+    guideScreenshotSize(guideScreenshotVariant(src, theme)),
+  );
+  verify(
+    others.every((other) => other.width === size.width && other.height === size.height),
+    `Guide screenshot's captures differ in size: ${src}`,
+  );
+  verify(
+    size.width % GUIDE_SCREENSHOT_SCALE === 0 && size.height % GUIDE_SCREENSHOT_SCALE === 0,
+    `Guide screenshot isn't whole CSS pixels at its capture scale: ${src}`,
+  );
+
+  return GUIDE_THEMES.map((theme) => ({
+    type: "element",
+    tagName: "img",
+    properties: {
+      src: guideScreenshotVariant(src, theme),
+      ...rest,
+      width: size.width / GUIDE_SCREENSHOT_SCALE,
+      height: size.height / GUIDE_SCREENSHOT_SCALE,
+      loading: "lazy",
+      decoding: "async",
+      className: ["guide-shot", ...GUIDE_THEME_CLASSES[theme]],
+    },
+    children: [],
+  }));
+}
+
+/** Rehype plugin rendering each guide shot an image names as its pair of theme captures. */
+function rehypeGuideScreenshots() {
+  return (tree: ContentNode) => {
+    walkContentTree(tree, (node) => {
+      if (!node.children) return;
+      node.children = node.children.flatMap((child) => guideScreenshotPair(child) ?? [child]);
+    });
+  };
+}
+
 /**
  * Read a file from the content directory as UTF-8 text.
  *
@@ -225,16 +319,21 @@ function readFileFromContentRoot(...segments: string[]): string {
 }
 
 /**
- * Read an SVG named by a root-relative `src`.
+ * The file a root-relative `src` names under `public/`.
  *
  * Authored input, so a path escaping the root is rejected, as in {@link readFileFromContentRoot}.
  */
-function readSvgFromPublicRoot(src: string): string {
+function resolvePublicPath(src: string): string {
   const filePath = path.resolve(PUBLIC_ROOT, `.${src}`);
   if (!filePath.startsWith(PUBLIC_ROOT + path.sep)) {
     throw new Error(`Image path escapes the public root: ${src}`);
   }
-  return fs.readFileSync(filePath, "utf8");
+  return filePath;
+}
+
+/** Read an SVG named by a root-relative `src`. */
+function readSvgFromPublicRoot(src: string): string {
+  return fs.readFileSync(resolvePublicPath(src), "utf8");
 }
 
 /**
@@ -282,6 +381,7 @@ export function getMarkdownSummaries(section: string): MarkdownPage[] {
 function rehypePagePlugins(headings: MarkdownHeading[]): PluggableList {
   return [
     rehypeInlineSvg,
+    rehypeGuideScreenshots,
     rehypeSlug,
     [rehypeCollectHeadings, headings],
     [rehypeAutolinkHeadings, HEADING_PERMALINK],

@@ -5,6 +5,13 @@ import { describe, it, expect } from "vitest";
 
 import { isReferenceLink, resolveReferenceLink } from "@/__tests__/unit/reference";
 import { resolveRustdocLink } from "@/__tests__/unit/rustdoc";
+import {
+  GUIDE_SCREENSHOTS_SRC,
+  GUIDE_THEMES,
+  guideScreenshotTheme,
+  guideScreenshotVariant,
+  isGuideScreenshotSrc,
+} from "@/lib/guide-screenshots";
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
 
 // ---------------------------------------------------------------------------
@@ -82,6 +89,9 @@ function resolveLink(link: string, content: Content): string | undefined {
   // Served from the crate's chapters rather than `content/docs`
   if (isReferenceLink(link)) return resolveReferenceLink(link);
 
+  // A guide shot is named without its theme, and served as its capture in the reader's theme
+  if (isGuideScreenshotSrc(pathname)) return resolveGuideScreenshot(pathname);
+
   // Any link naming a real file under `public/` is an asset, wherever in that tree it sits —
   // `/images/…` and `/icons/…`, but also the marks served from the root, such as `/logo.svg`.
   if (fs.existsSync(path.join(PUBLIC_ROOT, pathname))) return undefined;
@@ -103,21 +113,70 @@ function resolveLink(link: string, content: Content): string | undefined {
   return ids.has(fragment) ? undefined : "no element with that id on the target route";
 }
 
+/**
+ * Why a link to a guide shot is broken, or `undefined` when it isn't.
+ *
+ * A page names a shot as `x.png`, a file that never exists: it is served as `x.light.png` or
+ * `x.dark.png`, so both must. A link to one of those directly is broken, as the page picks it.
+ */
+function resolveGuideScreenshot(src: string): string | undefined {
+  if (guideScreenshotTheme(src) !== undefined) return "names a capture, not the shot";
+  const missing = GUIDE_THEMES.filter(
+    (theme) => !fs.existsSync(path.join(PUBLIC_ROOT, guideScreenshotVariant(src, theme))),
+  );
+  return missing.length === 0 ? undefined : `no ${missing.join(" or ")} capture`;
+}
+
+/** Every link the content authors, in `docs` and `blog` alike, as `[section, slug, link]`. */
+function allInternalLinks(): [string, string, string][] {
+  return (["docs", "blog"] as const).flatMap((section) =>
+    getMarkdownSlugs(section).flatMap((slug) =>
+      internalLinks(section, slug).map((link): [string, string, string] => [section, slug, link]),
+    ),
+  );
+}
+
+/** Every file under the guide's screenshots, as the root-relative `src` it is served at. */
+function guideScreenshotFiles(): string[] {
+  return fs
+    .readdirSync(path.join(PUBLIC_ROOT, GUIDE_SCREENSHOTS_SRC), {
+      recursive: true,
+      encoding: "utf8",
+    })
+    .filter((file) => fs.statSync(path.join(PUBLIC_ROOT, GUIDE_SCREENSHOTS_SRC, file)).isFile())
+    .map((file) => `${GUIDE_SCREENSHOTS_SRC}${file.replaceAll(path.sep, "/")}`);
+}
+
 describe("internal content links", () => {
   it("resolve to a page, asset, or route the app serves", async () => {
     const content = await readContent();
 
-    const broken = (["docs", "blog"] as const).flatMap((section) =>
-      getMarkdownSlugs(section).flatMap((slug) =>
-        internalLinks(section, slug).flatMap((link) => {
-          const problem = resolveLink(link, content);
-          return problem === undefined
-            ? []
-            : [`content/${section}/${slug}.md -> ${link}: ${problem}`];
-        }),
-      ),
-    );
+    const broken = allInternalLinks().flatMap(([section, slug, link]) => {
+      const problem = resolveLink(link, content);
+      return problem === undefined ? [] : [`content/${section}/${slug}.md -> ${link}: ${problem}`];
+    });
 
     expect(broken).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Guide screenshots
+//
+// `test:guide:update` writes a capture per theme for each shot, but never deletes one whose shot
+// is gone. Every file there must be a capture of a shot some page shows, or it is dead weight in
+// Git LFS.
+// ---------------------------------------------------------------------------
+
+describe("guide screenshots", () => {
+  it("are each a theme's capture of a shot some page shows", () => {
+    const shown = new Set(allInternalLinks().map(([, , link]) => link));
+
+    const unused = guideScreenshotFiles().filter((file) => {
+      const theme = guideScreenshotTheme(file);
+      return theme === undefined || !shown.has(`${file.slice(0, -`.${theme}.png`.length)}.png`);
+    });
+
+    expect(unused).toEqual([]);
   });
 });

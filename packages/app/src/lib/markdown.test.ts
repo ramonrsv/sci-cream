@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, type MockInstance } from "vitest";
 import fs from "fs";
+import path from "path";
 
 import { bibliography } from "@workspace/sci-cream/bibliography";
 
@@ -565,6 +566,108 @@ describe("rehypeInlineSvg", () => {
     mockPageWithSvg('<img src="/../../secret.svg" data-inline />');
     await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
       "Image path escapes the public root",
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// rehypeGuideScreenshots
+// ---------------------------------------------------------------------------
+
+/** The head of a PNG `width` by `height`, as far as its `IHDR` size: all the plugin reads. */
+function pngHead(width: number, height: number): Buffer<ArrayBuffer> {
+  const png = Buffer.alloc(24);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png);
+  png.writeUInt32BE(13, 8);
+  png.write("IHDR", 12, "latin1");
+  png.writeUInt32BE(width, 16);
+  png.writeUInt32BE(height, 20);
+  return png;
+}
+
+/** Serve `body` as the page and `captures`, by file name, as the only files under `public/`. */
+function mockPageWithCaptures(body: string, captures: Record<string, Buffer<ArrayBuffer>>) {
+  const capture = (file: unknown) => captures[path.basename(String(file))];
+  existsSyncSpy.mockImplementation((file) => capture(file) !== undefined);
+  readFileSyncSpy.mockImplementation((file) => capture(file) ?? `---\ntitle: T\n---\n\n${body}`);
+}
+
+const SHOT = "![The editor](/images/guide/calculator/editor.png)";
+
+const guidePageHtml = async (body: string, captures: Record<string, Buffer<ArrayBuffer>>) => {
+  mockPageWithCaptures(body, captures);
+  return (await getMarkdownPage("docs", "page")).contentHtml!;
+};
+
+describe("rehypeGuideScreenshots", () => {
+  const both = { "editor.light.png": pngHead(960, 600), "editor.dark.png": pngHead(960, 600) };
+
+  it("renders a shot as its two captures, each shown only under its own theme", async () => {
+    const html = await guidePageHtml(SHOT, both);
+    expect(html).toMatch(
+      /<img[^>]*src="\/images\/guide\/calculator\/editor\.light\.png"[^>]*class="guide-shot dark:hidden"/,
+    );
+    expect(html).toMatch(
+      /<img[^>]*src="\/images\/guide\/calculator\/editor\.dark\.png"[^>]*class="guide-shot hidden dark:block"/,
+    );
+    expect(html).not.toContain('src="/images/guide/calculator/editor.png"');
+  });
+
+  it("sizes both in CSS pixels, at the capture scale", async () => {
+    const html = await guidePageHtml(SHOT, both);
+    expect(html.match(/width="480" height="300"/g)).toHaveLength(2);
+  });
+
+  it("loads both lazily, so the hidden one isn't fetched", async () => {
+    const html = await guidePageHtml(SHOT, both);
+    expect(html.match(/loading="lazy"/g)).toHaveLength(2);
+  });
+
+  it("keeps the alt text on both", async () => {
+    const html = await guidePageHtml(SHOT, both);
+    expect(html.match(/alt="The editor"/g)).toHaveLength(2);
+  });
+
+  it("leaves images outside the guide's screenshots alone", async () => {
+    const html = await guidePageHtml("![x](/images/blog/x.png)", {});
+    expect(html).toContain('<img src="/images/blog/x.png"');
+    expect(html).not.toContain("guide-shot");
+  });
+
+  it("fails on a shot missing a capture, rather than showing a broken image", async () => {
+    mockPageWithCaptures(SHOT, { "editor.light.png": pngHead(960, 600) });
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+      "Guide screenshot not captured: /images/guide/calculator/editor.dark.png",
+    );
+  });
+
+  it("fails on captures of different sizes", async () => {
+    mockPageWithCaptures(SHOT, { ...both, "editor.dark.png": pngHead(960, 602) });
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+      "Guide screenshot's captures differ in size",
+    );
+  });
+
+  it("fails on a capture that isn't whole CSS pixels at the capture scale", async () => {
+    const odd = pngHead(961, 600);
+    mockPageWithCaptures(SHOT, { "editor.light.png": odd, "editor.dark.png": odd });
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+      "Guide screenshot isn't whole CSS pixels at its capture scale",
+    );
+  });
+
+  it("fails on a capture that isn't a PNG, such as an unfetched Git LFS pointer", async () => {
+    const pointer = Buffer.from("version https://git-lfs.github.com/spec/v1\n");
+    mockPageWithCaptures(SHOT, { "editor.light.png": pointer, "editor.dark.png": pointer });
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+      "Not a PNG, or a Git LFS pointer left unfetched",
+    );
+  });
+
+  it("fails on an image naming one capture, as the page picks the theme", async () => {
+    mockPageWithCaptures("![x](/images/guide/calculator/editor.dark.png)", both);
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+      "Name the guide shot without its theme",
     );
   });
 });
