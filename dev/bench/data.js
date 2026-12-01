@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796101229832,
+  "lastUpdate": 1796101345708,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -787537,6 +787537,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.61,
             "range": "0.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e2c20f7e554279dc31894447ad9416d6347fd7f5",
+          "message": "Let docs and blog pages cite the bibliography\n\nA numbered footnote, [^34], in a docs page or blog post now renders\nentry 34 of the crate's bibliography, which getMarkdownPage appends,\nwhile a named footnote stays ordinary markdown the page defines.\ngen-data's notes follow the same rules, from one citeBibliography in\nsrc/ts/citations.ts.\n\ngen-data writes the bibliography for the package's new ./bibliography\nentry, which keeps it out of client bundles, and reads it through\nscripts/lib/bibliography.ts, salvaged from the \"gen-guide\" stash. The\nnotes it generates are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:43:46-05:00",
+          "tree_id": "65157b1c030afb38b41524868ae1c5139ad8e6c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e2c20f7e554279dc31894447ad9416d6347fd7f5"
+        },
+        "date": 1796101241159,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 82.96,
+            "range": "13.70",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.27,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.24,
+            "range": "7.34",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 213.5,
+            "range": "24.73",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 213.5,
+            "range": "24.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.39,
+            "range": "10.20",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.42,
+            "range": "0.86",
             "unit": "ms"
           }
         ]
