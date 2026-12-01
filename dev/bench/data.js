@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796097567857,
+  "lastUpdate": 1796097585173,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -692426,6 +692426,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.60%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "348a7b79b86fe3b3c8c92d6f73da012a82f828e8",
+          "message": "Credit blog posts to their author in a byline\n\nA post's frontmatter names its author by key in\ncontent/blog/_authors.json, which holds each author's name and an\noptional link, and may give the date of its last substantive revision\nas `updated`, set by hand so a typo fix doesn't count. A missing or\nunlisted author fails the build, naming the post.\n\nThe byline above each post credits the author, linked to their page,\nwith the post's dates. Its BlogPosting structured data credits the\nauthor as a Person, the site staying the publisher, and gains a\ndateModified; the sitemap dates a revised post by its revision.\n\nIts Open Graph tags describe it as an article, with its author and\ndates, and its page names its author for any other reader.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T22:42:48-05:00",
+          "tree_id": "265f90eb6ba3a0daf3018c83196b74a5edf38298",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/348a7b79b86fe3b3c8c92d6f73da012a82f828e8"
+        },
+        "date": 1796097510067,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65261,
+            "range": "±0.59%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 574924,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 48671,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 486371,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
