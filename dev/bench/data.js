@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796092189863,
+  "lastUpdate": 1796092262538,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -783413,6 +783413,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.26,
             "range": "0.61",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beccd1c19a2b23763d1accfd7e2f4a07ef508bac",
+          "message": "Add structured data for search engines\n\nlib/structured-data.ts builds the schema.org objects and JsonLd\nrenders them as JSON-LD, escaping < so no string can close the tag:\n\n- WebSite on the home page, which search results take the site name\n  from.\n- WebApplication on /calculator: a free UtilitiesApplication for any\n  browser, described as its metadata describes it.\n- BreadcrumbList on docs pages, the Reference index, and chapters,\n  through the docs contents, which must list each page, as the docs\n  content test already checks. The docs index, a single crumb, has\n  none: Google wants at least two.\n- BlogPosting on posts, credited to the site until posts carry a\n  byline.\n\nabsoluteUrl() in lib/site.ts serves these and the sitemap, and\nDOCS_TITLE moves to lib/docs.ts for the index and the breadcrumbs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T21:09:42-05:00",
+          "tree_id": "2568e8989f34e60ec8c74a5ecd665e79828e84f8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beccd1c19a2b23763d1accfd7e2f4a07ef508bac"
+        },
+        "date": 1796092156967,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 73.91,
+            "range": "9.78",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.16,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.11,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 196.5,
+            "range": "11.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 196.5,
+            "range": "11.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.51,
+            "range": "10.00",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.84,
+            "range": "0.55",
             "unit": "ms"
           }
         ]
