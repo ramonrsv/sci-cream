@@ -9,8 +9,9 @@ the properties of ice cream mixes based on their composition, and an [automatic 
 feature](#automatic-recipe-balancing) that facilitates formulating mixes to meet specific
 compositional targets. It has [support for WebAssembly](#wasm-interoperability), including
 TypeScript bindings and utilities to facilitate JS <-> WASM interoperability, allowing it to be used
-in web applications. Lastly, it includes [documentation and literature references](crate::docs) for
-ice cream science concepts which are useful for understanding this library.
+in web applications. The [Sci-Cream](https://www.sci-cream.ca) ice cream calculator is built on
+`sci-cream`. Lastly, the library includes [documentation and literature references](crate::docs)
+for ice cream science concepts which are useful for understanding this library.
 
 # Usage
 
