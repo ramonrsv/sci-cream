@@ -11,6 +11,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+### Added
+
+- A home page at `/`, in place of the redirect to `/calculator`:
+  - A hero leading into the calculator and the docs, beside a built-in recipe's freezing curves.
+  - A directory of the tools, docs, and newest posts, counting the built-in recipes and ingredients.
+  - A footer linking support, contact, and the source code, with the crate's latest release.
+  - A Home item atop the sidebar, which the header logo links to as well.
+- A Science Reference in the docs, at `/docs/reference`, cutting the crate's docs into chapters:
+  - Each chapter takes comments, and its headings permalinks, as the other docs pages do.
+  - Links to its topics from notes, specs, docs, and posts open it in place, not docs.rs.
+- The crate's API docs at `/rustdoc/`, built with the app to match it, and an API sidebar item:
+  - Links to crate items from notes, specs, docs, and posts go there, not to docs.rs.
+- Search queries and selections kept across in-app navigation, until a reload:
+  - The query of each search: Recipes, Ingredients, and Make's saved batches.
+  - The selected recipe or ingredient, and a recipe's selected version until a newer one is saved.
+  - A restored selection, Make's saved batch included, scrolls into view in its list.
+- An `About <title>` disclosure above a built-in entry's own notes, holding its data file's intro.
+- Metadata for search engines and link previews:
+  - A canonical URL, title, and description of its own on every page, mirrored in Open Graph tags.
+  - A `robots.txt` and a sitemap; drafts, `/share`, and sign-in pages are marked noindex.
+  - A link-preview image shared by every page, and X's large summary card.
+  - Structured data for the site, the calculator as a web app, docs breadcrumbs, and blog posts.
+- A byline on each blog post crediting its author, with the dates it was posted and last revised.
+- Serious Eats' science and recipe articles, and more calculators, in the docs' Other Resources.
+- Citations of the crate's bibliography from docs pages and blog posts, by number, as `[^34]`.
+
+### Changed
+
+- Adopt the crate's standard cocoa terms for its composition keys and chocolate spec fields:
+  - `Cacao Solids` becomes `Cocoa Solids`, and the old non-fat `Cocoa Solids` becomes `Cocoa SNF`.
+  - Saved toolbar settings, watcher targets, and priorities reset once, as their keys changed.
+  - Specs read `cocoa_solids` for `cacao_solids`; saved specs and older share links are upgraded.
+- Reset the recipe slots picked in the editor, breakdown, and Load menus to the main one on reload.
+- Title the site `Sci-Cream | Ice Cream Calculator & Science`, and each page `<page> | Sci-Cream`.
+- List only top-level pages in the docs rail and index, the rail opening the branch being read.
+- Fill the docs' counts of built-in ingredients and recipes from the data, so they stay current.
+- Show citations in notes as linked titles, not bare URLs; printed pages add each external URL.
+
+### Fixed
+
+- Server actions that trusted their caller, exposing other users' data:
+  - Recipe, ingredient, and batch actions taking the user from an email argument, not the session.
+  - User lookup and creation callable from a browser, the lookup returning the password hash.
+- Auto-balance never showing a failed balance's error, on mount or after a target change.
+- Returning to the calculator marking an edited recipe unmodified, and dropping a pending rename.
+- Saving a recipe under a name already in use reporting only "Save failed — try again".
+- Back and Forward re-applying a loaded recipe's `?slot=` over the calculator slot picked since.
+- Long notes with footnotes stretching the page past the viewport, outside the detail panels.
+- Footnote back-links in notes going nowhere, and footnote links missing their screen reader labels.
+
 ## [0.0.8] - 2026-08-25
 
 ### Added
