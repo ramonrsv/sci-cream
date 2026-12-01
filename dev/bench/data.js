@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796163355845,
+  "lastUpdate": 1796163714161,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -823801,6 +823801,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/59c2fdb89db779decb2b21a6b4c578d230423335"
         },
         "date": 1796162507753,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.12,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52",
+          "message": "Set a guide shot's legend beside it\n\nA page wraps a shot and its lettered list in a `guide-figure` div,\nwhich renders as a `<figure>` with the list as its caption. The list\nsits beside the shot where 20rem fits, and below it otherwise. Any\nother content in the wrapper fails the build, as do missing blank\nlines, which leave its markdown unparsed.\n\nThe calculator page's recipe editor is the first, allowing the `div`\nalone past markdownlint's no-inline-html.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "0cd0ffbf0d041b69b1e52f6b53efb304c1037497",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52"
+        },
+        "date": 1796163618768,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
