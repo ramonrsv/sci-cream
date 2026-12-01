@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796165405610,
+  "lastUpdate": 1796165452251,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -825100,6 +825100,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52"
         },
         "date": 1796163618768,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.12,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7ba0e24fbe2d7d7bae606b0b6a0f88f4e9cd552b",
+          "message": "Add a ?grid-debug overlay to the calculator\n\nOutside production builds, `/calculator?grid-debug` labels each panel\nwith its key, position, and size, and shows the active breakpoint, its\ncolumns, and the grid width, with a button copying that breakpoint's\nlayout as the `update(…)` lines `makeDefaultLayouts` declares it with.\n\nThose lines give a `y` that is a multiple of the base height as `h` or\n`h * n`, and a full-width `w` as `FW`, a placeholder the defaults now\nuse in place of `fullW(bp)`, resolved to each breakpoint's columns.\n\nThe panels are a `Record<GridPanelId, ReactNode>` the grid maps over,\nso a panel missing from it, or from the default layout's base items,\nfails to compile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "bb376204f6b9c5e2755c3b07600a0b8d08a4fb62",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7ba0e24fbe2d7d7bae606b0b6a0f88f4e9cd552b"
+        },
+        "date": 1796165326044,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
