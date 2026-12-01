@@ -5,62 +5,62 @@
     {
       "id": "sweeteners",
       "slug": "sweeteners",
-      "description": "Sweetening power (POD) and the families of sweeteners used in ice cream."
+      "description": "Sweeteners in ice cream and their sweetening power (POD) relative to sucrose, leading to the chapters on sugars, polyols, artificial sweeteners, and fibers."
     },
     {
       "id": "sugars",
       "slug": "sweeteners/sugars",
-      "description": "Mono- and disaccharides in ice cream: sweetness, freezing point depression, and ice crystal control."
+      "description": "Sugars in ice cream: how sucrose, dextrose, fructose, lactose, and invert sugar differ in sweetness, freezing point depression, and ice crystal control."
     },
     {
       "id": "polyols",
       "slug": "sweeteners/polyols",
-      "description": "Sugar alcohols as reduced-calorie bulk sweeteners, and how they differ from artificial sweeteners."
+      "description": "Sugar alcohols like erythritol, maltitol, sorbitol, and xylitol in ice cream: reduced-calorie bulk sweeteners, unlike high-intensity artificial ones."
     },
     {
       "id": "artificial-sweeteners",
       "slug": "sweeteners/artificial-sweeteners",
-      "description": "High-intensity non-saccharide sweeteners, which provide sweetness without bulk or functional properties."
+      "description": "High-intensity sweeteners like sucralose, aspartame, and stevia in ice cream: sweetness without the bulk or functional properties of sugar."
     },
     {
       "id": "fibers",
       "slug": "sweeteners/fibers",
-      "description": "Soluble fibers such as inulin and oligofructose as substitutes for sugars and fats."
+      "description": "Soluble fibers like inulin and oligofructose in ice cream, as substitutes for sugars and fats, with health benefits of their own."
     },
     {
       "id": "glucose-syrups-and-powders",
       "slug": "sweeteners/glucose-syrups-and-powders",
-      "description": "Starch hydrolysates, dextrose equivalent, retail corn syrup nomenclature, and their sweetness values."
+      "description": "Glucose syrups and powders in ice cream: starch hydrolysis, dextrose equivalent (DE), retail corn syrup names, and their sweetness values."
     },
     {
       "id": "dairy",
       "slug": "dairy",
-      "description": "Milk fat and milk solids non-fat (MSNF), and the specs that build a dairy ingredient's composition."
+      "description": "Milk fat and milk solids non-fat (MSNF) in ice cream: what each brings to richness, body, and texture, and how a dairy ingredient's full composition is built."
     },
     {
       "id": "milk-proteins",
       "slug": "dairy/milk-proteins",
-      "description": "Casein and whey proteins, and why dairy protein values are crude protein, non-protein nitrogen included."
+      "description": "Casein and whey: how milk proteins emulsify fat, stabilize air cells, and build body in ice cream, and why dairy protein values are crude rather than true protein."
     },
     {
       "id": "freezing-point-depression",
       "slug": "freezing-point-depression",
-      "description": "PAC, AFP, FPDF and SE, absolute PAC, and the freezing point depression curve."
+      "description": "How sugars and salts lower ice cream's freezing point: PAC, AFP, FPDF and SE, absolute PAC, the freezing curve, and Corvitto's hardness factor."
     },
     {
       "id": "stabilizers",
       "slug": "stabilizers",
-      "description": "Hydrocolloids that control ice crystal growth, mix viscosity, and melting resistance."
+      "description": "Stabilizers in ice cream: hydrocolloids like locust bean gum, guar, carrageenan, and gelatin that control ice crystal formation, mix viscosity, and melting."
     },
     {
       "id": "emulsifiers",
       "slug": "emulsifiers",
-      "description": "Surface-active ingredients that destabilize the fat emulsion to build ice cream structure."
+      "description": "Emulsifiers in ice cream, from egg yolk lecithin to mono- and diglycerides, which displace milk proteins so fat partially coalesces, for smaller air cells and slower melting."
     },
     {
       "id": "cocoa",
       "slug": "cocoa",
-      "description": "Cocoa solids, cocoa butter, and cocoa solids non-fat in chocolate and cocoa powder, and Dutch processing."
+      "description": "Cocoa in chocolate ice cream: cocoa solids, cocoa butter, and cocoa solids non-fat in chocolate and cocoa powder, and what Dutch processing changes."
     }
   ]
 }
