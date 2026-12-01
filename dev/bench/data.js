@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796166382968,
+  "lastUpdate": 1796166511227,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -794438,6 +794438,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.56,
             "range": "0.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "58944d822af0160ad4fb66aff77c875992991324",
+          "message": "Style footnotes as an aside\n\nFootnotes took typography's body styles: full-size text, wide\nparagraph margins, bold linked titles, and underlined back-links, so a\nlong run of them read as a row of underscores. The list now sits under\na rule, smaller and muted, its entries tight. Citations and back-links\nunderline only on hover, numbered back-links stay on the baseline so a\nwrapped run keeps the list's spacing, and wherever a jump lands is\nhighlighted. Print hides the back-links.\n\nThe rules cover rustdoc's footnotes in the Reference and GFM's in docs\npages and notes, unlayered so they beat typography's styles.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:23:51-05:00",
+          "tree_id": "272e91cb2605de9d3a32ea8864156016cd0ba146",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/58944d822af0160ad4fb66aff77c875992991324"
+        },
+        "date": 1796166404104,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.2,
+            "range": "15.06",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.82,
+            "range": "6.66",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.76,
+            "range": "6.64",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 206.5,
+            "range": "24.81",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 206.5,
+            "range": "24.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.05,
+            "range": "12.40",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.97,
+            "range": "0.62",
             "unit": "ms"
           }
         ]
