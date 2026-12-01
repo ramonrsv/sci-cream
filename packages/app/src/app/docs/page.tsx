@@ -8,7 +8,9 @@ import { DocsIndex } from "@/app/_components/docs-index";
 /** Static, the landing page having no markdown file of its own to take frontmatter from. */
 export const metadata: Metadata = pageMetadata({
   title: DOCS_TITLE,
-  description: "Index of the Sci-Cream documentation.",
+  description:
+    "Sci-Cream's documentation: getting started with the calculator, a gentle introduction to ice " +
+    "cream science, an in-depth Science Reference, and more.",
   path: "/docs",
 });
 

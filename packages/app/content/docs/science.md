@@ -1,6 +1,7 @@
 ---
 title: "Ice Cream Science"
-description: "Supplemental ice cream science documentation, less rigorous than the crate's."
+description: "A gentle introduction to ice cream science for home cooks, less formal than the
+Science Reference and drawn partly from my own experiments."
 ---
 
 # Ice Cream Science

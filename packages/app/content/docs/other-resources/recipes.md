@@ -1,6 +1,7 @@
 ---
 title: "Recipes"
-description: "External ice cream recipes, grouped by source."
+description: "Reference ice cream, gelato, and sorbet recipes from Underbelly, Ice Cream Science,
+Dream Scoops, icecreamcalc.com, and Serious Eats, grouped by source."
 ---
 
 # Recipes

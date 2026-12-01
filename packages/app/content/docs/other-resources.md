@@ -1,6 +1,7 @@
 ---
 title: "Other Resources"
-description: "Ice cream calculators, science writings, reference recipes, books, communities, etc."
+description: "Ice cream calculators, spreadsheets, books, blogs, and communities worth knowing, for
+developing recipes and learning the science behind them."
 ---
 
 <!-- markdownlint-disable no-inline-html -- required for images with width/style -->

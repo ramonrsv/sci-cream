@@ -1,6 +1,7 @@
 ---
 title: "Science"
-description: "External writing on the science of ice cream, grouped by source."
+description: "Articles on the science of ice cream from Underbelly, Ice Cream Science, Dream Scoops,
+icecreamcalc.com, and Serious Eats, grouped by source."
 ---
 
 # Science

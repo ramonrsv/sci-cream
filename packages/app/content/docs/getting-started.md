@@ -1,6 +1,7 @@
 ---
 title: "Getting Started"
-description: "How to get started using the Sci-Cream app and other resources."
+description: "Start developing ice cream recipes in minutes: pick a built-in recipe from your
+favourite creator, load it into the calculator, and make it your own."
 ---
 
 # Getting Started

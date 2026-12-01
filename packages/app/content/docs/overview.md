@@ -1,7 +1,7 @@
 ---
 title: "Overview"
-description: "Overview of the Sci-Cream project and available resources, including the ice cream
-calculator, reference recipes, ingredient database, documentation, blog, sci-cream Rust crate, etc."
+description: "An overview of Sci-Cream: an ice cream calculator, built-in recipes and ingredients,
+science docs, a blog, and sci-cream, the open-source Rust crate behind it."
 ---
 
 <!-- markdownlint-disable no-inline-html -- required for the badge row wrappers and the masthead -->

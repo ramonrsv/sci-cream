@@ -20,7 +20,8 @@ export const REFERENCE_SLUG = "reference";
 export const REFERENCE_FRONTMATTER = {
   title: "Science Reference",
   description:
-    "In-depth ice cream science documentation from the sci-cream crate, citing formal sources.",
+    "An in-depth reference on ice cream science, citing the literature: sweeteners, dairy, " +
+    "freezing point depression, stabilizers, emulsifiers, and cocoa.",
 } satisfies Frontmatter;
 
 /** A page of the Reference, whose description, unlike a markdown file's, is always given. */

@@ -7,7 +7,8 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata({
   title: "Make recipe",
   description:
-    "A weighing checklist for one or more recipes, shareable as a link to whoever is measuring.",
+    "Turn one or more ice cream recipes into a weighing checklist, share it as a link with " +
+    "whoever is measuring, and save each batch you make.",
   path: "/make-recipe",
 });
 

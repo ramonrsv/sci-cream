@@ -1,6 +1,7 @@
 ---
 title: "Background"
-description: "Background about the beginnings of this project, the motivation, and my journey."
+description: "The beginnings of Sci-Cream, from my first ice cream machine, through the abject
+failure of a tar-like protein ice cream, to the obsession that followed and the plans ahead."
 ---
 
 # Background
