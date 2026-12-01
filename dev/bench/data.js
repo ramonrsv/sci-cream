@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796162654576,
+  "lastUpdate": 1796162798880,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -791345,6 +791345,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.64,
             "range": "0.35",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "59c2fdb89db779decb2b21a6b4c578d230423335",
+          "message": "Check the user guide's screenshots in CI\n\n`visual_tests` runs `test:guide` after the visual run, so a UI change\nthat leaves a shot stale fails CI.\n\nEvery other job building the app skips LFS, leaving each guide shot a\npointer the build can't size. A `fetch-guide-screenshots` action pulls\n`public/images/guide/` alone before each build: in the shared build\naction, and in `bundle_benchmarks`, which builds without it.\n\nCLAUDE.md lists the two scripts and says how the shots are generated,\nnamed, and kept current.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "4be3f7650fc6b6df6880d60f008a97b687ad7d5d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/59c2fdb89db779decb2b21a6b4c578d230423335"
+        },
+        "date": 1796162735129,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 48,
+            "range": "2.52",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.79,
+            "range": "3.65",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.76,
+            "range": "3.66",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 124.5,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 124.5,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 44.79,
+            "range": "2.62",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.25,
+            "range": "0.34",
             "unit": "ms"
           }
         ]
