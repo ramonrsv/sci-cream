@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796092137513,
+  "lastUpdate": 1796092162599,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -814153,6 +814153,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8b6488e7f548490371d1c2bc8356048747ba9c3c"
         },
         "date": 1796082501051,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 704.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2411.23,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beccd1c19a2b23763d1accfd7e2f4a07ef508bac",
+          "message": "Add structured data for search engines\n\nlib/structured-data.ts builds the schema.org objects and JsonLd\nrenders them as JSON-LD, escaping < so no string can close the tag:\n\n- WebSite on the home page, which search results take the site name\n  from.\n- WebApplication on /calculator: a free UtilitiesApplication for any\n  browser, described as its metadata describes it.\n- BreadcrumbList on docs pages, the Reference index, and chapters,\n  through the docs contents, which must list each page, as the docs\n  content test already checks. The docs index, a single crumb, has\n  none: Google wants at least two.\n- BlogPosting on posts, credited to the site until posts carry a\n  byline.\n\nabsoluteUrl() in lib/site.ts serves these and the sitemap, and\nDOCS_TITLE moves to lib/docs.ts for the index and the breadcrumbs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T21:09:42-05:00",
+          "tree_id": "2568e8989f34e60ec8c74a5ecd665e79828e84f8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beccd1c19a2b23763d1accfd7e2f4a07ef508bac"
+        },
+        "date": 1796092057468,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
