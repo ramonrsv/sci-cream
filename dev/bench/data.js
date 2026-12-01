@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796101536354,
+  "lastUpdate": 1796101541895,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -799822,6 +799822,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e2c20f7e554279dc31894447ad9416d6347fd7f5"
         },
         "date": 1796101223095,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62462de386c15aacd8b876ccb095f7db8afb8822",
+          "message": "Update `app/CHANGELOG.md` for 0.0.9 release\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T00:00:17-05:00",
+          "tree_id": "3f24625f941ed1904bf329503d484b4455091820",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62462de386c15aacd8b876ccb095f7db8afb8822"
+        },
+        "date": 1796101540627,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
