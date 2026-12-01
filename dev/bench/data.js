@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796166733203,
+  "lastUpdate": 1796167013028,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -652756,6 +652756,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 618.63,
             "range": "25.40",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "58944d822af0160ad4fb66aff77c875992991324",
+          "message": "Style footnotes as an aside\n\nFootnotes took typography's body styles: full-size text, wide\nparagraph margins, bold linked titles, and underlined back-links, so a\nlong run of them read as a row of underscores. The list now sits under\na rule, smaller and muted, its entries tight. Citations and back-links\nunderline only on hover, numbered back-links stay on the baseline so a\nwrapped run keeps the list's spacing, and wherever a jump lands is\nhighlighted. Print hides the back-links.\n\nThe rules cover rustdoc's footnotes in the Reference and GFM's in docs\npages and notes, unlayered so they beat typography's styles.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:23:51-05:00",
+          "tree_id": "272e91cb2605de9d3a32ea8864156016cd0ba146",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/58944d822af0160ad4fb66aff77c875992991324"
+        },
+        "date": 1796166929469,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 43.38,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.38,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 51.5,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2172.13,
+            "range": "62.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 317.38,
+            "range": "6.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 327.38,
+            "range": "5.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 336.88,
+            "range": "4.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15786.88,
+            "range": "44.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 14.5,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 782.38,
+            "range": "19.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 48,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 49.38,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.88,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.25,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 118.13,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 72,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.11,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.52,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 568.88,
+            "range": "26.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 584.88,
+            "range": "31.00",
             "unit": "ms"
           }
         ]
