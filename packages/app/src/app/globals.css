@@ -736,6 +736,76 @@ body {
   content: none !important;
 }
 
+/* Footnotes, as an aside under a rule: smaller, muted, and tight. Rustdoc's in the Reference are a
+   `div.footnotes` holding an `hr` and the list, cited from `sup[id^="fnref"]`; GFM's in markdown
+   pages and notes are a `section.footnotes`, with `data-footnote-*` links. Unlayered, to beat
+   typography's list and link styles. */
+.prose .footnotes {
+  @apply text-txt-sec;
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--tw-prose-hr);
+  font-size: 0.875em;
+}
+
+/* Rustdoc's rule, which the border stands in for */
+.prose .footnotes > hr {
+  display: none;
+}
+
+.prose .footnotes li {
+  margin-block: 0.25em;
+}
+
+.prose .footnotes li > p {
+  margin-block: 0;
+}
+
+/* A linked title, at the weight of the entry around it */
+.prose .footnotes a {
+  font-weight: inherit;
+}
+
+/* A run of numbered backrefs on the line, so one that wraps keeps the list's spacing */
+.prose .footnotes sup {
+  top: 0;
+}
+
+/* Citations and backrefs are many and small, so they underline only on hover */
+.prose sup[id^="fnref"] > a,
+.prose a[data-footnote-ref] {
+  padding-inline-start: 0.1em;
+  text-decoration: none;
+}
+
+.prose .footnotes a[href^="#fnref"],
+.prose a[data-footnote-backref] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prose sup[id^="fnref"] > a:hover,
+.prose a[data-footnote-ref]:hover,
+.prose .footnotes a[href^="#fnref"]:hover,
+.prose a[data-footnote-backref]:hover {
+  text-decoration: underline;
+}
+
+/* Where a citation or a backref lands */
+.prose .footnotes li:target,
+.prose sup:target,
+.prose a[data-footnote-ref]:target {
+  @apply bg-hov rounded;
+}
+
+/* Backrefs lead nowhere on paper */
+@media print {
+  .prose .footnotes a[href^="#fnref"],
+  .prose a[data-footnote-backref] {
+    display: none;
+  }
+}
+
 /* Badge rows: preflight makes every image a block, so a paragraph of badges would stack.
    The fixed height is a badge's own, so one that fails to load leaves the row the same size. */
 .badges img {
