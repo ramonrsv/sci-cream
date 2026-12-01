@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796099903886,
+  "lastUpdate": 1796099943396,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -786506,6 +786506,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.73,
             "range": "0.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "21e9a2cfeb25af3a3c265abc6869b112ab0b227c",
+          "message": "Describe docs and pages for search results\n\nThe meta descriptions of the docs pages, the docs index, the Science\nReference index, and /make-recipe now say what each page offers to\nsomeone reading a search result: what the reader can do there, or\nwhat the page covers, named.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:21:12-05:00",
+          "tree_id": "e1902342a504aed023956725a8f55a54fcda5404",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/21e9a2cfeb25af3a3c265abc6869b112ab0b227c"
+        },
+        "date": 1796099868495,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.94,
+            "range": "4.03",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.21,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.17,
+            "range": "3.17",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 139.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 139.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 52.48,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.37",
             "unit": "ms"
           }
         ]
