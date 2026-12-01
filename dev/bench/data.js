@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796166357671,
+  "lastUpdate": 1796166370100,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -700872,6 +700872,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.80%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "58944d822af0160ad4fb66aff77c875992991324",
+          "message": "Style footnotes as an aside\n\nFootnotes took typography's body styles: full-size text, wide\nparagraph margins, bold linked titles, and underlined back-links, so a\nlong run of them read as a row of underscores. The list now sits under\na rule, smaller and muted, its entries tight. Citations and back-links\nunderline only on hover, numbered back-links stay on the baseline so a\nwrapped run keeps the list's spacing, and wherever a jump lands is\nhighlighted. Print hides the back-links.\n\nThe rules cover rustdoc's footnotes in the Reference and GFM's in docs\npages and notes, unlayered so they beat typography's styles.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:23:51-05:00",
+          "tree_id": "272e91cb2605de9d3a32ea8864156016cd0ba146",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/58944d822af0160ad4fb66aff77c875992991324"
+        },
+        "date": 1796166262439,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 49358,
+            "range": "±1.49%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 449125,
+            "range": "±0.85%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32261,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 344030,
+            "range": "±1.17%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
