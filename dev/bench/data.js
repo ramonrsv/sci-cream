@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796167652516,
+  "lastUpdate": 1796167682449,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -701731,6 +701731,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cec0e68ab33ba0720bb8cf122eea970271069293",
+          "message": "Build docs.rs docs with the wasm feature\n\ndocs.rs builds default features only, so the crate root's link to\nwasm::Bridge was unresolved there, as rustdoc warned. Naming the wasm\nfeature in [package.metadata.docs.rs] resolves it, from the next\nrelease on.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:46:04-05:00",
+          "tree_id": "8497d053ee39da200d385e5ed97dc4c193e6e4cf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cec0e68ab33ba0720bb8cf122eea970271069293"
+        },
+        "date": 1796167573777,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45882,
+            "range": "±1.29%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 445863,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31594,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 332662,
+            "range": "±1.45%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
           }
         ]
       }
