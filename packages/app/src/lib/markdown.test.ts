@@ -670,4 +670,58 @@ describe("rehypeGuideScreenshots", () => {
       "Name the guide shot without its theme",
     );
   });
+
+  describe("guide figures", () => {
+    const LEGEND = "- **A**: the editor";
+    const figure = (body: string) => `<div class="guide-figure">\n\n${body}\n\n</div>`;
+
+    it("renders one as a figure: the shot's captures, then its legend as the caption", async () => {
+      const html = await guidePageHtml(figure(`${SHOT}\n\n${LEGEND}`), both);
+      expect(html).toMatch(
+        new RegExp(
+          '<figure class="guide-figure"><img[^>]*editor\\.light\\.png[^>]*><img[^>]*editor\\.dark' +
+            "\\.png[^>]*><figcaption><ul>\\s*<li><strong>A</strong>: the editor</li>\\s*</ul>" +
+            "</figcaption></figure>",
+        ),
+      );
+      expect(html).not.toMatch(/<div|<p>/);
+    });
+
+    it("takes an ordered legend too", async () => {
+      const html = await guidePageHtml(figure(`${SHOT}\n\n1. the editor`), both);
+      expect(html).toMatch(/<figcaption><ol>\s*<li>the editor<\/li>\s*<\/ol><\/figcaption>/);
+    });
+
+    it("leaves a list after a shot outside one alone", async () => {
+      const html = await guidePageHtml(`${SHOT}\n\n${LEGEND}`, both);
+      expect(html).not.toMatch(/<figure|<figcaption/);
+    });
+
+    it("fails on one without its legend", async () => {
+      mockPageWithCaptures(figure(SHOT), both);
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+        "A guide figure holds its shot's paragraph, then its legend list, each set off by blank " +
+          "lines; found p",
+      );
+    });
+
+    it("fails on one holding more than its shot and legend", async () => {
+      mockPageWithCaptures(figure(`${SHOT}\n\n${LEGEND}\n\nMore.`), both);
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow("found p, ul, p");
+    });
+
+    it("fails on one missing its blank lines, which leaves its markdown unparsed", async () => {
+      mockPageWithCaptures(`<div class="guide-figure">\n${SHOT}\n\n${LEGEND}\n</div>`, both);
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+        "A guide figure holds its shot's paragraph, then its legend list",
+      );
+    });
+
+    it("fails on one whose image isn't a guide shot", async () => {
+      mockPageWithCaptures(figure(`![x](/images/blog/x.png)\n\n${LEGEND}`), both);
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+        "A guide figure's paragraph holds only its guide shot",
+      );
+    });
+  });
 });

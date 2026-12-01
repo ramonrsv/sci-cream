@@ -737,6 +737,28 @@ body {
   @apply my-0 inline-block h-5 align-middle;
 }
 
+/* A guide shot and its legend: the list beside the shot where the article leaves it a readable
+   20rem, below it otherwise. The gap is prose's between an image and the block after it. */
+.guide-figure {
+  @apply flex flex-wrap items-start gap-8;
+}
+
+.guide-figure > img {
+  @apply my-0 flex-none;
+}
+
+/* Prose sets captions small and gray; this one holds the legend, so it reads as the page's text. */
+.guide-figure > figcaption {
+  @apply mt-0 flex-[1_1_20rem];
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.guide-figure > figcaption > :is(ul, ol) {
+  @apply my-0;
+}
+
 /* Markdown callouts, authored as GitHub alert blockquotes (`> [!NOTE]`). These names win the
    plugin stylesheet's `var()` fallbacks, so its `prefers-color-scheme` palette never applies. */
 .markdown-alert {

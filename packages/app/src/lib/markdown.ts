@@ -295,12 +295,52 @@ function guideScreenshotPair(node: ContentNode): ContentNode[] | undefined {
   }));
 }
 
-/** Rehype plugin rendering each guide shot an image names as its pair of theme captures. */
+/** Class of the `<div>` wrapping a guide shot and its legend, to set the two side by side. */
+const GUIDE_FIGURE_CLASS = "guide-figure";
+
+/** `nodes` less whitespace-only text, such as the line breaks between block elements. */
+const nonBlank = (nodes: ContentNode[] = []) =>
+  nodes.filter((node) => node.type !== "text" || node.value?.trim());
+
+/**
+ * The `<figure>` a `<div class="guide-figure">` renders as, its legend list the caption;
+ * `undefined` for other nodes.
+ *
+ * The div holds the shot's paragraph, then the list, and anything else throws: a stray block would
+ * take a place in the layout, and a wrapper without its blank lines leaves its markdown unparsed.
+ */
+function guideFigure(node: ContentNode): ContentNode | undefined {
+  if (node.tagName !== "div") return undefined;
+  const className = node.properties?.className;
+  if (!Array.isArray(className) || !className.includes(GUIDE_FIGURE_CLASS)) return undefined;
+
+  const blocks = nonBlank(node.children);
+  const [paragraph, legend] = blocks;
+  verify(
+    blocks.length === 2 && paragraph.tagName === "p" && ["ul", "ol"].includes(legend.tagName ?? ""),
+    "A guide figure holds its shot's paragraph, then its legend list, each set off by blank " +
+      `lines; found ${blocks.map((block) => block.tagName ?? block.type).join(", ") || "nothing"}`,
+  );
+  const [image, ...rest] = nonBlank(paragraph.children);
+  const src = image?.properties?.src;
+  const isShot = image?.tagName === "img" && typeof src === "string" && isGuideScreenshotSrc(src);
+  verify(isShot && !rest.length, "A guide figure's paragraph holds only its guide shot");
+
+  const caption = { type: "element", tagName: "figcaption", properties: {}, children: [legend] };
+  return { ...node, tagName: "figure", children: [image, caption] };
+}
+
+/**
+ * Rehype plugin rendering each guide shot an image names as its pair of theme captures, and each
+ * guide figure as a `<figure>`.
+ */
 function rehypeGuideScreenshots() {
   return (tree: ContentNode) => {
     walkContentTree(tree, (node) => {
       if (!node.children) return;
-      node.children = node.children.flatMap((child) => guideScreenshotPair(child) ?? [child]);
+      node.children = node.children.flatMap(
+        (child) => guideScreenshotPair(child) ?? [guideFigure(child) ?? child],
+      );
     });
   };
 }

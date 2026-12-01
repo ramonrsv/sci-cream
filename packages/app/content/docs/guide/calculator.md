@@ -4,12 +4,16 @@ description: "Developing a recipe in the calculator: the recipe editor, and the 
 analyze its mix."
 ---
 
+<!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["div"] } } -->
+
 # Calculator
 
 The [calculator](/calculator) is where a recipe is developed. Its panels each show one side of the
 mix as the recipe changes, and can be dragged and resized into the layout that suits the work.
 
 ## Recipe editor
+
+<div class="guide-figure">
 
 ![The recipe editor, with a recipe loaded and its parts lettered A to E](/images/guide/calculator/recipe-editor.png)
 
@@ -22,3 +26,5 @@ mix as the recipe changes, and can be dragged and resized into the layout that s
 - **D**: the recipe's name, and saving it, over the version loaded or as a new one. Saving needs
   signing in, and is for the main recipe.
 - **E**: the ingredients, each by name and quantity in grams.
+
+</div>
