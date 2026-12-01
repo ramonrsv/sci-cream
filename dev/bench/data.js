@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796163750622,
+  "lastUpdate": 1796163871173,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -792376,6 +792376,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.25,
             "range": "0.34",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52",
+          "message": "Set a guide shot's legend beside it\n\nA page wraps a shot and its lettered list in a `guide-figure` div,\nwhich renders as a `<figure>` with the list as its caption. The list\nsits beside the shot where 20rem fits, and below it otherwise. Any\nother content in the wrapper fails the build, as do missing blank\nlines, which leave its markdown unparsed.\n\nThe calculator page's recipe editor is the first, allowing the `div`\nalone past markdownlint's no-inline-html.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "0cd0ffbf0d041b69b1e52f6b53efb304c1037497",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52"
+        },
+        "date": 1796163764332,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.49,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.57,
+            "range": "6.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.54,
+            "range": "6.82",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 202.5,
+            "range": "12.95",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 202.5,
+            "range": "12.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.04,
+            "range": "7.00",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.17,
+            "range": "0.49",
             "unit": "ms"
           }
         ]
