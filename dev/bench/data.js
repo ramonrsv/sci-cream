@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796083085118,
+  "lastUpdate": 1796092132617,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -746726,6 +746726,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/recipes first-load JS (gzip)",
             "value": 915.69,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 722.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.5,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1060.41,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.3,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beccd1c19a2b23763d1accfd7e2f4a07ef508bac",
+          "message": "Add structured data for search engines\n\nlib/structured-data.ts builds the schema.org objects and JsonLd\nrenders them as JSON-LD, escaping < so no string can close the tag:\n\n- WebSite on the home page, which search results take the site name\n  from.\n- WebApplication on /calculator: a free UtilitiesApplication for any\n  browser, described as its metadata describes it.\n- BreadcrumbList on docs pages, the Reference index, and chapters,\n  through the docs contents, which must list each page, as the docs\n  content test already checks. The docs index, a single crumb, has\n  none: Google wants at least two.\n- BlogPosting on posts, credited to the site until posts carry a\n  byline.\n\nabsoluteUrl() in lib/site.ts serves these and the sitemap, and\nDOCS_TITLE moves to lib/docs.ts for the index and the breadcrumbs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T21:09:42-05:00",
+          "tree_id": "2568e8989f34e60ec8c74a5ecd665e79828e84f8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beccd1c19a2b23763d1accfd7e2f4a07ef508bac"
+        },
+        "date": 1796092051370,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 793.9,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 961.47,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.31,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.11,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.68,
             "unit": "KB"
           },
           {
