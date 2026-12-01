@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796164127467,
+  "lastUpdate": 1796164488903,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -651142,6 +651142,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 557.5,
             "range": "26.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52",
+          "message": "Set a guide shot's legend beside it\n\nA page wraps a shot and its lettered list in a `guide-figure` div,\nwhich renders as a `<figure>` with the list as its caption. The list\nsits beside the shot where 20rem fits, and below it otherwise. Any\nother content in the wrapper fails the build, as do missing blank\nlines, which leave its markdown unparsed.\n\nThe calculator page's recipe editor is the first, allowing the `div`\nalone past markdownlint's no-inline-html.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "0cd0ffbf0d041b69b1e52f6b53efb304c1037497",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52"
+        },
+        "date": 1796164382445,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 46.25,
+            "range": "2.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.5,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 52.38,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2249.5,
+            "range": "75.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 373.5,
+            "range": "7.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 392,
+            "range": "3.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 401.63,
+            "range": "7.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 19380,
+            "range": "167.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 20.69,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 863.75,
+            "range": "22.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 59.75,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.75,
+            "range": "1.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 48.5,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41.63,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 129.25,
+            "range": "4.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 72.38,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.02,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 37.64,
+            "range": "0.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 606.5,
+            "range": "18.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 701.25,
+            "range": "20.77",
             "unit": "ms"
           }
         ]
