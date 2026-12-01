@@ -8,6 +8,8 @@ import { getReferenceDocsSlugs } from "@/lib/docs-reference";
 import { REPO_URL } from "@/lib/home";
 import { pageMetadata } from "@/lib/metadata";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { websiteJsonLd } from "@/lib/structured-data";
+import { readJsonLd } from "@/__tests__/unit/json-ld";
 
 // The real content, docs nav, and embedded data, but for the blog, whose only post is a draft
 vi.mock("@/lib/markdown", async (importOriginal) => ({
@@ -47,6 +49,11 @@ describe("metadata", () => {
 });
 
 describe("HomePage", () => {
+  it("names the site to search engines", async () => {
+    const { container } = render(await HomePage());
+    expect(readJsonLd(container)).toEqual([websiteJsonLd()]);
+  });
+
   it("opens with what Sci-Cream does, and the way into the calculator", async () => {
     render(await HomePage());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/shows you the science/);

@@ -4,12 +4,14 @@ import { HomeBlog } from "@/app/_components/home-blog";
 import { HomeDirectory } from "@/app/_components/home-directory";
 import { HomeFooter } from "@/app/_components/home-footer";
 import { HomeHero } from "@/app/_components/home-hero";
+import { JsonLd } from "@/app/_elements/json-ld";
 import { getDocsNav } from "@/lib/docs-nav";
 import { getLatestReleases } from "@/lib/home";
 import { getMarkdownSummaries } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/metadata";
 import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { websiteJsonLd } from "@/lib/structured-data";
 
 /** How many of the newest blog posts the home page lists. */
 const LATEST_POST_COUNT = 3;
@@ -35,6 +37,7 @@ export default async function HomePage() {
   const posts = getMarkdownSummaries("blog").slice(0, LATEST_POST_COUNT);
   return (
     <>
+      <JsonLd data={websiteJsonLd()} />
       <div className="page-gutters mx-auto flex max-w-6xl flex-col gap-16 py-8 sm:py-14">
         <HomeHero />
         <HomeDirectory data={getEmbeddedDataSummary()} docsNav={docsNav} />

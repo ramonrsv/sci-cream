@@ -3,7 +3,9 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { readJsonLd } from "@/__tests__/unit/json-ld";
 import { pageMetadata } from "@/lib/metadata";
+import { blogPostingJsonLd } from "@/lib/structured-data";
 
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
@@ -93,6 +95,25 @@ describe("BlogSlugPage", () => {
     });
     render(await BlogSlugPage({ params: Promise.resolve({ slug: "hello" }) }));
     expect(screen.getByText("Hello world")).toBeInTheDocument();
+  });
+
+  it("describes the post to search engines, from its frontmatter", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "hello",
+      frontmatter: { title: "Hello", description: "Hi.", date: "2026-05-01" },
+      contentHtml: "<p>Hello world</p>",
+    });
+    const { container } = render(
+      await BlogSlugPage({ params: Promise.resolve({ slug: "hello" }) }),
+    );
+    expect(readJsonLd(container)).toEqual([
+      blogPostingJsonLd({
+        title: "Hello",
+        description: "Hi.",
+        date: "2026-05-01",
+        path: "/blog/hello",
+      }),
+    ]);
   });
 
   it("renders the date when present in frontmatter", async () => {

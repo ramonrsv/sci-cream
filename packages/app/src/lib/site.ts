@@ -3,6 +3,11 @@
 /** The production origin, which canonical and Open Graph URLs resolve against. */
 export const SITE_URL = "https://www.sci-cream.ca";
 
+/** An absolute URL on the site, where a relative one won't do: sitemaps and structured data. */
+export function absoluteUrl(path: string): string {
+  return `${SITE_URL}${path}`;
+}
+
 /** The site's name, which every other page's title ends with. */
 export const SITE_NAME = "Sci-Cream";
 

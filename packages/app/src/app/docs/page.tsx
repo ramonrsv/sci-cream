@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 
+import { DOCS_TITLE } from "@/lib/docs";
 import { getDocsNav } from "@/lib/docs-nav";
 import { pageMetadata } from "@/lib/metadata";
 import { DocsIndex } from "@/app/_components/docs-index";
 
-/** The landing page's heading, and its metadata's title. */
-const TITLE = "Documentation";
-
 /** Static, the landing page having no markdown file of its own to take frontmatter from. */
 export const metadata: Metadata = pageMetadata({
-  title: TITLE,
+  title: DOCS_TITLE,
   description: "Index of the Sci-Cream documentation.",
   path: "/docs",
 });
@@ -21,5 +19,5 @@ export const metadata: Metadata = pageMetadata({
 export default async function DocsPage() {
   // New nodes, as the layout's sidebar shares the cached tree
   const topLevel = (await getDocsNav()).map((node) => ({ ...node, children: [] }));
-  return <DocsIndex title={TITLE} nav={topLevel} />;
+  return <DocsIndex title={DOCS_TITLE} nav={topLevel} />;
 }

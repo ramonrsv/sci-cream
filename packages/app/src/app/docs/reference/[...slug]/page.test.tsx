@@ -3,13 +3,30 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { readJsonLd } from "@/__tests__/unit/json-ld";
+import type { DocsNavNode } from "@/lib/docs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
 
 vi.mock("next/navigation", () => ({ notFound: () => mockNotFound() }));
+
+/** A nav node with no headings. */
+function node(slug: string, title: string, children: DocsNavNode[] = []): DocsNavNode {
+  return { slug, title, headings: [], children };
+}
+
+// The contents the breadcrumbs follow, holding the chapter these tests render
+vi.mock("@/lib/docs-nav", () => ({
+  getDocsNav: vi.fn(async () => [
+    node("reference", "Science Reference", [
+      node("reference/sweeteners", "Sweeteners", [node("reference/sweeteners/sugars", "Sugars")]),
+    ]),
+  ]),
+}));
 
 vi.mock("@/lib/docs-reference", () => ({
   getReferencePage: vi.fn(),
@@ -106,6 +123,20 @@ describe("ReferenceChapterPage", () => {
       "data-subject",
       "docs/reference/sweeteners/sugars",
     );
+  });
+
+  it("gives search engines the chapter's breadcrumbs, through the contents", async () => {
+    vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
+
+    const { container } = render(await ReferenceChapterPage(sugarsParams()));
+    expect(readJsonLd(container)).toEqual([
+      breadcrumbJsonLd([
+        { name: "Documentation", path: "/docs" },
+        { name: "Science Reference", path: "/docs/reference" },
+        { name: "Sweeteners", path: "/docs/reference/sweeteners" },
+        { name: "Sugars", path: "/docs/reference/sweeteners/sugars" },
+      ]),
+    ]);
   });
 
   it("calls notFound for a slug no chapter has", async () => {

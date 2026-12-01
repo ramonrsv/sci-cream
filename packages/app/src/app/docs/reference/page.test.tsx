@@ -5,6 +5,8 @@ import { render, screen, cleanup } from "@testing-library/react";
 
 import type { DocsNavNode } from "@/lib/docs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { readJsonLd } from "@/__tests__/unit/json-ld";
 
 vi.mock("@/lib/docs-nav", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/docs-nav")>()),
@@ -67,6 +69,18 @@ describe("ReferencePage", () => {
     expect(index).toHaveTextContent("reference/sweeteners,reference/dairy");
     expect(index).toHaveAttribute("data-title", "Science Reference");
     expect(index).toHaveAttribute("data-description", "In depth");
+  });
+
+  it("gives search engines its breadcrumbs, under the docs", async () => {
+    vi.mocked(getDocsNav).mockResolvedValue([node("reference", "Science Reference")]);
+
+    const { container } = render(await ReferencePage());
+    expect(readJsonLd(container)).toEqual([
+      breadcrumbJsonLd([
+        { name: "Documentation", path: "/docs" },
+        { name: "Science Reference", path: "/docs/reference" },
+      ]),
+    ]);
   });
 
   it("throws when the docs manifest leaves the Reference out", async () => {

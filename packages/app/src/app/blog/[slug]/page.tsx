@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
 import { markdownPageMetadata } from "@/lib/metadata";
+import { blogPostingJsonLd } from "@/lib/structured-data";
+import { JsonLd } from "@/app/_elements/json-ld";
 import { MarkdownArticle } from "@/app/_elements/markdown-article";
 import { CommentThread } from "@/app/_components/comment-thread";
 
@@ -36,11 +38,11 @@ export default async function BlogSlugPage({ params }: Props) {
   } catch {
     notFound();
   }
+  const { title, description, date } = page.frontmatter;
   return (
     <div className="blog-post">
-      {page.frontmatter.date && (
-        <time className="text-txt-sec mb-2 block text-sm">{page.frontmatter.date}</time>
-      )}
+      <JsonLd data={blogPostingJsonLd({ title, description, date, path: `/blog/${slug}` })} />
+      {date && <time className="text-txt-sec mb-2 block text-sm">{date}</time>}
       <MarkdownArticle page={page} />
       <CommentThread subject={{ type: "blog", key: slug }} />
     </div>

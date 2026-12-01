@@ -10,6 +10,9 @@ import type { MarkdownHeading } from "@/lib/markdown";
 /** Content section the docs are served from. */
 export const DOCS_SECTION = "docs";
 
+/** The docs landing page's title. */
+export const DOCS_TITLE = "Documentation";
+
 /** One entry in the docs table of contents: a page and the pages nested under it. */
 export interface DocsNavNode {
   /** Content slug, e.g. `other-resources/science`; every page is served at `/docs/{slug}`. */
@@ -27,4 +30,17 @@ export interface DocsNavNode {
 /** Route a docs slug is served at. */
 export function docsHref(slug: string): string {
   return `/${DOCS_SECTION}/${slug}`;
+}
+
+/**
+ * The contents' entries from the top down to `slug`'s page, which ends the trail, or `undefined`
+ * when the contents don't list it.
+ */
+export function findDocsTrail(nav: DocsNavNode[], slug: string): DocsNavNode[] | undefined {
+  for (const node of nav) {
+    if (node.slug === slug) return [node];
+    const rest = findDocsTrail(node.children, slug);
+    if (rest) return [node, ...rest];
+  }
+  return undefined;
 }

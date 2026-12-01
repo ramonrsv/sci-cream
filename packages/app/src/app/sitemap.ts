@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { docsHref } from "@/lib/docs";
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
 import { getMarkdownSummaries } from "@/lib/markdown";
-import { SITE_URL } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 /** The pages with no content file behind them: the home page, the tools, and the indexes. */
 const STATIC_PATHS = [
@@ -17,11 +17,6 @@ const STATIC_PATHS = [
   "/blog",
 ];
 
-/** An absolute URL on the site, as a sitemap requires. */
-function siteUrl(path: string): string {
-  return `${SITE_URL}${path}`;
-}
-
 /**
  * Every page meant for search. The `noindex` ones are left out, as are draft posts.
  *
@@ -30,11 +25,11 @@ function siteUrl(path: string): string {
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...STATIC_PATHS.map((path) => ({ url: siteUrl(path) })),
-    ...getMarkdownSummaries("docs").map(({ slug }) => ({ url: siteUrl(docsHref(slug)) })),
-    ...getReferenceDocsSlugs().map((slug) => ({ url: siteUrl(docsHref(slug)) })),
+    ...STATIC_PATHS.map((path) => ({ url: absoluteUrl(path) })),
+    ...getMarkdownSummaries("docs").map(({ slug }) => ({ url: absoluteUrl(docsHref(slug)) })),
+    ...getReferenceDocsSlugs().map((slug) => ({ url: absoluteUrl(docsHref(slug)) })),
     ...getMarkdownSummaries("blog").map(({ slug, frontmatter }) => ({
-      url: siteUrl(`/blog/${slug}`),
+      url: absoluteUrl(`/blog/${slug}`),
       lastModified: frontmatter.date,
     })),
   ];

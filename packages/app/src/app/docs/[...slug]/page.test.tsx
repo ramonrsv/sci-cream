@@ -3,13 +3,28 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
+import { readJsonLd } from "@/__tests__/unit/json-ld";
+import type { DocsNavNode } from "@/lib/docs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
 });
 
 vi.mock("next/navigation", () => ({ notFound: () => mockNotFound() }));
+
+/** A nav node with no headings. */
+function node(slug: string, title: string, children: DocsNavNode[] = []): DocsNavNode {
+  return { slug, title, headings: [], children };
+}
+
+// The contents the breadcrumbs follow, holding every page these tests render
+vi.mock("@/lib/docs-nav", () => ({
+  getDocsNav: vi.fn(async () => [
+    node("other-resources", "Other Resources", [node("other-resources/science", "Science")]),
+  ]),
+}));
 
 vi.mock("@/lib/markdown", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/markdown")>()),
@@ -139,6 +154,24 @@ describe("DocsSlugPage", () => {
       "data-subject",
       "docs/other-resources/science",
     );
+  });
+
+  it("gives search engines the page's breadcrumbs, through the contents", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "other-resources/science",
+      frontmatter: { title: "Science" },
+      contentHtml: "<p>S</p>",
+    });
+    const { container } = render(
+      await DocsSlugPage({ params: Promise.resolve({ slug: ["other-resources", "science"] }) }),
+    );
+    expect(readJsonLd(container)).toEqual([
+      breadcrumbJsonLd([
+        { name: "Documentation", path: "/docs" },
+        { name: "Other Resources", path: "/docs/other-resources" },
+        { name: "Science", path: "/docs/other-resources/science" },
+      ]),
+    ]);
   });
 
   it("calls notFound when the page does not exist", async () => {
