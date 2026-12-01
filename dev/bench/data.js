@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796097935065,
+  "lastUpdate": 1796098424037,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -644830,6 +644830,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 636.5,
             "range": "20.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "348a7b79b86fe3b3c8c92d6f73da012a82f828e8",
+          "message": "Credit blog posts to their author in a byline\n\nA post's frontmatter names its author by key in\ncontent/blog/_authors.json, which holds each author's name and an\noptional link, and may give the date of its last substantive revision\nas `updated`, set by hand so a typo fix doesn't count. A missing or\nunlisted author fails the build, naming the post.\n\nThe byline above each post credits the author, linked to their page,\nwith the post's dates. Its BlogPosting structured data credits the\nauthor as a Person, the site staying the publisher, and gains a\ndateModified; the sitemap dates a revised post by its revision.\n\nIts Open Graph tags describe it as an article, with its author and\ndates, and its page names its author for any other reader.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T22:42:48-05:00",
+          "tree_id": "265f90eb6ba3a0daf3018c83196b74a5edf38298",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/348a7b79b86fe3b3c8c92d6f73da012a82f828e8"
+        },
+        "date": 1796098320725,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 44.63,
+            "range": "2.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 50.38,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 56,
+            "range": "5.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2211.25,
+            "range": "31.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 384,
+            "range": "11.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 383.5,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 402.13,
+            "range": "5.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 18904.38,
+            "range": "55.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 20.69,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 862.5,
+            "range": "19.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 60.38,
+            "range": "2.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.63,
+            "range": "3.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 48.5,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42.75,
+            "range": "3.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 126.25,
+            "range": "7.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 76,
+            "range": "4.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.51,
+            "range": "1.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 38.74,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 617.25,
+            "range": "10.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 691,
+            "range": "17.34",
             "unit": "ms"
           }
         ]
