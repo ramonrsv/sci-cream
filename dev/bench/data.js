@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796098677610,
+  "lastUpdate": 1796098681910,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -797397,6 +797397,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/348a7b79b86fe3b3c8c92d6f73da012a82f828e8"
         },
         "date": 1796097566987,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5602a2599c24b186240219ce3dd5ed8c63b13807",
+          "message": "Describe each Reference chapter for search results\n\nEach chapter's description in docs/_chapters.json, which its page in\nthe app's Reference gives as its meta description, now says what the\nchapter covers in ice cream terms, naming the ingredients it covers.\nThe dairy and milk protein ones name the functional properties those\nchapters are to cover.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:07:13-05:00",
+          "tree_id": "84353b904f1aea4f0ccad36cc689caf87298cd19",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5602a2599c24b186240219ce3dd5ed8c63b13807"
+        },
+        "date": 1796098681011,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
