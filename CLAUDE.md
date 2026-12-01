@@ -65,6 +65,8 @@ pnpm test:e2e            # Playwright e2e (all browsers)
 pnpm test:e2e:chromium   # Playwright chromium only (faster iteration)
 pnpm test:visual         # Visual regression tests
 pnpm test:visual:update  # Update visual snapshots
+pnpm test:guide          # Check the user guide's screenshots are current
+pnpm test:guide:update   # Recapture the user guide's screenshots
 pnpm lint                # ESLint over src/ and scripts/, --max-warnings=0
 pnpm lint:sql            # Squawk migration linter; config + rationale in .squawk.toml
 pnpm seed-db             # db:migrate + run scripts/seed.ts
@@ -75,6 +77,14 @@ pnpm db:baseline         # Record migrations as applied without executing their 
 
 The app requires a running PostgreSQL and `.env` with `POSTGRES_URL`, `AUTH_SECRET`, GitHub + Google
 OAuth credentials. See `DEVELOPMENT.md` for full DB and OAuth setup.
+
+The user guide's screenshots, `public/images/guide/` in Git LFS, are generated: the `guide`
+Playwright project captures each shot `src/__tests__/guide/*.spec.ts` defines, with its lettered
+callouts, once per theme. A UI change can leave them stale, and `test:guide` fails, in CI too, until
+`test:guide:update` recaptures them. A page names a shot as `x.png` and is served `x.light.png` or
+`x.dark.png` by theme. The build reads each shot's size from its PNG, so a page can name one only
+once it's captured, and CI fetches them from LFS before every build. A shot and its legend list,
+wrapped in `<div class="guide-figure">`, sit side by side where the page has room.
 
 `drizzle-kit push` is retired — `packages/app/drizzle/` is the schema source of truth. Generated SQL
 routinely needs hand-editing, since drizzle-kit diffs the schema rather than the database and cannot

@@ -1,0 +1,10 @@
+name: "Fetch Guide Screenshots"
+description: "Pull the user guide's screenshots from Git LFS, which an app build needs"
+runs:
+  using: "composite"
+  steps:
+    # The build sizes each guide shot from its PNG, which an LFS pointer isn't.
+    # Only these are fetched, as the workflows skip LFS otherwise.
+    - name: Fetch the user guide's screenshots
+      shell: bash
+      run: git lfs pull --include "packages/app/public/images/guide/**"

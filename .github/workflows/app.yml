@@ -99,7 +99,7 @@ jobs:
           - 5435:5432
     env:
       POSTGRES_URL: postgres://postgres:password@localhost:5435/sci_cream
-      # Override the workflow-level skip: this is the only job that needs LFS
+      # Override the workflow-level skip: this is the only job that needs all LFS
       # file contents (visual regression snapshots), checked out via `lfs: true`.
       GIT_LFS_SKIP_SMUDGE: "0"
     steps:
@@ -118,6 +118,9 @@ jobs:
 
       - name: Run app visual regression tests with Playwright
         run: PORT=3002 pnpm test:visual
+
+      - name: Check the user guide's screenshots are current with Playwright
+        run: PORT=3002 pnpm test:guide
 
   eslint:
     runs-on: ubuntu-latest
@@ -226,6 +229,7 @@ jobs:
           cargo-installs: wasm-pack
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/sci-cream-package
+      - uses: ./.github/actions/fetch-guide-screenshots
 
       - name: Build app
         run: pnpm build

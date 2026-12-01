@@ -3,6 +3,7 @@ description: "Build /packages/app and seed the database with initial data"
 runs:
   using: "composite"
   steps:
+    - uses: ./.github/actions/fetch-guide-screenshots
     - name: Build app
       shell: bash
       run: pnpm --dir ./packages/app build
