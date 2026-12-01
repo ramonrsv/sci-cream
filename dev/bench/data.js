@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796163746218,
+  "lastUpdate": 1796163750622,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -804524,6 +804524,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/59c2fdb89db779decb2b21a6b4c578d230423335"
         },
         "date": 1796162616865,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52",
+          "message": "Set a guide shot's legend beside it\n\nA page wraps a shot and its lettered list in a `guide-figure` div,\nwhich renders as a `<figure>` with the list as its caption. The list\nsits beside the shot where 20rem fits, and below it otherwise. Any\nother content in the wrapper fails the build, as do missing blank\nlines, which leave its markdown unparsed.\n\nThe calculator page's recipe editor is the first, allowing the `div`\nalone past markdownlint's no-inline-html.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "0cd0ffbf0d041b69b1e52f6b53efb304c1037497",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2c19cc6aaf8553be1d3f04bb1ed367bdb914c52"
+        },
+        "date": 1796163749579,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
