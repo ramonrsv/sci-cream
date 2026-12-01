@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796160124026,
+  "lastUpdate": 1796160185466,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -821950,6 +821950,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b52a7e42508c574d82c5651f5db419b7ccbb3a5d"
         },
         "date": 1796101764119,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.12,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4ba9495edd221a604fd38877197bcda1ff80b407",
+          "message": "Start a user guide with generated screenshots\n\nA Playwright `guide` project captures the guide's screenshots into\npublic/images/guide/, once per theme, as <shot>.<theme>.png. Each\nshot's spec drives the app into state and names a frame and its\ncallouts, which shot.ts draws as lettered boxes before capturing.\n`test:guide` fails when an image no longer matches the UI, and\n`test:guide:update` rewrites the ones that changed.\n\nA page names a shot without its theme, as <shot>.png, and\ngetMarkdownPage renders it as the pair, the `.dark` class picking\nwhich one shows. A missing capture fails the build, so a shot is\ncaptured before a page names it. The content-links test resolves the\npairs, and fails on a capture no page shows.\n\nThe first page, guide/calculator, shows the recipe editor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T13:03:21-05:00",
+          "tree_id": "9a328247749d147881cef707820d2b96f03a6c2a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4ba9495edd221a604fd38877197bcda1ff80b407"
+        },
+        "date": 1796160097954,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
