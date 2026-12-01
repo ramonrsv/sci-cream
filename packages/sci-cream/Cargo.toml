@@ -13,6 +13,10 @@ license = "MIT OR Apache-2.0"
 keywords = ["ice-cream", "food-science", "webassembly", "wasm"]
 categories = ["science", "wasm"]
 
+# docs.rs builds default features only; `wasm` keeps `lib.rs`'s link to `wasm::Bridge` alive
+[package.metadata.docs.rs]
+features = ["wasm"]
+
 [features]
 # Enable WebAssembly target and npm package generation
 wasm = ["dep:wasm-bindgen", "dep:serde-wasm-bindgen"]
