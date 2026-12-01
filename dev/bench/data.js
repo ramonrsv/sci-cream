@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796092497676,
+  "lastUpdate": 1796092841886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -644023,6 +644023,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 579.25,
             "range": "15.82",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beccd1c19a2b23763d1accfd7e2f4a07ef508bac",
+          "message": "Add structured data for search engines\n\nlib/structured-data.ts builds the schema.org objects and JsonLd\nrenders them as JSON-LD, escaping < so no string can close the tag:\n\n- WebSite on the home page, which search results take the site name\n  from.\n- WebApplication on /calculator: a free UtilitiesApplication for any\n  browser, described as its metadata describes it.\n- BreadcrumbList on docs pages, the Reference index, and chapters,\n  through the docs contents, which must list each page, as the docs\n  content test already checks. The docs index, a single crumb, has\n  none: Google wants at least two.\n- BlogPosting on posts, credited to the site until posts carry a\n  byline.\n\nabsoluteUrl() in lib/site.ts serves these and the sitemap, and\nDOCS_TITLE moves to lib/docs.ts for the index and the breadcrumbs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T21:09:42-05:00",
+          "tree_id": "2568e8989f34e60ec8c74a5ecd665e79828e84f8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beccd1c19a2b23763d1accfd7e2f4a07ef508bac"
+        },
+        "date": 1796092749385,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 42.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.75,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 50.75,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2073.75,
+            "range": "48.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 326.25,
+            "range": "5.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 373,
+            "range": "4.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 351,
+            "range": "10.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 16663.88,
+            "range": "64.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 20.69,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 820.63,
+            "range": "11.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 56.38,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 52.88,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.38,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 122.25,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 65.75,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.37,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.43,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 567,
+            "range": "17.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 636.5,
+            "range": "20.66",
             "unit": "ms"
           }
         ]
