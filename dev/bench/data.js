@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796102018216,
+  "lastUpdate": 1796102035556,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -789257,6 +789257,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.79,
             "range": "0.59",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b52a7e42508c574d82c5651f5db419b7ccbb3a5d",
+          "message": "chore: Release app version 0.0.9",
+          "timestamp": "2026-12-01T00:00:58-05:00",
+          "tree_id": "b27251aa3bf53cec7211744348b89526e76de826",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b52a7e42508c574d82c5651f5db419b7ccbb3a5d"
+        },
+        "date": 1796101959563,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.47,
+            "range": "6.98",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.94,
+            "range": "4.56",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.92,
+            "range": "4.56",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 148.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 148.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.5,
+            "range": "5.01",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.64,
+            "range": "0.35",
             "unit": "ms"
           }
         ]
