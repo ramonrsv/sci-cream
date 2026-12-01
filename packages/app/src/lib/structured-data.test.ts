@@ -87,20 +87,34 @@ describe("docsBreadcrumbJsonLd", () => {
 });
 
 describe("blogPostingJsonLd", () => {
-  it("credits the post to the site, dated, at its URL, with its preview image", () => {
-    const post = { title: "Hello", description: "Hi.", date: "2026-05-01", path: "/blog/hello" };
-    const publisher = { "@type": "Organization", name: "Sci-Cream", url: `${SITE}/` };
-    expect(blogPostingJsonLd(post)).toEqual({
+  const jane = { name: "Jane Doe", url: "https://example.com/jane" };
+  const post = { title: "Hello", description: "Hi.", author: jane, path: "/blog/hello" };
+
+  it("credits the post to its author, published by the site, at its URL, with its image", () => {
+    expect(blogPostingJsonLd({ ...post, date: "2026-05-01", updated: "2026-06-15" })).toEqual({
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: "Hello",
       description: "Hi.",
       datePublished: "2026-05-01",
+      dateModified: "2026-06-15",
       url: `${SITE}/blog/hello`,
       mainEntityOfPage: `${SITE}/blog/hello`,
       image: `${SITE}/opengraph-image?v=1`,
-      author: publisher,
-      publisher,
+      author: { "@type": "Person", name: "Jane Doe", url: "https://example.com/jane" },
+      publisher: { "@type": "Organization", name: "Sci-Cream", url: `${SITE}/` },
     });
+  });
+
+  it("dates a post never revised as last modified when published", () => {
+    expect(blogPostingJsonLd({ ...post, date: "2026-05-01" })).toMatchObject({
+      datePublished: "2026-05-01",
+      dateModified: "2026-05-01",
+    });
+  });
+
+  it("gives an author without a page no URL", () => {
+    const { author } = blogPostingJsonLd({ ...post, author: { name: "Anonymous" } });
+    expect(author).toEqual({ "@type": "Person", name: "Anonymous" });
   });
 });

@@ -431,7 +431,9 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 - **`lib/auth.ts`** — NextAuth v5 (beta) with GitHub + Google OAuth providers.
 - **`app/blog/`**, **`app/docs/`** — markdown-rendered content. `app/docs/reference/` serves the
   crate's Reference instead, its chapters' HTML rendered by `lib/docs-reference.ts`. Its one entry
-  in `content/docs/_nav.json`, `reference`, places it and its chapters in the contents.
+  in `content/docs/_nav.json`, `reference`, places it and its chapters in the contents. A post's
+  frontmatter `author` is its key in `content/blog/_authors.json`, and `updated` the date of its
+  last substantive revision, which its byline, structured data, and Open Graph tags all show.
 
 #### UI layering pattern
 

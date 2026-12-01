@@ -26,7 +26,12 @@ const PUBLIC_ROOT = path.join(process.cwd(), "public");
 export interface Frontmatter {
   title: string;
   description?: string;
+  /** A blog post's publication date, `YYYY-MM-DD`. */
   date?: string;
+  /** A blog post's last substantive revision, `YYYY-MM-DD`, once it has one. */
+  updated?: string;
+  /** A blog post's author, by their key in `content/blog/_authors.json`. */
+  author?: string;
   [key: string]: unknown;
 }
 

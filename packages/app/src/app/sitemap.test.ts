@@ -58,6 +58,15 @@ describe("sitemap", () => {
     });
   });
 
+  it("dates a revised post by its revision", () => {
+    const frontmatter = { title: "First", date: "2026-05-01", updated: "2026-06-15" };
+    withBlogPosts([{ slug: "first-post", frontmatter }]);
+    expect(sitemap()).toContainEqual({
+      url: `${SITE}/blog/first-post`,
+      lastModified: "2026-06-15",
+    });
+  });
+
   it("leaves out the pages kept from search indexes", () => {
     const listed = urls();
     for (const path of ["/share", "/share/embed", "/signin", "/signup", "/admin/reports"]) {

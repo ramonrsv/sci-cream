@@ -3,6 +3,7 @@
  * Their URLs are absolute, as JSON-LD has no base to resolve a relative one against.
  */
 
+import type { BlogAuthor } from "@/lib/blog";
 import { DOCS_TITLE, docsHref, findDocsTrail, type DocsNavNode } from "@/lib/docs";
 import { absoluteUrl, OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
@@ -13,7 +14,7 @@ export type JsonLdObject = Record<string, unknown>;
 /** The vocabulary every object here is drawn from. */
 const CONTEXT = "https://schema.org";
 
-/** The site as its publisher, credited as the author of its posts. */
+/** The site, as the publisher of its posts. */
 const PUBLISHER = { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") };
 
 /** The site itself, for its home page: search results take the site name from this. */
@@ -71,21 +72,27 @@ export interface PostProps {
   description?: string;
   /** Publication date, `YYYY-MM-DD`. */
   date?: string;
+  /** Last substantive revision, `YYYY-MM-DD`, if any. */
+  updated?: string;
+  author: BlogAuthor;
   path: string;
 }
 
-/** A blog post, credited to the site, with the image its link preview shows. */
-export function blogPostingJsonLd({ title, description, date, path }: PostProps): JsonLdObject {
+/** A blog post by its author, published by the site, with the image its link preview shows. */
+export function blogPostingJsonLd(post: PostProps): JsonLdObject {
+  const { title, description, date, updated, author, path } = post;
   return {
     "@context": CONTEXT,
     "@type": "BlogPosting",
     headline: title,
     description,
     datePublished: date,
+    // A post never revised was last modified when it was published
+    dateModified: updated ?? date,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
     image: absoluteUrl(OG_IMAGE.url),
-    author: PUBLISHER,
+    author: { "@type": "Person", name: author.name, url: author.url },
     publisher: PUBLISHER,
   };
 }

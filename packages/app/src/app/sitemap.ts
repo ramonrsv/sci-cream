@@ -20,8 +20,8 @@ const STATIC_PATHS = [
 /**
  * Every page meant for search. The `noindex` ones are left out, as are draft posts.
  *
- * Only blog posts carry a `lastModified`, their date: a build time on every page would tell
- * crawlers nothing.
+ * Only blog posts carry a `lastModified`, their last revision or else their publication: a build
+ * time on every page would tell crawlers nothing.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getReferenceDocsSlugs().map((slug) => ({ url: absoluteUrl(docsHref(slug)) })),
     ...getMarkdownSummaries("blog").map(({ slug, frontmatter }) => ({
       url: absoluteUrl(`/blog/${slug}`),
-      lastModified: frontmatter.date,
+      lastModified: frontmatter.updated ?? frontmatter.date,
     })),
   ];
 }

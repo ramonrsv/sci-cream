@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { getPostAuthor } from "@/lib/blog";
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
-import { markdownPageMetadata } from "@/lib/metadata";
+import { blogPostMetadata } from "@/lib/metadata";
 import { blogPostingJsonLd } from "@/lib/structured-data";
+import { Byline } from "@/app/_elements/byline";
 import { JsonLd } from "@/app/_elements/json-ld";
 import { MarkdownArticle } from "@/app/_elements/markdown-article";
 import { CommentThread } from "@/app/_components/comment-thread";
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch {
     return {};
   }
-  return markdownPageMetadata("blog", page, `/blog/${slug}`);
+  return blogPostMetadata(page, getPostAuthor(page), `/blog/${slug}`);
 }
 
 /** Renders a single blog post from `content/blog/{slug}.md`. */
@@ -38,11 +40,13 @@ export default async function BlogSlugPage({ params }: Props) {
   } catch {
     notFound();
   }
-  const { title, description, date } = page.frontmatter;
+  const { title, description, date, updated } = page.frontmatter;
+  const author = getPostAuthor(page);
+  const path = `/blog/${slug}`;
   return (
     <div className="blog-post">
-      <JsonLd data={blogPostingJsonLd({ title, description, date, path: `/blog/${slug}` })} />
-      {date && <time className="text-txt-sec mb-2 block text-sm">{date}</time>}
+      <JsonLd data={blogPostingJsonLd({ title, description, date, updated, author, path })} />
+      <Byline author={author} date={date} updated={updated} />
       <MarkdownArticle page={page} />
       <CommentThread subject={{ type: "blog", key: slug }} />
     </div>

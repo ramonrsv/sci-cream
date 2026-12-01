@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import type { BlogAuthor } from "@/lib/blog";
 import type { MarkdownPage } from "@/lib/markdown";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
@@ -44,4 +45,22 @@ export function markdownPageMetadata(section: string, page: MarkdownPage, path: 
   verifyDefined(description, `content/${section}/${page.slug}.md has no description`);
   const metadata = pageMetadata({ title, description, path });
   return draft ? { ...metadata, robots: { index: false } } : metadata;
+}
+
+/** A blog post's metadata: a markdown page's, as an article by `author`, with its dates. */
+export function blogPostMetadata(post: MarkdownPage, author: BlogAuthor, path: string): Metadata {
+  const metadata = markdownPageMetadata("blog", post, path);
+  const { date, updated } = post.frontmatter;
+  return {
+    ...metadata,
+    authors: { name: author.name, url: author.url },
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: date,
+      modifiedTime: updated,
+      // A profile's URL, as Facebook takes it; the name, for an author without one
+      authors: author.url ?? author.name,
+    },
+  };
 }

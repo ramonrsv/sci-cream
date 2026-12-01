@@ -4,7 +4,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
 import { readJsonLd } from "@/__tests__/unit/json-ld";
-import { pageMetadata } from "@/lib/metadata";
+import { blogPostMetadata } from "@/lib/metadata";
 import { blogPostingJsonLd } from "@/lib/structured-data";
 
 const mockNotFound = vi.fn(() => {
@@ -14,6 +14,11 @@ const mockNotFound = vi.fn(() => {
 vi.mock("next/navigation", () => ({ notFound: () => mockNotFound() }));
 
 vi.mock("@/lib/markdown", () => ({ getMarkdownPage: vi.fn(), getMarkdownSlugs: vi.fn() }));
+
+const AUTHOR = vi.hoisted(() => ({ name: "Jane Doe", url: "https://example.com/jane" }));
+
+// Each post is credited to the one author; the lookup itself is covered by `lib/blog.test.ts`
+vi.mock("@/lib/blog", () => ({ getPostAuthor: vi.fn(() => AUTHOR) }));
 
 // The thread is a client island that reaches for the session and the database; these tests cover
 // the page's markdown rendering, so it is stubbed down to the subject it was handed.
@@ -25,6 +30,7 @@ vi.mock("@/app/_components/comment-thread", () => ({
 
 const { default: BlogSlugPage, generateStaticParams, generateMetadata } = await import("./page");
 const { getMarkdownPage, getMarkdownSlugs } = await import("@/lib/markdown");
+const { getPostAuthor } = await import("@/lib/blog");
 
 // ---------------------------------------------------------------------------
 // generateStaticParams
@@ -43,15 +49,14 @@ describe("generateStaticParams", () => {
 // ---------------------------------------------------------------------------
 
 describe("generateMetadata", () => {
-  it("returns title and description from frontmatter, credited to the post's route", async () => {
-    vi.mocked(getMarkdownPage).mockResolvedValue({
+  it("describes the post, by its author, from frontmatter, credited to its route", async () => {
+    const page = {
       slug: "my-post",
-      frontmatter: { title: "My Post", description: "A great post" },
-    });
+      frontmatter: { title: "My Post", description: "A great post", date: "2026-05-01" },
+    };
+    vi.mocked(getMarkdownPage).mockResolvedValue(page);
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: "my-post" }) });
-    expect(metadata).toEqual(
-      pageMetadata({ title: "My Post", description: "A great post", path: "/blog/my-post" }),
-    );
+    expect(metadata).toEqual(blogPostMetadata(page, AUTHOR, "/blog/my-post"));
   });
 
   it("keeps a draft post out of search", async () => {
@@ -98,22 +103,26 @@ describe("BlogSlugPage", () => {
   });
 
   it("describes the post to search engines, from its frontmatter", async () => {
-    vi.mocked(getMarkdownPage).mockResolvedValue({
-      slug: "hello",
-      frontmatter: { title: "Hello", description: "Hi.", date: "2026-05-01" },
-      contentHtml: "<p>Hello world</p>",
-    });
+    const frontmatter = { title: "Hello", description: "Hi.", date: "2026-05-01" };
+    const page = { slug: "hello", frontmatter: { ...frontmatter, updated: "2026-06-15" } };
+    vi.mocked(getMarkdownPage).mockResolvedValue({ ...page, contentHtml: "<p>Hello world</p>" });
     const { container } = render(
       await BlogSlugPage({ params: Promise.resolve({ slug: "hello" }) }),
     );
+    expect(getPostAuthor).toHaveBeenCalledWith(expect.objectContaining(page));
     expect(readJsonLd(container)).toEqual([
-      blogPostingJsonLd({
-        title: "Hello",
-        description: "Hi.",
-        date: "2026-05-01",
-        path: "/blog/hello",
-      }),
+      blogPostingJsonLd({ ...page.frontmatter, author: AUTHOR, path: "/blog/hello" }),
     ]);
+  });
+
+  it("credits the post's author in its byline", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "hello",
+      frontmatter: { title: "Hello" },
+      contentHtml: "<p>Hello world</p>",
+    });
+    render(await BlogSlugPage({ params: Promise.resolve({ slug: "hello" }) }));
+    expect(screen.getByRole("link", { name: "Jane Doe" })).toHaveAttribute("href", AUTHOR.url);
   });
 
   it("renders the date when present in frontmatter", async () => {
@@ -124,6 +133,16 @@ describe("BlogSlugPage", () => {
     });
     render(await BlogSlugPage({ params: Promise.resolve({ slug: "dated" }) }));
     expect(screen.getByText("2026-03-10")).toBeInTheDocument();
+  });
+
+  it("renders the revision date when present in frontmatter", async () => {
+    vi.mocked(getMarkdownPage).mockResolvedValue({
+      slug: "revised",
+      frontmatter: { title: "Revised", date: "2026-03-10", updated: "2026-04-02" },
+      contentHtml: "<p>Content</p>",
+    });
+    render(await BlogSlugPage({ params: Promise.resolve({ slug: "revised" }) }));
+    expect(screen.getByText("2026-04-02")).toBeInTheDocument();
   });
 
   it("omits the date element when date is absent from frontmatter", async () => {
