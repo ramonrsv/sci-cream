@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796097585173,
+  "lastUpdate": 1796097598319,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -815329,6 +815329,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/beccd1c19a2b23763d1accfd7e2f4a07ef508bac"
         },
         "date": 1796092057468,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 704.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2411.23,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "348a7b79b86fe3b3c8c92d6f73da012a82f828e8",
+          "message": "Credit blog posts to their author in a byline\n\nA post's frontmatter names its author by key in\ncontent/blog/_authors.json, which holds each author's name and an\noptional link, and may give the date of its last substantive revision\nas `updated`, set by hand so a typo fix doesn't count. A missing or\nunlisted author fails the build, naming the post.\n\nThe byline above each post credits the author, linked to their page,\nwith the post's dates. Its BlogPosting structured data credits the\nauthor as a Person, the site staying the publisher, and gains a\ndateModified; the sitemap dates a revised post by its revision.\n\nIts Open Graph tags describe it as an article, with its author and\ndates, and its page names its author for any other reader.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T22:42:48-05:00",
+          "tree_id": "265f90eb6ba3a0daf3018c83196b74a5edf38298",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/348a7b79b86fe3b3c8c92d6f73da012a82f828e8"
+        },
+        "date": 1796097493351,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
