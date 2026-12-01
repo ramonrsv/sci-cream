@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796162617691,
+  "lastUpdate": 1796162654576,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -698295,6 +698295,58 @@ window.BENCHMARK_DATA = {
             "range": "±2.63%",
             "unit": "ops/sec",
             "extra": "88 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "59c2fdb89db779decb2b21a6b4c578d230423335",
+          "message": "Check the user guide's screenshots in CI\n\n`visual_tests` runs `test:guide` after the visual run, so a UI change\nthat leaves a shot stale fails CI.\n\nEvery other job building the app skips LFS, leaving each guide shot a\npointer the build can't size. A `fetch-guide-screenshots` action pulls\n`public/images/guide/` alone before each build: in the shared build\naction, and in `bundle_benchmarks`, which builds without it.\n\nCLAUDE.md lists the two scripts and says how the shots are generated,\nnamed, and kept current.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T16:59:44-05:00",
+          "tree_id": "4be3f7650fc6b6df6880d60f008a97b687ad7d5d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/59c2fdb89db779decb2b21a6b4c578d230423335"
+        },
+        "date": 1796162535232,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 49083,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 459848,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 34665,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 343462,
+            "range": "±1.42%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
