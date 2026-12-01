@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+## [0.0.9] - 2026-12-01
+
 ### Added
 
 - A home page at `/`, in place of the redirect to `/calculator`:
@@ -358,7 +360,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- next-url -->
 
-[Unreleased]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.8...HEAD
+[Unreleased]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.9...HEAD
+[0.0.9]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.8...app-v0.0.9
 [0.0.8]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.7...app-v0.0.8
 [0.0.7]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.6...app-v0.0.7
 [0.0.6]: https://github.com/ramonrsv/sci-cream/compare/app-v0.0.5...app-v0.0.6
