@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796101219705,
+  "lastUpdate": 1796101223877,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -799517,6 +799517,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/21e9a2cfeb25af3a3c265abc6869b112ab0b227c"
         },
         "date": 1796099886888,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e2c20f7e554279dc31894447ad9416d6347fd7f5",
+          "message": "Let docs and blog pages cite the bibliography\n\nA numbered footnote, [^34], in a docs page or blog post now renders\nentry 34 of the crate's bibliography, which getMarkdownPage appends,\nwhile a named footnote stays ordinary markdown the page defines.\ngen-data's notes follow the same rules, from one citeBibliography in\nsrc/ts/citations.ts.\n\ngen-data writes the bibliography for the package's new ./bibliography\nentry, which keeps it out of client bundles, and reads it through\nscripts/lib/bibliography.ts, salvaged from the \"gen-guide\" stash. The\nnotes it generates are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:43:46-05:00",
+          "tree_id": "65157b1c030afb38b41524868ae1c5139ad8e6c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e2c20f7e554279dc31894447ad9416d6347fd7f5"
+        },
+        "date": 1796101223095,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
