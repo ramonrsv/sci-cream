@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796102507504,
+  "lastUpdate": 1796160124026,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -697580,6 +697580,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.09%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4ba9495edd221a604fd38877197bcda1ff80b407",
+          "message": "Start a user guide with generated screenshots\n\nA Playwright `guide` project captures the guide's screenshots into\npublic/images/guide/, once per theme, as <shot>.<theme>.png. Each\nshot's spec drives the app into state and names a frame and its\ncallouts, which shot.ts draws as lettered boxes before capturing.\n`test:guide` fails when an image no longer matches the UI, and\n`test:guide:update` rewrites the ones that changed.\n\nA page names a shot without its theme, as <shot>.png, and\ngetMarkdownPage renders it as the pair, the `.dark` class picking\nwhich one shows. A missing capture fails the build, so a shot is\ncaptured before a page names it. The content-links test resolves the\npairs, and fails on a capture no page shows.\n\nThe first page, guide/calculator, shows the recipe editor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T13:03:21-05:00",
+          "tree_id": "9a328247749d147881cef707820d2b96f03a6c2a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4ba9495edd221a604fd38877197bcda1ff80b407"
+        },
+        "date": 1796160061059,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 91877,
+            "range": "±1.80%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 659766,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 59549,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 401069,
+            "range": "±2.63%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
           }
         ]
       }
