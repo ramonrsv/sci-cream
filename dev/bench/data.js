@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796098681910,
+  "lastUpdate": 1796098688945,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -693285,6 +693285,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.78%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5602a2599c24b186240219ce3dd5ed8c63b13807",
+          "message": "Describe each Reference chapter for search results\n\nEach chapter's description in docs/_chapters.json, which its page in\nthe app's Reference gives as its meta description, now says what the\nchapter covers in ice cream terms, naming the ingredients it covers.\nThe dairy and milk protein ones name the functional properties those\nchapters are to cover.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T23:07:13-05:00",
+          "tree_id": "84353b904f1aea4f0ccad36cc689caf87298cd19",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5602a2599c24b186240219ce3dd5ed8c63b13807"
+        },
+        "date": 1796098581742,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 53139,
+            "range": "±2.92%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 403376,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 36840,
+            "range": "±0.71%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 300918,
+            "range": "±1.21%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
           }
         ]
       }
