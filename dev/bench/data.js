@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796244664158,
+  "lastUpdate": 1796244691731,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -704306,6 +704306,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 364400,
             "range": "±1.58%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dda2901b8188f7b6be987e95d5ce7235d91d3adf",
+          "message": "Drop Auto from the properties table\n\nThe table's Auto filter showed a fixed list of 21 keys whatever the\nrecipe, several of them zero for most recipes, and left out POD. The\ntable now offers Active, All, and Custom, defaulting to Active, as the\ncomposition table does; a stored Auto falls back to Active. A separate\noverview is to give the quick read.\n\nTests that relied on Auto now check Active, or Custom for the default\nselection. The KeyFilterSelect visual test takes its Auto shot from the\nWatchers panel. The share tests look up ingredient cells within the\ningredient table, since property rows like Sucrose, Fructose, and Salt\nnow share their names.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "13648751a318b9dcd4eb1c72b122d4be2a25ebe3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dda2901b8188f7b6be987e95d5ce7235d91d3adf"
+        },
+        "date": 1796244579865,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 47085,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 433289,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31661,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 333872,
+            "range": "±1.12%",
             "unit": "ops/sec",
             "extra": "89 samples"
           }
