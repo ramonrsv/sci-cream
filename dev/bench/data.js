@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796248368287,
+  "lastUpdate": 1796248428980,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -804604,6 +804604,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.11,
             "range": "0.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b5ff06e698e486d27a9091606627f56c3bc7bdb",
+          "message": "Set the API docs' colors to the app's\n\nIn dark, rustdoc's sidebar and content sat on lighter, cooler greys\nthan the app around its frame, with bright scrollbar tracks, so they\nlooked out of place. The site docs' header now sets rustdoc's sidebar\nto the app's page color, beside the app's own sidebar, its content to\nthe app's surface color, and its scrollbars to the app's own: a\nborder-colored thumb on the surface color. Both themes get the same\npairings; in light, only the sidebar and scrollbars change on screen.\n\nRustdoc's link, item, and highlighting colors stay its own.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T15:14:37-05:00",
+          "tree_id": "af60db3a83cc3410f107d0e47b9237e31d61ea21",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b5ff06e698e486d27a9091606627f56c3bc7bdb"
+        },
+        "date": 1796248301273,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.41,
+            "range": "8.77",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.27,
+            "range": "5.95",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.24,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 198,
+            "range": "14.97",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 39,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 198,
+            "range": "14.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.6,
+            "range": "8.06",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.19,
+            "range": "0.35",
             "unit": "ms"
           }
         ]
