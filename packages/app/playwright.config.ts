@@ -41,7 +41,11 @@ export default defineConfig({
     {
       name: "benches",
       testDir: "./src/__benches__/e2e",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        // Else `performance.memory` is rounded and seldom updated, so it misses allocations
+        launchOptions: { args: ["--enable-precise-memory-info"] },
+      },
       fullyParallel: false /* Disable parallel tests for benchmarks */,
       workers: 1 /* Single worker to avoid interference */,
     },

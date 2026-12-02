@@ -1,3 +1,5 @@
+import type { Page } from "@playwright/test";
+
 import { BenchmarkResultForUpload, analyzeMeasurements } from "@/__benches__/util";
 
 /**
@@ -53,12 +55,14 @@ export async function doBenchmarkTimeMeasurements(
  * @param name - A descriptive name for the benchmark, used for logging and result identification
  * @param run - An async function that performs the benchmark and returns a memory usage in bytes.
  * @param warmupRuns - Leading runs discarded before recording, to prime one-time allocations.
+ * @param unit - The unit the results are logged in.
  */
 export async function doBenchmarkMemoryMeasurements(
   countRuns: number,
   name: string,
   run: () => Promise<number>,
   warmupRuns: number = 1,
+  unit: "MB" | "KB" = "MB",
 ) {
   const measurements: number[] = [];
 
@@ -70,13 +74,81 @@ export async function doBenchmarkMemoryMeasurements(
   const { central, min, max, spread } = analyzeMeasurements(measurements);
 
   const fmtMem = (m: number) =>
-    `${Math.round(m / 1024 / 1024)
+    `${Math.round(m / (unit === "MB" ? 1024 * 1024 : 1024))
       .toFixed(0)
-      .padStart(4)} MB`;
+      .padStart(4)} ${unit}`;
 
   console.log(`${name.padEnd(45)} memory: [${fmtMem(min)}, ${fmtMem(central)}, ${fmtMem(max)}]`);
 
   return { name, central, min, max, spread };
+}
+
+/** JS heap memory usage snapshot from the Chromium Performance API */
+export type MemoryUsage = {
+  usedJSHeapSize: number;
+  totalJSHeapSize: number;
+  jsHeapSizeLimit: number;
+};
+
+/** Chromium-specific extension to the Performance API that exposes memory usage */
+interface PerformanceWithMemory extends Performance {
+  memory: MemoryUsage;
+}
+
+/** Get current JS heap memory usage; only supported in Chromium-based browsers */
+export async function getMemoryUsage(page: Page, browser: string): Promise<MemoryUsage> {
+  if (browser !== "chromium") {
+    throw new Error("Memory usage measurement is only supported in Chromium-based browsers");
+  }
+
+  return page.evaluate(() => {
+    const mem = (performance as PerformanceWithMemory).memory;
+    return {
+      usedJSHeapSize: mem.usedJSHeapSize,
+      totalJSHeapSize: mem.totalJSHeapSize,
+      jsHeapSizeLimit: mem.jsHeapSizeLimit,
+    };
+  });
+}
+
+/** Get used JS heap size in bytes; only supported in Chromium-based browsers */
+export async function getUsedJSHeapSize(page: Page, browser: string): Promise<number> {
+  return (await getMemoryUsage(page, browser)).usedJSHeapSize;
+}
+
+/** How close two readings of {@link getCollectedHeapSize} are once its purges have settled. */
+const SETTLED_HEAP_DIFFERENCE = 16 * 1024;
+
+/** Purges {@link getCollectedHeapSize} makes before it gives up on its readings settling. */
+const MAX_HEAP_PURGES = 6;
+
+/**
+ * The memory `page`'s renderer holds once collected, in bytes: V8's heap, for JavaScript, Blink's,
+ * for the DOM and layout, and the backing stores of array buffers, WebAssembly's memory among
+ * them. Chromium only, through its DevTools protocol.
+ *
+ * Collected under simulated critical memory pressure, which also drops what V8 and Blink cache,
+ * until two readings agree: after work, one purge leaves caches the next drops, about 5 MB in the
+ * calculator, so a reading counts only what outlasts them all.
+ */
+export async function getCollectedHeapSize(page: Page): Promise<number> {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    let last: number | undefined;
+    for (let i = 0; i < MAX_HEAP_PURGES; i++) {
+      await cdp.send("HeapProfiler.collectGarbage");
+      await cdp.send("Memory.simulatePressureNotification", { level: "critical" });
+      // The purge the notification starts runs after it returns
+      await page.waitForTimeout(500);
+      const heap = await cdp.send("Runtime.getHeapUsage");
+      const size = heap.usedSize + heap.embedderHeapUsedSize + heap.backingStorageSize;
+      if (last !== undefined && Math.abs(size - last) < SETTLED_HEAP_DIFFERENCE) return size;
+      last = size;
+    }
+    throw new Error(`The heap didn't settle within ${MAX_HEAP_PURGES} purges`);
+  } finally {
+    await cdp.detach();
+  }
 }
 
 /** Helper function to measure the execution time of an async function in milliseconds */

@@ -287,39 +287,6 @@ export function getSignupButton(page: Page) {
   return page.locator("#signup-button");
 }
 
-/** JS heap memory usage snapshot from the Chromium Performance API */
-export type MemoryUsage = {
-  usedJSHeapSize: number;
-  totalJSHeapSize: number;
-  jsHeapSizeLimit: number;
-};
-
-/** Chromium-specific extension to the Performance API that exposes memory usage */
-interface PerformanceWithMemory extends Performance {
-  memory: MemoryUsage;
-}
-
-/** Get current JS heap memory usage; only supported in Chromium-based browsers */
-export async function getMemoryUsage(page: Page, browser: string): Promise<MemoryUsage> {
-  if (browser !== "chromium") {
-    throw new Error("Memory usage measurement is only supported in Chromium-based browsers");
-  }
-
-  return page.evaluate(() => {
-    const mem = (performance as PerformanceWithMemory).memory;
-    return {
-      usedJSHeapSize: mem.usedJSHeapSize,
-      totalJSHeapSize: mem.totalJSHeapSize,
-      jsHeapSizeLimit: mem.jsHeapSizeLimit,
-    };
-  });
-}
-
-/** Get used JS heap size in bytes; only supported in Chromium-based browsers */
-export async function getUsedJSHeapSize(page: Page, browser: string): Promise<number> {
-  return (await getMemoryUsage(page, browser)).usedJSHeapSize;
-}
-
 /** Elements used to verify recipe paste, so they can be set up outside of benchmark loops */
 export type RecipeUpdateCheckElements = {
   ingIdx: number;
