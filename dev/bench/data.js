@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796235425815,
+  "lastUpdate": 1796235581114,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -797531,6 +797531,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.54,
             "range": "0.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e65b327328c4fed7b7ef6ac7916eed93fc32a1d0",
+          "message": "Upload Vercel deploys as a single archive\n\nA prebuilt deploy uploaded each changed file as its own request, and\nwith the rustdoc and Next.js output that ran past the free plan's\n5000 uploads a day after a handful of deploys, failing the rest with\n\"api-upload-free\". `--archive=tgz` sends one archive per deploy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "1f9975ef0795366db1fdcad27f64c73814f43388",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e65b327328c4fed7b7ef6ac7916eed93fc32a1d0"
+        },
+        "date": 1796235471320,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 72.11,
+            "range": "9.29",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.09,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.04,
+            "range": "0.81",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 182.5,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 182.5,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 66.5,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.65,
+            "range": "0.55",
             "unit": "ms"
           }
         ]
