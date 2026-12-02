@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796246284238,
+  "lastUpdate": 1796246512958,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -656791,6 +656791,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 534.63,
             "range": "23.57",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df",
+          "message": "Require autoHeuristic only where Auto is offered\n\nKeyFilterSelect's autoHeuristic prop is now required where its\nsupported filters include Auto, by default among them, and refused\nwhere they don't. getEnabledKeys takes it as optional and throws on\nAuto without one. The properties and composition tables, which offer\nno Auto, drop their stub heuristics.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "781d39dee91a7e8c787297e5cd2879f50cb096f4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df"
+        },
+        "date": 1796246436989,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 30.38,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 35.75,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 43.38,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1580.75,
+            "range": "29.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 261.25,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 268.25,
+            "range": "3.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 277.5,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 13474.63,
+            "range": "48.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 19.55,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 706.88,
+            "range": "12.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 43.5,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40.88,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.25,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 30.13,
+            "range": "0.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 105.25,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 53.88,
+            "range": "1.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.05,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.45,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 513,
+            "range": "27.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 537,
+            "range": "23.86",
             "unit": "ms"
           }
         ]
