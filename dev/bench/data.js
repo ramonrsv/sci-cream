@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796246512958,
+  "lastUpdate": 1796247051056,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -832793,6 +832793,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df"
         },
         "date": 1796245813076,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.94,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.22,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "601acf8d13ee060eb1c373d77138343f783b2a07",
+          "message": "Drop Auto from the composition breakdown\n\nThe breakdown's Auto filter kept the keys some ingredient has, the same\ntest Active applies. It now offers Active, All, and Custom, defaulting\nto Active, as the properties and composition tables do; a stored Auto\nfalls back to Active. The Custom reset restores the default selection,\nnot every non-empty key.\n\nTests check the Active default and that Auto is not offered. The filter\npersistence tests use All, since Active is now the default.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:47-05:00",
+          "tree_id": "3e39667fe8082a03bd590bbdb6068f00ac547660",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/601acf8d13ee060eb1c373d77138343f783b2a07"
+        },
+        "date": 1796246975633,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
