@@ -148,6 +148,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await selectOption(page, selector, KeyFilter.Custom);
 
     const modes: [GroupBy, string][] = [
+      [GroupBy.Ungrouped, "flat"],
       [GroupBy.GroupedOnce, "grouped-once"],
       [GroupBy.GroupedRepeat, "grouped-repeat"],
     ];

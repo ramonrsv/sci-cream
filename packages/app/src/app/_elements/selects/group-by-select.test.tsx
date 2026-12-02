@@ -51,9 +51,9 @@ describe("GroupBySelect", () => {
     expect(wrapper!.querySelector('[aria-haspopup="listbox"]')).toBeInTheDocument();
   });
 
-  it("defaults to Ungrouped", () => {
+  it("defaults to GroupedRepeat", () => {
     render(<TestWrapper />);
-    expect(currentGroupBy).toBe(GroupBy.Ungrouped);
+    expect(currentGroupBy).toBe(GroupBy.GroupedRepeat);
   });
 
   it("offers the three grouping options with readable labels", async () => {
@@ -80,8 +80,8 @@ describe("GroupBySelect", () => {
   });
 
   it("restores a persisted selection on mount", async () => {
-    localStorage.setItem("group-by", JSON.stringify(GroupBy.GroupedRepeat));
+    localStorage.setItem("group-by", JSON.stringify(GroupBy.Ungrouped));
     render(<TestWrapper />);
-    await waitFor(() => expect(currentGroupBy).toBe(GroupBy.GroupedRepeat));
+    await waitFor(() => expect(currentGroupBy).toBe(GroupBy.Ungrouped));
   });
 });

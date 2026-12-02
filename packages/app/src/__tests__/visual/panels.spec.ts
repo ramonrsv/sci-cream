@@ -200,8 +200,10 @@ test.describe("Visual Regression: Panels, Properties Group-by Modes", () => {
     });
   };
 
+  testGroupedMode(GroupBy.Ungrouped, KeyFilter.All, "flat-all");
   testGroupedMode(GroupBy.GroupedOnce, KeyFilter.All, "once-all");
   testGroupedMode(GroupBy.GroupedRepeat, KeyFilter.All, "repeat-all");
+  testGroupedMode(GroupBy.Ungrouped, KeyFilter.Active, "flat-active");
   testGroupedMode(GroupBy.GroupedOnce, KeyFilter.Active, "once-active");
   testGroupedMode(GroupBy.GroupedRepeat, KeyFilter.Active, "repeat-active");
 });
