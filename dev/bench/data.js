@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796248795847,
+  "lastUpdate": 1796249047672,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -660682,6 +660682,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 592.38,
             "range": "32.52",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "93eedc8b0350ea821cb96c5e34cead37cd12fd07",
+          "message": "Show the API docs inside the app shell\n\n/rustdoc/<path> is now an app route that frames rustdoc's page, so the\nheader and sidebar stay while reading the API docs, and every existing\nlink keeps working. The files move to /rustdoc-files/, which only the\nframe loads; both stay noindex. Each page is prerendered, its title and\ndescription read from rustdoc's own, so a path rustdoc never wrote is a\n404.\n\nThe frame copies its page and section into the address bar and title,\nso reloads and copied links land on it, and Back steps through it. A\nroute's #section, which the server never sees, is passed to the frame\nonce its page loads.\n\ndoc:site heads every rustdoc page with docs/site/in-header.html, which\nmoves a page opened outside the frame into it, sends links to other\nsites to a new tab, and sets rustdoc's theme from the app's toggle,\nlive through the storage event. docs.rs never gets it.\n\n/rustdoc/ links are app routes now, so the sidebar's API item, the\nhome footer's, and notes' and spec docs' links open in place. The API\nitem is active on every docs page. The touch drawer also closes when a\ntap moves focus into a frame, which the app's pointerdown never sees.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T15:14:00-05:00",
+          "tree_id": "75986eda056c7edd9d35484d2fad86df6fe91bae",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/93eedc8b0350ea821cb96c5e34cead37cd12fd07"
+        },
+        "date": 1796248917614,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 60.88,
+            "range": "7.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 55.13,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 61.38,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2553.88,
+            "range": "28.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 358.88,
+            "range": "6.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 369.25,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 382.13,
+            "range": "7.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 18459.25,
+            "range": "59.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 22.03,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 916.88,
+            "range": "11.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 65.5,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 65.25,
+            "range": "2.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 51.25,
+            "range": "2.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 46.88,
+            "range": "0.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 143.88,
+            "range": "4.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 92.63,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 60.66,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 45.41,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 667.38,
+            "range": "14.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 768.25,
+            "range": "39.93",
             "unit": "ms"
           }
         ]
