@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796169930951,
+  "lastUpdate": 1796169935654,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -808712,6 +808712,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cec0e68ab33ba0720bb8cf122eea970271069293"
         },
         "date": 1796167692440,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0f911fc1c0909ff301a5e32b5b16e33e8828aaf9",
+          "message": "Name the Sci-Cream app in the crate's intro\n\nThe README's and crate docs' intro now names the Sci-Cream ice cream\ncalculator, linked at www.sci-cream.ca, as a web application built on\nthe crate. Its links to the crate's own docs stay on docs.rs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:48:00-05:00",
+          "tree_id": "75674b975aed5a35db8f0452d9bac7d815eca80a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0f911fc1c0909ff301a5e32b5b16e33e8828aaf9"
+        },
+        "date": 1796169934700,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
