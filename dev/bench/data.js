@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796245961585,
+  "lastUpdate": 1796246067662,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -799593,6 +799593,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.52,
             "range": "0.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df",
+          "message": "Require autoHeuristic only where Auto is offered\n\nKeyFilterSelect's autoHeuristic prop is now required where its\nsupported filters include Auto, by default among them, and refused\nwhere they don't. getEnabledKeys takes it as optional and throws on\nAuto without one. The properties and composition tables, which offer\nno Auto, drop their stub heuristics.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "781d39dee91a7e8c787297e5cd2879f50cb096f4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df"
+        },
+        "date": 1796245957276,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.51,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.54,
+            "range": "5.12",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.48,
+            "range": "5.10",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 195,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 195,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.01,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.86,
+            "range": "0.67",
             "unit": "ms"
           }
         ]
