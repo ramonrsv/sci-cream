@@ -98,6 +98,34 @@ test.describe("API docs", () => {
     await expect(page).toHaveURL(at(INDEX));
   });
 
+  test("returns on Back to the page the frame had moved to", async ({ page, browserName }) => {
+    // WebKit's entries for the frame's moves keep the window's address as of its own last
+    // navigation, not the app's replacement, and the frame, removed elsewhere, can't restore it
+    test.fixme(browserName === "webkit", "WebKit's Back restores the address before frame moves");
+    await goToDocs(page, INDEX);
+    await docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first().click();
+    await expect(page).toHaveURL(at(RECIPE));
+    await showSidebarItems(page);
+    await navigateViaSidebar(page, "/calculator");
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(at(RECIPE));
+    await expect(docs(page).locator("h1")).toContainText("Recipe");
+  });
+
+  test("moves the frame to a page the app goes to, once the frame has moved", async ({ page }) => {
+    await goToDocs(page, INDEX);
+    await docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first().click();
+    await expect(page).toHaveURL(at(RECIPE));
+    await showSidebarItems(page);
+
+    await navigateViaSidebar(page, INDEX);
+
+    await expect(docs(page).locator("h1")).toContainText("sci_cream");
+    await expect(page).toHaveTitle(/^sci_cream - Rust \| Sci-Cream$/);
+  });
+
   test("moves a page opened outside the frame into it", async ({ page }) => {
     await page.goto("/rustdoc-files/sci_cream/recipe/struct.Recipe.html#method.new");
 

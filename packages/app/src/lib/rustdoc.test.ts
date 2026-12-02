@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { rustdocFileUrl, rustdocRouteOf } from "@/lib/rustdoc";
+import { rustdocFileOf, rustdocRouteOf } from "@/lib/rustdoc";
 
-describe("rustdocFileUrl", () => {
+describe("rustdocFileOf", () => {
   it("names the file a route's page is, under /rustdoc-files/", () => {
-    expect(rustdocFileUrl(["sci_cream", "recipe", "struct.Recipe.html"])).toBe(
+    expect(rustdocFileOf("/rustdoc/sci_cream/recipe/struct.Recipe.html")).toBe(
       "/rustdoc-files/sci_cream/recipe/struct.Recipe.html",
+    );
+  });
+
+  it("throws for a path outside the API docs", () => {
+    expect(() => rustdocFileOf("/docs/reference")).toThrow(
+      "Not a route of the API docs: /docs/reference",
     );
   });
 });
@@ -21,11 +27,9 @@ describe("rustdocRouteOf", () => {
     );
   });
 
-  it("returns the file's own route, the inverse of `rustdocFileUrl`", () => {
-    const path = ["sci_cream", "src", "sci_cream", "lib.rs.html"];
-    expect(rustdocRouteOf({ pathname: rustdocFileUrl(path), hash: "" })).toBe(
-      `/rustdoc/${path.join("/")}`,
-    );
+  it("returns the file's own route, the inverse of `rustdocFileOf`", () => {
+    const route = "/rustdoc/sci_cream/src/sci_cream/lib.rs.html";
+    expect(rustdocRouteOf({ pathname: rustdocFileOf(route), hash: "" })).toBe(route);
   });
 
   // A frame showing anything else, such as the blank page it starts on, has no route to show:

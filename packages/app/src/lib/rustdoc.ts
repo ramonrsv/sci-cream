@@ -12,9 +12,12 @@ export const RUSTDOC_ROUTE = "/rustdoc/";
 /** Where rustdoc's pages are served as files, for the frame, from `copy-rustdoc.sh`'s copy. */
 export const RUSTDOC_FILES = "/rustdoc-files/";
 
-/** The file the frame loads for the page at `path`, its segments under `/rustdoc/`. */
-export function rustdocFileUrl(path: readonly string[]): string {
-  return `${RUSTDOC_FILES}${path.map(encodeURIComponent).join("/")}`;
+/** The file the frame shows for the route at `pathname`, under `/rustdoc/`. */
+export function rustdocFileOf(pathname: string): string {
+  if (!pathname.startsWith(RUSTDOC_ROUTE)) {
+    throw new Error(`Not a route of the API docs: ${pathname}`);
+  }
+  return `${RUSTDOC_FILES}${pathname.slice(RUSTDOC_ROUTE.length)}`;
 }
 
 /** The route showing the file at `location`, hash and all, or `undefined` for any other URL. */

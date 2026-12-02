@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-import { rustdocRouteOf } from "@/lib/rustdoc";
+import { rustdocFileOf, rustdocRouteOf } from "@/lib/rustdoc";
 import { SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
 
@@ -33,12 +34,20 @@ function followFramePage(frame: HTMLIFrameElement) {
 }
 
 /**
- * The API docs' page at `src`, a file rustdoc wrote, in a frame filling the content pane. The page
- * runs on rustdoc's own scripts, its sidebar and search included; its head script, from the crate's
- * `docs/site/in-header.html`, sends links out of the frame and sets its theme from the app's.
+ * The API docs' page the address bar names, a file rustdoc wrote, in a frame filling the content
+ * pane. The page runs on rustdoc's own scripts, its sidebar and search included; its head script,
+ * from the crate's `docs/site/in-header.html`, sends links out of the frame and sets its theme from
+ * the app's.
+ *
+ * The page is the address bar's, not the route's: replacing the address bar as the frame moves
+ * leaves Next's state with the page the route rendered, so Next can restore the route on Back, or
+ * keep it on a link, for a page the frame has since left.
  */
-export function RustdocFrame({ src }: { src: string }) {
+export function RustdocFrame() {
+  const pathname = usePathname();
   const frameRef = useRef<HTMLIFrameElement>(null);
+  // The page it starts on; the frame then moves on its own, or as the effect below moves it
+  const [src] = useState(() => rustdocFileOf(pathname));
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -61,6 +70,16 @@ export function RustdocFrame({ src }: { src: string }) {
     frame.addEventListener("load", onLoad);
     return () => frame.removeEventListener("load", onLoad);
   }, [src]);
+
+  // The address bar moving to another page without the frame, as Back or a link does
+  useEffect(() => {
+    const page = frameRef.current?.contentWindow;
+    // Before the frame's first page, which is the address bar's
+    if (!page || rustdocRouteOf(page.location) === undefined) return;
+    const file = rustdocFileOf(pathname);
+    // Replaced, as the address bar's move made the history entry
+    if (page.location.pathname !== file) page.location.replace(`${file}${window.location.hash}`);
+  }, [pathname]);
 
   return (
     <iframe ref={frameRef} src={src} title="API documentation" className="block h-full w-full" />

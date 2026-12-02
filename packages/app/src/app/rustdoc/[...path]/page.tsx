@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { RustdocFrame } from "@/app/_components/rustdoc-frame";
-import { rustdocFileUrl } from "@/lib/rustdoc";
 import { listRustdocPages, readRustdocHead } from "@/lib/rustdoc-pages";
 
 interface Props {
@@ -21,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return readRustdocHead((await params).path);
 }
 
-/** Renders the API docs' page at `path`, in a frame. */
-export default async function RustdocPage({ params }: Props) {
-  return <RustdocFrame src={rustdocFileUrl((await params).path)} />;
+/** Renders the API docs' page at `path`, the address bar's, in a frame. */
+export default function RustdocPage() {
+  return <RustdocFrame />;
 }
