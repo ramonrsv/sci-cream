@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796247316433,
+  "lastUpdate": 1796247345305,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -706076,6 +706076,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 335966,
             "range": "±0.96%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f1cc3a2f7f6aee599fd47daad8db341fbd9d537c",
+          "message": "Group properties with repeats by default\n\nThe global group-by preference now starts at GroupedRepeat, not\nUngrouped. The provider never writes its default to storage, so only\nusers who picked a grouping keep theirs.\n\nThe properties table's group-by visual tests gain Flat cases, which\nthe default covered before. The GroupBySelect restore test stores\nUngrouped, as GroupedRepeat is now the default.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:48-05:00",
+          "tree_id": "67eb7c96579cac2cb09bfdefe10dcb9cb2d5a241",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f1cc3a2f7f6aee599fd47daad8db341fbd9d537c"
+        },
+        "date": 1796247267054,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 67647,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 615171,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50195,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 540181,
+            "range": "±0.74%",
             "unit": "ops/sec",
             "extra": "94 samples"
           }
