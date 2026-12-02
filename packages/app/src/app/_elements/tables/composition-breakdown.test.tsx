@@ -495,13 +495,20 @@ describe("CompositionBreakdownView", () => {
   });
 
   describe("KeyFilter Integration", () => {
-    it("should default to KeyFilter.Auto", () => {
+    it("should default to KeyFilter.Active", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Auto);
+      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Active);
     });
 
-    it("should show no composition columns in Auto mode when the recipe is empty", () => {
+    it("should support Active, All, and Custom but not Auto", async () => {
+      const recipeCtx = makeMockRecipeContext([]);
+      const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
+      const labels = await getSelectOptionLabels(container, "#key-filter-select");
+      expect(labels).toEqual([KeyFilter.Active, KeyFilter.All, KeyFilter.Custom]);
+    });
+
+    it("should show no composition columns by default when the recipe is empty", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
       const headers = container.querySelectorAll(
@@ -510,7 +517,7 @@ describe("CompositionBreakdownView", () => {
       expect(headers).toHaveLength(0);
     });
 
-    it("should show non-zero composition columns in Auto mode for a populated recipe", () => {
+    it("should show non-zero composition columns by default for a populated recipe", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
       const headers = container.querySelectorAll(
@@ -715,14 +722,28 @@ describe("CompositionBreakdownView", () => {
       );
       await act(async () => {});
 
-      await setKeyFilterSelect(container, KeyFilter.Active);
+      await setKeyFilterSelect(container, KeyFilter.All);
       await act(async () => {});
 
-      expect(localStorage.getItem(FILTER_KEY)).toBe(JSON.stringify(KeyFilter.Active));
+      expect(localStorage.getItem(FILTER_KEY)).toBe(JSON.stringify(KeyFilter.All));
     });
 
     it("restores the KeyFilter value on remount", async () => {
-      localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Active));
+      localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.All));
+      const recipeCtx = makeMockRecipeContext([]);
+      const { container } = render(
+        <CompositionBreakdownView
+          recipes={recipeCtx.recipes}
+          persistKey={STORAGE_KEYS.compositionBreakdownPanelView}
+        />,
+      );
+      await act(async () => {});
+
+      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.All);
+    });
+
+    it("falls back to KeyFilter.Active when the stored filter is Auto", async () => {
+      localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Auto));
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(
         <CompositionBreakdownView

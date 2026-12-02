@@ -11,6 +11,7 @@ import {
   lastFilledRowIndex,
 } from "@/lib/recipe/recipe";
 import {
+  KeyFilter,
   KeyFilterSelect,
   getEnabledKeys,
   useKeyFilterState,
@@ -209,8 +210,15 @@ export function CompositionBreakdownView({
     defaultValue: QtyToggle.Quantity,
   });
 
-  const { keyFilterState: compsFilterState, selectedKeysState: selectedCompsState } =
-    useKeyFilterState(persistKey, { defaultSelected, getKeys: getCompKeys });
+  const {
+    keyFilterState: compsFilterState,
+    selectedKeysState: selectedCompsState,
+    supportedKeyFilters,
+  } = useKeyFilterState(persistKey, {
+    defaultSelected,
+    getKeys: getCompKeys,
+    supportedKeyFilters: [KeyFilter.Active, KeyFilter.All, KeyFilter.Custom],
+  });
 
   const [currentRecipeIdx, setCurrentRecipeIdx] = useRecipeIdxState(persistKey);
   const orderKeys = useOrderKeys<CompKey>(groupEnabledCompKeys);
@@ -222,9 +230,6 @@ export function CompositionBreakdownView({
     });
   };
 
-  /** Auto-filter heuristic: includes key if at least one ingredient has a non-zero value for it */
-  const autoHeuristic = (compKey: CompKey) => isPropEmpty(compKey) === false;
-
   /** Returns the list of composition keys to display, based on the current filter and selection */
   const getEnabledComps = () => {
     return getEnabledKeys(
@@ -232,7 +237,6 @@ export function CompositionBreakdownView({
       selectedCompsState[STATE_VAL],
       getCompKeys,
       isPropEmpty,
-      autoHeuristic,
     );
   };
 
@@ -255,11 +259,11 @@ export function CompositionBreakdownView({
           />
         )}
         <KeyFilterSelect
+          supportedKeyFilters={supportedKeyFilters}
           keyFilterState={compsFilterState}
           selectedKeysState={selectedCompsState}
           getKeys={getCompKeys}
           defaultSelected={defaultSelected}
-          autoHeuristic={autoHeuristic}
           key_as_med_str={comp_key_as_med_str}
           orderKeys={orderKeys}
         />
