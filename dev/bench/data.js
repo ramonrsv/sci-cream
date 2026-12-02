@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796169957463,
+  "lastUpdate": 1796170089288,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -796500,6 +796500,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.64,
             "range": "0.62",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0f911fc1c0909ff301a5e32b5b16e33e8828aaf9",
+          "message": "Name the Sci-Cream app in the crate's intro\n\nThe README's and crate docs' intro now names the Sci-Cream ice cream\ncalculator, linked at www.sci-cream.ca, as a web application built on\nthe crate. Its links to the crate's own docs stay on docs.rs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-01T17:48:00-05:00",
+          "tree_id": "75674b975aed5a35db8f0452d9bac7d815eca80a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0f911fc1c0909ff301a5e32b5b16e33e8828aaf9"
+        },
+        "date": 1796169982642,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 68.26,
+            "range": "2.16",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.11,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.05,
+            "range": "0.96",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 191.5,
+            "range": "6.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 191.5,
+            "range": "6.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 64.11,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.54,
+            "range": "0.37",
             "unit": "ms"
           }
         ]
