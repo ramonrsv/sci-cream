@@ -54,11 +54,11 @@ use crate::{
 /// ingredient as a whole. If [`OfSolids`](Scaling::OfSolids), then they are scaled based on the dry
 /// solids content. Note that this scaling is independent of the chosen [`basis`](Self::basis).
 ///
-/// For automatic calculations [`fiber.other`](Fibers::other),
+/// For automatic calculations [`fiber.other`](field@Fibers::other),
 /// [`other_carbohydrates`](Self::other_carbohydrates), and [`other_solids`](Self::other_solids)
-/// components are ignored, and it is an error if [`sugars.other`](Sugars::other),
-/// [`polyols.other`](Polyols::other), or [`artificial.other`](ArtificialSweeteners::other) are
-/// non-zero.
+/// components are ignored, and it is an error if
+/// [`sugars.other`](field@Sugars::other), [`polyols.other`](field@Polyols::other), or
+/// [`artificial.other`](field@ArtificialSweeteners::other) are non-zero.
 ///
 /// # Examples
 ///

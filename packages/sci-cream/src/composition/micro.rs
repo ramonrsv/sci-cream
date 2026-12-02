@@ -18,7 +18,7 @@ use crate::composition::{CompKey, Solids};
 ///
 /// These components are already accounted for in [`Solids`], but they are also tracked here with a
 /// more detailed breakdown, e.g. for micronutrient nutrition analysis, texture analysis, etc..
-/// Except for [`salt`](Self::salt), which contributes to freezing point depression, these
+/// Except for [`salt`](field@Self::salt), which contributes to freezing point depression, these
 /// components do not meaningfully contribute to other macro properties of a mix, e.g. energy,
 /// [POD](crate::docs#pod), [PAC](crate::docs#pac-afp-fpdf-se), etc. Any such miniscule
 /// contributions are accounted for in the solids breakdown.

@@ -78,8 +78,8 @@ pub struct DairySheetSpec {
     /// Lactose-free products should list either all or part of the lactose as a 50/50 split of
     /// glucose and galactose, the two constituent monosaccharides that it is enzymatically broken
     /// down into (Goff & Hartel, 2025, pp. 35, 422)[^20]. These are all counted as milk sugars, as
-    /// part of [`Solids::milk`]. Any other sugars, typically added `sucrose`, e.g. in sweetened
-    /// condensed milk, should be included and are counted as [`Solids::other`].
+    /// part of [`field@Solids::milk`]. Any other sugars, typically added `sucrose`, e.g. in
+    /// sweetened condensed milk, should be included and are counted as [`field@Solids::other`].
     #[doc = include_str!("../../../docs/references/index/20.md")]
     pub sugars: Sugars,
     /// Protein content, in grams per 100 g, as-is rather than on a dry basis

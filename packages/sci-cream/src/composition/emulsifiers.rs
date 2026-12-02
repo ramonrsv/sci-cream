@@ -31,7 +31,7 @@ use crate::composition::{CompKey, Solids};
 /// emulsifying contributions of other components such as sugars, milk proteins, egg proteins, etc.
 /// Their respective [`specs`](crate::specs) are responsible for correctly populating [`Texture`].
 /// [`EggSpec`](crate::specs::EggSpec) is an exception to this, and it populates the
-/// [`Self::lecithin`] field of this struct to account for the lecithin content of egg yolk.
+/// [`field@Self::lecithin`] field of this struct to account for the lecithin content of egg yolk.
 ///
 /// See the [emulsifiers documentation](crate::docs#emulsifiers) for more information on the role of
 /// emulsifiers in ice cream, and the different types and their effects on ice cream properties.
@@ -107,7 +107,7 @@ impl Emulsifiers {
     ///
     /// Returns an [`Error::InvalidSpec`] if the strength of the emulsifier cannot be determined,
     /// which can happen if there are unspecified emulsifier components (i.e. if field
-    /// [`other`](Self::other) is populated but the `strength` parameter is not provided).
+    /// [`other`](field@Self::other) is populated but the `strength` parameter is not provided).
     pub fn to_texture(&self, strength: Option<f64>) -> Result<Texture> {
         if self.other > 0.0 && strength.is_none() {
             return Err(Error::InvalidSpec("Strength must be provided if 'other' emulsifiers are specified".into()));

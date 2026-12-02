@@ -68,8 +68,8 @@ impl Fibers {
 
     /// Calculates the total energy contributed by the fibers, in kcal per 100g of mix
     ///
-    /// **Note**: This method intentionally omits the [`other`](Fibers::other) field, as most types
-    /// of fiber are indigestible and therefore do not contribute to energy.
+    /// **Note**: This method intentionally omits the [`other`](field@Fibers::other) field, as most
+    /// types of fiber are indigestible and therefore do not contribute to energy.
     #[must_use]
     pub fn energy(&self) -> f64 {
         // `other` is intentionally omitted; see docs above
@@ -79,8 +79,8 @@ impl Fibers {
     /// Calculates the [POD](crate::docs#pod) contributions of the fibers, in terms of sucrose
     /// equivalence
     ///
-    /// **Note**: This method intentionally omits the [`other`](Fibers::other) field, as most types
-    /// of fiber do not contribute to POD.
+    /// **Note**: This method intentionally omits the [`other`](field@Fibers::other) field, as most
+    /// types of fiber do not contribute to POD.
     #[must_use]
     pub fn to_pod(&self) -> f64 {
         // `other` is intentionally omitted; see docs above

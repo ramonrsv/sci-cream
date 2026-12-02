@@ -70,7 +70,7 @@ pub enum ChocolateFat {
 /// **Note:** This spec does not model intrinsic sugars in cocoa solids, i.e. those naturally
 /// occurring in the cocoa beans - see [`cocoa::STD_SUGARS_IN_COCOA_SNF`]. Listings typically only
 /// declare total sugars, which include both intrinsic and added. This spec treats all of them as
-/// added sugars, stored in [`Solids::other`], accessible via [`CompKey::TotalSugars`].
+/// added sugars, stored in [`field@Solids::other`], accessible via [`CompKey::TotalSugars`].
 ///
 /// # Examples
 ///

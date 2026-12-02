@@ -22,7 +22,8 @@ use crate::{
 #[cfg(doc)]
 use crate::{
     composition::{
-        ArtificialSweeteners, Carbohydrates, Emulsifiers, Fibers, Polyols, SolidsBreakdown, Stabilizers, Sugars,
+        ArtificialSweeteners, Carbohydrates, EggProteins, Emulsifiers, Fibers, MilkProteins, Polyols, SolidsBreakdown,
+        Stabilizers, Sugars,
     },
     constants::composition::dairy::milk::STD_MINERALS_IN_MSNF,
     specs::{ChocolateSpec, CompositeSpec},
@@ -96,7 +97,7 @@ pub trait ScaleComponents {
 ///
 /// In a hypothetical 100g of ingredient/mix: `solids.total() + alcohol + water() == 100`.
 ///
-/// [`micro`](Self::micro) components are accounted for in `solids`, and should not be
+/// [`micro`](field@Self::micro) components are accounted for in `solids`, and should not be
 /// double-counted. They are  provided separately to facilitate the analysis of key components.
 ///
 /// POD and [PAC](crate::docs#pac-afp-fpdf-se) are expressed as a sucrose equivalence and do not
@@ -133,7 +134,8 @@ pub struct Composition {
 #[cfg_attr(feature = "wasm", wasm_bindgen)]
 #[derive(EnumCount, EnumIter, Hash, PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum CompKey {
-    /// Total energy content in kilocalories (kcal) per 100g of ingredient/mix
+    /// Total energy content in kilocalories (kcal) per 100g of ingredient/mix, as tracked in
+    /// [`field@Composition::energy`]
     Energy,
 
     // Milk
@@ -165,13 +167,15 @@ pub enum CompKey {
     MilkSNFS,
     /// Protein content from milk ingredients, i.e. casein and whey proteins.
     MilkProteins,
-    /// Casein protein content from milk ingredients, which make up about ~80% of milk proteins
+    /// Casein protein content from milk ingredients, which make up about ~80% of milk proteins,
+    /// as tracked in [`field@MilkProteins::casein`]
     ///
     /// Casein proteins are the primary emulsifying agents in milk and cream. They play a key role
     /// in the texture and stability of ice cream mixes. See the [casein
     /// documentation](crate::docs#emulsifier-casein-proteins) for more details.
     Casein,
-    /// Whey protein content from milk ingredients, which make up about ~20% of milk proteins
+    /// Whey protein content from milk ingredients, which make up about ~20% of milk proteins,
+    /// as tracked in [`field@MilkProteins::whey`]
     ///
     /// When partially denatured by heat, whey proteins have both an emulsifying and stabilizing
     /// effect on ice cream mixes. They play a crucial role in the texture and stability of ice
@@ -179,7 +183,8 @@ pub enum CompKey {
     /// [emulsification](crate::docs#emulsifier-whey-proteins) and
     /// [stabilization](crate::docs#stabilizer-whey-proteins) for more details.
     Whey,
-    /// Mineral content of milk ingredients, measured as ash, see [`SolidsBreakdown::minerals`]
+    /// Mineral content of milk ingredients, measured as ash, see
+    /// [`field@SolidsBreakdown::minerals`]
     ///
     /// These are the milk salts, mostly of calcium and potassium, which make up
     /// [`STD_MINERALS_IN_MSNF`] of plain milk solids non-fat. They contribute to the freezing point
@@ -249,9 +254,11 @@ pub enum CompKey {
     EggSNF,
     /// Egg Proteins, the total protein content of egg ingredients
     EggProteins,
-    /// Egg White Proteins, the protein content from egg whites (albumen)
+    /// Egg White Proteins, the protein content from egg whites (albumen), as tracked in
+    /// [`field@EggProteins::white`]
     WhiteProteins,
-    /// Egg Yolk Proteins, the protein content from egg yolks
+    /// Egg Yolk Proteins, the protein content from egg yolks, as tracked in
+    /// [`field@EggProteins::yolk`]
     YolkProteins,
 
     // Others
@@ -295,45 +302,53 @@ pub enum CompKey {
     /// Total carbohydrate content, including all sugars, polyols, and fiber in [`Carbohydrates`]
     TotalCarbohydrates,
 
-    /// Total fiber content, as tracked in [`Carbohydrates::fiber`]
+    /// Total fiber content, as tracked in [`field@Carbohydrates::fiber`]
     TotalFiber,
     /// Total inulin content, a dietary fiber tracked in
-    /// [`Carbohydrates::fiber::inulin`](Fibers::inulin)
+    /// [`Carbohydrates::fiber::inulin`](field@Fibers::inulin)
     Inulin,
     /// Total oligofructose content, a dietary fiber tracked in
-    /// [`Carbohydrates::fiber::oligofructose`](Fibers::oligofructose)
+    /// [`Carbohydrates::fiber::oligofructose`](field@Fibers::oligofructose)
     Oligofructose,
 
-    /// Total sugar content, including all mono/disaccharides tracked in [`Carbohydrates::sugars`]
+    /// Total sugar content, including all mono/disaccharides tracked in
+    /// [`field@Carbohydrates::sugars`]
     TotalSugars,
-    /// Total free glucose content, i.e. glucose not part of disaccharides or polysaccharides
+    /// Total free glucose content, i.e. glucose not part of disaccharides or polysaccharides,
+    /// as tracked in [`Carbohydrates::sugars::glucose`](field@Sugars::glucose)
     Glucose,
-    /// Total free fructose content, i.e. fructose not part of disaccharides or polysaccharides
+    /// Total free fructose content, i.e. fructose not part of disaccharides or polysaccharides,
+    /// as tracked in [`Carbohydrates::sugars::fructose`](field@Sugars::fructose)
     Fructose,
-    /// Total free galactose content, i.e. galactose not part of disaccharides or polysaccharides
+    /// Total free galactose content, i.e. galactose not part of disaccharides or polysaccharides,
+    /// as tracked in [`Carbohydrates::sugars::galactose`](field@Sugars::galactose)
     Galactose,
-    /// Total sucrose content, as tracked in [`Carbohydrates::sugars::sucrose`](Sugars::sucrose)
+    /// Total sucrose content, as tracked in
+    /// [`Carbohydrates::sugars::sucrose`](field@Sugars::sucrose)
     Sucrose,
-    /// Total lactose content, as tracked in [`Carbohydrates::sugars::lactose`](Sugars::lactose)
+    /// Total lactose content, as tracked in
+    /// [`Carbohydrates::sugars::lactose`](field@Sugars::lactose)
     Lactose,
-    /// Total maltose content, as tracked in [`Carbohydrates::sugars::maltose`](Sugars::maltose)
+    /// Total maltose content, as tracked in
+    /// [`Carbohydrates::sugars::maltose`](field@Sugars::maltose)
     Maltose,
-    /// Total trehalose content, tracked in [`Carbohydrates::sugars::trehalose`](Sugars::trehalose)
+    /// Total trehalose content, as tracked in
+    /// [`Carbohydrates::sugars::trehalose`](field@Sugars::trehalose)
     Trehalose,
 
-    /// Total polyol content, including all polyols tracked in [`Carbohydrates::polyols`]
+    /// Total polyol content, including all polyols tracked in [`field@Carbohydrates::polyols`]
     TotalPolyols,
     /// Total erythritol content, as tracked in
-    /// [`Carbohydrates::polyols::erythritol`](Polyols::erythritol)
+    /// [`Carbohydrates::polyols::erythritol`](field@Polyols::erythritol)
     Erythritol,
     /// Total maltitol content, as tracked in
-    /// [`Carbohydrates::polyols::maltitol`](Polyols::maltitol)
+    /// [`Carbohydrates::polyols::maltitol`](field@Polyols::maltitol)
     Maltitol,
     /// Total sorbitol content, as tracked in
-    /// [`Carbohydrates::polyols::sorbitol`](Polyols::sorbitol)
+    /// [`Carbohydrates::polyols::sorbitol`](field@Polyols::sorbitol)
     Sorbitol,
     /// Total xylitol content, as tracked in
-    /// [`Carbohydrates::polyols::xylitol`](Polyols::xylitol)
+    /// [`Carbohydrates::polyols::xylitol`](field@Polyols::xylitol)
     Xylitol,
 
     // Artificial Sweeteners
@@ -342,17 +357,17 @@ pub enum CompKey {
     /// Total artificial sweetener content, including all artificial sweeteners tracked in
     /// [`ArtificialSweeteners`]
     TotalArtificial,
-    /// Total aspartame content, as tracked in [`ArtificialSweeteners::aspartame`]
+    /// Total aspartame content, as tracked in [`field@ArtificialSweeteners::aspartame`]
     Aspartame,
-    /// Total cyclamate content, as tracked in [`ArtificialSweeteners::cyclamate`]
+    /// Total cyclamate content, as tracked in [`field@ArtificialSweeteners::cyclamate`]
     Cyclamate,
-    /// Total saccharin content, as tracked in [`ArtificialSweeteners::saccharin`]
+    /// Total saccharin content, as tracked in [`field@ArtificialSweeteners::saccharin`]
     Saccharin,
-    /// Total sucralose content, as tracked in [`ArtificialSweeteners::sucralose`]
+    /// Total sucralose content, as tracked in [`field@ArtificialSweeteners::sucralose`]
     Sucralose,
-    /// Total steviol glycosides content, as tracked in [`ArtificialSweeteners::steviosides`]
+    /// Total steviol glycosides content, as tracked in [`field@ArtificialSweeteners::steviosides`]
     Steviosides,
-    /// Total mogrosides content, as tracked in [`ArtificialSweeteners::mogrosides`]
+    /// Total mogrosides content, as tracked in [`field@ArtificialSweeteners::mogrosides`]
     Mogrosides,
 
     // Sweeteners
@@ -365,7 +380,7 @@ pub enum CompKey {
     // Salt
     // ----
     //
-    /// Total salt content from salt added as an ingredient, as tracked in [`Micro::salt`]
+    /// Total salt content from salt added as an ingredient, as tracked in [`field@Micro::salt`]
     ///
     /// This excludes the salts that occur naturally in other ingredients, e.g. in milk, chocolate,
     /// or nuts; milk's are accounted for separately in [`CompKey::MilkMinerals`].
@@ -376,61 +391,67 @@ pub enum CompKey {
     // Stabilizers
     // -----------
     //
-    /// Total stabilizer content, e.g. from Locust Bean Gum, etc. tracked in [`Micro::stabilizers`]
+    /// Total stabilizer content, e.g. from Locust Bean Gum, etc. tracked in
+    /// [`field@Micro::stabilizers`]
     //
     // @todo Introduce `Stabilization` as a separate key, representing the overall stabilization
     // strength of the mix from all sources, as tracked in [`Texture::stabilization`]
     TotalStabilizers,
-    /// Total cornstarch content, a stabilizer tracked in [`Stabilizers::cornstarch`]
+    /// Total cornstarch content, a stabilizer tracked in [`field@Stabilizers::cornstarch`]
     Cornstarch,
-    /// Total tapioca starch content, a stabilizer tracked in [`Stabilizers::tapioca_starch`]
+    /// Total tapioca starch content, a stabilizer tracked in [`field@Stabilizers::tapioca_starch`]
     TapiocaStarch,
-    /// Total pectin content, a stabilizer tracked in [`Stabilizers::pectin`]
+    /// Total pectin content, a stabilizer tracked in [`field@Stabilizers::pectin`]
     Pectin,
-    /// Total gelatin content, a stabilizer tracked in [`Stabilizers::gelatin`]
+    /// Total gelatin content, a stabilizer tracked in [`field@Stabilizers::gelatin`]
     Gelatin,
-    /// Total locust bean gum content, a stabilizer tracked in [`Stabilizers::locust_bean_gum`]
+    /// Total locust bean gum content, a stabilizer tracked in
+    /// [`field@Stabilizers::locust_bean_gum`]
     LocustBeanGum,
-    /// Total guar gum content, a stabilizer tracked in [`Stabilizers::guar_gum`]
+    /// Total guar gum content, a stabilizer tracked in [`field@Stabilizers::guar_gum`]
     GuarGum,
-    /// Total carrageenans content, a stabilizer tracked in [`Stabilizers::carrageenans`]
+    /// Total carrageenans content, a stabilizer tracked in [`field@Stabilizers::carrageenans`]
     Carrageenans,
     /// Total carboxymethyl cellulose content, a stabilizer tracked in
-    /// [`Stabilizers::carboxymethyl_cellulose`]
+    /// [`field@Stabilizers::carboxymethyl_cellulose`]
     CarboxymethylCellulose,
-    /// Total xanthan gum content, a stabilizer tracked in [`Stabilizers::xanthan_gum`]
+    /// Total xanthan gum content, a stabilizer tracked in [`field@Stabilizers::xanthan_gum`]
     XanthanGum,
-    /// Total sodium alginate content, a stabilizer tracked in [`Stabilizers::sodium_alginate`]
+    /// Total sodium alginate content, a stabilizer tracked in
+    /// [`field@Stabilizers::sodium_alginate`]
     SodiumAlginate,
-    /// Total tara gum content, a stabilizer tracked in [`Stabilizers::tara_gum`]
+    /// Total tara gum content, a stabilizer tracked in [`field@Stabilizers::tara_gum`]
     TaraGum,
 
     // Emulsifiers
     // -----------
     //
-    /// Total emulsifier content, including lecithin and others tracked in [`Micro::emulsifiers`]
+    /// Total emulsifier content, including lecithin and others tracked in
+    /// [`field@Micro::emulsifiers`]
     //
     // @todo Introduce `Emulsification` as a separate key, representing the overall emulsification
     // strength of the mix from all sources, as tracked in [`Texture::emulsification`]
     TotalEmulsifiers,
-    /// Total lecithin content, a subset of emulsifiers, tracked in [`Emulsifiers::lecithin`]
+    /// Total lecithin content, a subset of emulsifiers, tracked in [`field@Emulsifiers::lecithin`]
     Lecithin,
-    /// Total gum arabic content, a subset of emulsifiers, tracked in [`Emulsifiers::gum_arabic`]
+    /// Total gum arabic content, a subset of emulsifiers, tracked in
+    /// [`field@Emulsifiers::gum_arabic`]
     GumArabic,
     /// Total mono- and diglycerides content, a subset of emulsifiers, tracked in
-    /// [`Emulsifiers::mono_and_diglycerides`]
+    /// [`field@Emulsifiers::mono_and_diglycerides`]
     MonoAndDiglycerides,
     /// Total distilled monoglycerides content, a subset of emulsifiers, tracked in
-    /// [`Emulsifiers::distilled_monoglycerides`]
+    /// [`field@Emulsifiers::distilled_monoglycerides`]
     DistilledMonoglycerides,
     /// Total polysorbate 80 content, a subset of emulsifiers, tracked in
-    /// [`Emulsifiers::polysorbate_80`]
+    /// [`field@Emulsifiers::polysorbate_80`]
     Polysorbate80,
 
     // Alcohol
     // -------
     //
-    /// Total alcohol content, as grams of alcohol per 100g of ingredient/mix
+    /// Total alcohol content, as grams of alcohol per 100g of ingredient/mix, tracked in
+    /// [`field@Alcohol::by_weight`]
     Alcohol,
     /// Total alcohol by volume (ABV) content, calculated from the alcohol content by weight
     ABV,
@@ -438,7 +459,8 @@ pub enum CompKey {
     // POD
     // ---
     //
-    /// [Potere Dolcificante (POD)](crate::docs#pod) of the ingredient or mix as a whole
+    /// [Potere Dolcificante (POD)](crate::docs#pod) of the ingredient or mix as a whole,
+    /// as tracked in [`field@Composition::pod`]
     POD,
 
     // PAC and Hardness Factor
@@ -452,15 +474,20 @@ pub enum CompKey {
     NetPAC,
     /// Total [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) of the ingredient or mix as whole
     TotalPAC,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from sugars and polyols
+    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from sugars and polyols,
+    /// as tracked in [`field@PAC::sugars`]
     PACsgr,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from [`CompKey::Salt`]
+    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from
+    /// [`CompKey::Salt`], as tracked in [`field@PAC::salt`]
     PACslt,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from milk minerals
+    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from milk minerals,
+    /// as tracked in [`field@PAC::msnf_ws_salts`]
     PACmlk,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from alcohol
+    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from alcohol,
+    /// as tracked in [`field@PAC::alcohol`]
     PACalc,
-    /// [Hardness Factor (HF)](crate::docs#corvitto-method-hardness-factor) of the ingredient or mix
+    /// [Hardness Factor (HF)](crate::docs#corvitto-method-hardness-factor) of the ingredient or
+    /// mix, as tracked in [`field@PAC::hardness_factor`]
     HF,
 
     // Nutritional Properties

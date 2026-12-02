@@ -19,9 +19,9 @@ use crate::{
 pub struct Fats {
     /// Total fat content
     pub total: f64,
-    /// Saturated fat content, a subset of total fat content; should be <= [`Fats::total`]
+    /// Saturated fat content, a subset of total fat content; should be <= [`field@Fats::total`]
     pub saturated: f64,
-    /// Trans fat content, a subset of total fat content; should be <= [`Fats::total`]
+    /// Trans fat content, a subset of total fat content; should be <= [`field@Fats::total`]
     pub trans: f64,
 }
 

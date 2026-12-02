@@ -142,7 +142,7 @@ impl Stabilizers {
     ///
     /// Returns an [`Error::InvalidSpec`] if the strength of the stabilizer cannot be determined,
     /// which can happen if there are unspecified stabilizer components (i.e. if field
-    /// [`other`](Self::other) is populated but the `strength` parameter is not provided).
+    /// [`other`](field@Self::other) is populated but the `strength` parameter is not provided).
     pub fn to_texture(&self, strength: Option<f64>) -> Result<Texture> {
         if self.other > 0.0 && strength.is_none() {
             return Err(Error::InvalidSpec("Strength must be provided if 'other' stabilizers are specified".into()));

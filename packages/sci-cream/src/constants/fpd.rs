@@ -31,7 +31,7 @@ pub const SERVING_TEMP_X_AXIS: usize = 75;
 
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]
 ///
-/// _Polynominal equation with intercept through zero derived from regression model where g
+/// _Polynomial equation with intercept through zero derived from regression model where g
 /// sucrose/100 g water is graphed against FPD °C._ (Goff & Hartel, 2013, Table 6.3.c, p. 186)[^2]
 #[doc = include_str!("../../docs/references/index/2.md")]
 pub const PAC_TO_FPD_POLY_COEFFS: [f64; 3] = [-0.00009, -0.0612, 0.0];
@@ -118,7 +118,7 @@ pub const PAC_TO_FPD_TABLE: [(u32, f64); 61] = [
 ///
 /// For most standard ice cream mixes this roughly matches the FPD at ~70% frozen water
 /// calculated using the Goff & Hartel method (2013, p. 181)[^2] with
-/// [`PAC_TO_FPD_POLY_COEFFS`], adjusting [`PAC::sugars`](crate::composition::PAC::sugars) to
+/// [`PAC_TO_FPD_POLY_COEFFS`], adjusting [`PAC::sugars`](field@crate::composition::PAC::sugars) to
 /// match the PAC in this table, but ignoring the contributions to FPD by salts present in
 /// MSNF and WS - Corvitto seems to have ignored these.
 #[doc = include_str!("../../docs/references/index/2.md")]

@@ -90,9 +90,9 @@ impl Polyols {
     ///
     /// # Errors
     ///
-    /// Returns an [`Error::CannotComputeEnergy`] if the [`other`](Self::other) field is non-zero;
-    /// that would prevent this calculation from being performed since the specific compounds being
-    /// used and their energy contributions are unknown.
+    /// Returns an [`Error::CannotComputeEnergy`] if the [`other`](field@Self::other) field is
+    /// non-zero; that would prevent this calculation from being performed since the specific
+    /// compounds being used and their energy contributions are unknown.
     pub fn energy(&self) -> Result<f64> {
         if self.other != 0.0 {
             return Err(Error::CannotComputeEnergy("Cannot compute energy with other polyols".to_string()));
@@ -113,9 +113,9 @@ impl Polyols {
     ///
     /// # Errors
     ///
-    /// Returns an [`Error::CannotComputePOD`] if the [`other`](Self::other) field is non-zero; that
-    /// would prevent this calculation from being performed since the specific compounds being used
-    /// and their POD contributions are unknown.
+    /// Returns an [`Error::CannotComputePOD`] if the [`other`](field@Self::other) field is
+    /// non-zero; that would prevent this calculation from being performed since the specific
+    /// compounds being used and their POD contributions are unknown.
     pub fn to_pod(&self) -> Result<f64> {
         if self.other != 0.0 {
             return Err(Error::CannotComputePOD("Cannot compute POD with other polyols".to_string()));
@@ -137,9 +137,9 @@ impl Polyols {
     ///
     /// # Errors
     ///
-    /// Returns an [`Error::CannotComputePAC`] if the [`other`](Self::other) field is non-zero; that
-    /// would prevent this calculation from being performed since the specific compounds being used
-    /// and their PAC contributions are unknown.
+    /// Returns an [`Error::CannotComputePAC`] if the [`other`](field@Self::other) field is
+    /// non-zero; that would prevent this calculation from being performed since the specific
+    /// compounds being used and their PAC contributions are unknown.
     pub fn to_pac(&self) -> Result<f64> {
         if self.other != 0.0 {
             return Err(Error::CannotComputePAC("Cannot compute PAC with other polyols".to_string()));

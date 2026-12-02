@@ -64,7 +64,7 @@ pub struct DairySimpleSpec {
     ///
     /// This accommodates dairy products with added sugars, e.g. sweetened condensed milk.
     ///
-    /// Note that this is included under [`Solids::other`], not under [`Solids::milk`].
+    /// Note that this is included under [`field@Solids::other`], not under [`field@Solids::milk`].
     ///
     /// See [`lactose_free`](Self::lactose_free) for the possibility of different natural sugar
     /// compositions in lactose-free products.

@@ -102,9 +102,10 @@ pub struct DairyLabelSpec {
     /// those cases, specifying the total carbohydrate content is recommended, as it allows for a
     /// more accurate estimation of the composition solids breakdown, water content, etc.
     ///
-    /// Note that any difference is included under [`Solids::other`], not under [`Solids::milk`],
-    /// less whey's unaccounted solids, see [`unaccounted_in_snf`], to avoid counting them twice:
-    /// both carbohydrates by difference and the solids non-fat estimate include them.
+    /// Note that any difference is included under [`field@Solids::other`], not under
+    /// [`field@Solids::milk`], less whey's unaccounted solids, see
+    /// [`unaccounted_in_snf`], to avoid counting them twice: both carbohydrates by difference and
+    /// the solids non-fat estimate include them.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub carbohydrates: Option<f64>,
     /// Sugars content per serving, in grams; the detailed composition is determined by
@@ -137,7 +138,7 @@ pub struct DairyLabelSpec {
     /// This accommodates dairy products with added sugars, e.g. sweetened condensed milk. It must
     /// be a subset of [`sugars`](Self::sugars), the rest is assumed to be natural dairy sugars.
     ///
-    /// Note that this is included under [`Solids::other`], not under [`Solids::milk`].
+    /// Note that this is included under [`field@Solids::other`], not under [`field@Solids::milk`].
     ///
     /// See [`lactose_free`](Self::lactose_free) for the possibility of different natural sugar
     /// compositions in lactose-free products.

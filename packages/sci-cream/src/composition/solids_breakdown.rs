@@ -37,8 +37,8 @@ use crate::{
 /// to the total mix, taking into account its proportion in the mix. For example, a 50g:50g
 /// 2% milk:water mix would have `milk.fats == 1`, in spite of the milk ingredient being 2% fat.
 ///
-/// The breakdown is generic over its [`proteins`](Self::proteins) type `P`, fixed per source by
-/// [`Solids`]: milk uses [`MilkProteins`], egg uses [`EggProteins`], and cocoa/nut/other use
+/// The breakdown is generic over its [`proteins`](field@Self::proteins) type `P`, fixed per source
+/// by [`Solids`]: milk uses [`MilkProteins`], egg uses [`EggProteins`], and cocoa/nut/other use
 /// [`SimpleProteins`]. See [`ProteinComponents`] for why each source has its own protein type.
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
@@ -140,8 +140,8 @@ impl<P: ProteinComponents> SolidsBreakdown<P> {
     /// Calculates the total solids non-fat non-sugar (SNFS) content, by subtracting the total sugar
     /// content from the SNF content, i.e. `snf() - carbohydrates.sugars.total()`
     ///
-    /// **Note**: Largely due to convention, [`polyols`](Carbohydrates::polyols) and
-    /// [`artificial_sweeteners`](Self::artificial_sweeteners) are not subtracted here.
+    /// **Note**: Largely due to convention, [`polyols`](field@Carbohydrates::polyols) and
+    /// [`artificial_sweeteners`](field@Self::artificial_sweeteners) are not subtracted here.
     #[must_use]
     pub fn snfs(&self) -> f64 {
         self.snf() - self.carbohydrates.sugars.total()
@@ -149,10 +149,10 @@ impl<P: ProteinComponents> SolidsBreakdown<P> {
 
     /// Calculates the total energy contributed by the solids, in kcal per 100g of mix
     ///
-    /// [`minerals`](Self::minerals) contribute no energy, so they are left out of the sum.
+    /// [`minerals`](field@Self::minerals) contribute no energy, so they are left out of the sum.
     ///
-    /// **Note**: This method intentionally omits the [`others`](Self::others) field, since the
-    /// specific solid compounds and their energy contributions are unknown. This should be
+    /// **Note**: This method intentionally omits the [`others`](field@Self::others) field, since
+    /// the specific solid compounds and their energy contributions are unknown. This should be
     /// inconsequential in most practical circumstances, since the vast majority of solid components
     /// with energy contributions should fit into the known categories. As such, the accuracy of
     /// overall energy calculations depends on the quality of the ingredient definitions. Returning
