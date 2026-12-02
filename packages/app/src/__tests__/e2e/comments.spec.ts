@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test as base, expect, type Locator, type Page } from "@playwright/test";
 import { inArray } from "drizzle-orm";
 
 import { goToPageAndWaitFor, loginAsTestUserWithCredentials } from "@/__tests__/e2e/util";
@@ -52,9 +52,19 @@ async function deleteCommentRows(ids: number[]) {
   await db.delete(commentsTable).where(inArray(commentsTable.id, ids));
 }
 
-// Only this spec talks to the database, so the pool it opens is closed here rather than globally.
-test.afterAll(async () => {
-  await db.$client.end();
+/**
+ * The spec's `test`, which closes the database pool, opened by this spec alone, once its worker is
+ * done. Not in `afterAll`: run fully parallel, a worker can take this file's tests in batches, and
+ * `afterAll` runs after each, so a second batch would find the pool closed.
+ */
+const test = base.extend<object, { databasePool: void }>({
+  databasePool: [
+    async ({}, use) => {
+      await use();
+      await db.$client.end();
+    },
+    { scope: "worker", auto: true },
+  ],
 });
 
 /** Fill the open composer and submit it, waiting for the thread to settle. */
