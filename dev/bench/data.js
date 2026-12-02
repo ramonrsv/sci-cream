@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796249047672,
+  "lastUpdate": 1796249060198,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -660826,6 +660826,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 768.25,
             "range": "39.93",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b5ff06e698e486d27a9091606627f56c3bc7bdb",
+          "message": "Set the API docs' colors to the app's\n\nIn dark, rustdoc's sidebar and content sat on lighter, cooler greys\nthan the app around its frame, with bright scrollbar tracks, so they\nlooked out of place. The site docs' header now sets rustdoc's sidebar\nto the app's page color, beside the app's own sidebar, its content to\nthe app's surface color, and its scrollbars to the app's own: a\nborder-colored thumb on the surface color. Both themes get the same\npairings; in light, only the sidebar and scrollbars change on screen.\n\nRustdoc's link, item, and highlighting colors stay its own.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T15:14:37-05:00",
+          "tree_id": "af60db3a83cc3410f107d0e47b9237e31d61ea21",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b5ff06e698e486d27a9091606627f56c3bc7bdb"
+        },
+        "date": 1796248947013,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 54.75,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 56.63,
+            "range": "5.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 55.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2323.88,
+            "range": "74.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 370.75,
+            "range": "4.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 382.13,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 392,
+            "range": "4.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 19302.25,
+            "range": "147.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 22.03,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 901.38,
+            "range": "20.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 58.13,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.63,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 47.75,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41.38,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 134.25,
+            "range": "7.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 82.88,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.83,
+            "range": "1.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 39.92,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 647.5,
+            "range": "19.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 710,
+            "range": "15.65",
             "unit": "ms"
           }
         ]
