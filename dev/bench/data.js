@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796235369663,
+  "lastUpdate": 1796235391824,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -829544,6 +829544,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/0f911fc1c0909ff301a5e32b5b16e33e8828aaf9"
         },
         "date": 1796169831487,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.94,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.22,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e65b327328c4fed7b7ef6ac7916eed93fc32a1d0",
+          "message": "Upload Vercel deploys as a single archive\n\nA prebuilt deploy uploaded each changed file as its own request, and\nwith the rustdoc and Next.js output that ran past the free plan's\n5000 uploads a day after a handful of deploys, failing the rest with\n\"api-upload-free\". `--archive=tgz` sends one archive per deploy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "1f9975ef0795366db1fdcad27f64c73814f43388",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e65b327328c4fed7b7ef6ac7916eed93fc32a1d0"
+        },
+        "date": 1796235298681,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
