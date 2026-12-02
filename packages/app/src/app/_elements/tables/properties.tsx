@@ -239,9 +239,6 @@ export function PropertiesView({
     return true;
   };
 
-  /** `Auto` is not a supported filter here, so the heuristic is never consulted */
-  const autoHeuristic = () => false;
-
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {
     return getEnabledKeys(
@@ -249,7 +246,6 @@ export function PropertiesView({
       selectedPropsState[STATE_VAL],
       getMixScopePropKeys,
       isPropEmpty,
-      autoHeuristic,
     );
   };
 
@@ -268,7 +264,6 @@ export function PropertiesView({
           selectedKeysState={selectedPropsState}
           getKeys={getMixScopePropKeys}
           defaultSelected={defaultSelected}
-          autoHeuristic={autoHeuristic}
           key_as_med_str={prop_key_as_med_str}
           orderKeys={orderKeys}
         />

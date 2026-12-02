@@ -100,6 +100,12 @@ describe("getEnabledKeys", () => {
     );
     expect(result).toEqual([]);
   });
+
+  it("throws for KeyFilter.Auto without an autoHeuristic", () => {
+    expect(() =>
+      getEnabledKeys(KeyFilter.Auto, new Set<TestKey>(), getAllKeys, isKeyEmpty),
+    ).toThrow("KeyFilter.Auto requires an autoHeuristic");
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -192,6 +198,26 @@ describe("KeyFilterSelect", () => {
     const supported = [KeyFilter.All, KeyFilter.Active];
     const { container } = render(<TestWrapper supportedKeyFilters={supported} />);
     expect(await getSelectOptionLabels(container, "#key-filter-select")).toEqual(supported);
+  });
+
+  it("takes autoHeuristic exactly where Auto is a supported filter", async () => {
+    const props = {
+      keyFilterState: [KeyFilter.Active, () => {}] as [KeyFilter, () => void],
+      selectedKeysState: [new Set<TestKey>(), () => {}] as [Set<TestKey>, () => void],
+      getKeys: getAllKeys,
+      defaultSelected: new Set<TestKey>(),
+      key_as_med_str,
+    };
+    const noAuto = [KeyFilter.Active, KeyFilter.All, KeyFilter.Custom] as const;
+    const heuristic = autoHeuristic;
+
+    // @ts-expect-error: `Auto` is supported by default, so `autoHeuristic` is required
+    void (<KeyFilterSelect {...props} />);
+    // @ts-expect-error: without `Auto`, `autoHeuristic` has nothing to apply to
+    void (<KeyFilterSelect {...props} supportedKeyFilters={noAuto} autoHeuristic={heuristic} />);
+
+    const { container } = render(<KeyFilterSelect {...props} supportedKeyFilters={noAuto} />);
+    expect(await getSelectOptionLabels(container, "#key-filter-select")).toEqual(noAuto);
   });
 
   // ---- Filter select interaction ----------------------------------------------------------------
