@@ -157,10 +157,11 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
+      # One archive, not a request per file: the free plan caps uploads at 5000 files a day.
       - name: Deploy
         working-directory: .
         run: |
-          npx vercel deploy --prebuilt --token="$VERCEL_TOKEN" \
+          npx vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN" \
             ${{ inputs.target == 'production' && '--prod' || '' }}
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
