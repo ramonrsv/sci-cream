@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796247290831,
+  "lastUpdate": 1796247316433,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -833233,6 +833233,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/601acf8d13ee060eb1c373d77138343f783b2a07"
         },
         "date": 1796246975633,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2059.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 97.88,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 719.94,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2457.22,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f1cc3a2f7f6aee599fd47daad8db341fbd9d537c",
+          "message": "Group properties with repeats by default\n\nThe global group-by preference now starts at GroupedRepeat, not\nUngrouped. The provider never writes its default to storage, so only\nusers who picked a grouping keep theirs.\n\nThe properties table's group-by visual tests gain Flat cases, which\nthe default covered before. The GroupBySelect restore test stores\nUngrouped, as GroupedRepeat is now the default.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:48-05:00",
+          "tree_id": "67eb7c96579cac2cb09bfdefe10dcb9cb2d5a241",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f1cc3a2f7f6aee599fd47daad8db341fbd9d537c"
+        },
+        "date": 1796247205412,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
