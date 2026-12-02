@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796247668087,
+  "lastUpdate": 1796247672828,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -802200,6 +802200,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.93,
             "range": "0.52",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe68138915e04150f1e0a5f4098bd53d24a28953",
+          "message": "Close the comments spec's pool once per worker\n\nRun fully parallel, a worker can take the spec's tests in more than one\nbatch, and a file-level afterAll runs after each. The second one ended\nthe worker's already-ended database pool, failing whichever test ran\nlast there: \"Called end on pool more than once\".\n\nA worker-scoped fixture closes the pool instead, once, as its worker\nshuts down.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T15:14:00-05:00",
+          "tree_id": "ca41ba23a91ceda65e6515b461a7c5bc834dae5e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe68138915e04150f1e0a5f4098bd53d24a28953"
+        },
+        "date": 1796247560088,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 72.59,
+            "range": "3.76",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.24,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.18,
+            "range": "4.26",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 184,
+            "range": "7.48",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 184,
+            "range": "7.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 67.76,
+            "range": "3.86",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.24,
+            "range": "0.65",
             "unit": "ms"
           }
         ]
