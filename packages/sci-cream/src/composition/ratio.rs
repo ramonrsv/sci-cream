@@ -33,7 +33,7 @@ use crate::{balancing::BalanceKey, composition::Composition, fpd::FpdKey, proper
 pub enum RatioKey {
     /// [Absolute PAC](crate::docs#absolute-pac), i.e. `TotalPAC / Water`, as a percentage.
     AbsPAC,
-    /// Absolute net [PAC](crate::docs#pac), i.e. `(TotalPAC - HF) / Water`, as a percentage.
+    /// Absolute net [PAC](crate::docs#pac-afp-fpdf-se), `(TotalPAC - HF) / Water` as a percentage.
     AbsNetPAC,
     /// Total emulsifier content per fat content, i.e. `TotalEmulsifiers / TotalFats`, as a
     /// percentage.

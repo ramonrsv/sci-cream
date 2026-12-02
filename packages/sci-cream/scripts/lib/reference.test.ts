@@ -6,6 +6,7 @@ import {
   buildReference,
   readReference,
   referenceUrl,
+  unownedAnchors,
 } from "./reference";
 import { docblockOf, footnotesOf } from "./rustdoc-html";
 
@@ -208,6 +209,26 @@ describe("referenceUrl", () => {
     expect(() => referenceUrl(`${docsPage}#contents`, reference)).toThrow(
       `No chapter of the Reference owns the anchor of ${docsPage}#contents`,
     );
+  });
+});
+
+describe("unownedAnchors", () => {
+  /** Two anchors of one chapter: its heading's, at its route, and a subheading's. */
+  const anchors = { sweet: "/docs/reference/sweet", pod: "/docs/reference/sweet#pod" };
+  const docsPage = `/rustdoc/${PAGE}`;
+
+  test("names each anchor on the docs page linked to that no chapter owns", () => {
+    const urls = ["pod", "pac", "sweet", "contents"].map((id) => `${docsPage}#${id}`);
+    expect(unownedAnchors(urls, anchors)).toEqual(["pac", "contents"]);
+  });
+
+  test("ignores a link to the docs page itself, or to any other page", () => {
+    const urls = [
+      docsPage,
+      "/rustdoc/sci_cream/docs/ingredients/index.html#pac",
+      "https://example.org/docs/index.html#pac",
+    ];
+    expect(unownedAnchors(urls, anchors)).toEqual([]);
   });
 });
 

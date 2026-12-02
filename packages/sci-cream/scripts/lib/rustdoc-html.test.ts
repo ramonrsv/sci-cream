@@ -1,6 +1,13 @@
 import { describe, expect, test } from "vitest";
 
-import { docblockOf, footnotesOf, renderedLinks, splitSections, textOf } from "./rustdoc-html";
+import {
+  docblockOf,
+  footnotesOf,
+  linkUrlsOf,
+  renderedLinks,
+  splitSections,
+  textOf,
+} from "./rustdoc-html";
 
 const PAGE = "sci_cream/docs/notes/index.html";
 
@@ -72,6 +79,23 @@ describe("renderedLinks", () => {
       { text: "Sugars", url: "/rustdoc/sci_cream/composition/sugars/struct.Sugars.html" },
       { text: "POD", url: "/rustdoc/sci_cream/docs/index.html#pod" },
       { text: "f64", url: "https://doc.rust-lang.org/std/primitive.f64.html" },
+    ]);
+  });
+});
+
+describe("linkUrlsOf", () => {
+  test("takes every link on the page, in order, with where each points on the site", () => {
+    const notes = "/rustdoc/sci_cream/docs/notes/index.html";
+    expect(linkUrlsOf(HTML, PAGE)).toEqual([
+      "/rustdoc/sci_cream/docs/index.html",
+      `${notes}#sugars`,
+      "/rustdoc/sci_cream/composition/sugars/struct.Sugars.html",
+      "https://example.org",
+      `${notes}#fn1`,
+      `${notes}#dextrose`,
+      "/rustdoc/sci_cream/docs/index.html#pod",
+      "https://doc.rust-lang.org/std/primitive.f64.html",
+      `${notes}#fnref1`,
     ]);
   });
 });

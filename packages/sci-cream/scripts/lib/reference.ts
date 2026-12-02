@@ -14,7 +14,8 @@
  *   `§` permalinks and HTML comments go.
  *
  * Anything the cut can't account for is a hard error: a listed heading that's missing, an `h2`
- * neither listed nor omitted, an id two chapters define, or a link to an anchor no chapter owns.
+ * neither listed nor omitted, an id two chapters define, or a link to an anchor no chapter owns,
+ * from the docs page or any other.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,6 +29,8 @@ import {
   classesOf,
   readDocblock,
   readFootnotes,
+  readLinkUrls,
+  renderedPages,
   siteUrl,
   splitSections,
   textOf,
@@ -263,7 +266,7 @@ export function buildReference(
     const relink = (properties: Record<string, unknown>, node: HtmlNode) => {
       const href = String(properties.href);
       if (/^[a-z][a-z\d+.-]*:/i.test(href)) return; // Another site's
-      const url = href.startsWith("#") ? `${SITE_ROOT}/${page}${href}` : siteUrl(page, href);
+      const url = siteUrl(page, href);
       const [target, fragment] = url.split("#");
       if (target !== `${SITE_ROOT}/${page}`) {
         // Another rustdoc page, such as an API item's, keeping the title that names the item
@@ -345,7 +348,23 @@ export function referenceUrl(url: string, { root, anchors }: Omit<Reference, "ch
   return anchor;
 }
 
-/** {@link buildReference} from the crate's rendered docs, checking its API links' fragments too. */
+/**
+ * The anchors on the docs page that `urls`, site URLs as {@link siteUrl} gives them, link to but
+ * no chapter owns, as `anchors` lists those it does.
+ */
+export function unownedAnchors(urls: string[], anchors: Reference["anchors"]): string[] {
+  return urls.flatMap((url) => {
+    const [target, fragment] = url.split("#");
+    if (target !== `${SITE_ROOT}/${REFERENCE_PAGE}` || fragment === undefined) return [];
+    return anchors[fragment] === undefined ? [fragment] : [];
+  });
+}
+
+/**
+ * {@link buildReference} from the crate's rendered docs, checking its API links' fragments too,
+ * and that a chapter owns each anchor the other pages link to, so a link from an API item into
+ * the docs has a chapter to go to. Rustdoc checks the module a link names, not its fragment.
+ */
 export function readReference(): Reference {
   const { reference, apiLinks } = buildReference(
     readManifest(),
@@ -354,6 +373,13 @@ export function readReference(): Reference {
     readFootnotes(REFERENCE_PAGE),
   );
   const broken = brokenAnchors(apiLinks).map(({ url }) => `No anchor for ${url}`);
-  if (broken.length > 0) fail(REFERENCE_PAGE, broken);
+  const unowned = renderedPages()
+    .filter((page) => page !== REFERENCE_PAGE)
+    .flatMap((page) =>
+      unownedAnchors(readLinkUrls(page), reference.anchors).map(
+        (id) => `${page} links to #${id}, which no chapter owns`,
+      ),
+    );
+  if (broken.length > 0 || unowned.length > 0) fail(REFERENCE_PAGE, [...broken, ...unowned]);
   return reference;
 }

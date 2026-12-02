@@ -120,7 +120,7 @@ pub struct Composition {
     pub alcohol: Alcohol,
     /// [Potere Dolcificante (POD)](crate::docs#pod), expressed as a sucrose equivalence
     pub pod: f64,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac), expressed as a sucrose equivalence
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se), as a sucrose equivalence
     pub pac: PAC,
     /// Texture properties, representing the overall contributions from various components
     pub texture: Texture,
@@ -466,24 +466,24 @@ pub enum CompKey {
     // PAC and Hardness Factor
     // ----------------------
     //
-    /// Net [Potere Anti-Cristallizzante (PAC)](crate::docs#pac-afp-fpdf-se), i.e. `TotalPAC - HF`,
+    /// Net [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se), i.e. `TotalPAC - HF`,
     /// representing the effective PAC after accounting for the hardness factor
     ///
     /// **Warning**: Unlike all other composition values, this value can go negative, if the HF
     /// exceeds the total PAC; unlikely for a full mix, but possible for individual ingredients.
     NetPAC,
-    /// Total [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) of the ingredient or mix as whole
+    /// Total [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) of the ingredient or mix
     TotalPAC,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from sugars and polyols,
-    /// as tracked in [`field@PAC::sugars`]
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) contributions from sugars and
+    /// polyols, as tracked in [`field@PAC::sugars`]
     PACsgr,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) contributions from
     /// [`CompKey::Salt`], as tracked in [`field@PAC::salt`]
     PACslt,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from milk minerals,
-    /// as tracked in [`field@PAC::msnf_ws_salts`]
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) contributions from milk
+    /// minerals, as tracked in [`field@PAC::msnf_ws_salts`]
     PACmlk,
-    /// [Potere Anti-Cristallizzante (PAC)](crate::docs#pac) contributions from alcohol,
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) contributions from alcohol,
     /// as tracked in [`field@PAC::alcohol`]
     PACalc,
     /// [Hardness Factor (HF)](crate::docs#corvitto-method-hardness-factor) of the ingredient or

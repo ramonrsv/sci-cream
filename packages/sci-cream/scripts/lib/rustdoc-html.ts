@@ -6,7 +6,7 @@
  * {@link readDocblock} takes a module page's own documentation, without rustdoc's sidebar, item
  * listings, or footnote list, which {@link readFootnotes} reads; {@link splitSections} cuts that at
  * headings; and {@link renderedLinks} lists the intra-doc links in a section, each with its text
- * and site URL.
+ * and site URL, as {@link linkUrlsOf} does every link on a whole page.
  *
  * Those URLs are exact: rustdoc resolves each link in the scope of the page that renders it, and
  * CI's `RUSTDOCFLAGS: -D warnings` fails the build on any it can't. It doesn't check a link's
@@ -61,6 +61,14 @@ function readPage(page: string): string {
     pages.set(page, html);
   }
   return html;
+}
+
+/** Every page rendered for the crate, relative to {@link DOC_ROOT}; its source views sit apart. */
+export function renderedPages(): string[] {
+  return fs
+    .readdirSync(path.join(DOC_ROOT, "sci_cream"), { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".html"))
+    .map((file) => path.posix.join("sci_cream", ...file.split(path.sep)));
 }
 
 /** The class names on `node`. */
@@ -163,6 +171,7 @@ export function splitSections(
 /** Where `href`, as written on `page`, points on the site. */
 export function siteUrl(page: string, href: string): string {
   if (/^[a-z][a-z\d+.-]*:/i.test(href)) return href;
+  if (href.startsWith("#")) return `${SITE_ROOT}/${page}${href}`;
   return `${SITE_ROOT}/${path.posix.normalize(path.posix.join(path.posix.dirname(page), href))}`;
 }
 
@@ -185,6 +194,19 @@ export function renderedLinks(page: string, nodes: HtmlNode[]): RenderedLink[] {
   };
   nodes.forEach(visit);
   return links;
+}
+
+/**
+ * Where each link on page `page`, whose HTML is `html`, points on the site, chrome and all. Read
+ * from the raw HTML, unlike a docblock, as parsing every page would take seconds.
+ */
+export function linkUrlsOf(html: string, page: string): string[] {
+  return [...html.matchAll(/<a\s[^>]*?\bhref="([^"]*)"/g)].map(([, href]) => siteUrl(page, href));
+}
+
+/** {@link linkUrlsOf} the rendered page at `page`, relative to {@link DOC_ROOT}. */
+export function readLinkUrls(page: string): string[] {
+  return linkUrlsOf(readPage(page), page);
 }
 
 /**

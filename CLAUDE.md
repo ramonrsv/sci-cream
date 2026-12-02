@@ -308,8 +308,9 @@ pass. CI's `gen_check` runs `gen:data:check`, which validates the pairing and th
 `docs/_chapters.json` lists, with its route and description (`lib/reference.ts`). Links
 between chapters go to the route of the chapter owning their anchor, API links to `/rustdoc/`, and
 footnotes are renumbered per chapter. An `h2` the manifest neither lists nor omits, or a link to
-an anchor no chapter owns, is a hard error, so a new `docs/*.md` file needs an entry. It reads the
-docs `gen:data` builds, so `gen:all`, `build:package`, and `gen_check` run it after that.
+an anchor no chapter owns, from the docs page or an API item's, as `crate::docs#pod` in a doc
+comment, is a hard error, so a new `docs/*.md` file needs an entry. It reads the docs `gen:data`
+builds, so `gen:all`, `build:package`, and `gen_check` run it after that.
 
 #### Default vs. reference dairy ingredients
 

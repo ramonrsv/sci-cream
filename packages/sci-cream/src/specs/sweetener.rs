@@ -212,7 +212,7 @@ pub struct SweetenerSpec {
     /// See [`SweetenerSpec`] docs for details of how this is calculated and scaled.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pod: Option<Scaling<f64>>,
-    /// [Potere Anti-Cariogeno (PAC)](crate::docs#pac) value and scaling specification.
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) value and scaling specification.
     ///
     /// See [`SweetenerSpec`] docs for details of how this is calculated and scaled.
     #[serde(skip_serializing_if = "Option::is_none")]

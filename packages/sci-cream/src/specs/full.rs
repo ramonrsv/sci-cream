@@ -43,7 +43,7 @@ pub struct FullSpec {
     /// known POD values of the underlying components, e.g. carbohydrates and artificial sweeteners.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pod: Option<f64>,
-    /// [Potere Anti-Congelante (PAC)](crate::docs#pac) of the ingredient as a whole.
+    /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) of the ingredient as a whole.
     ///
     /// If not provided, it will be internally calculated from the composition of the solids, the
     /// micro components, the alcohol content, and known PAC values of the underlying components.
