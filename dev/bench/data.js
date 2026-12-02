@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796248229424,
+  "lastUpdate": 1796248251764,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -659212,6 +659212,150 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 706.13,
             "range": "24.29",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe68138915e04150f1e0a5f4098bd53d24a28953",
+          "message": "Close the comments spec's pool once per worker\n\nRun fully parallel, a worker can take the spec's tests in more than one\nbatch, and a file-level afterAll runs after each. The second one ended\nthe worker's already-ended database pool, failing whichever test ran\nlast there: \"Called end on pool more than once\".\n\nA worker-scoped fixture closes the pool instead, once, as its worker\nshuts down.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T15:14:00-05:00",
+          "tree_id": "ca41ba23a91ceda65e6515b461a7c5bc834dae5e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe68138915e04150f1e0a5f4098bd53d24a28953"
+        },
+        "date": 1796248160125,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 41.75,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.88,
+            "range": "5.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.13,
+            "range": "2.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1919.88,
+            "range": "29.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 307.25,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 316,
+            "range": "5.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 333.5,
+            "range": "7.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15640.38,
+            "range": "30.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 24.8,
+            "range": "0.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 763.5,
+            "range": "31.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46.88,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.88,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.25,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 33.13,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 119.38,
+            "range": "2.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 65.13,
+            "range": "4.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.04,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.25,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 536.13,
+            "range": "12.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 592.38,
+            "range": "32.52",
             "unit": "ms"
           }
         ]
