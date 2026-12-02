@@ -4,6 +4,7 @@ import { Fragment, ReactNode } from "react";
 
 import { RecipeSummary, effectiveMixTotal, isRecipeEmpty } from "@/lib/recipe/recipe";
 import {
+  KeyFilter,
   KeyFilterSelect,
   getEnabledKeys,
   useKeyFilterState,
@@ -183,6 +184,8 @@ export function PropertiesTable({
  * Properties table with an attached toolbar (QtyToggle + KeyFilter) that owns its own toolbar
  * state. Renders all provided recipes as columns; the caller is responsible for slot filtering.
  *
+ * Shows every non-empty property by default (`Active`).
+ *
  * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by the panel
  * wrapper to inject a drag handle without breaking the toolbar layout.
  */
@@ -208,7 +211,11 @@ export function PropertiesView({
     keyFilterState: propsFilterState,
     selectedKeysState: selectedPropsState,
     supportedKeyFilters,
-  } = useKeyFilterState(persistKey, { defaultSelected, getKeys: getMixScopePropKeys });
+  } = useKeyFilterState(persistKey, {
+    defaultSelected,
+    getKeys: getMixScopePropKeys,
+    supportedKeyFilters: [KeyFilter.Active, KeyFilter.All, KeyFilter.Custom],
+  });
 
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
 
@@ -232,8 +239,8 @@ export function PropertiesView({
     return true;
   };
 
-  /** Auto-filter heuristic: includes a property key when it is part of the default selection */
-  const autoHeuristic = (propKey: PropKey) => defaultSelected.has(propKey);
+  /** `Auto` is not a supported filter here, so the heuristic is never consulted */
+  const autoHeuristic = () => false;
 
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {

@@ -13,6 +13,8 @@ import {
   getGroupBySelectInput,
   getCompositionBreakdownPanelQtyToggleSelectInput,
   getCompositionBreakdownPanelQtyToggleSelectBox,
+  getWatchersPanelKeyFilterSelectInput,
+  getWatchersPanelKeyFilterSelectBox,
   showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, getOpenSelectMenu, selectOption } from "@/__tests__/e2e/select";
@@ -61,15 +63,24 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
 // ---------------------------------------------------------------------------
 
 test.describe("Visual Regression: KeyFilterSelect", () => {
-  test("Select Auto, Active, All, Custom", async ({ page }) => {
+  test("Select Auto", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+
+    // The watchers panel's select, since the properties panel's offers no `Auto`
+    const selector = getWatchersPanelKeyFilterSelectInput(page);
+    const box = getWatchersPanelKeyFilterSelectBox(page);
+    await expect(selector).toBeVisible();
+
+    await selectOption(page, selector, KeyFilter.Auto);
+    await expect(box).toHaveScreenshot("key-filter-select-auto.png");
+  });
+
+  test("Select Active, All, Custom", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     const box = getPropertiesPanelKeyFilterSelectBox(page);
     await expect(selector).toBeVisible();
-
-    await selectOption(page, selector, KeyFilter.Auto);
-    await expect(box).toHaveScreenshot("key-filter-select-auto.png");
 
     await selectOption(page, selector, KeyFilter.Active);
     await expect(box).toHaveScreenshot("key-filter-select-active.png");

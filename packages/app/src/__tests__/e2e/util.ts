@@ -826,9 +826,22 @@ export function getWatcherCardIssue(page: Page, propKey: PropKey) {
   return page.locator(`[data-testid="watcher-card-${propKey}-issue"]`);
 }
 
+/** Scope of `WatchersPanel`'s `KeyFilterSelect`; its control and box are read from it. */
+const WATCHERS_KEY_FILTER_SELECT = "#watchers-panel #key-filter-select";
+
+/** Get `WatchersPanel`'s `KeyFilter` select input element, in `KeyFilterSelect` */
+export function getWatchersPanelKeyFilterSelectInput(page: Page) {
+  return getSelectControl(page, WATCHERS_KEY_FILTER_SELECT);
+}
+
+/** Get `WatchersPanel`'s whole `KeyFilterSelect` — box, mark, and control — for screenshots. */
+export function getWatchersPanelKeyFilterSelectBox(page: Page) {
+  return getSelectBox(page, WATCHERS_KEY_FILTER_SELECT);
+}
+
 /** Select `KeyFilter.Custom` in the watchers panel so the preset watcher selection is honored. */
 export async function selectWatchersKeyFilterCustom(page: Page) {
-  const control = getSelectControl(page, "#watchers-panel #key-filter-select");
+  const control = getWatchersPanelKeyFilterSelectInput(page);
   await selectOption(page, control, KeyFilter.Custom);
 }
 

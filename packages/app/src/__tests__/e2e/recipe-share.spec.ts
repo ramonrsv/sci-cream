@@ -27,6 +27,16 @@ async function makeShareLink(
   return `/share#${await encodeSharePayload(makeSharePayload(name, rows, evaporation, comments))}`;
 }
 
+/** Expect each row's ingredient cell, looked up in the ingredient table by its first row's name. */
+async function expectIngredientCells(page: Page, rows: LightRecipe) {
+  // Scoped, as property rows can share an ingredient's name, like `Fructose` and `Salt`
+  const cell = (name: string) => page.getByRole("cell", { name, exact: true });
+  const table = page.getByRole("table").filter({ has: cell(String(rows[0][0])) });
+  for (const [name] of rows) {
+    await expect(table.getByRole("cell", { name: String(name), exact: true })).toBeVisible();
+  }
+}
+
 /** Open the editor's share dialog and return the current share-link URL it displays. */
 async function getShareLinkFromDialog(page: Page): Promise<string> {
   const linkInput = page.getByTestId("share-link");
@@ -44,9 +54,7 @@ test.describe("Recipe Share Links", () => {
     await goToPageAndWaitFor(page, link);
 
     await expect(page.getByRole("heading", { name: "Shared Main" })).toBeVisible();
-    for (const [name] of rows) {
-      await expect(page.getByRole("cell", { name: String(name), exact: true })).toBeVisible();
-    }
+    await expectIngredientCells(page, rows);
 
     // Evaporation surfaces inline in the table's Total row, mix properties are computable (all
     // rows resolve), and the shared comments render read-only below the body.
@@ -112,9 +120,7 @@ test.describe("Recipe Share Links", () => {
     await goToPageAndWaitFor(page, url);
 
     await expect(page.getByRole("heading", { name: "Dialog Shared" })).toBeVisible();
-    for (const [name] of getLightRecipe(RecipeID.Main)) {
-      await expect(page.getByRole("cell", { name: String(name), exact: true })).toBeVisible();
-    }
+    await expectIngredientCells(page, getLightRecipe(RecipeID.Main));
     await expect(page.getByTestId("properties-table-pane")).toBeVisible();
   });
 

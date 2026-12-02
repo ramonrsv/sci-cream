@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { StrictMode } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act, within } from "@testing-library/react";
 
 import type { LightRecipe } from "@workspace/sci-cream";
 
@@ -77,8 +77,11 @@ describe("ShareViewer", () => {
       await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
 
       expect(await screen.findByRole("heading", { name: "Shared Base" })).toBeVisible();
-      expect(screen.getByRole("cell", { name: "Whole Milk" })).toBeVisible();
-      expect(screen.getByRole("cell", { name: "Sucrose" })).toBeVisible();
+      const wholeMilk = screen.getByRole("cell", { name: "Whole Milk" });
+      expect(wholeMilk).toBeVisible();
+      // Scoped to the ingredient table, as the properties table has a "Sucrose" row too
+      const recipeTable = wholeMilk.closest("table")!;
+      expect(within(recipeTable).getByRole("cell", { name: "Sucrose" })).toBeVisible();
       expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
       expect(screen.queryByTestId("share-unresolved-warning")).not.toBeInTheDocument();
       expect(screen.queryByTestId("share-error")).not.toBeInTheDocument();

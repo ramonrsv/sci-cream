@@ -355,27 +355,31 @@ describe("PropertiesView", () => {
   });
 
   describe("Property Rows", () => {
-    it("should show exactly DEFAULT_SELECTED_PROPERTIES keys in Auto mode", () => {
+    it("should show exactly DEFAULT_SELECTED_PROPERTIES keys in Custom mode", async () => {
       const { container } = render(<PropertiesView recipes={[]} />);
+      await selectOption(container, "#key-filter-select", KeyFilter.Custom);
       expect(container.querySelectorAll("tbody tr")).toHaveLength(DEFAULT_SELECTED_PROPERTIES.size);
     });
 
     it("should display property names using prop_key_as_med_str", () => {
-      render(<PropertiesView recipes={[]} />);
+      const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
+      render(<PropertiesView recipes={recipes} />);
       const milkFatKey = compToPropKey(CompKey.MilkFat);
       expect(screen.getByText(prop_key_as_med_str(milkFatKey))).toBeInTheDocument();
     });
 
-    it("should display FPD property rows in Auto mode", () => {
-      render(<PropertiesView recipes={[]} />);
+    it("should display FPD property rows for a non-empty recipe", () => {
+      const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
+      render(<PropertiesView recipes={recipes} />);
       expect(screen.getByText(prop_key_as_med_str(fpdToPropKey(FpdKey.FPD)))).toBeInTheDocument();
       expect(
         screen.getByText(prop_key_as_med_str(fpdToPropKey(FpdKey.ServingTemp))),
       ).toBeInTheDocument();
     });
 
-    it("should not show keys outside DEFAULT_SELECTED_PROPERTIES in Auto mode", () => {
-      render(<PropertiesView recipes={[]} />);
+    it("should not show keys outside DEFAULT_SELECTED_PROPERTIES in Custom mode", async () => {
+      const { container } = render(<PropertiesView recipes={[]} />);
+      await selectOption(container, "#key-filter-select", KeyFilter.Custom);
       const extraKeys = getPropKeys().filter((k) => !DEFAULT_SELECTED_PROPERTIES.has(k));
       expect(extraKeys.length).toBeGreaterThan(0);
       for (const key of extraKeys) {
@@ -464,9 +468,15 @@ describe("PropertiesView", () => {
   });
 
   describe("KeyFilter Integration", () => {
-    it("should default to KeyFilter.Auto", () => {
+    it("should default to KeyFilter.Active", () => {
       const { container } = render(<PropertiesView recipes={[]} />);
-      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Auto);
+      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Active);
+    });
+
+    it("should support Active, All, and Custom but not Auto", async () => {
+      const { container } = render(<PropertiesView recipes={[]} />);
+      const labels = await getSelectOptionLabels(container, "#key-filter-select");
+      expect(labels).toEqual([KeyFilter.Active, KeyFilter.All, KeyFilter.Custom]);
     });
 
     it("should show all prop keys when filter is set to All", async () => {
@@ -491,10 +501,13 @@ describe("PropertiesView", () => {
   });
 
   describe("Property Values", () => {
-    it("should display no meaningful numeric values in value cells for empty recipes", () => {
+    it("should display no meaningful numeric values in value cells for empty recipes", async () => {
       const recipes = filterActiveSlots(makeMockRecipeContext([]).recipes);
       const { container } = render(<PropertiesView recipes={recipes} />);
+      // `Active` shows no rows for empty recipes, so `All` gives the cells to check
+      await selectOption(container, "#key-filter-select", KeyFilter.All);
       const valueCells = container.querySelectorAll("td.comp-val");
+      expect(valueCells.length).toBeGreaterThan(0);
       valueCells.forEach((cell) => {
         expect(cell.textContent?.trim()).toMatch(/^(-?)$/);
       });
@@ -506,9 +519,20 @@ describe("PropertiesView", () => {
   describe("Select persistence", () => {
     const QTY_KEY = `${STORAGE_KEYS.propertiesPanelView}:qty`;
     const DELTA_KEY = `${STORAGE_KEYS.propertiesPanelView}:delta`;
+    const FILTER_KEY = `${STORAGE_KEYS.propertiesPanelView}:filter`;
 
     beforeEach(() => {
       localStorage.clear();
+    });
+
+    it("falls back to KeyFilter.Active when the stored filter is Auto", async () => {
+      localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Auto));
+      const { container } = render(
+        <PropertiesView recipes={[]} persistKey={STORAGE_KEYS.propertiesPanelView} />,
+      );
+      await act(async () => {});
+
+      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Active);
     });
 
     it("writes the DeltaToggle leaf key when the select changes", async () => {
