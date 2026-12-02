@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796245950207,
+  "lastUpdate": 1796245955422,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -811892,6 +811892,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/dda2901b8188f7b6be987e95d5ce7235d91d3adf"
         },
         "date": 1796244646181,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df",
+          "message": "Require autoHeuristic only where Auto is offered\n\nKeyFilterSelect's autoHeuristic prop is now required where its\nsupported filters include Auto, by default among them, and refused\nwhere they don't. getEnabledKeys takes it as optional and throws on\nAuto without one. The properties and composition tables, which offer\nno Auto, drop their stub heuristics.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "781d39dee91a7e8c787297e5cd2879f50cb096f4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/50e2517d5a94e421b96cb0e2ddaf67ae3d51e0df"
+        },
+        "date": 1796245954282,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
