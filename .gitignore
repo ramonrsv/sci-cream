@@ -36,7 +36,7 @@
 /packages/sci-cream/docs/generated/
 
 # The crate's rustdoc output, which `packages/app/scripts/copy-rustdoc.sh` copies in at build time.
-/packages/app/public/rustdoc/
+/packages/app/public/rustdoc-files/
 
 # misc
 .DS_Store

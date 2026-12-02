@@ -39,6 +39,7 @@ import { GroupBySelect } from "@/app/_elements/selects/group-by-select";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout";
 import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
+import { RUSTDOC_ROUTE } from "@/lib/rustdoc";
 
 /** Routes whose pages render groupable key lists, where the global Group-by control is shown. */
 const GROUP_BY_ROUTES = ["/calculator", "/recipes", "/ingredients"];
@@ -118,8 +119,17 @@ export function Navbar({ children }: { children: React.ReactNode }) {
       setPeek(false);
     };
 
+    // A tap in a frame, such as the API docs', reaches only the frame; this window sees focus leave
+    const onBlur = () => {
+      if (document.activeElement instanceof HTMLIFrameElement) setPeek(false);
+    };
+
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("blur", onBlur);
+    };
   }, [peek, canHover]);
 
   // Touch devices: navigating dismisses the peek drawer so it doesn't linger over the new page.
@@ -131,6 +141,7 @@ export function Navbar({ children }: { children: React.ReactNode }) {
   if (CHROMELESS_ROUTES.some((route) => pathname.startsWith(route))) {
     return <>{children}</>;
   }
+  const framed = pathname.startsWith(RUSTDOC_ROUTE);
 
   return (
     <NavbarContext
@@ -143,8 +154,12 @@ export function Navbar({ children }: { children: React.ReactNode }) {
           <Sidebar />
           {/* `scrollbar-gutter:stable` keeps content width fixed when the scrollbar toggles,
               so `react-grid-layout` on the calculator page can't flip breakpoints at viewport
-              widths where the container straddles one (e.g. Pixel 5 landscape at 802px). */}
-          <div id={APP_CONTENT_ID} className="flex-1 scrollbar-gutter-stable overflow-auto">
+              widths where the container straddles one (e.g. Pixel 5 landscape at 802px). The API
+              docs scroll within their frame, which fills the pane, so there it keeps no gutter. */}
+          <div
+            id={APP_CONTENT_ID}
+            className={`flex-1 ${framed ? "overflow-hidden" : "scrollbar-gutter-stable overflow-auto"}`}
+          >
             {children}
           </div>
         </div>
@@ -159,8 +174,7 @@ export function Header() {
   const { pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover } =
     useContext(NavbarContext);
 
-  const pageTitle =
-    NAV_ITEM_LIST.find(({ href }) => isNavActive(pathname, href))?.label || "Sci-Cream";
+  const pageTitle = NAV_ITEM_LIST.find((item) => isNavActive(pathname, item))?.label || "Sci-Cream";
   const iconSize = HEADER_ICON_SIZE;
   const logoSize = iconSize + 2;
 
@@ -274,34 +288,18 @@ export function Sidebar() {
       >
         {/* Nav links */}
         <nav aria-label="Main" className="mt-1 flex flex-1 flex-col gap-1 px-2">
-          {NAV_ITEM_LIST.map(({ href, label, icon: Icon, newTab }) => {
-            const active = isNavActive(pathname, href);
-            const linkProps = {
-              href,
-              title: pinned ? undefined : label,
-              className: `sidebar-item ${active ? "sidebar-item-active" : ""} mx-0.5 gap-2 px-2 sm:mx-2.25`,
-            };
-            const content = (
-              <>
+          {NAV_ITEM_LIST.map((item) => {
+            const { href, label, icon: Icon } = item;
+            const active = isNavActive(pathname, item);
+            return (
+              <Link
+                key={href}
+                href={href}
+                title={pinned ? undefined : label}
+                className={`sidebar-item ${active ? "sidebar-item-active" : ""} mx-0.5 gap-2 px-2 sm:mx-2.25`}
+              >
                 <Icon size={iconSize} className="shrink-0" />
                 {<span className="overflow-hidden">{label}</span>}
-              </>
-            );
-
-            // A new tab changes no route, so its click dismisses the touch drawer itself.
-            return newTab ? (
-              <a
-                key={href}
-                {...linkProps}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={canHover ? undefined : closePeek}
-              >
-                {content}
-              </a>
-            ) : (
-              <Link key={href} {...linkProps}>
-                {content}
               </Link>
             );
           })}

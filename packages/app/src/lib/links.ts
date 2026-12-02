@@ -1,13 +1,12 @@
 /**
  * Where a link opens. Whatever the app shell renders opens in place, through client-side
  * navigation, which keeps a page's in-memory state, such as a search panel's selection, for the
- * way back. Whatever lies outside the shell opens in a new tab: another site, or the hosted rustdoc
- * at `/rustdoc/`, a static site of its own.
+ * way back; the API docs at `/rustdoc/` included, which it frames. Another site opens in a new tab.
  */
 
 /** Whether `href` leaves the app shell, opening in a new tab. */
 export function opensInNewTab(href: string): boolean {
-  return /^https?:\/\//.test(href) || href.startsWith("/rustdoc/");
+  return /^https?:\/\//.test(href);
 }
 
 /** Whether `href` is a route of the app shell, navigated client-side as a Next `Link`. */

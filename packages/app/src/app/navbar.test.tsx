@@ -239,6 +239,24 @@ describe("Header / Sidebar — pin and peek", () => {
     expect(screen.getByRole("complementary")).toHaveClass("w-0");
   });
 
+  it("a tap in a frame dismisses the peek, though only the frame sees the pointer", async () => {
+    const user = userEvent.setup();
+    render(
+      <Navbar>
+        <iframe title="API documentation" />
+      </Navbar>,
+    );
+
+    await user.click(await screen.findByRole("button", { name: "Peek sidebar" }));
+    expect(screen.getByRole("complementary")).toHaveClass("w-54");
+
+    // What this window sees of the tap: the frame takes focus
+    screen.getByTitle("API documentation").focus();
+    fireEvent.blur(window);
+
+    expect(screen.getByRole("complementary")).toHaveClass("w-0");
+  });
+
   it("dismisses the peek drawer when navigating on mobile", async () => {
     const user = userEvent.setup();
     const { rerender } = render(
@@ -261,7 +279,7 @@ describe("Header / Sidebar — pin and peek", () => {
     expect(screen.getByRole("complementary")).toHaveClass("w-0");
   });
 
-  it("opens the API docs in a new tab", async () => {
+  it("opens the API docs in place, as the app frames them", async () => {
     render(
       <Navbar>
         <div />
@@ -270,12 +288,12 @@ describe("Header / Sidebar — pin and peek", () => {
 
     const api = await screen.findByRole("link", { name: "API" });
     expect(api).toHaveAttribute("href", "/rustdoc/sci_cream/index.html");
-    expect(api).toHaveAttribute("target", "_blank");
+    expect(api).not.toHaveAttribute("target");
   });
 
   it("dismisses the peek drawer when opening the API docs on mobile", async () => {
     const user = userEvent.setup();
-    render(
+    const { rerender } = render(
       <Navbar>
         <div />
       </Navbar>,
@@ -284,10 +302,15 @@ describe("Header / Sidebar — pin and peek", () => {
     await user.click(await screen.findByRole("button", { name: "Peek sidebar" }));
     expect(screen.getByRole("complementary")).toHaveClass("w-54");
 
-    // The new tab leaves this page's route unchanged, so no navigation dismisses the drawer.
-    await user.click(screen.getByRole("link", { name: "API" }));
+    // Opening them is a navigation, which dismisses the drawer as any other does
+    mockPathname = "/rustdoc/sci_cream/index.html";
+    rerender(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
 
-    await waitFor(() => expect(screen.getByRole("complementary")).toHaveClass("w-0"));
+    expect(screen.getByRole("complementary")).toHaveClass("w-0");
   });
 
   it("keeps the peek drawer open when navigating on desktop", async () => {
@@ -443,6 +466,18 @@ describe("Header / Sidebar — home", () => {
     expect(screen.getByRole("heading", { name: "Calculator" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Home" })).not.toHaveClass("sidebar-item-active");
     expect(screen.getByRole("link", { name: "Calculator" })).toHaveClass("sidebar-item-active");
+  });
+
+  it("titles every page of the API docs API, and marks its item active there", async () => {
+    mockPathname = "/rustdoc/sci_cream/recipe/struct.Recipe.html";
+    render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    expect(await screen.findByRole("heading", { name: "API" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "API" })).toHaveClass("sidebar-item-active");
   });
 
   it("links the logo to the home page, where the header shows it", async () => {

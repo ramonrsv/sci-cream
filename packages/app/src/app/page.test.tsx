@@ -118,6 +118,8 @@ describe("HomePage", () => {
 
     expect(href("Source code on GitHub")).toBe(REPO_URL);
     expect(href("API documentation")).toBe("/rustdoc/sci_cream/index.html");
+    // The app frames the API docs, so they open in place
+    expect(footer.getByRole("link", { name: "API documentation" })).not.toHaveAttribute("target");
     // The crate's release alone, as a crates.io badge
     const releases = within(footer.getByRole("list", { name: "Latest releases" }));
     expect(releases.getAllByRole("listitem")).toHaveLength(1);

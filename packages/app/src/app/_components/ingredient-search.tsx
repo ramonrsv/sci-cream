@@ -23,7 +23,6 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
 import { JSON_VIEW_PROPS } from "@/lib/styles/json-view";
-import { isAppRoute } from "@/lib/links";
 import { specDocLinks } from "@/lib/sci-cream/spec-docs";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { Markdown } from "@/app/_elements/markdown";
@@ -70,7 +69,7 @@ const SPEC_DOC_LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
 
 /**
  * Crate documentation for the entry's spec type and the topics it involves; empty if unmapped.
- * The spec type's rustdoc page opens in a new tab, and the Reference's chapters in place.
+ * The spec type's rustdoc page and the Reference's chapters both open in place.
  */
 function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
   const links = specDocLinks(entry);
@@ -78,23 +77,11 @@ function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
 
   return (
     <p className="text-secondary mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-      {links.map(({ label, href }) =>
-        isAppRoute(href) ? (
-          <Link key={href} href={href} className={SPEC_DOC_LINK_CLASS}>
-            {label}
-          </Link>
-        ) : (
-          <a
-            key={href}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={SPEC_DOC_LINK_CLASS}
-          >
-            {label}
-          </a>
-        ),
-      )}
+      {links.map(({ label, href }) => (
+        <Link key={href} href={href} className={SPEC_DOC_LINK_CLASS}>
+          {label}
+        </Link>
+      ))}
     </p>
   );
 }

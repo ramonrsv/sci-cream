@@ -15,8 +15,8 @@ const LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
 /**
  * Read-only markdown renderer for comments and notes. Supports GFM (tables, task lists, footnotes,
  * autolinks) via `remark-gfm`. Raw HTML is not rendered (react-markdown's safe default), so user
- * text can't inject markup. Links leaving the app shell, to another site or the hosted rustdoc,
- * open in a new tab; an in-app route opens in place, as a `Link` (`lib/links.ts`).
+ * text can't inject markup. A link to another site opens in a new tab; an in-app route, the API
+ * docs at `/rustdoc/` included, opens in place, as a `Link` (`lib/links.ts`).
  *
  * Outbound links carry `ugc nofollow` alongside `noopener noreferrer`: this renders public comment
  * threads as well as private notes, and untrusted text must not pass link equity to whatever it

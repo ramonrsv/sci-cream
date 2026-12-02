@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { Logo } from "@/app/_elements/logo";
 import { REPO_URL, type PackageRelease } from "@/lib/home";
@@ -144,7 +145,12 @@ export function HomeFooter({ releases }: { releases: Record<"app" | "crate", Pac
               <FooterLink href={REPO_URL}>Source code on GitHub</FooterLink>
             </li>
             <li>
-              <FooterLink href={NAV_ITEMS.api.href}>API documentation</FooterLink>
+              <Link
+                href={NAV_ITEMS.api.href}
+                className="home-footer-link inline-flex items-center gap-2"
+              >
+                API documentation
+              </Link>
             </li>
           </ul>
           <ul aria-label="Latest releases" className="flex flex-col gap-1.5">

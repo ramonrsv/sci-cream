@@ -1,0 +1,49 @@
+<script>
+  // The site's docs build (`pnpm doc:site`) heads every page with this. The app serves the pages
+  // from `/rustdoc-files/` and shows each in a frame at `/rustdoc/`, the public URL.
+  (() => {
+    const FILES = "/rustdoc-files/";
+    const { pathname, hash } = window.location;
+    if (!pathname.startsWith(FILES)) return;
+
+    // Opened outside the frame, as by middle-clicking a link, a page moves into it
+    if (window.top === window) {
+      window.location.replace(`/rustdoc/${pathname.slice(FILES.length)}${hash}`);
+      return;
+    }
+
+    // Links leaving the docs leave the frame: another site's to a new tab, the app's to the window
+    document.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!(link instanceof HTMLAnchorElement)) return;
+        const url = new URL(link.href);
+        if (url.origin !== window.location.origin) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        } else if (!url.pathname.startsWith(FILES)) {
+          link.target = "_top";
+        }
+      },
+      true,
+    );
+
+    // The app's theme, `next-themes`' `theme` key, sets rustdoc's: light, dark, or the system's
+    const followAppTheme = () => {
+      const theme = localStorage.getItem("theme");
+      const fixed = theme === "light" || theme === "dark";
+      localStorage.setItem("rustdoc-use-system-theme", String(!fixed));
+      localStorage.setItem("rustdoc-preferred-light-theme", "light");
+      localStorage.setItem("rustdoc-preferred-dark-theme", "dark");
+      if (fixed) localStorage.setItem("rustdoc-theme", theme);
+      // Rustdoc's `storage.js`, which runs before this, applies its settings
+      updateTheme();
+    };
+    followAppTheme();
+    // Fired here when the app, in the window around the frame, changes its theme
+    window.addEventListener("storage", (event) => {
+      if (event.key === "theme") followAppTheme();
+    });
+  })();
+</script>

@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     return [
       // The hosted rustdoc repeats what docs.rs publishes, so it stays out of search results.
       { source: "/rustdoc/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/rustdoc-files/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       {
         source: "/(.*)",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],

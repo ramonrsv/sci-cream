@@ -71,7 +71,7 @@
     "bench:size": "node --import tsx benches/sizes/measure.ts",
     "doc": "cargo doc --all-features --no-deps --document-private-items",
     "doc:examples": "cargo doc --all-features --no-deps --document-private-items --examples",
-    "doc:site": "cargo clean --doc && cargo rustdoc --lib --all-features -- --cfg sci_cream_site_docs"
+    "doc:site": "cargo clean --doc && cargo rustdoc --lib --all-features -- --cfg sci_cream_site_docs --html-in-header \"$PWD/docs/site/in-header.html\""
   },
   "dependencies": {
     "eslint-plugin-jsdoc": "^65.4.11",

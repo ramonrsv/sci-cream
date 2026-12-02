@@ -242,10 +242,9 @@ describe("IngredientSearch", () => {
         "href",
         "/rustdoc/sci_cream/specs/sweetener/struct.SweetenerSpec.html",
       );
-      expect(typeLink).toHaveAttribute("target", "_blank");
-      expect(typeLink).toHaveAttribute("rel", "noopener noreferrer");
+      // Both are in the app shell, the API docs in its frame, so both open in place
+      expect(typeLink).not.toHaveAttribute("target");
 
-      // The Reference is in the app shell, so its chapters open in place, unlike the rustdoc page
       const chapterLink = within(detailPanel).getByRole("link", { name: "Sweeteners" });
       expect(chapterLink).toHaveAttribute("href", "/docs/reference/sweeteners");
       expect(chapterLink).not.toHaveAttribute("target");

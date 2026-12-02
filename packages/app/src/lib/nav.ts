@@ -15,8 +15,8 @@ export interface NavItem {
   href: string;
   label: string;
   icon: LucideIcon;
-  /** Opens in a new tab: the target is outside the app, so opening it in place unloads the app */
-  newTab?: boolean;
+  /** The path the item is active under, where `href` is one page of it, not its root */
+  section?: string;
 }
 
 /** Primary navigation links shown in the sidebar, which the home page's directory also names. */
@@ -28,14 +28,14 @@ export const NAV_ITEMS = {
   make:        { href: "/make-recipe",                  label: "Make",        icon: ListChecks },
   ingredients: { href: "/ingredients",                  label: "Ingredients", icon: Wheat },
   docs:        { href: "/docs",                         label: "Docs",        icon: Library },
-  api:         { href: "/rustdoc/sci_cream/index.html", label: "API",         icon: Braces, newTab: true },
+  api:         { href: "/rustdoc/sci_cream/index.html", label: "API",         icon: Braces, section: "/rustdoc/" },
   blog:        { href: "/blog",                         label: "Blog",        icon: Newspaper },
 } as const satisfies Record<string, NavItem>;
 
 /** {@link NAV_ITEMS} in sidebar order. */
 export const NAV_ITEM_LIST: NavItem[] = Object.values(NAV_ITEMS);
 
-/** Whether `href`'s item is the current page's: Home on `/` alone, which starts every path. */
-export function isNavActive(pathname: string, href: string): boolean {
-  return href === NAV_ITEMS.home.href ? pathname === href : pathname.startsWith(href);
+/** Whether `item` is the current page's: Home on `/` alone, which starts every path. */
+export function isNavActive(pathname: string, { href, section = href }: NavItem): boolean {
+  return href === NAV_ITEMS.home.href ? pathname === href : pathname.startsWith(section);
 }

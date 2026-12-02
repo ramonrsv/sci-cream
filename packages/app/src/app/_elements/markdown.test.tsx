@@ -76,12 +76,17 @@ describe("Markdown links", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer ugc nofollow");
   });
 
-  it("opens a link into the hosted rustdoc in a new tab, as it lies outside the app", () => {
+  it("opens a link into the API docs in place, as the app frames them", () => {
     render(
       <Markdown text="[`Sugars`](/rustdoc/sci_cream/composition/sugars/struct.Sugars.html)" />,
     );
 
-    expect(screen.getByRole("link", { name: "Sugars" })).toHaveAttribute("target", "_blank");
+    const link = screen.getByRole("link", { name: "Sugars" });
+    expect(link).toHaveAttribute(
+      "href",
+      "/rustdoc/sci_cream/composition/sugars/struct.Sugars.html",
+    );
+    expect(link).not.toHaveAttribute("target");
   });
 
   it("leaves an internal link alone, so in-app navigation is unaffected", () => {
