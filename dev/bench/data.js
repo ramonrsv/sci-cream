@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796244691731,
+  "lastUpdate": 1796244698169,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -798562,6 +798562,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.65,
             "range": "0.55",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dda2901b8188f7b6be987e95d5ce7235d91d3adf",
+          "message": "Drop Auto from the properties table\n\nThe table's Auto filter showed a fixed list of 21 keys whatever the\nrecipe, several of them zero for most recipes, and left out POD. The\ntable now offers Active, All, and Custom, defaulting to Active, as the\ncomposition table does; a stored Auto falls back to Active. A separate\noverview is to give the quick read.\n\nTests that relied on Auto now check Active, or Custom for the default\nselection. The KeyFilterSelect visual test takes its Auto shot from the\nWatchers panel. The share tests look up ingredient cells within the\ningredient table, since property rows like Sucrose, Fructose, and Salt\nnow share their names.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T12:46:46-05:00",
+          "tree_id": "13648751a318b9dcd4eb1c72b122d4be2a25ebe3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dda2901b8188f7b6be987e95d5ce7235d91d3adf"
+        },
+        "date": 1796244618767,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.89,
+            "range": "5.42",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.74,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.71,
+            "range": "4.10",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 135,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 135,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 52.86,
+            "range": "5.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.52,
+            "range": "0.32",
             "unit": "ms"
           }
         ]
