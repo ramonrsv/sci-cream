@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796258422893,
+  "lastUpdate": 1796258678534,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -662452,6 +662452,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 574,
             "range": "50.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f8cbcdb313446ccfc1b80323b010d7c778f325aa",
+          "message": "Point field doc links at fields, not methods\n\nfield_update_methods! gives each composition struct a method named\nafter every field, and rustdoc resolves a bare Type::name link to the\nmethod when both exist, without a warning. 75 links meant for fields,\nmostly CompKey's \"tracked in\" links, landed on the field-update\nmethods; each now carries field@.\n\nCompKey's other single-field keys gain the same link: Glucose,\nFructose, Galactose, Casein, Whey, WhiteProteins, YolkProteins,\nEnergy, POD, Alcohol, and the PAC contributions and HF.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "b885ac2468b00affa470c753dc805c50eba95afb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f8cbcdb313446ccfc1b80323b010d7c778f325aa"
+        },
+        "date": 1796258616406,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 29.25,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 35.25,
+            "range": "2.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 37.63,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1699.25,
+            "range": "48.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 221,
+            "range": "6.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 240.75,
+            "range": "7.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 250.5,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 12013.25,
+            "range": "91.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 69.18,
+            "range": "3.35",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.83,
+            "range": "54.26",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 66.08,
+            "range": "53.82",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 714.25,
+            "range": "27.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 37.5,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 35.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30.13,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 27.88,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 96.13,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 41,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 30.73,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.52,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 436.5,
+            "range": "17.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 484,
+            "range": "17.33",
             "unit": "ms"
           }
         ]
