@@ -244,11 +244,11 @@ export function makeShareUrl(encoded: string, origin: string, embed = false): st
 }
 
 /**
- * Copyable `<iframe>` snippet for embedding an embed-mode share URL in third-party pages. The
- * URL needs no escaping: base64url payloads contain no characters that terminate the attribute.
+ * Copyable `<iframe>` snippet for embedding an embed-mode share URL in third-party pages. Only its
+ * `&`s, between query params, need escaping: base64url and percent-encoding leave no `"` or `<`.
  */
 export function makeEmbedSnippet(embedUrl: string): string {
-  return `<iframe src="${embedUrl}" width="600" height="675"></iframe>`;
+  return `<iframe src="${embedUrl.replaceAll("&", "&amp;")}" width="600" height="675"></iframe>`;
 }
 
 /**

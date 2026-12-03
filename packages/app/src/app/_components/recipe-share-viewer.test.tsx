@@ -241,6 +241,62 @@ describe("ShareViewer", () => {
     });
   });
 
+  describe("embed of a built-in recipe by name", () => {
+    /** Open the viewer on `url`, whose params and fragment it reads on mount. */
+    function renderAt(url: string, ui = <ShareViewer embed />) {
+      window.history.replaceState(null, "", url);
+      return render(ui);
+    }
+
+    afterEach(() => {
+      window.history.replaceState(null, "", "/");
+    });
+
+    it("shows the built-in recipe the params name, with its author and tag", async () => {
+      renderAt("/share/embed?name=Standard+Base&author=Underbelly");
+
+      expect(await screen.findByRole("heading", { name: "Standard Base" })).toBeVisible();
+      expect(screen.getByText("Underbelly")).toBeVisible();
+      expect(screen.getByText("built-in")).toBeVisible();
+      expect(screen.queryByText("shared recipe")).not.toBeInTheDocument();
+      expect(screen.getByRole("cell", { name: "Skimmed Milk Powder" })).toBeVisible();
+    });
+
+    it("tags a recipe from a payload as shared, not built-in", async () => {
+      const encoded = await encodeSharePayload(makeSharePayload("Embedded", ROWS));
+      renderAt(`/share/embed#${encoded}`);
+
+      expect(await screen.findByRole("heading", { name: "Embedded" })).toBeVisible();
+      expect(screen.getByText("shared recipe")).toBeVisible();
+      expect(screen.queryByText("built-in")).not.toBeInTheDocument();
+    });
+
+    it("links the full recipe to its page by name", async () => {
+      renderAt("/share/embed?name=Standard+Base&author=Underbelly");
+
+      await screen.findByRole("heading", { name: "Standard Base" });
+      expect(screen.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
+        "href",
+        "/recipes?name=Standard+Base&author=Underbelly",
+      );
+    });
+
+    it("tells of params naming no built-in recipe", async () => {
+      renderAt("/share/embed?name=Standard+Base&author=Nobody");
+
+      expect(await screen.findByTestId("share-error")).toHaveTextContent(
+        'No built-in recipe named "Standard Base" by Nobody.',
+      );
+    });
+
+    it("leaves the full-page viewer to its fragment, whatever the params", async () => {
+      const encoded = await encodeSharePayload(makeSharePayload("Shared Base", ROWS));
+      renderAt(`/share?name=Standard+Base&author=Underbelly#${encoded}`, <ShareViewer />);
+
+      expect(await screen.findByRole("heading", { name: "Shared Base" })).toBeVisible();
+    });
+  });
+
   describe("WASM lifetime (StrictMode)", () => {
     it("survives a StrictMode mount cycle and a payload replacement", async () => {
       await renderWithHash(

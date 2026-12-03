@@ -16,9 +16,11 @@ import {
 
 import { EntitySearch, EntitySource, Tagged } from "@/app/_components/entity-search";
 import { DetailPanelHeader } from "@/app/_components/detail-panel";
+import { ShareIngredientAction } from "@/app/_elements/ingredient-share-dialog";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
+import { parseBuiltInIngredientLink } from "@/lib/built-in-link";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
@@ -146,7 +148,11 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
             {isAlias && <span className="meta-tag">Alias</span>}
           </>
         }
-      />
+      >
+        {entry._source === EntitySource.Embedded && (
+          <ShareIngredientAction name={specEntryName(entry)} />
+        )}
+      </DetailPanelHeader>
       <IngredientDetailBody entry={entry} />
       {/* Keyed by entry, so one left open won't push the next entry's comments down */}
       {intro && <FileIntro key={specEntryName(entry)} intro={intro} />}
@@ -154,6 +160,9 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
     </>
   );
 }
+
+/** Reads links to built-in ingredients. */
+const INGREDIENT_LINK = { parse: parseBuiltInIngredientLink };
 
 /**
  * Searchable list of ingredients from the embedded sci-cream dataset and an optional collection
@@ -187,6 +196,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       searchPlaceholder="Search by name or category…"
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."
+      link={INGREDIENT_LINK}
       renderListItemSubtitle={renderListItemSubtitle}
       renderDetailPanel={(entry) => <IngredientDetailPanel entry={entry} />}
     />

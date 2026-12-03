@@ -85,6 +85,46 @@ describe("ShareRecipeAction", () => {
     expect(embed.value).toMatch(/^<iframe src=".*\/share\/embed#.+" width=/);
   });
 
+  describe("built-in recipe", () => {
+    const BUILT_IN = { name: "Vanilla", author: "Dana Cree" };
+
+    it("opens on the links by name", async () => {
+      render(<ShareRecipeAction name="Vanilla" builtIn={BUILT_IN} rows={ROWS} />);
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+
+      const { origin } = window.location;
+      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      const embed = screen.getByTestId("share-embed") as HTMLInputElement;
+      expect(screen.getByRole("button", { name: "By name" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(link.value).toBe(`${origin}/recipes?name=Vanilla&author=Dana+Cree`);
+      expect(embed.value).toBe(
+        `<iframe src="${origin}/share/embed?name=Vanilla&amp;author=Dana+Cree" width="600"` +
+          ' height="675"></iframe>',
+      );
+    });
+
+    it("switches to the self-contained links", async () => {
+      render(<ShareRecipeAction name="Vanilla" builtIn={BUILT_IN} rows={ROWS} />);
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+      fireEvent.click(await screen.findByRole("button", { name: "Self-contained" }));
+
+      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      await waitFor(() => expect(link.value).toMatch(/\/share#.+/));
+      await expect(decodeLink(link)).resolves.toMatchObject({ n: "Vanilla", r: ROWS });
+      const embed = screen.getByTestId("share-embed") as HTMLInputElement;
+      expect(embed.value).toMatch(/^<iframe src=".*\/share\/embed#.+" width=/);
+    });
+
+    it("offers no links by name for any other recipe", async () => {
+      render(<ShareRecipeAction name="Base" rows={ROWS} />);
+      await openDialog();
+      expect(screen.queryByRole("button", { name: "By name" })).not.toBeInTheDocument();
+    });
+  });
+
   describe("user-defined spec consent", () => {
     it("shows no consent list when the recipe uses no user-defined ingredients", async () => {
       mockUserSpecs([{ name: USER_SPEC_NAME, spec: USER_DEFINED_FRUCTOSE_SPEC }]);

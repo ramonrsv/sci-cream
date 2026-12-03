@@ -7,6 +7,7 @@ import {
   fillRecipeAndWaitForUpdate,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
+  selectRecipeByName,
 } from "@/__tests__/e2e/util";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
@@ -76,6 +77,16 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
 
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed.png");
   });
+
+  test("share embed - built-in recipe by name", async ({ page }) => {
+    // The iframe size suggested by the share dialog's copyable snippet
+    await page.setViewportSize({ width: 600, height: 675 });
+    await goToPageAndWaitFor(page, "/share/embed?name=Standard+Base&author=Underbelly");
+    await expect(page.getByTestId("share-viewer")).toBeVisible();
+    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+
+    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed-built-in.png");
+  });
 });
 
 test.describe("Visual Regression: Share Dialog", () => {
@@ -110,6 +121,24 @@ test.describe("Visual Regression: Share Dialog", () => {
     await expect(page.getByTestId("share-link")).toHaveValue(/\/share#.+/);
 
     await expect(dialog).toHaveScreenshot("share-dialog-custom-ingredients.png", {
+      mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
+    });
+  });
+
+  test("share dialog - built-in recipe, by name", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/recipes");
+    await selectRecipeByName(page, "Standard Base");
+    await page.getByTestId("share-recipe-button").click();
+
+    const dialog = page.getByTestId("share-dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "By name" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByTestId("share-link")).toHaveValue(/\/recipes\?name=Standard\+Base/);
+
+    await expect(dialog).toHaveScreenshot("share-dialog-built-in.png", {
       mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
     });
   });

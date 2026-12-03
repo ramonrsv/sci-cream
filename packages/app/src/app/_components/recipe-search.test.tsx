@@ -38,6 +38,11 @@ vi.mock("next-auth/react", () => ({
   useSession: vi.fn().mockReturnValue({ data: null, status: "unauthenticated" }),
 }));
 
+/** The URL's params, as `useSearchParams` gives them, for links to built-in recipes. */
+const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }));
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => searchParams.current }));
+
 vi.mock("@/lib/data/ingredients", () => ({
   fetchAllUserIngredientSpecs: vi.fn().mockResolvedValue([]),
 }));
@@ -400,6 +405,71 @@ describe("RecipeSearch", () => {
       );
       expect(readout).toHaveTextContent("50");
       expect(readout).not.toHaveClass("outline-red-400");
+    });
+  });
+
+  describe("links", () => {
+    const FAVOURITES_KEY = `${STORAGE_KEYS.recipeSearch}:favourites`;
+    const RATING_KEY = `${STORAGE_KEYS.recipeSearch}:rating`;
+
+    beforeEach(() => {
+      searchParams.current = new URLSearchParams();
+      window.history.replaceState(null, "", "/recipes");
+    });
+
+    it("opens on the linked built-in, listed whatever the stored filters, which stay", () => {
+      localStorage.setItem(FAVOURITES_KEY, JSON.stringify(true));
+      localStorage.setItem(RATING_KEY, JSON.stringify(RatingFilter.Great));
+      searchParams.current = new URLSearchParams({ name: "Standard Base", author: "Alice" });
+      render(<RecipeSearch />);
+
+      expect(screen.getByRole("heading", { name: "Standard Base" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Standard Base/ })).toHaveAttribute(
+        "aria-current",
+        "true",
+      );
+      expect(screen.queryByRole("button", { name: /Chocolate Mix/ })).not.toBeInTheDocument();
+      expect(screen.getByTestId("favourites-filter")).toHaveAttribute("aria-pressed", "true");
+      expect(localStorage.getItem(FAVOURITES_KEY)).toBe(JSON.stringify(true));
+      expect(localStorage.getItem(RATING_KEY)).toBe(JSON.stringify(RatingFilter.Great));
+    });
+
+    it("opens on a linked built-in without an author", () => {
+      searchParams.current = new URLSearchParams({ name: "Chocolate Mix" });
+      render(<RecipeSearch />);
+      expect(screen.getByRole("heading", { name: "Chocolate Mix" })).toBeInTheDocument();
+    });
+
+    it("tells of a link naming no built-in recipe", () => {
+      searchParams.current = new URLSearchParams({ name: "Standard Base", author: "Bob" });
+      render(<RecipeSearch />);
+      expect(
+        screen.getByText('No built-in recipe named "Standard Base" by Bob.'),
+      ).toBeInTheDocument();
+    });
+
+    it("shares a built-in recipe by name", async () => {
+      render(<RecipeSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+
+      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      expect(link.value).toBe(`${window.location.origin}/recipes?name=Standard+Base&author=Alice`);
+    });
+
+    it("shares a saved recipe self-contained, with no links by name", async () => {
+      const savedEntry: SavedRecipeJson = {
+        id: 42,
+        name: "Strawberry Gelato",
+        versions: [{ version: 1, recipe: [["Whole Milk", 300]], createdAt: "" }],
+      };
+      render(<RecipeSearch savedRecipes={[savedEntry]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+
+      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      expect(link.value).toMatch(/\/share#.+/);
+      expect(screen.queryByRole("button", { name: "By name" })).not.toBeInTheDocument();
     });
   });
 

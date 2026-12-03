@@ -3,8 +3,22 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 
-import { EntitySearch, EntitySource, filterTaggedEntries } from "@/app/_components/entity-search";
+import {
+  EntitySearch,
+  EntitySource,
+  filterTaggedEntries,
+  type EntitySearchLink,
+} from "@/app/_components/entity-search";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
+
+// ---------------------------------------------------------------------------
+// Mocks
+// ---------------------------------------------------------------------------
+
+/** The URL's params, as `useSearchParams` gives them: a new object for each navigation. */
+const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }));
+
+vi.mock("next/navigation", () => ({ useSearchParams: () => searchParams.current }));
 
 // ---------------------------------------------------------------------------
 // Fixtures
@@ -66,6 +80,19 @@ describe("filterTaggedEntries", () => {
       matchesQuery,
     );
     expect(tagged.map((e) => e.name).sort()).toEqual(["Alpha", "Beta"]);
+  });
+
+  it("keeps an entry `keep` accepts in its place, whatever the source, filters, and query", () => {
+    const tagged = filterTaggedEntries(
+      [builtinA, builtinB],
+      [savedA, savedB],
+      EntitySource.Saved,
+      "delta",
+      matchesQuery,
+      (e) => e.name !== "Gamma",
+      (e) => e.name === "Alpha",
+    );
+    expect(tagged.map((e) => e.name)).toEqual(["Alpha", "Delta"]);
   });
 
   it("filters by source = Saved", () => {
@@ -344,6 +371,153 @@ describe("EntitySearch", () => {
       select(/Gamma/);
 
       expect(Object.keys(localStorage).some((key) => key.endsWith(":entry"))).toBe(false);
+    });
+  });
+
+  describe("links", () => {
+    /** Reads `?name=` as a link to the embedded entry of that name. */
+    const link: EntitySearchLink = {
+      parse: (params) => {
+        const name = params.get("name");
+        return name === null ? undefined : { id: name, notFoundText: `No entry named "${name}".` };
+      },
+    };
+
+    /** Point the URL at `/page?name=<name>`, as a navigation to the link would. */
+    const navigateTo = (name: string) => {
+      window.history.replaceState(null, "", `/page?name=${encodeURIComponent(name)}`);
+      searchParams.current = new URLSearchParams({ name });
+    };
+
+    const searchInput = () => screen.getByPlaceholderText("Search…") as HTMLInputElement;
+
+    /** Whether the list shows the entry named `name`. */
+    const isListed = (name: string) =>
+      screen.queryByRole("button", { name: new RegExp(name) }) !== null;
+
+    beforeEach(() => {
+      searchParams.current = new URLSearchParams();
+      window.history.replaceState(null, "", "/");
+    });
+
+    it("selects the embedded entry the link names", () => {
+      navigateTo("Beta");
+      renderShell({ link });
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+      expect(screen.getByRole("button", { name: /Beta/ })).toHaveAttribute("aria-current", "true");
+    });
+
+    it("drops the link's params from the URL once applied", () => {
+      navigateTo("Beta");
+      renderShell({ link });
+      expect(window.location.pathname).toBe("/page");
+      expect(window.location.search).toBe("");
+    });
+
+    it("reads no link without the link prop", () => {
+      navigateTo("Beta");
+      renderShell();
+      expect(screen.queryByTestId("panel")).not.toBeInTheDocument();
+      expect(window.location.search).toBe("?name=Beta");
+    });
+
+    it("lists the linked entry whatever the query, which stays as typed", () => {
+      const { rerender } = renderShell({ link });
+      fireEvent.change(searchInput(), { target: { value: "Alpha" } });
+
+      navigateTo("Beta");
+      rerender(shell({ link }));
+
+      expect(searchInput().value).toBe("Alpha");
+      expect(isListed("Alpha")).toBe(true);
+      expect(isListed("Beta")).toBe(true);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+    });
+
+    it("lists the linked entry under a Saved source, which stays chosen", () => {
+      const { rerender } = renderShell({ link });
+      fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+
+      navigateTo("Beta");
+      rerender(shell({ link }));
+
+      expect(isListed("Beta")).toBe(true);
+      expect(isListed("Alpha")).toBe(false);
+      expect(isListed("Gamma")).toBe(true);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+    });
+
+    it("lists the linked entry under a stored Saved source when the page opens on it", () => {
+      localStorage.setItem("test-search:source", JSON.stringify(EntitySource.Saved));
+      navigateTo("Beta");
+      renderShell({ id: "test-search", link });
+
+      expect(isListed("Beta")).toBe(true);
+      expect(isListed("Alpha")).toBe(false);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+      expect(localStorage.getItem("test-search:source")).toBe(JSON.stringify(EntitySource.Saved));
+    });
+
+    it("lists the linked entry whatever the consumer's own filters", () => {
+      navigateTo("Beta");
+      renderShell({ link, matchesFilters: (e) => e._source === EntitySource.Saved });
+
+      expect(isListed("Beta")).toBe(true);
+      expect(isListed("Alpha")).toBe(false);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+    });
+
+    it("drops the linked entry from a list that excludes it once another entry is picked", () => {
+      const { rerender } = renderShell({ link });
+      fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+      navigateTo("Beta");
+      rerender(shell({ link }));
+
+      fireEvent.click(screen.getByRole("button", { name: /Gamma/ }));
+
+      expect(isListed("Beta")).toBe(false);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Gamma");
+    });
+
+    it("keeps the linked entry listed across navigation", () => {
+      localStorage.setItem("test-search:source", JSON.stringify(EntitySource.Saved));
+      navigateTo("Beta");
+      const { leaveAndReturn } = renderWithRetainedState(shell({ id: "test-search", link }));
+
+      // The URL the link left behind names nothing
+      searchParams.current = new URLSearchParams();
+      leaveAndReturn();
+
+      expect(isListed("Beta")).toBe(true);
+      expect(isListed("Alpha")).toBe(false);
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+    });
+
+    it("shows the link's notice for a name no embedded entry has, until an entry is picked", () => {
+      const { rerender } = renderShell({ link });
+      fireEvent.click(screen.getByRole("button", { name: /Alpha/ }));
+
+      // A saved entry's name: links name built-ins only
+      navigateTo("Gamma");
+      rerender(shell({ link }));
+
+      expect(screen.queryByTestId("panel")).not.toBeInTheDocument();
+      expect(screen.getByText('No entry named "Gamma".')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: /Beta/ }));
+      expect(screen.queryByText('No entry named "Gamma".')).not.toBeInTheDocument();
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
+    });
+
+    it("applies the same link again after another entry is picked", () => {
+      navigateTo("Beta");
+      const { rerender } = renderShell({ link });
+      fireEvent.click(screen.getByRole("button", { name: /Alpha/ }));
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Alpha");
+
+      navigateTo("Beta");
+      rerender(shell({ link }));
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Beta");
     });
   });
 

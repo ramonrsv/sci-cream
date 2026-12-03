@@ -272,4 +272,11 @@ describe("share URLs", () => {
       '<iframe src="https://x.test/share/embed#abc" width="600" height="675"></iframe>',
     );
   });
+
+  it("escapes the `&`s between the embed URL's query params", () => {
+    expect(makeEmbedSnippet("https://x.test/share/embed?name=A+%26+B&author=C")).toBe(
+      '<iframe src="https://x.test/share/embed?name=A+%26+B&amp;author=C" width="600"' +
+        ' height="675"></iframe>',
+    );
+  });
 });

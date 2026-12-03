@@ -6,12 +6,14 @@ import {
   allRecipeEntries,
   type DataFileIntro,
   type RecipeEntryJson,
+  recipeEntryId,
   recipeEntryIntro,
   Bridge as WasmBridge,
   MixProperties,
   type LightRecipe,
 } from "@workspace/sci-cream";
 
+import { parseBuiltInRecipeLink } from "@/lib/built-in-link";
 import { makeRecipeId, type Recipe } from "@/lib/recipe/recipe";
 import { displayVersionName, formatVersionOption, validateVersionName } from "@/lib/recipe/version";
 import { useResetOnChange } from "@/lib/hooks/use-reset-on-change";
@@ -63,7 +65,7 @@ export type RecipeSource = EntitySource;
  * saved entries flow through with their server-supplied `id`/`versions`.
  */
 export type GroupedRecipe = {
-  /** Stable identifier within the search; for embedded uses {@link recipeEntryId}-style name */
+  /** Stable identifier within the search; for embedded, its {@link recipeEntryId} */
   id: string;
   /** Server-side recipe id (only present for saved recipes) */
   recipeId?: number;
@@ -89,10 +91,9 @@ export function recipeMatchesQuery(entry: GroupedRecipe, q: string): boolean {
 /** Adapt a flat `RecipeEntryJson` to a single-version {@link GroupedRecipe} */
 export function adaptEmbeddedToGrouped(entry: RecipeEntryJson): GroupedRecipe {
   const comments = entry.comments as string | undefined;
-  const id = entry.author ? `${entry.author}: ${entry.name}` : entry.name;
   const intro = recipeEntryIntro(entry);
   return {
-    id,
+    id: recipeEntryId(entry),
     name: entry.name,
     ...(entry.author !== undefined && { author: entry.author }),
     ...(intro !== undefined && { intro }),
@@ -317,6 +318,7 @@ function RecipeDetailPanel({
         {selectedVersion && (
           <ShareRecipeAction
             name={entry.name}
+            builtIn={isSaved ? undefined : { name: entry.name, author: entry.author }}
             rows={selectedVersion.recipe}
             evaporation={selectedVersion.evaporation}
             comments={selectedVersion.comments}
@@ -429,6 +431,12 @@ function RecipeDetailPanel({
   );
 }
 
+/** A grouped recipe's stable identifier, for {@link EntitySearch}. */
+const getGroupedRecipeId = (entry: GroupedRecipe) => entry.id;
+
+/** Reads links to built-in recipes. */
+const RECIPE_LINK = { parse: parseBuiltInRecipeLink };
+
 /**
  * Searchable list of recipes from both the embedded sci-cream dataset and an optional collection of
  * user-saved recipes. Each recipe appears as a single list item regardless of how many versions it
@@ -469,7 +477,7 @@ export function RecipeSearch({
       id={STORAGE_KEYS.recipeSearch}
       embeddedEntries={embeddedGrouped}
       savedEntries={savedGrouped}
-      getId={(e) => e.id}
+      getId={getGroupedRecipeId}
       getDisplayName={(e) => e.name}
       matchesQuery={recipeMatchesQuery}
       matchesFilters={matchesFilters}
@@ -477,6 +485,7 @@ export function RecipeSearch({
       searchPlaceholder="Search by name, author, or ingredient…"
       emptyDetailText="Select a recipe to see details"
       emptyResultsText="No recipes found."
+      link={RECIPE_LINK}
       renderListItemSubtitle={(entry) => {
         const best = bestRating(entry.versions.map((v) => v.rating));
         const versionCount = entry.versions.length;

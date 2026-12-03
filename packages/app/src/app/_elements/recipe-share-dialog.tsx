@@ -7,6 +7,11 @@ import type { LightRecipe } from "@workspace/sci-cream";
 
 import { CopyableField } from "@/app/_elements/copyable-field";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
+import {
+  builtInRecipeEmbedUrl,
+  builtInRecipeUrl,
+  type BuiltInRecipeRef,
+} from "@/lib/built-in-link";
 import { useSessionResources } from "@/lib/resources/session";
 import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 import {
@@ -17,24 +22,79 @@ import {
   makeShareUrl,
 } from "@/lib/recipe/share";
 
-/**
- * Share dialog body: builds the share/embed links for the given recipe and re-encodes them as the
- * user opts individual user-defined ingredient specs in or out. Mounted fresh on every dialog
- * open (Headless UI unmounts the panel when closed), so consent always starts from "none shared".
- */
-function ShareDialogBody({
-  name,
-  rows,
-  evaporation,
-  comments,
-  versionName,
-}: {
+/** A recipe to share, as its self-contained links encode it. */
+interface ShareableRecipe {
   name: string;
   rows: LightRecipe;
   evaporation?: number;
   comments?: string;
   versionName?: string;
+}
+
+/** Switch between a built-in recipe's links by name and its self-contained ones. */
+function LinkSourceSwitch({
+  byName,
+  onChange,
+}: {
+  byName: boolean;
+  onChange: (byName: boolean) => void;
 }) {
+  const options = [
+    { value: true, label: "By name" },
+    { value: false, label: "Self-contained" },
+  ];
+
+  return (
+    <div className="flex" role="group" aria-label="Link source">
+      {options.map(({ value, label }) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => onChange(value)}
+          aria-pressed={byName === value}
+          className={`action-button px-2 py-0.5 text-sm ${
+            byName === value ? "border-brd font-medium" : ""
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A built-in recipe's share and embed links by name, which show it as the app has it then. */
+function NameLinkFields({ recipe }: { recipe: BuiltInRecipeRef }) {
+  const { origin } = window.location;
+
+  return (
+    <>
+      <p className="text-secondary text-xs leading-relaxed">
+        Anyone with the link can view this built-in recipe. It links by name, so it shows the recipe
+        as the app has it when opened.
+      </p>
+      <CopyableField
+        label="Link"
+        value={builtInRecipeUrl(recipe, origin)}
+        copyLabel="Copy link"
+        testId="share-link"
+      />
+      <CopyableField
+        label="Embed"
+        value={makeEmbedSnippet(builtInRecipeEmbedUrl(recipe, origin))}
+        copyLabel="Copy embed"
+        testId="share-embed"
+      />
+    </>
+  );
+}
+
+/**
+ * The self-contained share/embed links for the given recipe, re-encoded as the user opts individual
+ * user-defined ingredient specs in or out. Mounted fresh on every dialog open (Headless UI unmounts
+ * the panel when closed), so consent always starts from "none shared".
+ */
+function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: ShareableRecipe) {
   const { userIngredientSpecs } = useSessionResources();
 
   const userDefinedNames = useMemo(
@@ -106,8 +166,7 @@ function ShareDialogBody({
   ]);
 
   return (
-    <div className="flex w-80 flex-col gap-3 p-3">
-      <span className="font-semibold">Share recipe</span>
+    <>
       <p className="text-secondary text-xs leading-relaxed">
         Anyone with the link can view this recipe. The recipe itself is encoded in the link — no
         account needed, and nothing is stored on the server.
@@ -181,6 +240,22 @@ function ShareDialogBody({
           />
         </>
       )}
+    </>
+  );
+}
+
+/**
+ * Share dialog body: the self-contained links, or for a built-in recipe a switch between them and
+ * its links by name, on which it opens.
+ */
+function ShareDialogBody({ builtIn, ...recipe }: { builtIn?: BuiltInRecipeRef } & ShareableRecipe) {
+  const [byName, setByName] = useState(builtIn !== undefined);
+
+  return (
+    <div className="flex w-80 flex-col gap-3 p-3">
+      <span className="font-semibold">Share recipe</span>
+      {builtIn && <LinkSourceSwitch byName={byName} onChange={setByName} />}
+      {builtIn && byName ? <NameLinkFields recipe={builtIn} /> : <PayloadLinkFields {...recipe} />}
     </div>
   );
 }
@@ -188,25 +263,19 @@ function ShareDialogBody({
 /**
  * Share action: an icon button opening a popup with a copyable share link and `<iframe>` embed
  * snippet, plus an opt-in consent list when user-saved ingredient specs are used. `rows` come from
- * {@link makeLightRecipeAllRows} (editor) or a saved version; disabled when there are none.
+ * {@link makeLightRecipeAllRows} (editor) or a saved version; disabled when there are none. With
+ * `builtIn`, the popup also offers the recipe's links by name, and opens on them.
  */
 export function ShareRecipeAction({
   name,
+  builtIn,
   rows,
   evaporation,
   comments,
   versionName,
   buttonClassName = "action-button px-2 py-0.5 text-sm",
   iconSize = DETAIL_PANEL_ACTION_ICON_SIZE,
-}: {
-  name: string;
-  rows: LightRecipe;
-  evaporation?: number;
-  comments?: string;
-  versionName?: string;
-  buttonClassName?: string;
-  iconSize?: number;
-}) {
+}: ShareableRecipe & { builtIn?: BuiltInRecipeRef; buttonClassName?: string; iconSize?: number }) {
   const disabled = rows.length === 0;
   const title = disabled ? "Add ingredients to share" : "Share recipe";
 
@@ -225,6 +294,7 @@ export function ShareRecipeAction({
       <PopupPanel data-testid="share-dialog">
         <ShareDialogBody
           name={name}
+          builtIn={builtIn}
           rows={rows}
           evaporation={evaporation}
           comments={comments}

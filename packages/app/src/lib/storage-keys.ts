@@ -43,7 +43,7 @@ export const STORAGE_KEYS = {
   recipeSearchComments: "recipe-search-comments",
   makeRecipeNotes: "make-recipe-notes",
 
-  // ---- Search roots: ${root}:source; retained :query | :entry -----------------------------------
+  // ---- Search roots: ${root}:source; retained :query | :entry | :linked -------------------------
   recipeSearch: "recipe-search", // Also :favourites | :rating; retained :slot | :version
   ingredientSearch: "ingredient-search",
 
