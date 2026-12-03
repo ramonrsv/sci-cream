@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796260271424,
+  "lastUpdate": 1796260694247,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -663271,6 +663271,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 484,
             "range": "17.33",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c3f86dbfcf0c6648cc0af049b771c44b185b8f3",
+          "message": "Fix PAC's doc anchor and check API links to docs\n\nNine doc comments linked `crate::docs#pac`, an id the docs page lacks;\nthe heading's is `pac-afp-fpdf-se`. Rustdoc checks the module a link\nnames but not its fragment, so they landed at the top of the page.\n\n`readReference` now reads every rendered page and fails on a link into\nthe docs page whose anchor no chapter of the Reference owns, so each\nsuch link has a chapter to go to. `siteUrl` resolves an in-page `#x`\nlink to its own page, as `buildReference` did for itself.\n\nThe comments' expansions of PAC become the docs' own, Corvitto's\n\"Potere Anti-Congelante\": \"Anti-Cristallizzante\" names sugars keeping\nsucrose from crystallizing, and \"Anti-Cariogeno\" not causing caries.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "e0f73cf1820f1c3ebb1af72776a4a096c39ccf53",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c3f86dbfcf0c6648cc0af049b771c44b185b8f3"
+        },
+        "date": 1796260617266,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.88,
+            "range": "3.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40,
+            "range": "6.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 45.25,
+            "range": "3.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1761.13,
+            "range": "31.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 262.63,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 274.25,
+            "range": "6.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 279.88,
+            "range": "3.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 13884.88,
+            "range": "73.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.2,
+            "range": "3.37",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 20.31,
+            "range": "27.82",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 67.94,
+            "range": "65.45",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 727.25,
+            "range": "32.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 47,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 44.88,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.75,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 109.25,
+            "range": "5.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 61.25,
+            "range": "3.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.51,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.98,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 495.88,
+            "range": "16.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 525.63,
+            "range": "15.30",
             "unit": "ms"
           }
         ]
