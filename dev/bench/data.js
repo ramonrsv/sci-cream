@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796340019078,
+  "lastUpdate": 1796340106989,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -812484,6 +812484,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.79,
             "range": "0.55",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e8d32bc8013f283cb2df87081beeb7289cb8fe99",
+          "message": "Link to built-in recipes and ingredients by name\n\nA built-in recipe or ingredient is in every copy of the app, so a link\nto one needs only its name. `/recipes?name=…&author=…` and\n`/ingredients?name=…` open the page with the entry selected, then drop\nthe params from the address bar, so Back and Forward can't re-apply\nthe link over a later pick. The linked entry stays listed whatever the\nsearch text and filters until another is picked, leaving the user's\nsaved filters as they are, and a link naming no built-in says so in\nthe detail pane. The pages stay prerendered: the link is read\nclient-side, in a `Suspense` boundary.\n\nA built-in recipe's Share opens on its links by name, with a switch to\nthe self-contained `/share#…` ones, and the Link and Embed fields both\nfollow it. `/share/embed?name=…&author=…` shows the built-in, tagged\nas one with its author, and its \"View full recipe\" goes to the\nrecipe's page. A built-in ingredient gains a Share button with its\nlink. The embed snippet escapes the `&`s between query params.\n\n`EntitySearch`'s docs now name the props that key its list memo.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T17:55:18-05:00",
+          "tree_id": "afd65bf87b35f159626bd417da1a3a92ef7e5bd5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e8d32bc8013f283cb2df87081beeb7289cb8fe99"
+        },
+        "date": 1796340016990,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.41,
+            "range": "3.61",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.79,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.76,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 147,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 147,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.15,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.39,
+            "range": "0.37",
             "unit": "ms"
           }
         ]
