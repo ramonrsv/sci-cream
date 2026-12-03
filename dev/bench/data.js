@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796266003190,
+  "lastUpdate": 1796318766395,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -771339,6 +771339,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1061.99,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b38c4c1155cd43737eefe728f2f19d35f42268fc",
+          "message": "Keep the API docs' history in the window\n\nThe frame's own history entries outlived it: leaving the docs for\nanother route removed the frame, leaving one Back that did nothing for\neach page it had shown. Engines also differ on a frame's entries:\nWebKit keeps on them the address of the window's last navigation, not\nthe one the app replaces it with, and Firefox and WebKit rewrite\nearlier ones when the app replaces the frame's page.\n\nA link in the frame to another of the docs' pages or sections now\npushes an entry of the window's, and the frame follows the address\nbar by replacing its page, keeping no entries of its own. Rustdoc's\nsearch replaces, rather than pushes, its entry, and Back between\nsections of one page moves the frame to the section. Back steps\nthrough the docs alike in every engine, after leaving them too; a page\nit returns to loads anew, at its top or at its section.\n\nBack or Forward while the frame loads another page stops the load, so\nthe frame always lands on the page the address bar names.\n\nThis lifts the WebKit fixme on Back to the frame's last page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T01:50:42-05:00",
+          "tree_id": "ce0ba7010dd4e64f3579d1a17d8b98166b202490",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b38c4c1155cd43737eefe728f2f19d35f42268fc"
+        },
+        "date": 1796318702035,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 794.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 962.18,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.32,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.22,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.68,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.42,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 723,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.45,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1062.37,
             "unit": "KB"
           },
           {
