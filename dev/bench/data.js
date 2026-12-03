@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796256698630,
+  "lastUpdate": 1796256999820,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -661633,6 +661633,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 710,
             "range": "15.65",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b4746554171338aa2c0cd73221164d67edc6e1cc",
+          "message": "Add held-memory benches and precise heap readings\n\nUnless launched with `--enable-precise-memory-info`, Chrome rounds\n`performance.memory` and seldom updates it, so the peak memory bench\nread a stale value. The benches project now passes the flag, so that\nseries jumps once.\n\n`getCollectedHeapSize` reads the memory a page holds once collected:\nV8's heap, Blink's, and array buffers' backing stores, WebAssembly's\nmemory among them. It purges under simulated critical memory pressure\nuntil two readings agree, as one purge after work leaves about 5 MB of\ncaches that the next drops.\n\n\"Memory held per loop of typical ops\" runs 8 loops of the calculator's\ntypical operations, while its heap still grows without a leak, then\nreports the memory each further loop leaves held: about 40 KB. The\npeak bench shares its loop. The memory readers move to the benches'\nutil, as only benches read memory.\n\n\"Memory held per round trip of routes\" goes by the sidebar from the\ncalculator through recipes, ingredients, the docs, the API docs, and\nthe blog, selecting entries, reading pages, and following a link in\nthe API docs' frame. After 10 trips each holds about 40-120 KB, mostly\ncode the JS engine compiles and the browser's records of navigations.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "b212fc9933dd3d0c15f8ae4ef152e9ef945d4737",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b4746554171338aa2c0cd73221164d67edc6e1cc"
+        },
+        "date": 1796256932868,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 31.25,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 41.13,
+            "range": "2.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1823.88,
+            "range": "64.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 238.25,
+            "range": "6.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 256.13,
+            "range": "3.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 259.63,
+            "range": "4.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 12823.63,
+            "range": "174.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 69.1,
+            "range": "1.93",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.29,
+            "range": "118.63",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 72.19,
+            "range": "62.72",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 736.38,
+            "range": "24.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 41.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 37.25,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30.5,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.5,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 103.75,
+            "range": "6.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 53.25,
+            "range": "10.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 36.25,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.19,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 483.13,
+            "range": "13.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 574,
+            "range": "50.41",
             "unit": "ms"
           }
         ]
