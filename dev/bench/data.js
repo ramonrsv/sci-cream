@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796249060198,
+  "lastUpdate": 1796256202659,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -767479,6 +767479,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1062,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b4746554171338aa2c0cd73221164d67edc6e1cc",
+          "message": "Add held-memory benches and precise heap readings\n\nUnless launched with `--enable-precise-memory-info`, Chrome rounds\n`performance.memory` and seldom updates it, so the peak memory bench\nread a stale value. The benches project now passes the flag, so that\nseries jumps once.\n\n`getCollectedHeapSize` reads the memory a page holds once collected:\nV8's heap, Blink's, and array buffers' backing stores, WebAssembly's\nmemory among them. It purges under simulated critical memory pressure\nuntil two readings agree, as one purge after work leaves about 5 MB of\ncaches that the next drops.\n\n\"Memory held per loop of typical ops\" runs 8 loops of the calculator's\ntypical operations, while its heap still grows without a leak, then\nreports the memory each further loop leaves held: about 40 KB. The\npeak bench shares its loop. The memory readers move to the benches'\nutil, as only benches read memory.\n\n\"Memory held per round trip of routes\" goes by the sidebar from the\ncalculator through recipes, ingredients, the docs, the API docs, and\nthe blog, selecting entries, reading pages, and following a link in\nthe API docs' frame. After 10 trips each holds about 40-120 KB, mostly\ncode the JS engine compiles and the browser's records of navigations.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "b212fc9933dd3d0c15f8ae4ef152e9ef945d4737",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b4746554171338aa2c0cd73221164d67edc6e1cc"
+        },
+        "date": 1796256140487,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 794.67,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 962.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.28,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.75,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.38,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.96,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 722.95,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.53,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1061.99,
             "unit": "KB"
           },
           {
