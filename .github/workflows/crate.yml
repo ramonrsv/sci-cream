@@ -155,7 +155,7 @@ jobs:
       - name: Run JS code coverage
         run: pnpm coverage:js
 
-      - if: vars.ACT != 'true'
+      - if: github.actor != 'nektos/act'
         name: Upload code coverage reports to Codecov
         uses: codecov/codecov-action@v6
         with:
@@ -177,7 +177,7 @@ jobs:
           set -o pipefail
           cargo criterion --all-features --output-format bencher 2>&1 | tee bench_output_rust.txt
 
-      - if: vars.ACT != 'true'
+      - if: github.actor != 'nektos/act'
         name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:
@@ -210,7 +210,7 @@ jobs:
           set -o pipefail
           pnpm run bench:js | tee bench_output_js.txt
 
-      - if: vars.ACT != 'true'
+      - if: github.actor != 'nektos/act'
         name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:
@@ -241,7 +241,7 @@ jobs:
       - name: Run artifact size benchmarks
         run: pnpm run bench:size
 
-      - if: vars.ACT != 'true'
+      - if: github.actor != 'nektos/act'
         name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:

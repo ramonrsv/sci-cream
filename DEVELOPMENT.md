@@ -405,6 +405,12 @@ GitHub Actions workflows that are running as part of CI jobs can also be run loc
 [`act`](https://github.com/nektos/act). Ensure that it is installed and available in `PATH`, and
 then simply run `act` from the repository root.
 
+Steps and jobs that must only run on GitHub — uploading coverage and benchmark results, migrating,
+deploying — are guarded by `if: github.actor != 'nektos/act'`. `act`'s default `--actor` is
+`nektos/act`, which no GitHub username can be, so the guard skips them locally and never on GitHub;
+pass another `--actor` to run them anyway. It reads the `github` context because a job-level `if`
+cannot read `env`, and the editor warns about a `vars` flag the repository does not define.
+
 When running CI workflows locally via `act`, any services (e.g. postgres) or web servers (e.g. from
 Playwright, `pnpm dev|start`, etc.) running either locally or as part of jobs in CI workflows must
 use mutually exclusive ports to avoid conflicting with each other. CI workflows do not use the

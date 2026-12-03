@@ -59,7 +59,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     # Every job repeats this: a skipped `needs` is not a failure, so the rest would deploy anyway.
-    if: vars.ACT != 'true'
+    if: github.actor != 'nektos/act'
     permissions:
       actions: read
     steps:
@@ -99,7 +99,7 @@ jobs:
 
   migrate_before:
     needs: verify
-    if: ${{ inputs.migrate == 'before' && vars.ACT != 'true' }}
+    if: ${{ inputs.migrate == 'before' && github.actor != 'nektos/act' }}
     uses: ./.github/workflows/db-migrate.yml
     secrets: inherit
 
@@ -108,7 +108,7 @@ jobs:
     name: deploy (${{ inputs.target == 'production' && 'Production' || 'Preview' }})
     needs: [verify, migrate_before]
     # Runs when `migrate_before` was skipped, but not when anything actually failed
-    if: ${{ !failure() && !cancelled() && vars.ACT != 'true' }}
+    if: ${{ !failure() && !cancelled() && github.actor != 'nektos/act' }}
     runs-on: ubuntu-latest
     # Follows the target, so previews are not held behind Production's reviewer or its secrets.
     environment: ${{ inputs.target == 'production' && 'Production' || 'Preview' }}
@@ -168,6 +168,8 @@ jobs:
 
   migrate_after:
     needs: deploy
-    if: ${{ inputs.migrate == 'after' && !failure() && !cancelled() && vars.ACT != 'true' }}
+    if: >-
+      ${{ inputs.migrate == 'after' && !failure() && !cancelled()
+      && github.actor != 'nektos/act' }}
     uses: ./.github/workflows/db-migrate.yml
     secrets: inherit

@@ -34,7 +34,7 @@ jobs:
   migrate:
     runs-on: ubuntu-latest
     # `act` honours neither the approval gate nor the environment, so it never runs this locally.
-    if: vars.ACT != 'true'
+    if: github.actor != 'nektos/act'
     # A required reviewer on this Environment gates the run, and its secret is scoped to it alone.
     environment: production
     services:
