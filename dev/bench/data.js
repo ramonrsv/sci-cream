@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796318766395,
+  "lastUpdate": 1796318771299,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -822540,6 +822540,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5dde9982643060a2594e50a1aa6f1f4e1665c89c"
         },
         "date": 1796265059791,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b38c4c1155cd43737eefe728f2f19d35f42268fc",
+          "message": "Keep the API docs' history in the window\n\nThe frame's own history entries outlived it: leaving the docs for\nanother route removed the frame, leaving one Back that did nothing for\neach page it had shown. Engines also differ on a frame's entries:\nWebKit keeps on them the address of the window's last navigation, not\nthe one the app replaces it with, and Firefox and WebKit rewrite\nearlier ones when the app replaces the frame's page.\n\nA link in the frame to another of the docs' pages or sections now\npushes an entry of the window's, and the frame follows the address\nbar by replacing its page, keeping no entries of its own. Rustdoc's\nsearch replaces, rather than pushes, its entry, and Back between\nsections of one page moves the frame to the section. Back steps\nthrough the docs alike in every engine, after leaving them too; a page\nit returns to loads anew, at its top or at its section.\n\nBack or Forward while the frame loads another page stops the load, so\nthe frame always lands on the page the address bar names.\n\nThis lifts the WebKit fixme on Back to the frame's last page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T01:50:42-05:00",
+          "tree_id": "ce0ba7010dd4e64f3579d1a17d8b98166b202490",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b38c4c1155cd43737eefe728f2f19d35f42268fc"
+        },
+        "date": 1796318770403,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
