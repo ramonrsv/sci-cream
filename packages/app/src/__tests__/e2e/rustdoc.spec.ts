@@ -91,17 +91,27 @@ test.describe("API docs", () => {
     await docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first().click();
     await expect(page).toHaveURL(at(RECIPE));
 
-    // The frame's navigation is the history entry, so Back steps the frame, not the app
+    // The link's history entry is the window's, so Back moves the address bar, and the frame too
     await page.evaluate(() => window.history.back());
 
     await expect(docs(page).locator("h1")).toContainText("sci_cream");
     await expect(page).toHaveURL(at(INDEX));
   });
 
-  test("returns on Back to the page the frame had moved to", async ({ page, browserName }) => {
-    // WebKit's entries for the frame's moves keep the window's address as of its own last
-    // navigation, not the app's replacement, and the frame, removed elsewhere, can't restore it
-    test.fixme(browserName === "webkit", "WebKit's Back restores the address before frame moves");
+  test("returns on Back to the section a link in the frame went to", async ({ page }) => {
+    await goToDocs(page, RECIPE);
+    await docs(page).locator('#main-content a.fn[href="#method.new"]').click();
+    await expect(page).toHaveURL(at(`${RECIPE}#method.new`));
+    await docs(page).locator('#main-content a[href="index.html"]').first().click();
+    await expect(page).toHaveURL(at("/rustdoc/sci_cream/recipe/index.html"));
+
+    await page.evaluate(() => window.history.back());
+
+    await expect(page).toHaveURL(at(`${RECIPE}#method.new`));
+    await expect(docs(page).locator("#method\\.new")).toBeInViewport();
+  });
+
+  test("returns on Back to the page the frame had moved to", async ({ page }) => {
     await goToDocs(page, INDEX);
     await docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first().click();
     await expect(page).toHaveURL(at(RECIPE));
@@ -112,6 +122,22 @@ test.describe("API docs", () => {
 
     await expect(page).toHaveURL(at(RECIPE));
     await expect(docs(page).locator("h1")).toContainText("Recipe");
+  });
+
+  test("steps the frame back on Back after the app's other routes", async ({ page }) => {
+    await goToDocs(page, INDEX);
+    await docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first().click();
+    await expect(page).toHaveURL(at(RECIPE));
+    await showSidebarItems(page);
+    await navigateViaSidebar(page, "/calculator");
+    await page.goBack();
+    await expect(page).toHaveURL(at(RECIPE));
+
+    // The link's entry is the window's, so it outlives the frame the route removed
+    await page.evaluate(() => window.history.back());
+
+    await expect(docs(page).locator("h1")).toContainText("sci_cream");
+    await expect(page).toHaveURL(at(INDEX));
   });
 
   test("moves the frame to a page the app goes to, once the frame has moved", async ({ page }) => {
