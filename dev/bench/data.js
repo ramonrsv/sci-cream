@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796258678534,
+  "lastUpdate": 1796259888701,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -712063,6 +712063,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.97%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c3f86dbfcf0c6648cc0af049b771c44b185b8f3",
+          "message": "Fix PAC's doc anchor and check API links to docs\n\nNine doc comments linked `crate::docs#pac`, an id the docs page lacks;\nthe heading's is `pac-afp-fpdf-se`. Rustdoc checks the module a link\nnames but not its fragment, so they landed at the top of the page.\n\n`readReference` now reads every rendered page and fails on a link into\nthe docs page whose anchor no chapter of the Reference owns, so each\nsuch link has a chapter to go to. `siteUrl` resolves an in-page `#x`\nlink to its own page, as `buildReference` did for itself.\n\nThe comments' expansions of PAC become the docs' own, Corvitto's\n\"Potere Anti-Congelante\": \"Anti-Cristallizzante\" names sugars keeping\nsucrose from crystallizing, and \"Anti-Cariogeno\" not causing caries.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "e0f73cf1820f1c3ebb1af72776a4a096c39ccf53",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c3f86dbfcf0c6648cc0af049b771c44b185b8f3"
+        },
+        "date": 1796259800024,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 72871,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 559076,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52119,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 414047,
+            "range": "±2.10%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
