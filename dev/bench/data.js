@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796260694247,
+  "lastUpdate": 1796265056233,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -770374,6 +770374,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1062,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5dde9982643060a2594e50a1aa6f1f4e1665c89c",
+          "message": "Keep the API docs' frame on the address bar's page\n\nThe frame replaces the address bar as it moves, outside Next's router,\nso Next's state keeps the page the route first rendered. Back to the\nroute, after leaving it for another, restored the frame's first page,\nnot the one left; and the sidebar's API item, once the frame had moved,\nchanged the address bar but left the frame where it was.\n\nThe frame now starts on the address bar's page, from `usePathname`,\nand moves to it whenever the address bar moves without it.\n`rustdocFileOf` maps a route to its file, replacing `rustdocFileUrl`,\nas the route no longer passes the frame its path.\n\nOn WebKit, the history entries the frame's moves make keep the\naddress of the window's last navigation, so Back to the route still\nlands on the page the frame started on. The frame, removed on other\nroutes, can't restore its page, so the test is marked fixme there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T21:27:40-05:00",
+          "tree_id": "b7dc7fc2e3384d95b3536b08176b91c5dc68808a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5dde9982643060a2594e50a1aa6f1f4e1665c89c"
+        },
+        "date": 1796264994507,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 794.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 962.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 738.32,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 905.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 748.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 915.67,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 721.42,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 888.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 723,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 890.45,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1061.99,
             "unit": "KB"
           },
           {
