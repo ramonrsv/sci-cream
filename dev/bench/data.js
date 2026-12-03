@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796339638777,
+  "lastUpdate": 1796339673790,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -773105,6 +773105,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1063.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e8d32bc8013f283cb2df87081beeb7289cb8fe99",
+          "message": "Link to built-in recipes and ingredients by name\n\nA built-in recipe or ingredient is in every copy of the app, so a link\nto one needs only its name. `/recipes?name=…&author=…` and\n`/ingredients?name=…` open the page with the entry selected, then drop\nthe params from the address bar, so Back and Forward can't re-apply\nthe link over a later pick. The linked entry stays listed whatever the\nsearch text and filters until another is picked, leaving the user's\nsaved filters as they are, and a link naming no built-in says so in\nthe detail pane. The pages stay prerendered: the link is read\nclient-side, in a `Suspense` boundary.\n\nA built-in recipe's Share opens on its links by name, with a switch to\nthe self-contained `/share#…` ones, and the Link and Embed fields both\nfollow it. `/share/embed?name=…&author=…` shows the built-in, tagged\nas one with its author, and its \"View full recipe\" goes to the\nrecipe's page. A built-in ingredient gains a Share button with its\nlink. The embed snippet escapes the `&`s between query params.\n\n`EntitySearch`'s docs now name the props that key its list memo.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T17:55:18-05:00",
+          "tree_id": "afd65bf87b35f159626bd417da1a3a92ef7e5bd5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e8d32bc8013f283cb2df87081beeb7289cb8fe99"
+        },
+        "date": 1796339583217,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 796.37,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 963.83,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 742.53,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 909.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 750.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 917.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 722.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 890.07,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 724.18,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 891.64,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1065.85,
             "unit": "KB"
           },
           {
