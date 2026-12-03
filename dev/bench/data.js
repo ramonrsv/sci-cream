@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796321760616,
+  "lastUpdate": 1796321786012,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -810838,6 +810838,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.74,
             "range": "0.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33723d531e1e8500aca5d7619c0e8d1a0bf55563",
+          "message": "Link the API docs to the Reference's chapters\n\nThe API docs' links to sections of rustdoc's `docs` page, as\n`crate::docs#pod` renders, opened rustdoc's copy of the science\nreference in the frame. As the app follows a page in the frame, it now\nrewrites each such link in the page's content to the Reference chapter\nowning its anchor, so hovering one shows its address, and links from\nthe frame to the app's pages go through Next's router instead of\nloading the app anew. Back returns to the API page.\n\nLinks to the `docs` page itself, as its own modules' breadcrumbs, stay\nrustdoc's, as do its sidebar's links to rustdoc's anchors on the page\nand the page's links to its own sections. A doc comment's link to an\nanchor no chapter owns throws, as `gen:reference` fails a build on one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T12:33:41-05:00",
+          "tree_id": "22df09c70f7f29095a74963a38b003a6df368492",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33723d531e1e8500aca5d7619c0e8d1a0bf55563"
+        },
+        "date": 1796321673000,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 71.84,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.26,
+            "range": "2.76",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.23,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 189,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 189,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 67.2,
+            "range": "4.17",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.79,
+            "range": "0.55",
             "unit": "ms"
           }
         ]
