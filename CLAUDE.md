@@ -450,7 +450,9 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   `docs/site/in-header.html`, moves a page opened outside the frame into it, sends links out of it,
   and takes the app's theme. The window holds the docs' history, not the frame: `RustdocFrame`
   makes each link in the frame an entry of the window's, then replaces the frame's page to match.
-  For `pnpm dev`, run `pnpm copy:rustdoc` after rebuilding the crate.
+  It sends a link to a section of rustdoc's `docs` page to the Reference chapter owning it, by the
+  app's router, as it does any link to the app. For `pnpm dev`, run `pnpm copy:rustdoc` after
+  rebuilding the crate.
 - **`src/__tests__/seed-assets.ts`** — what `scripts/seed.ts` writes and the suites assert against.
 - **`lib/auth.ts`** — NextAuth v5 (beta) with GitHub + Google OAuth providers.
 - **`app/blog/`**, **`app/docs/`** — markdown-rendered content. `app/docs/reference/` serves the

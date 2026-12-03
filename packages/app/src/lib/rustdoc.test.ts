@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rustdocFileOf, rustdocRouteOf } from "@/lib/rustdoc";
+import { RUSTDOC_DOCS_PAGE, referenceUrlOf, rustdocFileOf, rustdocRouteOf } from "@/lib/rustdoc";
 
 describe("rustdocFileOf", () => {
   it("names the file a route's page is, under /rustdoc-files/", () => {
@@ -40,4 +40,32 @@ describe("rustdocRouteOf", () => {
       expect(rustdocRouteOf({ pathname, hash: "" })).toBeUndefined();
     },
   );
+});
+
+describe("referenceUrlOf", () => {
+  it("names the chapter owning a section of the docs page", () => {
+    expect(referenceUrlOf({ pathname: RUSTDOC_DOCS_PAGE, hash: "#pod" })).toBe(
+      "/docs/reference/sweeteners#pod",
+    );
+  });
+
+  it("names a chapter's route for its own heading", () => {
+    expect(referenceUrlOf({ pathname: RUSTDOC_DOCS_PAGE, hash: "#cocoa" })).toBe(
+      "/docs/reference/cocoa",
+    );
+  });
+
+  // The `docs` module's page, which its own modules link up to, and any other page's sections
+  it.each([
+    { pathname: RUSTDOC_DOCS_PAGE, hash: "" },
+    { pathname: "/rustdoc-files/sci_cream/recipe/struct.Recipe.html", hash: "#method.new" },
+  ])("has no URL for $pathname$hash", (location) => {
+    expect(referenceUrlOf(location)).toBeUndefined();
+  });
+
+  it("throws for an anchor no chapter owns", () => {
+    expect(() => referenceUrlOf({ pathname: RUSTDOC_DOCS_PAGE, hash: "#no-such-anchor" })).toThrow(
+      "No chapter of the Reference owns the anchor #no-such-anchor",
+    );
+  });
 });

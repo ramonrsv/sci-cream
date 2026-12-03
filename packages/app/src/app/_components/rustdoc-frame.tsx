@@ -1,9 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { RUSTDOC_ROUTE, rustdocFileOf, rustdocRouteOf } from "@/lib/rustdoc";
+import {
+  RUSTDOC_DOCS_PAGE,
+  RUSTDOC_ROUTE,
+  referenceUrlOf,
+  rustdocFileOf,
+  rustdocRouteOf,
+} from "@/lib/rustdoc";
 import { SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
 
@@ -67,20 +73,31 @@ function followAddressBar(frame: HTMLIFrameElement) {
  * Take a link in the frame to another of the docs' pages or sections: the window makes its history
  * entry, and the frame follows by replacing its page, keeping none of its own. Engines differ on a
  * frame's entries, on whether the window's address reaches them or a replace rewrites earlier ones,
- * and they'd outlive the frame, removed as its route is left, as Back steps that do nothing.
+ * and they'd outlive the frame, removed as its route is left, as Back steps that do nothing. A link
+ * to another of the app's pages, as to the Reference, goes by the app's router, `navigate`.
  */
-function followLink(event: MouseEvent, frame: HTMLIFrameElement, view: Window & typeof globalThis) {
+function followLink(
+  event: MouseEvent,
+  frame: HTMLIFrameElement,
+  view: Window & typeof globalThis,
+  navigate: (url: string) => void,
+) {
   // A link rustdoc took over, as its settings and help, or one opened elsewhere, as in a new tab
   if (event.defaultPrevented || event.button !== 0) return;
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target instanceof view.Element ? event.target.closest("a[href]") : null;
-  // Or given a target by the page's head script, as a link leaving the docs is
-  if (!(link instanceof view.HTMLAnchorElement) || link.target) return;
+  if (!(link instanceof view.HTMLAnchorElement)) return;
   const url = new URL(link.href);
-  const route = rustdocRouteOf(url);
-  if (url.origin !== window.location.origin || route === undefined) return;
+  // Another site's, which the page's head script opens in a new tab
+  if (url.origin !== window.location.origin) return;
 
   event.preventDefault();
+  const route = rustdocRouteOf(url);
+  if (route === undefined) {
+    // The app's, which the head script would load the window with anew
+    navigate(`${url.pathname}${url.search}${url.hash}`);
+    return;
+  }
   const { pathname, hash } = window.location;
   if (route === pathname + hash) {
     // The section shown, which the link scrolls back to
@@ -91,8 +108,11 @@ function followLink(event: MouseEvent, frame: HTMLIFrameElement, view: Window & 
   }
 }
 
-/** Follow the page the frame has just loaded: its moves within it, and its links. */
-function followFramePage(frame: HTMLIFrameElement) {
+/**
+ * Follow the page the frame has just loaded: its moves within it, and its links, with those to
+ * the app's pages going by its router, `navigate`.
+ */
+function followFramePage(frame: HTMLIFrameElement, navigate: (url: string) => void) {
   const page = frame.contentDocument;
   if (!page || followed.has(page)) return;
   followed.add(page);
@@ -104,14 +124,23 @@ function followFramePage(frame: HTMLIFrameElement) {
   // Rustdoc's search, as it opens, pushes an entry, which would be the frame's
   view.history.pushState = view.history.replaceState.bind(view.history);
   // After rustdoc's own handlers, so a link one of them took over is left to it
-  view.addEventListener("click", (event) => followLink(event, frame, view));
+  view.addEventListener("click", (event) => followLink(event, frame, view, navigate));
+  // Its doc comments' links to sections of the `docs` page, to their Reference chapters, as
+  // hovering one shows; rustdoc's own, in its sidebar, and the `docs` page's to its sections stay
+  if (view.location.pathname !== RUSTDOC_DOCS_PAGE) {
+    for (const link of page.querySelectorAll<HTMLAnchorElement>("#main-content a[href]")) {
+      const url = referenceUrlOf(new URL(link.href));
+      if (url !== undefined) link.href = url;
+    }
+  }
 }
 
 /**
  * The API docs' page the address bar names, a file rustdoc wrote, in a frame filling the content
  * pane. The page runs on rustdoc's own scripts, its sidebar and search included; its head script,
  * from the crate's `docs/site/in-header.html`, sends links out of the frame and sets its theme from
- * the app's.
+ * the app's. Its links to sections of rustdoc's `docs` page go to the Reference's chapters instead,
+ * and those to the app's pages by the app's router, keeping the app loaded.
  *
  * The docs' history is the window's: a link in the frame makes an entry of the window's, and the
  * frame follows the address bar, so Back steps through the docs' pages and sections alike in every
@@ -123,6 +152,9 @@ function followFramePage(frame: HTMLIFrameElement) {
  */
 export function RustdocFrame() {
   const pathname = usePathname();
+  const router = useRouter();
+  // For the frame's links to the app's pages, from the listeners the effect below adds
+  const navigate = useEffectEvent((url: string) => router.push(url));
   const frameRef = useRef<HTMLIFrameElement>(null);
   // The page it starts on, without the address bar's section, as a URL's hash never reaches the
   // server; its load moves it there
@@ -140,7 +172,7 @@ export function RustdocFrame() {
       // Where the app sent it, the address bar maybe having moved on since; else moved by itself,
       // as by a link clicked before the app followed its page, which the address bar then follows
       if (loading.delete(frame)) followAddressBar(frame);
-      if (!loading.has(frame)) followFramePage(frame);
+      if (!loading.has(frame)) followFramePage(frame, (url) => navigate(url));
     };
 
     // The server's HTML starts the frame loading, which can finish before this runs

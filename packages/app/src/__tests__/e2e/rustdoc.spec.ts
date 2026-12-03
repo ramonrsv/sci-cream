@@ -17,6 +17,7 @@ import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
 
 const INDEX = "/rustdoc/sci_cream/index.html";
 const RECIPE = "/rustdoc/sci_cream/recipe/struct.Recipe.html";
+const COMPOSITION = "/rustdoc/sci_cream/composition/composition/struct.Composition.html";
 
 /** A pattern matching the page's URL at `route`, a path and maybe a hash, on any origin. */
 function at(route: string) {
@@ -172,6 +173,27 @@ test.describe("API docs", () => {
     await expect(await popup).toHaveURL(/^https:\/\/doc\.rust-lang\.org\//);
     await expect(page).toHaveURL(at(RECIPE));
     await expect(docs(page).locator("h1")).toContainText("Recipe");
+  });
+
+  test("opens a link to a section of the docs in the Reference, in the same app", async ({
+    page,
+  }) => {
+    await goToDocs(page, COMPOSITION);
+    // A mark on the window, which loading the app anew would clear
+    await page.evaluate(() => Object.assign(window, { appStayed: true }));
+
+    // Rustdoc's link to its `docs` page, `crate::docs#pod`, now the Reference chapter's
+    const link = docs(page).locator('#main-content a[href="/docs/reference/sweeteners#pod"]');
+    await link.first().click();
+
+    await expect(page).toHaveURL(at("/docs/reference/sweeteners#pod"));
+    await expect(page.locator("#pod")).toBeInViewport();
+    expect(await page.evaluate(() => "appStayed" in window)).toBe(true);
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(at(COMPOSITION));
+    await expect(docs(page).locator("h1")).toContainText("Composition");
   });
 
   test("follows the app's theme", async ({ page }) => {
