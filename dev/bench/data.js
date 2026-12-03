@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796322084740,
+  "lastUpdate": 1796322934428,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -665572,6 +665572,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 593.88,
             "range": "16.39",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33723d531e1e8500aca5d7619c0e8d1a0bf55563",
+          "message": "Link the API docs to the Reference's chapters\n\nThe API docs' links to sections of rustdoc's `docs` page, as\n`crate::docs#pod` renders, opened rustdoc's copy of the science\nreference in the frame. As the app follows a page in the frame, it now\nrewrites each such link in the page's content to the Reference chapter\nowning its anchor, so hovering one shows its address, and links from\nthe frame to the app's pages go through Next's router instead of\nloading the app anew. Back returns to the API page.\n\nLinks to the `docs` page itself, as its own modules' breadcrumbs, stay\nrustdoc's, as do its sidebar's links to rustdoc's anchors on the page\nand the page's links to its own sections. A doc comment's link to an\nanchor no chapter owns throws, as `gen:reference` fails a build on one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T12:33:41-05:00",
+          "tree_id": "22df09c70f7f29095a74963a38b003a6df368492",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33723d531e1e8500aca5d7619c0e8d1a0bf55563"
+        },
+        "date": 1796322856538,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 119.96,
+            "range": "34.29",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 728.13,
+            "range": "12.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 44.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 42.38,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.38,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 29.75,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 106.88,
+            "range": "5.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 51.13,
+            "range": "5.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.01,
+            "range": "0.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.5,
+            "range": "0.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 477.75,
+            "range": "21.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 505.63,
+            "range": "18.95",
             "unit": "ms"
           }
         ]
