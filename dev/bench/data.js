@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796258014494,
+  "lastUpdate": 1796258019383,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -819376,6 +819376,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b4746554171338aa2c0cd73221164d67edc6e1cc"
         },
         "date": 1796256206350,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f8cbcdb313446ccfc1b80323b010d7c778f325aa",
+          "message": "Point field doc links at fields, not methods\n\nfield_update_methods! gives each composition struct a method named\nafter every field, and rustdoc resolves a bare Type::name link to the\nmethod when both exist, without a warning. 75 links meant for fields,\nmostly CompKey's \"tracked in\" links, landed on the field-update\nmethods; each now carries field@.\n\nCompKey's other single-field keys gain the same link: Glucose,\nFructose, Galactose, Casein, Whey, WhiteProteins, YolkProteins,\nEnergy, POD, Alcohol, and the PAC contributions and HF.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "b885ac2468b00affa470c753dc805c50eba95afb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f8cbcdb313446ccfc1b80323b010d7c778f325aa"
+        },
+        "date": 1796258018411,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
