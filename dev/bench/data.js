@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796265476158,
+  "lastUpdate": 1796266003190,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -664090,6 +664090,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 525.63,
             "range": "15.30",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5dde9982643060a2594e50a1aa6f1f4e1665c89c",
+          "message": "Keep the API docs' frame on the address bar's page\n\nThe frame replaces the address bar as it moves, outside Next's router,\nso Next's state keeps the page the route first rendered. Back to the\nroute, after leaving it for another, restored the frame's first page,\nnot the one left; and the sidebar's API item, once the frame had moved,\nchanged the address bar but left the frame where it was.\n\nThe frame now starts on the address bar's page, from `usePathname`,\nand moves to it whenever the address bar moves without it.\n`rustdocFileOf` maps a route to its file, replacing `rustdocFileUrl`,\nas the route no longer passes the frame its path.\n\nOn WebKit, the history entries the frame's moves make keep the\naddress of the window's last navigation, so Back to the route still\nlands on the page the frame started on. The frame, removed on other\nroutes, can't restore its page, so the test is marked fixme there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T21:27:40-05:00",
+          "tree_id": "b7dc7fc2e3384d95b3536b08176b91c5dc68808a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5dde9982643060a2594e50a1aa6f1f4e1665c89c"
+        },
+        "date": 1796265915167,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 43.75,
+            "range": "4.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.25,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 45.25,
+            "range": "2.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1931,
+            "range": "40.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 307.13,
+            "range": "6.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 314.75,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 326.63,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15630.38,
+            "range": "43.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 67.48,
+            "range": "1.11",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 37.01,
+            "range": "32.89",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 95.68,
+            "range": "36.28",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 805.75,
+            "range": "18.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 47,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 47.63,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.38,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.25,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 122.13,
+            "range": "2.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 68.63,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.19,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.64,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 549.88,
+            "range": "17.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 593.88,
+            "range": "16.39",
             "unit": "ms"
           }
         ]
