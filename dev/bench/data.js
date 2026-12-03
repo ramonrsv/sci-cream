@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796259888701,
+  "lastUpdate": 1796259898886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -840777,6 +840777,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2459.43,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c3f86dbfcf0c6648cc0af049b771c44b185b8f3",
+          "message": "Fix PAC's doc anchor and check API links to docs\n\nNine doc comments linked `crate::docs#pac`, an id the docs page lacks;\nthe heading's is `pac-afp-fpdf-se`. Rustdoc checks the module a link\nnames but not its fragment, so they landed at the top of the page.\n\n`readReference` now reads every rendered page and fails on a link into\nthe docs page whose anchor no chapter of the Reference owns, so each\nsuch link has a chapter to go to. `siteUrl` resolves an in-page `#x`\nlink to its own page, as `buildReference` did for itself.\n\nThe comments' expansions of PAC become the docs' own, Corvitto's\n\"Potere Anti-Congelante\": \"Anti-Cristallizzante\" names sugars keeping\nsucrose from crystallizing, and \"Anti-Cariogeno\" not causing caries.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T19:00:17-05:00",
+          "tree_id": "e0f73cf1820f1c3ebb1af72776a4a096c39ccf53",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c3f86dbfcf0c6648cc0af049b771c44b185b8f3"
+        },
+        "date": 1796259809098,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2060.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622.15,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.89,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 720.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2459.49,
             "unit": "KB"
           }
         ]
