@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796319188394,
+  "lastUpdate": 1796321657793,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -772148,6 +772148,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1062.37,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "33723d531e1e8500aca5d7619c0e8d1a0bf55563",
+          "message": "Link the API docs to the Reference's chapters\n\nThe API docs' links to sections of rustdoc's `docs` page, as\n`crate::docs#pod` renders, opened rustdoc's copy of the science\nreference in the frame. As the app follows a page in the frame, it now\nrewrites each such link in the page's content to the Reference chapter\nowning its anchor, so hovering one shows its address, and links from\nthe frame to the app's pages go through Next's router instead of\nloading the app anew. Back returns to the API page.\n\nLinks to the `docs` page itself, as its own modules' breadcrumbs, stay\nrustdoc's, as do its sidebar's links to rustdoc's anchors on the page\nand the page's links to its own sections. A doc comment's link to an\nanchor no chapter owns throws, as `gen:reference` fails a build on one.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-03T12:33:41-05:00",
+          "tree_id": "22df09c70f7f29095a74963a38b003a6df368492",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/33723d531e1e8500aca5d7619c0e8d1a0bf55563"
+        },
+        "date": 1796321579072,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 795.89,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 963.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 739.5,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 906.96,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 749.39,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 916.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 722.6,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 890.06,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 724.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 891.63,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1063.72,
             "unit": "KB"
           },
           {
