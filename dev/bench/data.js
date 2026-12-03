@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796265056233,
+  "lastUpdate": 1796265060796,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -821468,6 +821468,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8c3f86dbfcf0c6648cc0af049b771c44b185b8f3"
         },
         "date": 1796259942843,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5dde9982643060a2594e50a1aa6f1f4e1665c89c",
+          "message": "Keep the API docs' frame on the address bar's page\n\nThe frame replaces the address bar as it moves, outside Next's router,\nso Next's state keeps the page the route first rendered. Back to the\nroute, after leaving it for another, restored the frame's first page,\nnot the one left; and the sidebar's API item, once the frame had moved,\nchanged the address bar but left the frame where it was.\n\nThe frame now starts on the address bar's page, from `usePathname`,\nand moves to it whenever the address bar moves without it.\n`rustdocFileOf` maps a route to its file, replacing `rustdocFileUrl`,\nas the route no longer passes the frame its path.\n\nOn WebKit, the history entries the frame's moves make keep the\naddress of the window's last navigation, so Back to the route still\nlands on the page the frame started on. The frame, removed on other\nroutes, can't restore its page, so the test is marked fixme there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T21:27:40-05:00",
+          "tree_id": "b7dc7fc2e3384d95b3536b08176b91c5dc68808a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5dde9982643060a2594e50a1aa6f1f4e1665c89c"
+        },
+        "date": 1796265059791,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
