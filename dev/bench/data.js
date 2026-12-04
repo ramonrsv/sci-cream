@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796340106989,
+  "lastUpdate": 1796358783216,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -845993,6 +845993,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e8d32bc8013f283cb2df87081beeb7289cb8fe99"
         },
         "date": 1796339570757,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.28,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 371.77,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2060.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 622.15,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.89,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 720.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2459.49,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46c776b04a4f93e9a01dd544a9ce72ef91675a44",
+          "message": "Detect `act` by its actor instead of `vars.ACT`\n\nSteps and jobs that must not run under `act` were guarded by\n`vars.ACT != 'true'`, with `.actrc` passing `--var ACT=true`. The\nrepository defines no `ACT`, so the GitHub Actions extension warned\nabout them as possibly invalid context accesses. `env.ACT`, which\n`act` sets, works in steps but not in a job-level `if`.\n\nThey now check `github.actor != 'nektos/act'`. `act`'s default\n`--actor` is `nektos/act`, which no GitHub username can be, so the\nguard never matches on GitHub and needs no `.actrc`, which is removed.\nAnother `--actor` runs the guarded steps locally. DEVELOPMENT.md\nexplains the guard.\n\nAdd `nektos`, and the other words the spell checker flagged in\nDEVELOPMENT.md and db-migrate.yml, to the spell-check words.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-03T18:28:34-05:00",
+          "tree_id": "bac4a260e4b28fed78554e2dd43004291ef033cf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46c776b04a4f93e9a01dd544a9ce72ef91675a44"
+        },
+        "date": 1796358716694,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
