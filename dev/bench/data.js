@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796358844764,
+  "lastUpdate": 1796358849358,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -825436,6 +825436,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e8d32bc8013f283cb2df87081beeb7289cb8fe99"
         },
         "date": 1796339677258,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46c776b04a4f93e9a01dd544a9ce72ef91675a44",
+          "message": "Detect `act` by its actor instead of `vars.ACT`\n\nSteps and jobs that must not run under `act` were guarded by\n`vars.ACT != 'true'`, with `.actrc` passing `--var ACT=true`. The\nrepository defines no `ACT`, so the GitHub Actions extension warned\nabout them as possibly invalid context accesses. `env.ACT`, which\n`act` sets, works in steps but not in a job-level `if`.\n\nThey now check `github.actor != 'nektos/act'`. `act`'s default\n`--actor` is `nektos/act`, which no GitHub username can be, so the\nguard never matches on GitHub and needs no `.actrc`, which is removed.\nAnother `--actor` runs the guarded steps locally. DEVELOPMENT.md\nexplains the guard.\n\nAdd `nektos`, and the other words the spell checker flagged in\nDEVELOPMENT.md and db-migrate.yml, to the spell-check words.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-03T18:28:34-05:00",
+          "tree_id": "bac4a260e4b28fed78554e2dd43004291ef033cf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46c776b04a4f93e9a01dd544a9ce72ef91675a44"
+        },
+        "date": 1796358848493,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
