@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796359262060,
+  "lastUpdate": 1796359487396,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -666994,6 +666994,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 505.63,
             "range": "18.95",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46c776b04a4f93e9a01dd544a9ce72ef91675a44",
+          "message": "Detect `act` by its actor instead of `vars.ACT`\n\nSteps and jobs that must not run under `act` were guarded by\n`vars.ACT != 'true'`, with `.actrc` passing `--var ACT=true`. The\nrepository defines no `ACT`, so the GitHub Actions extension warned\nabout them as possibly invalid context accesses. `env.ACT`, which\n`act` sets, works in steps but not in a job-level `if`.\n\nThey now check `github.actor != 'nektos/act'`. `act`'s default\n`--actor` is `nektos/act`, which no GitHub username can be, so the\nguard never matches on GitHub and needs no `.actrc`, which is removed.\nAnother `--actor` runs the guarded steps locally. DEVELOPMENT.md\nexplains the guard.\n\nAdd `nektos`, and the other words the spell checker flagged in\nDEVELOPMENT.md and db-migrate.yml, to the spell-check words.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-03T18:28:34-05:00",
+          "tree_id": "bac4a260e4b28fed78554e2dd43004291ef033cf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46c776b04a4f93e9a01dd544a9ce72ef91675a44"
+        },
+        "date": 1796359425223,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 27.75,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 34.25,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 36.38,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1504.63,
+            "range": "84.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 213.63,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 234.13,
+            "range": "3.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 234.38,
+            "range": "9.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 11350.38,
+            "range": "75.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 66.82,
+            "range": "7.47",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 51.89,
+            "range": "29.45",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 68.54,
+            "range": "33.88",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 709,
+            "range": "20.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 34.63,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 35.25,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 29.88,
+            "range": "3.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 95.5,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 39,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 31.17,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 24.87,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 460,
+            "range": "11.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 512.63,
+            "range": "24.25",
             "unit": "ms"
           }
         ]
