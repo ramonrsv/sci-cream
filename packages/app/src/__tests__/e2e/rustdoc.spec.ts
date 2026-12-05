@@ -78,6 +78,31 @@ test.describe("API docs", () => {
     await expect(page).toHaveTitle(/^Recipe in sci_cream::recipe - Rust \| Sci-Cream$/);
   });
 
+  // The frame navigates itself before the app follows its page, and the app then sends it back
+  test.fixme("follows a link clicked before the frame's page has loaded", async ({ page }) => {
+    // An image that never arrives holds the page's `load`, as a slow one would
+    const held = "/held-load.png";
+    await page.route(`**${held}`, () => {});
+    await page.route("**/rustdoc-files/sci_cream/index.html", async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace("</body>", `<img src="${held}" alt=""></body>`);
+      await route.fulfill({ response, body });
+    });
+    await page.goto(INDEX, { waitUntil: "commit" });
+    await waitForHydration(page);
+    const link = docs(page).locator('#main-content a[href="recipe/struct.Recipe.html"]').first();
+    await expect(link).toBeVisible();
+    const loaded = docs(page)
+      .locator("html")
+      .evaluate(() => document.readyState === "complete");
+    expect(await loaded).toBe(false);
+
+    await link.click();
+
+    await expect(page).toHaveURL(at(RECIPE));
+    await expect(docs(page).locator("h1")).toContainText("Recipe");
+  });
+
   test("shows a section the frame moves to in the address bar", async ({ page }) => {
     await goToDocs(page, RECIPE);
     await docs(page)

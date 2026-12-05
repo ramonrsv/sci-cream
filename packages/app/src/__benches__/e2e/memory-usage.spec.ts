@@ -182,6 +182,14 @@ async function doRoundTrip(page: Page) {
   await scrollThrough(page);
 
   await navigateViaSidebar(page, ROUND_TRIP_API_DOCS_PAGE);
+
+  // A link clicked before the frame's page loads is lost: see the fixme in `rustdoc.spec.ts`
+  await page.waitForFunction(() => {
+    const docs = document.querySelector<HTMLIFrameElement>('iframe[title="API documentation"]');
+    const file = docs?.contentDocument;
+    return file?.location.pathname.startsWith("/rustdoc-files/") && file.readyState === "complete";
+  });
+
   const apiDocs = page.frameLocator('iframe[title="API documentation"]');
   await apiDocs.locator(`#main-content a[href="${ROUND_TRIP_API_DOCS_LINK}"]`).first().click();
   await page.waitForURL(`**${ROUND_TRIP_API_DOCS_LINKED}`);
