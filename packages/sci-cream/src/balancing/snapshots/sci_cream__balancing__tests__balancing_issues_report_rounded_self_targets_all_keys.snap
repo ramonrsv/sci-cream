@@ -18,6 +18,7 @@ targets:
   EggFat                  1.17
   EggSNF                  0.74
   EggProteins             0.62
+  YolkSolids              1.91
   YolkProteins            0.62
   OtherSNFS               0.23
   TotalSolids            40.20
@@ -84,6 +85,9 @@ targets:
 [warning] Target ratio 'Milk Proteins' : 'Milk Minerals' (4.68) is outside the range [4.69, 4.69] the ingredients allow
 [warning] Target ratio 'Casein' : 'Milk Minerals' (3.75) is outside the range [3.75, 3.75] the ingredients allow
 [warning] Target ratio 'Whey' : 'Milk Minerals' (0.93) is outside the range [0.94, 0.94] the ingredients allow
+[warning] Target ratio 'Yolk Solids' + 'Yolk Proteins' : 'Egg Solids' (1.32) is outside the range [1.33, 1.33] the ingredients allow
+[warning] Target ratio 'Yolk Solids' + 'Emulsifiers' : 'Egg Solids' (1.19) is outside the range [1.19, 1.19] the ingredients allow
+[warning] Target ratio 'Yolk Solids' + 'Lecithin' : 'Egg Solids' (1.19) is outside the range [1.19, 1.19] the ingredients allow
 [warning] Target ratio 'Egg Solids' : 'Egg Fat' (1.63) is outside the range [1.63, 1.63] the ingredients allow
 [warning] Target ratio 'Egg Solids' : 'Egg SNF' (2.58) is outside the range [2.58, 2.58] the ingredients allow
 [warning] Target ratio 'Egg Fat' : 'Egg SNF' (1.58) is outside the range [1.58, 1.58] the ingredients allow
@@ -92,11 +96,18 @@ targets:
 [warning] Target ratio 'Egg SNF' : 'Egg Proteins' (1.19) is outside the range [1.19, 1.19] the ingredients allow
 [warning] Target ratio 'Yolk Proteins' + 'Emulsifiers' : 'Egg Proteins' (1.58) is outside the range [1.58, 1.58] the ingredients allow
 [warning] Target ratio 'Yolk Proteins' + 'Lecithin' : 'Egg Proteins' (1.58) is outside the range [1.58, 1.58] the ingredients allow
+[warning] Target ratio 'Egg Solids' + 'Emulsifiers' : 'Yolk Solids' (1.19) is outside the range [1.19, 1.19] the ingredients allow
+[warning] Target ratio 'Egg Solids' + 'Lecithin' : 'Yolk Solids' (1.19) is outside the range [1.19, 1.19] the ingredients allow
+[warning] Target ratio 'Egg Fat' : 'Yolk Solids' (0.61) is outside the range [0.61, 0.61] the ingredients allow
+[warning] Target ratio 'Egg SNF' : 'Yolk Solids' (0.39) is outside the range [0.39, 0.39] the ingredients allow
+[warning] Target ratio 'Egg Proteins' : 'Yolk Solids' (0.32) is outside the range [0.33, 0.33] the ingredients allow
 [warning] Target ratio 'Egg Solids' : 'Yolk Proteins' (3.08) is outside the range [3.06, 3.06] the ingredients allow
 [warning] Target ratio 'Egg Fat' : 'Yolk Proteins' (1.89) is outside the range [1.88, 1.88] the ingredients allow
 [warning] Target ratio 'Egg SNF' : 'Yolk Proteins' (1.19) is outside the range [1.19, 1.19] the ingredients allow
+[warning] Target ratio 'Egg Proteins' + 'Yolk Solids' : 'Yolk Proteins' (4.08) is outside the range [4.06, 4.06] the ingredients allow
 [warning] Target ratio 'Egg Proteins' + 'Emulsifiers' : 'Yolk Proteins' (1.58) is outside the range [1.58, 1.58] the ingredients allow
 [warning] Target ratio 'Egg Proteins' + 'Lecithin' : 'Yolk Proteins' (1.58) is outside the range [1.58, 1.58] the ingredients allow
+[warning] Target ratio 'Yolk Solids' : 'Yolk Proteins' (3.08) is outside the range [3.06, 3.06] the ingredients allow
 [warning] Targets 'Milk Fat' + 'Egg Fat' + 'SNF' sum to 40.27, exceeding the target for 'Solids' (40.2), but no ingredient mix can satisfy them all — every ingredient's parts sum to ≤ its 'Solids'
 [warning] Targets 'Fats' + 'SNFS' + 'Sugars' sum to 40.24, exceeding the target for 'Solids' (40.2), but no ingredient mix can satisfy them all — every ingredient's parts sum to ≤ its 'Solids'
 [warning] Targets 'Fats' + 'SNFS' + 'Sweeteners' sum to 40.24, exceeding the target for 'Solids' (40.2), but no ingredient mix can satisfy them all — every ingredient's parts sum to ≤ its 'Solids'
@@ -127,11 +138,13 @@ targets:
 [warning] Target ratio 'Egg Fat' : 'Emulsifiers' (3.25) is outside the range [3.22, 3.22] the ingredients allow
 [warning] Target ratio 'Egg SNF' : 'Emulsifiers' (2.06) is outside the range [2.04, 2.04] the ingredients allow
 [warning] Target ratio 'Egg Proteins' : 'Emulsifiers' (1.72) is outside the range [1.72, 1.72] the ingredients allow
+[warning] Target ratio 'Yolk Solids' : 'Emulsifiers' (5.31) is outside the range [5.26, 5.26] the ingredients allow
 [warning] Target ratio 'Yolk Proteins' : 'Emulsifiers' (1.72) is outside the range [1.72, 1.72] the ingredients allow
 [warning] Target ratio 'Egg Solids' : 'Lecithin' (5.31) is outside the range [5.26, 5.26] the ingredients allow
 [warning] Target ratio 'Egg Fat' : 'Lecithin' (3.25) is outside the range [3.22, 3.22] the ingredients allow
 [warning] Target ratio 'Egg SNF' : 'Lecithin' (2.06) is outside the range [2.04, 2.04] the ingredients allow
 [warning] Target ratio 'Egg Proteins' : 'Lecithin' (1.72) is outside the range [1.72, 1.72] the ingredients allow
+[warning] Target ratio 'Yolk Solids' : 'Lecithin' (5.31) is outside the range [5.26, 5.26] the ingredients allow
 [warning] Target ratio 'Yolk Proteins' : 'Lecithin' (1.72) is outside the range [1.72, 1.72] the ingredients allow
 [warning] Targets 'PACsgr' + 'PACslt' + 'PACmlk' sum to 25.41, exceeding the target for 'Net PAC' (25.4), but no ingredient mix can satisfy them all — every ingredient's parts sum to ≤ its 'Net PAC'
 [warning] Target ratio 'Salt' : 'PACslt' (0.18) is outside the range [0.17, 0.17] the ingredients allow
@@ -144,7 +157,7 @@ targets:
 [warning] Target ratio 'Milk Minerals' : 'PACmlk' (0.22) is outside the range [0.22, 0.22] the ingredients allow
 [warning] Target ratio 'Lactose' : 'PACmlk' (1.48) is outside the range [1.48, 1.48] the ingredients allow
 [warning] Target ratio 'Milk Fat' : 'Trans Fat' (28.52) is outside the range [28.57, 28.57] the ingredients allow
-[information] 46 targets with only 11 ingredients: at most 10 can be met exactly, so the balance is a best-fit compromise
+[information] 47 targets with only 11 ingredients: at most 10 can be met exactly, so the balance is a best-fit compromise
 
 === tolerant (rel_tol = 0.01) ===
 targets:
@@ -162,6 +175,7 @@ targets:
   EggFat                  1.17
   EggSNF                  0.74
   EggProteins             0.62
+  YolkSolids              1.91
   YolkProteins            0.62
   OtherSNFS               0.23
   TotalSolids            40.20
@@ -202,4 +216,4 @@ targets:
 [warning] Targets 'Milk Minerals' + 'Salt' sum to 0.99, exceeding the target for 'Minerals' (0.98), but no ingredient mix can satisfy them all — every ingredient's parts sum to ≤ its 'Minerals'
 [warning] Target ratio 'Carrageenans' + 'PACslt' : 'Salt' (5.75) is outside the range [5.85, ∞] the ingredients allow
 [warning] Target ratio 'Salt' : 'PACslt' (0.18) is outside the range [0.17, 0.17] the ingredients allow
-[information] 46 targets with only 11 ingredients: at most 10 can be met exactly, so the balance is a best-fit compromise
+[information] 47 targets with only 11 ingredients: at most 10 can be met exactly, so the balance is a best-fit compromise

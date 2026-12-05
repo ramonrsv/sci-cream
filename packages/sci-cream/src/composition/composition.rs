@@ -22,8 +22,8 @@ use crate::{
 #[cfg(doc)]
 use crate::{
     composition::{
-        ArtificialSweeteners, Carbohydrates, EggProteins, Emulsifiers, Fibers, MilkProteins, Polyols, SolidsBreakdown,
-        Stabilizers, Sugars,
+        ArtificialSweeteners, Carbohydrates, EggSolids, Emulsifiers, Fibers, MilkProteins, Polyols, SimpleSolids,
+        SolidsBreakdown, Stabilizers, Sugars,
     },
     constants::composition::dairy::milk::STD_MINERALS_IN_MSNF,
     specs::{ChocolateSpec, CompositeSpec},
@@ -254,12 +254,18 @@ pub enum CompKey {
     EggSNF,
     /// Egg Proteins, the total protein content of egg ingredients
     EggProteins,
-    /// Egg White Proteins, the protein content from egg whites (albumen), as tracked in
-    /// [`field@EggProteins::white`]
-    WhiteProteins,
+    /// Egg Yolk Solids, the total solid content from egg yolks, as tracked in
+    /// [`field@EggSolids::yolk`]
+    YolkSolids,
     /// Egg Yolk Proteins, the protein content from egg yolks, as tracked in
-    /// [`field@EggProteins::yolk`]
+    /// [`EggSolids::yolk::proteins`](field@SimpleSolids::proteins)
     YolkProteins,
+    /// Egg White Solids, the total solid content from egg whites (albumen), as tracked in
+    /// [`field@EggSolids::white`]
+    WhiteSolids,
+    /// Egg White Proteins, the protein content from egg whites (albumen), as tracked in
+    /// [`EggSolids::white::proteins`](field@SimpleSolids::proteins)
+    WhiteProteins,
 
     // Others
     // ------
@@ -665,11 +671,13 @@ impl Composition {
             CompKey::NutSNF => self.solids.nut.snf(),
 
             CompKey::EggSolids => self.solids.egg.total(),
-            CompKey::EggFat => self.solids.egg.fats.total,
-            CompKey::EggSNF => self.solids.egg.snf(),
-            CompKey::EggProteins => self.solids.egg.proteins.total(),
-            CompKey::WhiteProteins => self.solids.egg.proteins.white,
-            CompKey::YolkProteins => self.solids.egg.proteins.yolk,
+            CompKey::EggFat => self.solids.egg.all().fats.total,
+            CompKey::EggSNF => self.solids.egg.all().snf(),
+            CompKey::EggProteins => self.solids.egg.all().proteins.total,
+            CompKey::YolkSolids => self.solids.egg.yolk.total(),
+            CompKey::YolkProteins => self.solids.egg.yolk.proteins.total,
+            CompKey::WhiteSolids => self.solids.egg.white.total(),
+            CompKey::WhiteProteins => self.solids.egg.white.proteins.total,
 
             CompKey::OtherFats => self.solids.other.fats.total,
             CompKey::OtherSNFS => self.solids.other.snfs(),
@@ -1081,11 +1089,13 @@ mod tests {
             .minerals(0.7)
             .others(0.3);
 
-        let egg = SolidsBreakdown::new()
-            .fats(Fats::new().total(2.0).saturated(0.56).trans(0.1))
-            .proteins(EggProteins::new().yolk(1.0))
-            .minerals(0.2)
-            .others(0.8);
+        let egg = EggSolids::new()
+            .white(SolidsBreakdown::new().minerals(0.2).others(0.8))
+            .yolk(
+                SolidsBreakdown::new()
+                    .fats(Fats::new().total(2.0).saturated(0.56).trans(0.1))
+                    .proteins(SimpleProteins::from_total(1.0)),
+            );
 
         let cocoa = SolidsBreakdown::new()
             .fats(Fats::new().total(3.0).saturated(1.8).trans(0.2))
@@ -1197,6 +1207,8 @@ mod tests {
             (CompKey::EggProteins,          1.0),
             (CompKey::WhiteProteins,        0.0),
             (CompKey::YolkProteins,         1.0),
+            (CompKey::WhiteSolids,          1.0),   // egg.white.total() = 0.2+0.8
+            (CompKey::YolkSolids,           3.0),   // egg.yolk.total() = 2+1
             (CompKey::EggSolids,            4.0),   // egg.total()
             // Other
             (CompKey::OtherFats,            1.0),

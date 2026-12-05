@@ -3,7 +3,7 @@
  * names, and `CompKey` numbers in the composition views. This should be bumped, which resets that
  * saved state, whenever the variants of `CompKey`, `RatioKey`, or `FpdKey` change in name or order.
  */
-const SCI_CREAM_KEYS_VERSION = 2;
+const SCI_CREAM_KEYS_VERSION = 3;
 
 /**
  * All keys of state that outlives a component: in `localStorage` (`usePersistedState`), or in

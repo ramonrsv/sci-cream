@@ -33,6 +33,20 @@ pub const STD_PROTEIN_IN_EGG_YOLK: f64 = 0.16;
 #[doc = include_str!("../../../docs/references/index/518.md")]
 pub const STD_PROTEIN_IN_EGG_WHITE: f64 = 0.11;
 
+/// Percentage of fat typically found in egg yolk
+///
+/// (USDA, 2019, "Eggs, Grade A, Large, egg yolk")[^500]
+#[expect(clippy::doc_markdown)] // _FoodData_ false positive
+#[doc = include_str!("../../../docs/references/index/500.md")]
+pub const STD_FAT_IN_EGG_YOLK: f64 = 0.288;
+
+/// Percentage of fat typically found in egg white, where under 0.08% is recorded as none
+///
+/// (USDA, 2019, "Eggs, Grade A, Large, egg white")[^518]
+#[expect(clippy::doc_markdown)] // _FoodData_ false positive
+#[doc = include_str!("../../../docs/references/index/518.md")]
+pub const STD_FAT_IN_EGG_WHITE: f64 = 0.0;
+
 /// Percentage of solids typically found in egg yolk
 ///
 /// Sources list the total solids content of egg yolks to be between 48-51% by weight; 50% is a
@@ -143,6 +157,30 @@ pub const STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN: f64 = 0.439_216;
 /// );
 /// ```
 pub const STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN: f64 = 0.560_784;
+
+/// Proportion of whole-egg fat contributed by the yolk
+///
+/// Calculated as 100%, the yolk's share of the fat of [`STD_EGG_YOLKS_IN_WHOLE_EGG`] at
+/// [`STD_FAT_IN_EGG_YOLK`] and [`STD_EGG_WHITES_IN_WHOLE_EGG`] at [`STD_FAT_IN_EGG_WHITE`]:
+///
+/// ```
+/// # use sci_cream::constants::composition::egg::*;
+/// let yolk = STD_EGG_YOLKS_IN_WHOLE_EGG * STD_FAT_IN_EGG_YOLK;
+/// let white = STD_EGG_WHITES_IN_WHOLE_EGG * STD_FAT_IN_EGG_WHITE;
+/// assert_eq!(STD_YOLK_FAT_IN_WHOLE_EGG_FAT, yolk / (yolk + white));
+/// ```
+pub const STD_YOLK_FAT_IN_WHOLE_EGG_FAT: f64 = 1.0;
+
+/// Proportion of whole-egg fat contributed by the white (albumen)
+///
+/// Calculated as 0%, the remainder of 100% - [`STD_YOLK_FAT_IN_WHOLE_EGG_FAT`],
+/// so the two add up to 1:
+///
+/// ```
+/// # use sci_cream::constants::composition::egg::*;
+/// assert_eq!(STD_YOLK_FAT_IN_WHOLE_EGG_FAT + STD_WHITE_FAT_IN_WHOLE_EGG_FAT, 1.0);
+/// ```
+pub const STD_WHITE_FAT_IN_WHOLE_EGG_FAT: f64 = 0.0;
 
 /// Percentage of saturated fats typical of egg fat (Board on Agriculture..., 1974, p. 203)[^12]
 #[doc = include_str!("../../../docs/references/index/12.md")]

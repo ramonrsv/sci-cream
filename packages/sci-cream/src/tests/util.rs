@@ -43,7 +43,7 @@ pub(crate) fn verify_structural_consistency(comp: &Composition) -> Result<()> {
     let snfs_by_source = comp.solids.milk.snfs()
         + comp.solids.cocoa.snfs()
         + comp.solids.nut.snfs()
-        + comp.solids.egg.snfs()
+        + comp.solids.egg.all().snfs()
         + comp.solids.other.snfs();
     verify_are_equal(comp.get(CompKey::TotalSNFS), snfs_by_source)?;
 

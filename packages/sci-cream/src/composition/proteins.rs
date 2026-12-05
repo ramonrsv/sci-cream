@@ -1,10 +1,10 @@
 //! Per-source protein breakdowns and the [`ProteinComponents`] trait that unifies them.
 //!
-//! Each solid source carries the protein subcomponents that can only originate from it — milk into
-//! casein and whey, egg into white and yolk — while cocoa, nut, and other solids track only a
-//! total. Unlike [`Sugars`], where one shared type is correct because any sugar can come from any
-//! source, these subcomponents are source-bound, so each source gets its own protein type and
-//! [`SolidsBreakdown`] is generic over it.
+//! Each solid source carries the protein subcomponents that can only originate from it, milk into
+//! casein and whey, while the others track only a total; egg protein is split by egg part with the
+//! rest of the [egg solids](EggSolids). Unlike [`Sugars`], where one shared type is correct because
+//! any sugar can come from any source, these subcomponents are source-bound, so each source gets
+//! its own protein type and [`SolidsBreakdown`] is generic over it.
 
 use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
@@ -19,16 +19,16 @@ use crate::{
 
 #[cfg(doc)]
 use crate::{
-    composition::{Fats, Solids, SolidsBreakdown, Sugars},
+    composition::{EggSolids, Fats, Solids, SolidsBreakdown, Sugars},
     constants::composition::dairy::milk::{STD_CASEIN_PROTEIN_IN_MSNF_PROTEIN, STD_WHEY_PROTEIN_IN_MSNF_PROTEIN},
 };
 
-/// Protein breakdown for a single solid source, e.g. [`MilkProteins`], [`EggProteins`].
+/// Protein breakdown for a single solid source, e.g. [`MilkProteins`], [`SimpleProteins`].
 ///
 /// Each source's protein type is fixed by [`Solids`] rather than shared, because the subcomponents
-/// are source-bound: casein and whey only come from dairy, egg white and yolk proteins only from
-/// eggs. This trait unifies the per-source types so [`SolidsBreakdown`] can be generic over the
-/// protein breakdown while still scaling, adding, validating, and reporting a total uniformly.
+/// are source-bound: casein and whey only come from dairy. This trait unifies the per-source types
+/// so [`SolidsBreakdown`] can be generic over the protein breakdown while still scaling, adding,
+/// validating, and reporting a total uniformly.
 ///
 /// Subcomponents are additive (disjoint, unlike the overlapping subsets of [`Fats`]), so
 /// [`total`](Self::total) is simply their sum.
@@ -121,87 +121,6 @@ impl AbsDiffEq for MilkProteins {
 }
 
 impl Default for MilkProteins {
-    fn default() -> Self {
-        Self::empty()
-    }
-}
-
-/// Protein breakdown of egg solids, split into egg white and egg yolk proteins
-///
-/// Egg white and yolk proteins differ markedly in their functional properties.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
-#[serde(default, deny_unknown_fields)]
-pub struct EggProteins {
-    /// Egg white (albumen) protein content
-    pub white: f64,
-    /// Egg yolk protein content
-    pub yolk: f64,
-}
-
-impl EggProteins {
-    /// Creates an empty [`EggProteins`] with all fields set to zero
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self { white: 0.0, yolk: 0.0 }
-    }
-
-    /// Creates a new empty `EggProteins`, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        white: f64,
-        yolk: f64,
-    }
-}
-
-impl ProteinComponents for EggProteins {
-    const EMPTY: Self = Self::empty();
-
-    fn total(&self) -> f64 {
-        self.white + self.yolk
-    }
-}
-
-impl Validate for EggProteins {
-    fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
-        verify_is_within_100_percent(self.total())?;
-        Ok(())
-    }
-}
-
-impl ScaleComponents for EggProteins {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            white: self.white * factor,
-            yolk: self.yolk * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            white: self.white + other.white,
-            yolk: self.yolk + other.yolk,
-        }
-    }
-}
-
-impl AbsDiffEq for EggProteins {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for EggProteins {
     fn default() -> Self {
         Self::empty()
     }
@@ -347,57 +266,6 @@ mod tests {
         assert!(matches!(MilkProteins::new().casein(-1.0).validate(), Err(Error::CompositionNotPositive(_))));
         assert!(matches!(
             MilkProteins::new().casein(80.0).whey(21.0).validate(),
-            Err(Error::CompositionNotWithin100Percent(_))
-        ));
-    }
-
-    // --- EggProteins ---
-
-    #[test]
-    fn egg_proteins_field_count() {
-        assert_eq!(EggProteins::new().iter().count(), 2);
-    }
-
-    #[test]
-    fn egg_proteins_empty_and_default() {
-        let e = EggProteins::empty();
-        assert_eq!(e, EggProteins::new());
-        assert_eq!(e, EggProteins::default());
-        assert_eq!(e, EggProteins::EMPTY);
-        assert_eq!(e.total(), 0.0);
-    }
-
-    #[test]
-    fn egg_proteins_field_update_and_total() {
-        let e = EggProteins::new().white(1.0).yolk(2.0);
-        assert_eq!(e.white, 1.0);
-        assert_eq!(e.yolk, 2.0);
-        assert_eq!(e.total(), 3.0);
-    }
-
-    #[test]
-    fn egg_proteins_scale_and_add() {
-        let e = EggProteins::new().white(1.0).yolk(2.0);
-        assert_eq!(e.scale(0.5), EggProteins::new().white(0.5).yolk(1.0));
-        let sum = e.add(&EggProteins::new().white(1.0).yolk(1.0));
-        assert_eq!(sum, EggProteins::new().white(2.0).yolk(3.0));
-    }
-
-    #[test]
-    fn egg_proteins_abs_diff_eq() {
-        let a = EggProteins::new().white(1.0).yolk(2.0);
-        let mut b = a;
-        assert_abs_diff_eq!(a, b);
-        b.yolk += 1e-10;
-        assert_abs_diff_ne!(a, b);
-    }
-
-    #[test]
-    fn egg_proteins_validate() {
-        assert!(EggProteins::new().white(1.0).yolk(2.0).validate().is_ok());
-        assert!(matches!(EggProteins::new().yolk(-1.0).validate(), Err(Error::CompositionNotPositive(_))));
-        assert!(matches!(
-            EggProteins::new().white(60.0).yolk(41.0).validate(),
             Err(Error::CompositionNotWithin100Percent(_))
         ));
     }

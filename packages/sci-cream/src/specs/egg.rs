@@ -3,11 +3,13 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    composition::{Composition, EggProteins, EggSolids, Emulsifiers, Fats, Micro, Solids, ToComposition},
+    composition::{
+        Composition, EggSolids, Emulsifiers, Fats, Micro, SimpleProteins, SimpleSolids, Solids, ToComposition,
+    },
     constants::composition::egg::{
-        STD_LECITHIN_IN_EGG_YOLK_SOLIDS, STD_SATURATED_FAT_IN_EGG_FAT, STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN,
-        STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS, STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN,
-        STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS,
+        STD_LECITHIN_IN_EGG_YOLK_SOLIDS, STD_SATURATED_FAT_IN_EGG_FAT, STD_WHITE_FAT_IN_WHOLE_EGG_FAT,
+        STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN, STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS, STD_YOLK_FAT_IN_WHOLE_EGG_FAT,
+        STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN, STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS,
     },
     error::Result,
     validate::{Validate, verify_are_positive, verify_is_subset, verify_is_within_100_percent},
@@ -16,11 +18,14 @@ use crate::{
 #[cfg(doc)]
 use crate::composition::CompKey;
 
-/// Indicates which part of the egg an ingredient is, which determines its white/yolk solids split
+/// Indicates which part of the egg an ingredient is, which determines its white/yolk split
 #[derive(PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum EggSource {
     /// Whole egg, with solids split between white and yolk per
-    /// [`STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS`] and [`STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS`].
+    /// [`STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS`] and [`STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS`],
+    /// protein per [`STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN`] and
+    /// [`STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN`], and fat per
+    /// [`STD_WHITE_FAT_IN_WHOLE_EGG_FAT`] and [`STD_YOLK_FAT_IN_WHOLE_EGG_FAT`].
     WholeEgg,
     /// Egg white (albumen) only; all solids are egg white solids.
     EggWhite,
@@ -37,7 +42,9 @@ pub enum EggSource {
 /// total solids content is calculated internally from [`water`](Self::water),
 /// [`egg_source`](Self::egg_source), and [`STD_LECITHIN_IN_EGG_YOLK_SOLIDS`]. The remaining portion
 /// of `100 - water - fat - protein` is assumed to be other solids non-fat (snf), accessible via
-/// [`CompKey::EggSNF`].
+/// [`CompKey::EggSNF`]. The solids of each egg part are broken down separately: a whole egg's are
+/// split between white and yolk as [`EggSource::WholeEgg`] details, and whatever each part's fat
+/// and protein leave of its solids is that part's other snf.
 ///
 /// # Examples
 ///
@@ -69,6 +76,7 @@ pub enum EggSource {
 /// assert_eq!(comp.get(CompKey::WhiteProteins), 0.0);
 /// assert_eq!(comp.get(CompKey::EggSNF), 19.0);
 /// assert_eq!(comp.get(CompKey::EggSolids), 49.0);
+/// assert_eq!(comp.get(CompKey::YolkSolids), 49.0);
 /// assert_eq!(comp.get(CompKey::TotalEmulsifiers), 9.31);
 /// # Ok(()) }
 /// ```
@@ -87,7 +95,8 @@ pub struct EggSpec {
     pub protein: f64,
     /// Which part of the egg this is, [`EggSource::WholeEgg`] if unspecified
     ///
-    /// This determines the white/yolk split of the [`protein`](Self::protein).
+    /// This determines the white/yolk split of the total solids, [`fat`](Self::fat), and
+    /// [`protein`](Self::protein).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub egg_source: Option<EggSource>,
 }
@@ -104,12 +113,18 @@ impl ToComposition for EggSpec {
         let egg_source = egg_source.unwrap_or(EggSource::WholeEgg);
         let egg_solids = 100.0 - water;
 
-        let (yolk_solids, _) = match egg_source {
+        let (yolk_solids, white_solids) = match egg_source {
             EggSource::WholeEgg => {
                 (egg_solids * STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS, egg_solids * STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS)
             }
             EggSource::EggYolk => (egg_solids, 0.0),
             EggSource::EggWhite => (0.0, egg_solids),
+        };
+
+        let (yolk_fat, white_fat) = match egg_source {
+            EggSource::WholeEgg => (fat * STD_YOLK_FAT_IN_WHOLE_EGG_FAT, fat * STD_WHITE_FAT_IN_WHOLE_EGG_FAT),
+            EggSource::EggYolk => (fat, 0.0),
+            EggSource::EggWhite => (0.0, fat),
         };
 
         let (yolk_proteins, white_proteins) = match egg_source {
@@ -130,16 +145,22 @@ impl ToComposition for EggSpec {
         // the 2-3% of other solids (snf) that are typically present in egg ingredients. Should
         // there be a sanity check that the other solids are within a reasonable range, e.g. 0-10%?
 
+        let part = |solids: f64, fat: f64, protein: f64| {
+            SimpleSolids::new()
+                .fats(Fats::new().total(fat).saturated(fat * STD_SATURATED_FAT_IN_EGG_FAT))
+                .proteins(SimpleProteins::from_total(protein))
+                .others_from_total(solids)
+        };
+
         let egg_solids = EggSolids::new()
-            .fats(Fats::new().total(fat).saturated(fat * STD_SATURATED_FAT_IN_EGG_FAT))
-            .proteins(EggProteins::new().yolk(yolk_proteins).white(white_proteins))
-            .others_from_total(100.0 - water)?;
+            .white(part(white_solids, white_fat, white_proteins)?)
+            .yolk(part(yolk_solids, yolk_fat, yolk_proteins)?);
 
         let micro = Micro::new().emulsifiers(Emulsifiers::new().lecithin(lecithin));
         let texture = micro.emulsifiers.to_texture(None)?;
 
         Composition::new()
-            .energy(egg_solids.energy()?)
+            .energy(egg_solids.all().energy()?)
             .solids(Solids::new().egg(egg_solids))
             .micro(micro)
             .texture(texture)
@@ -193,10 +214,12 @@ pub(crate) mod tests {
             .energy(334.0)
             .solids(
                 Solids::new().egg(
-                    SolidsBreakdown::new()
-                        .fats(Fats::new().total(30.0).saturated(8.4))
-                        .proteins(EggProteins::new().yolk(16.0))
-                        .others(3.0),
+                    EggSolids::new().yolk(
+                        SolidsBreakdown::new()
+                            .fats(Fats::new().total(30.0).saturated(8.4))
+                            .proteins(SimpleProteins::from_total(16.0))
+                            .others(3.0),
+                    ),
                 ),
             )
             .micro(Micro::new().emulsifiers(Emulsifiers::new().lecithin(9.31)))
@@ -213,8 +236,10 @@ pub(crate) mod tests {
             (CompKey::EggFat, 30.0),
             (CompKey::EggSNF, 19.0),
             (CompKey::EggProteins, 16.0),
-            (CompKey::WhiteProteins, 0.0),
+            (CompKey::YolkSolids, 49.0),
             (CompKey::YolkProteins, 16.0),
+            (CompKey::WhiteSolids, 0.0),
+            (CompKey::WhiteProteins, 0.0),
             (CompKey::TotalSolids, 49.0),
             (CompKey::TotalFats, 30.0),
             (CompKey::TotalSNF, 19.0),
@@ -250,6 +275,45 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn to_composition_egg_spec_whole_egg_splits_solids() {
+        let comp = EggSpec {
+            water: 75.0,
+            fat: 10.0,
+            protein: 10.0,
+            egg_source: Some(EggSource::WholeEgg),
+        }
+        .to_composition()
+        .unwrap();
+
+        // Whole-egg solids split ~34% white / ~66% yolk
+        assert_eq_6dp!(comp.get(CompKey::WhiteSolids), 8.552_625);
+        assert_eq_6dp!(comp.get(CompKey::YolkSolids), 16.447_375);
+        assert_eq_flt!(comp.get(CompKey::WhiteSolids) + comp.get(CompKey::YolkSolids), 25.0);
+        assert_eq_flt!(comp.get(CompKey::EggSolids), 25.0);
+    }
+
+    #[test]
+    fn to_composition_egg_spec_whole_egg_splits_fat_and_other_snf() {
+        let comp = EggSpec {
+            water: 75.0,
+            fat: 10.0,
+            protein: 10.0,
+            egg_source: Some(EggSource::WholeEgg),
+        }
+        .to_composition()
+        .unwrap();
+
+        // All fat is the yolk's; each part's other snf is its solids less its fat and protein
+        let EggSolids { white, yolk } = comp.solids.egg;
+        assert_eq_flt!(white.fats.total, 0.0);
+        assert_eq_flt!(yolk.fats.total, 10.0);
+        assert_eq_6dp!(white.others, 2.944_785);
+        assert_eq_6dp!(yolk.others, 2.055_215);
+        assert_eq_flt!(comp.get(CompKey::EggFat), 10.0);
+        assert_eq_flt!(comp.get(CompKey::EggSNF), 15.0);
+    }
+
+    #[test]
     fn to_composition_egg_spec_egg_white_is_all_white() {
         let comp = EggSpec {
             water: 88.0,
@@ -263,6 +327,8 @@ pub(crate) mod tests {
         assert_eq_flt!(comp.get(CompKey::WhiteProteins), 10.0);
         assert_eq_flt!(comp.get(CompKey::YolkProteins), 0.0);
         assert_eq_flt!(comp.get(CompKey::EggProteins), 10.0);
+        assert_eq_flt!(comp.get(CompKey::WhiteSolids), 12.0);
+        assert_eq_flt!(comp.get(CompKey::YolkSolids), 0.0);
     }
 
     #[test]
@@ -295,6 +361,19 @@ pub(crate) mod tests {
         }
         .to_composition();
         assert!(matches!(result, Err(Error::CompositionNotWithin100Percent(_))));
+    }
+
+    #[test]
+    fn to_composition_err_when_whole_egg_yolk_cannot_hold_its_fat() {
+        // The yolk's ~66% of 25g solids, ~16.4g, can't hold all 20g of fat
+        let result = EggSpec {
+            water: 75.0,
+            fat: 20.0,
+            protein: 5.0,
+            egg_source: Some(EggSource::WholeEgg),
+        }
+        .to_composition();
+        assert!(matches!(result, Err(Error::InvalidComposition(_))));
     }
 
     #[test]

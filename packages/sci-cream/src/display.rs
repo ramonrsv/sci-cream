@@ -75,6 +75,8 @@ impl KeyAsStrings for CompKey {
             Self::EggProteins => "Egg Proteins",
             Self::WhiteProteins => "White Proteins",
             Self::YolkProteins => "Yolk Proteins",
+            Self::WhiteSolids => "White Solids",
+            Self::YolkSolids => "Yolk Solids",
 
             Self::OtherFats => "Other Fats",
             Self::OtherSNFS => "Other SNFS",

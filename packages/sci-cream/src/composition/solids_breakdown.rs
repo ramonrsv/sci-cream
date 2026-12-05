@@ -16,7 +16,7 @@ use crate::{
 
 #[cfg(doc)]
 use crate::{
-    composition::{EggProteins, MilkProteins, Solids},
+    composition::{EggSolids, MilkProteins, Solids},
     constants::tolerances::COMPOSITION_EPSILON,
     error::Error,
 };
@@ -38,8 +38,9 @@ use crate::{
 /// 2% milk:water mix would have `milk.fats == 1`, in spite of the milk ingredient being 2% fat.
 ///
 /// The breakdown is generic over its [`proteins`](field@Self::proteins) type `P`, fixed per source
-/// by [`Solids`]: milk uses [`MilkProteins`], egg uses [`EggProteins`], and cocoa/nut/other use
-/// [`SimpleProteins`]. See [`ProteinComponents`] for why each source has its own protein type.
+/// by [`Solids`]: milk uses [`MilkProteins`], and egg, cocoa, nut, and other use
+/// [`SimpleProteins`], egg once per egg part ([`EggSolids`]). See [`ProteinComponents`] for why
+/// each source has its own protein type.
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct SolidsBreakdown<P: ProteinComponents> {

@@ -644,7 +644,7 @@ mod tests {
 
     use super::*;
     use crate::{
-        composition::{Carbohydrates, CompKey, Composition, Fats, PAC, Solids, SolidsBreakdown, Sugars},
+        composition::{Carbohydrates, CompKey, Composition, EggSolids, Fats, PAC, Solids, SolidsBreakdown, Sugars},
         constants::{
             composition::dairy::{milk::STD_LACTOSE_IN_MSNF, whey::STD_LACTOSE_IN_WS},
             fpd::{CORVITTO_PAC_TO_SERVING_TEMP_TABLE, FPD_CONST_FOR_MSNF_WS_SALTS},
@@ -1370,7 +1370,7 @@ mod tests {
             .others_from_total(14.1)
             .unwrap();
 
-        let egg_solids = SolidsBreakdown::new().fats(Fats::new().total(0.6)).others(0.5);
+        let egg_solids = EggSolids::new().yolk(SolidsBreakdown::new().fats(Fats::new().total(0.6)).others(0.5));
 
         let cocoa_solids = SolidsBreakdown::new().fats(Fats::new().total(1.3)).others(4.7);
 
@@ -1400,7 +1400,7 @@ mod tests {
             .others_from_total(14.1)
             .unwrap();
 
-        let egg_solids = SolidsBreakdown::new().fats(Fats::new().total(0.6)).others(0.5);
+        let egg_solids = EggSolids::new().yolk(SolidsBreakdown::new().fats(Fats::new().total(0.6)).others(0.5));
 
         let cocoa_solids = SolidsBreakdown::new().fats(Fats::new().total(1.3)).others(4.7);
 
@@ -1494,6 +1494,7 @@ mod tests {
             (CompKey::EggSolids, 1.1),
             (CompKey::EggFat, 0.6),
             (CompKey::EggSNF, 0.5),
+            (CompKey::YolkSolids, 1.1),
             (CompKey::TotalSolids, 38.2),
             (CompKey::TotalFats, 8.0),
             (CompKey::TotalSNF, 30.2),
@@ -1530,6 +1531,7 @@ mod tests {
             (CompKey::EggSolids, 1.1),
             (CompKey::EggFat, 0.6),
             (CompKey::EggSNF, 0.5),
+            (CompKey::YolkSolids, 1.1),
             (CompKey::TotalSolids, 43.2),
             (CompKey::TotalFats, 8.0),
             (CompKey::TotalSNF, 35.2),

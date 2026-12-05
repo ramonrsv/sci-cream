@@ -12,7 +12,8 @@
 //!   [`CompKey::children`] / [`CompKey::parents`] / [`CompKey::is_rollup`] read its edges.
 //! - The display forest (over [`PropKey`], via [`display_hierarchy`]) is what the UI groups by. It
 //!   reuses the structural subtrees and adds visual-only groupings (ratios, an FPD group, `Energy`,
-//!   `TotalSNFS` beside `TotalSNF`), so it is **not** a supertree of the structural forest.
+//!   `TotalSNFS` beside `TotalSNF`, egg solids by part), so it is **not** a supertree of the
+//!   structural forest.
 //!
 //! Each forest is built once behind a [`LazyLock`], sharing subtree builders so a part list (the
 //! seven sugars, the eleven stabilizers, …) is written exactly once.
@@ -304,7 +305,8 @@ mod forests {
             milk_solids().into(),
             cocoa_solids().into(),
             nut_solids().into(),
-            egg_solids().into(),
+            // Egg solids by part too, a split the structural forest can't hold beside fat and SNF
+            suffix_extras(egg_solids(), vec![N::lf(WhiteSolids), N::lf(YolkSolids)]),
             // Macronutrient axis, with visual-only groupings for ratios and FPDs
             prefix_extras(vec![N::lf(Comp(POD))], total_sweeteners()),
             total_solids().into(),
@@ -516,6 +518,7 @@ mod tests {
         ingredient::Category,
         properties::PropKey::{self, *},
         recipe::Recipe,
+        validate::verify_are_equal,
     };
 
     // Compositions of all embedded ingredients
@@ -629,6 +632,15 @@ mod tests {
             assert_lt!(milk.get(MilkSNFS), milk.get(MSNF));
             assert_lt!(milk.get(MilkProteins), milk.get(MilkSNFS));
             assert_lt!(milk.get(MilkMinerals), milk.get(MilkSNFS));
+        }
+    }
+
+    /// Egg solids also split by part, which only the display forest shows, since a structural
+    /// roll-up has one set of parts. Every embedded egg is an `EggSpec`, which splits them exactly.
+    #[test]
+    fn egg_solids_split_exactly_by_part() {
+        for comp in &*ALL_COMPS {
+            verify_are_equal(comp.get(EggSolids), comp.get(WhiteSolids) + comp.get(YolkSolids)).unwrap();
         }
     }
 

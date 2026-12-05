@@ -7,7 +7,7 @@ use struct_iterable::Iterable;
 
 use crate::{
     composition::{
-        EggProteins, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown, field_update::field_update_methods,
+        EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown, field_update::field_update_methods,
     },
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
@@ -19,13 +19,6 @@ use crate::{
 /// [`CompKey::MilkSolids`](crate::composition::CompKey::MilkSolids) under a `use CompKey::*` plus
 /// `use composition::*` dual glob; qualify the key (`CompKey::MilkSolids`) to disambiguate.
 pub type MilkSolids = SolidsBreakdown<MilkProteins>;
-
-/// An egg [`SolidsBreakdown`], carrying the white/yolk protein split ([`EggProteins`]).
-///
-/// A concise alias for [`SolidsBreakdown<EggProteins>`], e.g. `EggSolids::new()`. Note it shadows
-/// [`CompKey::EggSolids`](crate::composition::CompKey::EggSolids) under a `use CompKey::*` plus
-/// `use composition::*` dual glob; qualify the key (`CompKey::EggSolids`) to disambiguate.
-pub type EggSolids = SolidsBreakdown<EggProteins>;
 
 /// A [`SolidsBreakdown`] for a source with no finer protein breakdown ([`SimpleProteins`]).
 ///
@@ -42,6 +35,8 @@ pub type SimpleSolids = SolidsBreakdown<SimpleProteins>;
 /// cocoa solids, which have vastly different properties and contributions to key ice cream
 /// properties like freezing point, ice crystal formation control, texture, etc.
 ///
+/// The egg solids hold one per egg part, white and yolk, in [`EggSolids`].
+///
 /// Note that the values here are expressed as grams per 100g of _total_ ingredient/mix, not as a
 /// percentage of total solids, e.g. a 10g:90g sucrose:water mix would have `solids.total() == 10`
 /// and `solids.other.sweeteners.sucrose == 10`, in spite of sucrose being 100% of the solids.
@@ -50,7 +45,7 @@ pub type SimpleSolids = SolidsBreakdown<SimpleProteins>;
 pub struct Solids {
     /// Breakdown of solid components from milk, cream, and other dairy ingredients
     pub milk: MilkSolids,
-    /// Breakdown of solid components from eggs and egg products
+    /// Breakdown of solid components from eggs and egg products, by egg part (yolk and white)
     pub egg: EggSolids,
     /// Breakdown of solid components from cocoa and chocolate ingredients
     pub cocoa: SimpleSolids,
@@ -66,7 +61,7 @@ impl Solids {
     pub const fn empty() -> Self {
         Self {
             milk: SolidsBreakdown::empty(),
-            egg: SolidsBreakdown::empty(),
+            egg: EggSolids::empty(),
             cocoa: SolidsBreakdown::empty(),
             nut: SolidsBreakdown::empty(),
             other: SolidsBreakdown::empty(),
@@ -107,7 +102,7 @@ impl Solids {
     pub fn all(&self) -> SolidsBreakdown<SimpleProteins> {
         self.milk
             .to_simple()
-            .add(&self.egg.to_simple())
+            .add(&self.egg.all())
             .add(&self.cocoa.to_simple())
             .add(&self.nut.to_simple())
             .add(&self.other.to_simple())
@@ -180,9 +175,13 @@ mod tests {
     use super::*;
     use crate::{composition::*, error::Error};
 
+    fn egg_yolk_protein(protein: f64) -> EggSolids {
+        EggSolids::new().yolk(SolidsBreakdown::new().proteins(SimpleProteins::from_total(protein)))
+    }
+
     const FIELD_MODIFIERS: [fn(&mut Solids, f64); 5] = [
         |s, v| s.milk.fats.total += v,
-        |s, v| s.egg.proteins.yolk += v,
+        |s, v| s.egg.yolk.fats.total += v,
         |s, v| s.cocoa.carbohydrates.sugars.sucrose += v,
         |s, v| s.nut.others += v,
         |s, v| s.other.artificial_sweeteners.aspartame += v,
@@ -205,7 +204,7 @@ mod tests {
         assert_eq!(s, Solids::default());
 
         assert_eq!(s.milk, SolidsBreakdown::empty());
-        assert_eq!(s.egg, SolidsBreakdown::empty());
+        assert_eq!(s.egg, EggSolids::empty());
         assert_eq!(s.cocoa, SolidsBreakdown::empty());
         assert_eq!(s.nut, SolidsBreakdown::empty());
         assert_eq!(s.other, SolidsBreakdown::empty());
@@ -216,7 +215,7 @@ mod tests {
     #[test]
     fn solids_field_update_methods() {
         let milk = SolidsBreakdown::new().fats(Fats::new().total(5.0));
-        let egg = SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0));
+        let egg = egg_yolk_protein(4.0);
         let cocoa = SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0)));
         let nut = SolidsBreakdown::new().others(2.0);
         let other = SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0));
@@ -234,7 +233,7 @@ mod tests {
     fn solids_total() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
@@ -246,7 +245,7 @@ mod tests {
     fn solids_all() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
@@ -264,7 +263,7 @@ mod tests {
     fn solids_total_equals_all_total() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
@@ -276,7 +275,7 @@ mod tests {
     fn solids_scale() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
@@ -284,7 +283,7 @@ mod tests {
 
         let scaled = s.scale(0.5);
         assert_eq!(scaled.milk.fats.total, 2.5);
-        assert_eq!(scaled.egg.proteins.total(), 2.0);
+        assert_eq!(scaled.egg.all().proteins.total(), 2.0);
         assert_eq!(scaled.cocoa.carbohydrates.sugars.sucrose, 1.5);
         assert_eq!(scaled.nut.others, 1.0);
         assert_eq!(scaled.other.artificial_sweeteners.aspartame, 0.5);
@@ -295,13 +294,13 @@ mod tests {
     fn solids_add() {
         let a = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
         let b = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(2.5)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(2.0)))
+            .egg(egg_yolk_protein(2.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(1.5))))
             .nut(SolidsBreakdown::new().others(1.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(0.5)));
@@ -310,7 +309,7 @@ mod tests {
 
         let sum = a.add(&b);
         assert_eq!(sum.milk.fats.total, 7.5);
-        assert_eq!(sum.egg.proteins.total(), 6.0);
+        assert_eq!(sum.egg.all().proteins.total(), 6.0);
         assert_eq!(sum.cocoa.carbohydrates.sugars.sucrose, 4.5);
         assert_eq!(sum.nut.others, 3.0);
         assert_eq!(sum.other.artificial_sweeteners.aspartame, 1.5);
@@ -322,7 +321,7 @@ mod tests {
     fn solids_abs_diff_eq() {
         let a = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(5.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(4.0)))
+            .egg(egg_yolk_protein(4.0))
             .cocoa(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().sugars(Sugars::new().sucrose(3.0))))
             .nut(SolidsBreakdown::new().others(2.0))
             .other(SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(1.0)));
@@ -331,7 +330,7 @@ mod tests {
 
         for v in [a, b, c] {
             assert_ne!(v.milk.fats.total, 0.0);
-            assert_ne!(v.egg.proteins.total(), 0.0);
+            assert_ne!(v.egg.all().proteins.total(), 0.0);
             assert_ne!(v.cocoa.carbohydrates.sugars.sucrose, 0.0);
             assert_ne!(v.nut.others, 0.0);
             assert_ne!(v.other.artificial_sweeteners.aspartame, 0.0);
@@ -360,7 +359,7 @@ mod tests {
     fn validate_ok_for_valid_values() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(10.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(5.0)));
+            .egg(egg_yolk_protein(5.0));
         assert!(s.validate().is_ok());
     }
 
@@ -377,14 +376,14 @@ mod tests {
     fn validate_err_when_total_exceeds_100() {
         let s = Solids::new()
             .milk(SolidsBreakdown::new().fats(Fats::new().total(60.0)))
-            .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(41.0)));
+            .egg(egg_yolk_protein(41.0));
         assert!(matches!(s.validate(), Err(Error::CompositionNotWithin100Percent(_))));
     }
 
     #[test]
     fn validate_err_on_invalid_nested_breakdown() {
         let milk = SolidsBreakdown::new().fats(Fats::new().total(10.0).saturated(11.0));
-        let egg = SolidsBreakdown::new().carbohydrates(Carbohydrates::new().others(-1.0));
+        let egg = EggSolids::new().yolk(SolidsBreakdown::new().carbohydrates(Carbohydrates::new().others(-1.0)));
         let cocoa = SolidsBreakdown::new().proteins(SimpleProteins::from_total(101.0));
         let nut = SolidsBreakdown::new().artificial_sweeteners(ArtificialSweeteners::new().aspartame(-1.0));
         let other = SolidsBreakdown::new().others(-1.0);
@@ -407,19 +406,14 @@ mod tests {
 
     #[test]
     fn validate_into_returns_self_when_valid() {
-        let s = Solids::new().egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(5.0)));
+        let s = Solids::new().egg(egg_yolk_protein(5.0));
         let result = s.validate_into();
         assert!(result.is_ok());
-        assert_eq!(result.unwrap().egg.proteins.total(), 5.0);
+        assert_eq!(result.unwrap().egg.all().proteins.total(), 5.0);
     }
 
     #[test]
     fn validate_into_returns_err_when_invalid() {
-        assert!(
-            Solids::new()
-                .egg(SolidsBreakdown::new().proteins(EggProteins::new().yolk(-1.0)))
-                .validate_into()
-                .is_err()
-        );
+        assert!(Solids::new().egg(egg_yolk_protein(-1.0)).validate_into().is_err());
     }
 }

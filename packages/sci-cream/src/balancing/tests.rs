@@ -2474,7 +2474,7 @@ fn validate_flags_multi_ratio_infeasibility_from_multiple_sources() {
 
 #[test]
 fn validate_flags_three_key_overshoot_that_no_pair_catches() {
-    use crate::composition::{Fats, Micro, Solids, SolidsBreakdown};
+    use crate::composition::{EggSolids, Fats, Micro, Solids, SolidsBreakdown};
 
     // Anti-correlated synthetic palette over the denominator Salt. Each of OtherFats, NutFat,
     // EggFat peaks (relative to Salt) in a different ingredient, so x/D = [0.4, 1.2] and every
@@ -2487,7 +2487,7 @@ fn validate_flags_three_key_overshoot_that_no_pair_catches() {
                 Solids::new()
                     .other(SolidsBreakdown::new().fats(Fats::new().total(x)))
                     .nut(SolidsBreakdown::new().fats(Fats::new().total(y)))
-                    .egg(SolidsBreakdown::new().fats(Fats::new().total(z))),
+                    .egg(EggSolids::new().yolk(SolidsBreakdown::new().fats(Fats::new().total(z)))),
             )
             .micro(Micro::new().salt(d))
     };
