@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796461763698,
+  "lastUpdate": 1796461768304,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -775628,6 +775628,100 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cb32b5d002edd68bb3c15e3b042241c9f5455874"
         },
         "date": 1796449905143,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 806.74,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 974.2,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 752.9,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 920.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 760.54,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 928,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 732.98,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 900.44,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 734.55,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 902.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1076.22,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe",
+          "message": "Wait out the API docs' load in the round-trip bench\n\nA link clicked in the API docs' frame before its page fires `load`\nnavigates the frame itself, cancelling that load. The app then takes\nthe linked page for the one it sent the frame to, and sends the frame\nback to the address bar's page. The round-trip bench clicks that soon\nat times, waits for an address that never comes, and hangs until its\ntimeout on every retry.\n\nThe bench now waits for the frame's page to load before clicking. A\nfixme test holds the page's `load` with an image that never arrives,\nclicks a link, and expects the address bar and frame on its page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T02:03:24-05:00",
+          "tree_id": "5d9fcfda7014922d4065f5193a5cc41ecf6d5bc8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe"
+        },
+        "date": 1796461656725,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
