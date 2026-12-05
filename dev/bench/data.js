@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796359487396,
+  "lastUpdate": 1796449968170,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -847169,6 +847169,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2459.49,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cb32b5d002edd68bb3c15e3b042241c9f5455874",
+          "message": "Split egg solids into white and yolk\n\n`EggSolids` is now a struct holding a `SimpleSolids` breakdown for\neach egg part, `white` and `yolk`, rather than an alias of one\nbreakdown; `all()` sums them. The parts differ markedly, so each\ncarries its own fats, proteins, and other solids. This replaces the\n`EggProteins` struct, whose white and yolk protein the parts now hold.\n\nNew `WhiteSolids` and `YolkSolids` keys read each part's total, which\nsum to `EggSolids`. The display forest groups them under egg solids;\nthe structural forest keeps its one split, into fat and SNF.\n\n`EggSpec` splits a whole egg's solids and protein as before, and its\nfat by the new `STD_FAT_IN_EGG_YOLK` and `STD_FAT_IN_EGG_WHITE`, from\nUSDA's yolk and white entries, giving the yolk all of it. What each\npart's fat and protein leave of its solids is its other SNF. A whole\negg whose yolk can't hold its fat and protein is now an invalid\ncomposition.\n\nThe Corvitto FPD fixtures, whose source doesn't split egg solids, put\nthem all in the yolk.\n\n* Bump `SCI_CREAM_KEYS_VERSION` to accomodate the new `CompKey`s.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T00:28:53-05:00",
+          "tree_id": "8802a083a050c4aec3e1a4fab45c85abf4da0f24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cb32b5d002edd68bb3c15e3b042241c9f5455874"
+        },
+        "date": 1796449890087,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.27,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2060.75,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 632.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 730.91,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2460.33,
             "unit": "KB"
           }
         ]
