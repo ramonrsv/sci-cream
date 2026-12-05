@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796462075433,
+  "lastUpdate": 1796462854733,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -668476,6 +668476,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 512.63,
             "range": "24.25",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe",
+          "message": "Wait out the API docs' load in the round-trip bench\n\nA link clicked in the API docs' frame before its page fires `load`\nnavigates the frame itself, cancelling that load. The app then takes\nthe linked page for the one it sent the frame to, and sends the frame\nback to the address bar's page. The round-trip bench clicks that soon\nat times, waits for an address that never comes, and hangs until its\ntimeout on every retry.\n\nThe bench now waits for the frame's page to load before clicking. A\nfixme test holds the page's `load` with an image that never arrives,\nclicks a link, and expects the address bar and frame on its page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T02:03:24-05:00",
+          "tree_id": "5d9fcfda7014922d4065f5193a5cc41ecf6d5bc8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe"
+        },
+        "date": 1796462723294,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 54.88,
+            "range": "2.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 57.63,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 68.13,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2598.75,
+            "range": "53.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 396.13,
+            "range": "10.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 396.13,
+            "range": "4.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 417.88,
+            "range": "6.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 19911,
+            "range": "41.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.73,
+            "range": "1.81",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 51.99,
+            "range": "34.29",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 148.35,
+            "range": "101.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 908.25,
+            "range": "13.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 68.5,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 65.5,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 51.25,
+            "range": "1.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 45.63,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 140.75,
+            "range": "4.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 98,
+            "range": "4.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 63.51,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 47.4,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 715.88,
+            "range": "34.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 773,
+            "range": "29.71",
             "unit": "ms"
           }
         ]
