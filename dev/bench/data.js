@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796461710171,
+  "lastUpdate": 1796461763698,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -717632,6 +717632,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe",
+          "message": "Wait out the API docs' load in the round-trip bench\n\nA link clicked in the API docs' frame before its page fires `load`\nnavigates the frame itself, cancelling that load. The app then takes\nthe linked page for the one it sent the frame to, and sends the frame\nback to the address bar's page. The round-trip bench clicks that soon\nat times, waits for an address that never comes, and hangs until its\ntimeout on every retry.\n\nThe bench now waits for the frame's page to load before clicking. A\nfixme test holds the page's `load` with an image that never arrives,\nclicks a link, and expects the address bar and frame on its page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T02:03:24-05:00",
+          "tree_id": "5d9fcfda7014922d4065f5193a5cc41ecf6d5bc8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe"
+        },
+        "date": 1796461650164,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45376,
+            "range": "±1.40%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 420781,
+            "range": "±3.16%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 30587,
+            "range": "±1.07%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 335219,
+            "range": "±1.07%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
