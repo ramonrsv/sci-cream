@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796449968170,
+  "lastUpdate": 1796449995734,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -774827,6 +774827,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1065.86,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cb32b5d002edd68bb3c15e3b042241c9f5455874",
+          "message": "Split egg solids into white and yolk\n\n`EggSolids` is now a struct holding a `SimpleSolids` breakdown for\neach egg part, `white` and `yolk`, rather than an alias of one\nbreakdown; `all()` sums them. The parts differ markedly, so each\ncarries its own fats, proteins, and other solids. This replaces the\n`EggProteins` struct, whose white and yolk protein the parts now hold.\n\nNew `WhiteSolids` and `YolkSolids` keys read each part's total, which\nsum to `EggSolids`. The display forest groups them under egg solids;\nthe structural forest keeps its one split, into fat and SNF.\n\n`EggSpec` splits a whole egg's solids and protein as before, and its\nfat by the new `STD_FAT_IN_EGG_YOLK` and `STD_FAT_IN_EGG_WHITE`, from\nUSDA's yolk and white entries, giving the yolk all of it. What each\npart's fat and protein leave of its solids is its other SNF. A whole\negg whose yolk can't hold its fat and protein is now an invalid\ncomposition.\n\nThe Corvitto FPD fixtures, whose source doesn't split egg solids, put\nthem all in the yolk.\n\n* Bump `SCI_CREAM_KEYS_VERSION` to accomodate the new `CompKey`s.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T00:28:53-05:00",
+          "tree_id": "8802a083a050c4aec3e1a4fab45c85abf4da0f24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cb32b5d002edd68bb3c15e3b042241c9f5455874"
+        },
+        "date": 1796449905143,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 806.74,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 974.2,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 752.9,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 920.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 760.54,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 928,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 732.98,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 900.44,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 734.55,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 902.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1076.22,
             "unit": "KB"
           },
           {
