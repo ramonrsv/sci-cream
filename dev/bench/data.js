@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796450000216,
+  "lastUpdate": 1796450014285,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -716915,6 +716915,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 455863,
             "range": "±2.95%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cb32b5d002edd68bb3c15e3b042241c9f5455874",
+          "message": "Split egg solids into white and yolk\n\n`EggSolids` is now a struct holding a `SimpleSolids` breakdown for\neach egg part, `white` and `yolk`, rather than an alias of one\nbreakdown; `all()` sums them. The parts differ markedly, so each\ncarries its own fats, proteins, and other solids. This replaces the\n`EggProteins` struct, whose white and yolk protein the parts now hold.\n\nNew `WhiteSolids` and `YolkSolids` keys read each part's total, which\nsum to `EggSolids`. The display forest groups them under egg solids;\nthe structural forest keeps its one split, into fat and SNF.\n\n`EggSpec` splits a whole egg's solids and protein as before, and its\nfat by the new `STD_FAT_IN_EGG_YOLK` and `STD_FAT_IN_EGG_WHITE`, from\nUSDA's yolk and white entries, giving the yolk all of it. What each\npart's fat and protein leave of its solids is its other SNF. A whole\negg whose yolk can't hold its fat and protein is now an invalid\ncomposition.\n\nThe Corvitto FPD fixtures, whose source doesn't split egg solids, put\nthem all in the yolk.\n\n* Bump `SCI_CREAM_KEYS_VERSION` to accomodate the new `CompKey`s.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T00:28:53-05:00",
+          "tree_id": "8802a083a050c4aec3e1a4fab45c85abf4da0f24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cb32b5d002edd68bb3c15e3b042241c9f5455874"
+        },
+        "date": 1796449910605,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 49352,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 453439,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 35653,
+            "range": "±1.04%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 347945,
+            "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "90 samples"
           }
