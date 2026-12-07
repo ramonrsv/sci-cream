@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796662177743,
+  "lastUpdate": 1796662183900,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -719374,6 +719374,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.87%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f67fac5ce2b0d6aa34e94457cee80315ae8ad147",
+          "message": "Cover the API docs' widescreen layout visually\n\nShoot Recipe's page at 1440p in both themes, keeping rustdoc's own\nlayout: its width-capped content kept left with its sidebar, not\ncentered as the app's pages are, since rustdoc's script sizes a\ndragged sidebar from the window's left edge, which centering breaks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T10:16:54-05:00",
+          "tree_id": "e63a12e482904d75dda5354b8092d1c394417446",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f67fac5ce2b0d6aa34e94457cee80315ae8ad147"
+        },
+        "date": 1796662113370,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 99495,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 692499,
+            "range": "±1.72%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 63326,
+            "range": "±2.42%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 420922,
+            "range": "±3.89%",
+            "unit": "ops/sec",
+            "extra": "84 samples"
           }
         ]
       }
