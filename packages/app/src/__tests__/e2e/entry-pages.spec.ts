@@ -1,6 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-import { goToPageAndWaitFor, waitForHydration } from "@/__tests__/e2e/util";
+import {
+  goToPageAndWaitFor,
+  selectIngredientByName,
+  selectRecipeByName,
+  waitForHydration,
+} from "@/__tests__/e2e/util";
 
 /** A built-in recipe, its page, and its page's embed, and its author's page. */
 const RECIPE = "Standard Base";
@@ -8,6 +13,30 @@ const RECIPE_PAGE = "/recipes/underbelly/standard-base";
 const RECIPE_EMBED = "/share/embed/recipes/underbelly/standard-base";
 const AUTHOR_PAGE = "/recipes/underbelly";
 const AUTHOR_HEADING = "Recipes by Underbelly";
+
+/** The search's detail panel heading for `name`, shown while that entry is selected. */
+function detailHeading(page: Page, name: string) {
+  return page.locator(".search-detail-panel").getByRole("heading", { name, exact: true });
+}
+
+/** Open `searchPath`, select the built-in `name` with `select`, and wait for its detail. */
+async function selectInSearch(
+  page: Page,
+  searchPath: string,
+  name: string,
+  select: (page: Page, name: string) => Promise<void>,
+) {
+  await goToPageAndWaitFor(page, searchPath);
+  await waitForHydration(page);
+  await select(page, name);
+  await expect(detailHeading(page, name)).toBeVisible();
+}
+
+/** Open the detail panel's share popup with `button` and read the link it offers. */
+async function readShareLink(page: Page, button: string): Promise<string> {
+  await page.getByTestId(button).click();
+  return page.getByTestId("share-link").inputValue();
+}
 
 test.describe("Pages of built-in recipes", () => {
   test("a recipe's page shows it, with its author and its data file's intro", async ({ page }) => {
@@ -110,6 +139,30 @@ test.describe("Pages of built-in recipes", () => {
     await expect(authorHeading).toBeVisible();
   });
 
+  test("the search opens a built-in recipe's page, and Back returns to it", async ({ page }) => {
+    await selectInSearch(page, "/recipes", RECIPE, selectRecipeByName);
+
+    await page.getByRole("link", { name: "Open recipe page" }).click();
+    await expect(page).toHaveURL(new RegExp(`${RECIPE_PAGE}$`));
+    const viewer = page.getByTestId("share-viewer");
+    await expect(viewer.getByRole("heading", { name: RECIPE })).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/recipes$/);
+    await expect(detailHeading(page, RECIPE)).toBeVisible();
+  });
+
+  test("a built-in recipe's shared link opens its page", async ({ page }) => {
+    await selectInSearch(page, "/recipes", RECIPE, selectRecipeByName);
+
+    const link = await readShareLink(page, "share-recipe-button");
+    expect(new URL(link).pathname).toBe(RECIPE_PAGE);
+    await goToPageAndWaitFor(page, link);
+
+    const viewer = page.getByTestId("share-viewer");
+    await expect(viewer.getByRole("heading", { name: RECIPE })).toBeVisible();
+  });
+
   test("an unknown author gets the site's 404", async ({ page }) => {
     const response = await page.goto("/recipes/nobody");
 
@@ -154,6 +207,32 @@ test.describe("Pages of built-in ingredients", () => {
     await page.getByRole("link", { name: "All ingredients" }).click();
 
     await expect(page).toHaveURL(/\/ingredients$/);
+  });
+
+  test("the search opens a built-in ingredient's page, and Back returns to it", async ({
+    page,
+  }) => {
+    await selectInSearch(page, "/ingredients", INGREDIENT, selectIngredientByName);
+
+    await page.getByRole("link", { name: "Open ingredient page" }).click();
+    await expect(page).toHaveURL(new RegExp(`${INGREDIENT_PAGE}$`));
+    const viewer = page.getByTestId("ingredient-share-viewer");
+    await expect(viewer.getByRole("heading", { name: INGREDIENT })).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/ingredients$/);
+    await expect(detailHeading(page, INGREDIENT)).toBeVisible();
+  });
+
+  test("a built-in ingredient's shared link opens its page", async ({ page }) => {
+    await selectInSearch(page, "/ingredients", INGREDIENT, selectIngredientByName);
+
+    const link = await readShareLink(page, "share-ingredient-button");
+    expect(new URL(link).pathname).toBe(INGREDIENT_PAGE);
+    await goToPageAndWaitFor(page, link);
+
+    const viewer = page.getByTestId("ingredient-share-viewer");
+    await expect(viewer.getByRole("heading", { name: INGREDIENT })).toBeVisible();
   });
 
   test("an unknown ingredient gets the site's 404", async ({ page }) => {

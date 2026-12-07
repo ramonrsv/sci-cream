@@ -11,7 +11,7 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
 
     const dialog = page.getByTestId("share-dialog");
     await expect(dialog).toBeVisible();
-    await expect(page.getByTestId("share-link")).toHaveValue(/\/ingredients\?name=Sucrose$/);
+    await expect(page.getByTestId("share-link")).toHaveValue(/\/ingredients\/sucrose$/);
 
     // The link carries the origin, which varies by run; mask it so the snapshot pins the dialog's
     // chrome and layout rather than its URL.

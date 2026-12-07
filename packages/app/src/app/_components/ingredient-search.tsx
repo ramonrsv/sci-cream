@@ -10,7 +10,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { EntitySearch, EntitySource, Tagged } from "@/app/_components/entity-search";
-import { DetailPanelHeader } from "@/app/_components/detail-panel";
+import { DetailPanelHeader, OpenPageAction } from "@/app/_components/detail-panel";
 import { ShareIngredientAction } from "@/app/_elements/ingredient-share-dialog";
 import {
   IngredientDetailBody,
@@ -19,6 +19,7 @@ import {
   ingredientComments,
 } from "@/app/_elements/ingredient-detail-body";
 import { parseBuiltInIngredientLink } from "@/lib/built-in-link";
+import { builtInIngredientPath } from "@/lib/entry-pages";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { Markdown } from "@/app/_elements/markdown";
@@ -49,7 +50,13 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
         meta={<IngredientMetaTags entry={entry} />}
       >
         {entry._source === EntitySource.Embedded && (
-          <ShareIngredientAction name={specEntryName(entry)} />
+          <>
+            <OpenPageAction
+              href={builtInIngredientPath(specEntryName(entry))}
+              label="Open ingredient page"
+            />
+            <ShareIngredientAction name={specEntryName(entry)} />
+          </>
         )}
       </DetailPanelHeader>
       <IngredientDetailBody

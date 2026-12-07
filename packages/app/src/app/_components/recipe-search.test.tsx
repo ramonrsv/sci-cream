@@ -68,6 +68,7 @@ const MOCK_EMBEDDED_ENTRIES = vi.hoisted((): RecipeEntryJson[] => [
   },
   {
     name: "Chocolate Mix",
+    author: "Carol",
     recipe: [
       ["Whole Milk", 400],
       ["Cocoa Powder, 22/24% Fat", 50],
@@ -300,11 +301,45 @@ describe("RecipeSearch", () => {
       expect(within(detailPanel).getByText("Alice")).toBeInTheDocument();
     });
 
-    it("does not show an author in the detail panel when the selected entry has none", () => {
-      const { container } = render(<RecipeSearch />);
-      fireEvent.click(screen.getByRole("button", { name: /Chocolate Mix/ }));
+    it("does not show an author in the detail panel for a saved entry, which has none", () => {
+      const savedEntry: SavedRecipeJson = {
+        id: 42,
+        name: "Strawberry Gelato",
+        versions: [{ version: 1, recipe: [["Whole Milk", 300]], createdAt: "" }],
+      };
+      const { container } = render(<RecipeSearch savedRecipes={[savedEntry]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
-      expect(within(detailPanel).queryByText("Alice")).not.toBeInTheDocument();
+      // The source tag is all its header's meta row holds
+      expect(within(detailPanel).getByText("saved").parentElement).toHaveTextContent(/^saved$/);
+    });
+
+    it("links a built-in to its page, and its author to theirs", () => {
+      const { container } = render(<RecipeSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+      expect(within(detailPanel).getByRole("link", { name: "Open recipe page" })).toHaveAttribute(
+        "href",
+        "/recipes/alice/standard-base",
+      );
+      expect(within(detailPanel).getByRole("link", { name: "Alice" })).toHaveAttribute(
+        "href",
+        "/recipes/alice",
+      );
+    });
+
+    it("links a saved entry to no page", () => {
+      const savedEntry: SavedRecipeJson = {
+        id: 42,
+        name: "Strawberry Gelato",
+        versions: [{ version: 1, recipe: [["Whole Milk", 300]], createdAt: "" }],
+      };
+      const { container } = render(<RecipeSearch savedRecipes={[savedEntry]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+      expect(
+        within(detailPanel).queryByRole("link", { name: "Open recipe page" }),
+      ).not.toBeInTheDocument();
     });
 
     it("shows the version's comments when the selected entry has them (embedded)", () => {
@@ -434,12 +469,6 @@ describe("RecipeSearch", () => {
       expect(localStorage.getItem(RATING_KEY)).toBe(JSON.stringify(RatingFilter.Great));
     });
 
-    it("opens on a linked built-in without an author", () => {
-      searchParams.current = new URLSearchParams({ name: "Chocolate Mix" });
-      render(<RecipeSearch />);
-      expect(screen.getByRole("heading", { name: "Chocolate Mix" })).toBeInTheDocument();
-    });
-
     it("tells of a link naming no built-in recipe", () => {
       searchParams.current = new URLSearchParams({ name: "Standard Base", author: "Bob" });
       render(<RecipeSearch />);
@@ -454,7 +483,7 @@ describe("RecipeSearch", () => {
       fireEvent.click(screen.getByTestId("share-recipe-button"));
 
       const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
-      expect(link.value).toBe(`${window.location.origin}/recipes?name=Standard+Base&author=Alice`);
+      expect(link.value).toBe(`${window.location.origin}/recipes/alice/standard-base`);
     });
 
     it("shares a saved recipe self-contained, with no links by name", async () => {

@@ -1,12 +1,17 @@
 /**
- * Links to built-in recipes and ingredients by name, which open `/recipes` or `/ingredients` with
- * the entry selected, or a recipe in the share viewer's embed. Changing their format breaks links
- * already shared, as does renaming an entry.
+ * Links to built-in recipes and ingredients: the URLs of their pages and of a recipe's embed, and
+ * the readers of links by name, which open `/recipes` or `/ingredients` with the entry selected,
+ * or a recipe in the share viewer's embed. Changing their format breaks links already shared, as
+ * does renaming an entry.
  */
 
 import { recipeEntryId } from "@workspace/sci-cream";
 
-import { SHARE_EMBED_PATH } from "@/lib/recipe/share";
+import {
+  builtInIngredientPath,
+  builtInRecipeEmbedPath,
+  builtInRecipePath,
+} from "@/lib/entry-pages";
 
 /** A built-in recipe, as its link names it. */
 export interface BuiltInRecipeRef {
@@ -22,30 +27,19 @@ export interface BuiltInLink {
   notFoundText: string;
 }
 
-/** The page that lists the built-in recipes. */
-const RECIPES_PATH = "/recipes";
-
-/** The page that lists the built-in ingredients. */
-const INGREDIENTS_PATH = "/ingredients";
-
-/** A recipe's link params: `name`, and `author` unless it has none. */
-function recipeParams({ name, author }: BuiltInRecipeRef): URLSearchParams {
-  return new URLSearchParams({ name, ...(author !== undefined && { author }) });
-}
-
-/** The link that opens `/recipes` with `recipe` selected. */
+/** The URL of `recipe`'s page. */
 export function builtInRecipeUrl(recipe: BuiltInRecipeRef, origin: string): string {
-  return `${origin}${RECIPES_PATH}?${recipeParams(recipe).toString()}`;
+  return `${origin}${builtInRecipePath(recipe)}`;
 }
 
-/** The share viewer's embed URL for `recipe`, which it looks up by name. */
+/** The URL of `recipe`'s embed. */
 export function builtInRecipeEmbedUrl(recipe: BuiltInRecipeRef, origin: string): string {
-  return `${origin}${SHARE_EMBED_PATH}?${recipeParams(recipe).toString()}`;
+  return `${origin}${builtInRecipeEmbedPath(recipe)}`;
 }
 
-/** The link that opens `/ingredients` with the ingredient `name` selected. */
+/** The URL of the page of the built-in ingredient `name`. */
 export function builtInIngredientUrl(name: string, origin: string): string {
-  return `${origin}${INGREDIENTS_PATH}?${new URLSearchParams({ name }).toString()}`;
+  return `${origin}${builtInIngredientPath(name)}`;
 }
 
 /** The built-in recipe `params` name, if they name one. */

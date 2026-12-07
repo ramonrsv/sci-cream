@@ -99,9 +99,9 @@ describe("ShareRecipeAction", () => {
         "aria-pressed",
         "true",
       );
-      expect(link.value).toBe(`${origin}/recipes?name=Vanilla&author=Dana+Cree`);
+      expect(link.value).toBe(`${origin}/recipes/dana-cree/vanilla`);
       expect(embed.value).toBe(
-        `<iframe src="${origin}/share/embed?name=Vanilla&amp;author=Dana+Cree" width="600"` +
+        `<iframe src="${origin}/share/embed/recipes/dana-cree/vanilla" width="600"` +
           ' height="675"></iframe>',
       );
     });

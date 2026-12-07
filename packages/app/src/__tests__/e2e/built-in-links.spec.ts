@@ -3,7 +3,6 @@ import { test, expect, type Page } from "@playwright/test";
 import {
   goToPageAndWaitFor,
   navigateViaSidebar,
-  selectIngredientByName,
   selectRecipeByName,
   showSidebarItems,
   waitForHydration,
@@ -26,12 +25,6 @@ function detailHeading(page: Page, name: string) {
 async function openLink(page: Page, url: string) {
   await goToPageAndWaitFor(page, url);
   await waitForHydration(page);
-}
-
-/** Open the detail panel's share popup with `button` and read the link it offers. */
-async function readShareLink(page: Page, button: string): Promise<string> {
-  await page.getByTestId(button).click();
-  return page.getByTestId("share-link").inputValue();
 }
 
 test.describe("Links to built-in entries", () => {
@@ -89,26 +82,6 @@ test.describe("Links to built-in entries", () => {
 
     await expect(detailHeading(page, "35% Cream")).toBeVisible();
     await expect(page).toHaveURL(/\/ingredients$/);
-  });
-
-  test("a built-in recipe's shared link opens it", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/recipes");
-    await waitForHydration(page);
-    await selectRecipeByName(page, RECIPE);
-
-    await openLink(page, await readShareLink(page, "share-recipe-button"));
-
-    await expect(detailHeading(page, RECIPE)).toBeVisible();
-  });
-
-  test("a built-in ingredient's shared link opens it", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/ingredients");
-    await waitForHydration(page);
-    await selectIngredientByName(page, "35% Cream");
-
-    await openLink(page, await readShareLink(page, "share-ingredient-button"));
-
-    await expect(detailHeading(page, "35% Cream")).toBeVisible();
   });
 
   test("/share/embed shows a built-in recipe by name, linking to its page", async ({ page }) => {

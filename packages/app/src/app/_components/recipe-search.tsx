@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo } from "react";
+import Link from "next/link";
 import { Star } from "lucide-react";
 import {
   allRecipeEntries,
@@ -14,6 +15,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { parseBuiltInRecipeLink } from "@/lib/built-in-link";
+import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
 import { makeRecipeId, type Recipe } from "@/lib/recipe/recipe";
 import { displayVersionName, formatVersionOption, validateVersionName } from "@/lib/recipe/version";
 import { useResetOnChange } from "@/lib/hooks/use-reset-on-change";
@@ -48,6 +50,7 @@ import {
   EditableComments,
   EditVersionDetailsAction,
   LoadAction,
+  OpenPageAction,
 } from "@/app/_components/detail-panel";
 import type {
   RecipeVersionMeta,
@@ -238,6 +241,7 @@ function RecipeDetailPanel({
   const wasmResources = useSeededWasmResources()[STATE_VAL];
 
   const isSaved = entry._source === EntitySource.Saved;
+  const builtIn = isSaved ? undefined : { name: entry.name, author: entry.author };
   const hasMultipleVersions = entry.versions.length > 1;
   const latestIdx = entry.versions.length - 1;
 
@@ -301,7 +305,11 @@ function RecipeDetailPanel({
         source={entry._source}
         meta={
           <>
-            {entry.author && <span className="text-secondary text-sm">{entry.author}</span>}
+            {builtIn && (
+              <Link href={builtInAuthorPath(builtIn)} className="quiet-link">
+                {builtIn.author}
+              </Link>
+            )}
             {hasMultipleVersions && (
               <span className="meta-tag">{entry.versions.length} versions</span>
             )}
@@ -315,10 +323,11 @@ function RecipeDetailPanel({
             label="recipe"
           />
         )}
+        {builtIn && <OpenPageAction href={builtInRecipePath(builtIn)} label="Open recipe page" />}
         {selectedVersion && (
           <ShareRecipeAction
             name={entry.name}
-            builtIn={isSaved ? undefined : { name: entry.name, author: entry.author }}
+            builtIn={builtIn}
             rows={selectedVersion.recipe}
             evaporation={selectedVersion.evaporation}
             comments={selectedVersion.comments}

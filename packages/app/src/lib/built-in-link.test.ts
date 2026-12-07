@@ -10,9 +10,9 @@ import {
 
 const ORIGIN = "https://x.test";
 
-/** A link's params, as the page it opens reads them. */
-function paramsOf(url: string): URLSearchParams {
-  return new URL(url).searchParams;
+/** The params of a link by name to `path`, naming `params`, as the page it opens reads them. */
+function paramsOf(path: string, params: Record<string, string>): URLSearchParams {
+  return new URL(`${ORIGIN}${path}?${new URLSearchParams(params).toString()}`).searchParams;
 }
 
 /** Names with every character built-in names use that a URL gives a meaning of its own. */
@@ -24,35 +24,29 @@ const AWKWARD_NAMES = [
 ];
 
 describe("recipe links", () => {
-  it("opens /recipes, naming the recipe and its author", () => {
+  it("goes to the recipe's page", () => {
     expect(builtInRecipeUrl({ name: "Vanilla Ice Cream", author: "Dana Cree" }, ORIGIN)).toBe(
-      "https://x.test/recipes?name=Vanilla+Ice+Cream&author=Dana+Cree",
+      "https://x.test/recipes/dana-cree/vanilla-ice-cream",
     );
   });
 
-  it("names no author for a recipe without one", () => {
-    expect(builtInRecipeUrl({ name: "My Base" }, ORIGIN)).toBe(
-      "https://x.test/recipes?name=My+Base",
-    );
+  it("refuses a recipe without an author, as its page's path needs one", () => {
+    expect(() => builtInRecipeUrl({ name: "My Base" }, ORIGIN)).toThrow(/has no author/);
   });
 
-  it("embeds through the share viewer's embed, by the same params", () => {
+  it("embeds the recipe's page's embed", () => {
     expect(builtInRecipeEmbedUrl({ name: "Vanilla Ice Cream", author: "Dana Cree" }, ORIGIN)).toBe(
-      "https://x.test/share/embed?name=Vanilla+Ice+Cream&author=Dana+Cree",
+      "https://x.test/share/embed/recipes/dana-cree/vanilla-ice-cream",
     );
   });
 
   it.each(AWKWARD_NAMES)("parses %j back to the recipe's entry id", (name) => {
-    const link = parseBuiltInRecipeLink(
-      paramsOf(builtInRecipeUrl({ name, author: "A & B" }, ORIGIN)),
-    );
+    const link = parseBuiltInRecipeLink(paramsOf("/recipes", { name, author: "A & B" }));
     expect(link?.id).toBe(`A & B: ${name}`);
   });
 
   it("parses a recipe without an author to its name", () => {
-    expect(
-      parseBuiltInRecipeLink(paramsOf(builtInRecipeUrl({ name: "My Base" }, ORIGIN)))?.id,
-    ).toBe("My Base");
+    expect(parseBuiltInRecipeLink(paramsOf("/recipes", { name: "My Base" }))?.id).toBe("My Base");
   });
 
   it("names the recipe and its author in its notice for no such recipe", () => {
@@ -75,14 +69,12 @@ describe("recipe links", () => {
 });
 
 describe("ingredient links", () => {
-  it("opens /ingredients, naming the ingredient", () => {
-    expect(builtInIngredientUrl("35% Cream", ORIGIN)).toBe(
-      "https://x.test/ingredients?name=35%25+Cream",
-    );
+  it("goes to the ingredient's page", () => {
+    expect(builtInIngredientUrl("35% Cream", ORIGIN)).toBe("https://x.test/ingredients/35-cream");
   });
 
   it.each(AWKWARD_NAMES)("parses %j back to the ingredient's name", (name) => {
-    expect(parseBuiltInIngredientLink(paramsOf(builtInIngredientUrl(name, ORIGIN)))?.id).toBe(name);
+    expect(parseBuiltInIngredientLink(paramsOf("/ingredients", { name }))?.id).toBe(name);
   });
 
   it("names the ingredient in its notice for no such ingredient", () => {

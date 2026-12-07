@@ -154,7 +154,9 @@ test.describe("Visual Regression: Share Dialog", () => {
       "aria-pressed",
       "true",
     );
-    await expect(page.getByTestId("share-link")).toHaveValue(/\/recipes\?name=Standard\+Base/);
+    await expect(page.getByTestId("share-link")).toHaveValue(
+      /\/recipes\/underbelly\/standard-base$/,
+    );
 
     await expect(dialog).toHaveScreenshot("share-dialog-built-in.png", {
       mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],

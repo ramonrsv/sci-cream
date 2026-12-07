@@ -1,7 +1,8 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { Pencil, Trash } from "lucide-react";
+import Link from "next/link";
+import { Maximize2, Pencil, Trash } from "lucide-react";
 
 import { EntitySource } from "@/app/_components/entity-search";
 import { MarkdownField } from "@/app/_elements/markdown";
@@ -42,6 +43,20 @@ export function DetailPanelHeader({
       </div>
       {children && <div className="flex shrink-0 items-center gap-1">{children}</div>}
     </div>
+  );
+}
+
+/** Expand-icon link from an entry's detail panel to its page of its own, labelled `label`. */
+export function OpenPageAction({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      title={label}
+      aria-label={label}
+      className="action-button px-2 py-0.5 text-sm"
+    >
+      <Maximize2 size={DETAIL_PANEL_ACTION_ICON_SIZE} />
+    </Link>
   );
 }
 

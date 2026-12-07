@@ -497,7 +497,7 @@ Widget selects (the `.toolbar` row in each `*View`):
 Entity actions (detail-panel headers, editor action rows):
 
 ```text
-New → Save → Star / Rating → Edit → Share → Load → Delete
+New → Save → Star / Rating → Edit → Open page → Share → Load → Delete
 ```
 
 Destructive last is the rule that matters. Delete is always the shared `DeleteAction`

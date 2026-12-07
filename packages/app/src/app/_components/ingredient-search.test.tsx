@@ -8,7 +8,6 @@ import { render, screen, fireEvent, cleanup, within, act } from "@testing-librar
 import type { IngredientSpecJson, SpecEntryJson } from "@workspace/sci-cream";
 import { makeWasmResources, useSeededWasmResources } from "@/lib/resources/wasm";
 import { IngredientSearch, ingredientMatchesQuery } from "./ingredient-search";
-import { parseBuiltInIngredientLink } from "@/lib/built-in-link";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { setKeyFilterSelect } from "@/__tests__/unit/util";
@@ -434,21 +433,34 @@ describe("IngredientSearch", () => {
       expect(screen.getByText('No built-in ingredient named "Fructose".')).toBeInTheDocument();
     });
 
-    it("shares a built-in ingredient by a link naming it", async () => {
+    it("shares a built-in ingredient by a link to its page", async () => {
       render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Sealtest 3.25% Milk/ }));
       fireEvent.click(screen.getByTestId("share-ingredient-button"));
 
       const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
-      const url = new URL(link.value);
-      expect(url.origin + url.pathname).toBe(`${window.location.origin}/ingredients`);
-      expect(parseBuiltInIngredientLink(url.searchParams)?.id).toBe("Sealtest 3.25% Milk");
+      expect(link.value).toBe(`${window.location.origin}/ingredients/sealtest-3-25-milk`);
     });
 
     it("offers no share action for a saved spec", () => {
       render(<IngredientSearch savedSpecs={[savedFructose]} />);
       fireEvent.click(screen.getByRole("button", { name: /Fructose/ }));
       expect(screen.queryByTestId("share-ingredient-button")).not.toBeInTheDocument();
+    });
+
+    it("links a built-in ingredient to its page", () => {
+      render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Sealtest 3.25% Milk/ }));
+      expect(screen.getByRole("link", { name: "Open ingredient page" })).toHaveAttribute(
+        "href",
+        "/ingredients/sealtest-3-25-milk",
+      );
+    });
+
+    it("links a saved spec to no page", () => {
+      render(<IngredientSearch savedSpecs={[savedFructose]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Fructose/ }));
+      expect(screen.queryByRole("link", { name: "Open ingredient page" })).not.toBeInTheDocument();
     });
   });
 
