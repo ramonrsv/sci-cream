@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796682079415,
+  "lastUpdate": 1796682085883,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -724600,6 +724600,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.89%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "241c6f63f548a55658a688810b4aa6b710d9d4eb",
+          "message": "Return the search pages to plain search\n\nBuilt-in entries have pages of their own, which every link now goes\nto, so `/recipes` and `/ingredients` stop reading `?name=` links, and\n`/share/embed` its `?name=…&author=…` ones. Links of those forms\nalready shared no longer open their entry. The search keeps its query\nand selection across navigation, with nothing in the URL, and lists\nonly what its filters pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T16:55:45-05:00",
+          "tree_id": "e64c3c49eecaa0916946c5172b0556d7316c7840",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/241c6f63f548a55658a688810b4aa6b710d9d4eb"
+        },
+        "date": 1796681989146,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68362,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 516718,
+            "range": "±0.63%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51381,
+            "range": "±1.03%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 389713,
+            "range": "±1.33%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
