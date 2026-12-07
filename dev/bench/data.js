@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796672368547,
+  "lastUpdate": 1796672410054,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -723729,6 +723729,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "084784ea05a635558ef59358d5b02f6d600d01ff",
+          "message": "Link built-in entries to their pages\n\nThe Share dialogs' links by name and embed snippet now give a built-in\nentry's page, and the search's detail panel links a built-in to its\npage with an Open page button, before Share. The recipe search links a\nbuilt-in's author to their page, as the recipe page does. Links by\nname, ?name=..., still open, but nothing makes them.\n\nEvery built-in recipe has an author, so the recipe search's mocked\nbuilt-in gets one. Its test of no author moves to a saved recipe, and\nthe link test of a built-in without an author goes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T14:09:27-05:00",
+          "tree_id": "e93e83a714f482b08311a8146f52a10da1c7308f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/084784ea05a635558ef59358d5b02f6d600d01ff"
+        },
+        "date": 1796672318093,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70136,
+            "range": "±1.03%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 549003,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 49877,
+            "range": "±1.04%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 417449,
+            "range": "±0.89%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
