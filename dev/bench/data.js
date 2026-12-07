@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796685915178,
+  "lastUpdate": 1796685935350,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -725471,6 +725471,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.33%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e5e11f656af3c07969da45a55496a4965238c906",
+          "message": "Open an embed's links to the app in a new tab\n\nAn embed's frame can't navigate away from the recipe it shows, yet the\nlinks its notes hold to the Reference and the API docs, in a shared\nrecipe's comments and a built-in's file intro, opened in place, loading\nthe page inside the frame. In an embed they now open in a new tab, as\nits \"View full recipe\" link does; elsewhere they still open in place.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T17:22:34-05:00",
+          "tree_id": "e7f22192d82d2fd3c2b78accdb0897d8e81da220",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e5e11f656af3c07969da45a55496a4965238c906"
+        },
+        "date": 1796685818717,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48784,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 444065,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32492,
+            "range": "±1.01%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 340978,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
           }
         ]
       }
