@@ -9,9 +9,18 @@ import { Markdown } from "@/app/_elements/markdown";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import type { Recipe } from "@/lib/recipe/recipe";
 
-/** Read-only recipe comments rendered as markdown (GFM, with reference footnotes). */
-export function RecipeComments({ text }: { text: string }) {
-  return <Markdown text={text} />;
+/**
+ * Read-only recipe comments rendered as markdown (GFM, with reference footnotes).
+ * `linksInNewTab` opens a link to a page of the app in a new tab, as an embed's must.
+ */
+export function RecipeComments({
+  text,
+  linksInNewTab = false,
+}: {
+  text: string;
+  linksInNewTab?: boolean;
+}) {
+  return <Markdown text={text} appLinksInNewTab={linksInNewTab} />;
 }
 
 /**

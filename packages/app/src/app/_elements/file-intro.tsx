@@ -8,8 +8,15 @@ import { FILE_INTRO_ICON_SIZE } from "@/lib/styles/sizes";
 /**
  * A built-in entry's data file intro, notes on every entry from that file, in a disclosure that
  * starts collapsed. The browser holds its open state, which only a remount resets.
+ * `linksInNewTab` opens a link to a page of the app in a new tab, as an embed's must.
  */
-export function FileIntro({ intro }: { intro: DataFileIntro }) {
+export function FileIntro({
+  intro,
+  linksInNewTab = false,
+}: {
+  intro: DataFileIntro;
+  linksInNewTab?: boolean;
+}) {
   return (
     <details className="group mt-2">
       <summary className="text-txt-prim hover:bg-hov flex cursor-pointer list-none items-center gap-2 rounded-lg p-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
@@ -19,7 +26,7 @@ export function FileIntro({ intro }: { intro: DataFileIntro }) {
         />
         About {intro.title}
       </summary>
-      <Markdown text={intro.text} className="px-2" />
+      <Markdown text={intro.text} className="px-2" appLinksInNewTab={linksInNewTab} />
     </details>
   );
 }

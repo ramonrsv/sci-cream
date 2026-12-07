@@ -16,13 +16,22 @@ const LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
  * Read-only markdown renderer for comments and notes. Supports GFM (tables, task lists, footnotes,
  * autolinks) via `remark-gfm`. Raw HTML is not rendered (react-markdown's safe default), so user
  * text can't inject markup. A link to another site opens in a new tab; an in-app route, the API
- * docs at `/rustdoc/` included, opens in place, as a `Link` (`lib/links.ts`).
+ * docs at `/rustdoc/` included, opens in place, as a `Link` (`lib/links.ts`), unless
+ * `appLinksInNewTab` sends those to a new tab too, as an embed's frame must.
  *
  * Outbound links carry `ugc nofollow` alongside `noopener noreferrer`: this renders public comment
  * threads as well as private notes, and untrusted text must not pass link equity to whatever it
  * points at. Applied to every caller rather than via props, so new public surface cannot forget it.
  */
-export function Markdown({ text, className = "" }: { text: string; className?: string }) {
+export function Markdown({
+  text,
+  className = "",
+  appLinksInNewTab = false,
+}: {
+  text: string;
+  className?: string;
+  appLinksInNewTab?: boolean;
+}) {
   // Footnote ids come from their labels, so each Markdown on a page needs a prefix of its own
   const footnotePrefix = `${useId()}-`;
   return (
@@ -39,7 +48,17 @@ export function Markdown({ text, className = "" }: { text: string; className?: s
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
           a: ({ node, href, children, ...attributes }) => {
             if (href !== undefined && isAppRoute(href)) {
-              return (
+              return appLinksInNewTab ? (
+                <a
+                  {...attributes}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS}
+                >
+                  {children}
+                </a>
+              ) : (
                 <Link {...attributes} href={href} className={LINK_CLASS}>
                   {children}
                 </Link>

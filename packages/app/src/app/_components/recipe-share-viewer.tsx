@@ -215,15 +215,16 @@ export function ShareViewer({
         </p>
       )}
 
-      {/* Body: ingredient table + mix properties + intro and comments, shared with recipe-search */}
+      {/* Body: ingredient table + mix properties + intro and comments, shared with recipe-search.
+          In an embed, a link to the app opens in a new tab, as the frame can't navigate away. */}
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => bridge.has_ingredient(name)}
         persistKey={embed ? undefined : STORAGE_KEYS.recipeSharePropertiesView}
         comments={
           <>
-            {intro && <FileIntro intro={intro} />}
-            {payload.c && <RecipeComments text={payload.c} />}
+            {intro && <FileIntro intro={intro} linksInNewTab={embed} />}
+            {payload.c && <RecipeComments text={payload.c} linksInNewTab={embed} />}
           </>
         }
       />

@@ -105,6 +105,26 @@ describe("Markdown links", () => {
     expect(link).toHaveAttribute("href", "/docs/reference/sweeteners#pod");
     expect(link).not.toHaveAttribute("target");
   });
+
+  it("opens a link to the app in a new tab, from where the page can't be left", () => {
+    render(
+      <Markdown
+        text="[POD](/docs/reference/sweeteners#pod) and [out](https://example.com)"
+        appLinksInNewTab
+      />,
+    );
+
+    const inApp = screen.getByRole("link", { name: "POD" });
+    expect(inApp).toHaveAttribute("href", "/docs/reference/sweeteners#pod");
+    expect(inApp).toHaveAttribute("target", "_blank");
+    expect(inApp).toHaveAttribute("rel", "noopener noreferrer");
+
+    // An outbound link is as untrusted as ever
+    expect(screen.getByRole("link", { name: "out" })).toHaveAttribute(
+      "rel",
+      "noopener noreferrer ugc nofollow",
+    );
+  });
 });
 
 describe("Markdown footnotes", () => {

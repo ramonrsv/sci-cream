@@ -251,6 +251,27 @@ describe("ShareViewer", () => {
       expect(screen.getByText("shared recipe")).toBeVisible();
       expect(screen.queryByText("built-in")).not.toBeInTheDocument();
     });
+
+    it("opens the comments' links to the app in a new tab, as the frame can't be left", async () => {
+      const comments = "Mind its [POD](/docs/reference/sweeteners#pod).";
+      await renderWithHash(
+        await encodeSharePayload(makeSharePayload("Embedded", ROWS, undefined, comments)),
+        <ShareViewer embed />,
+      );
+
+      const link = await screen.findByRole("link", { name: "POD" });
+      expect(link).toHaveAttribute("href", "/docs/reference/sweeteners#pod");
+      expect(link).toHaveAttribute("target", "_blank");
+    });
+
+    it("opens the comments' links to the app in place outside an embed", async () => {
+      const comments = "Mind its [POD](/docs/reference/sweeteners#pod).";
+      await renderWithHash(
+        await encodeSharePayload(makeSharePayload("Shared", ROWS, undefined, comments)),
+      );
+
+      expect(await screen.findByRole("link", { name: "POD" })).not.toHaveAttribute("target");
+    });
   });
 
   describe("a built-in recipe its page gives", () => {
@@ -305,6 +326,17 @@ describe("ShareViewer", () => {
       expect(screen.getByText("About Underbelly Recipes").closest("details")).not.toHaveAttribute(
         "open",
       );
+    });
+
+    it("in the embed, opens its intro's links to the app in a new tab", () => {
+      // Dana Cree's intro links the Reference and the API docs
+      const cree = allRecipeEntries.find((entry) => entry.author === "Dana Cree")!;
+      render(<ShareViewer embed builtIn={cree} />);
+
+      const intro = screen.getByText("About Dana Cree Recipes").closest("details")!;
+      const appLinks = [...intro.querySelectorAll('a[href^="/"]')];
+      expect(appLinks.length).toBeGreaterThan(0);
+      for (const link of appLinks) expect(link).toHaveAttribute("target", "_blank");
     });
 
     it("leaves the intro and the link to the search off a shared recipe", async () => {
