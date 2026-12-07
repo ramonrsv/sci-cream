@@ -2,7 +2,7 @@
 source: packages/sci-cream/src/data/ingredients.rs
 expression: embedded_spec_entries_report()
 ---
-total: 456  (non-alias: 387, independent: 369)
+total: 458  (non-alias: 388, independent: 370)
 
             0% Milk
             1% Milk
@@ -257,6 +257,7 @@ total: 456  (non-alias: 387, independent: 369)
 [alias]     MCC 70
 [alias]     MCC 80
 [alias]     MCI
+            MEXT Matcha Powder
 [alias]     MPC 42
 [alias]     MPC 56
 [alias]     MPC 70
@@ -271,6 +272,7 @@ total: 456  (non-alias: 387, independent: 369)
             Maltose
             Maple Syrup
             Marsala Wine
+[alias]     Matcha Powder
             Medallion Skim Milk Powder
             Medallion Whole Milk Powder
             Micellar Casein Concentrate 42%

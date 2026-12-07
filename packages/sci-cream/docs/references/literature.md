@@ -301,3 +301,7 @@
 [^149]: Marra, F., Lavorgna, A., Incarnato, L., Malvano, F., & Albanese, D. (2023, August). [_Optimization of Hazelnut Spread Based on Total or Partial Substitution of Palm Oil_](https://doi.org/10.3390/foods12163122). Foods, 12(16), 3122.
 
 [^150]: Icyer, N. C., Ozmen, D., Sener, D., Kokyar, N., & Toker, O. S. (2024, October). [_Structural and sensory impact of various emulsifiers in cocoa hazelnut spread formulations_](https://doi.org/10.1111/1750-3841.17343). Journal of Food Science, 89(10), 6590-6600.
+
+[^151]: Koláčková, T., Kolofiková, K., Sytařová, I., Snopek, L., Sumczynski, D., & Orsavová, J. (2020, March). [_Matcha Tea: Analysis of Nutritional Composition, Phenolics and Antioxidant Activity_](https://doi.org/10.1007/s11130-019-00777-z). Plant Foods for Human Nutrition, 75(1), 48-53.
+
+[^152]: Kika, J., Jakubczyk, K., Ligenza, A., Maciejewska-Markiewicz, D., Szymczykowska, K., & Janda-Milczarek, K. (2024, April). [_Matcha Green Tea: Chemical Composition, Phenolic Acids, Caffeine and Fatty Acid Profile_](https://doi.org/10.3390/foods13081167). Foods, 13(8), 1167.

@@ -43,5 +43,7 @@
 {"alias":"Rose Essential Oil","for":"Essential Oil"},
 {"name":"USDA Instant Coffee Powder","category":"Flavouring","FruitSpec":{"water":3.1,"energy":353,"protein":12.2,"fat":0.5,"carbohydrate":75.4,"sugars":{}}},
 {"alias":"Instant Coffee","for":"USDA Instant Coffee Powder"},
+{"name":"MEXT Matcha Powder","category":"Flavouring","FruitSpec":{"water":5,"energy":237,"protein":29.6,"fat":5.3,"fiber":38.5,"sugars":{"sucrose":1.5}}},
+{"alias":"Matcha Powder","for":"MEXT Matcha Powder"},
 {"name":"Vanilla Bean Pod (5g/pod)","category":"Flavouring","FruitSpec":{"water":40,"protein":3,"fat":12,"carbohydrate":45,"sugars":{"sucrose":10},"fiber":25}}
 ]

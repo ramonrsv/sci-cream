@@ -513,6 +513,41 @@ powder](https://fdc.nal.usda.gov/food-details/171893/nutrients).
 { "for": "USDA Instant Coffee Powder" }
 ```
 
+## MEXT Matcha Powder
+
+```json
+{
+  "category": "Flavouring",
+  "FruitSpec": {
+    "water": 5.0,
+    "energy": 237,
+    "protein": 29.6,
+    "fat": 5.3,
+    "fiber": 38.5,
+    "sugars": { "sucrose": 1.5 }
+  }
+}
+```
+
+Standard Tables of Food Composition in Japan (Eighth Revised Edition), Supplement 2023 - 16035
+[Maccha](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=16_16035_8).
+
+'Carbohydrate' is listed as 39.5g, by difference after also subtracting caffeine (3.2g) and tannin
+(10.0g), per the entry's
+[notes](https://fooddb.mext.go.jp/details/foodInfo.pl?ITEM_NO=16_16035_8&VIEW_POPUP=1). That is less
+than its fiber (38.5g) and sugars (1.5g), so it is left to default to their sum (40.0g). Ash (7.4g),
+caffeine, and tannin make up most of the remaining solids.
+
+Protein varies between samples, 20.3-35.0% in (Koláčková, et al., 2020)[^151] and 17.3% in (Kika,
+et al., 2024)[^152]. The insoluble fiber here (31.9g) falls within the former's 30.7-42.8%
+neutral-detergent fiber.
+
+## Matcha Powder
+
+```json
+{ "for": "MEXT Matcha Powder" }
+```
+
 ## Vanilla Bean Pod (5g/pod)
 
 ```json
