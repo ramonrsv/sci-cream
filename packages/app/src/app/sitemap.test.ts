@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
-import { allRecipeEntries } from "@workspace/sci-cream";
+import { allRecipeEntries, allSpecEntries, specEntryName } from "@workspace/sci-cream";
 
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
-import { builtInAuthors, builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthors, builtInIngredientPath, builtInRecipePath } from "@/lib/entry-pages";
 import type { MarkdownPage } from "@/lib/markdown";
 
 // The real docs and Reference, and the blog's posts where a test supplies them
@@ -64,6 +64,15 @@ describe("sitemap", () => {
     expect(listed).toContain(`${SITE}/recipes/underbelly/standard-base`);
     for (const recipe of allRecipeEntries) {
       expect(listed).toContain(`${SITE}${builtInRecipePath(recipe)}`);
+    }
+  });
+
+  it("lists every built-in ingredient's page, aliases included", () => {
+    const listed = urls();
+    expect(listed).toContain(`${SITE}/ingredients/cocoa-powder-10-12-fat`);
+    expect(listed).toContain(`${SITE}/ingredients/whole-milk`);
+    for (const entry of allSpecEntries) {
+      expect(listed).toContain(`${SITE}${builtInIngredientPath(specEntryName(entry))}`);
     }
   });
 

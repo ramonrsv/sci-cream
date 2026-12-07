@@ -1,0 +1,76 @@
+import "@testing-library/jest-dom/vitest";
+
+import { renderToString } from "react-dom/server";
+import { describe, it, expect, afterEach } from "vitest";
+import { render, screen, cleanup, within } from "@testing-library/react";
+
+import { allSpecEntries, specEntryName } from "@workspace/sci-cream";
+
+import { IngredientShareViewer } from "./ingredient-share-viewer";
+
+afterEach(() => cleanup());
+
+/** The built-in entry named `name`. */
+function builtIn(name: string) {
+  const entry = allSpecEntries.find((e) => specEntryName(e) === name);
+  if (entry === undefined) throw new Error(`No built-in ingredient "${name}"`);
+  return entry;
+}
+
+const COCOA_POWDER = builtIn("Cocoa Powder, 10/12% Fat");
+
+describe("IngredientShareViewer", () => {
+  it("holds the ingredient and its composition in its server render", () => {
+    const html = renderToString(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    expect(html).toContain("Cocoa Powder, 10/12% Fat");
+    expect(html).toContain(">Cocoa Butter</td>");
+    expect(html).not.toContain("No composition available.");
+  });
+
+  it("shows the ingredient, with its category and tag, and Share", () => {
+    render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    const heading = screen.getByRole("heading", { name: "Cocoa Powder, 10/12% Fat" });
+    const header = heading.parentElement!;
+    expect(heading).toBeVisible();
+    expect(within(header).getByText("Chocolate")).toBeVisible();
+    expect(within(header).getByText("built-in")).toBeVisible();
+    expect(within(header).queryByText("Alias")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Share ingredient" })).toBeVisible();
+  });
+
+  it("shows its spec, its composition, and its notes", () => {
+    const { container } = render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    expect(container).toHaveTextContent("cocoa_butter");
+    expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+    expect(screen.getByText(/a typical grade used in commercial products/)).toBeVisible();
+  });
+
+  it("shows its data file's intro, collapsed", () => {
+    render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    const intro = screen.getByText("About Chocolates").closest("details");
+    expect(intro).toBeInTheDocument();
+    expect(intro).not.toHaveAttribute("open");
+  });
+
+  it("links back to the ingredient search", () => {
+    render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    expect(screen.getByRole("link", { name: "All ingredients" })).toHaveAttribute(
+      "href",
+      "/ingredients",
+    );
+  });
+
+  it("shows an alias with its target's category, and its composition", () => {
+    const { container } = render(<IngredientShareViewer builtIn={builtIn("Whole Milk")} />);
+
+    const header = screen.getByRole("heading", { name: "Whole Milk" }).parentElement!;
+    expect(within(header).getByText("Alias")).toBeVisible();
+    expect(within(header).getByText("Dairy")).toBeVisible();
+    expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+  });
+});

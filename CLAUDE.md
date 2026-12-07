@@ -366,8 +366,8 @@ Each kind of file has a consistent home:
 - **`src/app/`** — `.tsx` components and pages, plus route-special files.
 - **`src/app/_components/`** — major/composite components a page renders: the client view or form
   a route's `page.tsx` renders (`calculator-view`, `recipes-view`, `ingredients-view`,
-  `make-recipe-view`, `recipe-share-viewer`, `signin-form`, `signup-form`), calculator panels, the
-  `*-search` composites, and `detail-panel`.
+  `make-recipe-view`, `recipe-share-viewer`, `ingredient-share-viewer`, `signin-form`,
+  `signup-form`), calculator panels, the `*-search` composites, and `detail-panel`.
 - **`src/app/_elements/`** — smaller reusable JSX widgets and helpers, grouped in `charts/`,
   `tables/`, `selects/`, and `watchers/`, with cross-cutting misc (`popup`, `version-badge`,
   `web-vitals`, `text`, …) at the top level.
@@ -415,7 +415,8 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 - **`app/_components/`** — major/composite components a page renders. The calculator's `*Panel`
   composites each add grid-layout chrome (drag handle, `grid-component` wrapper, slot filter)
   around a reusable view from `_elements/`; the `*-search` composites, `detail-panel`,
-  `make-recipe-view`, and `recipe-share-viewer` sit here too.
+  `make-recipe-view`, and the share viewers, `recipe-share-viewer` and `ingredient-share-viewer`,
+  sit here too.
 - **`app/_elements/tables/`** and **`app/_elements/charts/`** — reusable widgets. Each component
   file consolidates two layers: a bare presentational element (`PropertiesTable`,
   `CompositionBreakdown`, `PropertiesBarChart`, `RecipeTable`, `RecipeEditorTable`, etc.) and a

@@ -495,6 +495,18 @@ describe("Header / Sidebar — home", () => {
     },
   );
 
+  it("titles a built-in ingredient's page Ingredients, and marks its item active", async () => {
+    mockPathname = "/ingredients/cocoa-powder-10-12-fat";
+    render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    expect(await screen.findByRole("heading", { name: "Ingredients" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ingredients" })).toHaveClass("sidebar-item-active");
+  });
+
   it("leaves its chrome off a built-in recipe's embed", async () => {
     mockPathname = "/share/embed/recipes/underbelly/standard-base";
     render(

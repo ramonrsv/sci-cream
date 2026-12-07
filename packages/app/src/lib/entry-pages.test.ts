@@ -1,6 +1,12 @@
 import { describe, it, expect, vi } from "vitest";
 
-import { allRecipeEntries, entrySlug, recipeEntryId } from "@workspace/sci-cream";
+import {
+  allRecipeEntries,
+  allSpecEntries,
+  entrySlug,
+  recipeEntryId,
+  specEntryName,
+} from "@workspace/sci-cream";
 
 import {
   builtInAuthorAt,
@@ -8,6 +14,10 @@ import {
   builtInAuthorParams,
   builtInAuthorPath,
   builtInAuthors,
+  builtInIngredientAt,
+  builtInIngredientMetadata,
+  builtInIngredientParams,
+  builtInIngredientPath,
   builtInRecipeAt,
   builtInRecipeEmbedMetadata,
   builtInRecipeEmbedPath,
@@ -168,6 +178,57 @@ describe("builtInAuthorMetadata", () => {
   it("describes every built-in recipe author within a search snippet", () => {
     for (const author of builtInAuthors()) {
       expect(builtInAuthorMetadata(author).description?.length).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+const COCOA_POWDER = "Cocoa Powder, 10/12% Fat";
+
+describe("builtInIngredientPath", () => {
+  it("is the ingredient's name slug under /ingredients", () => {
+    expect(builtInIngredientPath(COCOA_POWDER)).toBe("/ingredients/cocoa-powder-10-12-fat");
+    expect(builtInIngredientPath("Whole Milk")).toBe("/ingredients/whole-milk");
+  });
+});
+
+describe("builtInIngredientParams", () => {
+  it("gives every built-in ingredient's page, aliases included, each finding its ingredient", () => {
+    const params = builtInIngredientParams();
+    expect(params.map((p) => specEntryName(builtInIngredientAt(p)))).toEqual(
+      allSpecEntries.map(specEntryName),
+    );
+  });
+});
+
+describe("builtInIngredientAt", () => {
+  it("finds the ingredient whose page has the params", () => {
+    expect(specEntryName(builtInIngredientAt({ slug: "cocoa-powder-10-12-fat" }))).toBe(
+      COCOA_POWDER,
+    );
+  });
+
+  it("finds an alias by its own name", () => {
+    expect(specEntryName(builtInIngredientAt({ slug: "whole-milk" }))).toBe("Whole Milk");
+  });
+
+  it("gives the 404 for params no built-in ingredient's page has", () => {
+    expect(() => builtInIngredientAt({ slug: "no-such-ingredient" })).toThrow("NEXT_NOT_FOUND");
+  });
+});
+
+describe("builtInIngredientMetadata", () => {
+  it("titles the page by the ingredient, credited to its path", () => {
+    const metadata = builtInIngredientMetadata(
+      builtInIngredientAt({ slug: "cocoa-powder-10-12-fat" }),
+    );
+    expect(metadata.title).toBe(COCOA_POWDER);
+    expect(metadata.alternates?.canonical).toBe("/ingredients/cocoa-powder-10-12-fat");
+    expect(metadata.description).toContain(`${COCOA_POWDER}, a built-in ingredient`);
+  });
+
+  it("describes every built-in ingredient within a search snippet", () => {
+    for (const entry of allSpecEntries) {
+      expect(builtInIngredientMetadata(entry).description?.length).toBeLessThanOrEqual(160);
     }
   });
 });

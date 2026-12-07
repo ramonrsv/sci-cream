@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 import { goToPageAndWaitFor, selectIngredientByName } from "@/__tests__/e2e/util";
+import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
 
 test.describe("Visual Regression: Ingredient Share Dialog", () => {
   test("share dialog - built-in ingredient", async ({ page }) => {
@@ -17,5 +18,17 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
     await expect(dialog).toHaveScreenshot("ingredient-share-dialog.png", {
       mask: [page.getByTestId("share-link")],
     });
+  });
+});
+
+test.describe("Visual Regression: Ingredient Share Viewer", () => {
+  test("built-in ingredient page", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
+    await expect(page.locator("#key-filter-select")).toBeVisible();
+
+    await setViewportHeightForAllAppContentScreenshot(page);
+    await expect(page.getByTestId("ingredient-share-viewer")).toHaveScreenshot(
+      "ingredient-page.png",
+    );
   });
 });

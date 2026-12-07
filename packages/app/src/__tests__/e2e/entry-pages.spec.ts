@@ -117,3 +117,49 @@ test.describe("Pages of built-in recipes", () => {
     await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 });
+
+/** A built-in ingredient, by a name its slug drops a `/` from, and its page. */
+const INGREDIENT = "Cocoa Powder, 10/12% Fat";
+const INGREDIENT_PAGE = "/ingredients/cocoa-powder-10-12-fat";
+
+test.describe("Pages of built-in ingredients", () => {
+  test("an ingredient's page shows it, with its category and data file's intro", async ({
+    page,
+  }) => {
+    await goToPageAndWaitFor(page, INGREDIENT_PAGE);
+
+    const viewer = page.getByTestId("ingredient-share-viewer");
+    await expect(viewer.getByRole("heading", { name: INGREDIENT })).toBeVisible();
+    await expect(viewer.getByText("Chocolate", { exact: true })).toBeVisible();
+    await expect(viewer.locator("#key-filter-select")).toBeVisible();
+    await expect(viewer.getByText("About Chocolates")).toBeVisible();
+    await expect(page.locator('#sidebar a[href="/ingredients"]')).toHaveClass(
+      /sidebar-item-active/,
+    );
+  });
+
+  test("an ingredient's page is served with its composition in its HTML", async ({ request }) => {
+    const response = await request.get(INGREDIENT_PAGE);
+
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`<title>${INGREDIENT} | Sci-Cream</title>`);
+    expect(html).toContain(">Cocoa Butter</td>");
+  });
+
+  test("an ingredient's page leads back to the search", async ({ page }) => {
+    await goToPageAndWaitFor(page, INGREDIENT_PAGE);
+    await waitForHydration(page);
+
+    await page.getByRole("link", { name: "All ingredients" }).click();
+
+    await expect(page).toHaveURL(/\/ingredients$/);
+  });
+
+  test("an unknown ingredient gets the site's 404", async ({ page }) => {
+    const response = await page.goto("/ingredients/no-such-ingredient");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+  });
+});

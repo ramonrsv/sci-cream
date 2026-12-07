@@ -1,7 +1,7 @@
 /**
  * The pages of built-in recipes, each at `/recipes/<author>/<name>` by their slugs, with its embed
- * at the same path under `/share/embed`, and of their authors, at `/recipes/<author>`. Renaming an
- * entry moves its page, breaking links to it.
+ * at the same path under `/share/embed`, of their authors, at `/recipes/<author>`, and of built-in
+ * ingredients, at `/ingredients/<name>`. Renaming an entry moves its page, breaking links to it.
  */
 
 import { notFound } from "next/navigation";
@@ -9,10 +9,13 @@ import type { Metadata } from "next";
 
 import {
   allRecipeEntries,
+  allSpecEntries,
   entrySlug,
   recipeEntryIntro,
+  specEntryName,
   type DataFileIntro,
   type RecipeEntryJson,
+  type SpecEntryJson,
 } from "@workspace/sci-cream";
 
 import type { BuiltInRecipeRef } from "@/lib/built-in-link";
@@ -158,5 +161,47 @@ export function builtInAuthorMetadata({ name, path, recipes }: BuiltInAuthor): M
       `The ${recipes.length} recipes by ${name}, with notes on them all. ` +
       "Open any to see its ingredients and mix properties, and load it into the calculator.",
     path,
+  });
+}
+
+/** A built-in ingredient page's params: the slug of the ingredient's name. */
+export interface BuiltInIngredientParams {
+  slug: string;
+}
+
+/** The path of the ingredient page with `params`. */
+function ingredientPathOf({ slug }: BuiltInIngredientParams): string {
+  return `${NAV_ITEMS.ingredients.href}/${slug}`;
+}
+
+/** The path of the page of the built-in ingredient `name`. */
+export function builtInIngredientPath(name: string): string {
+  return ingredientPathOf({ slug: entrySlug(name) });
+}
+
+/** Every built-in ingredient page's params, aliases included, to prerender each. */
+export function builtInIngredientParams(): BuiltInIngredientParams[] {
+  return allSpecEntries.map((entry) => ({ slug: entrySlug(specEntryName(entry)) }));
+}
+
+/** Each built-in ingredient, by its page's slug. */
+const INGREDIENT_BY_SLUG = new Map(
+  allSpecEntries.map((entry) => [entrySlug(specEntryName(entry)), entry]),
+);
+
+/** The built-in ingredient whose page has `params`, or the 404. */
+export function builtInIngredientAt({ slug }: BuiltInIngredientParams): SpecEntryJson {
+  const entry = INGREDIENT_BY_SLUG.get(slug);
+  if (entry === undefined) notFound();
+  return entry;
+}
+
+/** A built-in ingredient page's metadata, its description templated as a recipe page's is. */
+export function builtInIngredientMetadata(entry: SpecEntryJson): Metadata {
+  const name = specEntryName(entry);
+  return pageMetadata({
+    title: name,
+    description: `${name}, a built-in ingredient: its composition and the spec defining it, for the calculator.`,
+    path: builtInIngredientPath(name),
   });
 }

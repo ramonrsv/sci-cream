@@ -38,6 +38,7 @@ export const STORAGE_KEYS = {
   recipeSharePropertiesView: `share-properties-view@${SCI_CREAM_KEYS_VERSION}`,
   recipeShareLoadAction: "share-load-action",
   ingredientSearchCompositionView: `ingredient-search-composition-view@${SCI_CREAM_KEYS_VERSION}`,
+  ingredientShareCompositionView: `ingredient-share-composition-view@${SCI_CREAM_KEYS_VERSION}`,
 
   // ---- Markdown-field roots, one per render site: ${root}:tab -----------------------------------
   recipeSearchComments: "recipe-search-comments",
