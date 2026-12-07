@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796662617206,
+  "lastUpdate": 1796662976518,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -720089,6 +720089,58 @@ window.BENCHMARK_DATA = {
             "range": "±3.89%",
             "unit": "ops/sec",
             "extra": "84 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a6efadb3b03eb0a874a57b6a10002e31b3789635",
+          "message": "Add slugs for built-in entries\n\nentrySlug gives the URL slug of a built-in entry's name or a recipe's\nauthor: lowercase ASCII letters and digits, each run of other\ncharacters a dash, accents and apostrophes dropped. Built-in recipes\nand ingredients get pages of their own at these slugs.\n\nTests check that every built-in recipe has an author, and that\ningredient slugs, author slugs, and recipe name slugs within their\nauthor are unique and not empty.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T10:24:49-05:00",
+          "tree_id": "e10f149361d44a4930ad0a36d05564a27b4c2de3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a6efadb3b03eb0a874a57b6a10002e31b3789635"
+        },
+        "date": 1796662908892,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 94227,
+            "range": "±1.02%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 691685,
+            "range": "±1.26%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 56931,
+            "range": "±1.27%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 488090,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
