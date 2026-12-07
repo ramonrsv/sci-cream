@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796662976518,
+  "lastUpdate": 1796663010552,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -851453,6 +851453,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2462.83,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a6efadb3b03eb0a874a57b6a10002e31b3789635",
+          "message": "Add slugs for built-in entries\n\nentrySlug gives the URL slug of a built-in entry's name or a recipe's\nauthor: lowercase ASCII letters and digits, each run of other\ncharacters a dash, accents and apostrophes dropped. Built-in recipes\nand ingredients get pages of their own at these slugs.\n\nTests check that every built-in recipe has an author, and that\ningredient slugs, author slugs, and recipe name slugs within their\nauthor are unique and not empty.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T10:24:49-05:00",
+          "tree_id": "e10f149361d44a4930ad0a36d05564a27b4c2de3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a6efadb3b03eb0a874a57b6a10002e31b3789635"
+        },
+        "date": 1796662944763,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2063.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 733.36,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2466.67,
             "unit": "KB"
           }
         ]
