@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796668087164,
+  "lastUpdate": 1796668092054,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -832784,6 +832784,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/867989035cbbfd6ed4f69127a1f82476aaaaeff5"
         },
         "date": 1796663856391,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a73a804090aa75c5117dd97f9c8dce3a799c7353",
+          "message": "Add pages for recipe authors\n\nEach built-in recipe's author has a static page at /recipes/<author>:\nthe author's recipes, each linking to its page, then their data\nfile's intro in full. A recipe's page links its author to theirs.\nThe sitemap lists the author pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T13:11:18-05:00",
+          "tree_id": "6598ad34591636c3d34dde5be0ba963a997da894",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a73a804090aa75c5117dd97f9c8dce3a799c7353"
+        },
+        "date": 1796668091098,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
