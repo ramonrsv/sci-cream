@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796663868062,
+  "lastUpdate": 1796663925212,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -721116,6 +721116,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.10%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "867989035cbbfd6ed4f69127a1f82476aaaaeff5",
+          "message": "Give built-in recipes pages of their own\n\nEach built-in recipe has a static page at /recipes/<author>/<name>,\nby the slugs of its author and name, and an embed at the same path\nunder /share/embed. Both show the share viewer's detail, given the\nrecipe, so the prerendered HTML holds its rows and mix properties.\nA built-in shows its data file's intro, collapsed, and its page\nlinks back to the search.\n\nAny unknown path, an unknown slug included, gets the site's new 404\npage, which links to the recipe and ingredient searches. Every path\nunder /share/embed may be framed by other sites. The sitemap lists\nthe recipe pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T11:34:37-05:00",
+          "tree_id": "db4dd73dbdf109e642b52b4f07f0835c51f297c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/867989035cbbfd6ed4f69127a1f82476aaaaeff5"
+        },
+        "date": 1796663809318,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45054,
+            "range": "±0.96%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 429529,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 30200,
+            "range": "±1.36%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 338225,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
