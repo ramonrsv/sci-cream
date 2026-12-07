@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796664376270,
+  "lastUpdate": 1796664999373,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -671752,6 +671752,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 539.75,
             "range": "28.11",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "867989035cbbfd6ed4f69127a1f82476aaaaeff5",
+          "message": "Give built-in recipes pages of their own\n\nEach built-in recipe has a static page at /recipes/<author>/<name>,\nby the slugs of its author and name, and an embed at the same path\nunder /share/embed. Both show the share viewer's detail, given the\nrecipe, so the prerendered HTML holds its rows and mix properties.\nA built-in shows its data file's intro, collapsed, and its page\nlinks back to the search.\n\nAny unknown path, an unknown slug included, gets the site's new 404\npage, which links to the recipe and ingredient searches. Every path\nunder /share/embed may be framed by other sites. The sitemap lists\nthe recipe pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T11:34:37-05:00",
+          "tree_id": "db4dd73dbdf109e642b52b4f07f0835c51f297c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/867989035cbbfd6ed4f69127a1f82476aaaaeff5"
+        },
+        "date": 1796664884503,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 43.38,
+            "range": "4.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47.88,
+            "range": "2.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 57.25,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2185.5,
+            "range": "32.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 394.75,
+            "range": "4.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 413.25,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 420.25,
+            "range": "9.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 20194.13,
+            "range": "98.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.2,
+            "range": "2.79",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.91,
+            "range": "23.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 102.36,
+            "range": "67.02",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 888.63,
+            "range": "18.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 59.88,
+            "range": "3.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 60.13,
+            "range": "3.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 47.63,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 133,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 83,
+            "range": "7.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.14,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 37.8,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 626.75,
+            "range": "17.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 733.75,
+            "range": "34.91",
             "unit": "ms"
           }
         ]
