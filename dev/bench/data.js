@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796668391463,
+  "lastUpdate": 1796668408966,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -854359,6 +854359,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a73a804090aa75c5117dd97f9c8dce3a799c7353"
         },
         "date": 1796667955709,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2063.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 733.36,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2466.67,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2a18c37bb56c80e797f8de9830c4c330d47c75c3",
+          "message": "Give built-in ingredients pages of their own\n\nEach built-in ingredient, aliases included, has a static page at\n/ingredients/<name>, by its name's slug. A new ingredient share\nviewer shows the search's detail for it, given the entry, so the\nprerendered HTML holds its composition, with its data file's intro\ncollapsed and a link back to the search. The sitemap lists the\ningredient pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T13:11:18-05:00",
+          "tree_id": "792909c257d5aaa5e07f101e3977313d79e68ad1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2a18c37bb56c80e797f8de9830c4c330d47c75c3"
+        },
+        "date": 1796668292612,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
