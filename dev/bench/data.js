@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796615333424,
+  "lastUpdate": 1796662117031,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -850381,6 +850381,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/84d1de6bb71197cb47fab5005d0d8ad04ef1059d"
         },
         "date": 1796614439534,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2062.62,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.35,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 731.87,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2462.83,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f67fac5ce2b0d6aa34e94457cee80315ae8ad147",
+          "message": "Cover the API docs' widescreen layout visually\n\nShoot Recipe's page at 1440p in both themes, keeping rustdoc's own\nlayout: its width-capped content kept left with its sidebar, not\ncentered as the app's pages are, since rustdoc's script sizes a\ndragged sidebar from the window's left edge, which centering breaks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T10:16:54-05:00",
+          "tree_id": "e63a12e482904d75dda5354b8092d1c394417446",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f67fac5ce2b0d6aa34e94457cee80315ae8ad147"
+        },
+        "date": 1796662052240,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
