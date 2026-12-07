@@ -480,17 +480,20 @@ describe("Header / Sidebar — home", () => {
     expect(screen.getByRole("link", { name: "API" })).toHaveClass("sidebar-item-active");
   });
 
-  it("titles a built-in recipe's page Recipes, and marks its item active there", async () => {
-    mockPathname = "/recipes/underbelly/standard-base";
-    render(
-      <Navbar>
-        <div />
-      </Navbar>,
-    );
+  it.each(["/recipes/underbelly/standard-base", "/recipes/underbelly"])(
+    "titles %s, a built-in recipe's or its author's page, Recipes, and marks its item active",
+    async (pathname) => {
+      mockPathname = pathname;
+      render(
+        <Navbar>
+          <div />
+        </Navbar>,
+      );
 
-    expect(await screen.findByRole("heading", { name: "Recipes" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Recipes" })).toHaveClass("sidebar-item-active");
-  });
+      expect(await screen.findByRole("heading", { name: "Recipes" })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Recipes" })).toHaveClass("sidebar-item-active");
+    },
+  );
 
   it("leaves its chrome off a built-in recipe's embed", async () => {
     mockPathname = "/share/embed/recipes/underbelly/standard-base";

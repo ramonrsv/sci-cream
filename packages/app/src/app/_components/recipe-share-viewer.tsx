@@ -15,7 +15,7 @@ import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { parseBuiltInRecipeLink, type BuiltInLink } from "@/lib/built-in-link";
-import { builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
 import { NAV_ITEMS } from "@/lib/nav";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
@@ -184,10 +184,7 @@ export function ShareViewer({
       data-testid="share-viewer"
     >
       {isBuiltIn && !embed && (
-        <Link
-          href={NAV_ITEMS.recipes.href}
-          className="text-secondary hover:text-primary w-fit text-sm hover:underline"
-        >
+        <Link href={NAV_ITEMS.recipes.href} className="quiet-link w-fit">
           All recipes
         </Link>
       )}
@@ -197,7 +194,14 @@ export function ShareViewer({
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="text-primary text-base font-semibold">{payload.n || "Shared recipe"}</h2>
           <div className="flex flex-wrap items-center gap-2">
-            {isBuiltIn && <span className="text-secondary text-sm">{source.entry.author}</span>}
+            {isBuiltIn &&
+              (embed ? (
+                <span className="text-secondary text-sm">{source.entry.author}</span>
+              ) : (
+                <Link href={builtInAuthorPath(source.entry)} className="quiet-link">
+                  {source.entry.author}
+                </Link>
+              ))}
             <span className="meta-tag">{isBuiltIn ? "built-in" : "shared recipe"}</span>
             {payload.vn !== undefined && <VersionBadge version={payload.vn} />}
           </div>

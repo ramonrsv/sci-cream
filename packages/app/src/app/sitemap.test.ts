@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { allRecipeEntries } from "@workspace/sci-cream";
 
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
-import { builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthors, builtInRecipePath } from "@/lib/entry-pages";
 import type { MarkdownPage } from "@/lib/markdown";
 
 // The real docs and Reference, and the blog's posts where a test supplies them
@@ -51,6 +51,12 @@ describe("sitemap", () => {
     const listed = urls();
     for (const slug of getMarkdownSlugs("docs")) expect(listed).toContain(`${SITE}/docs/${slug}`);
     for (const slug of getReferenceDocsSlugs()) expect(listed).toContain(`${SITE}/docs/${slug}`);
+  });
+
+  it("lists every built-in recipe author's page", () => {
+    const listed = urls();
+    expect(listed).toContain(`${SITE}/recipes/underbelly`);
+    for (const { path } of builtInAuthors()) expect(listed).toContain(`${SITE}${path}`);
   });
 
   it("lists every built-in recipe's page", () => {

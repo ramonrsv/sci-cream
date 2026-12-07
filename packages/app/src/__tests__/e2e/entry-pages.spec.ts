@@ -2,10 +2,12 @@ import { test, expect } from "@playwright/test";
 
 import { goToPageAndWaitFor, waitForHydration } from "@/__tests__/e2e/util";
 
-/** A built-in recipe, its page, and its page's embed. */
+/** A built-in recipe, its page, and its page's embed, and its author's page. */
 const RECIPE = "Standard Base";
 const RECIPE_PAGE = "/recipes/underbelly/standard-base";
 const RECIPE_EMBED = "/share/embed/recipes/underbelly/standard-base";
+const AUTHOR_PAGE = "/recipes/underbelly";
+const AUTHOR_HEADING = "Recipes by Underbelly";
 
 test.describe("Pages of built-in recipes", () => {
   test("a recipe's page shows it, with its author and its data file's intro", async ({ page }) => {
@@ -57,5 +59,61 @@ test.describe("Pages of built-in recipes", () => {
       "href",
       RECIPE_PAGE,
     );
+  });
+
+  test("an author's page lists their recipes, with their data file's intro", async ({ page }) => {
+    await goToPageAndWaitFor(page, AUTHOR_PAGE);
+
+    await expect(page.getByRole("heading", { name: AUTHOR_HEADING })).toBeVisible();
+    await expect(page.getByRole("link", { name: RECIPE, exact: true })).toHaveAttribute(
+      "href",
+      RECIPE_PAGE,
+    );
+    await expect(page.getByRole("region", { name: "About Underbelly Recipes" })).toBeVisible();
+    await expect(page.locator('#sidebar a[href="/recipes"]')).toHaveClass(/sidebar-item-active/);
+  });
+
+  test("an author's page is served with their recipes in its HTML", async ({ request }) => {
+    const response = await request.get(AUTHOR_PAGE);
+
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain("<title>Recipes by Underbelly | Sci-Cream</title>");
+    expect(html).toContain(`href="${RECIPE_PAGE}"`);
+  });
+
+  test("Back and Forward move between a recipe's page and its author's", async ({ page }) => {
+    await goToPageAndWaitFor(page, RECIPE_PAGE);
+    await waitForHydration(page);
+    const viewer = page.getByTestId("share-viewer");
+    const recipeHeading = viewer.getByRole("heading", { name: RECIPE });
+    const authorHeading = page.getByRole("heading", { name: AUTHOR_HEADING });
+
+    await viewer.getByRole("link", { name: "Underbelly", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${AUTHOR_PAGE}$`));
+    await expect(authorHeading).toBeVisible();
+
+    await page.getByRole("link", { name: RECIPE, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${RECIPE_PAGE}$`));
+    await expect(recipeHeading).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${AUTHOR_PAGE}$`));
+    await expect(authorHeading).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${RECIPE_PAGE}$`));
+    await expect(recipeHeading).toBeVisible();
+
+    await page.goForward();
+    await expect(page).toHaveURL(new RegExp(`${AUTHOR_PAGE}$`));
+    await expect(authorHeading).toBeVisible();
+  });
+
+  test("an unknown author gets the site's 404", async ({ page }) => {
+    const response = await page.goto("/recipes/nobody");
+
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 });

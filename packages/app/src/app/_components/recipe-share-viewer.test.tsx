@@ -259,7 +259,10 @@ describe("ShareViewer", () => {
       render(<ShareViewer builtIn={STANDARD_BASE} />);
 
       expect(screen.getByRole("heading", { name: "Standard Base" })).toBeVisible();
-      expect(screen.getByText("Underbelly")).toBeVisible();
+      expect(screen.getByRole("link", { name: "Underbelly" })).toHaveAttribute(
+        "href",
+        "/recipes/underbelly",
+      );
       expect(screen.getByText("built-in")).toBeVisible();
       expect(screen.getByRole("cell", { name: "Skimmed Milk Powder" })).toBeVisible();
       expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
@@ -279,7 +282,7 @@ describe("ShareViewer", () => {
       expect(screen.getByRole("link", { name: "All recipes" })).toHaveAttribute("href", "/recipes");
     });
 
-    it("in the embed, links the full recipe to its page, and shows the intro", () => {
+    it("in the embed, links the full recipe to its page, and shows the author and intro", () => {
       render(<ShareViewer embed builtIn={STANDARD_BASE} />);
 
       expect(screen.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
@@ -287,6 +290,7 @@ describe("ShareViewer", () => {
         "/recipes/underbelly/standard-base",
       );
       expect(screen.queryByRole("link", { name: "All recipes" })).not.toBeInTheDocument();
+      expect(screen.getByText("Underbelly")).not.toHaveAttribute("href");
       expect(screen.getByText("About Underbelly Recipes").closest("details")).not.toHaveAttribute(
         "open",
       );

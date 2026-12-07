@@ -1,0 +1,69 @@
+import "@testing-library/jest-dom/vitest";
+
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render, screen, cleanup, within } from "@testing-library/react";
+
+import { builtInAuthorAt, builtInAuthorMetadata, builtInAuthorParams } from "@/lib/entry-pages";
+
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
+}));
+
+const page = await import("./page");
+const { default: BuiltInAuthorPage, generateStaticParams, generateMetadata } = page;
+
+const PARAMS = { author: "underbelly" };
+
+afterEach(() => cleanup());
+
+describe("generateStaticParams", () => {
+  it("prerenders every built-in recipe author's page, and no other path", async () => {
+    expect(await generateStaticParams()).toEqual(builtInAuthorParams());
+    expect(page.dynamicParams).toBe(false);
+  });
+});
+
+describe("generateMetadata", () => {
+  it("describes the author the params name", async () => {
+    expect(await generateMetadata({ params: Promise.resolve(PARAMS) })).toEqual(
+      builtInAuthorMetadata(builtInAuthorAt(PARAMS)),
+    );
+  });
+});
+
+describe("BuiltInAuthorPage", () => {
+  it("lists the author's recipes, each linking to its page", async () => {
+    render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
+
+    expect(screen.getByRole("heading", { name: "Recipes by Underbelly" })).toBeInTheDocument();
+    const links = within(screen.getByRole("list")).getAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual(
+      builtInAuthorAt(PARAMS).recipes.map(({ name }) => name),
+    );
+    expect(screen.getByRole("link", { name: "Standard Base" })).toHaveAttribute(
+      "href",
+      "/recipes/underbelly/standard-base",
+    );
+  });
+
+  it("shows the author's data file intro in full", async () => {
+    render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
+
+    const intro = screen.getByRole("region", { name: "About Underbelly Recipes" });
+    expect(within(intro).getByText(/These are recipes from Underbelly's/)).toBeVisible();
+    expect(within(intro).getByRole("link", { name: "ice cream blog" })).toBeVisible();
+  });
+
+  it("leads back to the search", async () => {
+    render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
+
+    expect(screen.getByRole("link", { name: "All recipes" })).toHaveAttribute("href", "/recipes");
+  });
+
+  it("gives the 404 for params naming no built-in recipe author", async () => {
+    const params = Promise.resolve({ author: "nobody" });
+    await expect(BuiltInAuthorPage({ params })).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+});

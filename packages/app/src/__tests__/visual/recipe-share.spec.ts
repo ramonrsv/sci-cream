@@ -97,6 +97,16 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
   });
 });
 
+test.describe("Visual Regression: Recipe Author Page", () => {
+  test("built-in recipe author page", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/recipes/underbelly");
+    await expect(page.getByRole("heading", { name: "Recipes by Underbelly" })).toBeVisible();
+
+    await setViewportHeightForAllAppContentScreenshot(page);
+    await expect(page.getByTestId("author-page")).toHaveScreenshot("recipe-author-page.png");
+  });
+});
+
 test.describe("Visual Regression: Share Dialog", () => {
   test("share dialog - popup", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");

@@ -1,8 +1,13 @@
 import { describe, it, expect, vi } from "vitest";
 
-import { allRecipeEntries, recipeEntryId } from "@workspace/sci-cream";
+import { allRecipeEntries, entrySlug, recipeEntryId } from "@workspace/sci-cream";
 
 import {
+  builtInAuthorAt,
+  builtInAuthorMetadata,
+  builtInAuthorParams,
+  builtInAuthorPath,
+  builtInAuthors,
   builtInRecipeAt,
   builtInRecipeEmbedMetadata,
   builtInRecipeEmbedPath,
@@ -88,5 +93,81 @@ describe("builtInRecipeEmbedMetadata", () => {
       title: "Standard Base by Underbelly",
       robots: { index: false },
     });
+  });
+});
+
+describe("builtInAuthorPath", () => {
+  it("is the recipe's author slug under /recipes", () => {
+    expect(builtInAuthorPath(STANDARD_BASE)).toBe("/recipes/underbelly");
+    expect(builtInAuthorPath({ name: "Vanilla Ice Cream", author: "Dana Cree" })).toBe(
+      "/recipes/dana-cree",
+    );
+  });
+
+  it("throws for a recipe with no author, as no built-in lacks one", () => {
+    expect(() => builtInAuthorPath({ name: "My Base" })).toThrow(
+      'Built-in recipe "My Base" has no author',
+    );
+  });
+});
+
+describe("builtInAuthors", () => {
+  it("gives each author once, with all their recipes, in data file order", () => {
+    const authors = builtInAuthors();
+    expect(authors.map(({ name }) => name)).toEqual([
+      ...new Set(allRecipeEntries.map(({ author }) => author)),
+    ]);
+    expect(authors.flatMap(({ recipes }) => recipes.map(recipeEntryId))).toEqual(
+      allRecipeEntries.map(recipeEntryId),
+    );
+    for (const { name, path, recipes } of authors) {
+      expect(path).toBe(`/recipes/${entrySlug(name)}`);
+      for (const recipe of recipes) expect(recipe.author).toBe(name);
+    }
+  });
+
+  it("gives each author their data file's intro", () => {
+    for (const { name, intro } of builtInAuthors()) expect(intro?.title).toBe(`${name} Recipes`);
+  });
+});
+
+describe("builtInAuthorParams", () => {
+  it("gives every built-in recipe author's page, each finding its author", () => {
+    const params = builtInAuthorParams();
+    expect(params.map((p) => builtInAuthorAt(p).name)).toEqual(
+      builtInAuthors().map(({ name }) => name),
+    );
+  });
+});
+
+describe("builtInAuthorAt", () => {
+  it("finds the author whose page has the params", () => {
+    const author = builtInAuthorAt({ author: "dana-cree" });
+    expect(author.name).toBe("Dana Cree");
+    expect(author.path).toBe("/recipes/dana-cree");
+    expect(author.recipes.map(({ name }) => name)).toEqual([
+      "Blank Slate Custard Ice Cream",
+      "Vanilla Ice Cream",
+    ]);
+  });
+
+  it("gives the 404 for params no built-in recipe author's page has", () => {
+    expect(() => builtInAuthorAt({ author: "nobody" })).toThrow("NEXT_NOT_FOUND");
+    expect(() => builtInAuthorAt({ author: "Dana Cree" })).toThrow("NEXT_NOT_FOUND");
+  });
+});
+
+describe("builtInAuthorMetadata", () => {
+  it("titles the page by the author, counting their recipes, credited to its path", () => {
+    const metadata = builtInAuthorMetadata(builtInAuthorAt({ author: "underbelly" }));
+    expect(metadata.title).toBe("Recipes by Underbelly");
+    expect(metadata.alternates?.canonical).toBe("/recipes/underbelly");
+    expect(metadata.description).toContain("The 7 recipes by Underbelly");
+  });
+
+  it("describes every built-in recipe author within a search snippet", () => {
+    for (const author of builtInAuthors()) {
+      expect(builtInAuthorMetadata(author).description?.length).toBeLessThanOrEqual(160);
+    }
   });
 });

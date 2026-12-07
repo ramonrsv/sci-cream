@@ -647,6 +647,11 @@ body {
     @apply bg-hov text-txt-sec;
   }
 
+  /* A link between pages that reads as secondary text until hovered, beside a page's own links. */
+  .quiet-link {
+    @apply text-txt-sec hover:text-txt-prim text-sm hover:underline;
+  }
+
   /* Recipe badge: letter chip tinted with `--cat`; the letter wears ink, weak hues stay legible. */
   .recipe-badge {
     @apply text-txt-prim inline-flex items-center justify-center rounded border;
