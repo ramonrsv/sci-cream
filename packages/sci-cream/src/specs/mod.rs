@@ -16,10 +16,12 @@
 //! where the user wants to directly specify the full composition.
 //!
 //! Dependent specs like [`AliasSpec`] and [`CompositeSpec`] are also provided, which allow for
-//! defining ingredients that reference other ingredients, e.g. "Whole Milk" can be an alias of
-//! "3.25% Milk", etc. These specs require resolution of their dependencies to obtain the full
-//! composition, which is done via the [`ResolveComposition`] and [`ResolveIntoIngredient`] traits,
-//! and the [`IngredientGetter`] trait for looking up ingredients by name during resolution.
+//! defining ingredients that reference other ingredients, e.g. [Whole
+//! Milk](crate::docs::ingredients#whole-milk) can be an alias of [3.25%
+//! Milk](crate::docs::ingredients#325-milk), etc. These specs require resolution of their
+//! dependencies to obtain the full composition, which is done via the [`ResolveComposition`] and
+//! [`ResolveIntoIngredient`] traits, and the [`IngredientGetter`] trait for looking up ingredients
+//! by name during resolution.
 
 #[cfg(doc)]
 use crate::{

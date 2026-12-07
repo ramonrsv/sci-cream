@@ -39,10 +39,12 @@ use crate::constants::{self, stabilization::STABILIZER_STRENGTH_LOCUST_BEAN_GUM}
 /// As a synopsis, Locust Bean Gum is taken as the reference stabilizer with a strength of 100, with
 /// a recommended dosage of ~2g/kg (Cree, 2017, Locust Bean Gum, p. 71)[^6]. Cornstarch, with a
 /// recommended dosage of ~10g/kg, has a relative stabilizer strength of ~20 (Cree, 2017,
-/// Cornstarch, p. 69)[^6]. Commercial blends, such as _"Louis Francois Stab 2000"_, usually cut the
+/// Cornstarch, p. 69)[^6]. Commercial blends, such as
+/// _[Louis Francois Stab 2000](crate::docs::ingredients#louis-francois-stab-2000)_, usually cut the
 /// active ingredients with fillers, so the relative strength of the ingredient as a whole is lower
-/// than that of pure gums. With a manufacturer recommended dosage of ~3.5g/kg, "Louis Francois Stab
-/// 2000" has a relative stabilizer strength of ~57.
+/// than that of pure gums. With a manufacturer recommended dosage of ~3.5g/kg,
+/// [Louis Francois Stab 2000](crate::docs::ingredients#louis-francois-stab-2000) has a relative
+/// stabilizer strength of ~57.
 #[doc = include_str!("../../docs/references/index/6.md")]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]

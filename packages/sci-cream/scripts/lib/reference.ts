@@ -6,9 +6,10 @@
  * chapter's route and description. {@link buildReference} cuts the page there and rewrites what
  * only works on rustdoc's page:
  *
- * - A link between chapters goes to the route of the chapter that owns its anchor. Any other
- *   relative link, as to an API item, goes to the hosted rustdoc at `/rustdoc/`, keeping the title
- *   rustdoc gives it.
+ * - A link between chapters goes to the route of the chapter that owns its anchor. A link to a
+ *   built-in entry's section on a data page goes to the app's page for it (`entry-links.ts`).
+ *   Any other relative link, as to an API item, goes to the hosted rustdoc at `/rustdoc/`, keeping
+ *   the title rustdoc gives it.
  * - Footnotes are renumbered per chapter, which lists only those it cites.
  * - A chapter's heading becomes its page's `h1`, its subheadings shifting to match, and rustdoc's
  *   `§` permalinks and HTML comments go.
@@ -21,6 +22,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { toHtml } from "hast-util-to-html";
 
+import { DATA_PAGES, type EntryUrls, readEntryUrls } from "./entry-links";
 import {
   type HtmlNode,
   type RenderedLink,
@@ -186,7 +188,8 @@ function fail(page: string, errors: string[]): never {
 
 /**
  * Cut the top-level `nodes` of rendered page `page`, which cite `footnotes`, into the chapters
- * `manifest` lists. Also returns the API links the chapters keep, whose fragments rustdoc doesn't
+ * `manifest` lists, sending a link to a built-in entry's section, as `entryUrls` lists them, to the
+ * app's page for it. Also returns the API links the chapters keep, whose fragments rustdoc doesn't
  * check.
  */
 export function buildReference(
@@ -194,6 +197,7 @@ export function buildReference(
   page: string,
   nodes: HtmlNode[],
   footnotes: ReadonlyMap<string, HtmlNode>,
+  entryUrls: EntryUrls = new Map(),
 ): { reference: Reference; apiLinks: RenderedLink[] } {
   const errors = manifestErrors(manifest);
   const listed = new Map(manifest.chapters.map((chapter) => [chapter.id, chapter]));
@@ -268,6 +272,12 @@ export function buildReference(
       if (/^[a-z][a-z\d+.-]*:/i.test(href)) return; // Another site's
       const url = siteUrl(page, href);
       const [target, fragment] = url.split("#");
+      const entry = entryUrls.get(url);
+      if (entry !== undefined) {
+        properties.href = entry;
+        delete properties.title; // Only names the data page's module, which the link leaves
+        return;
+      }
       if (target !== `${SITE_ROOT}/${page}`) {
         // Another rustdoc page, such as an API item's, keeping the title that names the item
         properties.href = url;
@@ -361,9 +371,24 @@ export function unownedAnchors(urls: string[], anchors: Reference["anchors"]): s
 }
 
 /**
+ * Whether `url`, a site URL as {@link siteUrl} gives it, is to a section of a data page, other than
+ * a footnote, whose backreferences to uncited definitions rustdoc leaves dangling.
+ */
+function intoDataPage(url: string): boolean {
+  const [target, fragment] = url.split("#");
+  return (
+    !!fragment &&
+    !FOOTNOTE_ID.test(fragment) &&
+    Object.values(DATA_PAGES).some((page) => target === `${SITE_ROOT}/${page}`)
+  );
+}
+
+/**
  * {@link buildReference} from the crate's rendered docs, checking its API links' fragments too,
  * and that a chapter owns each anchor the other pages link to, so a link from an API item into
- * the docs has a chapter to go to. Rustdoc checks the module a link names, not its fragment.
+ * the docs has a chapter to go to, and that each link into a data page's section, which sends a
+ * reader to a built-in entry, names one that exists. Rustdoc checks the module a link names, not
+ * its fragment.
  */
 export function readReference(): Reference {
   const { reference, apiLinks } = buildReference(
@@ -371,15 +396,25 @@ export function readReference(): Reference {
     REFERENCE_PAGE,
     readDocblock(REFERENCE_PAGE),
     readFootnotes(REFERENCE_PAGE),
+    readEntryUrls(),
   );
   const broken = brokenAnchors(apiLinks).map(({ url }) => `No anchor for ${url}`);
-  const unowned = renderedPages()
+  const pages = renderedPages();
+  const unowned = pages
     .filter((page) => page !== REFERENCE_PAGE)
     .flatMap((page) =>
       unownedAnchors(readLinkUrls(page), reference.anchors).map(
         (id) => `${page} links to #${id}, which no chapter owns`,
       ),
     );
-  if (broken.length > 0 || unowned.length > 0) fail(REFERENCE_PAGE, [...broken, ...unowned]);
+  const dangling = pages.flatMap((page) =>
+    brokenAnchors(
+      readLinkUrls(page)
+        .filter(intoDataPage)
+        .map((url) => ({ text: "", url })),
+    ).map(({ url }) => `${page} links to ${url}, which has no such section`),
+  );
+  const errors = [...broken, ...unowned, ...dangling];
+  if (errors.length > 0) fail(REFERENCE_PAGE, errors);
   return reference;
 }

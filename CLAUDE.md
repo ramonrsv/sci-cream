@@ -212,7 +212,8 @@ data: one entry per `##` section, its JSON spec in the first code fence and its 
 `pnpm gen:data` resolves them into the tracked `generated/min/*.json` the crate embeds, and the
 gitignored `generated/full/*.json` the app reads, notes and file intros included. After editing,
 rebuild WASM (`pnpm build:package`, which runs `gen:data` first) and re-run `pnpm seed-db` in the
-app to refresh the copies it seeds for the test users.
+app to refresh the copies it seeds for the test users. A note that names another entry links it,
+see "Intra-doc links outside rustdoc".
 
 #### Float assertions
 
@@ -294,6 +295,16 @@ text, and each fragment must name an id on its target page, which rustdoc doesn'
 else is a hard error. A link to an anchor on the `docs` page, such as `crate::docs#pod`, goes to
 the Reference chapter that owns it instead, and an anchor no chapter owns is an error too.
 
+A note names another entry as a link to its section, in place of quotes around the name:
+`[Whole Milk](crate::docs::ingredients#whole-milk)`, or under `crate::docs::recipes` for a recipe.
+A citation's title, as in `(Cree, 2017, "Vanilla Ice Cream", p. 120)`, and an entry's own name in
+its notes aren't links. The id is rustdoc's slug of the heading: lowercase, spaces as `-`, and
+anything but letters, digits, `-`, and `_` dropped, so `Goff & Hartel Dry Whey` is
+`goff--hartel-dry-whey`. Rustdoc resolves the link to that section, but the app has a page of its
+own for each entry, so `lib/entry-links.ts` sends it there, in notes, intros, and Reference
+chapters alike: to `/ingredients/<name>` or `/recipes/<author>/<name>`, by their `entrySlug`, the
+paths the app's `lib/entry-pages.ts` serves. An id that no entry's heading has is a hard error.
+
 An equation with a linked constant is a `<code>` group, `<code>x * [CONST]</code>`, since clippy's
 `doc_link_code` rejects a code span joined to a code link. The app's `Markdown` prints raw HTML as
 text, as it also shows users' comments, so `lib/raw-html.ts` rewrites each group as joined code
@@ -306,11 +317,12 @@ pass. CI's `gen_check` runs `gen:data:check`, which validates the pairing and th
 
 `gen:reference` cuts the rendered `docs` page into the app's Reference, a chapter at each heading
 `docs/_chapters.json` lists, with its route and description (`lib/reference.ts`). Links
-between chapters go to the route of the chapter owning their anchor, API links to `/rustdoc/`, and
-footnotes are renumbered per chapter. An `h2` the manifest neither lists nor omits, or a link to
-an anchor no chapter owns, from the docs page or an API item's, as `crate::docs#pod` in a doc
-comment, is a hard error, so a new `docs/*.md` file needs an entry. It reads the docs `gen:data`
-builds, so `gen:all`, `build:package`, and `gen_check` run it after that.
+between chapters go to the route of the chapter owning their anchor, links to an entry's section to
+the app's page for it, API links to `/rustdoc/`, and footnotes are renumbered per chapter. An `h2`
+the manifest neither lists nor omits, or a link to an anchor no chapter owns, from the docs page or
+an API item's, as `crate::docs#pod` in a doc comment, is a hard error, so a new `docs/*.md` file
+needs an entry. It reads the docs `gen:data` builds, so `gen:all`, `build:package`, and
+`gen_check` run it after that.
 
 #### Default vs. reference dairy ingredients
 

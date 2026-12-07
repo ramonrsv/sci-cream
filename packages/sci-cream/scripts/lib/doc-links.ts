@@ -8,23 +8,21 @@
  * the n-th intra-doc link rustdoc rendered in the same section. The two must agree in number and
  * text: a disagreement means this scan read the markdown differently from rustdoc, so it fails
  * rather than write a wrong URL. A link into the crate's own `docs` page, such as
- * `crate::docs#pod`, takes the app's route to the Reference chapter that owns the anchor instead.
+ * `crate::docs#pod`, takes the app's route to the Reference chapter that owns the anchor instead,
+ * and one to another entry's section, such as `crate::docs::ingredients#whole-milk`, the app's page
+ * for the entry (see `entry-links.ts`).
  */
+import type { EntryUrls } from "./entry-links";
 import { CODE_FENCE, CODE_SPAN, blank } from "./markdown-code";
 import { referenceUrl, type Reference } from "./reference";
 import {
   brokenAnchors,
+  comparable,
   readDocblock,
   renderedLinks,
   splitSections,
   type RenderedLink,
 } from "./rustdoc-html";
-
-/** The page `src/docs.rs` renders each data directory's notes on. */
-export const DATA_PAGES = {
-  ingredients: "sci_cream/docs/ingredients/index.html",
-  recipes: "sci_cream/docs/recipes/index.html",
-} as const;
 
 /** A shortcut link to a code-formatted path, `` [`Path`] ``, but no inline link or definition. */
 const SHORTCUT_LINK = /\[`([^`\n]+)`\](?![(:])/g;
@@ -96,22 +94,6 @@ export function findCitations(markdown: string): Citation[] {
 }
 
 /**
- * `text` as compared: rustdoc's smart punctuation undone, markup and escape characters
- * dropped, and whitespace collapsed.
- */
-export function comparable(text: string): string {
-  return text
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/—/g, "---")
-    .replace(/–/g, "--")
-    .replace(/…/g, "...")
-    .replace(/[`*_\\]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/**
  * `markdown` with each citation rewritten as a link to the URL rustdoc rendered for it.
  *
  * `label` names the source in errors, and `rendered` holds the intra-doc links rustdoc rendered for
@@ -154,19 +136,24 @@ export interface DataPageLinks {
  *
  * A data file's `#` title renders as an `h2` and each `##` entry as an `h3`, whose section runs to
  * the next heading of either, so an `h2`'s section is the file's intro. A link into the `docs`
- * page goes to the `reference` chapter owning its anchor ({@link referenceUrl}). A link to an
- * anchor its target page lacks, or that no chapter owns, is an error here.
+ * page goes to the `reference` chapter owning its anchor ({@link referenceUrl}), and one to an
+ * entry's section, which `entries` lists, to the app's page for the entry. A link to an anchor its
+ * target page lacks, or that no chapter owns, is an error here.
  */
 export function readDataPageLinks(
   page: string,
   reference: Omit<Reference, "chapters">,
+  entries: EntryUrls,
 ): DataPageLinks {
   const sections = splitSections(readDocblock(page), ({ tagName }) =>
     ["h2", "h3"].includes(tagName ?? ""),
   );
 
   /** A rendered link where the app serves its target. */
-  const served = (link: RenderedLink) => ({ ...link, url: referenceUrl(link.url, reference) });
+  const served = (link: RenderedLink) => ({
+    ...link,
+    url: entries.get(link.url) ?? referenceUrl(link.url, reference),
+  });
 
   const links: DataPageLinks = { intros: new Map(), entries: new Map() };
   for (const { heading, title, nodes } of sections) {

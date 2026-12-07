@@ -1,5 +1,6 @@
 //! [`AliasSpec`] and associated implementations, for defining ingredients as aliases of other
-//! ingredients, e.g. "Whole Milk" can be an alias of "3.25% Milk", etc.
+//! ingredients, e.g. [Whole Milk](crate::docs::ingredients#whole-milk) can be an alias of [3.25%
+//! Milk](crate::docs::ingredients#325-milk), etc.
 
 use serde::{Deserialize, Serialize};
 
@@ -11,7 +12,8 @@ use crate::{
 };
 
 /// Alias spec, which allows an ingredient to be defined as an alias of another ingredient, e.g.
-/// "Whole Milk" can be an alias of "3.25% Milk", etc.
+/// [Whole Milk](crate::docs::ingredients#whole-milk) can be an alias of [3.25%
+/// Milk](crate::docs::ingredients#325-milk), etc.
 ///
 /// The [`alias`](Self::alias) field is the name of the alias ingredient, and the
 /// [`for_name`](Self::for_name) field is the name of the ingredient it is an alias for. As with

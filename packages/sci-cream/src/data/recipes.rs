@@ -27,7 +27,7 @@ const EMBEDDED_RECIPES_JSON_DATA_FILES_CONTENT: &[(&str, &str)] = &[
 /// Struct representing a recipe entry, deserialized from JSON.
 #[derive(PartialEq, Serialize, Deserialize, Debug, Clone)]
 pub struct RecipeEntry {
-    /// The name of the recipe, e.g. "Standard Base"
+    /// The name of the recipe, e.g. [Standard Base](crate::docs::recipes#standard-base)
     pub name: String,
     /// Optional author of the recipe, e.g. "Underbelly"
     pub author: Option<String>,

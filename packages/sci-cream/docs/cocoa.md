@@ -64,9 +64,11 @@ total, cocoa butter included. Cocoa powder contains chiefly cocoa solids non-fat
 always contains residual fat, typically in grades of 10-12% or 22-24% (Goff & Hartel, 2025,
 p. 105)[^20], or of 20-22%, the EU requiring at least 20% cocoa butter in the dry matter of "cocoa
 powder" (Directive 2000/36/EC, 2000, Annex I A.2)[^84]. The names used to describe the grades can
-vary by jurisdiction; see the "Cocoa Powder, 10/12% Fat", "Cocoa Powder, 20/22% Fat", and "Cocoa
-Powder, 22/24% Fat" ingredients for more information. A product's cocoa solids typically come from
-chocolate liquor, from added cocoa butter, or from cocoa powder.
+vary by jurisdiction; see the [Cocoa Powder, 10/12%
+Fat](crate::docs::ingredients#cocoa-powder-1012-fat), [Cocoa Powder, 20/22%
+Fat](crate::docs::ingredients#cocoa-powder-2022-fat), and [Cocoa Powder, 22/24%
+Fat](crate::docs::ingredients#cocoa-powder-2224-fat) ingredients for more information. A product's
+cocoa solids typically come from chocolate liquor, from added cocoa butter, or from cocoa powder.
 
 [`ChocolateSpec`] and [`CocoaPowderSpec`] can be used to define chocolate and cocoa powder
 ingredients, which have fields for the above terms as well as for [`sugars`](ChocolateSpec::sugars)

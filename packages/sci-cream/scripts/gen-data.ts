@@ -31,8 +31,10 @@
  * Comments and intros also cite crate items the way rustdoc resolves them, e.g.
  * `[POD](crate::docs#pod)`. The app renders them outside rustdoc, where those are dead links, so
  * each is rewritten to the link rustdoc rendered for it on the data's `docs` page: into the app's
- * hosted copy at `/rustdoc/` (`lib/doc-links.ts`), or into its Reference for an anchor on the
- * crate's own `docs` page (`lib/reference.ts`). A citation rendered differently is a hard error.
+ * hosted copy at `/rustdoc/` (`lib/doc-links.ts`), into its Reference for an anchor on the crate's
+ * own `docs` page (`lib/reference.ts`), or to its page for a built-in entry that a note names, as
+ * in `[Whole Milk](crate::docs::ingredients#whole-milk)` (`lib/entry-links.ts`). A citation
+ * rendered differently is a hard error.
  *
  * The app's renderer prints raw HTML as text, so comments and intros leave out HTML comments, and
  * each `<code>` group, an expression with links, becomes joined code spans (`lib/raw-html.ts`). Any
@@ -53,13 +55,19 @@ import path from "node:path";
 import { type Bibliography, citeBibliography } from "../src/ts/citations";
 import { readBibliography } from "./lib/bibliography";
 import { entryLabel, parseDataSource } from "./lib/data-entries";
-import { DATA_PAGES, comparable, pairDocLinks, readDataPageLinks } from "./lib/doc-links";
+import { pairDocLinks, readDataPageLinks } from "./lib/doc-links";
+import {
+  DATA_DIRS,
+  DATA_PAGES,
+  type DataDir,
+  type EntryUrls,
+  readEntryUrls,
+} from "./lib/entry-links";
 import { findRawHtml, joinCodeGroups } from "./lib/raw-html";
 import { readReference, type Reference } from "./lib/reference";
-import type { RenderedLink } from "./lib/rustdoc-html";
+import { type RenderedLink, comparable } from "./lib/rustdoc-html";
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..");
-const SOURCE_DIRS = ["ingredients", "recipes"] as const;
 const BIBLIOGRAPHY_JSON = path.join(PKG_ROOT, "docs", "generated", "bibliography.json");
 
 /** Which variants to emit: `full` (with comments) for the app, `min` (comment-free) for binary. */
@@ -75,12 +83,13 @@ interface NotesResolver {
 
 /** The {@link NotesResolver} of `dir`, pairing links against the page it renders on. */
 function makeNotesResolver(
-  dir: (typeof SOURCE_DIRS)[number],
+  dir: DataDir,
   bibliography: Bibliography,
   reference: Reference,
+  entries: EntryUrls,
 ) {
   const page = DATA_PAGES[dir];
-  const rendered = readDataPageLinks(page, reference);
+  const rendered = readDataPageLinks(page, reference, entries);
 
   /** `markdown`, named `label` in errors, given `links`, the ones rustdoc rendered for it. */
   const resolve = (label: string, markdown: string, links: RenderedLink[] | undefined): string => {
@@ -109,15 +118,18 @@ function generate(kinds: ReadonlySet<Kind>): Map<string, string> {
   /** The `full` inputs, loaded once — and only for `full`, since `min` precedes the docs build. */
   const bibliography = kinds.has("full") ? readBibliography() : undefined;
   const reference = kinds.has("full") ? readReference() : undefined;
+  const entries = kinds.has("full") ? readEntryUrls() : undefined;
   const outputs = new Map<string, string>();
 
   if (bibliography !== undefined) {
     const json = JSON.stringify(Object.fromEntries(bibliography), null, 2);
     outputs.set(BIBLIOGRAPHY_JSON, `${json}\n`);
   }
-  for (const dir of SOURCE_DIRS) {
+  for (const dir of DATA_DIRS) {
     const resolver =
-      bibliography && reference ? makeNotesResolver(dir, bibliography, reference) : undefined;
+      bibliography && reference && entries
+        ? makeNotesResolver(dir, bibliography, reference, entries)
+        : undefined;
     const base = path.join(PKG_ROOT, "data", dir);
     const sources = fs
       .readdirSync(base)

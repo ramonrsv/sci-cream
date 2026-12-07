@@ -93,6 +93,22 @@ export function textOf(node: HtmlNode): string {
 }
 
 /**
+ * `text` as compared, whether authored or as rustdoc rendered it: rustdoc's smart punctuation
+ * undone, markup and escape characters dropped, and whitespace collapsed.
+ */
+export function comparable(text: string): string {
+  return text
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/—/g, "---")
+    .replace(/–/g, "--")
+    .replace(/…/g, "...")
+    .replace(/[`*_\\]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * The `docblock` of a module page: its own documentation, footnote list included.
  *
  * `html` is the whole page, and `page` names it in errors. Outside the `docblock` sit rustdoc's

@@ -3,15 +3,10 @@ import path from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { type DataSource, type Entry, entryLabel, parseDataSource } from "./data-entries";
-import {
-  DATA_PAGES,
-  comparable,
-  findCitations,
-  pairDocLinks,
-  readDataPageLinks,
-} from "./doc-links";
+import { findCitations, pairDocLinks, readDataPageLinks } from "./doc-links";
+import { DATA_PAGES, type EntryUrls, readEntryUrls } from "./entry-links";
 import { REFERENCE_PAGE, type Reference, readReference } from "./reference";
-import { DOC_ROOT, SITE_ROOT, brokenAnchors } from "./rustdoc-html";
+import { DOC_ROOT, SITE_ROOT, brokenAnchors, comparable } from "./rustdoc-html";
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -153,10 +148,14 @@ describe("the rendered docs", () => {
   /** The Reference cut from the same docs, whose chapters the links into its page go to. */
   const reference = () => (built ??= readReference());
 
+  let builtEntries: EntryUrls | undefined;
+  /** Where the app opens each entry, whose sections the links to entries go to. */
+  const entries = () => (builtEntries ??= readEntryUrls());
+
   test("pair with every data entry's citations", () => {
     const failures: string[] = [];
     for (const [dir, page] of Object.entries(DATA_PAGES)) {
-      const rendered = readDataPageLinks(page, reference()).entries;
+      const rendered = readDataPageLinks(page, reference(), entries()).entries;
       for (const entry of commentedEntries(dir)) {
         const label = entryLabel(entry);
         const links = rendered.get(comparable(label));
@@ -178,7 +177,7 @@ describe("the rendered docs", () => {
     const failures: string[] = [];
     let intros = 0;
     for (const [dir, page] of Object.entries(DATA_PAGES)) {
-      const rendered = readDataPageLinks(page, reference()).intros;
+      const rendered = readDataPageLinks(page, reference(), entries()).intros;
       for (const { title, intro } of dataSources(dir)) {
         if (intro === undefined) continue;
         intros += 1;
@@ -209,12 +208,16 @@ describe("the rendered docs", () => {
   /** Every intro's and entry's link, where the app serves its target. */
   const dataLinkUrls = () =>
     Object.values(DATA_PAGES).flatMap((page) => {
-      const { intros, entries } = readDataPageLinks(page, reference());
-      return [...intros.values(), ...entries.values()].flat().map(({ url }) => url);
+      const { intros, entries: entryLinks } = readDataPageLinks(page, reference(), entries());
+      return [...intros.values(), ...entryLinks.values()].flat().map(({ url }) => url);
     });
 
-  test("point every intro's and entry's link at an existing page or Reference route", () => {
-    const routes = new Set([reference().root, ...Object.values(reference().anchors)]);
+  test("point every intro's and entry's link at an existing page, Reference route, or entry", () => {
+    const routes = new Set([
+      reference().root,
+      ...Object.values(reference().anchors),
+      ...entries().values(),
+    ]);
     const urls = dataLinkUrls();
     const missing = urls.filter((url) => {
       if (routes.has(url)) return false;

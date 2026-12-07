@@ -82,7 +82,8 @@ pub enum Category {
 /// calculations, and does not depend on the other fields.
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 pub struct Ingredient {
-    /// The name of the ingredient, usually required to be unique, e.g. "Whole Milk", "Sucrose"
+    /// The name of the ingredient, usually required to be unique, e.g. [Whole
+    /// Milk](crate::docs::ingredients#whole-milk), [Sucrose](crate::docs::ingredients#sucrose)
     pub name: String,
     /// The category of the ingredient, e.g. [`Category::Dairy`], [`Category::Sweetener`], etc.
     pub category: Category,

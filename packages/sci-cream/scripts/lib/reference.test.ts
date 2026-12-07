@@ -47,9 +47,9 @@ const MANIFEST: ReferenceManifest = {
 };
 
 /** {@link buildReference} for a module page whose docblock is `docblock`. */
-function cut(manifest = MANIFEST, docblock = DOCBLOCK) {
+function cut(manifest = MANIFEST, docblock = DOCBLOCK, entryUrls?: Map<string, string>) {
   const html = `<html><body><section id="main-content"><div class="docblock">${docblock}</div></section></body></html>`;
-  return buildReference(manifest, PAGE, docblockOf(html, PAGE), footnotesOf(html, PAGE));
+  return buildReference(manifest, PAGE, docblockOf(html, PAGE), footnotesOf(html, PAGE), entryUrls);
 }
 
 /** The HTML of the chapter at `slug`. */
@@ -103,6 +103,32 @@ describe("buildReference", () => {
       `<a href="${url}" title="struct sci_cream::composition::Sugars">`,
     );
     expect(apiLinks).toEqual([{ text: "Sugars", url }]);
+  });
+
+  test("points a link to a built-in entry's section at the app's page for it, without a title", () => {
+    const section = "/rustdoc/sci_cream/docs/ingredients/index.html#whole-milk";
+    const link =
+      '<a href="ingredients/index.html#whole-milk" title="mod sci_cream::docs::ingredients">Whole Milk</a>';
+    const docblock = DOCBLOCK.replace("<p>Sour", `<p>${link} Sour`);
+    const { reference, apiLinks } = cut(
+      MANIFEST,
+      docblock,
+      new Map([[section, "/ingredients/whole-milk"]]),
+    );
+    expect(reference.chapters[2].html).toContain(
+      '<a href="/ingredients/whole-milk">Whole Milk</a>',
+    );
+    // Its fragment is the entry's, so there is none left for rustdoc to have missed
+    expect(apiLinks.map(({ url }) => url)).not.toContain(section);
+  });
+
+  test("keeps a link to a section of a data page that is no entry's an API link", () => {
+    const section = "/rustdoc/sci_cream/docs/ingredients/index.html#dairy";
+    const link =
+      '<a href="ingredients/index.html#dairy" title="mod sci_cream::docs::ingredients">dairy</a>';
+    const docblock = DOCBLOCK.replace("<p>Sour", `<p>${link} Sour`);
+    const { apiLinks } = cut(MANIFEST, docblock, new Map());
+    expect(apiLinks).toContainEqual({ text: "dairy", url: section });
   });
 
   test("gives every id a chapter defines its URL, a chapter's own heading its route", () => {
@@ -247,9 +273,16 @@ describe("the crate's Reference", () => {
   test("leaves no link relative to rustdoc's page", () => {
     for (const { slug, html } of reference().chapters) {
       for (const [, href] of html.matchAll(/href="([^"]*)"/g)) {
-        expect(href, slug).toMatch(/^(\/docs\/reference(\/|$)|\/rustdoc\/|#|https?:\/\/)/);
+        expect(href, slug).toMatch(
+          /^(\/docs\/reference(\/|$)|\/rustdoc\/|\/ingredients\/|\/recipes\/|#|https?:\/\/)/,
+        );
       }
     }
+  });
+
+  test("sends a link naming a built-in entry to the app's page for it", () => {
+    const cocoa = reference().chapters.find(({ slug }) => slug === "cocoa")?.html ?? "";
+    expect(cocoa).toContain('<a href="/ingredients/cocoa-powder-10-12-fat">Cocoa Powder, 10/12%');
   });
 
   test("points each link into the Reference at an anchor a chapter defines", () => {
