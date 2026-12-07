@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796663857469,
+  "lastUpdate": 1796663868062,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -852776,6 +852776,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a6efadb3b03eb0a874a57b6a10002e31b3789635"
         },
         "date": 1796662944763,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2063.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 733.36,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2466.67,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "867989035cbbfd6ed4f69127a1f82476aaaaeff5",
+          "message": "Give built-in recipes pages of their own\n\nEach built-in recipe has a static page at /recipes/<author>/<name>,\nby the slugs of its author and name, and an embed at the same path\nunder /share/embed. Both show the share viewer's detail, given the\nrecipe, so the prerendered HTML holds its rows and mix properties.\nA built-in shows its data file's intro, collapsed, and its page\nlinks back to the search.\n\nAny unknown path, an unknown slug included, gets the site's new 404\npage, which links to the recipe and ingredient searches. Every path\nunder /share/embed may be framed by other sites. The sitemap lists\nthe recipe pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T11:34:37-05:00",
+          "tree_id": "db4dd73dbdf109e642b52b4f07f0835c51f297c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/867989035cbbfd6ed4f69127a1f82476aaaaeff5"
+        },
+        "date": 1796663774799,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
