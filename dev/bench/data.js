@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796685910432,
+  "lastUpdate": 1796685915178,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -837020,6 +837020,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/241c6f63f548a55658a688810b4aa6b710d9d4eb"
         },
         "date": 1796682078777,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e5e11f656af3c07969da45a55496a4965238c906",
+          "message": "Open an embed's links to the app in a new tab\n\nAn embed's frame can't navigate away from the recipe it shows, yet the\nlinks its notes hold to the Reference and the API docs, in a shared\nrecipe's comments and a built-in's file intro, opened in place, loading\nthe page inside the frame. In an embed they now open in a new tab, as\nits \"View full recipe\" link does; elsewhere they still open in place.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T17:22:34-05:00",
+          "tree_id": "e7f22192d82d2fd3c2b78accdb0897d8e81da220",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e5e11f656af3c07969da45a55496a4965238c906"
+        },
+        "date": 1796685913992,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
