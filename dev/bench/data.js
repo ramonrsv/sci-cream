@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796672457591,
+  "lastUpdate": 1796672515416,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -821939,6 +821939,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.2,
             "range": "0.71",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "084784ea05a635558ef59358d5b02f6d600d01ff",
+          "message": "Link built-in entries to their pages\n\nThe Share dialogs' links by name and embed snippet now give a built-in\nentry's page, and the search's detail panel links a built-in to its\npage with an Open page button, before Share. The recipe search links a\nbuilt-in's author to their page, as the recipe page does. Links by\nname, ?name=..., still open, but nothing makes them.\n\nEvery built-in recipe has an author, so the recipe search's mocked\nbuilt-in gets one. Its test of no author moves to a saved recipe, and\nthe link test of a built-in without an author goes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T14:09:27-05:00",
+          "tree_id": "e93e83a714f482b08311a8146f52a10da1c7308f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/084784ea05a635558ef59358d5b02f6d600d01ff"
+        },
+        "date": 1796672448400,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 50.46,
+            "range": "7.77",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.08,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.06,
+            "range": "2.97",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126.5,
+            "range": "16.24",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 37,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126.5,
+            "range": "16.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 47.41,
+            "range": "7.60",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "1.14",
             "unit": "ms"
           }
         ]
