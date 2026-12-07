@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796668092054,
+  "lastUpdate": 1796668185983,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -819853,6 +819853,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.61,
             "range": "0.34",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a73a804090aa75c5117dd97f9c8dce3a799c7353",
+          "message": "Add pages for recipe authors\n\nEach built-in recipe's author has a static page at /recipes/<author>:\nthe author's recipes, each linking to its page, then their data\nfile's intro in full. A recipe's page links its author to theirs.\nThe sitemap lists the author pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T13:11:18-05:00",
+          "tree_id": "6598ad34591636c3d34dde5be0ba963a997da894",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a73a804090aa75c5117dd97f9c8dce3a799c7353"
+        },
+        "date": 1796668067063,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.09,
+            "range": "10.56",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.78,
+            "range": "5.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.73,
+            "range": "5.82",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 200.5,
+            "range": "17.49",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 200.5,
+            "range": "17.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 78.75,
+            "range": "10.02",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4,
+            "range": "0.58",
             "unit": "ms"
           }
         ]
