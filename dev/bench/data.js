@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796686719920,
+  "lastUpdate": 1796686965441,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -676666,6 +676666,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 534.75,
             "range": "14.12",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f462b68e109434df0c57786e3ca1be8f10ca4cb4",
+          "message": "Send links to an entry's section to its page\n\nA note, a Reference chapter, or a doc comment can now name a built-in\nentry as an intra-doc link to its section on the data pages, as in\n`[Whole Milk](crate::docs::ingredients#whole-milk)`. Rustdoc resolves\nit to that section; in the notes and the Reference the app shows, it\ngoes to the entry's own page instead, `/ingredients/<name>` or\n`/recipes/<author>/<name>` by their slugs. A link to a section no entry\nhas is a hard error, from a doc comment too.\n\nThe cocoa chapter and the doc comments that named entries in quotes\nnow link them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T17:45:33-05:00",
+          "tree_id": "3c7b730fb48a9fa8d546caf051d40e46709c088e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f462b68e109434df0c57786e3ca1be8f10ca4cb4"
+        },
+        "date": 1796686872852,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.75,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 52.13,
+            "range": "3.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1980.63,
+            "range": "30.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 362.5,
+            "range": "3.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 334.75,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 386,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 16579,
+            "range": "67.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.15,
+            "range": "1.53",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 37.5,
+            "range": "35.31",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 114.09,
+            "range": "85.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 794.63,
+            "range": "40.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46.88,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 46.5,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.75,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.13,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 119.5,
+            "range": "4.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 65,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.64,
+            "range": "0.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.49,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 561.13,
+            "range": "14.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 624,
+            "range": "25.71",
             "unit": "ms"
           }
         ]
