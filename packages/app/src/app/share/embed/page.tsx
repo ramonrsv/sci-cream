@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Shared Recipe", robots: { index: fal
 /**
  * Iframe-friendly share viewer: same payload format as `/share`, minimal chrome (the navbar shell
  * also skips itself on this route), and a "View full recipe" link instead of calculator actions.
- * This is the only route served with `frame-ancestors *` (see `next.config.ts`).
+ * It and the routes under it are the only ones served with `frame-ancestors *` (`next.config.ts`).
  */
 export default function ShareEmbedPage() {
   return <ShareViewer embed />;

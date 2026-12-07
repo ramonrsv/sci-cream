@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 
+import { allRecipeEntries } from "@workspace/sci-cream";
+
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
+import { builtInRecipePath } from "@/lib/entry-pages";
 import type { MarkdownPage } from "@/lib/markdown";
 
 // The real docs and Reference, and the blog's posts where a test supplies them
@@ -50,6 +53,14 @@ describe("sitemap", () => {
     for (const slug of getReferenceDocsSlugs()) expect(listed).toContain(`${SITE}/docs/${slug}`);
   });
 
+  it("lists every built-in recipe's page", () => {
+    const listed = urls();
+    expect(listed).toContain(`${SITE}/recipes/underbelly/standard-base`);
+    for (const recipe of allRecipeEntries) {
+      expect(listed).toContain(`${SITE}${builtInRecipePath(recipe)}`);
+    }
+  });
+
   it("lists the published blog posts, dated by their frontmatter", () => {
     withBlogPosts([{ slug: "first-post", frontmatter: { title: "First", date: "2026-05-01" } }]);
     expect(sitemap()).toContainEqual({
@@ -72,6 +83,7 @@ describe("sitemap", () => {
     for (const path of ["/share", "/share/embed", "/signin", "/signup", "/admin/reports"]) {
       expect(listed).not.toContain(`${SITE}${path}`);
     }
+    expect(listed.filter((url) => url.startsWith(`${SITE}/share/`))).toEqual([]);
     expect(listed.filter((url) => url.startsWith(`${SITE}/rustdoc/`))).toEqual([]);
   });
 

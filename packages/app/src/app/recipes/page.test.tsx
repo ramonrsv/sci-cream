@@ -22,7 +22,7 @@ describe("metadata", () => {
 
   it("counts the built-in recipes and names their authors, within a search snippet", () => {
     const { recipeCount, recipeAuthors } = getEmbeddedDataSummary();
-    expect(metadata.description).toContain(`${recipeCount} built-in ice cream recipes`);
+    expect(metadata.description).toContain(`${recipeCount} built-in recipes`);
     for (const author of recipeAuthors) expect(metadata.description).toContain(author);
     expect(metadata.description?.length).toBeLessThanOrEqual(160);
   });

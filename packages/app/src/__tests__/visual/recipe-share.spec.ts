@@ -78,14 +78,22 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed.png");
   });
 
-  test("share embed - built-in recipe by name", async ({ page }) => {
+  test("share embed - built-in recipe", async ({ page }) => {
     // The iframe size suggested by the share dialog's copyable snippet
     await page.setViewportSize({ width: 600, height: 675 });
-    await goToPageAndWaitFor(page, "/share/embed?name=Standard+Base&author=Underbelly");
+    await goToPageAndWaitFor(page, "/share/embed/recipes/underbelly/standard-base");
     await expect(page.getByTestId("share-viewer")).toBeVisible();
     await expect(page.getByTestId("properties-table-pane")).toBeVisible();
 
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed-built-in.png");
+  });
+
+  test("built-in recipe page", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/recipes/underbelly/standard-base");
+    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+
+    await setViewportHeightForAllAppContentScreenshot(page);
+    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("recipe-page.png");
   });
 });
 

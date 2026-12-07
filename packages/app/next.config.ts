@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
       { hostname: "lh3.googleusercontent.com" },
     ],
   },
-  // Framing: 'self' everywhere except /share/embed, which is designed for third-party iframes and
-  // renders no session-scoped controls. Last same-key match wins, so the embed rule must stay last.
+  // Framing: 'self' everywhere except under /share/embed, designed for third-party iframes and
+  // rendering no session-scoped controls. Last same-key match wins, so the embed rule stays last.
   async headers() {
     return [
       // The hosted rustdoc repeats what docs.rs publishes, so it stays out of search results.
@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],
       },
       {
-        source: "/share/embed",
+        source: "/share/embed/:path*",
         headers: [{ key: "Content-Security-Policy", value: "frame-ancestors *" }],
       },
     ];

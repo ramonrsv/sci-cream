@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 
+import { allRecipeEntries } from "@workspace/sci-cream";
+
 import { docsHref } from "@/lib/docs";
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
+import { builtInRecipePath } from "@/lib/entry-pages";
 import { getMarkdownSummaries } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site";
 
@@ -28,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...STATIC_PATHS.map((path) => ({ url: absoluteUrl(path) })),
     ...getMarkdownSummaries("docs").map(({ slug }) => ({ url: absoluteUrl(docsHref(slug)) })),
     ...getReferenceDocsSlugs().map((slug) => ({ url: absoluteUrl(docsHref(slug)) })),
+    ...allRecipeEntries.map((recipe) => ({ url: absoluteUrl(builtInRecipePath(recipe)) })),
     ...getMarkdownSummaries("blog").map(({ slug, frontmatter }) => ({
       url: absoluteUrl(`/blog/${slug}`),
       lastModified: frontmatter.updated ?? frontmatter.date,

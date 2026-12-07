@@ -13,7 +13,7 @@ const { recipeCount, recipeAuthors } = getEmbeddedDataSummary();
 export const metadata: Metadata = pageMetadata({
   title: "Ice Cream Recipes",
   description:
-    `Start from ${recipeCount} built-in ice cream recipes by ${LIST_FORMAT.format(recipeAuthors)}, ` +
+    `Start from ${recipeCount} built-in recipes by ${LIST_FORMAT.format(recipeAuthors)}, ` +
     "or save and share your own.",
   path: "/recipes",
 });

@@ -201,11 +201,15 @@ test.describe("Recipe Share Links", () => {
     await expect(page.frameLocator("#blocked").getByTestId("share-viewer")).toHaveCount(0);
   });
 
-  test("only the embed route is served with permissive frame-ancestors", async ({ request }) => {
-    const share = await request.get("/share");
-    expect(share.headers()["content-security-policy"]).toContain("frame-ancestors 'self'");
+  test("only the embed routes are served with permissive frame-ancestors", async ({ request }) => {
+    for (const path of ["/share", "/recipes/underbelly/standard-base"]) {
+      const page = await request.get(path);
+      expect(page.headers()["content-security-policy"]).toContain("frame-ancestors 'self'");
+    }
 
-    const embed = await request.get("/share/embed");
-    expect(embed.headers()["content-security-policy"]).toContain("frame-ancestors *");
+    for (const path of ["/share/embed", "/share/embed/recipes/underbelly/standard-base"]) {
+      const embed = await request.get(path);
+      expect(embed.headers()["content-security-policy"]).toContain("frame-ancestors *");
+    }
   });
 });

@@ -118,7 +118,7 @@ test.describe("Links to built-in entries", () => {
     await expect(viewer.getByRole("heading", { name: RECIPE })).toBeVisible();
     await expect(viewer.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
       "href",
-      RECIPE_LINK,
+      "/recipes/underbelly/standard-base",
     );
   });
 });

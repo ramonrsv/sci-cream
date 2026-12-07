@@ -1,10 +1,11 @@
 import "@testing-library/jest-dom/vitest";
 
 import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act, within } from "@testing-library/react";
 
-import type { LightRecipe } from "@workspace/sci-cream";
+import { allRecipeEntries, recipeEntryId, type LightRecipe } from "@workspace/sci-cream";
 
 import { ShareViewer } from "./recipe-share-viewer";
 import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
@@ -241,6 +242,65 @@ describe("ShareViewer", () => {
     });
   });
 
+  describe("a built-in recipe its page gives", () => {
+    const STANDARD_BASE = allRecipeEntries.find(
+      (entry) => recipeEntryId(entry) === "Underbelly: Standard Base",
+    )!;
+
+    it("holds the recipe in its server render, before any effect runs", () => {
+      const html = renderToString(<ShareViewer builtIn={STANDARD_BASE} />);
+
+      expect(html).toContain("Standard Base");
+      expect(html).toContain("Skimmed Milk Powder");
+      expect(html).not.toContain("Loading shared recipe");
+    });
+
+    it("shows the recipe, with its author and tag", () => {
+      render(<ShareViewer builtIn={STANDARD_BASE} />);
+
+      expect(screen.getByRole("heading", { name: "Standard Base" })).toBeVisible();
+      expect(screen.getByText("Underbelly")).toBeVisible();
+      expect(screen.getByText("built-in")).toBeVisible();
+      expect(screen.getByRole("cell", { name: "Skimmed Milk Powder" })).toBeVisible();
+      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+    });
+
+    it("shows its data file's intro, collapsed", () => {
+      render(<ShareViewer builtIn={STANDARD_BASE} />);
+
+      const intro = screen.getByText("About Underbelly Recipes").closest("details");
+      expect(intro).toBeInTheDocument();
+      expect(intro).not.toHaveAttribute("open");
+    });
+
+    it("links back to the recipe search", () => {
+      render(<ShareViewer builtIn={STANDARD_BASE} />);
+
+      expect(screen.getByRole("link", { name: "All recipes" })).toHaveAttribute("href", "/recipes");
+    });
+
+    it("in the embed, links the full recipe to its page, and shows the intro", () => {
+      render(<ShareViewer embed builtIn={STANDARD_BASE} />);
+
+      expect(screen.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
+        "href",
+        "/recipes/underbelly/standard-base",
+      );
+      expect(screen.queryByRole("link", { name: "All recipes" })).not.toBeInTheDocument();
+      expect(screen.getByText("About Underbelly Recipes").closest("details")).not.toHaveAttribute(
+        "open",
+      );
+    });
+
+    it("leaves the intro and the link to the search off a shared recipe", async () => {
+      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+
+      await screen.findByRole("heading", { name: "Shared Base" });
+      expect(screen.queryByText(/^About /)).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: "All recipes" })).not.toBeInTheDocument();
+    });
+  });
+
   describe("embed of a built-in recipe by name", () => {
     /** Open the viewer on `url`, whose params and fragment it reads on mount. */
     function renderAt(url: string, ui = <ShareViewer embed />) {
@@ -271,13 +331,13 @@ describe("ShareViewer", () => {
       expect(screen.queryByText("built-in")).not.toBeInTheDocument();
     });
 
-    it("links the full recipe to its page by name", async () => {
+    it("links the full recipe to its page", async () => {
       renderAt("/share/embed?name=Standard+Base&author=Underbelly");
 
       await screen.findByRole("heading", { name: "Standard Base" });
       expect(screen.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
         "href",
-        "/recipes?name=Standard+Base&author=Underbelly",
+        "/recipes/underbelly/standard-base",
       );
     });
 

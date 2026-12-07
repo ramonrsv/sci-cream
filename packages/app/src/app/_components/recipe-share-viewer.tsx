@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
-import { allRecipeEntries, recipeEntryId } from "@workspace/sci-cream";
+import {
+  allRecipeEntries,
+  recipeEntryId,
+  recipeEntryIntro,
+  type RecipeEntryJson,
+} from "@workspace/sci-cream";
 
 import { LoadAction } from "@/app/_components/detail-panel";
+import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
 import { VersionBadge } from "@/app/_elements/version-badge";
-import {
-  builtInRecipeUrl,
-  parseBuiltInRecipeLink,
-  type BuiltInLink,
-  type BuiltInRecipeRef,
-} from "@/lib/built-in-link";
+import { parseBuiltInRecipeLink, type BuiltInLink } from "@/lib/built-in-link";
+import { builtInRecipePath } from "@/lib/entry-pages";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
+import { NAV_ITEMS } from "@/lib/nav";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import {
   getRecipeStoresFromStorage,
@@ -33,10 +37,10 @@ import {
 import { useFreeOnReplace } from "@/lib/resources/wasm";
 import { MAX_RECIPES } from "@/lib/styles/sizes";
 
-/** Where the shown recipe comes from: a payload in the URL's fragment, or a built-in it names. */
+/** Where the shown recipe comes from: a payload in the URL's fragment, or a built-in entry. */
 type RecipeSource =
   | { kind: "payload"; encoded: string }
-  | { kind: "built-in"; recipe: BuiltInRecipeRef };
+  | { kind: "built-in"; entry: RecipeEntryJson };
 
 /** Progress loading the shown recipe; `ready` carries it as a payload, and where it came from */
 type ViewerState =
@@ -57,17 +61,22 @@ async function decodeFragment(encoded: string): Promise<ViewerState> {
   }
 }
 
-/** The state for the built-in recipe a link names, as the payload sharing it would carry. */
-function builtInState(link: BuiltInLink): ViewerState {
-  const entry = allRecipeEntries.find((e) => recipeEntryId(e) === link.id);
-  if (entry === undefined) return { status: "error", message: link.notFoundText };
-
+/** The state for a built-in recipe, as the payload sharing it would carry. */
+function builtInState(entry: RecipeEntryJson): ViewerState {
   const comments = entry.comments as string | undefined;
   return {
     status: "ready",
     payload: makeSharePayload(entry.name, entry.recipe, entry.evaporation, comments),
-    source: { kind: "built-in", recipe: { name: entry.name, author: entry.author } },
+    source: { kind: "built-in", entry },
   };
+}
+
+/** The state for the built-in recipe a link names, or for its naming none. */
+function linkedState(link: BuiltInLink): ViewerState {
+  const entry = allRecipeEntries.find((e) => recipeEntryId(e) === link.id);
+  return entry === undefined
+    ? { status: "error", message: link.notFoundText }
+    : builtInState(entry);
 }
 
 /** Error state of the share viewer: a friendly message shown in place of any recipe content. */
@@ -82,19 +91,33 @@ function ShareErrorNotice({ message }: { message: string }) {
 }
 
 /**
- * Read-only viewer for a `/share#<payload>` link: recipe name and rows, mix properties, and the
- * FPD graph, computed on an isolated per-payload WASM bridge (never the shared session bridge).
+ * Read-only viewer for a `/share#<payload>` link, or for the built-in recipe `builtIn` its page
+ * gives: recipe name and rows, and mix properties, computed on an isolated per-recipe WASM bridge
+ * (never the shared session bridge). A built-in shows its data file's intro, collapsed.
  *
  * `embed` renders the compact iframe variant: "Open in calculator" (meaningless without the
  * recipient's localStorage origin) is replaced by a "View full recipe" link opening in a new tab.
- * The embed also shows a built-in recipe its URL's params name, whose full page is `/recipes`.
+ * Without `builtIn`, the embed shows a built-in recipe its URL's params name, if they name one.
  */
-export function ShareViewer({ embed = false }: { embed?: boolean }) {
+export function ShareViewer({
+  embed = false,
+  builtIn,
+}: {
+  embed?: boolean;
+  builtIn?: RecipeEntryJson;
+}) {
   const openCalculator = useOpenCalculator();
-  const [state, setState] = useState<ViewerState>({ status: "loading" });
+  const [loaded, setLoaded] = useState<ViewerState>({ status: "loading" });
+
+  // Ready from the first render, so the server's HTML holds the recipe
+  const state = useMemo(
+    () => (builtIn === undefined ? loaded : builtInState(builtIn)),
+    [builtIn, loaded],
+  );
 
   // Load the recipe on mount and on each fragment change, as fragment edits don't remount.
   useEffect(() => {
+    if (builtIn !== undefined) return;
     let cancelled = false;
 
     const load = async () => {
@@ -104,8 +127,8 @@ export function ShareViewer({ embed = false }: { embed?: boolean }) {
       const next =
         link === undefined
           ? await decodeFragment(window.location.hash.slice(1))
-          : builtInState(link);
-      if (!cancelled) setState(next);
+          : linkedState(link);
+      if (!cancelled) setLoaded(next);
     };
 
     void load();
@@ -115,7 +138,7 @@ export function ShareViewer({ embed = false }: { embed?: boolean }) {
       cancelled = true;
       window.removeEventListener("hashchange", onHashChange);
     };
-  }, [embed]);
+  }, [embed, builtIn]);
 
   const shared = useMemo(
     () => (state.status === "ready" ? makeSharedRecipe(state.payload) : undefined),
@@ -151,22 +174,30 @@ export function ShareViewer({ embed = false }: { embed?: boolean }) {
   const { recipe, bridge, allResolved } = resolved!;
   const isBuiltIn = source.kind === "built-in";
   const fullRecipeUrl = isBuiltIn
-    ? builtInRecipeUrl(source.recipe, "")
+    ? builtInRecipePath(source.entry)
     : makeShareUrl(source.encoded, "");
+  const intro = isBuiltIn ? recipeEntryIntro(source.entry) : undefined;
 
   return (
     <div
       className={`flex flex-col gap-3 ${embed ? "p-2" : "page-gutters mx-auto mt-4 max-w-3xl gap-4"}`}
       data-testid="share-viewer"
     >
+      {isBuiltIn && !embed && (
+        <Link
+          href={NAV_ITEMS.recipes.href}
+          className="text-secondary hover:text-primary w-fit text-sm hover:underline"
+        >
+          All recipes
+        </Link>
+      )}
+
       {/* Header: name + source badge on the left; open-in-calculator / full-view on the right */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 className="text-primary text-base font-semibold">{payload.n || "Shared recipe"}</h2>
           <div className="flex flex-wrap items-center gap-2">
-            {isBuiltIn && source.recipe.author && (
-              <span className="text-secondary text-sm">{source.recipe.author}</span>
-            )}
+            {isBuiltIn && <span className="text-secondary text-sm">{source.entry.author}</span>}
             <span className="meta-tag">{isBuiltIn ? "built-in" : "shared recipe"}</span>
             {payload.vn !== undefined && <VersionBadge version={payload.vn} />}
           </div>
@@ -201,12 +232,17 @@ export function ShareViewer({ embed = false }: { embed?: boolean }) {
         </p>
       )}
 
-      {/* Body: ingredient table + mix properties + comments, shared with recipe-search */}
+      {/* Body: ingredient table + mix properties + intro and comments, shared with recipe-search */}
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => bridge.has_ingredient(name)}
         persistKey={embed ? undefined : STORAGE_KEYS.recipeSharePropertiesView}
-        comments={payload.c && <RecipeComments text={payload.c} />}
+        comments={
+          <>
+            {intro && <FileIntro intro={intro} />}
+            {payload.c && <RecipeComments text={payload.c} />}
+          </>
+        }
       />
     </div>
   );
