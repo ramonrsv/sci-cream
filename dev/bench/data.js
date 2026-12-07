@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796682074459,
+  "lastUpdate": 1796682079415,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -835948,6 +835948,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/084784ea05a635558ef59358d5b02f6d600d01ff"
         },
         "date": 1796672367729,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "241c6f63f548a55658a688810b4aa6b710d9d4eb",
+          "message": "Return the search pages to plain search\n\nBuilt-in entries have pages of their own, which every link now goes\nto, so `/recipes` and `/ingredients` stop reading `?name=` links, and\n`/share/embed` its `?name=…&author=…` ones. Links of those forms\nalready shared no longer open their entry. The search keeps its query\nand selection across navigation, with nothing in the URL, and lists\nonly what its filters pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T16:55:45-05:00",
+          "tree_id": "e64c3c49eecaa0916946c5172b0556d7316c7840",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/241c6f63f548a55658a688810b4aa6b710d9d4eb"
+        },
+        "date": 1796682078777,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
