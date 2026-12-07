@@ -18,7 +18,6 @@ import {
   ingredientCategory,
   ingredientComments,
 } from "@/app/_elements/ingredient-detail-body";
-import { parseBuiltInIngredientLink } from "@/lib/built-in-link";
 import { builtInIngredientPath } from "@/lib/entry-pages";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { FileIntro } from "@/app/_elements/file-intro";
@@ -70,9 +69,6 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
   );
 }
 
-/** Reads links to built-in ingredients. */
-const INGREDIENT_LINK = { parse: parseBuiltInIngredientLink };
-
 /**
  * Searchable list of ingredients from the embedded sci-cream dataset and an optional collection
  * of user-saved specs. Built-in entries include aliases; saved entries are independent specs only.
@@ -104,7 +100,6 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       searchPlaceholder="Search by name or category…"
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."
-      link={INGREDIENT_LINK}
       renderListItemSubtitle={renderListItemSubtitle}
       renderDetailPanel={(entry) => <IngredientDetailPanel entry={entry} />}
     />

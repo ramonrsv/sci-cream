@@ -3,18 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-import {
-  allRecipeEntries,
-  recipeEntryId,
-  recipeEntryIntro,
-  type RecipeEntryJson,
-} from "@workspace/sci-cream";
+import { recipeEntryIntro, type RecipeEntryJson } from "@workspace/sci-cream";
 
 import { LoadAction } from "@/app/_components/detail-panel";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
 import { VersionBadge } from "@/app/_elements/version-badge";
-import { parseBuiltInRecipeLink, type BuiltInLink } from "@/lib/built-in-link";
 import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
 import { NAV_ITEMS } from "@/lib/nav";
@@ -71,14 +65,6 @@ function builtInState(entry: RecipeEntryJson): ViewerState {
   };
 }
 
-/** The state for the built-in recipe a link names, or for its naming none. */
-function linkedState(link: BuiltInLink): ViewerState {
-  const entry = allRecipeEntries.find((e) => recipeEntryId(e) === link.id);
-  return entry === undefined
-    ? { status: "error", message: link.notFoundText }
-    : builtInState(entry);
-}
-
 /** Error state of the share viewer: a friendly message shown in place of any recipe content. */
 function ShareErrorNotice({ message }: { message: string }) {
   return (
@@ -97,7 +83,6 @@ function ShareErrorNotice({ message }: { message: string }) {
  *
  * `embed` renders the compact iframe variant: "Open in calculator" (meaningless without the
  * recipient's localStorage origin) is replaced by a "View full recipe" link opening in a new tab.
- * Without `builtIn`, the embed shows a built-in recipe its URL's params name, if they name one.
  */
 export function ShareViewer({
   embed = false,
@@ -121,13 +106,7 @@ export function ShareViewer({
     let cancelled = false;
 
     const load = async () => {
-      const link = embed
-        ? parseBuiltInRecipeLink(new URLSearchParams(window.location.search))
-        : undefined;
-      const next =
-        link === undefined
-          ? await decodeFragment(window.location.hash.slice(1))
-          : linkedState(link);
+      const next = await decodeFragment(window.location.hash.slice(1));
       if (!cancelled) setLoaded(next);
     };
 
@@ -138,7 +117,7 @@ export function ShareViewer({
       cancelled = true;
       window.removeEventListener("hashchange", onHashChange);
     };
-  }, [embed, builtIn]);
+  }, [builtIn]);
 
   const shared = useMemo(
     () => (state.status === "ready" ? makeSharedRecipe(state.payload) : undefined),

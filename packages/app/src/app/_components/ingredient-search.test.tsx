@@ -26,11 +26,6 @@ vi.mock("@/lib/data/ingredients", () => ({
   fetchAllUserIngredientSpecs: vi.fn().mockResolvedValue([]),
 }));
 
-/** The URL's params, as `useSearchParams` gives them, for links to built-in ingredients. */
-const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }));
-
-vi.mock("next/navigation", () => ({ useSearchParams: () => searchParams.current }));
-
 const MOCK_EMBEDDED_ENTRIES = vi.hoisted((): SpecEntryJson[] => [
   { name: "1% Milk", category: "Dairy", DairySimpleSpec: { fat: 1 } },
   { name: "3.25% Milk", category: "Dairy", DairySimpleSpec: { fat: 3.25 } },
@@ -410,29 +405,6 @@ describe("IngredientSearch", () => {
   });
 
   describe("links", () => {
-    beforeEach(() => {
-      searchParams.current = new URLSearchParams();
-      window.history.replaceState(null, "", "/ingredients");
-    });
-
-    it("opens on the linked built-in ingredient", () => {
-      searchParams.current = new URLSearchParams({ name: "Sealtest 3.25% Milk" });
-      render(<IngredientSearch />);
-      expect(screen.getByRole("heading", { name: "Sealtest 3.25% Milk" })).toBeInTheDocument();
-    });
-
-    it("opens on a linked alias", () => {
-      searchParams.current = new URLSearchParams({ name: "Whole Milk" });
-      render(<IngredientSearch />);
-      expect(screen.getByRole("heading", { name: "Whole Milk" })).toBeInTheDocument();
-    });
-
-    it("tells of a link naming no built-in ingredient", () => {
-      searchParams.current = new URLSearchParams({ name: "Fructose" });
-      render(<IngredientSearch savedSpecs={[savedFructose]} />);
-      expect(screen.getByText('No built-in ingredient named "Fructose".')).toBeInTheDocument();
-    });
-
     it("shares a built-in ingredient by a link to its page", async () => {
       render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Sealtest 3.25% Milk/ }));

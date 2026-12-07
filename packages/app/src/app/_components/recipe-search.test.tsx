@@ -38,11 +38,6 @@ vi.mock("next-auth/react", () => ({
   useSession: vi.fn().mockReturnValue({ data: null, status: "unauthenticated" }),
 }));
 
-/** The URL's params, as `useSearchParams` gives them, for links to built-in recipes. */
-const searchParams = vi.hoisted(() => ({ current: new URLSearchParams() }));
-
-vi.mock("next/navigation", () => ({ useSearchParams: () => searchParams.current }));
-
 vi.mock("@/lib/data/ingredients", () => ({
   fetchAllUserIngredientSpecs: vi.fn().mockResolvedValue([]),
 }));
@@ -444,39 +439,6 @@ describe("RecipeSearch", () => {
   });
 
   describe("links", () => {
-    const FAVOURITES_KEY = `${STORAGE_KEYS.recipeSearch}:favourites`;
-    const RATING_KEY = `${STORAGE_KEYS.recipeSearch}:rating`;
-
-    beforeEach(() => {
-      searchParams.current = new URLSearchParams();
-      window.history.replaceState(null, "", "/recipes");
-    });
-
-    it("opens on the linked built-in, listed whatever the stored filters, which stay", () => {
-      localStorage.setItem(FAVOURITES_KEY, JSON.stringify(true));
-      localStorage.setItem(RATING_KEY, JSON.stringify(RatingFilter.Great));
-      searchParams.current = new URLSearchParams({ name: "Standard Base", author: "Alice" });
-      render(<RecipeSearch />);
-
-      expect(screen.getByRole("heading", { name: "Standard Base" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Standard Base/ })).toHaveAttribute(
-        "aria-current",
-        "true",
-      );
-      expect(screen.queryByRole("button", { name: /Chocolate Mix/ })).not.toBeInTheDocument();
-      expect(screen.getByTestId("favourites-filter")).toHaveAttribute("aria-pressed", "true");
-      expect(localStorage.getItem(FAVOURITES_KEY)).toBe(JSON.stringify(true));
-      expect(localStorage.getItem(RATING_KEY)).toBe(JSON.stringify(RatingFilter.Great));
-    });
-
-    it("tells of a link naming no built-in recipe", () => {
-      searchParams.current = new URLSearchParams({ name: "Standard Base", author: "Bob" });
-      render(<RecipeSearch />);
-      expect(
-        screen.getByText('No built-in recipe named "Standard Base" by Bob.'),
-      ).toBeInTheDocument();
-    });
-
     it("shares a built-in recipe by name", async () => {
       render(<RecipeSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
