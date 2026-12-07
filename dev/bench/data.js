@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796614977136,
+  "lastUpdate": 1796615333424,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -669295,6 +669295,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 773,
             "range": "29.71",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "84d1de6bb71197cb47fab5005d0d8ad04ef1059d",
+          "message": "Add a matcha powder flavouring from MEXT's table\n\nAdd MEXT Matcha Powder, from Japan's Standard Tables of Food\nComposition, with a Matcha Powder alias. Cite Koláčková et al. (2020)\nand Kika et al. (2024) for how protein varies between samples.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T22:31:56-05:00",
+          "tree_id": "f30e3502f084778b7af76aefaa3b88ee4c7528a0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/84d1de6bb71197cb47fab5005d0d8ad04ef1059d"
+        },
+        "date": 1796615255348,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 31.63,
+            "range": "2.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 38.38,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 39.75,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1519.25,
+            "range": "90.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 280.25,
+            "range": "2.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 286.88,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 298.75,
+            "range": "6.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 14116.88,
+            "range": "59.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.06,
+            "range": "2.18",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.97,
+            "range": "22.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 57.85,
+            "range": "30.17",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 720,
+            "range": "33.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 43.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 39.75,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 33.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.88,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 102.88,
+            "range": "4.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 51.88,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.19,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.59,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 507,
+            "range": "19.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 518.63,
+            "range": "17.73",
             "unit": "ms"
           }
         ]
