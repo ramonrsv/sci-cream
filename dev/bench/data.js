@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796668328566,
+  "lastUpdate": 1796668391463,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -820077,6 +820077,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4,
             "range": "0.58",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2a18c37bb56c80e797f8de9830c4c330d47c75c3",
+          "message": "Give built-in ingredients pages of their own\n\nEach built-in ingredient, aliases included, has a static page at\n/ingredients/<name>, by its name's slug. A new ingredient share\nviewer shows the search's detail for it, given the entry, so the\nprerendered HTML holds its composition, with its data file's intro\ncollapsed and a link back to the search. The sitemap lists the\ningredient pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T13:11:18-05:00",
+          "tree_id": "792909c257d5aaa5e07f101e3977313d79e68ad1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2a18c37bb56c80e797f8de9830c4c330d47c75c3"
+        },
+        "date": 1796668272135,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.43,
+            "range": "11.40",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.67,
+            "range": "1.29",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.65,
+            "range": "1.28",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 211,
+            "range": "16.22",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 211,
+            "range": "16.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 76.67,
+            "range": "11.30",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.2,
+            "range": "0.71",
             "unit": "ms"
           }
         ]
