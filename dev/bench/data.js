@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796686001869,
+  "lastUpdate": 1796686053844,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -858690,6 +858690,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2466.67,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f462b68e109434df0c57786e3ca1be8f10ca4cb4",
+          "message": "Send links to an entry's section to its page\n\nA note, a Reference chapter, or a doc comment can now name a built-in\nentry as an intra-doc link to its section on the data pages, as in\n`[Whole Milk](crate::docs::ingredients#whole-milk)`. Rustdoc resolves\nit to that section; in the notes and the Reference the app shows, it\ngoes to the entry's own page instead, `/ingredients/<name>` or\n`/recipes/<author>/<name>` by their slugs. A link to a section no entry\nhas is a hard error, from a doc comment too.\n\nThe cocoa chapter and the doc comments that named entries in quotes\nnow link them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T17:45:33-05:00",
+          "tree_id": "3c7b730fb48a9fa8d546caf051d40e46709c088e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f462b68e109434df0c57786e3ca1be8f10ca4cb4"
+        },
+        "date": 1796685973801,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2063.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 733.39,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2466.81,
             "unit": "KB"
           }
         ]
