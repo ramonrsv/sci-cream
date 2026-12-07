@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796682085883,
+  "lastUpdate": 1796682091147,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -857372,6 +857372,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/084784ea05a635558ef59358d5b02f6d600d01ff"
         },
         "date": 1796672337695,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2063.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 633.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 733.36,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2466.67,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "241c6f63f548a55658a688810b4aa6b710d9d4eb",
+          "message": "Return the search pages to plain search\n\nBuilt-in entries have pages of their own, which every link now goes\nto, so `/recipes` and `/ingredients` stop reading `?name=` links, and\n`/share/embed` its `?name=…&author=…` ones. Links of those forms\nalready shared no longer open their entry. The search keeps its query\nand selection across navigation, with nothing in the URL, and lists\nonly what its filters pass.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T16:55:45-05:00",
+          "tree_id": "e64c3c49eecaa0916946c5172b0556d7316c7840",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/241c6f63f548a55658a688810b4aa6b710d9d4eb"
+        },
+        "date": 1796681980285,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
