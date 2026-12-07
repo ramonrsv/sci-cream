@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796668185983,
+  "lastUpdate": 1796668301400,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -722037,6 +722037,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 487669,
             "range": "±1.67%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2a18c37bb56c80e797f8de9830c4c330d47c75c3",
+          "message": "Give built-in ingredients pages of their own\n\nEach built-in ingredient, aliases included, has a static page at\n/ingredients/<name>, by its name's slug. A new ingredient share\nviewer shows the search's detail for it, given the entry, so the\nprerendered HTML holds its composition, with its data file's intro\ncollapsed and a link back to the search. The sitemap lists the\ningredient pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T13:11:18-05:00",
+          "tree_id": "792909c257d5aaa5e07f101e3977313d79e68ad1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2a18c37bb56c80e797f8de9830c4c330d47c75c3"
+        },
+        "date": 1796668185146,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43567,
+            "range": "±1.15%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 440405,
+            "range": "±0.63%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 30148,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 337179,
+            "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "90 samples"
           }
