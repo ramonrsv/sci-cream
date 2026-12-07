@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import { goToPageAndWaitFor, waitForHydration } from "../e2e/util";
-import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "./assets";
+import { VIEWPORT_DESKTOP_1440P_FULL, VIEWPORT_MOBILE_SMALL_PORTRAIT } from "./assets";
 
 /**
  * Visual coverage for the API docs, rustdoc's pages in the app's frame, in both themes.
@@ -59,6 +59,25 @@ test.describe("Visual Regression: API docs", () => {
         await goToDocs(page, RECIPE);
 
         await shoot(page, `rustdoc-struct-mobile${dark ? "-dark" : ""}.png`);
+      });
+    }
+  });
+
+  /**
+   * Rustdoc's own widescreen layout: its sidebar and width-capped content kept to the left, the
+   * spare width to their right, rather than centered as the app's pages are. Its script sizes a
+   * dragged sidebar from the window's left edge, so centering both would break resizing it.
+   *
+   * @todo Consider adjusting this to center rustdoc's content _and_ sidebar, similar to the app.
+   */
+  test.describe("widescreen", () => {
+    for (const dark of [false, true]) {
+      test(`struct page${dark ? " - dark" : ""}`, async ({ page }) => {
+        if (dark) await page.emulateMedia({ colorScheme: "dark" });
+        await page.setViewportSize(VIEWPORT_DESKTOP_1440P_FULL.viewport);
+        await goToDocs(page, RECIPE);
+
+        await shoot(page, `rustdoc-struct-widescreen${dark ? "-dark" : ""}.png`);
       });
     }
   });
