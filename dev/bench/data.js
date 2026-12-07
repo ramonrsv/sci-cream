@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796614560765,
+  "lastUpdate": 1796614565378,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -828444,6 +828444,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5f4211d426c2bb4be9525a7fdadb26eb1c02b4fe"
         },
         "date": 1796461771885,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "84d1de6bb71197cb47fab5005d0d8ad04ef1059d",
+          "message": "Add a matcha powder flavouring from MEXT's table\n\nAdd MEXT Matcha Powder, from Japan's Standard Tables of Food\nComposition, with a Matcha Powder alias. Cite Koláčková et al. (2020)\nand Kika et al. (2024) for how protein varies between samples.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-06T22:31:56-05:00",
+          "tree_id": "f30e3502f084778b7af76aefaa3b88ee4c7528a0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/84d1de6bb71197cb47fab5005d0d8ad04ef1059d"
+        },
+        "date": 1796614564363,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
