@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796756710332,
+  "lastUpdate": 1796757235011,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -681364,6 +681364,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 550.38,
             "range": "41.30",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a36f53041e61ecec65be3e8cfb3e365402fa7f79",
+          "message": "Color the app's other links in the link color\n\nThe 404 page's links, a thread's \"Sign in\", the report queue's subject\nlinks, and an ingredient's crate docs links were still blue-500, too\nlight against the page in the light theme. They now wear the link\ncolor too, through two classes: `inline-link`, for a link in a\nsentence, underlined as a prose link is, and `standalone-link`, for\none on its own, underlined when hovered.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:54:31-05:00",
+          "tree_id": "12dcaeedd408cbfd429a7268166beea49f559299",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a36f53041e61ecec65be3e8cfb3e365402fa7f79"
+        },
+        "date": 1796757141800,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 42.5,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.5,
+            "range": "3.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 55.63,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2201.5,
+            "range": "47.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 329.38,
+            "range": "8.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 343.25,
+            "range": "9.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 351.88,
+            "range": "6.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 16870.13,
+            "range": "68.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63,
+            "range": "0.33",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.89,
+            "range": "16.23",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 82.72,
+            "range": "103.21",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 844.38,
+            "range": "16.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 48.5,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50.25,
+            "range": "2.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.63,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 120.88,
+            "range": "5.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 76.63,
+            "range": "4.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.19,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 37.47,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 570.75,
+            "range": "10.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 640.38,
+            "range": "36.98",
             "unit": "ms"
           }
         ]
