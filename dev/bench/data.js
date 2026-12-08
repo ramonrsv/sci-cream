@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796710387273,
+  "lastUpdate": 1796710406685,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -826283,6 +826283,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.63,
             "range": "0.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5ced0b171b3b030cb3a288214a53ca3645877e2c",
+          "message": "Link recipe ingredients and alias targets\n\nA recipe's table links each built-in ingredient to its page, in the\nsearch, on the recipe's page, and in the share viewer, and opens them\nin a new tab inside an embed. An alias's header links the entry it\nstands for. A row isn't linked when the recipe's own specs define its\nname, the user's saved ones in the search or the link's in the share\nviewer, as they replace the built-in in the calculation.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T00:53:05-05:00",
+          "tree_id": "4c25faf317574f94d1773c0fae60c4147523854c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5ced0b171b3b030cb3a288214a53ca3645877e2c"
+        },
+        "date": 1796710323071,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.61,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.19,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.19,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 135.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 135.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 52.6,
+            "range": "3.89",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.51,
+            "range": "0.31",
             "unit": "ms"
           }
         ]
