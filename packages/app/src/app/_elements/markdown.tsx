@@ -9,9 +9,6 @@ import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { isAppRoute, opensInNewTab } from "@/lib/links";
 import { leafKey } from "@/lib/storage-keys";
 
-/** Link styling, the same whether a link is a Next `Link` or a plain anchor. */
-const LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
-
 /**
  * Read-only markdown renderer for comments and notes. Supports GFM (tables, task lists, footnotes,
  * autolinks) via `remark-gfm`. Raw HTML is not rendered (react-markdown's safe default), so user
@@ -49,17 +46,11 @@ export function Markdown({
           a: ({ node, href, children, ...attributes }) => {
             if (href !== undefined && isAppRoute(href)) {
               return appLinksInNewTab ? (
-                <a
-                  {...attributes}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={LINK_CLASS}
-                >
+                <a {...attributes} href={href} target="_blank" rel="noopener noreferrer">
                   {children}
                 </a>
               ) : (
-                <Link {...attributes} href={href} className={LINK_CLASS}>
+                <Link {...attributes} href={href}>
                   {children}
                 </Link>
               );
@@ -70,7 +61,6 @@ export function Markdown({
                 {...attributes}
                 href={href}
                 {...(newTab ? { target: "_blank", rel: "noopener noreferrer ugc nofollow" } : {})}
-                className={LINK_CLASS}
               >
                 {children}
               </a>

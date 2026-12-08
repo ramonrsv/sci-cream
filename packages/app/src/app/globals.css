@@ -61,6 +61,7 @@
   --color-bg-hover: rgb(220, 217, 214);
   --color-bg-active: rgb(246, 245, 243);
   --color-focus: var(--color-blue-500);
+  --color-link: var(--color-blue-600);
 
   /* Short aliases */
   --color-page: var(--color-bg-page);
@@ -149,6 +150,7 @@
   --color-bg-hover: rgb(42, 42, 40);
   --color-bg-active: rgb(25, 25, 24);
   --color-focus: var(--color-blue-400);
+  --color-link: var(--color-blue-400);
 
   --color-err: var(--color-red-300);
   --color-warn: var(--color-amber-300);
@@ -739,6 +741,12 @@ body {
 
 .text-secondary {
   @apply text-txt-sec;
+}
+
+/* Prose links in the app's link color. Unlayered, so it beats `prose-invert`'s as well: the token
+   follows the theme itself. */
+.prose {
+  --tw-prose-links: var(--color-link);
 }
 
 /* Remove @tailwindcss/typography's decorative backticks around <code> elements. */
