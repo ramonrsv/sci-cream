@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754193867,
+  "lastUpdate": 1796754225457,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -728955,6 +728955,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.79%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8e1a2e6d0d65e6db314a98117d3e06b29d81d12d",
+          "message": "Open article links to the app in place\n\nA link in a docs page, a blog post, or a Reference chapter, whose HTML\nthe article rendered as is, loaded the app anew. That HTML now becomes\nReact elements, through hast-util-to-jsx-runtime, each link to a route\nof the app a Next `Link`, so it opens by the router, prefetched like\nthe app's other links, keeping the providers mounted.\n\nThe memory bench's round trip moves to the e2e helpers, and now\nfollows a docs page's article link and an API docs link to the\nReference. A test makes the trip, asserting the session's resources\naren't fetched again and the app isn't loaded anew.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T11:44:16-05:00",
+          "tree_id": "f71bc6870db6a08ff9215238e3438e4d97d0f924",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8e1a2e6d0d65e6db314a98117d3e06b29d81d12d"
+        },
+        "date": 1796754139297,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65144,
+            "range": "±0.85%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 580767,
+            "range": "±0.71%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 48009,
+            "range": "±0.58%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 515353,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
