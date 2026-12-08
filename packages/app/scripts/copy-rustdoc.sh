@@ -6,8 +6,8 @@
 # Only the crate's `pnpm doc:site` build is copied, which `build:package` runs: other builds into
 # `target/doc` can hold private items or use rustdoc's default icon, so they fail here instead.
 #
-# Each page is then rewritten as the app serves it (`scripts/rewrite-rustdoc.ts`), keeping its DOM
-# but not rustdoc's encoding.
+# Each page is then rewritten as the app serves it (`scripts/rewrite-rustdoc.ts`): its citations
+# wrapped as on the app's pages, and its DOM otherwise kept, but not rustdoc's encoding.
 #
 # Usage: ./scripts/copy-rustdoc.sh
 

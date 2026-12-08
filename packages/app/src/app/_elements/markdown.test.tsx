@@ -153,6 +153,15 @@ describe("Markdown footnotes", () => {
     expect(screen.getByRole("link", { name: "1" })).toHaveAccessibleDescription("Footnotes");
   });
 
+  it("wraps a citation, leaving its footnote ref outside", () => {
+    const text = "Sweet (Raphaelson, 2019, July)[^1].\n\n[^1]: Sugar.";
+    const { container } = render(<Markdown text={text} />);
+
+    const citation = container.querySelector(".citation");
+    expect(citation?.textContent).toBe("(Raphaelson, 2019, July)");
+    expect(citation?.nextElementSibling).toContainElement(screen.getByRole("link", { name: "1" }));
+  });
+
   it("links each note's footnotes within it, though two cite the same label", () => {
     const { container } = render(
       <>

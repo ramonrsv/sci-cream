@@ -5,6 +5,7 @@ import { fromHtml } from "hast-util-from-html";
 import rehypeStringify from "rehype-stringify";
 import { unified } from "unified";
 
+import { rehypeCitations } from "@/lib/citations";
 import { verifyDefined } from "@/lib/util";
 
 /** The rustdoc files `copy-rustdoc.sh` copies in at build, served at `/rustdoc-files/`. */
@@ -30,11 +31,13 @@ export function listRustdocPages(): string[][] {
 }
 
 /**
- * Page `html`, as rustdoc wrote it, as the app serves it: parsed and serialized again. Its DOM is
- * kept, but not rustdoc's encoding, so a reader of a served page parses it.
+ * Page `html`, as rustdoc wrote it, as the app serves it: parsed, its citations wrapped as the
+ * app's pages' are, and serialized again. Its DOM is otherwise kept, but not rustdoc's encoding, so
+ * a reader of a served page parses it.
  */
 export function rewriteRustdocPage(html: string): string {
-  return unified().use(rehypeStringify).stringify(fromHtml(html));
+  const processor = unified().use(rehypeCitations).use(rehypeStringify);
+  return processor.stringify(processor.runSync(fromHtml(html)));
 }
 
 /** The title and description rustdoc gave page `html`, from its `<head>`; `page` names it. */

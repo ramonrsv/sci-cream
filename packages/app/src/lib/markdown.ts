@@ -15,6 +15,7 @@ import { unified, type PluggableList } from "unified";
 
 import { bibliography, citeBibliography } from "@workspace/sci-cream/bibliography";
 
+import { rehypeCitations } from "@/lib/citations";
 import { DOCS_SECTION } from "@/lib/docs";
 import {
   GUIDE_SCREENSHOT_SCALE,
@@ -422,6 +423,7 @@ function rehypePagePlugins(headings: MarkdownHeading[]): PluggableList {
   return [
     rehypeInlineSvg,
     rehypeGuideScreenshots,
+    rehypeCitations,
     rehypeSlug,
     [rehypeCollectHeadings, headings],
     [rehypeAutolinkHeadings, HEADING_PERMALINK],

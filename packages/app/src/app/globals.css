@@ -731,6 +731,17 @@ body {
     border-color: color-mix(in oklab, var(--cat) 65%, var(--cat-ink));
   }
 
+  /* Citations, `lib/citations.ts`'s spans, as asides to the prose they follow: smaller, muted */
+  .prose .citation {
+    @apply text-txt-sec;
+    font-size: 0.85em;
+  }
+
+  /* In prose muted already, as a `Markdown`'s notes, the color can't set them off, so they fade */
+  .prose.text-secondary .citation {
+    opacity: 0.65;
+  }
+
   /* Reference links carry the title, not the URL, so print appends the href the way Wikipedia
      does. `break-all` because a URL is one long token wherever it lacks a hyphen. */
   @media print {

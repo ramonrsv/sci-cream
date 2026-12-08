@@ -5,6 +5,7 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { rehypeCitations } from "@/lib/citations";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { isAppRoute, opensInNewTab } from "@/lib/links";
 import { leafKey } from "@/lib/storage-keys";
@@ -14,7 +15,8 @@ import { leafKey } from "@/lib/storage-keys";
  * autolinks) via `remark-gfm`. Raw HTML is not rendered (react-markdown's safe default), so user
  * text can't inject markup. A link to another site opens in a new tab; an in-app route, the API
  * docs at `/rustdoc/` included, opens in place, as a `Link` (`lib/links.ts`), unless
- * `appLinksInNewTab` sends those to a new tab too, as an embed's frame must.
+ * `appLinksInNewTab` sends those to a new tab too, as an embed's frame must. Citations are set
+ * off from the prose as on the app's pages (`lib/citations.ts`).
  *
  * Outbound links carry `ugc nofollow` alongside `noopener noreferrer`: this renders public comment
  * threads as well as private notes, and untrusted text must not pass link equity to whatever it
@@ -40,6 +42,7 @@ export function Markdown({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         remarkRehypeOptions={{ clobberPrefix: footnotePrefix }}
+        rehypePlugins={[rehypeCitations]}
         components={{
           // Footnotes link back by id, so other attributes pass on; `node` is react-markdown's own
           // eslint-disable-next-line @typescript-eslint/no-unused-vars

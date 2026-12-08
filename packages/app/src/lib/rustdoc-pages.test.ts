@@ -21,8 +21,12 @@ function domOf(html: string): unknown {
 }
 
 describe("rewriteRustdocPage", () => {
-  it("keeps the page's DOM", () => {
-    expect(domOf(rewriteRustdocPage(PAGE))).toEqual(domOf(PAGE));
+  it("keeps the page's DOM, but for its citations, which it wraps", () => {
+    const cited = PAGE.replace(
+      "(Goff &amp; Hartel, 2013, p. 67)",
+      '<span class="citation">(Goff &amp; Hartel, 2013, p. 67)</span>',
+    );
+    expect(domOf(rewriteRustdocPage(PAGE))).toEqual(domOf(cited));
   });
 });
 

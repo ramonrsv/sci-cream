@@ -391,6 +391,15 @@ describe("getMarkdownPage citations", () => {
     expect(page.contentHtml).toContain(`href="${url}"`);
   });
 
+  it("wraps a citation before a numbered footnote", async () => {
+    readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nSweet (Raphaelson, 2019, July)[^1].");
+
+    const page = await getMarkdownPage("blog", "test");
+    expect(page.contentHtml).toContain(
+      'Sweet <span class="citation">(Raphaelson, 2019, July)</span><sup>',
+    );
+  });
+
   it("renders a named footnote as the page defines it", async () => {
     readFileSyncSpy.mockReturnValue("---\ntitle: T\n---\nSweet[^note].\n\n[^note]: Our own.");
 
@@ -453,6 +462,15 @@ describe("renderHtml", () => {
       '<code>X</code></a>, cited<sup id="fnref1"><a href="#fn1">1</a></sup>.</p>';
 
     expect(await renderHtml(html)).toEqual({ contentHtml: html, headings: [] });
+  });
+
+  it("wraps a citation, as a Reference chapter's", async () => {
+    const ref = '<sup id="fnref1"><a href="#fn1">1</a></sup>';
+    const { contentHtml } = await renderHtml(`<p>Sweet (Raphaelson, 2019, July)${ref}.</p>`);
+
+    expect(contentHtml).toBe(
+      `<p>Sweet <span class="citation">(Raphaelson, 2019, July)</span>${ref}.</p>`,
+    );
   });
 
   it("returns empty HTML for an empty fragment, adding no document around it", async () => {
