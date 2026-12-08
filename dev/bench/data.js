@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796760041377,
+  "lastUpdate": 1796760127495,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -833136,6 +833136,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.61,
             "range": "0.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c47822efe939e6ec8dc1c146df1eb49e80fa007",
+          "message": "Set citations off from the prose\n\nEach citation, the `(Author, year, locator)` before a footnote ref, is\nwrapped in a span.citation by a rehype plugin (lib/citations.ts), and\nshown at 0.85em in the secondary text color. In notes, whose text is in\nthat color already, it fades to 0.65 opacity as well. A run's separators\ngo with its citations; the footnote ref stays outside, at its own size.\n\nIt runs on the docs, blog, and Reference pages, in notes and comments,\nand in the rewrite of each copied rustdoc page, whose header styles it\nwith the app's colors.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T14:55:23-05:00",
+          "tree_id": "1f74935d5612f4bb6b1b8ac207f7286638c78c00",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c47822efe939e6ec8dc1c146df1eb49e80fa007"
+        },
+        "date": 1796759989350,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.99,
+            "range": "7.81",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.05,
+            "range": "5.96",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21,
+            "range": "5.93",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 189.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 189.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.66,
+            "range": "7.71",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.97,
+            "range": "0.33",
             "unit": "ms"
           }
         ]
