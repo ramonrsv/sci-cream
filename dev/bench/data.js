@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796759174742,
+  "lastUpdate": 1796759941222,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -733034,6 +733034,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.30%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c47822efe939e6ec8dc1c146df1eb49e80fa007",
+          "message": "Set citations off from the prose\n\nEach citation, the `(Author, year, locator)` before a footnote ref, is\nwrapped in a span.citation by a rehype plugin (lib/citations.ts), and\nshown at 0.85em in the secondary text color. In notes, whose text is in\nthat color already, it fades to 0.65 opacity as well. A run's separators\ngo with its citations; the footnote ref stays outside, at its own size.\n\nIt runs on the docs, blog, and Reference pages, in notes and comments,\nand in the rewrite of each copied rustdoc page, whose header styles it\nwith the app's colors.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T14:55:23-05:00",
+          "tree_id": "1f74935d5612f4bb6b1b8ac207f7286638c78c00",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c47822efe939e6ec8dc1c146df1eb49e80fa007"
+        },
+        "date": 1796759857546,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68076,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 582733,
+            "range": "±1.80%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 47502,
+            "range": "±1.62%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 535762,
+            "range": "±0.95%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
