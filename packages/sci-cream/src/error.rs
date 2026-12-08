@@ -82,6 +82,12 @@ pub enum Error {
     /// Evaporation amount is invalid, e.g. negative, non-finite, or exceeding available water.
     #[error("Invalid evaporation: {0}")]
     InvalidEvaporation(String),
+    /// A profile is invalid, e.g. a tier its style doesn't take, or its rules can't compose.
+    #[error("Invalid profile: {0}")]
+    InvalidProfile(String),
+    /// A property range is invalid, e.g. its bounds out of order, or its ideal band outside them.
+    #[error("Invalid property range: {0}")]
+    InvalidPropRange(String),
 }
 
 #[cfg_attr(coverage, coverage(off))]

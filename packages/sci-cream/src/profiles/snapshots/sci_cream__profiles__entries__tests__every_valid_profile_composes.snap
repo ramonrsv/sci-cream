@@ -1,0 +1,12 @@
+---
+source: packages/sci-cream/src/profiles/entries.rs
+expression: "lines.join(\"\\n\")"
+---
+Sherbet, Alcohol
+  [Warning] EmptyIdeal POD: Sherbet, Alcohol
+Sherbet, Chocolate, Alcohol
+  [Warning] EmptyIdeal POD: Sherbet, Chocolate, Alcohol
+Sherbet, Nut, Alcohol
+  [Warning] EmptyIdeal POD: Sherbet, Nut, Alcohol
+Sherbet, Chocolate, Nut, Alcohol
+  [Warning] EmptyIdeal POD: Sherbet, Chocolate, Nut, Alcohol

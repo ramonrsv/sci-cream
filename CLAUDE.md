@@ -135,6 +135,10 @@ Core data flow: Specs → Composition → Ingredient → Recipe → MixPropertie
   `MixProperties::get(PropKey)` where `PropKey` unions `CompKey` and `FpdKey`.
 - **`constants/`** — Research-derived constants for composition standards, FPD/PAC/POD, density,
   etc. `PAC_TO_FPD_TABLE` (raw data) and `PAC_TO_FPD_POLY_COEFFS` (derived) feed `fpd.rs`.
+- **`profiles/`** — Acceptable property ranges by mix profile. A `Profile` (style, tier, base,
+  flavors) names one entry per facet (`entries.rs`); `compose_ranges` folds their `RangeRule`s
+  into one range per key and reports `ProfileIssue`s. `detect_base` and `detect_flavors` read a
+  mix's base and flavors from its composition.
 - **`wasm/`** — `wasm-bindgen` newtype wrappers exposing a deliberately narrow API.
   **`wasm::Bridge`** is the primary JS-facing interface: it owns an `IngredientDatabase` and
   provides `calculate_recipe_mix_properties(light_recipe)` to minimize expensive JS↔WASM boundary

@@ -630,6 +630,7 @@ pub mod docs;
 pub mod error;
 pub mod fpd;
 pub mod ingredient;
+pub mod profiles;
 pub mod properties;
 pub mod recipe;
 pub mod resolution;

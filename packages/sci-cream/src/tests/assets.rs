@@ -5,15 +5,17 @@ use crate::tests::asserts::*;
 
 use crate::{
     composition::{CompKey, Composition, RatioKey, ToComposition},
+    data::get_recipe_entry_by_id,
     database::IngredientDatabase,
     fpd::FpdKey,
-    properties::PropKey,
-    recipe::{ConstRecipe, OwnedLightRecipe},
+    properties::{MixProperties, PropKey},
+    recipe::{ConstRecipe, OwnedLightRecipe, Recipe},
     resolution::IngredientGetter,
     specs::IngredientSpec,
 };
 
 pub(crate) use crate::{
+    profiles::detect::tests::*,
     specs::{
         alcohol::tests::*,
         alias::tests::*,
@@ -36,6 +38,19 @@ pub(crate) use crate::{
 /// Database seeded once from the compiled-in embedded JSON, shared by tests across the crate.
 pub(crate) static EMBEDDED_DB: LazyLock<IngredientDatabase> =
     LazyLock::new(IngredientDatabase::new_seeded_from_embedded_data);
+
+/// An embedded reference recipe's mix properties, after its evaporation, panicking if it's absent.
+pub(crate) fn reference_recipe_properties(author: &str, name: &str) -> MixProperties {
+    let entry = get_recipe_entry_by_id(name, Some(author))
+        .unwrap_or_else(|| panic!("missing reference recipe '{author}: {name}'"));
+    Recipe::from_light_recipe(Some(entry.gen_id()), &entry.recipe, &EMBEDDED_DB)
+        .and_then(|recipe| {
+            recipe
+                .with_evaporation(entry.evaporation.unwrap_or(0.0))
+                .calculate_mix_properties()
+        })
+        .unwrap_or_else(|e| panic!("cannot calculate '{author}: {name}': {e}"))
+}
 
 /// Resolve an embedded ingredient's composition by name, panicking if it is absent.
 pub(crate) fn get_comp_by_name(name: &str) -> Composition {

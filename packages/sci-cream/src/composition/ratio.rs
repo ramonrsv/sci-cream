@@ -9,6 +9,8 @@
 //!
 //! [`RatioKey::parts`] is the authoritative source for a ratio's parts (numerator and denominator).
 
+use std::ops::RangeInclusive;
+
 use serde::{Deserialize, Serialize};
 use strum_macros::EnumIter;
 
@@ -81,5 +83,11 @@ impl RatioKey {
         match self {
             Self::AbsPAC | Self::AbsNetPAC | Self::EmulsifiersPerFat | Self::StabilizersPerWater => KeyScope::Mix,
         }
+    }
+
+    /// The admissible interval for a target value of this key, `[0, ∞)`
+    #[must_use]
+    pub const fn target_domain(self) -> RangeInclusive<f64> {
+        0.0..=f64::INFINITY
     }
 }

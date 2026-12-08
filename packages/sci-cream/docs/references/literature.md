@@ -305,3 +305,19 @@
 [^151]: Koláčková, T., Kolofiková, K., Sytařová, I., Snopek, L., Sumczynski, D., & Orsavová, J. (2020, March). [_Matcha Tea: Analysis of Nutritional Composition, Phenolics and Antioxidant Activity_](https://doi.org/10.1007/s11130-019-00777-z). Plant Foods for Human Nutrition, 75(1), 48-53.
 
 [^152]: Kika, J., Jakubczyk, K., Ligenza, A., Maciejewska-Markiewicz, D., Szymczykowska, K., & Janda-Milczarek, K. (2024, April). [_Matcha Green Tea: Chemical Composition, Phenolic Acids, Caffeine and Fatty Acid Profile_](https://doi.org/10.3390/foods13081167). Foods, 13(8), 1167.
+
+[^153]: The European Parliament & the Council of the European Union. (n.d.). [_Regulation (EC) No 1924/2006_](https://www.legislation.gov.uk/eur/2006/1924/contents). The National Archives.
+
+[^154]: Euroglaces. (2013). [_Code for Edible Ices_](https://www.euroglaces.eu/sites/euroglaces/files/media/documents/code_for_edible_ices_version_2013.pdf).
+
+[^155]: Codex Alimentarius Commission. (1976, October). [_Report of the Third Session of the Codex Committee on Edible Ices (ALINORM 78/11)_](https://www.fao.org/input/download/report/374/al78_11e.pdf). FAO/WHO.
+
+[^156]: Codex Alimentarius Commission. (n.d.). [_Codex Committee on Edible Ices (CCIE)_](https://codex.fao.org/codex-committees/commodity-committees/CCIE). FAO/WHO.
+
+[^157]: Underbelly. (2025, April). [_What is Gelato? What ISN'T Gelato?_](https://under-belly.org/what-is-gelato-what-isnt-gelato/)
+
+[^158]: Farmer, F. M. (1910). [_The Boston Cooking-School Cook Book_](https://www.gutenberg.org/ebooks/65061) (Rev. ed.). Little, Brown, and Company.
+
+[^159]: Rorer, S. T. (1913). [_Ice Creams, Water Ices, Frozen Puddings Together with Refreshments for All Social Affairs_](https://www.gutenberg.org/ebooks/8501). Arnold and Company.
+
+[^160]: Lebovitz, D. (2018). _The Perfect Scoop_ (Rev. ed.). Ten Speed Press.

@@ -9,6 +9,8 @@
 #![doc = include_str!("../docs/references/index/2.md")]
 #![doc = include_str!("../docs/references/index/3.md")]
 
+use std::ops::RangeInclusive;
+
 use approx::{AbsDiffEq, abs_diff_eq};
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
@@ -61,6 +63,19 @@ pub enum FpdKey {
     /// curve](crate::docs#freezing-point-depression-curve) at the specific y-value (temperature)
     /// of -14°C, a typical target serving temperature for ice cream.
     HardnessAt14C,
+}
+
+impl FpdKey {
+    /// The admissible interval for a target value of this key: at most 0°C for a temperature,
+    /// [`FPD`](Self::FPD) or [`ServingTemp`](Self::ServingTemp), and `[0, 100]` for
+    /// [`HardnessAt14C`](Self::HardnessAt14C), a percent of frozen water
+    #[must_use]
+    pub const fn target_domain(self) -> RangeInclusive<f64> {
+        match self {
+            Self::FPD | Self::ServingTemp => f64::NEG_INFINITY..=0.0,
+            Self::HardnessAt14C => 0.0..=100.0,
+        }
+    }
 }
 
 /// [Freezing Point Depression (FPD)](crate::docs#freezing-point-depression) properties...

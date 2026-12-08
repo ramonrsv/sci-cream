@@ -1,0 +1,1333 @@
+---
+source: packages/sci-cream/src/profiles/entries.rs
+expression: "report.join(\"\\n\")"
+---
+Key                             Acceptable       Ideal            Facets
+== IceCream, Normal
+  TotalFats                          0 - 30          12 - 20      IceCream
+  MilkFat                            0 - 20                       IceCream
+  OtherFats                          0 - 0.5                      IceCream
+  MSNF                               5 - 15          10 - 12      IceCream
+  TotalSolids                       28 - 45          37 - 42      IceCream
+  TotalSNF                          15 - 32                       IceCream
+  POD                               12 - 22                       IceCream
+  Salt                               0 - 0.2                      IceCream
+  StabilizersPerWater                0 - 0.55      0.24 - 0.34    IceCream
+  EmulsifiersPerFat                  0 - 5.5                      IceCream, Normal
+  Lactose                            0 - 8.72         0 - 6       IceCream
+  ServingTemp                      -18 - -10                      IceCream
+  YolkSolids                         0 - 2.5                      Normal
+  EggFat                             0 - 1.61                     Normal
+  == IceCream, Normal, Chocolate
+    MSNF                             3 - 15           8 - 12      IceCream, Chocolate
+    TotalSolids                     31 - 50          40 - 47      IceCream, Chocolate
+    POD                             13 - 29                       IceCream, Chocolate
+    CocoaSNF                         2 - 10                       Chocolate
+    CocoaButter                      0 - 6                        Chocolate
+    == IceCream, Normal, Chocolate, Nut
+      MSNF                           1 - 15           6 - 12      IceCream, Chocolate, Nut
+      TotalSolids                   33 - 56          42 - 53      IceCream, Chocolate, Nut
+      POD                           13 - 35                       IceCream, Chocolate, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Normal, Chocolate, Nut, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Normal, Chocolate, Alcohol
+      POD                          9.4 - 16                       IceCream, Chocolate, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == IceCream, Normal, Nut
+    MSNF                             3 - 15           8 - 12      IceCream, Nut
+    TotalSolids                     30 - 51          39 - 48      IceCream, Nut
+    POD                             12 - 28                       IceCream, Nut
+    NutSNF                           2 - 8                        Nut
+    NutFat                           0 - 8                        Nut
+    == IceCream, Normal, Nut, Alcohol
+      POD                          8.4 - 16                       IceCream, Nut, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == IceCream, Normal, Alcohol
+    POD                            8.4 - 16                       IceCream, Alcohol
+    StabilizersPerWater              0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+    Alcohol                          0 - 3                        Alcohol
+  == IceCream, EggFree
+    EmulsifiersPerFat                0 - 2.5                      IceCream
+    EggSolids                        0 - 0.5                      EggFree
+    == IceCream, EggFree, Chocolate
+      MSNF                           3 - 15           8 - 12      IceCream, Chocolate
+      TotalSolids                   31 - 50          40 - 47      IceCream, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, EggFree, Chocolate, Nut
+        MSNF                         1 - 15           6 - 12      IceCream, Chocolate, Nut
+        TotalSolids                 33 - 56          42 - 53      IceCream, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, EggFree, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, EggFree, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, EggFree, Nut
+      MSNF                           3 - 15           8 - 12      IceCream, Nut
+      TotalSolids                   30 - 51          39 - 48      IceCream, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, EggFree, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, EggFree, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == IceCream, Custard
+    MSNF                             2 - 15           7 - 12      IceCream, Custard
+    EmulsifiersPerFat                0 - 14.5                     IceCream, Custard
+    YolkSolids                     2.5 - 7.5        4.5 - 6       Custard
+    EggFat                        1.43 - 4.83      2.57 - 3.87    Custard
+    == IceCream, Custard, Chocolate
+      MSNF                           0 - 15           5 - 12      IceCream, Custard, Chocolate
+      TotalSolids                   31 - 50          40 - 47      IceCream, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, Custard, Chocolate, Nut
+        MSNF                         0 - 15           3 - 12      IceCream, Custard, Chocolate, Nut
+        TotalSolids                 33 - 56          42 - 53      IceCream, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Custard, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Custard, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Custard, Nut
+      MSNF                           0 - 15           5 - 12      IceCream, Custard, Nut
+      TotalSolids                   30 - 51          39 - 48      IceCream, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Custard, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Custard, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == IceCream, NonFat, Normal
+    TotalFats                        0 - 0.5                      IceCream, NonFat
+    MSNF                            12 - 14                       IceCream, NonFat
+    TotalSolids                     28 - 32                       IceCream, NonFat
+    == IceCream, NonFat, Normal, Chocolate
+      MSNF                          10 - 14                       IceCream, NonFat, Chocolate
+      TotalSolids                   31 - 37                       IceCream, NonFat, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, NonFat, Normal, Chocolate, Nut
+        MSNF                         8 - 14                       IceCream, NonFat, Chocolate, Nut
+        TotalSolids                 33 - 43                       IceCream, NonFat, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, NonFat, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, NonFat, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, NonFat, Normal, Nut
+      MSNF                          10 - 14                       IceCream, NonFat, Nut
+      TotalSolids                   30 - 38                       IceCream, NonFat, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, NonFat, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, NonFat, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, NonFat, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, NonFat, EggFree, Chocolate
+        MSNF                        10 - 14                       IceCream, NonFat, Chocolate
+        TotalSolids                 31 - 37                       IceCream, NonFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, NonFat, EggFree, Chocolate, Nut
+          MSNF                       8 - 14                       IceCream, NonFat, Chocolate, Nut
+          TotalSolids               33 - 43                       IceCream, NonFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, NonFat, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, NonFat, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, NonFat, EggFree, Nut
+        MSNF                        10 - 14                       IceCream, NonFat, Nut
+        TotalSolids                 30 - 38                       IceCream, NonFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, NonFat, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, NonFat, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, NonFat, Custard
+      MSNF                           9 - 14                       IceCream, NonFat, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, NonFat, Custard, Chocolate
+        MSNF                         7 - 14                       IceCream, NonFat, Custard, Chocolate
+        TotalSolids                 31 - 37                       IceCream, NonFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, NonFat, Custard, Chocolate, Nut
+          MSNF                       5 - 14                       IceCream, NonFat, Custard, Chocolate, Nut
+          TotalSolids               33 - 43                       IceCream, NonFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, NonFat, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, NonFat, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, NonFat, Custard, Nut
+        MSNF                         7 - 14                       IceCream, NonFat, Custard, Nut
+        TotalSolids                 30 - 38                       IceCream, NonFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, NonFat, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, NonFat, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, LowFat, Normal
+    TotalFats                        2 - 5                        IceCream, LowFat
+    MSNF                            12 - 14                       IceCream, LowFat
+    TotalSolids                     28 - 32                       IceCream, LowFat
+    == IceCream, LowFat, Normal, Chocolate
+      MSNF                          10 - 14                       IceCream, LowFat, Chocolate
+      TotalSolids                   31 - 37                       IceCream, LowFat, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, LowFat, Normal, Chocolate, Nut
+        MSNF                         8 - 14                       IceCream, LowFat, Chocolate, Nut
+        TotalSolids                 33 - 43                       IceCream, LowFat, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, LowFat, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, LowFat, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, LowFat, Normal, Nut
+      MSNF                          10 - 14                       IceCream, LowFat, Nut
+      TotalSolids                   30 - 38                       IceCream, LowFat, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, LowFat, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, LowFat, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, LowFat, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, LowFat, EggFree, Chocolate
+        MSNF                        10 - 14                       IceCream, LowFat, Chocolate
+        TotalSolids                 31 - 37                       IceCream, LowFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, LowFat, EggFree, Chocolate, Nut
+          MSNF                       8 - 14                       IceCream, LowFat, Chocolate, Nut
+          TotalSolids               33 - 43                       IceCream, LowFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, LowFat, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, LowFat, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, LowFat, EggFree, Nut
+        MSNF                        10 - 14                       IceCream, LowFat, Nut
+        TotalSolids                 30 - 38                       IceCream, LowFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, LowFat, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, LowFat, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, LowFat, Custard
+      MSNF                           9 - 14                       IceCream, LowFat, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, LowFat, Custard, Chocolate
+        MSNF                         7 - 14                       IceCream, LowFat, Custard, Chocolate
+        TotalSolids                 31 - 37                       IceCream, LowFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, LowFat, Custard, Chocolate, Nut
+          MSNF                       5 - 14                       IceCream, LowFat, Custard, Chocolate, Nut
+          TotalSolids               33 - 43                       IceCream, LowFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, LowFat, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, LowFat, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, LowFat, Custard, Nut
+        MSNF                         7 - 14                       IceCream, LowFat, Custard, Nut
+        TotalSolids                 30 - 38                       IceCream, LowFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, LowFat, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, LowFat, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, Light, Normal
+    TotalFats                        5 - 7                        IceCream, Light
+    MSNF                            11 - 12                       IceCream, Light
+    TotalSolids                     30 - 35                       IceCream, Light
+    == IceCream, Light, Normal, Chocolate
+      MSNF                           9 - 12                       IceCream, Light, Chocolate
+      TotalSolids                   33 - 40                       IceCream, Light, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, Light, Normal, Chocolate, Nut
+        MSNF                         7 - 12                       IceCream, Light, Chocolate, Nut
+        TotalSolids                 35 - 46                       IceCream, Light, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Light, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Light, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Light, Normal, Nut
+      MSNF                           9 - 12                       IceCream, Light, Nut
+      TotalSolids                   32 - 41                       IceCream, Light, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Light, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Light, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, Light, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, Light, EggFree, Chocolate
+        MSNF                         9 - 12                       IceCream, Light, Chocolate
+        TotalSolids                 33 - 40                       IceCream, Light, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Light, EggFree, Chocolate, Nut
+          MSNF                       7 - 12                       IceCream, Light, Chocolate, Nut
+          TotalSolids               35 - 46                       IceCream, Light, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Light, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Light, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Light, EggFree, Nut
+        MSNF                         9 - 12                       IceCream, Light, Nut
+        TotalSolids                 32 - 41                       IceCream, Light, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Light, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Light, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Light, Custard
+      MSNF                           8 - 12                       IceCream, Light, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, Light, Custard, Chocolate
+        MSNF                         6 - 12                       IceCream, Light, Custard, Chocolate
+        TotalSolids                 33 - 40                       IceCream, Light, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Light, Custard, Chocolate, Nut
+          MSNF                       4 - 12                       IceCream, Light, Custard, Chocolate, Nut
+          TotalSolids               35 - 46                       IceCream, Light, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Light, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Light, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Light, Custard, Nut
+        MSNF                         6 - 12                       IceCream, Light, Custard, Nut
+        TotalSolids                 32 - 41                       IceCream, Light, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Light, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Light, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, ReducedFat, Normal
+    TotalFats                        7 - 9                        IceCream, ReducedFat
+    MSNF                            10 - 12                       IceCream, ReducedFat
+    TotalSolids                     32 - 36                       IceCream, ReducedFat
+    == IceCream, ReducedFat, Normal, Chocolate
+      MSNF                           8 - 12                       IceCream, ReducedFat, Chocolate
+      TotalSolids                   35 - 41                       IceCream, ReducedFat, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, ReducedFat, Normal, Chocolate, Nut
+        MSNF                         6 - 12                       IceCream, ReducedFat, Chocolate, Nut
+        TotalSolids                 37 - 47                       IceCream, ReducedFat, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, ReducedFat, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, ReducedFat, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, ReducedFat, Normal, Nut
+      MSNF                           8 - 12                       IceCream, ReducedFat, Nut
+      TotalSolids                   34 - 42                       IceCream, ReducedFat, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, ReducedFat, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, ReducedFat, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, ReducedFat, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, ReducedFat, EggFree, Chocolate
+        MSNF                         8 - 12                       IceCream, ReducedFat, Chocolate
+        TotalSolids                 35 - 41                       IceCream, ReducedFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, ReducedFat, EggFree, Chocolate, Nut
+          MSNF                       6 - 12                       IceCream, ReducedFat, Chocolate, Nut
+          TotalSolids               37 - 47                       IceCream, ReducedFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, ReducedFat, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, ReducedFat, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, ReducedFat, EggFree, Nut
+        MSNF                         8 - 12                       IceCream, ReducedFat, Nut
+        TotalSolids                 34 - 42                       IceCream, ReducedFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, ReducedFat, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, ReducedFat, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, ReducedFat, Custard
+      MSNF                           7 - 12                       IceCream, ReducedFat, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, ReducedFat, Custard, Chocolate
+        MSNF                         5 - 12                       IceCream, ReducedFat, Custard, Chocolate
+        TotalSolids                 35 - 41                       IceCream, ReducedFat, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, ReducedFat, Custard, Chocolate, Nut
+          MSNF                       3 - 12                       IceCream, ReducedFat, Custard, Chocolate, Nut
+          TotalSolids               37 - 47                       IceCream, ReducedFat, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, ReducedFat, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, ReducedFat, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, ReducedFat, Custard, Nut
+        MSNF                         5 - 12                       IceCream, ReducedFat, Custard, Nut
+        TotalSolids                 34 - 42                       IceCream, ReducedFat, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, ReducedFat, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, ReducedFat, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, Economy, Normal
+    TotalFats                       10 - 11                       IceCream, Economy
+    MSNF                            10 - 11                       IceCream, Economy
+    TotalSolids                     35 - 36                       IceCream, Economy
+    == IceCream, Economy, Normal, Chocolate
+      MSNF                           8 - 11                       IceCream, Economy, Chocolate
+      TotalSolids                   38 - 41                       IceCream, Economy, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, Economy, Normal, Chocolate, Nut
+        MSNF                         6 - 11                       IceCream, Economy, Chocolate, Nut
+        TotalSolids                 40 - 47                       IceCream, Economy, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Economy, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Economy, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Economy, Normal, Nut
+      MSNF                           8 - 11                       IceCream, Economy, Nut
+      TotalSolids                   37 - 42                       IceCream, Economy, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Economy, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Economy, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, Economy, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, Economy, EggFree, Chocolate
+        MSNF                         8 - 11                       IceCream, Economy, Chocolate
+        TotalSolids                 38 - 41                       IceCream, Economy, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Economy, EggFree, Chocolate, Nut
+          MSNF                       6 - 11                       IceCream, Economy, Chocolate, Nut
+          TotalSolids               40 - 47                       IceCream, Economy, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Economy, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Economy, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Economy, EggFree, Nut
+        MSNF                         8 - 11                       IceCream, Economy, Nut
+        TotalSolids                 37 - 42                       IceCream, Economy, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Economy, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Economy, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Economy, Custard
+      MSNF                           7 - 11                       IceCream, Economy, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, Economy, Custard, Chocolate
+        MSNF                         5 - 11                       IceCream, Economy, Custard, Chocolate
+        TotalSolids                 38 - 41                       IceCream, Economy, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Economy, Custard, Chocolate, Nut
+          MSNF                       3 - 11                       IceCream, Economy, Custard, Chocolate, Nut
+          TotalSolids               40 - 47                       IceCream, Economy, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Economy, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Economy, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Economy, Custard, Nut
+        MSNF                         5 - 11                       IceCream, Economy, Custard, Nut
+        TotalSolids                 37 - 42                       IceCream, Economy, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Economy, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Economy, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, Standard, Normal
+    TotalFats                       10 - 12                       IceCream, Standard
+    MSNF                             9 - 10                       IceCream, Standard
+    TotalSolids                     36 - 38                       IceCream, Standard
+    == IceCream, Standard, Normal, Chocolate
+      MSNF                           7 - 10                       IceCream, Standard, Chocolate
+      TotalSolids                   39 - 43                       IceCream, Standard, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, Standard, Normal, Chocolate, Nut
+        MSNF                         5 - 10                       IceCream, Standard, Chocolate, Nut
+        TotalSolids                 41 - 49                       IceCream, Standard, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Standard, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Standard, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Standard, Normal, Nut
+      MSNF                           7 - 10                       IceCream, Standard, Nut
+      TotalSolids                   38 - 44                       IceCream, Standard, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Standard, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Standard, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, Standard, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, Standard, EggFree, Chocolate
+        MSNF                         7 - 10                       IceCream, Standard, Chocolate
+        TotalSolids                 39 - 43                       IceCream, Standard, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Standard, EggFree, Chocolate, Nut
+          MSNF                       5 - 10                       IceCream, Standard, Chocolate, Nut
+          TotalSolids               41 - 49                       IceCream, Standard, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Standard, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Standard, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Standard, EggFree, Nut
+        MSNF                         7 - 10                       IceCream, Standard, Nut
+        TotalSolids                 38 - 44                       IceCream, Standard, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Standard, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Standard, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Standard, Custard
+      MSNF                           6 - 10                       IceCream, Standard, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, Standard, Custard, Chocolate
+        MSNF                         4 - 10                       IceCream, Standard, Custard, Chocolate
+        TotalSolids                 39 - 43                       IceCream, Standard, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Standard, Custard, Chocolate, Nut
+          MSNF                       2 - 10                       IceCream, Standard, Custard, Chocolate, Nut
+          TotalSolids               41 - 49                       IceCream, Standard, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Standard, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Standard, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Standard, Custard, Nut
+        MSNF                         4 - 10                       IceCream, Standard, Custard, Nut
+        TotalSolids                 38 - 44                       IceCream, Standard, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Standard, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Standard, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, Premium, Normal
+    TotalFats                       12 - 14                       IceCream, Premium
+    MSNF                             8 - 10                       IceCream, Premium
+    TotalSolids                     38 - 40                       IceCream, Premium
+    == IceCream, Premium, Normal, Chocolate
+      MSNF                           6 - 10                       IceCream, Premium, Chocolate
+      TotalSolids                   41 - 45                       IceCream, Premium, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, Premium, Normal, Chocolate, Nut
+        MSNF                         4 - 10                       IceCream, Premium, Chocolate, Nut
+        TotalSolids                 43 - 51                       IceCream, Premium, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Premium, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Premium, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Premium, Normal, Nut
+      MSNF                           6 - 10                       IceCream, Premium, Nut
+      TotalSolids                   40 - 46                       IceCream, Premium, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, Premium, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Premium, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, Premium, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, Premium, EggFree, Chocolate
+        MSNF                         6 - 10                       IceCream, Premium, Chocolate
+        TotalSolids                 41 - 45                       IceCream, Premium, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Premium, EggFree, Chocolate, Nut
+          MSNF                       4 - 10                       IceCream, Premium, Chocolate, Nut
+          TotalSolids               43 - 51                       IceCream, Premium, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Premium, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Premium, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Premium, EggFree, Nut
+        MSNF                         6 - 10                       IceCream, Premium, Nut
+        TotalSolids                 40 - 46                       IceCream, Premium, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Premium, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Premium, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, Premium, Custard
+      MSNF                           5 - 10                       IceCream, Premium, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, Premium, Custard, Chocolate
+        MSNF                         3 - 10                       IceCream, Premium, Custard, Chocolate
+        TotalSolids                 41 - 45                       IceCream, Premium, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, Premium, Custard, Chocolate, Nut
+          MSNF                       1 - 10                       IceCream, Premium, Custard, Chocolate, Nut
+          TotalSolids               43 - 51                       IceCream, Premium, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, Premium, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, Premium, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Premium, Custard, Nut
+        MSNF                         3 - 10                       IceCream, Premium, Custard, Nut
+        TotalSolids                 40 - 46                       IceCream, Premium, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, Premium, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, Premium, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+  == IceCream, SuperPremium, Normal
+    TotalFats                       14 - 18                       IceCream, SuperPremium
+    MSNF                             5 - 8                        IceCream, SuperPremium
+    TotalSolids                     40 - 42                       IceCream, SuperPremium
+    == IceCream, SuperPremium, Normal, Chocolate
+      MSNF                           3 - 8                        IceCream, SuperPremium, Chocolate
+      TotalSolids                   43 - 47                       IceCream, SuperPremium, Chocolate
+      POD                           13 - 29                       IceCream, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == IceCream, SuperPremium, Normal, Chocolate, Nut
+        MSNF                         1 - 8                        IceCream, SuperPremium, Chocolate, Nut
+        TotalSolids                 45 - 53                       IceCream, SuperPremium, Chocolate, Nut
+        POD                         13 - 35                       IceCream, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, SuperPremium, Normal, Chocolate, Nut, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, SuperPremium, Normal, Chocolate, Alcohol
+        POD                        9.4 - 16                       IceCream, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, SuperPremium, Normal, Nut
+      MSNF                           3 - 8                        IceCream, SuperPremium, Nut
+      TotalSolids                   42 - 48                       IceCream, SuperPremium, Nut
+      POD                           12 - 28                       IceCream, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == IceCream, SuperPremium, Normal, Nut, Alcohol
+        POD                        8.4 - 16                       IceCream, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, SuperPremium, Normal, Alcohol
+      POD                          8.4 - 16                       IceCream, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+    == IceCream, SuperPremium, EggFree
+      EmulsifiersPerFat              0 - 2.5                      IceCream
+      EggSolids                      0 - 0.5                      EggFree
+      == IceCream, SuperPremium, EggFree, Chocolate
+        MSNF                         3 - 8                        IceCream, SuperPremium, Chocolate
+        TotalSolids                 43 - 47                       IceCream, SuperPremium, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, SuperPremium, EggFree, Chocolate, Nut
+          MSNF                       1 - 8                        IceCream, SuperPremium, Chocolate, Nut
+          TotalSolids               45 - 53                       IceCream, SuperPremium, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, SuperPremium, EggFree, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, SuperPremium, EggFree, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, SuperPremium, EggFree, Nut
+        MSNF                         3 - 8                        IceCream, SuperPremium, Nut
+        TotalSolids                 42 - 48                       IceCream, SuperPremium, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, SuperPremium, EggFree, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, SuperPremium, EggFree, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == IceCream, SuperPremium, Custard
+      MSNF                           2 - 8                        IceCream, SuperPremium, Custard
+      EmulsifiersPerFat              0 - 14.5                     IceCream, Custard
+      YolkSolids                   2.5 - 7.5        4.5 - 6       Custard
+      EggFat                      1.43 - 4.83      2.57 - 3.87    Custard
+      == IceCream, SuperPremium, Custard, Chocolate
+        MSNF                         0 - 8                        IceCream, SuperPremium, Custard, Chocolate
+        TotalSolids                 43 - 47                       IceCream, SuperPremium, Chocolate
+        POD                         13 - 29                       IceCream, Chocolate
+        CocoaSNF                     2 - 10                       Chocolate
+        CocoaButter                  0 - 6                        Chocolate
+        == IceCream, SuperPremium, Custard, Chocolate, Nut
+          TotalSolids               45 - 53                       IceCream, SuperPremium, Chocolate, Nut
+          POD                       13 - 35                       IceCream, Chocolate, Nut
+          NutSNF                     2 - 8                        Nut
+          NutFat                     0 - 8                        Nut
+          == IceCream, SuperPremium, Custard, Chocolate, Nut, Alcohol
+            POD                    9.4 - 16                       IceCream, Chocolate, Nut, Alcohol
+            StabilizersPerWater      0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+            Alcohol                  0 - 3                        Alcohol
+        == IceCream, SuperPremium, Custard, Chocolate, Alcohol
+          POD                      9.4 - 16                       IceCream, Chocolate, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, SuperPremium, Custard, Nut
+        MSNF                         0 - 8                        IceCream, SuperPremium, Custard, Nut
+        TotalSolids                 42 - 48                       IceCream, SuperPremium, Nut
+        POD                         12 - 28                       IceCream, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == IceCream, SuperPremium, Custard, Nut, Alcohol
+          POD                      8.4 - 16                       IceCream, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == IceCream, SuperPremium, Custard, Alcohol
+        POD                        8.4 - 16                       IceCream, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    IceCream, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+
+== Gelato, White
+  TotalFats                          4 - 12                       Gelato
+  OtherFats                          0 - 0.5                      Gelato
+  MSNF                               7 - 10                       Gelato
+  TotalSolids                       32 - 42                       Gelato
+  POD                               17 - 22                       Gelato
+  StabilizersPerWater                0 - 0.55      0.24 - 0.34    Gelato
+  EmulsifiersPerFat                  0 - 2.5                      Gelato
+  Lactose                            0 - 8.72         0 - 6       Gelato
+  ServingTemp                      -18 - -10                      Gelato
+  EggSolids                          0 - 0.5                      White
+  == Gelato, White, Chocolate
+    MSNF                             5 - 10                       Gelato, Chocolate
+    TotalSolids                     35 - 47                       Gelato, Chocolate
+    POD                             18 - 29                       Gelato, Chocolate
+    CocoaSNF                         2 - 10                       Chocolate
+    CocoaButter                      0 - 6                        Chocolate
+    == Gelato, White, Chocolate, Nut
+      MSNF                           3 - 10                       Gelato, Chocolate, Nut
+      TotalSolids                   37 - 53                       Gelato, Chocolate, Nut
+      POD                           18 - 35                       Gelato, Chocolate, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == Gelato, White, Chocolate, Nut, Alcohol
+        POD                       12.9 - 16                       Gelato, Chocolate, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == Gelato, White, Chocolate, Alcohol
+      POD                         12.9 - 16                       Gelato, Chocolate, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == Gelato, White, Nut
+    MSNF                             5 - 10                       Gelato, Nut
+    TotalSolids                     34 - 48                       Gelato, Nut
+    POD                             17 - 28                       Gelato, Nut
+    NutSNF                           2 - 8                        Nut
+    NutFat                           0 - 8                        Nut
+    == Gelato, White, Nut, Alcohol
+      POD                         11.9 - 16                       Gelato, Nut, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == Gelato, White, Alcohol
+    POD                           11.9 - 16                       Gelato, Alcohol
+    StabilizersPerWater              0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+    Alcohol                          0 - 3                        Alcohol
+  == Gelato, Yellow
+    EmulsifiersPerFat                0 - 14.5                     Gelato, Yellow
+    EggSolids                      0.5 - 5                        Yellow
+    YolkSolids                     0.5 - 5            4 - 5       Yellow
+    EggFat                        0.29 - 3.22      2.29 - 3.22    Yellow
+    == Gelato, Yellow, Chocolate
+      MSNF                           5 - 10                       Gelato, Chocolate
+      TotalSolids                   35 - 47                       Gelato, Chocolate
+      POD                           18 - 29                       Gelato, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == Gelato, Yellow, Chocolate, Nut
+        MSNF                         3 - 10                       Gelato, Chocolate, Nut
+        TotalSolids                 37 - 53                       Gelato, Chocolate, Nut
+        POD                         18 - 35                       Gelato, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == Gelato, Yellow, Chocolate, Nut, Alcohol
+          POD                     12.9 - 16                       Gelato, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == Gelato, Yellow, Chocolate, Alcohol
+        POD                       12.9 - 16                       Gelato, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == Gelato, Yellow, Nut
+      MSNF                           5 - 10                       Gelato, Nut
+      TotalSolids                   34 - 48                       Gelato, Nut
+      POD                           17 - 28                       Gelato, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == Gelato, Yellow, Nut, Alcohol
+        POD                       11.9 - 16                       Gelato, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == Gelato, Yellow, Alcohol
+      POD                         11.9 - 16                       Gelato, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    Gelato, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+
+== FrozenYogurt
+  TotalFats                          0 - 6                        FrozenYogurt
+  OtherFats                          0 - 0.5                      FrozenYogurt
+  MSNF                               9 - 14                       FrozenYogurt
+  TotalSolids                       28 - 36                       FrozenYogurt
+  POD                               15 - 25                       FrozenYogurt
+  StabilizersPerWater                0 - 0.55      0.24 - 0.34    FrozenYogurt
+  Lactose                            0 - 8.72         0 - 6       FrozenYogurt
+  ServingTemp                      -18 - -10                      FrozenYogurt
+  == FrozenYogurt, Chocolate
+    MSNF                             7 - 14                       FrozenYogurt, Chocolate
+    TotalSolids                     31 - 41                       FrozenYogurt, Chocolate
+    POD                             16 - 32                       FrozenYogurt, Chocolate
+    CocoaSNF                         2 - 10                       Chocolate
+    CocoaButter                      0 - 6                        Chocolate
+    == FrozenYogurt, Chocolate, Nut
+      MSNF                           5 - 14                       FrozenYogurt, Chocolate, Nut
+      TotalSolids                   33 - 47                       FrozenYogurt, Chocolate, Nut
+      POD                           16 - 38                       FrozenYogurt, Chocolate, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == FrozenYogurt, Chocolate, Nut, Alcohol
+        POD                       11.5 - 16                       FrozenYogurt, Chocolate, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == FrozenYogurt, Chocolate, Alcohol
+      POD                         11.5 - 16                       FrozenYogurt, Chocolate, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == FrozenYogurt, Nut
+    MSNF                             7 - 14                       FrozenYogurt, Nut
+    TotalSolids                     30 - 42                       FrozenYogurt, Nut
+    POD                             15 - 31                       FrozenYogurt, Nut
+    NutSNF                           2 - 8                        Nut
+    NutFat                           0 - 8                        Nut
+    == FrozenYogurt, Nut, Alcohol
+      POD                         10.5 - 16                       FrozenYogurt, Nut, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == FrozenYogurt, Alcohol
+    POD                           10.5 - 16                       FrozenYogurt, Alcohol
+    StabilizersPerWater              0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+    Alcohol                          0 - 3                        Alcohol
+  == FrozenYogurt, NonFat
+    TotalFats                        0 - 0.5                      FrozenYogurt, NonFat
+    TotalSolids                     28 - 32                       FrozenYogurt, NonFat
+    == FrozenYogurt, NonFat, Chocolate
+      MSNF                           7 - 14                       FrozenYogurt, NonFat, Chocolate
+      TotalSolids                   31 - 37                       FrozenYogurt, NonFat, Chocolate
+      POD                           16 - 32                       FrozenYogurt, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == FrozenYogurt, NonFat, Chocolate, Nut
+        MSNF                         5 - 14                       FrozenYogurt, NonFat, Chocolate, Nut
+        TotalSolids                 33 - 43                       FrozenYogurt, NonFat, Chocolate, Nut
+        POD                         16 - 38                       FrozenYogurt, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == FrozenYogurt, NonFat, Chocolate, Nut, Alcohol
+          POD                     11.5 - 16                       FrozenYogurt, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == FrozenYogurt, NonFat, Chocolate, Alcohol
+        POD                       11.5 - 16                       FrozenYogurt, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == FrozenYogurt, NonFat, Nut
+      MSNF                           7 - 14                       FrozenYogurt, NonFat, Nut
+      TotalSolids                   30 - 38                       FrozenYogurt, NonFat, Nut
+      POD                           15 - 31                       FrozenYogurt, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == FrozenYogurt, NonFat, Nut, Alcohol
+        POD                       10.5 - 16                       FrozenYogurt, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == FrozenYogurt, NonFat, Alcohol
+      POD                         10.5 - 16                       FrozenYogurt, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == FrozenYogurt, Regular
+    TotalFats                        3 - 6                        FrozenYogurt, Regular
+    MSNF                             9 - 13                       FrozenYogurt, Regular
+    TotalSolids                     30 - 36                       FrozenYogurt, Regular
+    == FrozenYogurt, Regular, Chocolate
+      MSNF                           7 - 13                       FrozenYogurt, Regular, Chocolate
+      TotalSolids                   33 - 41                       FrozenYogurt, Regular, Chocolate
+      POD                           16 - 32                       FrozenYogurt, Chocolate
+      CocoaSNF                       2 - 10                       Chocolate
+      CocoaButter                    0 - 6                        Chocolate
+      == FrozenYogurt, Regular, Chocolate, Nut
+        MSNF                         5 - 13                       FrozenYogurt, Regular, Chocolate, Nut
+        TotalSolids                 35 - 47                       FrozenYogurt, Regular, Chocolate, Nut
+        POD                         16 - 38                       FrozenYogurt, Chocolate, Nut
+        NutSNF                       2 - 8                        Nut
+        NutFat                       0 - 8                        Nut
+        == FrozenYogurt, Regular, Chocolate, Nut, Alcohol
+          POD                     11.5 - 16                       FrozenYogurt, Chocolate, Nut, Alcohol
+          StabilizersPerWater        0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+          Alcohol                    0 - 3                        Alcohol
+      == FrozenYogurt, Regular, Chocolate, Alcohol
+        POD                       11.5 - 16                       FrozenYogurt, Chocolate, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == FrozenYogurt, Regular, Nut
+      MSNF                           7 - 13                       FrozenYogurt, Regular, Nut
+      TotalSolids                   32 - 42                       FrozenYogurt, Regular, Nut
+      POD                           15 - 31                       FrozenYogurt, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == FrozenYogurt, Regular, Nut, Alcohol
+        POD                       10.5 - 16                       FrozenYogurt, Nut, Alcohol
+        StabilizersPerWater          0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == FrozenYogurt, Regular, Alcohol
+      POD                         10.5 - 16                       FrozenYogurt, Alcohol
+      StabilizersPerWater            0 - 0.69      0.24 - 0.43    FrozenYogurt, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+
+== Sherbet
+  MilkFat                            1 - 2                        Sherbet
+  OtherFats                          0 - 0.5                      Sherbet
+  MSNF                               1 - 3                        Sherbet
+  TotalSolids                       28 - 34                       Sherbet
+  POD                               20 - 27          23 - 25      Sherbet
+  StabilizersPerWater                0 - 0.8       0.55 - 0.78    Sherbet
+  Lactose                            0 - 8.72         0 - 6       Sherbet
+  ServingTemp                      -18 - -10                      Sherbet
+  == Sherbet, Chocolate
+    MSNF                             0 - 3                        Sherbet, Chocolate
+    TotalSolids                     31 - 39                       Sherbet, Chocolate
+    POD                             21 - 34          24 - 32      Sherbet, Chocolate
+    CocoaSNF                         2 - 10                       Chocolate
+    CocoaButter                      0 - 6                        Chocolate
+    == Sherbet, Chocolate, Nut
+      TotalSolids                   33 - 45                       Sherbet, Chocolate, Nut
+      POD                           21 - 40          24 - 38      Sherbet, Chocolate, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == Sherbet, Chocolate, Nut, Alcohol
+        POD                         15 - 16                       Sherbet, Chocolate, Nut, Alcohol
+        StabilizersPerWater          0 - 1         0.55 - 0.98    Sherbet, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+        [Warning] EmptyIdeal POD: Sherbet, Chocolate, Nut, Alcohol
+    == Sherbet, Chocolate, Alcohol
+      POD                           15 - 16                       Sherbet, Chocolate, Alcohol
+      StabilizersPerWater            0 - 1         0.55 - 0.98    Sherbet, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+      [Warning] EmptyIdeal POD: Sherbet, Chocolate, Alcohol
+  == Sherbet, Nut
+    MSNF                             0 - 3                        Sherbet, Nut
+    TotalSolids                     30 - 40                       Sherbet, Nut
+    POD                             20 - 33          23 - 31      Sherbet, Nut
+    NutSNF                           2 - 8                        Nut
+    NutFat                           0 - 8                        Nut
+    == Sherbet, Nut, Alcohol
+      POD                           14 - 16                       Sherbet, Nut, Alcohol
+      StabilizersPerWater            0 - 1         0.55 - 0.98    Sherbet, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+      [Warning] EmptyIdeal POD: Sherbet, Nut, Alcohol
+  == Sherbet, Alcohol
+    POD                             14 - 16                       Sherbet, Alcohol
+    StabilizersPerWater              0 - 1         0.55 - 0.98    Sherbet, Alcohol
+    Alcohol                          0 - 3                        Alcohol
+    [Warning] EmptyIdeal POD: Sherbet, Alcohol
+
+== Sorbet
+  MilkFat                            0 - 0.5                      Sorbet
+  MSNF                               0 - 0.5                      Sorbet
+  OtherFats                          0 - 0.5                      Sorbet
+  TotalSolids                       28 - 36                       Sorbet
+  POD                               20 - 28                       Sorbet
+  StabilizersPerWater                0 - 0.8       0.55 - 0.78    Sorbet
+  Lactose                            0 - 8.72         0 - 6       Sorbet
+  ServingTemp                      -18 - -10                      Sorbet
+  == Sorbet, Chocolate
+    TotalSolids                     31 - 41                       Sorbet, Chocolate
+    POD                             21 - 35                       Sorbet, Chocolate
+    CocoaSNF                         2 - 10                       Chocolate
+    CocoaButter                      0 - 6                        Chocolate
+    == Sorbet, Chocolate, Nut
+      TotalSolids                   33 - 47                       Sorbet, Chocolate, Nut
+      POD                           21 - 41                       Sorbet, Chocolate, Nut
+      NutSNF                         2 - 8                        Nut
+      NutFat                         0 - 8                        Nut
+      == Sorbet, Chocolate, Nut, Alcohol
+        POD                         15 - 16                       Sorbet, Chocolate, Nut, Alcohol
+        StabilizersPerWater          0 - 1         0.55 - 0.98    Sorbet, Alcohol
+        Alcohol                      0 - 3                        Alcohol
+    == Sorbet, Chocolate, Alcohol
+      POD                           15 - 16                       Sorbet, Chocolate, Alcohol
+      StabilizersPerWater            0 - 1         0.55 - 0.98    Sorbet, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == Sorbet, Nut
+    TotalSolids                     30 - 42                       Sorbet, Nut
+    POD                             20 - 34                       Sorbet, Nut
+    NutSNF                           2 - 8                        Nut
+    NutFat                           0 - 8                        Nut
+    == Sorbet, Nut, Alcohol
+      POD                           14 - 16                       Sorbet, Nut, Alcohol
+      StabilizersPerWater            0 - 1         0.55 - 0.98    Sorbet, Alcohol
+      Alcohol                        0 - 3                        Alcohol
+  == Sorbet, Alcohol
+    POD                             14 - 16                       Sorbet, Alcohol
+    StabilizersPerWater              0 - 1         0.55 - 0.98    Sorbet, Alcohol
+    Alcohol                          0 - 3                        Alcohol

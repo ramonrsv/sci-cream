@@ -1,6 +1,8 @@
 //! Top-level [`Composition`] struct and related types and traits, representing the composition of
 //! an ingredient or mix, and providing key methods for accessing specific components/properties.
 
+use std::ops::RangeInclusive;
+
 use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
@@ -503,6 +505,31 @@ pub enum CompKey {
     SaturatedFat,
     /// Total trans fat content, as the sum of trans fats from all fat sources
     TransFat,
+}
+
+impl CompKey {
+    /// The admissible interval for a target value of this key
+    ///
+    /// Mass-fraction keys (grams per 100 g of mix, plus the volume-fraction [`ABV`](Self::ABV))
+    /// admit `[0, 100]`. [`Energy`](Self::Energy) (kcal) and the sucrose-equivalence keys
+    /// ([`POD`](Self::POD) and the PAC family, including [`HF`](Self::HF)) are not bounded by the
+    /// mix mass and admit `[0, ∞)`. A negative [`NetPAC`](Self::NetPAC) reading is possible (HF
+    /// exceeding total PAC), but as a target it stays inadmissible.
+    #[must_use]
+    pub const fn target_domain(self) -> RangeInclusive<f64> {
+        match self {
+            Self::Energy
+            | Self::POD
+            | Self::TotalPAC
+            | Self::NetPAC
+            | Self::PACsgr
+            | Self::PACslt
+            | Self::PACmlk
+            | Self::PACalc
+            | Self::HF => 0.0..=f64::INFINITY,
+            _ => 0.0..=100.0,
+        }
+    }
 }
 
 impl Composition {

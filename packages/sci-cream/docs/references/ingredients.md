@@ -95,3 +95,5 @@
 [^545]: Barry Callebaut. (2018, April). [_10/12 Natural Cocoa Powder, Product Specification NCP-10C101-CAL-A99_](https://linneasinc.com/wp-content/uploads/2025/11/6-NCP1012-SPEC.pdf).
 
 [^546]: [_Green & Black's Organic Milk Chocolate Bar_](https://www.ocado.com/products/green-black-s-organic-milk-chocolate-bar/15055011). (2026). Ocado.
+
+[^547]: U.S. Department of Agriculture. (2019). [_Egg, yolk, raw, frozen, pasteurized_](https://fdc.nal.usda.gov/food-details/329596/nutrients). FoodData Central - Foundation.

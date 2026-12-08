@@ -1,5 +1,7 @@
 //! Types that encapsulate various properties of ice cream mixes
 
+use std::ops::RangeInclusive;
+
 use serde::{Deserialize, Serialize};
 
 use crate::{
@@ -66,6 +68,19 @@ impl From<BalanceKey> for PropKey {
             BalanceKey::Comp(comp_key) => Self::Comp(comp_key),
             BalanceKey::Ratio(ratio_key) => Self::Ratio(ratio_key),
             BalanceKey::Fpd(fpd_key) => Self::Fpd(fpd_key),
+        }
+    }
+}
+
+impl PropKey {
+    /// The admissible interval for a target value of this key, its inner key's: see
+    /// [`CompKey::target_domain`], [`RatioKey::target_domain`], and [`FpdKey::target_domain`]
+    #[must_use]
+    pub const fn target_domain(self) -> RangeInclusive<f64> {
+        match self {
+            Self::Comp(key) => key.target_domain(),
+            Self::Ratio(key) => key.target_domain(),
+            Self::Fpd(key) => key.target_domain(),
         }
     }
 }
@@ -164,6 +179,16 @@ mod tests {
         assert_ne!(PropKey::Comp(CompKey::MilkFat), PropKey::Fpd(FpdKey::FPD));
         assert_ne!(PropKey::Ratio(RatioKey::AbsPAC), PropKey::Fpd(FpdKey::FPD));
         assert_ne!(PropKey::Comp(CompKey::MilkFat), PropKey::Ratio(RatioKey::AbsPAC));
+    }
+
+    // --- PropKey::target_domain ---
+
+    #[test]
+    fn prop_key_target_domain_follows_its_inner_key() {
+        assert_eq!(PropKey::from(CompKey::MSNF).target_domain(), 0.0..=100.0);
+        assert_eq!(PropKey::from(CompKey::POD).target_domain(), 0.0..=f64::INFINITY);
+        assert_eq!(PropKey::from(RatioKey::StabilizersPerWater).target_domain(), 0.0..=f64::INFINITY);
+        assert_eq!(PropKey::from(FpdKey::ServingTemp).target_domain(), f64::NEG_INFINITY..=0.0);
     }
 
     // --- MixProperties::empty / new / default ---
