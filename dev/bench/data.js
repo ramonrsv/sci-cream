@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796758880580,
+  "lastUpdate": 1796758955259,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -832249,6 +832249,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.97,
             "range": "0.29",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f901e06cea6632ef819aae422a68aeea694c4e9f",
+          "message": "Rewrite the copied rustdoc pages through hast\n\nEach page copy-rustdoc.sh copies in is now parsed and serialized\nagain, by scripts/rewrite-rustdoc.ts, keeping its DOM but not\nrustdoc's encoding. It's where the app will mark up citations, as it\ndoes its own pages.\n\nA rustdoc page's title and description now come from its parsed head.\nRead by regex, they had decoded only five entities, leaving the\n`&#60;`, `&#62;`, and `&#38;` rustdoc writes in 27 pages' descriptions\nraw in their metadata.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T13:53:50-05:00",
+          "tree_id": "b6075449d2c2a8d42642fbff1db2891b3498bb7f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f901e06cea6632ef819aae422a68aeea694c4e9f"
+        },
+        "date": 1796758874043,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 54.86,
+            "range": "1.35",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.7,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.67,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 139,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 139,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 51.55,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.31",
             "unit": "ms"
           }
         ]
