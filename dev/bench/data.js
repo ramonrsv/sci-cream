@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796757350337,
+  "lastUpdate": 1796758783534,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -867301,6 +867301,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a36f53041e61ecec65be3e8cfb3e365402fa7f79"
         },
         "date": 1796756174890,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2067.84,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 634.49,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 734.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2471.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f901e06cea6632ef819aae422a68aeea694c4e9f",
+          "message": "Rewrite the copied rustdoc pages through hast\n\nEach page copy-rustdoc.sh copies in is now parsed and serialized\nagain, by scripts/rewrite-rustdoc.ts, keeping its DOM but not\nrustdoc's encoding. It's where the app will mark up citations, as it\ndoes its own pages.\n\nA rustdoc page's title and description now come from its parsed head.\nRead by regex, they had decoded only five entities, leaving the\n`&#60;`, `&#62;`, and `&#38;` rustdoc writes in 27 pages' descriptions\nraw in their metadata.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T13:53:50-05:00",
+          "tree_id": "b6075449d2c2a8d42642fbff1db2891b3498bb7f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f901e06cea6632ef819aae422a68aeea694c4e9f"
+        },
+        "date": 1796758690195,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
