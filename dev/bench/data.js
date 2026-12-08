@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796755183190,
+  "lastUpdate": 1796755188950,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -843192,6 +843192,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8c5f1a2de09756e3ae9162dc6eeb301c4bb24067"
         },
         "date": 1796754677262,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7375b7c700ca1b846628ab683ee6c4d5fa5533f5",
+          "message": "Color prose links in the app's link color\n\nA link in a docs page, a blog post, or a Reference chapter wore the\ntypography plugin's near-black, while one in an entry's notes or a\ncomment was blue-500, too light against the page in the light theme.\nA link color token, blue-600 in the light theme and blue-400 in the\ndark, now colors every prose link, underlined as before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:36:40-05:00",
+          "tree_id": "5326a369d5c2c5306dbf64e76b0706e27df0e2eb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7375b7c700ca1b846628ab683ee6c4d5fa5533f5"
+        },
+        "date": 1796755187651,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
