@@ -106,6 +106,14 @@ describe("Markdown links", () => {
     expect(link).not.toHaveAttribute("target");
   });
 
+  it("opens a link to a built-in entry in place, as it is a route of the app", () => {
+    render(<Markdown text="[Whole Milk](/ingredients/whole-milk)" />);
+
+    const link = screen.getByRole("link", { name: "Whole Milk" });
+    expect(link).toHaveAttribute("href", "/ingredients/whole-milk");
+    expect(link).not.toHaveAttribute("target");
+  });
+
   it("opens a link to the app in a new tab, from where the page can't be left", () => {
     render(
       <Markdown

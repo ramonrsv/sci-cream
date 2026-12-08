@@ -222,10 +222,11 @@ Paste and add. Or, replace one tablespoon of paste for every one whole vanilla b
 
 The sources state 9g of sugar per tbsp (~15ml), or 3g per tsp (5ml) on the nutrition facts table.
 With a sucrose density of 1.59g/ml that works out to ~50% sucrose by weight. Assuming the 'Vanilla
-Extract' used is 35% ABV, a ~50/25/25 breakdown of sucrose, water, and 'Vanilla Extract' works out
-to ~15kcal per 1 tsp (5ml), which is consistent with the label ordering but doesn't quite reach
-17kcal. I tested a 1% Guar Gum solution and it looked about the same as the paste, but that was
-without 50% sugar, so using 0.5% Guar Gum (strength: 200) as a proxy for Gum Tragacanth.
+Extract' used is 35% ABV, a ~50/25/25 breakdown of sucrose, water, and [Vanilla
+Extract](crate::docs::ingredients#vanilla-extract) works out to ~15kcal per 1 tsp (5ml), which is
+consistent with the label ordering but doesn't quite reach 17kcal. I tested a 1% Guar Gum solution
+and it looked about the same as the paste, but that was without 50% sugar, so using 0.5% Guar Gum
+(strength: 200) as a proxy for Gum Tragacanth.
 
 ## Nielsen-Massey Pure Vanilla Powder
 

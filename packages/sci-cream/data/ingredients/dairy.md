@@ -108,9 +108,10 @@
 { "category": "Dairy", "DairySimpleSpec": { "fat": 82, "msnf": 1 } }
 ```
 
-Simplified version of "USDA Unsalted Butter" and "Goff & Hartel Unsalted Butter". Butter is at
-least 80% milk fat in the US (U.S. Code 21, 321a)[^145], Canada (CFIA, 2025, Volume 7,
-7.3.1)[^136], and Codex, which also caps its MSNF at 2% (Codex, CXS 279-1971, §3.3)[^144].
+Simplified version of [USDA Unsalted Butter](crate::docs::ingredients#usda-unsalted-butter) and
+[Goff & Hartel Unsalted Butter](crate::docs::ingredients#goff--hartel-unsalted-butter). Butter is at
+least 80% milk fat in the US (U.S. Code 21, 321a)[^145], Canada (CFIA, 2025, Volume 7, 7.3.1)[^136],
+and Codex, which also caps its MSNF at 2% (Codex, CXS 279-1971, §3.3)[^144].
 
 ## Salted Butter
 
@@ -126,7 +127,8 @@ least 80% milk fat in the US (U.S. Code 21, 321a)[^145], Canada (CFIA, 2025, Vol
 }
 ```
 
-"Unsalted Butter" with 1.6% salt, near the 1.61% of "USDA Salted Butter", for 80.7% milk fat.
+[Unsalted Butter](crate::docs::ingredients#unsalted-butter) with 1.6% salt, near the 1.61% of [USDA
+Salted Butter](crate::docs::ingredients#usda-salted-butter), for 80.7% milk fat.
 
 ## Butter Oil
 
@@ -134,9 +136,10 @@ least 80% milk fat in the US (U.S. Code 21, 321a)[^145], Canada (CFIA, 2025, Vol
 { "category": "Dairy", "DairySimpleSpec": { "fat": 99.6, "msnf": 0.1 } }
 ```
 
-At the US and Codex limits for butteroil: at least 99.6% milk fat in both, and at most 0.3%
-moisture and 0.1% other constituents in the US (USDA, CFR 7, 58.347)[^147], (Codex, CXS 280-1973,
-§3.3)[^146]. "USDA Anhydrous Butter Oil" and "Goff & Hartel Butter Oil" fall short of the fat
+At the US and Codex limits for butteroil: at least 99.6% milk fat in both, and at most 0.3% moisture
+and 0.1% other constituents in the US (USDA, CFR 7, 58.347)[^147], (Codex, CXS 280-1973,
+§3.3)[^146]. [USDA Anhydrous Butter Oil](crate::docs::ingredients#usda-anhydrous-butter-oil) and
+[Goff & Hartel Butter Oil](crate::docs::ingredients#goff--hartel-butter-oil) fall short of the fat
 minimum, at 99.48% and 99%.
 
 ## Anhydrous Milk Fat
@@ -145,11 +148,12 @@ minimum, at 99.48% and 99%.
 { "category": "Dairy", "DairySimpleSpec": { "fat": 99.8, "msnf": 0.1 } }
 ```
 
-At the US and Codex limits for anhydrous milkfat: at least 99.8% milk fat and at most 0.1%
-moisture in both, and at most 0.1% other constituents in the US (USDA, CFR 7, 58.347)[^147],
-(ADPI, 2024, p. 1)[^148], (Codex, CXS 280-1973, §3.3)[^146]. Codex sets the same limits for
-anhydrous butteroil. It sits between the 99.9% fat of "Goff & Hartel Anhydrous Milk Fat" and the
-99.48% of "USDA Anhydrous Butter Oil".
+At the US and Codex limits for anhydrous milkfat: at least 99.8% milk fat and at most 0.1% moisture
+in both, and at most 0.1% other constituents in the US (USDA, CFR 7, 58.347)[^147], (ADPI, 2024,
+p. 1)[^148], (Codex, CXS 280-1973, §3.3)[^146]. Codex sets the same limits for anhydrous butteroil.
+It sits between the 99.9% fat of [Goff & Hartel Anhydrous Milk
+Fat](crate::docs::ingredients#goff--hartel-anhydrous-milk-fat) and the 99.48% of [USDA Anhydrous
+Butter Oil](crate::docs::ingredients#usda-anhydrous-butter-oil).
 
 ## Skim Milk
 
@@ -338,8 +342,9 @@ same minimum milk fat as butteroil, 99.6% (Codex, CXS 280-1973, §3.3)[^146].
 { "category": "Dairy", "DairySimpleSpec": { "fat": 1, "msnf": 96 } }
 ```
 
-Simplified version of 'Goff & Hartel Skim Milk Powder' (Goff & Hartel, 2025, Table 3.2, p. 48)[^20],
-also in agreement with bulk products, e.g. ['1% Skimmed Milk Powder Medium - 25
+Simplified version of [Goff & Hartel Skim Milk
+Powder](crate::docs::ingredients#goff--hartel-skim-milk-powder) (Goff & Hartel, 2025, Table 3.2,
+p. 48)[^20], also in agreement with bulk products, e.g. ['1% Skimmed Milk Powder Medium - 25
 kg'](https://www.pantrylot.com/products/1-skimmed-milk-powder-medium-25-kg). Its fat, moisture, and
 protein are within ADPI's limits for skim milk powder (ADPI, 2023, p. 1)[^120] and USDEC's typical
 ranges (USDEC, 2018, Table 11, p. 34)[^113].
@@ -350,7 +355,8 @@ ranges (USDEC, 2018, Table 11, p. 34)[^113].
 { "category": "Dairy", "DairySimpleSpec": { "fat": 26, "msnf": 72 } }
 ```
 
-Simplified version of 'Goff & Hartel Whole Milk Powder' (Goff & Hartel, 2025, Table 3.2,
+Simplified version of [Goff & Hartel Whole Milk
+Powder](crate::docs::ingredients#goff--hartel-whole-milk-powder) (Goff & Hartel, 2025, Table 3.2,
 p. 48)[^20], also in agreement with bulk products, e.g. ['MMPA - Grade A Whole Milk Powder 26% - 25
 Kg'](https://bulkmart.ca/products/mmpa-grade-a-whole-milk-powder-26-25-kg), ['Whole Milk Powder 26%
 25 kg'](https://www.pantrylot.com/products/whole-milk-powder-26-25-kg). Its fat, moisture, and
@@ -363,8 +369,9 @@ ranges (USDEC, 2018, Table 11, p. 34)[^113].
 { "category": "Dairy", "DairySimpleSpec": { "fat": 1, "msnf": 95, "protein": 42 } }
 ```
 
-Simplified version of 'USDEC Milk Protein Concentrate 42%' (USDEC, 2018, Table 13, p. 35)[^113],
-within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
+Simplified version of [USDEC Milk Protein Concentrate
+42%](crate::docs::ingredients#usdec-milk-protein-concentrate-42) (USDEC, 2018, Table 13,
+p. 35)[^113], within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 
 ## Milk Protein Concentrate 56%
 
@@ -372,8 +379,9 @@ within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 { "category": "Dairy", "DairySimpleSpec": { "fat": 1, "msnf": 95, "protein": 56 } }
 ```
 
-Simplified version of 'USDEC Milk Protein Concentrate 56%' (USDEC, 2018, Table 13, p. 35)[^113],
-within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
+Simplified version of [USDEC Milk Protein Concentrate
+56%](crate::docs::ingredients#usdec-milk-protein-concentrate-56) (USDEC, 2018, Table 13,
+p. 35)[^113], within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 
 ## Milk Protein Concentrate 70%
 
@@ -381,8 +389,9 @@ within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 { "category": "Dairy", "DairySimpleSpec": { "fat": 1, "msnf": 95, "protein": 70 } }
 ```
 
-Simplified version of 'USDEC Milk Protein Concentrate 70%' (USDEC, 2018, Table 13, p. 35)[^113],
-within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
+Simplified version of [USDEC Milk Protein Concentrate
+70%](crate::docs::ingredients#usdec-milk-protein-concentrate-70) (USDEC, 2018, Table 13,
+p. 35)[^113], within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 
 ## Milk Protein Concentrate 80%
 
@@ -393,7 +402,8 @@ within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 Simplified version of ADPI's milk protein concentrate, 80% grade (ADPI, 2023, p. 2)[^103], with the
 1% fat and 4% moisture of USDEC's typical concentrates (USDEC, 2018, Table 13, p. 35)[^113], both
 within ADPI's limits for the grade. VanWees et al.'s concentrate of the grade (VanWees et al., 2026,
-Table 1)[^115] is also available as an individual entry: "VanWees Milk Protein Concentrate 80%".
+Table 1)[^115] is also available as an individual entry: [VanWees Milk Protein Concentrate
+80%](crate::docs::ingredients#vanwees-milk-protein-concentrate-80).
 
 ## Milk Protein Concentrate 85%
 
@@ -401,8 +411,9 @@ Table 1)[^115] is also available as an individual entry: "VanWees Milk Protein C
 { "category": "Dairy", "DairySimpleSpec": { "fat": 1, "msnf": 95, "protein": 85 } }
 ```
 
-Simplified version of 'USDEC Milk Protein Concentrate 85%' (USDEC, 2018, Table 13, p. 35)[^113],
-within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
+Simplified version of [USDEC Milk Protein Concentrate
+85%](crate::docs::ingredients#usdec-milk-protein-concentrate-85) (USDEC, 2018, Table 13,
+p. 35)[^113], within ADPI's limits for the grade (ADPI, 2023, p. 2)[^103].
 
 ## Milk Protein Isolate
 
@@ -462,11 +473,13 @@ p. 48)[^20], Reference Manual for U.S. Whey and Lactose Products (USDEC, 2003, p
 FoodData Central - SR Legacy - [Whey, sweet,
 dried](https://fdc.nal.usda.gov/food-details/171283/nutrients). Its 97% solids follow the mix
 calculations (Goff & Hartel, 2025, p. 144)[^20], (Goff, n.d., "19. Mix Calculations")[^90], rather
-than the 93% of Goff & Hartel's table - see "Goff & Hartel Dry Whey" for more details. Its fat,
-moisture, and protein are within ADPI's limits for dry sweet whey (ADPI, 2023, pp. 1-2)[^93]. Goff &
-Hartel's and USDA's are also available as individual entries: "Goff & Hartel Dry Whey" and "USDA
-Sweet Whey Powder". Example bulk product listing: [Whey Powder - 25
-Kg](https://bulkmart.ca/products/whey-powder-25-kg).
+than the 93% of Goff & Hartel's table - see [Goff & Hartel Dry
+Whey](crate::docs::ingredients#goff--hartel-dry-whey) for more details. Its fat, moisture, and
+protein are within ADPI's limits for dry sweet whey (ADPI, 2023, pp. 1-2)[^93]. Goff & Hartel's and
+USDA's are also available as individual entries: [Goff & Hartel Dry
+Whey](crate::docs::ingredients#goff--hartel-dry-whey) and [USDA Sweet Whey
+Powder](crate::docs::ingredients#usda-sweet-whey-powder). Example bulk product listing: [Whey
+Powder - 25 Kg](https://bulkmart.ca/products/whey-powder-25-kg).
 
 ## Whey Protein Concentrate 34%
 
@@ -477,9 +490,10 @@ Kg](https://bulkmart.ca/products/whey-powder-25-kg).
 }
 ```
 
-Simplified version of 'USDEC Whey Protein Concentrate 34%' (USDEC, 2003, Table 6, pp. 51-52)[^91],
-also in agreement with the typical values of the WPC Standard (ADPI, 2023, p. 1)[^97] and with bulk
-products, e.g. ['Whey Protein Concentrate WPC 30-40% - 25
+Simplified version of [USDEC Whey Protein Concentrate
+34%](crate::docs::ingredients#usdec-whey-protein-concentrate-34) (USDEC, 2003, Table 6,
+pp. 51-52)[^91], also in agreement with the typical values of the WPC Standard (ADPI, 2023,
+p. 1)[^97] and with bulk products, e.g. ['Whey Protein Concentrate WPC 30-40% - 25
 Kg'](https://bulkmart.ca/products/whey-protein-concentrate-wpc-30-40-25-kg).
 
 ## Whey Protein Concentrate 80%
@@ -491,10 +505,11 @@ Kg'](https://bulkmart.ca/products/whey-protein-concentrate-wpc-30-40-25-kg).
 }
 ```
 
-Simplified version of 'USDEC Whey Protein Concentrate 80%' (USDEC, 2003, Table 6, pp. 51-52)[^91],
-also in agreement with the typical values of the WPC Standard (ADPI, 2023, p. 1)[^97], other than
-its protein (83.3% on a dry basis, as in USDEC's profile, vs ADPI's 80.0-82.0%), and with bulk
-products, e.g. ['Whey Protein WPC 80% - 20
+Simplified version of [USDEC Whey Protein Concentrate
+80%](crate::docs::ingredients#usdec-whey-protein-concentrate-80) (USDEC, 2003, Table 6,
+pp. 51-52)[^91], also in agreement with the typical values of the WPC Standard (ADPI, 2023,
+p. 1)[^97], other than its protein (83.3% on a dry basis, as in USDEC's profile, vs ADPI's
+80.0-82.0%), and with bulk products, e.g. ['Whey Protein WPC 80% - 20
 Kg'](https://bulkmart.ca/products/whey-protein-wpc-80-20-kg).
 
 ## Whey Protein Isolate
@@ -506,8 +521,10 @@ Kg'](https://bulkmart.ca/products/whey-protein-wpc-80-20-kg).
 }
 ```
 
-Simplified version of 'USDEC Whey Protein Isolate' (USDEC, 2003, Table 6, pp. 51-52)[^91], with its
-protein at the low end of the typical 90.0-92.0% of whey protein isolate (USDEC, 2003, p. 33)[^91].
+Simplified version of [USDEC Whey Protein
+Isolate](crate::docs::ingredients#usdec-whey-protein-isolate) (USDEC, 2003, Table 6,
+pp. 51-52)[^91], with its protein at the low end of the typical 90.0-92.0% of whey protein isolate
+(USDEC, 2003, p. 33)[^91].
 
 ## WPC 34
 
@@ -565,8 +582,8 @@ ADPI's limits for the grade.
 Simplified version of ADPI's micellar casein concentrate, 80% grade (ADPI, 2023, p. 2)[^103], with
 the 1% fat and 5% moisture of USDEC's typical MCC (USDEC, 2015, Figure 1, p. 1)[^100], both within
 ADPI's limits for the grade. Kommineni et al.'s pilot-scale powder of the grade (Kommineni et al.,
-2022, Tables 1-2)[^101] is also available as an individual entry: "Kommineni Micellar Casein
-Concentrate 80%".
+2022, Tables 1-2)[^101] is also available as an individual entry: [Kommineni Micellar Casein
+Concentrate 80%](crate::docs::ingredients#kommineni-micellar-casein-concentrate-80).
 
 ## Micellar Casein Isolate
 
@@ -580,7 +597,8 @@ Concentrate 80%".
 Simplified version of ADPI's micellar casein isolate (ADPI, 2023, p. 2)[^103], at 90.0% protein on a
 dry basis, just above its 89.5% minimum, with the 1% fat and 5% moisture of USDEC's typical MCC
 (USDEC, 2015, Figure 1, p. 1)[^100], both within ADPI's limits for isolates. USDEC's typical
-concentrate is also available as an individual entry: "USDEC Micellar Casein Concentrate".
+concentrate is also available as an individual entry: [USDEC Micellar Casein
+Concentrate](crate::docs::ingredients#usdec-micellar-casein-concentrate).
 
 ## MCC 42
 
@@ -616,8 +634,10 @@ A consolidation of various sodium caseinate sources: (Southward, n.d., Table 1, 
 2015, Figure 1, p. 1)[^100], (Ornua, n.d.)[^539], (Glenstal Foods, n.d.)[^540]. Its protein, fat,
 and moisture are within the limits for edible caseinates of ADPI (ADPI, 2024, p. 1)[^102] and Codex
 (Codex, CXS 290-1995, §3.3)[^104]. Southward's and USDEC's are also available as individual entries:
-"Southward Sodium Caseinate" and "USDEC Sodium Caseinate". Example bulk product listings: [Sodium
-Caseinate - 25 Kg](https://bulkmart.ca/products/sodium-caseinate-25-kg), [NZMP Sodium Caseinate
+[Southward Sodium Caseinate](crate::docs::ingredients#southward-sodium-caseinate) and [USDEC
+Sodium Caseinate](crate::docs::ingredients#usdec-sodium-caseinate). Example bulk product listings:
+[Sodium Caseinate - 25 Kg](https://bulkmart.ca/products/sodium-caseinate-25-kg), [NZMP Sodium
+Caseinate
 180](https://www.nzmp.com/global/en/ingredients/proteins/caseins-and-caseinates/caseinates/nzmp-sodium-caseinate-180.html).
 
 ## Goff & Hartel Skim Milk
@@ -702,7 +722,8 @@ Caseinate - 25 Kg](https://bulkmart.ca/products/sodium-caseinate-25-kg), [NZMP S
 error. Protein can't exceed the row's 0.5% MSNF, which its 83% total solids confirm. At the 33-37.5%
 protein share of MSNF in the table's other milk rows, 0.8% protein would take 2.1-2.4% MSNF, beyond
 the 2% allowed by Codex (Codex, CXS 279-1971, §3.3)[^144], and 84.6-84.9% total solids, above the
-82.1-83.0% of the unsalted samples behind "USDA Unsalted Butter". Its protein is instead calculated
+82.1-83.0% of the unsalted samples behind [USDA Unsalted
+Butter](crate::docs::ingredients#usda-unsalted-butter). Its protein is instead calculated
 internally with the standard 37.5% share, which comes to 0.19%.
 
 ## Goff & Hartel Butter Oil
@@ -1313,8 +1334,9 @@ table](https://lactantia.ca/food_product/lactantia-35-old-fashioned-whipping-cre
 ```
 
 From [nutrition facts table](https://lactantia.ca/food_product/lactantia-lactose-free-skim-milk/),
-the same as that of 'Lactantia PurFiltre Skim Milk'. Lactase splits the lactose into glucose and
-galactose, which the table counts alike as sugars.
+the same as that of [Lactantia PurFiltre Skim
+Milk](crate::docs::ingredients#lactantia-purfiltre-skim-milk). Lactase splits the lactose into
+glucose and galactose, which the table counts alike as sugars.
 
 ## Lactantia Lactose-Free 1% Milk
 
@@ -1335,8 +1357,9 @@ galactose, which the table counts alike as sugars.
 ```
 
 From [nutrition facts table](https://lactantia.ca/food_product/lactantia-lactose-free-1-milk-2/),
-the same as that of 'Lactantia PurFiltre 1% Milk'. Lactase splits the lactose into glucose and
-galactose, which the table counts alike as sugars.
+the same as that of [Lactantia PurFiltre 1%
+Milk](crate::docs::ingredients#lactantia-purfiltre-1-milk). Lactase splits the lactose into glucose
+and galactose, which the table counts alike as sugars.
 
 ## Lactantia Lactose-Free 2% Milk
 
@@ -1358,10 +1381,10 @@ galactose, which the table counts alike as sugars.
 
 From Maxi's [nutrition facts
 table](https://www.maxi.ca/en/milk-lactose-free-2-partly-skimmed/p/20301822001_EA), the same as
-that of 'Lactantia PurFiltre 2% Milk'. Lactase splits the lactose into glucose and galactose, which
-the table counts alike as sugars. Lactantia's [product
-page](https://lactantia.ca/food_product/lactantia-lactose-free/) gave the 3.25% milk's table when
-retrieved in October 2026.
+that of [Lactantia PurFiltre 2% Milk](crate::docs::ingredients#lactantia-purfiltre-2-milk).
+Lactase splits the lactose into glucose and galactose, which the table counts alike as sugars.
+Lactantia's [product page](https://lactantia.ca/food_product/lactantia-lactose-free/) gave the 3.25%
+milk's table when retrieved in October 2026.
 
 ## Lactantia Lactose-Free 3.25% Milk
 
@@ -1382,8 +1405,9 @@ retrieved in October 2026.
 ```
 
 From [nutrition facts table](https://lactantia.ca/food_product/lactantia-lactose-free-3-25/), the
-same as that of 'Lactantia PurFiltre 3.25% Milk'. Lactase splits the lactose into glucose and
-galactose, which the table counts alike as sugars.
+same as that of [Lactantia PurFiltre 3.25%
+Milk](crate::docs::ingredients#lactantia-purfiltre-325-milk). Lactase splits the lactose into
+glucose and galactose, which the table counts alike as sugars.
 
 ## Lactantia Lactose-Free Half and Half Cream 10%
 
@@ -1404,8 +1428,8 @@ galactose, which the table counts alike as sugars.
 
 From [nutrition facts
 table](https://lactantia.ca/food_product/lactose-free-10-half-and-half-cream/), the same as that of
-'Lactantia Half and Half Cream 10%'. Lactase splits the lactose into glucose and galactose, which
-the table counts alike as sugars.
+[Lactantia Half and Half Cream 10%](crate::docs::ingredients#lactantia-half-and-half-cream-10).
+Lactase splits the lactose into glucose and galactose, which the table counts alike as sugars.
 
 ## Lactantia Lactose-Free Whipping Cream 35%
 
@@ -1427,8 +1451,9 @@ the table counts alike as sugars.
 
 From [nutrition facts
 table](https://lactantia.ca/food_product/lactantia-lactose-free-35-whipping-cream/), the same as
-that of 'Lactantia Whipping Cream 35%'. Its table rounds the sugars to 0 g, so it lacks the glucose
-and galactose that 'Lactose-Free 35% Cream' carries.
+that of [Lactantia Whipping Cream 35%](crate::docs::ingredients#lactantia-whipping-cream-35). Its
+table rounds the sugars to 0 g, so it lacks the glucose and galactose that [Lactose-Free 35%
+Cream](crate::docs::ingredients#lactose-free-35-cream) carries.
 
 ## Fairlife Fat Free Ultra-Filtered Lactose-Free Milk
 

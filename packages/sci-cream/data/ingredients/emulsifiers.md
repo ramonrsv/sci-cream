@@ -100,8 +100,9 @@ meaningful effect in the ice cream formulation at normal usage levels.
 
 High-purity distilled monoglycerides (DMG) - such as glycerol monostearate or glycerol monooleate,
 above 90% monoglycerides, produced via molecular distillation under vacuum of the standard 40-55%
-grade (Food Ingredients Asia, 2026)[^80]. See 'Glycerol Monostearate' for the standard grade, which
-is sold under the same E471 designation.
+grade (Food Ingredients Asia, 2026)[^80]. See [Glycerol
+Monostearate](crate::docs::ingredients#glycerol-monostearate) for the standard grade, which is sold
+under the same E471 designation.
 
 ## DMG
 
@@ -130,9 +131,10 @@ non-volatile.
 Glycerol monostearate (GMS) is available in standard grades (40-55% monoglycerides content) and
 distilled grades (above 90% monoglycerides content), also referred to as 'Distilled Monoglycerides'
 or DMG; both are sold under the same E471 designation (Food Ingredients Asia, 2026)[^80]. This entry
-is the standard grade (British Pharmacopoeia Commission, 2013)[^78]; see 'Distilled Monoglycerides'
-for the high-purity above 90% grade. Note that USP-NF reserves _Glyceryl Monostearate_ for the >90%
-grade (United States Pharmacopeia)[^79].
+is the standard grade (British Pharmacopoeia Commission, 2013)[^78]; see [Distilled
+Monoglycerides](crate::docs::ingredients#distilled-monoglycerides) for the high-purity above 90%
+grade. Note that USP-NF reserves _Glyceryl Monostearate_ for the >90% grade (United States
+Pharmacopeia)[^79].
 
 ## GMS
 

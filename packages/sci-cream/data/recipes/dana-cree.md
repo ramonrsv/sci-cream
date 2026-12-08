@@ -19,18 +19,21 @@ With regards to the mappings to Sci-Cream ingredients, "whole milk" typically re
 and "heavy cream" to 36% cream, which makes the 4% and 40% values seem odd. However, Cree is
 explicit about the butterfat percentages, and uses those values in calculations (Cree, 2017,
 "Ratios, or How Math Will Help You Make Your Own Ice Cream Recipes", p. 540)[^6], so we use the
-ingredients with precise butterfat percentages, namely "4% Milk" and "40% Cream".
+ingredients with precise butterfat percentages, namely [4% Milk](crate::docs::ingredients#4-milk)
+and [40% Cream](crate::docs::ingredients#40-cream).
 
-"Glucose Syrup" is directly mapped to the Sci-Cream ingredient of the same name, which is an alias
-for "Glucose Syrup 42 DE", the most common glucose syrup - see the ingredient definition, [glucose
-syrups and powders](crate::docs#glucose-syrups-and-powders), and the note below on Cree's use of
-"Glucose" for more details. The "corn syrup" substitute is taken to mean retail corn syrup products,
-e.g. "Karo Light Corn Syrup" - see [retail corn syrups](crate::docs#retail-corn-syrups) for more
-details.
+"Glucose Syrup" is directly mapped to the Sci-Cream [ingredient of the same
+name](crate::docs::ingredients#glucose-syrup), which is an alias for [Glucose Syrup 42
+DE](crate::docs::ingredients#glucose-syrup-42-de), the most common glucose syrup - see the
+ingredient definition, [glucose syrups and powders](crate::docs#glucose-syrups-and-powders), and the
+note below on Cree's use of "Glucose" for more details. The "corn syrup" substitute is taken to mean
+retail corn syrup products, e.g. "Karo Light Corn Syrup" - see [retail corn
+syrups](crate::docs#retail-corn-syrups) for more details.
 
 With regards to stabilizers or "texture agents", each recipe offers several alternatives, but they
 seem to be the same for every recipe, indicating that there is no fine per-recipe tailoring of
-stabilizers. Recipes here will use the "Commercial Stabilizers" option. The full cited set is (Cree,
+stabilizers. Recipes here will use the [Commercial
+Stabilizers](crate::docs::ingredients#commercial-stabilizers) option. The full cited set is (Cree,
 2017, "Blank Slate Custard Ice Cream", p. 115)[^6]:
 
 1. Best texture: Commercial stabilizer 3g | 1 tsp

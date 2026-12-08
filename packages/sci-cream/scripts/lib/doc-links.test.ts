@@ -229,6 +229,15 @@ describe("the rendered docs", () => {
     expect(missing).toEqual([]);
   });
 
+  test("send the links to an entry's section to the app's page for the entry", () => {
+    const urls = dataLinkUrls();
+    const sections = new Set(entries().keys());
+    expect(urls.filter((url) => sections.has(url))).toEqual([]);
+    // Without this the check above passes vacuously should the notes stop naming entries
+    expect(urls.some((url) => url.startsWith("/ingredients/"))).toBe(true);
+    expect(urls.some((url) => url.startsWith("/recipes/"))).toBe(true);
+  });
+
   test("send the links into the crate's docs page to the Reference", () => {
     const urls = dataLinkUrls();
     const docsPage = `${SITE_ROOT}/${REFERENCE_PAGE}`;

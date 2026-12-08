@@ -275,9 +275,10 @@ stabilizer - and shows synergistic effects in combination with Guar Gum and Carr
 2004, p. 51-52)[^4], (Goff & Hartel, 2025, p. 80-81)[^20], (Raphaelson, 2023, January)[^37].
 
 The precise 4:2:1 ratios are based on Underbelly's [Blend 2: General
-Purpose](https://under-belly.org/ice-cream-stabilizers/), also included as "Underbelly General
-Purpose Stabilizer Blend". Use this blend at 0.1-0.25% of the total mix weight, depending on the
-specific formulation (Cree, 2017, Locust Bean Gum, p. 71)[^6], (Raphaelson, 2023, January)[^37].
+Purpose](https://under-belly.org/ice-cream-stabilizers/), also included as [Underbelly General
+Purpose Stabilizer Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend). Use
+this blend at 0.1-0.25% of the total mix weight, depending on the specific formulation (Cree, 2017,
+Locust Bean Gum, p. 71)[^6], (Raphaelson, 2023, January)[^37].
 
 This is a general-purpose ice cream blend, appropriate for most formulations, requiring only total
 amount tailoring. Note that this blend does not contain any emulsifiers; those should be added
@@ -345,9 +346,10 @@ Cream](https://under-belly.org/booze-flavored-ice-cream/) recipe. Use this blend
 the total mix weight, depending on the specific formulation (Raphaelson, 2023, January)[^37],
 (Raphaelson, 2016, Grand Marnier)[^82].
 
-This is a blend tailored for formulations containing alcohol, e.g. 'Grand Marnier' recipes. Note
-that this blend does not contain any emulsifiers; those should be added separately depending on the
-formulation and other sources of emulsifiers, e.g. egg yolk.
+This is a blend tailored for formulations containing alcohol, e.g. [Grand
+Marnier](crate::docs::ingredients#grand-marnier) recipes. Note that this blend does not contain any
+emulsifiers; those should be added separately depending on the formulation and other sources of
+emulsifiers, e.g. egg yolk.
 
 ## Stabilizers, CMC-GG-LC 2:1:1
 
@@ -373,9 +375,10 @@ does not require heating to hydrate, which is desirable for sorbet formulations 
 juices (Clarke, 2004, p. 52)[^4], (Raphaelson, 2023, January)[^37].
 
 The precise 2:1:1 ratios are based on Underbelly's [Blend 4:
-Sorbet](https://under-belly.org/ice-cream-stabilizers/), also included as "Underbelly Sorbet
-Stabilizer Blend". Use this blend at 0.35-0.45% of the total mix weight, depending on the specific
-formulation (Raphaelson, 2023, January)[^37], (Raphaelson, 2019, July)[^35].
+Sorbet](https://under-belly.org/ice-cream-stabilizers/), also included as [Underbelly Sorbet
+Stabilizer Blend](crate::docs::ingredients#underbelly-sorbet-stabilizer-blend). Use this blend at
+0.35-0.45% of the total mix weight, depending on the specific formulation (Raphaelson, 2023,
+January)[^37], (Raphaelson, 2019, July)[^35].
 
 This is a blend tailored for sorbet formulations and does not require heating. This blend does not
 contain any emulsifiers, which are usually not needed in sorbets. If making a sorbet of fatty
@@ -431,15 +434,18 @@ Neutrose Gallia")[^525]:
 > Chantilly - 5 g/l
 
 At _"2 to 3g/L \[for\] ice creams"_ (0.2 to 0.3%), the recommended dose is comparable to that of a
-blend of pure gums, e.g. "Underbelly General Purpose Stabilizer Blend", indicating a composition
-with a majority of active ingredients. 'Glucose powder' (_"Sirop de Glucose déshydraté"_) is the
-first ingredient, so we model it as 45%, the rest being primarily gums. "Glucose Powder 42 DE" is
-used as it is the most common and "regular" glucose powder - see the ingredient comments for more
-details. "Locust Bean Gum" as the primary gum is typical of stabilizer blends for ice cream (Clarke,
-2004, p. 52)[^4], so it's modeled at 30%. A gelling carrageenan is typically included in ice cream
-formulations at about 0.02% (Clarke, 2004, p. 51)[^4], which works out to ~8% of the blend at the
-recommended dosage. The remaining 17% is taken up by the "Sodium Alginate" (_"Alginates de Sodium
-E401"_), which is consistent with the ingredient order.
+blend of pure gums, e.g. [Underbelly General Purpose Stabilizer
+Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), indicating a
+composition with a majority of active ingredients. 'Glucose powder' (_"Sirop de Glucose
+déshydraté"_) is the first ingredient, so we model it as 45%, the rest being primarily gums.
+[Glucose Powder 42 DE](crate::docs::ingredients#glucose-powder-42-de) is used as it is the most
+common and "regular" glucose powder - see the ingredient comments for more details. [Locust Bean
+Gum](crate::docs::ingredients#locust-bean-gum) as the primary gum is typical of stabilizer blends
+for ice cream (Clarke, 2004, p. 52)[^4], so it's modeled at 30%. A gelling carrageenan is typically
+included in ice cream formulations at about 0.02% (Clarke, 2004, p. 51)[^4], which works out to ~8%
+of the blend at the recommended dosage. The remaining 17% is taken up by the [Sodium
+Alginate](crate::docs::ingredients#sodium-alginate) (_"Alginates de Sodium E401"_), which is
+consistent with the ingredient order.
 
 ## Louis Francois Stab 2000
 
@@ -476,16 +482,19 @@ order, and the manufacturer recommended dosage:
 > High-fat ice creams (10 to 12%): 2 to 3g/L - 0.2 to 0.3%.
 
 At _"2 to 3g/L - 0.2 to 0.3% \[for\] high-fat ice creams"_, the recommended dosage is the same as
-that of 'Louis Francois Super Neutrose', and the ingredient list is identical bar the emulsifier, so
-the proportions are estimated the same way - see that entry for the reasoning. The product is a
-powder, so 'glucose syrup' is probably a labeling quirk and it's actually glucose powder, explicitly
-so in Neutrose's datasheet (_"Sirop de Glucose déshydraté"_) - modeled here as "Glucose Powder 42
-DE" for the same reasons. It's difficult to estimate the emulsifying effect of the blend, and
-therefore the proportion of "Glycerol Monostearate". However, any amount that respects the
+that of [Louis Francois Super Neutrose](crate::docs::ingredients#louis-francois-super-neutrose), and
+the ingredient list is identical bar the emulsifier, so the proportions are estimated the same way -
+see that entry for the reasoning. The product is a powder, so 'glucose syrup' is probably a labeling
+quirk and it's actually glucose powder, explicitly so in Neutrose's datasheet (_"Sirop de Glucose
+déshydraté"_) - modeled here as [Glucose Powder 42
+DE](crate::docs::ingredients#glucose-powder-42-de) for the same reasons. It's difficult to estimate
+the emulsifying effect of the blend, and therefore the proportion of [Glycerol
+Monostearate](crate::docs::ingredients#glycerol-monostearate). However, any amount that respects the
 ingredient list order would make it insufficient to be a primary emulsifier, so the contribution
-must be minimal, nominally modeled here at 1%. "Alginate" is assumed to be "Sodium Alginate", also
-explicit in Neutrose's datasheet (_"Alginates de Sodium E401"_). Its proportion is reduced by the
-above 1%, since the value was determined via a remainder in the estimated formulation for Neutrose.
+must be minimal, nominally modeled here at 1%. "Alginate" is assumed to be [Sodium
+Alginate](crate::docs::ingredients#sodium-alginate), also explicit in Neutrose's datasheet
+(_"Alginates de Sodium E401"_). Its proportion is reduced by the above 1%, since the value was
+determined via a remainder in the estimated formulation for Neutrose.
 
 ## Commercial Stabilizers
 
@@ -494,7 +503,8 @@ above 1%, since the value was determined via a remainder in the estimated formul
 ```
 
 A generic commercial stabilizer blend, i.e. gums cut with a filler, and no emulsifier. Commercial
-blends vary in how much filler they carry: "Louis Francois Super Neutrose" leads with it, whereas
-_"Modernist Pantry Perfect Ice Cream"_ declares "Guar Gum, Dextrose, Carrageenan, ..." in that
-order, so its filler is a minority (Modernist Pantry, 2026, "Perfect Ice Cream")[^526]. As such, the
-aliased ingredient is just an example of a popular commercial product, not a principled "standard".
+blends vary in how much filler they carry: [Louis Francois Super
+Neutrose](crate::docs::ingredients#louis-francois-super-neutrose) leads with it, whereas _"Modernist
+Pantry Perfect Ice Cream"_ declares "Guar Gum, Dextrose, Carrageenan, ..." in that order, so its
+filler is a minority (Modernist Pantry, 2026, "Perfect Ice Cream")[^526]. As such, the aliased
+ingredient is just an example of a popular commercial product, not a principled "standard".

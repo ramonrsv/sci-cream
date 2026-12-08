@@ -193,10 +193,11 @@ Nutrition table: _"Per 100g: energy 2252 kJ / 539 kcal, fats 30.9g, of which sat
 10.6g, carbohydrates 57.5g, of which sugar 56.3g, alimentary fibre 3g, protein 6.3g, salt 0.107g"_
 
 The sugar and palm oil, which no label quantifies, are fit to the nutrition table, in the order the
-ingredients are listed. The lecithin is "Liquid Soy Lecithin", the flavouring is left out, and the
-hazelnuts are "Roasted Hazelnut". Every figure is within 5% of the table but the fiber, 21% high.
-The sucrose agrees with the _"Includes 19g Added Sugars"_ per 37 g of the North American label, on
-Ferrero's [foodservice sell
+ingredients are listed. The lecithin is [Liquid Soy
+Lecithin](crate::docs::ingredients#liquid-soy-lecithin), the flavouring is left out, and the
+hazelnuts are [Roasted Hazelnut](crate::docs::ingredients#roasted-hazelnut). Every figure is within
+5% of the table but the fiber, 21% high. The sucrose agrees with the _"Includes 19g Added Sugars"_
+per 37 g of the North American label, on Ferrero's [foodservice sell
 sheet](https://www.ferrerofoodservice.com/ca/sites/ferrerofoodservice20_ca/files/2023-10/generic_nutella_sell_sheet_ca_1.23_2.pdf).
 
 ## Lindt Hazelnut Milk Chocolate Spread
@@ -234,9 +235,11 @@ Cocoa solids: _"11% minimum"_
 
 The shares other than the hazelnut's are fit to the nutrition table, in the order the ingredients
 are listed, with enough cocoa powder and cocoa butter to meet the cocoa solids minimum. The
-lecithin, which the label doesn't quantify, is 0.43% "Liquid Soy Lecithin", Nutella's declared share
-and within the 0.3-0.5% tested by Icyer et al. (2024)[^150]. The vegetable oil is "Sunflower Oil"
-and the hazelnuts are "Roasted Hazelnut". Every figure is within 5% of the table.
+lecithin, which the label doesn't quantify, is 0.43% [Liquid Soy
+Lecithin](crate::docs::ingredients#liquid-soy-lecithin), Nutella's declared share and within the
+0.3-0.5% tested by Icyer et al. (2024)[^150]. The vegetable oil is [Sunflower
+Oil](crate::docs::ingredients#sunflower-oil) and the hazelnuts are [Roasted
+Hazelnut](crate::docs::ingredients#roasted-hazelnut). Every figure is within 5% of the table.
 
 ## Rigoni di Asiago Nocciolata
 
@@ -271,7 +274,8 @@ Nutrition table: _"Per 100g: energy 2270 kJ / 544 kcal, fat 32g, of which satura
 carbohydrate 54g, of which sugars 51g, fibre 3.6g, protein 8.1g, salt 0.12g"_
 
 The sugar, oil, milk powder, and cocoa butter are fit to the nutrition table, in the order the
-ingredients are listed. The lecithin, which the label doesn't quantify, is 0.43% "Liquid Soy
-Lecithin", Nutella's declared share and within the 0.3-0.5% tested by Icyer et al. (2024)[^150]. The
-vanilla extract is left out and the hazelnut paste is "Roasted Hazelnut". Every figure is within 2%
-of the table but the fiber, 7% high.
+ingredients are listed. The lecithin, which the label doesn't quantify, is 0.43% [Liquid Soy
+Lecithin](crate::docs::ingredients#liquid-soy-lecithin), Nutella's declared share and within the
+0.3-0.5% tested by Icyer et al. (2024)[^150]. The vanilla extract is left out and the hazelnut paste
+is [Roasted Hazelnut](crate::docs::ingredients#roasted-hazelnut). Every figure is within 2% of the
+table but the fiber, 7% high.

@@ -5,6 +5,8 @@ import {
   allSpecEntries,
   entrySlug,
   recipeEntryId,
+  recipeEntryIntro,
+  specEntryIntro,
   specEntryName,
 } from "@workspace/sci-cream";
 
@@ -230,5 +232,37 @@ describe("builtInIngredientMetadata", () => {
     for (const entry of allSpecEntries) {
       expect(builtInIngredientMetadata(entry).description?.length).toBeLessThanOrEqual(160);
     }
+  });
+});
+
+describe("the links in the built-in entries' notes", () => {
+  /** An entry's comments, if it has any; an alias's type doesn't say it can. */
+  const commentsOf = (entry: object) => (entry as { comments?: unknown }).comments;
+
+  /** The notes: each entry's comments and its file's intro, as the app shows them. */
+  const notes = [
+    ...allSpecEntries.flatMap((entry) => [commentsOf(entry), specEntryIntro(entry)?.text]),
+    ...allRecipeEntries.flatMap((entry) => [commentsOf(entry), recipeEntryIntro(entry)?.text]),
+  ].filter((text): text is string => typeof text === "string");
+
+  /** Every link in the notes to an entry's page in the app, which the crate writes. */
+  const entryLinks = new Set(
+    notes.flatMap((text) =>
+      [...text.matchAll(/\]\((\/(?:ingredients|recipes)\/[^)\s]*)\)/g)].map(([, href]) => href),
+    ),
+  );
+
+  it("link ingredients and recipes", () => {
+    const hrefs = [...entryLinks];
+    expect(hrefs.some((href) => href.startsWith("/ingredients/"))).toBe(true);
+    expect(hrefs.some((href) => href.startsWith("/recipes/"))).toBe(true);
+  });
+
+  it("go to a built-in entry's page", () => {
+    const pages = new Set([
+      ...allSpecEntries.map((entry) => builtInIngredientPath(specEntryName(entry))),
+      ...allRecipeEntries.map((entry) => builtInRecipePath(entry)),
+    ]);
+    expect([...entryLinks].filter((href) => !pages.has(href))).toEqual([]);
   });
 });

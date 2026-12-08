@@ -298,12 +298,14 @@ the Reference chapter that owns it instead, and an anchor no chapter owns is an 
 A note names another entry as a link to its section, in place of quotes around the name:
 `[Whole Milk](crate::docs::ingredients#whole-milk)`, or under `crate::docs::recipes` for a recipe.
 A citation's title, as in `(Cree, 2017, "Vanilla Ice Cream", p. 120)`, and an entry's own name in
-its notes aren't links. The id is rustdoc's slug of the heading: lowercase, spaces as `-`, and
-anything but letters, digits, `-`, and `_` dropped, so `Goff & Hartel Dry Whey` is
-`goff--hartel-dry-whey`. Rustdoc resolves the link to that section, but the app has a page of its
-own for each entry, so `lib/entry-links.ts` sends it there, in notes, intros, and Reference
-chapters alike: to `/ingredients/<name>` or `/recipes/<author>/<name>`, by their `entrySlug`, the
-paths the app's `lib/entry-pages.ts` serves. An id that no entry's heading has is a hard error.
+its notes aren't links. Nor is a name quoted from a source for the source's own ingredient; the link
+goes on the words naming the entry: `"Glucose Syrup" is mapped to the [ingredient of the same
+name](…)`. The id is rustdoc's slug of the heading: lowercase, spaces as `-`, and anything but
+letters, digits, `-`, and `_` dropped, so `Goff & Hartel Dry Whey` is `goff--hartel-dry-whey`.
+Rustdoc resolves the link to that section, but the app has a page of its own for each entry, so
+`lib/entry-links.ts` sends it there, in notes, intros, and Reference chapters alike: to
+`/ingredients/<name>` or `/recipes/<author>/<name>`, by their `entrySlug`, the paths the app's
+`lib/entry-pages.ts` serves. An id that no entry's heading has is a hard error.
 
 An equation with a linked constant is a `<code>` group, `<code>x * [CONST]</code>`, since clippy's
 `doc_link_code` rejects a code span joined to a code link. The app's `Markdown` prints raw HTML as

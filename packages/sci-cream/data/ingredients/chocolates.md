@@ -6,8 +6,9 @@ These are chocolate and cocoa powder ingredients, defined using one of [`Chocola
 [`CocoaPowderSpec`], or [`ChocolateLabelSpec`]. **Simple specs** are simplified and idealized
 generic ingredients. Whilst they don't represent a particular real product, they are good
 representations of typical products for each class, and are considered the canonical generic
-option. They use either [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. "70% Dark Chocolate",
-"Cocoa Powder, 10/12% Fat", etc.
+option. They use either [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. [70% Dark
+Chocolate](crate::docs::ingredients#70-dark-chocolate), [Cocoa Powder, 10/12%
+Fat](crate::docs::ingredients#cocoa-powder-1012-fat), etc.
 
 For real products, which spec is used depends on the available information, preferring the most
 detailed source a product has. In descending order of preference:
@@ -16,8 +17,10 @@ detailed source a product has. In descending order of preference:
   hosted by distributors. EU sheets state the cocoa solids, milk solids, fat, and sugar directly,
   while US sheets give only a cocoa content and a nutrition panel. Product pages often quote minima,
   the sheet's value less its tolerance. These values translate to the spec fields relatively
-  trivially, using [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. "Callebaut 811 Dark Chocolate",
-  "Callebaut 823 Milk Chocolate", "Callebaut 10/12 Natural Cocoa Powder", etc.
+  trivially, using [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. [Callebaut 811 Dark
+  Chocolate](crate::docs::ingredients#callebaut-811-dark-chocolate), [Callebaut 823 Milk
+  Chocolate](crate::docs::ingredients#callebaut-823-milk-chocolate), [Callebaut 10/12 Natural
+  Cocoa Powder](crate::docs::ingredients#callebaut-1012-natural-cocoa-powder), etc.
 - **Nutrient databases**, such as [USDA FoodData Central](https://fdc.nal.usda.gov/), are not as
   useful as specification sheets, since they don't provide a breakdown of cocoa and milk solids.
   However, they provide detailed and mostly _measured_ nutrition information, which allows them to
@@ -26,8 +29,9 @@ detailed source a product has. In descending order of preference:
   solids are all that isn't sugars or water; chocolates don't model water. Milk and white chocolate
   entries estimate their cocoa and milk solids, which the listings don't provide, via
   [`estimate_chocolate_snf_split_from_protein_by_fiber`], and their sugars exclude the lactose those
-  milk solids carry. They use either [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. "USDA Dark
-  Chocolate, 70-85% Cacao Solids", "USDA Milk Chocolate", etc.
+  milk solids carry. They use either [`ChocolateSpec`] or [`CocoaPowderSpec`], e.g. [USDA Dark
+  Chocolate, 70-85% Cacao Solids](crate::docs::ingredients#usda-dark-chocolate-70-85-cacao-solids),
+  [USDA Milk Chocolate](crate::docs::ingredients#usda-milk-chocolate), etc.
 - **Nutrition labels** are the most widely available information, but also the least detailed and
   precise. They can be used, via [`ChocolateLabelSpec`], when no better source is available. Dark
   chocolate labels often declare a cocoa solids content, usually as a minimum, and milk and white
@@ -141,9 +145,13 @@ A few notes and clarifications about the entries in this list:
 ```
 
 A typical milk chocolate with 30% cocoa solids. Its fields are the averages of several entries at
-around that level, rounded to whole percents: "USDA Milk Chocolate", "Lindt Classic Milk Chocolate",
-"Mona Lisa Milk Chocolate Blossoms", "Cadbury Dairy Milk Chocolate (UK)", and "Cadbury Dairy Milk
-Chocolate (Canada)". The exceptions are:
+around that level, rounded to whole percents: [USDA Milk
+Chocolate](crate::docs::ingredients#usda-milk-chocolate), [Lindt Classic Milk
+Chocolate](crate::docs::ingredients#lindt-classic-milk-chocolate), [Mona Lisa Milk Chocolate
+Blossoms](crate::docs::ingredients#mona-lisa-milk-chocolate-blossoms), [Cadbury Dairy Milk
+Chocolate (UK)](crate::docs::ingredients#cadbury-dairy-milk-chocolate-uk), and [Cadbury Dairy Milk
+Chocolate (Canada)](crate::docs::ingredients#cadbury-dairy-milk-chocolate-canada). The exceptions
+are:
 
 - `cocoa_solids`, the 30% it's named for, against their 30.8%.
 
@@ -163,8 +171,10 @@ Chocolate (Canada)". The exceptions are:
 ```
 
 A typical milk chocolate with 35% cocoa solids. Its fields are the averages of several entries at
-around that level, rounded to whole percents: "Callebaut 823 Milk Chocolate", "Callebaut 665 Milk
-Chocolate", and "Green & Black's Organic Milk Chocolate".
+around that level, rounded to whole percents: [Callebaut 823 Milk
+Chocolate](crate::docs::ingredients#callebaut-823-milk-chocolate), [Callebaut 665 Milk
+Chocolate](crate::docs::ingredients#callebaut-665-milk-chocolate), and [Green & Black's Organic
+Milk Chocolate](crate::docs::ingredients#green--blacks-organic-milk-chocolate).
 
 ## 40% Milk Chocolate
 
@@ -182,8 +192,10 @@ Chocolate", and "Green & Black's Organic Milk Chocolate".
 ```
 
 A typical milk chocolate with 40% cocoa solids. Its fields are the averages of several entries at
-around that level, rounded to whole percents: "Corvitto 40% Milk Chocolate", "Callebaut Power 41
-Milk Chocolate", and "Callebaut Arriba Milk Chocolate". The exceptions are:
+around that level, rounded to whole percents: [Corvitto 40% Milk
+Chocolate](crate::docs::ingredients#corvitto-40-milk-chocolate), [Callebaut Power 41 Milk
+Chocolate](crate::docs::ingredients#callebaut-power-41-milk-chocolate), and [Callebaut Arriba Milk
+Chocolate](crate::docs::ingredients#callebaut-arriba-milk-chocolate). The exceptions are:
 
 - `cocoa_solids` the 40% it's named for, against their 40.9%
 - `cocoa_butter` 33%, against their 33.7%, which keeps the total fat and cocoa solids non-fat at
@@ -205,10 +217,15 @@ Milk Chocolate", and "Callebaut Arriba Milk Chocolate". The exceptions are:
 ```
 
 A typical white chocolate. Its fields are the averages of several white chocolate entries, rounded
-to whole percents: "USDA White Chocolate", "Corvitto White Chocolate", "Lindt Classic White
-Chocolate", "Callebaut W2 White Chocolate", "Green & Black's Organic White Chocolate", "Valrhona
-Ivoire 35% White Chocolate", "Valrhona Ariaga Blanche 30% White Chocolate", and "Belcolade Blanc
-Selection White Chocolate".
+to whole percents: [USDA White Chocolate](crate::docs::ingredients#usda-white-chocolate),
+[Corvitto White Chocolate](crate::docs::ingredients#corvitto-white-chocolate), [Lindt Classic
+White Chocolate](crate::docs::ingredients#lindt-classic-white-chocolate), [Callebaut W2 White
+Chocolate](crate::docs::ingredients#callebaut-w2-white-chocolate), [Green & Black's Organic White
+Chocolate](crate::docs::ingredients#green--blacks-organic-white-chocolate), [Valrhona Ivoire 35%
+White Chocolate](crate::docs::ingredients#valrhona-ivoire-35-white-chocolate), [Valrhona Ariaga
+Blanche 30% White Chocolate](crate::docs::ingredients#valrhona-ariaga-blanche-30-white-chocolate),
+and [Belcolade Blanc Selection White
+Chocolate](crate::docs::ingredients#belcolade-blanc-selection-white-chocolate).
 
 ## Cocoa Powder, 10% Fat
 

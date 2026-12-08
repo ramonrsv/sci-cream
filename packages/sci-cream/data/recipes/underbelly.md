@@ -30,13 +30,16 @@ are discussed inline for any affected recipes.
 [Underbelly's Standard Base](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with Sci-Cream's
-definition. 'Heavy Cream' is quoted as 36%, consistent with Sci-Cream's definition. The 'Egg Yolk'
-amount is a whole multiple of 18g large egg yolks. The stabilizers are the 4:2:1 'Underbelly General
-Purpose Stabilizer Blend', total 1.4g.
+'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
+definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
+[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The [Egg
+Yolk](crate::docs::ingredients#egg-yolk) amount is a whole multiple of 18g large egg yolks. The
+stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.4g.
 
-The 15g of 'Invert Sugar' can be replaced by 6g each of 'Dextrose' and 'Fructose', as per
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
+The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
+[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
+per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
 [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
 easier to work with.
 
@@ -64,13 +67,16 @@ easier to work with.
 [Underbelly's French Variation](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with Sci-Cream's
-definition. 'Heavy Cream' is quoted as 36%, consistent with Sci-Cream's definition. The 'Egg Yolk'
-amount is a whole multiple of 18g large egg yolks. The stabilizers are the 4:2:1 'Underbelly General
-Purpose Stabilizer Blend', total 1.05g.
+'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
+definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
+[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The [Egg
+Yolk](crate::docs::ingredients#egg-yolk) amount is a whole multiple of 18g large egg yolks. The
+stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.05g.
 
-The 15g of 'Invert Sugar' can be replaced by 6g each of 'Dextrose' and 'Fructose', as per
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
+The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
+[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
+per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
 [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
 easier to work with.
 
@@ -98,16 +104,18 @@ easier to work with.
 [Underbelly's Light Variation](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with Sci-Cream's
-definition. 'Heavy Cream' is quoted as 36%, consistent with Sci-Cream's definition. The stabilizers
-are a 4:3:2 blend, total 1.8g, and 2g of 'Soy Lecithin'. This is inconsistent with 'Underbelly
-Eggless Ice Cream Stabilizer Blend', which uses a 4:2:1 blend, and 4 'Soy Lecithin'. It's also
-inconsistent with the 2.1g of stabilizers in the composition table, and with the stated 4.5g of 'Soy
-Lecithin' in the discussion. The stabilizer blends were both ostensibly edited on 2018-10, but they
-are inconsistent with each other.
+'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
+definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
+[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The stabilizers are a 4:3:2 blend,
+total 1.8g, and 2g of 'Soy Lecithin'. This is inconsistent with [Underbelly Eggless Ice Cream
+Stabilizer Blend](crate::docs::ingredients#underbelly-eggless-ice-cream-stabilizer-blend), which
+uses a 4:2:1 blend, and 4 'Soy Lecithin'. It's also inconsistent with the 2.1g of stabilizers in the
+composition table, and with the stated 4.5g of 'Soy Lecithin' in the discussion. The stabilizer
+blends were both ostensibly edited on 2018-10, but they are inconsistent with each other.
 
-The 15g of 'Invert Sugar' can be replaced by 6g each of 'Dextrose' and 'Fructose', as per
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
+The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
+[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
+per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
 [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
 easier to work with.
 
@@ -140,8 +148,9 @@ Cream](https://under-belly.org/ice-cream-flavor-chocolate/) recipe, posted 2018-
 Cocoa powder is assumed to be 22% fat, typical of the brands mentioned, e.g. Valrhona, and agrees
 with the stated total fat content. Chocolate is assumed to be 70% dark chocolate, in the middle of
 the stated 67-72% range. The stabilizers are a 4:3:2 blend, total 1.8g, and 2g of 'Soy Lecithin' -
-this does not match any of Underbelly's listed stabilizer blends, though it does match the 'Light
-Variation' blend. The resulting composition agrees with the stated 'Analysis' - except POD and PAC.
+this does not match any of Underbelly's listed stabilizer blends, though it does match the [Light
+Variation](crate::docs::recipes#light-variation) blend. The resulting composition agrees with the
+stated 'Analysis' - except POD and PAC.
 
 ## Single Origin Cocoa Ice Cream
 
@@ -171,8 +180,8 @@ recipe, posted 2018-09-25, visited 2026-06-16.
 
 Cocoa powder is taken as 17% fat, in the middle of the stated 15-20% range. The stabilizers are a
 4:3:2 blend, total 1.8g, and 2g of 'Soy Lecithin' - this does not match any of Underbelly's listed
-stabilizer blends, though it does match the 'Light Variation' blend. The resulting composition
-agrees with the stated 'Analysis'.
+stabilizer blends, though it does match the [Light Variation](crate::docs::recipes#light-variation)
+blend. The resulting composition agrees with the stated 'Analysis'.
 
 ## Grand Marnier Ice Cream
 
@@ -230,10 +239,13 @@ The recipe specifies 'Chestnut Honey'. The stabilizers are a unique 5:2:1 blend,
 [Underbelly's Bourbon Smash Ice Cream](https://under-belly.org/booze-flavored-ice-cream/) recipe,
 posted 2016-12-16, visited 2026-06-21.
 
-The stabilizers are the 4:2:1 'Underbelly General Purpose Stabilizer Blend', total 1.4g. 'Lemon
-Zest' and 'Fresh Spearmint' may only partially contribute to the composition, depending on the
-preparation, e.g. if the mint is infused rather than blended into the mix. 'Bourbon' is listed as
-43%, which Sci-Cream's 'Bourbon Whiskey' matches, but other bourbons can range from 40-45% ABV; one
-can substitute in 'X% ABV Spirit' to match the specific bourbon used. The recipe states "very fresh
-mint leaves" and "mint essential oil" without specifying a variety - spearmint is commonly used in
-cocktails, and peppermint essential oil is most common.
+The stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.4g. [Lemon
+Zest](crate::docs::ingredients#lemon-zest) and [Fresh
+Spearmint](crate::docs::ingredients#fresh-spearmint) may only partially contribute to the
+composition, depending on the preparation, e.g. if the mint is infused rather than blended into the
+mix. 'Bourbon' is listed as 43%, which Sci-Cream's [Bourbon
+Whiskey](crate::docs::ingredients#bourbon-whiskey) matches, but other bourbons can range from 40-45%
+ABV; one can substitute in 'X% ABV Spirit' to match the specific bourbon used. The recipe states
+"very fresh mint leaves" and "mint essential oil" without specifying a variety - spearmint is
+commonly used in cocktails, and peppermint essential oil is most common.
