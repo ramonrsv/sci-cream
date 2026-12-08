@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754678283,
+  "lastUpdate": 1796754684108,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -864032,6 +864032,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8e1a2e6d0d65e6db314a98117d3e06b29d81d12d"
         },
         "date": 1796754084102,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2067.84,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 634.49,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 734.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2471.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c5f1a2de09756e3ae9162dc6eeb301c4bb24067",
+          "message": "Open article links to other sites in a new tab\n\nA link to another site in a docs page, a blog post, or a Reference\nchapter opened in place of the app, as the HTML gave it no target. It\nnow opens in a new tab, as one in an entry's notes or a comment does.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:02:08-05:00",
+          "tree_id": "6bd5a8d27e1051ff02bc580e4dc063954e31ebba",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c5f1a2de09756e3ae9162dc6eeb301c4bb24067"
+        },
+        "date": 1796754591984,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
