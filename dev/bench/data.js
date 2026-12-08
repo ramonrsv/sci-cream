@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754684108,
+  "lastUpdate": 1796754731991,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -829084,6 +829084,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.03,
             "range": "0.20",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c5f1a2de09756e3ae9162dc6eeb301c4bb24067",
+          "message": "Open article links to other sites in a new tab\n\nA link to another site in a docs page, a blog post, or a Reference\nchapter opened in place of the app, as the HTML gave it no target. It\nnow opens in a new tab, as one in an entry's notes or a comment does.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:02:08-05:00",
+          "tree_id": "6bd5a8d27e1051ff02bc580e4dc063954e31ebba",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c5f1a2de09756e3ae9162dc6eeb301c4bb24067"
+        },
+        "date": 1796754637839,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.26,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.56,
+            "range": "4.13",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.53,
+            "range": "4.14",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.76,
+            "range": "5.41",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.55,
+            "range": "0.61",
             "unit": "ms"
           }
         ]
