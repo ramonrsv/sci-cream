@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796755873878,
+  "lastUpdate": 1796756252882,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -866069,6 +866069,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7375b7c700ca1b846628ab683ee6c4d5fa5533f5"
         },
         "date": 1796755157839,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2067.84,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 634.49,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 734.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2471.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a36f53041e61ecec65be3e8cfb3e365402fa7f79",
+          "message": "Color the app's other links in the link color\n\nThe 404 page's links, a thread's \"Sign in\", the report queue's subject\nlinks, and an ingredient's crate docs links were still blue-500, too\nlight against the page in the light theme. They now wear the link\ncolor too, through two classes: `inline-link`, for a link in a\nsentence, underlined as a prose link is, and `standalone-link`, for\none on its own, underlined when hovered.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:54:31-05:00",
+          "tree_id": "12dcaeedd408cbfd429a7268166beea49f559299",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a36f53041e61ecec65be3e8cfb3e365402fa7f79"
+        },
+        "date": 1796756174890,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
