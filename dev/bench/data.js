@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796756373597,
+  "lastUpdate": 1796756403091,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -831110,6 +831110,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.94,
             "range": "0.60",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a36f53041e61ecec65be3e8cfb3e365402fa7f79",
+          "message": "Color the app's other links in the link color\n\nThe 404 page's links, a thread's \"Sign in\", the report queue's subject\nlinks, and an ingredient's crate docs links were still blue-500, too\nlight against the page in the light theme. They now wear the link\ncolor too, through two classes: `inline-link`, for a link in a\nsentence, underlined as a prose link is, and `standalone-link`, for\none on its own, underlined when hovered.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T12:54:31-05:00",
+          "tree_id": "12dcaeedd408cbfd429a7268166beea49f559299",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a36f53041e61ecec65be3e8cfb3e365402fa7f79"
+        },
+        "date": 1796756289470,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 69.42,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.26,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.21,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 175,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 175,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 65.76,
+            "range": "1.61",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.97,
+            "range": "0.29",
             "unit": "ms"
           }
         ]
