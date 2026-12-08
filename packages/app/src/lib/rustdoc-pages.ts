@@ -1,41 +1,59 @@
 import fs from "fs";
 import path from "path";
 
+import { fromHtml } from "hast-util-from-html";
+import rehypeStringify from "rehype-stringify";
+import { unified } from "unified";
+
 import { verifyDefined } from "@/lib/util";
 
 /** The rustdoc files `copy-rustdoc.sh` copies in at build, served at `/rustdoc-files/`. */
-const FILES_DIR = path.join(process.cwd(), "public", "rustdoc-files");
+export const RUSTDOC_FILES_DIR = path.join(process.cwd(), "public", "rustdoc-files");
 
-/** The entities rustdoc escapes text with, and the characters they stand for. */
-const RUSTDOC_ENTITIES: Record<string, string> = {
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-  "&quot;": '"',
-  "&#39;": "'",
-};
+type HtmlRoot = ReturnType<typeof fromHtml>;
+type HtmlNode = HtmlRoot | HtmlRoot["children"][number];
+type HtmlElement = Extract<HtmlNode, { type: "element" }>;
 
-/** `text` as rustdoc escaped it, unescaped. */
-function unescapeRustdoc(text: string): string {
-  return text.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => RUSTDOC_ENTITIES[entity]);
+/** The elements of `node`'s tree, `node` included, in document order, added to `into`. */
+function elementsIn(node: HtmlNode, into: HtmlElement[] = []): HtmlElement[] {
+  if (node.type === "element") into.push(node);
+  if ("children" in node) for (const child of node.children) elementsIn(child, into);
+  return into;
 }
 
 /** Every page rustdoc wrote, as its path's segments under `/rustdoc-files/`. */
 export function listRustdocPages(): string[][] {
   return fs
-    .readdirSync(FILES_DIR, { recursive: true, encoding: "utf8" })
+    .readdirSync(RUSTDOC_FILES_DIR, { recursive: true, encoding: "utf8" })
     .filter((file) => file.endsWith(".html"))
     .map((file) => file.split(path.sep));
 }
 
-/** The title and description rustdoc gave the page at `segments`, from its `<head>`. */
-export function readRustdocHead(segments: readonly string[]) {
-  const html = fs.readFileSync(path.join(FILES_DIR, ...segments), "utf8");
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
-  verifyDefined(title, () => `No <title> in rustdoc page ${segments.join("/")}`);
-  const description = html.match(/<meta name="description" content="([^"]*)">/)?.[1];
+/**
+ * Page `html`, as rustdoc wrote it, as the app serves it: parsed and serialized again. Its DOM is
+ * kept, but not rustdoc's encoding, so a reader of a served page parses it.
+ */
+export function rewriteRustdocPage(html: string): string {
+  return unified().use(rehypeStringify).stringify(fromHtml(html));
+}
+
+/** The title and description rustdoc gave page `html`, from its `<head>`; `page` names it. */
+export function rustdocHead(html: string, page: string) {
+  const head = elementsIn(fromHtml(html)).find(({ tagName }) => tagName === "head");
+  const elements = head === undefined ? [] : elementsIn(head);
+  const title = elements.find(({ tagName }) => tagName === "title");
+  verifyDefined(title, () => `No <title> in rustdoc page ${page}`);
+  const description = elements.find(
+    ({ tagName, properties }) => tagName === "meta" && properties.name === "description",
+  )?.properties.content;
   return {
-    title: unescapeRustdoc(title),
-    description: description === undefined ? undefined : unescapeRustdoc(description),
+    title: title.children.map((child) => (child.type === "text" ? child.value : "")).join(""),
+    description: typeof description === "string" ? description : undefined,
   };
+}
+
+/** {@link rustdocHead} of the page at `segments`. */
+export function readRustdocHead(segments: readonly string[]) {
+  const html = fs.readFileSync(path.join(RUSTDOC_FILES_DIR, ...segments), "utf8");
+  return rustdocHead(html, segments.join("/"));
 }

@@ -460,14 +460,15 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 - **`scripts/`** — run by `pnpm`, never imported by the app: `seed.ts`, `baseline.ts`, `*.sh`.
   Helpers they share, rather than entry points, live in `scripts/lib/` — as they do in the crate.
   `build` runs `copy-rustdoc.sh`, which copies the crate's `doc:site` output into the gitignored
-  `public/rustdoc-files/`. `app/rustdoc/` prerenders a page for each, showing it in a frame at the
-  same path under `/rustdoc/`, both `X-Robots-Tag: noindex`. Each page's head script, the crate's
-  `docs/site/in-header.html`, moves a page opened outside the frame into it, sends links out of it,
-  and takes the app's theme. The window holds the docs' history, not the frame: `RustdocFrame`
-  makes each link in the frame an entry of the window's, then replaces the frame's page to match.
-  It sends a link to a section of rustdoc's `docs` page to the Reference chapter owning it, by the
-  app's router, as it does any link to the app. For `pnpm dev`, run `pnpm copy:rustdoc` after
-  rebuilding the crate.
+  `public/rustdoc-files/` and rewrites each page through the app's HTML pipeline, keeping its DOM
+  but not rustdoc's encoding, so code reading them parses them. `app/rustdoc/` prerenders a page for
+  each, showing it in a frame at the same path under `/rustdoc/`, both `X-Robots-Tag: noindex`. Each
+  page's head script, the crate's `docs/site/in-header.html`, moves a page opened outside the frame
+  into it, sends links out of it, and takes the app's theme. The window holds the docs' history, not
+  the frame: `RustdocFrame` makes each link in the frame an entry of the window's, then replaces the
+  frame's page to match. It sends a link to a section of rustdoc's `docs` page to the Reference
+  chapter owning it, by the app's router, as it does any link to the app. For `pnpm dev`, run
+  `pnpm copy:rustdoc` after rebuilding the crate.
 - **`src/__tests__/seed-assets.ts`** — what `scripts/seed.ts` writes and the suites assert against.
 - **`lib/auth.ts`** — NextAuth v5 (beta) with GitHub + Google OAuth providers.
 - **`app/blog/`**, **`app/docs/`** — markdown-rendered content. `app/docs/reference/` serves the

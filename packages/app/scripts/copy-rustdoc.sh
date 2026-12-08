@@ -6,6 +6,9 @@
 # Only the crate's `pnpm doc:site` build is copied, which `build:package` runs: other builds into
 # `target/doc` can hold private items or use rustdoc's default icon, so they fail here instead.
 #
+# Each page is then rewritten as the app serves it (`scripts/rewrite-rustdoc.ts`), keeping its DOM
+# but not rustdoc's encoding.
+#
 # Usage: ./scripts/copy-rustdoc.sh
 
 set -euo pipefail
@@ -28,3 +31,4 @@ rm -rf "$dest"
 cp -R "$src" "$dest"
 # Rustdoc's build lock, not a page.
 rm -f "$dest/.lock"
+pnpm tsx ./scripts/rewrite-rustdoc.ts
