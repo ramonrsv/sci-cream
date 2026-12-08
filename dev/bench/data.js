@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796710376542,
+  "lastUpdate": 1796710381650,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -839417,6 +839417,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5cdcf196394aa84ec02027baed2137027f1a6e76"
         },
         "date": 1796710194383,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5ced0b171b3b030cb3a288214a53ca3645877e2c",
+          "message": "Link recipe ingredients and alias targets\n\nA recipe's table links each built-in ingredient to its page, in the\nsearch, on the recipe's page, and in the share viewer, and opens them\nin a new tab inside an embed. An alias's header links the entry it\nstands for. A row isn't linked when the recipe's own specs define its\nname, the user's saved ones in the search or the link's in the share\nviewer, as they replace the built-in in the calculation.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T00:53:05-05:00",
+          "tree_id": "4c25faf317574f94d1773c0fae60c4147523854c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5ced0b171b3b030cb3a288214a53ca3645877e2c"
+        },
+        "date": 1796710380548,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
