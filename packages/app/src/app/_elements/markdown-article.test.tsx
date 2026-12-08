@@ -46,10 +46,8 @@ describe("MarkdownArticle links", () => {
     expect(link).toHaveAttribute("href", "#fn1");
   });
 
-  it("leaves a link to another site to the browser, in the new tab it asks for", () => {
-    renderArticle(
-      '<p><a href="https://example.com/" target="_blank" rel="noopener noreferrer">out</a></p>',
-    );
+  it("opens a link to another site in a new tab", () => {
+    renderArticle('<p><a href="https://example.com/">out</a></p>');
 
     const link = screen.getByRole("link", { name: "out" });
     expect(link).not.toHaveAttribute("data-next-link");
