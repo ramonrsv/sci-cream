@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796757235011,
+  "lastUpdate": 1796757350337,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -681520,6 +681520,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 640.38,
             "range": "36.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8e1a2e6d0d65e6db314a98117d3e06b29d81d12d",
+          "message": "Open article links to the app in place\n\nA link in a docs page, a blog post, or a Reference chapter, whose HTML\nthe article rendered as is, loaded the app anew. That HTML now becomes\nReact elements, through hast-util-to-jsx-runtime, each link to a route\nof the app a Next `Link`, so it opens by the router, prefetched like\nthe app's other links, keeping the providers mounted.\n\nThe memory bench's round trip moves to the e2e helpers, and now\nfollows a docs page's article link and an API docs link to the\nReference. A test makes the trip, asserting the session's resources\naren't fetched again and the app isn't loaded anew.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T11:44:16-05:00",
+          "tree_id": "f71bc6870db6a08ff9215238e3438e4d97d0f924",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8e1a2e6d0d65e6db314a98117d3e06b29d81d12d"
+        },
+        "date": 1796757262243,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 57.1,
+            "range": "68.42",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 790.63,
+            "range": "39.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.13,
+            "range": "1.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.38,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.13,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 115.88,
+            "range": "2.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 63.88,
+            "range": "8.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.2,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.06,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 555.75,
+            "range": "21.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 597.38,
+            "range": "36.82",
             "unit": "ms"
           }
         ]
