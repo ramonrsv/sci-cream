@@ -3,9 +3,6 @@ import Link from "next/link";
 
 import { NAV_ITEMS } from "@/lib/nav";
 
-/** Link styling, as `Markdown` gives its links. */
-const LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
-
 /** The 404's title; Next keeps every 404 out of search indexes itself. */
 export const metadata: Metadata = { title: "Page Not Found" };
 
@@ -20,15 +17,15 @@ export default function NotFound() {
       <p className="text-secondary">
         There&apos;s no page at this address. A recipe or ingredient may have been renamed: look for
         it among the{" "}
-        <Link href={NAV_ITEMS.recipes.href} className={LINK_CLASS}>
+        <Link href={NAV_ITEMS.recipes.href} className="inline-link">
           recipes
         </Link>{" "}
         or the{" "}
-        <Link href={NAV_ITEMS.ingredients.href} className={LINK_CLASS}>
+        <Link href={NAV_ITEMS.ingredients.href} className="inline-link">
           ingredients
         </Link>
         , or start from the{" "}
-        <Link href={NAV_ITEMS.home.href} className={LINK_CLASS}>
+        <Link href={NAV_ITEMS.home.href} className="inline-link">
           home page
         </Link>
         .

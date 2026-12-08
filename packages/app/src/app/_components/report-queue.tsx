@@ -92,7 +92,7 @@ export function ReportQueue() {
                 </span>
                 <Link
                   href={`/${report.comment.subjectType}/${report.comment.subjectKey}`}
-                  className="text-blue-500 hover:underline dark:text-blue-400"
+                  className="standalone-link"
                 >
                   {report.comment.subjectType}/{report.comment.subjectKey}
                 </Link>

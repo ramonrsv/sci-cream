@@ -75,9 +75,6 @@ function displayEntry(entry: SpecEntryJson): object {
   return display;
 }
 
-/** Link styling for {@link SpecDocLinks}, which renders both kinds of link */
-const SPEC_DOC_LINK_CLASS = "text-blue-500 hover:underline dark:text-blue-400";
-
 /**
  * Crate documentation for the entry's spec type and the topics it involves; empty if unmapped.
  * The spec type's rustdoc page and the Reference's chapters both open in place.
@@ -89,7 +86,7 @@ function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
   return (
     <p className="text-secondary mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
       {links.map(({ label, href }) => (
-        <Link key={href} href={href} className={SPEC_DOC_LINK_CLASS}>
+        <Link key={href} href={href} className="standalone-link">
           {label}
         </Link>
       ))}

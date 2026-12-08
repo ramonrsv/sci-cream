@@ -224,7 +224,7 @@ export function CommentThread({ subject }: { subject: CommentSubject }) {
             <p className="text-secondary text-sm">
               <Link
                 href={`/signin?callbackUrl=${encodeURIComponent(commentSubjectPath(subject))}`}
-                className="text-blue-500 hover:underline dark:text-blue-400"
+                className="inline-link"
               >
                 Sign in
               </Link>{" "}

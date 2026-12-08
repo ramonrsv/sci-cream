@@ -649,6 +649,16 @@ body {
     @apply bg-hov text-txt-sec;
   }
 
+  /* A link in a sentence, underlined as a prose link is: its hue alone barely sets it apart. */
+  .inline-link {
+    @apply text-link underline;
+  }
+
+  /* A link standing on its own, as in a row of links, underlined only when hovered. */
+  .standalone-link {
+    @apply text-link hover:underline;
+  }
+
   /* A link between pages that reads as secondary text until hovered, beside a page's own links. */
   .quiet-link {
     @apply text-txt-sec hover:text-txt-prim text-sm hover:underline;
