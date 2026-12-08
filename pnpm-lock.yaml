@@ -62,6 +62,9 @@ importers:
       hast-util-from-html:
         specifier: ^2.1.0
         version: 2.1.0
+      hast-util-to-jsx-runtime:
+        specifier: ^2.3.7
+        version: 2.3.7
       lucide-react:
         specifier: ^1.74.0
         version: 1.74.0(@types/react@19.3.0)(react@19.3.1)

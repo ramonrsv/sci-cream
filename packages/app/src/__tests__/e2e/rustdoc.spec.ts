@@ -1,7 +1,9 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import {
+  appStayed,
   goToPageAndWaitFor,
+  markWindow,
   navigateViaSidebar,
   showHeaderActionButtons,
   showSidebarItems,
@@ -204,8 +206,7 @@ test.describe("API docs", () => {
     page,
   }) => {
     await goToDocs(page, COMPOSITION);
-    // A mark on the window, which loading the app anew would clear
-    await page.evaluate(() => Object.assign(window, { appStayed: true }));
+    await markWindow(page);
 
     // Rustdoc's link to its `docs` page, `crate::docs#pod`, now the Reference chapter's
     const link = docs(page).locator('#main-content a[href="/docs/reference/sweeteners#pod"]');
@@ -213,7 +214,7 @@ test.describe("API docs", () => {
 
     await expect(page).toHaveURL(at("/docs/reference/sweeteners#pod"));
     await expect(page.locator("#pod")).toBeInViewport();
-    expect(await page.evaluate(() => "appStayed" in window)).toBe(true);
+    expect(await appStayed(page)).toBe(true);
 
     await page.goBack();
 

@@ -14,6 +14,7 @@ import {
 
 import { Metric } from "@/app/_elements/web-vitals";
 import { APP_CONTENT_ID, HYDRATION_MARK } from "@/lib/app-shell";
+import { rustdocFileOf } from "@/lib/rustdoc";
 import { formatCompositionValue, applyQtyToggleAndFormat } from "@/lib/comp-value-format";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
@@ -679,6 +680,16 @@ export async function waitForHydration(page: Page) {
   );
 }
 
+/** Mark the window, which loading the app anew would clear. */
+export async function markWindow(page: Page) {
+  await page.evaluate(() => Object.assign(window, { appStayed: true }));
+}
+
+/** Whether the window keeps its mark: the app wasn't loaded anew since {@link markWindow}. */
+export async function appStayed(page: Page): Promise<boolean> {
+  return page.evaluate(() => "appStayed" in window);
+}
+
 /** Escape any regex metacharacters in `s` so it can be embedded in a `RegExp` literal */
 function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -853,4 +864,113 @@ export async function setupWatchersForBalancing(
 
   await locateWatcherCardByKeyAndExpectVisible(page, representativeKey);
   await getWatchersFillAllMainButton(page).click();
+}
+
+/**
+ * The recipes, then ingredients, a round trip selects in turn: two of each, so every visit swaps
+ * the detail panel's content, whichever entry the page kept selected from the last.
+ */
+const ROUND_TRIP_RECIPES = ["Standard Base", "French Variation"];
+const ROUND_TRIP_INGREDIENTS = ["Sucrose", "Whole Milk"];
+
+/**
+ * The docs a round trip reads: a Markdown page, whose article links to the Reference, then a
+ * chapter of the Reference, which it opens from the API docs' frame.
+ */
+const ROUND_TRIP_DOCS_PAGE = "/docs/overview";
+const ROUND_TRIP_REFERENCE_CHAPTER = "/docs/reference/freezing-point-depression";
+
+/**
+ * The API docs' page a round trip opens, by the sidebar's API item, then the link it follows in
+ * their frame, the route the address bar follows the frame to, and the link there back up to the
+ * page, which links out to {@link ROUND_TRIP_REFERENCE_CHAPTER}.
+ */
+const ROUND_TRIP_API_DOCS_PAGE = "/rustdoc/sci_cream/index.html";
+const ROUND_TRIP_API_DOCS_LINK = "recipe/index.html";
+const ROUND_TRIP_API_DOCS_LINKED = "/rustdoc/sci_cream/recipe/index.html";
+const ROUND_TRIP_API_DOCS_BACK_LINK = "../index.html";
+
+/** Select the entry named `name` on the page's search list, and wait for its detail panel. */
+async function selectEntry(page: Page, name: string, select: typeof selectRecipeByName) {
+  await select(page, name);
+  const detail = page.locator(".search-detail-panel");
+  await expect(detail.getByRole("heading", { name, exact: true })).toBeVisible();
+}
+
+/** Move the mouse off the link just followed, clear of the sidebar. */
+async function moveMouseClearOfSidebar(page: Page) {
+  // Left over the docs' contents, beside the sidebar, the mouse would open its peek drawer
+  const size = page.viewportSize();
+  if (size) await page.mouse.move(size.width * 0.75, size.height / 2);
+}
+
+/** Follow the docs page's own link to `href`, not their contents'. */
+async function followDocsLink(page: Page, href: string) {
+  await page.locator(`.doc-content a[href="${href}"]`).first().click();
+  await page.waitForURL(`**${href}`);
+  await moveMouseClearOfSidebar(page);
+}
+
+/**
+ * Follow the link to `href` in the API docs' frame, once the frame has loaded the page the address
+ * bar names, then wait for the address bar to name `route`. A link clicked before the page loads is
+ * lost: see the fixme in `rustdoc.spec.ts`.
+ */
+async function followApiDocsLink(page: Page, href: string, route: string) {
+  const named = rustdocFileOf(new URL(page.url()).pathname);
+  await page.waitForFunction((file) => {
+    const docs = document.querySelector<HTMLIFrameElement>('iframe[title="API documentation"]');
+    const shown = docs?.contentDocument;
+    return shown?.location.pathname === file && shown.readyState === "complete";
+  }, named);
+
+  const apiDocs = page.frameLocator('iframe[title="API documentation"]');
+  await apiDocs.locator(`#main-content a[href="${href}"]`).first().click();
+  await page.waitForURL(`**${route}`);
+  await moveMouseClearOfSidebar(page);
+}
+
+/** Scroll the page halfway down, then to its end, as a reader would. */
+async function scrollThrough(page: Page) {
+  for (const fraction of [0.5, 1]) {
+    await page
+      .locator(`#${APP_CONTENT_ID}`)
+      .evaluate((pane, at) => pane.scrollTo(0, pane.scrollHeight * at), fraction);
+    await page.waitForTimeout(150);
+  }
+}
+
+/**
+ * One round trip through the app's routes, by its sidebar, from the calculator back to it, using
+ * each on the way: selecting recipes and ingredients, reading the docs by their pages' links, an
+ * article's among them, and the API docs by their frame's, within them and out to the Reference.
+ * The blog has no published post to open, so its index is all a trip visits. The sidebar must
+ * already be reachable; see {@link showSidebarItems}.
+ *
+ * Every move is a client-side navigation, whose URL Next changes as it commits the page, so a move
+ * waits only for its URL. Waiting for `networkidle` would describe the document's first load, and
+ * once the frame has loaded a page, Playwright never reaches it again for the page.
+ */
+export async function doRoundTrip(page: Page) {
+  await navigateViaSidebar(page, "/recipes");
+  for (const name of ROUND_TRIP_RECIPES) await selectEntry(page, name, selectRecipeByName);
+
+  await navigateViaSidebar(page, "/ingredients");
+  for (const name of ROUND_TRIP_INGREDIENTS) await selectEntry(page, name, selectIngredientByName);
+
+  await navigateViaSidebar(page, "/docs");
+  await followDocsLink(page, ROUND_TRIP_DOCS_PAGE);
+  await scrollThrough(page);
+  // The overview's article links to the Reference
+  await followDocsLink(page, "/docs/reference");
+
+  await navigateViaSidebar(page, ROUND_TRIP_API_DOCS_PAGE);
+  await followApiDocsLink(page, ROUND_TRIP_API_DOCS_LINK, ROUND_TRIP_API_DOCS_LINKED);
+  await followApiDocsLink(page, ROUND_TRIP_API_DOCS_BACK_LINK, ROUND_TRIP_API_DOCS_PAGE);
+  // A link to rustdoc's `docs` page, which the frame sends to the app's Reference
+  await followApiDocsLink(page, ROUND_TRIP_REFERENCE_CHAPTER, ROUND_TRIP_REFERENCE_CHAPTER);
+  await scrollThrough(page);
+
+  await navigateViaSidebar(page, "/blog");
+  await navigateViaSidebar(page, "/calculator");
 }

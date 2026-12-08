@@ -13,6 +13,10 @@ import {
   showSidebarItems,
   LoadState,
   fillRecipeAndWaitForUpdate,
+  doRoundTrip,
+  waitForRecipeEditorHydrationReady,
+  markWindow,
+  appStayed,
 } from "@/__tests__/e2e/util";
 
 import { sleep_ms } from "@/lib/util";
@@ -23,7 +27,7 @@ import { TEST_USER_B } from "@/__tests__/seed-assets";
 const isUserDataServerAction = (req: Request) =>
   req.method() === "POST" && Boolean(req.headers()["next-action"]);
 
-test.describe("Recipe Resources", () => {
+test.describe("Session Resources", () => {
   // These tests are wall-clock-time sensitive, so we run them serially to avoid flaky failures from
   // parallel test contention; mostly a concern when running locally, as CI runs serially already.
   test.describe.configure({ mode: "serial", timeout: 30000 });
@@ -193,5 +197,35 @@ test.describe("Recipe Resources", () => {
     // Let any (regressed) navigation- or interaction-triggered fetch fire before asserting.
     await page.waitForLoadState("networkidle");
     expect(serverActionCount).toBe(0);
+  });
+
+  test("a round trip through the routes, docs and API docs included, keeps the providers mounted", async ({
+    page,
+  }) => {
+    test.setTimeout(90000);
+
+    await goToPageAndWaitFor(page, "/calculator");
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    const userDataPost = page.waitForRequest(isUserDataServerAction);
+    await goToPageAndWaitFor(page, "/calculator");
+
+    // The first of the fetches the provider makes as it mounts with a session, which a remount
+    // would make again; other actions, such as a docs page's comments, are left uncounted
+    const providerAction = (await userDataPost).headers()["next-action"];
+    let repeatedFetches = 0;
+    page.on("request", (req) => {
+      if (isUserDataServerAction(req) && req.headers()["next-action"] === providerAction) {
+        repeatedFetches++;
+      }
+    });
+    await markWindow(page);
+
+    await showSidebarItems(page);
+    await doRoundTrip(page);
+
+    // Back on the calculator, its effects settled: a remount there would have fetched by now
+    await waitForRecipeEditorHydrationReady(page);
+    expect(repeatedFetches).toBe(0);
+    expect(await appStayed(page)).toBe(true);
   });
 });

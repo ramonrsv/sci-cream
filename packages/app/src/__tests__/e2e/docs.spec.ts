@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { goToPageAndWaitFor, waitForHydration } from "@/__tests__/e2e/util";
+import { appStayed, goToPageAndWaitFor, markWindow, waitForHydration } from "@/__tests__/e2e/util";
 
 /**
  * The docs table of contents, across every project.
@@ -116,6 +116,18 @@ test.describe("Documentation contents", () => {
   });
 });
 
+test.describe("Documentation links", () => {
+  test("open a page of the app in the same app", async ({ page }) => {
+    await goToDocs(page, "/docs/overview");
+    await markWindow(page);
+    await page.locator("article").getByRole("link", { name: "recipes database" }).click();
+
+    await expect(page).toHaveURL(/\/recipes$/);
+    await expect(page.getByPlaceholder("Search by name, author, or ingredient…")).toBeVisible();
+    expect(await appStayed(page)).toBe(true);
+  });
+});
+
 /** The Reference, whose chapters come from the crate's docs rather than `content/docs`. */
 test.describe("Science Reference", () => {
   /** Nested under Dairy, and with a subheading of its own. */
@@ -148,12 +160,28 @@ test.describe("Science Reference", () => {
     ).toBeVisible();
   });
 
-  test("follows a link between chapters to its section", async ({ page }) => {
+  test("follows a link between chapters to its section, in the same app", async ({ page }) => {
     await goToDocs(page, "/docs/reference/sweeteners/sugars");
+    await markWindow(page);
     await page.locator("article").getByRole("link", { name: "Potere Dolcificante (POD)" }).click();
 
     await expect(page).toHaveURL(/\/docs\/reference\/sweeteners#pod$/);
     await expect(page.locator("#pod")).toBeInViewport();
+    expect(await appStayed(page)).toBe(true);
+  });
+
+  test("opens the page of an entry a chapter names, in the same app", async ({ page }) => {
+    await goToDocs(page, "/docs/reference/cocoa");
+    await markWindow(page);
+    await page
+      .locator("article")
+      .getByRole("link", { name: "Cocoa Powder, 10/12% Fat", exact: true })
+      .click();
+
+    await expect(page).toHaveURL(/\/ingredients\/cocoa-powder-10-12-fat$/);
+    const viewer = page.getByTestId("ingredient-share-viewer");
+    await expect(viewer.getByRole("heading", { name: "Cocoa Powder, 10/12% Fat" })).toBeVisible();
+    expect(await appStayed(page)).toBe(true);
   });
 
   // A subject the server refuses shows an uncounted heading, saying comments aren't available
