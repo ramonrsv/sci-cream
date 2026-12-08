@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796710190642,
+  "lastUpdate": 1796710195368,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -839164,6 +839164,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f462b68e109434df0c57786e3ca1be8f10ca4cb4"
         },
         "date": 1796686206016,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5cdcf196394aa84ec02027baed2137027f1a6e76",
+          "message": "Link the entries the data notes name\n\nThe data notes now name another entry as a link to its section,\n`[Whole Milk](crate::docs::ingredients#whole-milk)`, in place of\nquotes around its name, so the notes and file intros the app shows\nlink to the entry's own page. A citation's title, an entry's own name\nin its notes, and a name quoted from a source for the source's own\ningredient stay as text, a rule CLAUDE.md now states. The editor's\ndictionary gains the brand names these notes spell out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-07T23:49:44-05:00",
+          "tree_id": "a91e5d2b346cd877ccc15ea6b94025dd4669d6dc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5cdcf196394aa84ec02027baed2137027f1a6e76"
+        },
+        "date": 1796710194383,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
