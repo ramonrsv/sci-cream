@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796710406685,
+  "lastUpdate": 1796710431757,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -727265,6 +727265,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.06%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5ced0b171b3b030cb3a288214a53ca3645877e2c",
+          "message": "Link recipe ingredients and alias targets\n\nA recipe's table links each built-in ingredient to its page, in the\nsearch, on the recipe's page, and in the share viewer, and opens them\nin a new tab inside an embed. An alias's header links the entry it\nstands for. A row isn't linked when the recipe's own specs define its\nname, the user's saved ones in the search or the link's in the share\nviewer, as they replace the built-in in the calculation.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T00:53:05-05:00",
+          "tree_id": "4c25faf317574f94d1773c0fae60c4147523854c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5ced0b171b3b030cb3a288214a53ca3645877e2c"
+        },
+        "date": 1796710347607,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 64110,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 588502,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 47489,
+            "range": "±0.56%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 519767,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
