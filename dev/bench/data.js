@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754225457,
+  "lastUpdate": 1796754341834,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -828197,6 +828197,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.51,
             "range": "0.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8e1a2e6d0d65e6db314a98117d3e06b29d81d12d",
+          "message": "Open article links to the app in place\n\nA link in a docs page, a blog post, or a Reference chapter, whose HTML\nthe article rendered as is, loaded the app anew. That HTML now becomes\nReact elements, through hast-util-to-jsx-runtime, each link to a route\nof the app a Next `Link`, so it opens by the router, prefetched like\nthe app's other links, keeping the providers mounted.\n\nThe memory bench's round trip moves to the e2e helpers, and now\nfollows a docs page's article link and an API docs link to the\nReference. A test makes the trip, asserting the session's resources\naren't fetched again and the app isn't loaded anew.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T11:44:16-05:00",
+          "tree_id": "f71bc6870db6a08ff9215238e3438e4d97d0f924",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8e1a2e6d0d65e6db314a98117d3e06b29d81d12d"
+        },
+        "date": 1796754209052,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.31,
+            "range": "7.61",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.67,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.6,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 191.5,
+            "range": "17.49",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 191.5,
+            "range": "17.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.26,
+            "range": "3.14",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.03,
+            "range": "0.20",
             "unit": "ms"
           }
         ]
