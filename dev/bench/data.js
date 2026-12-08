@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796754153642,
+  "lastUpdate": 1796754193867,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -863000,6 +863000,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5ced0b171b3b030cb3a288214a53ca3645877e2c"
         },
         "date": 1796710295061,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1249.48,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 380.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2067.84,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 634.49,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 99.44,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 18.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 734.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2471.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8e1a2e6d0d65e6db314a98117d3e06b29d81d12d",
+          "message": "Open article links to the app in place\n\nA link in a docs page, a blog post, or a Reference chapter, whose HTML\nthe article rendered as is, loaded the app anew. That HTML now becomes\nReact elements, through hast-util-to-jsx-runtime, each link to a route\nof the app a Next `Link`, so it opens by the router, prefetched like\nthe app's other links, keeping the providers mounted.\n\nThe memory bench's round trip moves to the e2e helpers, and now\nfollows a docs page's article link and an API docs link to the\nReference. A test makes the trip, asserting the session's resources\naren't fetched again and the app isn't loaded anew.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-08T11:44:16-05:00",
+          "tree_id": "f71bc6870db6a08ff9215238e3438e4d97d0f924",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8e1a2e6d0d65e6db314a98117d3e06b29d81d12d"
+        },
+        "date": 1796754084102,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
