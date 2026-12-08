@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-import { recipeEntryIntro, type RecipeEntryJson } from "@workspace/sci-cream";
+import {
+  recipeEntryIntro,
+  specEntryName,
+  type RecipeEntryJson,
+  type SpecEntryJson,
+} from "@workspace/sci-cream";
 
 import { LoadAction } from "@/app/_components/detail-panel";
 import { FileIntro } from "@/app/_elements/file-intro";
@@ -157,6 +162,11 @@ export function ShareViewer({
     : makeShareUrl(source.encoded, "");
   const intro = isBuiltIn ? recipeEntryIntro(source.entry) : undefined;
 
+  // The link's own specs replace the built-ins of the same name in its bridge (`makeSharedRecipe`)
+  const userDefinedNames = new Set(
+    (payload.s ?? []).map((spec) => specEntryName(spec as SpecEntryJson)),
+  );
+
   return (
     <div
       className={`flex flex-col gap-3 ${embed ? "p-2" : "page-gutters mx-auto mt-4 max-w-3xl gap-4"}`}
@@ -220,7 +230,9 @@ export function ShareViewer({
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => bridge.has_ingredient(name)}
+        userDefinedNames={userDefinedNames}
         persistKey={embed ? undefined : STORAGE_KEYS.recipeSharePropertiesView}
+        linksInNewTab={embed}
         comments={
           <>
             {intro && <FileIntro intro={intro} linksInNewTab={embed} />}

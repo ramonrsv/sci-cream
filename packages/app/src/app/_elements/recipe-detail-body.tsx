@@ -6,6 +6,7 @@ import { RecipeTable } from "@/app/_elements/tables/recipe";
 import { PropertiesView } from "@/app/_elements/tables/properties";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { Markdown } from "@/app/_elements/markdown";
+import { builtInIngredientHref } from "@/lib/built-in-link";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import type { Recipe } from "@/lib/recipe/recipe";
 
@@ -27,6 +28,10 @@ export function RecipeComments({
  * Shared body of a recipe detail view: the ingredient table beside the mix-properties view, with
  * optional comments below. Used by the recipe-search detail panel and the share viewer.
  *
+ * A built-in ingredient's name in the table links to its page, unless one of `userDefinedNames`,
+ * the names of the user-defined specs the recipe is calculated with, replaces it in the
+ * calculation; in a new tab with `linksInNewTab`, as for {@link RecipeComments}.
+ *
  * `toolbarStart` overlays an always-present invisible spacer in the table's toolbar band,
  * height-matched to {@link PropertiesView}'s toolbar so the two tables line up. `comments` renders
  * beneath the body — {@link RecipeComments} for read-only text, or the caller's editable widget.
@@ -34,15 +39,19 @@ export function RecipeComments({
 export function RecipeDetailBody({
   recipe,
   isValidIngredient,
+  userDefinedNames,
   persistKey,
   toolbarStart,
   comments,
+  linksInNewTab = false,
 }: {
   recipe: Recipe;
   isValidIngredient: (name: string) => boolean;
+  userDefinedNames: ReadonlySet<string>;
   persistKey?: string;
   toolbarStart?: ReactNode;
   comments?: ReactNode;
+  linksInNewTab?: boolean;
 }) {
   return (
     <>
@@ -56,7 +65,12 @@ export function RecipeDetailBody({
             </div>
             {toolbarStart && <div className="toolbar absolute inset-0">{toolbarStart}</div>}
           </div>
-          <RecipeTable recipe={recipe} isValidIngredient={isValidIngredient} />
+          <RecipeTable
+            recipe={recipe}
+            isValidIngredient={isValidIngredient}
+            ingredientHref={(name) => builtInIngredientHref(name, userDefinedNames)}
+            linksInNewTab={linksInNewTab}
+          />
         </div>
         <div
           className="max-w-65 min-w-50 flex-1 basis-35"

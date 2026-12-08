@@ -142,6 +142,47 @@ describe("RecipeTable", () => {
     });
   });
 
+  describe("Ingredient links", () => {
+    /** Links one ingredient of the main recipe, as the view does for the built-in ones. */
+    const hrefOf = (name: string) => (name === "Dextrose" ? "/ingredients/dextrose" : undefined);
+
+    it("links the ingredients ingredientHref gives a destination, and no others", () => {
+      render(<RecipeTable recipe={makeMockRecipe(RecipeID.Main)} ingredientHref={hrefOf} />);
+      const links = screen.getAllByRole("link");
+      expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+        ["Dextrose", "/ingredients/dextrose"],
+      ]);
+    });
+
+    it("renders no link without ingredientHref", () => {
+      render(<RecipeTable recipe={makeMockRecipe(RecipeID.Main)} />);
+      expect(screen.queryAllByRole("link")).toHaveLength(0);
+    });
+
+    it("keeps the name as the cell's text and title, linked or not", () => {
+      const { container } = render(
+        <RecipeTable recipe={makeMockRecipe(RecipeID.Main)} ingredientHref={hrefOf} />,
+      );
+      const light = getLightRecipe(RecipeID.Main);
+      container.querySelectorAll("tbody tr").forEach((row, idx) => {
+        const cell = row.querySelector("td")!;
+        expect(cell.textContent).toBe(light[idx][0]);
+        expect(cell).toHaveAttribute("title", light[idx][0]);
+      });
+    });
+
+    it("opens a link in place, or in a new tab with linksInNewTab", () => {
+      const recipe = makeMockRecipe(RecipeID.Main);
+      const { rerender } = render(<RecipeTable recipe={recipe} ingredientHref={hrefOf} />);
+      expect(screen.getByRole("link", { name: "Dextrose" })).not.toHaveAttribute("target");
+
+      rerender(<RecipeTable recipe={recipe} ingredientHref={hrefOf} linksInNewTab />);
+      const link = screen.getByRole("link", { name: "Dextrose" });
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    });
+  });
+
   describe("Evaporation", () => {
     it("shows no yield readout when there is no evaporation", () => {
       const recipe = makeMockRecipe(RecipeID.Main);

@@ -12,8 +12,10 @@ import {
   specEntryName,
 } from "@workspace/sci-cream";
 
+import { EntryLink } from "@/app/_elements/entry-link";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
+import { builtInIngredientPath } from "@/lib/entry-pages";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
@@ -39,13 +41,23 @@ export function ingredientComments(entry: SpecEntryJson): string | undefined {
   return typeof c === "string" && c.length > 0 ? c : undefined;
 }
 
-/** An ingredient's header badges: its category, and "Alias" for an alias */
+/**
+ * An ingredient's header badges: its category, and for an alias, "Alias" and a link to its target.
+ * Aliases are built-in, resolved before the user's specs are seeded, so a target is a built-in too.
+ */
 export function IngredientMetaTags({ entry }: { entry: SpecEntryJson }) {
   const category = ingredientCategory(entry);
   return (
     <>
       {category && <span className="meta-tag">{category}</span>}
-      {isSpecEntryAlias(entry) && <span className="meta-tag">Alias</span>}
+      {isSpecEntryAlias(entry) && (
+        <>
+          <span className="meta-tag">Alias</span>
+          <span className="text-secondary text-sm">
+            for <EntryLink href={builtInIngredientPath(entry.for)}>{entry.for}</EntryLink>
+          </span>
+        </>
+      )}
     </>
   );
 }

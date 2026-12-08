@@ -56,6 +56,7 @@ import { useSessionResources } from "@/lib/resources/session";
 import type { SavedRecipeVersionJson } from "@/lib/data/recipes";
 import { displayVersionName, nextVersionName, validateVersionName } from "@/lib/recipe/version";
 import { RecipeSelect, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
+import { EntryLink } from "@/app/_elements/entry-link";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
@@ -80,6 +81,9 @@ function parseEvaporationInput(e: ChangeEvent<HTMLInputElement>): number | undef
  * of the mix total. Empty ingredient rows are filtered out so the table is sized to its content,
  * suitable for embedding in recipe-search results or save dialogs.
  *
+ * An ingredient's name links where `ingredientHref` says, if it does; `linksInNewTab` opens the
+ * links in a new tab, for a page that must stay put, such as an embed.
+ *
  * When water is evaporated, the header and Totals row gain a real Evap (g) column; ingredient rows
  * have no figure of their own, so they merge it into Ingredient via `colSpan`. The Total row also
  * shows the resulting yield inline; {@link Recipe.mixError} flags the evaporated amount red.
@@ -89,9 +93,13 @@ function parseEvaporationInput(e: ChangeEvent<HTMLInputElement>): number | undef
 export function RecipeTable({
   recipe,
   isValidIngredient,
+  ingredientHref,
+  linksInNewTab = false,
 }: {
   recipe: Recipe;
   isValidIngredient?: (name: string) => boolean;
+  ingredientHref?: (name: string) => string | undefined;
+  linksInNewTab?: boolean;
 }) {
   const mixTotal = recipe.mixTotal;
   const evaporation = recipe.evaporation;
@@ -142,6 +150,7 @@ export function RecipeTable({
         {rows.map((row) => {
           const invalid =
             isValidIngredient !== undefined && row.name !== "" && !isValidIngredient(row.name);
+          const href = ingredientHref?.(row.name);
           return (
             <tr key={row.index} className="h-6.25">
               {/* If evap is present, snap the evap column that does not extend to these rows */}
@@ -150,7 +159,13 @@ export function RecipeTable({
                 title={row.name}
                 className={`table-inner-cell max-w-0 truncate px-2 ${invalid ? "-outline-offset-2 outline-red-400 outline-solid" : ""}`}
               >
-                {row.name}
+                {href === undefined ? (
+                  row.name
+                ) : (
+                  <EntryLink href={href} newTab={linksInNewTab}>
+                    {row.name}
+                  </EntryLink>
+                )}
               </td>
               <td className="table-inner-cell comp-val px-2 font-mono">{row.quantity ?? ""}</td>
               <td className="table-inner-cell comp-val px-1">

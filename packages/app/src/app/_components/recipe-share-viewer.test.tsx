@@ -107,6 +107,31 @@ describe("ShareViewer", () => {
       expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
     });
 
+    it("links a built-in ingredient to its page, in place", async () => {
+      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+
+      const link = await screen.findByRole("link", { name: "Whole Milk" });
+      expect(link).toHaveAttribute("href", "/ingredients/whole-milk");
+      expect(link).not.toHaveAttribute("target");
+    });
+
+    it("links no ingredient the link's own specs define, a built-in's name or not", async () => {
+      // A spec named as a built-in replaces it in the calculation, so its page would mislead
+      const ownSucrose = { ...USER_DEFINED_FRUCTOSE_SPEC, name: "Sucrose" };
+      const rows: LightRecipe = [...ROWS, [USER_DEFINED_FRUCTOSE_SPEC.name, 25]];
+      const payload = makeSharePayload("With Spec", rows, undefined, undefined, [
+        USER_DEFINED_FRUCTOSE_SPEC,
+        ownSucrose,
+      ]);
+      await renderWithHash(await encodeSharePayload(payload));
+
+      await screen.findByRole("heading", { name: "With Spec" });
+      expect(screen.getByRole("link", { name: "Whole Milk" })).toBeInTheDocument();
+      for (const name of ["Sucrose", USER_DEFINED_FRUCTOSE_SPEC.name]) {
+        expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
+      }
+    });
+
     it("re-decodes when the fragment changes without a remount", async () => {
       await renderWithHash(await encodeSharePayload(makeSharePayload("First", ROWS)));
       await screen.findByRole("heading", { name: "First" });
@@ -308,6 +333,14 @@ describe("ShareViewer", () => {
       expect(intro).not.toHaveAttribute("open");
     });
 
+    it("links its ingredients to their pages, in place", () => {
+      render(<ShareViewer builtIn={STANDARD_BASE} />);
+
+      const link = screen.getByRole("link", { name: "Skimmed Milk Powder" });
+      expect(link).toHaveAttribute("href", "/ingredients/skimmed-milk-powder");
+      expect(link).not.toHaveAttribute("target");
+    });
+
     it("links back to the recipe search", () => {
       render(<ShareViewer builtIn={STANDARD_BASE} />);
 
@@ -326,6 +359,17 @@ describe("ShareViewer", () => {
       expect(screen.getByText("About Underbelly Recipes").closest("details")).not.toHaveAttribute(
         "open",
       );
+    });
+
+    it("in the embed, opens its ingredients' and notes' links in a new tab", () => {
+      render(<ShareViewer embed builtIn={STANDARD_BASE} />);
+
+      const row = screen.getByRole("link", { name: "Skimmed Milk Powder" });
+      expect(row).toHaveAttribute("href", "/ingredients/skimmed-milk-powder");
+      // The notes link 'Egg Yolk' too, beside its row, across a line break a browser would collapse
+      const eggYolk = screen.getAllByRole("link", { name: /^Egg\s+Yolk$/ });
+      expect(eggYolk).toHaveLength(2);
+      for (const link of [row, ...eggYolk]) expect(link).toHaveAttribute("target", "_blank");
     });
 
     it("in the embed, opens its intro's links to the app in a new tab", () => {

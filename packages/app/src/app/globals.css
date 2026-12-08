@@ -652,6 +652,12 @@ body {
     @apply text-txt-sec hover:text-txt-prim text-sm hover:underline;
   }
 
+  /* A link to a built-in entry among text that isn't a link, as in a recipe's rows: the text keeps
+     its color, underlined faintly, fully on hover. */
+  .entry-link {
+    @apply decoration-txt-sec/30 underline underline-offset-2 hover:decoration-current;
+  }
+
   /* Recipe badge: letter chip tinted with `--cat`; the letter wears ink, weak hues stay legible. */
   .recipe-badge {
     @apply text-txt-prim inline-flex items-center justify-center rounded border;

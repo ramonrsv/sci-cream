@@ -14,6 +14,8 @@ import {
   type GroupedRecipe,
 } from "./recipe-search";
 import type { SavedRecipeJson } from "@/lib/data/recipes";
+import type { IngredientTransfer } from "@/lib/data/ingredients";
+import { SessionResourcesContext, type SessionResources } from "@/lib/resources/session";
 import { RATING_GLYPHS, Rating } from "@/lib/rating";
 import {
   getSelectOptionLabelsByLabel,
@@ -335,6 +337,70 @@ describe("RecipeSearch", () => {
       expect(
         within(detailPanel).queryByRole("link", { name: "Open recipe page" }),
       ).not.toBeInTheDocument();
+    });
+
+    it("links each built-in ingredient in the table to its page", () => {
+      const { container } = render(<RecipeSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+
+      expect(within(detailPanel).getByRole("link", { name: "Heavy Cream" })).toHaveAttribute(
+        "href",
+        "/ingredients/heavy-cream",
+      );
+      expect(within(detailPanel).getByRole("link", { name: "Sucrose" })).toHaveAttribute(
+        "href",
+        "/ingredients/sucrose",
+      );
+    });
+
+    it("links no ingredient that is no built-in one", () => {
+      const savedEntry: SavedRecipeJson = {
+        id: 7,
+        name: "Berry Gelato",
+        versions: [
+          {
+            version: 1,
+            recipe: [
+              ["Whole Milk", 300],
+              ["My Own Berry Puree", 100],
+            ],
+            createdAt: "",
+          },
+        ],
+      };
+      const { container } = render(<RecipeSearch savedRecipes={[savedEntry]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Berry Gelato/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+
+      expect(within(detailPanel).getByRole("link", { name: "Whole Milk" })).toBeInTheDocument();
+      expect(
+        within(detailPanel).queryByRole("link", { name: "My Own Berry Puree" }),
+      ).not.toBeInTheDocument();
+    });
+
+    it("links no ingredient the user's own specs define, as they replace the built-in", () => {
+      const session: SessionResources = {
+        wasmResourcesState: vi.mocked(useSeededWasmResources)(),
+        userIngredientSpecs: [{ name: "Heavy Cream" }] as unknown as IngredientTransfer[],
+        savedRecipes: [],
+        savedBatches: [],
+        refreshUserIngredients: () => Promise.resolve(),
+        refreshUserRecipes: () => Promise.resolve(),
+        refreshUserBatches: () => Promise.resolve(),
+      };
+      const { container } = render(
+        <SessionResourcesContext value={session}>
+          <RecipeSearch />
+        </SessionResourcesContext>,
+      );
+      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+
+      expect(
+        within(detailPanel).queryByRole("link", { name: "Heavy Cream" }),
+      ).not.toBeInTheDocument();
+      expect(within(detailPanel).getByRole("link", { name: "Sucrose" })).toBeInTheDocument();
     });
 
     it("shows the version's comments when the selected entry has them (embedded)", () => {

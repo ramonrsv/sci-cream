@@ -374,6 +374,25 @@ describe("IngredientSearch", () => {
       expect(within(detailPanel).queryByText(/alias for/i)).not.toBeInTheDocument();
     });
 
+    it("links the alias to the entry it stands for, in the detail header", () => {
+      const { container } = render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Whole Milk/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+      // The header's meta row, which the source tag ends
+      const meta = within(detailPanel).getByText("built-in").parentElement!;
+      const link = within(meta).getByRole("link", { name: "3.25% Milk" });
+      expect(link).toHaveAttribute("href", "/ingredients/3-25-milk");
+      expect(link).not.toHaveAttribute("target");
+    });
+
+    it("links no entry from the header of an ingredient that is no alias", () => {
+      const { container } = render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Sucrose/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+      const meta = within(detailPanel).getByText("built-in").parentElement!;
+      expect(within(meta).queryAllByRole("link")).toEqual([]);
+    });
+
     it("renders the alias JSON ({ alias, for }) without _source", () => {
       const { container } = render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Whole Milk/ }));

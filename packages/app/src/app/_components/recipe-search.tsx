@@ -35,6 +35,7 @@ import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { DETAIL_PANEL_ACTION_ICON_SIZE, LIST_ITEM_MARKER_ICON_SIZE } from "@/lib/styles/sizes";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
+import { useSessionResources } from "@/lib/resources/session";
 import { STATE_VAL } from "@/lib/util";
 import {
   EntitySearch,
@@ -239,6 +240,13 @@ function RecipeDetailPanel({
 }: RecipeDetailPanelProps) {
   const wasmResources = useSeededWasmResources()[STATE_VAL];
 
+  // The user's specs replace the built-ins of the same name in the session's bridge
+  const { userIngredientSpecs } = useSessionResources();
+  const userDefinedNames = useMemo(
+    () => new Set(userIngredientSpecs.map(({ name }) => name)),
+    [userIngredientSpecs],
+  );
+
   const isSaved = entry._source === EntitySource.Saved;
   const builtIn = isSaved ? undefined : { name: entry.name, author: entry.author };
   const hasMultipleVersions = entry.versions.length > 1;
@@ -358,6 +366,7 @@ function RecipeDetailPanel({
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => wasmResources.wasmBridge.has_ingredient(name)}
+        userDefinedNames={userDefinedNames}
         persistKey={STORAGE_KEYS.recipeSearchPropertiesView}
         toolbarStart={
           hasMultipleVersions || editVersionEnabled ? (

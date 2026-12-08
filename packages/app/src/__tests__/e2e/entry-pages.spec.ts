@@ -242,3 +242,50 @@ test.describe("Pages of built-in ingredients", () => {
     await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 });
+
+test.describe("Links from one built-in entry to another", () => {
+  test("a built-in recipe's ingredient opens that ingredient's page", async ({ page }) => {
+    await selectInSearch(page, "/recipes", RECIPE, selectRecipeByName);
+
+    await page
+      .locator(".search-detail-panel")
+      .getByRole("link", { name: "Skimmed Milk Powder", exact: true })
+      .click();
+
+    await expect(page).toHaveURL(/\/ingredients\/skimmed-milk-powder$/);
+    const viewer = page.getByTestId("ingredient-share-viewer");
+    await expect(viewer.getByRole("heading", { name: "Skimmed Milk Powder" })).toBeVisible();
+  });
+
+  test("an alias's page opens the entry it stands for", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/ingredients/whole-milk");
+    await waitForHydration(page);
+    const viewer = page.getByTestId("ingredient-share-viewer");
+
+    await viewer.getByRole("link", { name: "3.25% Milk", exact: true }).click();
+
+    await expect(page).toHaveURL(/\/ingredients\/3-25-milk$/);
+    await expect(viewer.getByRole("heading", { name: "3.25% Milk" })).toBeVisible();
+  });
+
+  test("an entry's notes open the entry they name", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/ingredients/salted-butter");
+    await waitForHydration(page);
+    const viewer = page.getByTestId("ingredient-share-viewer");
+
+    await viewer.getByRole("link", { name: "USDA Salted Butter", exact: true }).click();
+
+    await expect(page).toHaveURL(/\/ingredients\/usda-salted-butter$/);
+    await expect(viewer.getByRole("heading", { name: "USDA Salted Butter" })).toBeVisible();
+  });
+
+  test("a recipe's embed opens its ingredients' pages in a new tab", async ({ page }) => {
+    await goToPageAndWaitFor(page, RECIPE_EMBED);
+
+    const link = page
+      .getByTestId("share-viewer")
+      .getByRole("link", { name: "Skimmed Milk Powder", exact: true });
+    await expect(link).toHaveAttribute("href", "/ingredients/skimmed-milk-powder");
+    await expect(link).toHaveAttribute("target", "_blank");
+  });
+});
