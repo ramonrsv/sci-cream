@@ -1,11 +1,12 @@
-//! Detection of a mix's [`Base`] and [`Flavor`]s from its composition, at Sci-Cream's lines.
+//! Detection of a mix's [`Profile`], its [`Base`] and [`Flavor`]s, from its composition, at
+//! Sci-Cream's lines.
 
 use strum::IntoEnumIterator;
 
 use crate::{
     composition::{CompKey, Composition},
     constants::composition::egg::STD_SOLIDS_IN_EGG_YOLK,
-    profiles::{Base, Flavor, GelatoBase, IceCreamBase, Style},
+    profiles::{Base, Flavor, GelatoBase, IceCreamBase, Profile, Style, StyleProfile},
 };
 
 /// Yolk solids at or above which an ice cream's base is [`IceCreamBase::Custard`], 2.5% of the mix
@@ -71,22 +72,36 @@ const fn flavor_line(flavor: Flavor) -> (CompKey, f64) {
 /// - [`IceCreamBase::Normal`] and [`GelatoBase::Yellow`] otherwise.
 #[must_use]
 pub fn detect_base(style: Style, composition: &Composition) -> Option<Base> {
-    let egg_free = composition.get(CompKey::EggSolids) <= EGG_FREE_EGG_SOLIDS_LINE;
     match style {
-        Style::IceCream => Some(Base::IceCream(if composition.get(CompKey::YolkSolids) >= CUSTARD_YOLK_SOLIDS_LINE {
-            IceCreamBase::Custard
-        } else if egg_free {
-            IceCreamBase::EggFree
-        } else {
-            IceCreamBase::Normal
-        })),
-        Style::Gelato => Some(Base::Gelato(if egg_free {
-            GelatoBase::White
-        } else {
-            GelatoBase::Yellow
-        })),
+        Style::IceCream => Some(Base::IceCream(detect_ice_cream_base(composition))),
+        Style::Gelato => Some(Base::Gelato(detect_gelato_base(composition))),
         Style::FrozenYogurt | Style::Sherbet | Style::Sorbet => None,
     }
+}
+
+/// An ice cream's base, read from its yolk and egg solids
+fn detect_ice_cream_base(composition: &Composition) -> IceCreamBase {
+    if composition.get(CompKey::YolkSolids) >= CUSTARD_YOLK_SOLIDS_LINE {
+        IceCreamBase::Custard
+    } else if is_egg_free(composition) {
+        IceCreamBase::EggFree
+    } else {
+        IceCreamBase::Normal
+    }
+}
+
+/// A gelato's base, read from its egg solids
+fn detect_gelato_base(composition: &Composition) -> GelatoBase {
+    if is_egg_free(composition) {
+        GelatoBase::White
+    } else {
+        GelatoBase::Yellow
+    }
+}
+
+/// Whether a mix's egg solids are at [`EGG_FREE_EGG_SOLIDS_LINE`] or below
+fn is_egg_free(composition: &Composition) -> bool {
+    composition.get(CompKey::EggSolids) <= EGG_FREE_EGG_SOLIDS_LINE
 }
 
 /// The flavors of a mix, in [`Flavor`] order, each at its line or above
@@ -102,6 +117,25 @@ pub fn detect_flavors(composition: &Composition) -> Vec<Flavor> {
             composition.get(key) >= line
         })
         .collect()
+}
+
+/// What a mix of `style` reads as: its [base](detect_base), where the style takes one, and its
+/// [flavors](detect_flavors), with no tier, which no composition places a mix in
+#[must_use]
+pub fn detect_profile(style: Style, composition: &Composition) -> Profile {
+    let style = match style {
+        Style::IceCream => StyleProfile::IceCream {
+            tier: None,
+            base: detect_ice_cream_base(composition),
+        },
+        Style::Gelato => StyleProfile::Gelato {
+            base: detect_gelato_base(composition),
+        },
+        Style::FrozenYogurt => StyleProfile::FrozenYogurt { tier: None },
+        Style::Sherbet => StyleProfile::Sherbet,
+        Style::Sorbet => StyleProfile::Sorbet,
+    };
+    Profile::new(style).with_flavors(&detect_flavors(composition))
 }
 
 #[cfg(test)]
@@ -261,6 +295,21 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_profile_is_its_style_with_the_detected_base_and_flavors_and_no_tier() {
+        for style in Style::iter() {
+            for yolk in [0.0, EGG_FREE_EGG_SOLIDS_LINE + 0.01, CUSTARD_YOLK_SOLIDS_LINE] {
+                let composition = yolk_solids(yolk);
+                let profile = detect_profile(style, &composition);
+                assert_eq!(
+                    (Style::from(profile.style), profile.style.tier(), profile.style.base(), profile.flavors),
+                    (style, None, detect_base(style, &composition), detect_flavors(&composition)),
+                    "{style:?} {yolk}"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn reference_recipes_cover_the_embedded_recipes() {
         let mut ids = get_all_recipe_entry_ids();
         let mut references: Vec<_> = REFERENCE_RECIPES
@@ -279,6 +328,20 @@ pub(crate) mod tests {
             assert_eq!(
                 (detect_base(recipe.style.into(), &composition), detect_flavors(&composition)),
                 (recipe.style.base(), recipe.flavors.to_vec()),
+                "{}: {}",
+                recipe.author,
+                recipe.name
+            );
+        }
+    }
+
+    #[test]
+    fn reference_recipes_get_the_profiles_their_sources_describe() {
+        for recipe in REFERENCE_RECIPES {
+            let composition = reference_recipe_properties(recipe.author, recipe.name).composition;
+            assert_eq!(
+                detect_profile(recipe.style.into(), &composition),
+                recipe.profile(),
                 "{}: {}",
                 recipe.author,
                 recipe.name

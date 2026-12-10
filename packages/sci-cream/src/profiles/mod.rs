@@ -11,7 +11,8 @@
 //! What doesn't reconcile is reported as a [`ProfileIssue`]: a range the operations leave empty,
 //! or an ideal band they push outside its range.
 //!
-//! [`detect_base`] and [`detect_flavors`] read a mix's base and flavors at Sci-Cream's lines.
+//! [`detect_profile`] reads what a mix of a style is, its base and flavors from [`detect_base`] and
+//! [`detect_flavors`], at Sci-Cream's lines.
 //!
 //! The ranges are Sci-Cream's, informed by the sources each entry's docs cite.
 

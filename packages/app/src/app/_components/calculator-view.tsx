@@ -8,7 +8,7 @@ import {
   useContainerWidth,
   type Layout,
 } from "react-grid-layout";
-import type { LightRecipe } from "@workspace/sci-cream";
+import { detectProfile, type LightRecipe } from "@workspace/sci-cream";
 
 import { CompositionBreakdownPanel } from "@/app/_components/composition-breakdown-panel";
 import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-panel";
@@ -38,7 +38,6 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import {
   DEFAULT_PROFILE_SETTING,
-  detectProfile,
   getComposedRanges,
   isValidProfileSetting,
   resolveProfile,
@@ -88,14 +87,8 @@ export function CalculatorView() {
 
   const mainMixProperties = recipes[0].mixProperties;
   const { ranges, issues, detected } = useMemo(() => {
-    // The getter copies the composition into a new WASM object, freed once read.
-    const composition = mainMixProperties.composition;
-    try {
-      const detected = detectProfile(profileSetting.style, composition);
-      return { ...getComposedRanges(resolveProfile(profileSetting, composition)), detected };
-    } finally {
-      composition.free();
-    }
+    const detected = detectProfile(profileSetting.style, mainMixProperties);
+    return { ...getComposedRanges(resolveProfile(profileSetting, detected)), detected };
   }, [profileSetting, mainMixProperties]);
 
   /** Apply a balanced light recipe (from `Bridge.balance_recipe`) onto the main recipe (slot 0) */

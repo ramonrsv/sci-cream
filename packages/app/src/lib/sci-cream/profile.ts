@@ -6,10 +6,7 @@ import {
   IceCreamTier,
   Style,
   composeRanges,
-  detectBase,
-  detectFlavors,
   type ComposedRanges,
-  type Composition,
   type Profile,
 } from "@workspace/sci-cream";
 
@@ -29,22 +26,25 @@ export const DEFAULT_PROFILE_SETTING: ProfileSetting = {
   flavors: "auto",
 };
 
-/** The profile `setting` names, each `"auto"` read from `composition` */
-export function resolveProfile(setting: ProfileSetting, composition: Composition): Profile {
-  const flavors = setting.flavors === "auto" ? detectFlavors(composition) : setting.flavors;
+/**
+ * The profile `setting` names, each `"auto"` taken from `detected`, what the mix reads as for
+ * `setting`'s style
+ *
+ * @throws {Error} If `detected` is another style's.
+ */
+export function resolveProfile(setting: ProfileSetting, detected: Profile): Profile {
+  if (detected.style !== setting.style) {
+    throw new Error(`A ${setting.style} setting resolved against a ${detected.style} profile`);
+  }
+  const flavors = setting.flavors === "auto" ? detected.flavors : setting.flavors;
+  const detectedBase = "base" in detected ? detected.base : undefined;
   switch (setting.style) {
     case Style.IceCream: {
-      const base =
-        setting.base === "auto"
-          ? (detectBase(setting.style, composition) as IceCreamBase)
-          : setting.base;
+      const base = setting.base === "auto" ? (detectedBase as IceCreamBase) : setting.base;
       return { style: setting.style, tier: setting.tier, base, flavors };
     }
     case Style.Gelato: {
-      const base =
-        setting.base === "auto"
-          ? (detectBase(setting.style, composition) as GelatoBase)
-          : setting.base;
+      const base = setting.base === "auto" ? (detectedBase as GelatoBase) : setting.base;
       return { style: setting.style, base, flavors };
     }
     case Style.FrozenYogurt:
@@ -53,11 +53,6 @@ export function resolveProfile(setting: ProfileSetting, composition: Composition
     case Style.Sorbet:
       return { style: setting.style, flavors };
   }
-}
-
-/** What `composition` reads as for `style`: its base, where the style takes one, and its flavors */
-export function detectProfile(style: Style, composition: Composition): Profile {
-  return resolveProfile(makeProfileSetting(style, "auto"), composition);
 }
 
 /** `style` with `flavors`, any tier, and its base read from the mix where it takes one */

@@ -45,7 +45,7 @@ pub enum StyleProfile {
     /// Ice cream, from egg-free to custard, as [`IceCreamBase`] names them
     IceCream {
         /// The richness tier; `None` keeps ice cream's own ranges, wide enough for every tier
-        #[serde(default)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
         tier: Option<IceCreamTier>,
         /// The base, [`IceCreamBase::Normal`] unless another is given
         #[serde(default)]
@@ -60,7 +60,7 @@ pub enum StyleProfile {
     /// Frozen yogurt, a cultured dairy mix
     FrozenYogurt {
         /// The richness tier; `None` keeps frozen yogurt's own ranges, wide enough for every tier
-        #[serde(default)]
+        #[serde(default, skip_serializing_if = "Option::is_none")]
         tier: Option<FrozenYogurtTier>,
     },
     /// Sherbet, a fruit ice with a little milk fat and milk solids
@@ -506,6 +506,25 @@ pub(crate) mod tests {
                 base: IceCreamBase::Custard,
             })
             .with_flavors(&[Flavor::Nut])
+        );
+    }
+
+    #[test]
+    fn profile_serializes_without_an_absent_tier() {
+        let json = |style| serde_json::to_value(Profile::new(style)).unwrap();
+
+        assert_eq!(
+            json(StyleProfile::IceCream {
+                tier: None,
+                base: IceCreamBase::Custard,
+            }),
+            serde_json::json!({ "style": "IceCream", "base": "Custard", "flavors": [] })
+        );
+        assert_eq!(
+            json(StyleProfile::FrozenYogurt {
+                tier: Some(FrozenYogurtTier::NonFat),
+            }),
+            serde_json::json!({ "style": "FrozenYogurt", "tier": "NonFat", "flavors": [] })
         );
     }
 

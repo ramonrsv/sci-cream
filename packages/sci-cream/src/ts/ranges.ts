@@ -1,10 +1,4 @@
-import {
-  Composition,
-  TsStyle,
-  compose_ranges,
-  detect_base,
-  detect_flavors,
-} from "../../wasm/index";
+import { MixProperties, TsStyle, compose_ranges, detect_profile } from "../../wasm/index";
 
 import {
   Flavor,
@@ -78,18 +72,9 @@ export function composeRanges(profile: Profile): ComposedRanges {
 }
 
 /**
- * The base a mix of `style` is built on, read from its composition at Sci-Cream's lines, or
- * `undefined` for a style that takes no base; wraps the Rust `detect_base`
+ * What a mix of `style` reads as, at Sci-Cream's lines: its base, where the style takes one, and
+ * its flavors, with no tier; wraps the Rust `detect_profile`, which reads `mix` in place
  */
-export function detectBase(
-  style: Style,
-  composition: Composition,
-): IceCreamBase | GelatoBase | undefined {
-  const base = detect_base(TsStyle[style], composition) as IceCreamBase | GelatoBase | null;
-  return base ?? undefined;
-}
-
-/** The flavors a mix has, read from its composition at Sci-Cream's lines; wraps `detect_flavors` */
-export function detectFlavors(composition: Composition): Flavor[] {
-  return detect_flavors(composition) as Flavor[];
+export function detectProfile(style: Style, mix: MixProperties): Profile {
+  return detect_profile(TsStyle[style], mix) as Profile;
 }

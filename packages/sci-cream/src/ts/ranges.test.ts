@@ -2,14 +2,14 @@ import { expect, test } from "vitest";
 
 import {
   Bridge,
-  Composition,
+  MixProperties,
   get_all_spec_entries,
   new_ingredient_database_seeded_from_specs,
 } from "../../wasm/index";
 
 import { Flavor, GelatoBase, IceCreamBase, IceCreamTier, PropKey, Severity, Style } from "./enums";
 import { LightRecipe } from "./light-recipe";
-import { Profile, PropRange, composeRanges, detectBase, detectFlavors } from "./ranges";
+import { Profile, PropRange, composeRanges, detectProfile } from "./ranges";
 
 const ICE_CREAM: Profile = { style: Style.IceCream, flavors: [] };
 
@@ -81,20 +81,27 @@ test("composeRanges throws on a flavor named twice", () => {
   ).toThrow();
 });
 
-test("detectBase and detectFlavors read an all-water mix as egg-free and unflavored", () => {
-  const water = new Composition();
-  expect(detectBase(Style.IceCream, water)).toBe(IceCreamBase.EggFree);
-  expect(detectBase(Style.Gelato, water)).toBe(GelatoBase.White);
-  expect(detectBase(Style.Sorbet, water)).toBeUndefined();
-  expect(detectFlavors(water)).toEqual([]);
+test("detectProfile reads an all-water mix as egg-free and unflavored", () => {
+  const water = new MixProperties();
+  expect(detectProfile(Style.IceCream, water)).toEqual({
+    style: Style.IceCream,
+    base: IceCreamBase.EggFree,
+    flavors: [],
+  });
+  expect(detectProfile(Style.Gelato, water)).toEqual({
+    style: Style.Gelato,
+    base: GelatoBase.White,
+    flavors: [],
+  });
+  expect(detectProfile(Style.Sorbet, water)).toEqual({ style: Style.Sorbet, flavors: [] });
 });
 
-test("detectBase and detectFlavors read a recipe's base and flavors", () => {
+test("detectProfile reads a recipe's base, where its style takes one, and flavors", () => {
   const bridge = new Bridge(new_ingredient_database_seeded_from_specs(get_all_spec_entries()));
-  const composition = (recipe: LightRecipe) => bridge.calculate_recipe_composition(recipe);
+  const mix = (recipe: LightRecipe) => bridge.calculate_recipe_mix_properties(recipe);
 
   // About 1.5% egg solids, under the custard line, and 3.4% cocoa solids non-fat
-  const chocolate = composition([
+  const chocolate = mix([
     ["Whole Milk", 245],
     ["Whipping Cream", 215],
     ["Cocoa Powder, 22/24% Fat", 28],
@@ -103,17 +110,31 @@ test("detectBase and detectFlavors read a recipe's base and flavors", () => {
     ["Dextrose", 45],
     ["Fructose", 32],
   ]);
-  expect(detectBase(Style.IceCream, chocolate)).toBe(IceCreamBase.Normal);
-  expect(detectFlavors(chocolate)).toEqual([Flavor.Chocolate]);
+  expect(detectProfile(Style.IceCream, chocolate)).toEqual({
+    style: Style.IceCream,
+    base: IceCreamBase.Normal,
+    flavors: [Flavor.Chocolate],
+  });
+  expect(detectProfile(Style.Sorbet, chocolate)).toEqual({
+    style: Style.Sorbet,
+    flavors: [Flavor.Chocolate],
+  });
 
   // About 6% yolk solids, over the custard line
-  const custard = composition([
+  const custard = mix([
     ["Whole Milk", 500],
     ["Whipping Cream", 250],
     ["Egg Yolk", 120],
     ["Sucrose", 150],
   ]);
-  expect(detectBase(Style.IceCream, custard)).toBe(IceCreamBase.Custard);
-  expect(detectBase(Style.Gelato, custard)).toBe(GelatoBase.Yellow);
-  expect(detectFlavors(custard)).toEqual([]);
+  expect(detectProfile(Style.IceCream, custard)).toEqual({
+    style: Style.IceCream,
+    base: IceCreamBase.Custard,
+    flavors: [],
+  });
+  expect(detectProfile(Style.Gelato, custard)).toEqual({
+    style: Style.Gelato,
+    base: GelatoBase.Yellow,
+    flavors: [],
+  });
 });

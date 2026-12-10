@@ -45,6 +45,12 @@ impl From<RustComposition> for Composition {
     }
 }
 
+impl AsRef<RustComposition> for Composition {
+    fn as_ref(&self) -> &RustComposition {
+        &self.0
+    }
+}
+
 impl From<Composition> for RustComposition {
     fn from(comp: Composition) -> Self {
         comp.0

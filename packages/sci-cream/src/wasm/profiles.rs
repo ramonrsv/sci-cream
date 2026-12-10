@@ -1,5 +1,4 @@
-//! WASM/JS-facing [`compose_ranges`], [`detect_base`], and [`detect_flavors`], with views of their
-//! results.
+//! WASM/JS-facing [`compose_ranges`] and [`detect_profile`], with views of their results.
 
 use std::ops::RangeInclusive;
 
@@ -7,10 +6,9 @@ use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    composition::Composition as RustComposition,
-    profiles::{Base, ComposedRanges, Profile, Style, compose_ranges, detect_base, detect_flavors},
+    profiles::{ComposedRanges, Profile, Style, compose_ranges, detect_profile},
     properties::PropKey,
-    wasm::{Composition, error::JsResult, issue::IssueView, util::to_js},
+    wasm::{MixProperties, error::JsResult, issue::IssueView, util::to_js},
 };
 
 #[cfg(doc)]
@@ -85,30 +83,15 @@ pub fn compose_ranges_wasm(profile: JsValue) -> JsResult<JsValue> {
     to_js(&ComposedRangesView::from(&compose_ranges(&profile)?))
 }
 
-/// WASM compatible wrapper for [`detect_base`], returning the base's name as a string, such as
-/// `"Custard"`, or `null` for a style that takes no base
+/// WASM compatible wrapper for [`detect_profile`], reading `mix`'s composition in place and
+/// returning the [`Profile`] in its serde form, as [`compose_ranges_wasm`] takes it
 ///
 /// # Errors
 ///
-/// Returns an error if the base fails to serialize.
-#[wasm_bindgen(js_name = "detect_base")]
-pub fn detect_base_wasm(style: Style, composition: &Composition) -> JsResult<JsValue> {
-    match detect_base(style, &RustComposition::from(*composition)) {
-        Some(Base::IceCream(base)) => to_js(&base),
-        Some(Base::Gelato(base)) => to_js(&base),
-        None => Ok(JsValue::NULL),
-    }
-}
-
-/// WASM compatible wrapper for [`detect_flavors`], returning the flavors' names as strings, such
-/// as `["Chocolate", "Nut"]`
-///
-/// # Errors
-///
-/// Returns an error if the flavors fail to serialize.
-#[wasm_bindgen(js_name = "detect_flavors")]
-pub fn detect_flavors_wasm(composition: &Composition) -> JsResult<JsValue> {
-    to_js(&detect_flavors(&RustComposition::from(*composition)))
+/// Returns an error if the profile fails to serialize.
+#[wasm_bindgen(js_name = "detect_profile")]
+pub fn detect_profile_wasm(style: Style, mix: &MixProperties) -> JsResult<JsValue> {
+    to_js(&detect_profile(style, mix.composition.as_ref()))
 }
 
 #[cfg(test)]

@@ -1,6 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 
 import {
+  detectProfile,
   getPropKeys,
   getMixProperty,
   isBalanceableKey,
@@ -58,7 +59,10 @@ const KEY_UNAFFECTABLE = PropKey.Sucralose;
 const MAIN_RANGES = getComposedRanges(
   resolveProfile(
     DEFAULT_PROFILE_SETTING,
-    WASM_BRIDGE.calculate_recipe_composition(getLightRecipe(RecipeID.Main)),
+    detectProfile(
+      DEFAULT_PROFILE_SETTING.style,
+      WASM_BRIDGE.calculate_recipe_mix_properties(getLightRecipe(RecipeID.Main)),
+    ),
   ),
 ).ranges;
 
