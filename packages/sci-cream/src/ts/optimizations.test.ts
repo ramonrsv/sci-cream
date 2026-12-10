@@ -19,7 +19,21 @@ import {
   fpd_key_as_long_str,
   composition_value_as_quantity,
   composition_value_as_percentage,
+  TsFlavor,
+  TsFrozenYogurtTier,
+  TsGelatoBase,
+  TsIceCreamBase,
+  TsIceCreamTier,
+  TsStyle,
+  flavor_as_str,
+  frozen_yogurt_tier_as_str,
+  gelato_base_as_str,
+  ice_cream_base_as_str,
+  ice_cream_tier_as_str,
+  style_as_str,
 } from "../../wasm/index";
+
+import { Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style } from "./enums";
 
 import {
   getPropKeys,
@@ -44,6 +58,12 @@ import {
   propKeyAsShortStr,
   propKeyAsMedStr,
   propKeyAsLongStr,
+  styleAsStr,
+  iceCreamTierAsStr,
+  frozenYogurtTierAsStr,
+  iceCreamBaseAsStr,
+  gelatoBaseAsStr,
+  flavorAsStr,
   compositionValueAsQuantity,
   compositionValueAsPercentage,
 } from "./optimizations";
@@ -150,4 +170,49 @@ test("propKeyAsLongStr matches prop_key_as_long_str", () => {
   for (const propKey of getPropKeys()) {
     expect(propKeyAsLongStr(propKey)).toBe(prop_key_as_long_str(propKey));
   }
+});
+
+test("styleAsStr matches style_as_str", () => {
+  for (const style of Object.values(Style)) {
+    expect(styleAsStr(style)).toBe(style_as_str(TsStyle[style]));
+  }
+});
+
+test("iceCreamTierAsStr matches ice_cream_tier_as_str", () => {
+  for (const tier of Object.values(IceCreamTier)) {
+    expect(iceCreamTierAsStr(tier)).toBe(ice_cream_tier_as_str(TsIceCreamTier[tier]));
+  }
+});
+
+test("frozenYogurtTierAsStr matches frozen_yogurt_tier_as_str", () => {
+  for (const tier of Object.values(FrozenYogurtTier)) {
+    expect(frozenYogurtTierAsStr(tier)).toBe(frozen_yogurt_tier_as_str(TsFrozenYogurtTier[tier]));
+  }
+});
+
+test("iceCreamBaseAsStr matches ice_cream_base_as_str", () => {
+  for (const base of Object.values(IceCreamBase)) {
+    expect(iceCreamBaseAsStr(base)).toBe(ice_cream_base_as_str(TsIceCreamBase[base]));
+  }
+});
+
+test("gelatoBaseAsStr matches gelato_base_as_str", () => {
+  for (const base of Object.values(GelatoBase)) {
+    expect(gelatoBaseAsStr(base)).toBe(gelato_base_as_str(TsGelatoBase[base]));
+  }
+});
+
+test("flavorAsStr matches flavor_as_str", () => {
+  for (const flavor of Object.values(Flavor)) {
+    expect(flavorAsStr(flavor)).toBe(flavor_as_str(TsFlavor[flavor]));
+  }
+});
+
+test("the facet helpers give each value's label from the crate", () => {
+  expect(styleAsStr(Style.FrozenYogurt)).toBe("Frozen Yogurt");
+  expect(iceCreamTierAsStr(IceCreamTier.SuperPremium)).toBe("Super-Premium");
+  expect(frozenYogurtTierAsStr(FrozenYogurtTier.NonFat)).toBe("Non-Fat");
+  expect(iceCreamBaseAsStr(IceCreamBase.EggFree)).toBe("Egg-Free");
+  expect(gelatoBaseAsStr(GelatoBase.Yellow)).toBe("Yellow");
+  expect(flavorAsStr(Flavor.Chocolate)).toBe("Chocolate");
 });

@@ -4,8 +4,9 @@ use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::{CompKey, KeyScope, RatioKey},
-    display::KeyAsStrings,
+    display::{FacetAsStr, KeyAsStrings},
     fpd::FpdKey,
+    profiles::{Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style},
 };
 
 macro_rules! key_str_wrappers {
@@ -32,6 +33,28 @@ key_str_wrappers! {
     fpd_key_as_short_str   => (FpdKey,   as_short_str, "FpdKey"),
     fpd_key_as_med_str     => (FpdKey,   as_med_str,   "FpdKey"),
     fpd_key_as_long_str    => (FpdKey,   as_long_str,  "FpdKey"),
+}
+
+macro_rules! facet_str_wrappers {
+    ($($fn:ident => $facet:ident),+ $(,)?) => {
+        $(
+            #[doc = concat!("WASM compatible wrapper for [`FacetAsStr::as_str`] for [`", stringify!($facet), "`]")]
+            #[wasm_bindgen]
+            #[must_use]
+            pub fn $fn(value: $facet) -> String {
+                value.as_str().to_string()
+            }
+        )+
+    };
+}
+
+facet_str_wrappers! {
+    style_as_str              => Style,
+    ice_cream_tier_as_str     => IceCreamTier,
+    frozen_yogurt_tier_as_str => FrozenYogurtTier,
+    ice_cream_base_as_str     => IceCreamBase,
+    gelato_base_as_str        => GelatoBase,
+    flavor_as_str             => Flavor,
 }
 
 /// WASM compatible wrapper for [`RatioKey::scope`]
@@ -76,6 +99,28 @@ mod tests {
         fpd_key_as_short_str_matches_inner   => (fpd_key_as_short_str,   FpdKey::iter(),   as_short_str),
         fpd_key_as_med_str_matches_inner     => (fpd_key_as_med_str,     FpdKey::iter(),   as_med_str),
         fpd_key_as_long_str_matches_inner    => (fpd_key_as_long_str,    FpdKey::iter(),   as_long_str),
+    }
+
+    macro_rules! facet_str_wrapper_tests {
+        ($($test:ident => ($fn:ident, $facet:ident)),+ $(,)?) => {
+            $(
+                #[test]
+                fn $test() {
+                    for value in $facet::iter() {
+                        assert_eq!($fn(value), value.as_str());
+                    }
+                }
+            )+
+        };
+    }
+
+    facet_str_wrapper_tests! {
+        style_as_str_matches_inner              => (style_as_str,              Style),
+        ice_cream_tier_as_str_matches_inner     => (ice_cream_tier_as_str,     IceCreamTier),
+        frozen_yogurt_tier_as_str_matches_inner => (frozen_yogurt_tier_as_str, FrozenYogurtTier),
+        ice_cream_base_as_str_matches_inner     => (ice_cream_base_as_str,     IceCreamBase),
+        gelato_base_as_str_matches_inner        => (gelato_base_as_str,        GelatoBase),
+        flavor_as_str_matches_inner             => (flavor_as_str,             Flavor),
     }
 
     #[test]

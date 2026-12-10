@@ -13,7 +13,9 @@ use crate::{
     balancing::{BalanceKey, BalancingIssue, BalancingReport},
     composition::{CompKey, RatioKey},
     fpd::FpdKey,
-    profiles::{Base, Facet, ProfileIssue, Tier},
+    profiles::{
+        Base, Facet, Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, ProfileIssue, Style, Tier,
+    },
     properties::PropKey,
     validate::Severity,
 };
@@ -506,21 +508,95 @@ impl fmt::Display for BalancingReport {
     }
 }
 
-impl fmt::Display for Facet {
-    /// The facet value's name, as its variant spells it, such as `IceCream` or `NonFat`
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+/// Trait to convert facet values to display-friendly strings
+///
+/// A facet value has one label, unlike a key's three levels in [`KeyAsStrings`].
+pub trait FacetAsStr {
+    /// Returns the facet value's label, such as "Frozen Yogurt" or "Non-Fat".
+    fn as_str(&self) -> &'static str;
+}
+
+impl FacetAsStr for Style {
+    fn as_str(&self) -> &'static str {
         match self {
-            Self::Style(style) => write!(f, "{style:?}"),
-            Self::Tier(Tier::IceCream(tier)) => write!(f, "{tier:?}"),
-            Self::Tier(Tier::FrozenYogurt(tier)) => write!(f, "{tier:?}"),
-            Self::Base(Base::IceCream(base)) => write!(f, "{base:?}"),
-            Self::Base(Base::Gelato(base)) => write!(f, "{base:?}"),
-            Self::Flavor(flavor) => write!(f, "{flavor:?}"),
+            Self::IceCream => "Ice Cream",
+            Self::Gelato => "Gelato",
+            Self::FrozenYogurt => "Frozen Yogurt",
+            Self::Sherbet => "Sherbet",
+            Self::Sorbet => "Sorbet",
         }
     }
 }
 
-/// Joins facets as a comma-separated list (e.g. `IceCream, NonFat, Custard`)
+impl FacetAsStr for IceCreamTier {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::NonFat => "Non-Fat",
+            Self::LowFat => "Low-Fat",
+            Self::Light => "Light",
+            Self::ReducedFat => "Reduced-Fat",
+            Self::Economy => "Economy",
+            Self::Standard => "Standard",
+            Self::Premium => "Premium",
+            Self::SuperPremium => "Super-Premium",
+        }
+    }
+}
+
+impl FacetAsStr for FrozenYogurtTier {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::NonFat => "Non-Fat",
+            Self::Regular => "Regular",
+        }
+    }
+}
+
+impl FacetAsStr for IceCreamBase {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::EggFree => "Egg-Free",
+            Self::Normal => "Normal",
+            Self::Custard => "Custard",
+        }
+    }
+}
+
+impl FacetAsStr for GelatoBase {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::White => "White",
+            Self::Yellow => "Yellow",
+        }
+    }
+}
+
+impl FacetAsStr for Flavor {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Self::Chocolate => "Chocolate",
+            Self::Nut => "Nut",
+            Self::Alcohol => "Alcohol",
+        }
+    }
+}
+
+impl fmt::Display for Facet {
+    /// The facet value's label, such as `Ice Cream` or `Non-Fat`
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let label = match self {
+            Self::Style(style) => style.as_str(),
+            Self::Tier(Tier::IceCream(tier)) => tier.as_str(),
+            Self::Tier(Tier::FrozenYogurt(tier)) => tier.as_str(),
+            Self::Base(Base::IceCream(base)) => base.as_str(),
+            Self::Base(Base::Gelato(base)) => base.as_str(),
+            Self::Flavor(flavor) => flavor.as_str(),
+        };
+        f.write_str(label)
+    }
+}
+
+/// Joins facets as a comma-separated list (e.g. `Ice Cream, Non-Fat, Custard`)
 fn join_facets(facets: &[Facet]) -> String {
     facets.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ")
 }
@@ -603,7 +679,6 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::profiles::{Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style};
 
     #[test]
     fn comp_keys_as_short_str() {
@@ -910,17 +985,43 @@ mod tests {
     }
 
     #[test]
-    fn facet_display_names_the_value_alone() {
-        let names = [
-            (Facet::Style(Style::FrozenYogurt), "FrozenYogurt"),
-            (Facet::Tier(Tier::IceCream(IceCreamTier::SuperPremium)), "SuperPremium"),
-            (Facet::Tier(Tier::FrozenYogurt(FrozenYogurtTier::NonFat)), "NonFat"),
-            (Facet::Base(Base::IceCream(IceCreamBase::EggFree)), "EggFree"),
+    fn facet_values_as_str() {
+        fn labels<T: IntoEnumIterator + FacetAsStr>() -> Vec<&'static str> {
+            T::iter().map(|value| value.as_str()).collect()
+        }
+
+        assert_eq!(labels::<Style>(), ["Ice Cream", "Gelato", "Frozen Yogurt", "Sherbet", "Sorbet"]);
+        assert_eq!(
+            labels::<IceCreamTier>(),
+            [
+                "Non-Fat",
+                "Low-Fat",
+                "Light",
+                "Reduced-Fat",
+                "Economy",
+                "Standard",
+                "Premium",
+                "Super-Premium"
+            ]
+        );
+        assert_eq!(labels::<FrozenYogurtTier>(), ["Non-Fat", "Regular"]);
+        assert_eq!(labels::<IceCreamBase>(), ["Egg-Free", "Normal", "Custard"]);
+        assert_eq!(labels::<GelatoBase>(), ["White", "Yellow"]);
+        assert_eq!(labels::<Flavor>(), ["Chocolate", "Nut", "Alcohol"]);
+    }
+
+    #[test]
+    fn facet_display_gives_the_values_label() {
+        let labels = [
+            (Facet::Style(Style::FrozenYogurt), "Frozen Yogurt"),
+            (Facet::Tier(Tier::IceCream(IceCreamTier::SuperPremium)), "Super-Premium"),
+            (Facet::Tier(Tier::FrozenYogurt(FrozenYogurtTier::NonFat)), "Non-Fat"),
+            (Facet::Base(Base::IceCream(IceCreamBase::EggFree)), "Egg-Free"),
             (Facet::Base(Base::Gelato(GelatoBase::Yellow)), "Yellow"),
             (Facet::Flavor(Flavor::Chocolate), "Chocolate"),
         ];
-        for (facet, name) in names {
-            assert_eq!(facet.to_string(), name);
+        for (facet, label) in labels {
+            assert_eq!(facet.to_string(), label);
         }
     }
 
@@ -936,7 +1037,7 @@ mod tests {
         };
         assert_eq!(
             issue.to_string(),
-            "The rules of IceCream, Custard leave 'MSNF' no acceptable range: its minimum (2.5) is above its \
+            "The rules of Ice Cream, Custard leave 'MSNF' no acceptable range: its minimum (2.5) is above its \
              maximum (1)"
         );
     }
