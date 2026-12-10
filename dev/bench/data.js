@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942194039,
+  "lastUpdate": 1796942336434,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -798546,6 +798546,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1117.74,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.81,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a877add277ea55cd74d462e7ca91994f1cd60be9",
+          "message": "Derive TS name enums from wasm-bindgen exports\n\nThe enums that cross the WASM boundary by name, `Priority`,\n`Severity`, and the profile enums, are no longer written by hand in\nTS. Each is a `wasm_bindgen` export named `Ts<Name>`, and the new\n`enums.ts` derives from it a name object, as in `Style.IceCream`,\nwhose type is the union of its names. `makeStrEnumFromTsEnum` is now\ntyped precisely, to keep those literals.\n\n`enums.ts` reads the numeric enums from wasm-bindgen's glue, which\ndefines them without loading the WASM, so it is also an entry of its\nown, `@workspace/sci-cream/enums`, for code that can't load WASM. The\nmain entry re-exports it.\n\n`IssueView` carries the `Severity` itself, so its values become\n`Error`, `Warning`, and `Info` in place of the lowercase labels. The\n`*Name` aliases go, and code and tests use members, not literals. A\nwatcher card looks up its accent classes by severity rather than\nbuilding them from the value. CLAUDE.md documents the convention.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T14:14:05-05:00",
+          "tree_id": "baa6d82840087911af0e6f8c4c5728a1469ba3e7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a877add277ea55cd74d462e7ca91994f1cd60be9"
+        },
+        "date": 1796942260650,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 848.73,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1015.94,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 795.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 962.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 802.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 969.86,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 774.53,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 941.75,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 776.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 943.32,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1119.86,
             "unit": "KB"
           },
           {
