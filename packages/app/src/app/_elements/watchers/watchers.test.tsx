@@ -35,7 +35,8 @@ import { DeltaToggle } from "../selects/delta-toggle-select";
 const MSNF = compToPropKey(CompKey.MSNF);
 const TOTAL_SOLIDS = compToPropKey(CompKey.TotalSolids);
 const SERVING_TEMP = fpdToPropKey(FpdKey.ServingTemp);
-const TOTAL_FATS = compToPropKey(CompKey.TotalFats); // no defined range
+const TOTAL_FATS = compToPropKey(CompKey.TotalFats);
+const TOTAL_SUGARS = compToPropKey(CompKey.TotalSugars); // no defined range
 const MILK_FAT = compToPropKey(CompKey.MilkFat); // default key, active in the main test recipe
 const NUT_SNF = compToPropKey(CompKey.NutSNF); // default key, inactive (no nuts in the recipe)
 const EMULS_PER_FAT = ratioToPropKey(RatioKey.EmulsifiersPerFat); // default ratio key
@@ -92,7 +93,7 @@ describe("WatcherCard", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const { container } = render(
       <WatcherCard
-        propKey={TOTAL_FATS}
+        propKey={TOTAL_SUGARS}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -102,7 +103,7 @@ describe("WatcherCard", () => {
       />,
     );
     expect(
-      container.querySelector(`[data-testid="watcher-card-${String(TOTAL_FATS)}-meter"]`),
+      container.querySelector(`[data-testid="watcher-card-${String(TOTAL_SUGARS)}-meter"]`),
     ).toBeNull();
   });
 

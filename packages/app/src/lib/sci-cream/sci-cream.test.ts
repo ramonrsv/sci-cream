@@ -1,12 +1,22 @@
 import { describe, it, expect } from "vitest";
 
-import { CompKey, RatioKey, compToPropKey, ratioToPropKey } from "@workspace/sci-cream";
+import {
+  CompKey,
+  FpdKey,
+  RatioKey,
+  composeRanges,
+  compToPropKey,
+  fpdToPropKey,
+  ratioToPropKey,
+} from "@workspace/sci-cream";
 
 import {
   groupEnabledCompKeys,
   makeAutoHeuristicFunction,
+  DEFAULT_PROFILE,
   DEFAULT_SELECTED_PROPERTIES,
   UNCONDITIONAL_AUTO_PROPERTIES,
+  getAcceptablePropertyRange,
 } from "./sci-cream";
 
 import { makeMockRecipe } from "@/__tests__/unit/util";
@@ -135,5 +145,30 @@ describe("makeAutoHeuristicFunction", () => {
     for (const key of UNCONDITIONAL_AUTO_PROPERTIES) {
       expect(heuristic(key)).toBe(true);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// getAcceptablePropertyRange
+// ---------------------------------------------------------------------------
+
+describe("getAcceptablePropertyRange", () => {
+  it("composes DEFAULT_PROFILE without issues", () => {
+    expect(composeRanges(DEFAULT_PROFILE).issues).toEqual([]);
+  });
+
+  it("returns the acceptable range of a key DEFAULT_PROFILE grades", () => {
+    expect(getAcceptablePropertyRange(compToPropKey(CompKey.MSNF))).toEqual({ min: 5, max: 15 });
+    expect(getAcceptablePropertyRange(compToPropKey(CompKey.MilkFat))).toEqual({ min: 0, max: 20 });
+    expect(getAcceptablePropertyRange(fpdToPropKey(FpdKey.ServingTemp))).toEqual({
+      min: -18,
+      max: -10,
+    });
+  });
+
+  it("returns undefined for a key DEFAULT_PROFILE doesn't grade", () => {
+    expect(getAcceptablePropertyRange(compToPropKey(CompKey.Water))).toBeUndefined();
+    expect(getAcceptablePropertyRange(compToPropKey(CompKey.CocoaSNF))).toBeUndefined();
+    expect(getAcceptablePropertyRange(fpdToPropKey(FpdKey.FPD))).toBeUndefined();
   });
 });

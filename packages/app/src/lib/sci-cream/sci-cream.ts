@@ -14,6 +14,9 @@ import {
   type GroupOptions,
   propToCompKey,
   getRatioKeyParts,
+  composeRanges,
+  type Bounds,
+  type Profile,
 } from "@workspace/sci-cream";
 
 import { Recipe, RecipeSummary } from "@/lib/recipe/recipe";
@@ -104,4 +107,15 @@ export function makeAutoHeuristicFunction(
   return (propKey: PropKey) => {
     return DEFAULT_SELECTED_PROPERTIES.has(propKey) && isActive(propKey);
   };
+}
+
+/** The profile the app grades recipes against: ice cream, no tier, normal base, no flavors */
+export const DEFAULT_PROFILE: Profile = { style: "IceCream", base: "Normal", flavors: [] };
+
+/** {@link DEFAULT_PROFILE}'s composed ranges; stable, so composed once */
+const DEFAULT_RANGES = composeRanges(DEFAULT_PROFILE);
+
+/** `propKey`'s acceptable range under {@link DEFAULT_PROFILE}, or `undefined` if it grades none */
+export function getAcceptablePropertyRange(propKey: PropKey): Bounds | undefined {
+  return DEFAULT_RANGES.ranges.get(propKey)?.acceptable;
 }

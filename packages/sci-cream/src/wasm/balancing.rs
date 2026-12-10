@@ -5,12 +5,14 @@ use serde_wasm_bindgen::Serializer;
 use wasm_bindgen::prelude::*;
 
 use crate::balancing::{
-    BalanceKey, BalancingReport, Severity, get_all_balanceable_keys, get_all_native_balancing_keys,
-    get_typical_balancing_keys,
+    BalanceKey, BalancingReport, get_all_balanceable_keys, get_all_native_balancing_keys, get_typical_balancing_keys,
 };
 
 #[cfg(doc)]
-use crate::{balancing::BalancingIssue, properties::PropKey};
+use crate::{
+    balancing::{BalancingIssue, Severity},
+    properties::PropKey,
+};
 
 /// A single balancing issue, flattened for the WASM/JS boundary.
 ///
@@ -41,11 +43,7 @@ impl From<&BalancingReport> for BalancingReportView {
             .issues
             .iter()
             .map(|issue| BalancingIssueView {
-                severity: match issue.severity() {
-                    Severity::Error => "error",
-                    Severity::Warning => "warning",
-                    Severity::Info => "information",
-                },
+                severity: issue.severity().label(),
                 keys: issue.affected_keys(),
                 message: issue.to_string(),
             })

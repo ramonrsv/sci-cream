@@ -13,6 +13,7 @@ use crate::{
     balancing::{BalanceKey, BalancingIssue, BalancingReport, Severity},
     composition::{CompKey, RatioKey},
     fpd::FpdKey,
+    profiles::{Base, Facet, ProfileIssue, Tier},
     properties::PropKey,
 };
 
@@ -305,6 +306,17 @@ fn join_keys(keys: &[BalanceKey]) -> String {
         .join(" + ")
 }
 
+impl Severity {
+    /// This severity's label: `"error"`, `"warning"`, or `"information"`
+    pub(crate) const fn label(self) -> &'static str {
+        match self {
+            Self::Error => "error",
+            Self::Warning => "warning",
+            Self::Info => "information",
+        }
+    }
+}
+
 /// Formats a number with up to two decimal places, dropping trailing zeros and any trailing decimal
 /// point — e.g. `20.00 → "20"`, `0.40 → "0.4"`. An infinite value renders as `"∞"` / `"-∞"`.
 fn round2(value: f64) -> String {
@@ -487,14 +499,50 @@ impl fmt::Display for BalancingReport {
             if index > 0 {
                 writeln!(f)?;
             }
-            let label = match issue.severity() {
-                Severity::Error => "error",
-                Severity::Warning => "warning",
-                Severity::Info => "information",
-            };
-            write!(f, "[{label}] {issue}")?;
+            write!(f, "[{}] {issue}", issue.severity().label())?;
         }
         Ok(())
+    }
+}
+
+impl fmt::Display for Facet {
+    /// The facet value's name, as its variant spells it, such as `IceCream` or `NonFat`
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Style(style) => write!(f, "{style:?}"),
+            Self::Tier(Tier::IceCream(tier)) => write!(f, "{tier:?}"),
+            Self::Tier(Tier::FrozenYogurt(tier)) => write!(f, "{tier:?}"),
+            Self::Base(Base::IceCream(base)) => write!(f, "{base:?}"),
+            Self::Base(Base::Gelato(base)) => write!(f, "{base:?}"),
+            Self::Flavor(flavor) => write!(f, "{flavor:?}"),
+        }
+    }
+}
+
+/// Joins facets as a comma-separated list (e.g. `IceCream, NonFat, Custard`)
+fn join_facets(facets: &[Facet]) -> String {
+    facets.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ")
+}
+
+impl fmt::Display for ProfileIssue {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::EmptyRange { key, range, facets } => write!(
+                f,
+                "The rules of {facets} leave '{key}' no acceptable range: its minimum ({min}) is above \
+                 its maximum ({max})",
+                facets = join_facets(facets),
+                key = key.as_med_str(),
+                min = round2(*range.start()),
+                max = round2(*range.end()),
+            ),
+            Self::EmptyIdeal { key, facets } => write!(
+                f,
+                "The rules of {facets} push the ideal band of '{key}' outside its acceptable range",
+                facets = join_facets(facets),
+                key = key.as_med_str(),
+            ),
+        }
     }
 }
 
@@ -554,6 +602,7 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
+    use crate::profiles::{Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style};
 
     #[test]
     fn comp_keys_as_short_str() {
@@ -857,6 +906,50 @@ mod tests {
             }],
         };
         assert_true!(report.to_string().contains("[information]"));
+    }
+
+    #[test]
+    fn facet_display_names_the_value_alone() {
+        let names = [
+            (Facet::Style(Style::FrozenYogurt), "FrozenYogurt"),
+            (Facet::Tier(Tier::IceCream(IceCreamTier::SuperPremium)), "SuperPremium"),
+            (Facet::Tier(Tier::FrozenYogurt(FrozenYogurtTier::NonFat)), "NonFat"),
+            (Facet::Base(Base::IceCream(IceCreamBase::EggFree)), "EggFree"),
+            (Facet::Base(Base::Gelato(GelatoBase::Yellow)), "Yellow"),
+            (Facet::Flavor(Flavor::Chocolate), "Chocolate"),
+        ];
+        for (facet, name) in names {
+            assert_eq!(facet.to_string(), name);
+        }
+    }
+
+    #[test]
+    fn profile_issue_display_message_empty_range() {
+        let issue = ProfileIssue::EmptyRange {
+            key: CompKey::MSNF.into(),
+            range: 2.5..=1.0,
+            facets: vec![
+                Facet::Style(Style::IceCream),
+                Facet::Base(Base::IceCream(IceCreamBase::Custard)),
+            ],
+        };
+        assert_eq!(
+            issue.to_string(),
+            "The rules of IceCream, Custard leave 'MSNF' no acceptable range: its minimum (2.5) is above its \
+             maximum (1)"
+        );
+    }
+
+    #[test]
+    fn profile_issue_display_message_empty_ideal() {
+        let issue = ProfileIssue::EmptyIdeal {
+            key: CompKey::POD.into(),
+            facets: vec![Facet::Style(Style::Sorbet), Facet::Flavor(Flavor::Alcohol)],
+        };
+        assert_eq!(
+            issue.to_string(),
+            "The rules of Sorbet, Alcohol push the ideal band of 'POD' outside its acceptable range"
+        );
     }
 
     #[test]

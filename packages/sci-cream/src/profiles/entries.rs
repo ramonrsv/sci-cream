@@ -728,19 +728,8 @@ mod tests {
         }
     }
 
-    fn facet_label(facet: Facet) -> String {
-        match facet {
-            Facet::Style(style) => format!("{style:?}"),
-            Facet::Tier(Tier::IceCream(tier)) => format!("{tier:?}"),
-            Facet::Tier(Tier::FrozenYogurt(tier)) => format!("{tier:?}"),
-            Facet::Base(Base::IceCream(base)) => format!("{base:?}"),
-            Facet::Base(Base::Gelato(base)) => format!("{base:?}"),
-            Facet::Flavor(flavor) => format!("{flavor:?}"),
-        }
-    }
-
     fn facets_label(facets: &[Facet]) -> String {
-        facets.iter().copied().map(facet_label).collect::<Vec<_>>().join(", ")
+        facets.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ")
     }
 
     /// An issue's severity, kind, and key

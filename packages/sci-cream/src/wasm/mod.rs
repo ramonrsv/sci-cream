@@ -31,6 +31,7 @@ pub mod error;
 pub mod hierarchy;
 pub mod ingredient;
 pub mod log;
+pub mod profiles;
 pub mod properties;
 pub mod recipe;
 
@@ -48,5 +49,6 @@ pub use error::*;
 pub use hierarchy::*;
 pub use ingredient::*;
 pub use log::*;
+pub use profiles::*;
 pub use properties::*;
 pub use recipe::*;

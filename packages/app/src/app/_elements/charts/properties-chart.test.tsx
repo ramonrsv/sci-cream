@@ -26,7 +26,10 @@ import {
   roundToCompositionValueFormat,
 } from "@/lib/comp-value-format";
 import { getSelectedOptionLabel } from "@/__tests__/unit/select";
-import { UNCONDITIONAL_AUTO_PROPERTIES } from "@/lib/sci-cream/sci-cream";
+import {
+  UNCONDITIONAL_AUTO_PROPERTIES,
+  getAcceptablePropertyRange,
+} from "@/lib/sci-cream/sci-cream";
 
 import {
   CompKey,
@@ -39,7 +42,6 @@ import {
   fpdToPropKey,
   getMixProperty,
   getMixScopePropKeys,
-  getAcceptablePropertyRange,
   isPropKeyQuantity,
   prop_key_as_short_str,
 } from "@workspace/sci-cream";

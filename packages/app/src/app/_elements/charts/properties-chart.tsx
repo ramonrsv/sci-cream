@@ -65,7 +65,11 @@ import {
   BAR_GRADIENT_TOP_ALPHA,
 } from "@/lib/styles/colors";
 
-import { DEFAULT_SELECTED_PROPERTIES, makeAutoHeuristicFunction } from "@/lib/sci-cream/sci-cream";
+import {
+  DEFAULT_SELECTED_PROPERTIES,
+  getAcceptablePropertyRange,
+  makeAutoHeuristicFunction,
+} from "@/lib/sci-cream/sci-cream";
 import {
   MeterRange,
   resolveMeterDomain,
@@ -77,7 +81,6 @@ import {
   PropKey,
   getMixProperty,
   getMixScopePropKeys,
-  getAcceptablePropertyRange,
   isPropKeyQuantity,
   groupEnabledKeys,
   MixProperties,

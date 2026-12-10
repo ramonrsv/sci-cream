@@ -4,7 +4,6 @@ import {
   CompKey,
   compToPropKey,
   getPropKeys,
-  getAcceptablePropertyRange,
   getMixProperty,
   isBalanceableKey,
   PropKey,
@@ -13,6 +12,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
+import { getAcceptablePropertyRange } from "@/lib/sci-cream/sci-cream";
 import {
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
@@ -48,7 +48,7 @@ async function locateWatchersViewAndExpectVisible(page: Page) {
  */
 const KEY_IN_AUTO_FILTER = compToPropKey(CompKey.TotalSolids);
 const KEY_WITH_RANGE = compToPropKey(CompKey.MSNF);
-const KEY_WITHOUT_RANGE = compToPropKey(CompKey.MilkFat);
+const KEY_WITHOUT_RANGE = compToPropKey(CompKey.TotalSugars);
 const KEY_MIXED_REF_VALS = compToPropKey(CompKey.ABV);
 const KEY_UNAFFECTABLE = compToPropKey(CompKey.Sucralose);
 
