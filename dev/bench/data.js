@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796939824780,
+  "lastUpdate": 1796940075249,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -737173,6 +737173,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.12%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b5d4c5fe86ffaa66a2d6c0e1d6579ff5ec7aaec5",
+          "message": "Move Severity from balancing to validate\n\n`Severity` grades profiles' issues as well as balancing's, so it\nmoves to `crate::validate`, with docs no longer tied to balancing.\n`sci_cream::balancing::Severity` is now\n`sci_cream::validate::Severity`, with no re-export.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:39:13-05:00",
+          "tree_id": "47752c7b964f6d1aba8dcc7fca0f13f4491cc532",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b5d4c5fe86ffaa66a2d6c0e1d6579ff5ec7aaec5"
+        },
+        "date": 1796939958229,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48064,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 420443,
+            "range": "±2.28%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 34819,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 334737,
+            "range": "±1.30%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
           }
         ]
       }
