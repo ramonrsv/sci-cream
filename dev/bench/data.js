@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796943113703,
+  "lastUpdate": 1796943245186,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -688555,6 +688555,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 685.38,
             "range": "24.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a877add277ea55cd74d462e7ca91994f1cd60be9",
+          "message": "Derive TS name enums from wasm-bindgen exports\n\nThe enums that cross the WASM boundary by name, `Priority`,\n`Severity`, and the profile enums, are no longer written by hand in\nTS. Each is a `wasm_bindgen` export named `Ts<Name>`, and the new\n`enums.ts` derives from it a name object, as in `Style.IceCream`,\nwhose type is the union of its names. `makeStrEnumFromTsEnum` is now\ntyped precisely, to keep those literals.\n\n`enums.ts` reads the numeric enums from wasm-bindgen's glue, which\ndefines them without loading the WASM, so it is also an entry of its\nown, `@workspace/sci-cream/enums`, for code that can't load WASM. The\nmain entry re-exports it.\n\n`IssueView` carries the `Severity` itself, so its values become\n`Error`, `Warning`, and `Info` in place of the lowercase labels. The\n`*Name` aliases go, and code and tests use members, not literals. A\nwatcher card looks up its accent classes by severity rather than\nbuilding them from the value. CLAUDE.md documents the convention.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T14:14:05-05:00",
+          "tree_id": "baa6d82840087911af0e6f8c4c5728a1469ba3e7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a877add277ea55cd74d462e7ca91994f1cd60be9"
+        },
+        "date": 1796943165001,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 64.12,
+            "range": "28.37",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 744.5,
+            "range": "31.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46.5,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.63,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 30.13,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 108.88,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 57.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 37.43,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.42,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 502,
+            "range": "22.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 546.5,
+            "range": "31.96",
             "unit": "ms"
           }
         ]
