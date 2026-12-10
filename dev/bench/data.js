@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796944765875,
+  "lastUpdate": 1796944770825,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -854944,6 +854944,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a877add277ea55cd74d462e7ca91994f1cd60be9"
         },
         "date": 1796942340791,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b8958c8ba777344ca5e8f726b1c2c6d1204764dc",
+          "message": "Derive Category's names and drop schema-category\n\nThe Rust `Category` exports as `TsCategory`, and `enums.ts` derives\nthe `Category` name object from it, as it does the other enums that\ncross by name. The Drizzle schema builds `categoryEnum` from it,\nthrough `@workspace/sci-cream/enums`, which drizzle-kit loads without\nWASM, so the hand-written `schema-category.js`, its package export,\nand its parity test go. `db:generate` reports no schema change.\n\nTests that build an `Ingredient` from the numeric enum name it\n`TsCategory`, and the seed script and its test cast a spec's\ncategory `as Category`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:01:25-05:00",
+          "tree_id": "70cc1315c78eef7bb7930976e74363158fc7ce9e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b8958c8ba777344ca5e8f726b1c2c6d1204764dc"
+        },
+        "date": 1796944769864,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
