@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796945981914,
+  "lastUpdate": 1796945986018,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -855956,6 +855956,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b8958c8ba777344ca5e8f726b1c2c6d1204764dc"
         },
         "date": 1796944769864,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "08bf6f6ee982f1f8bf2394430c8221fdf3bda879",
+          "message": "Name property keys as PropKey members\n\n`PropKey` becomes a name object in `enums.ts`, joining the names of\n`CompKey`, `RatioKey`, and `FpdKey`, so a key is `PropKey.MilkFat`\nwhere it was `compToPropKey(CompKey.MilkFat)`, across the app, the\ncrate's tests, the benches, and the README. `PropKeyObj` goes, and\n`getPropKeys` returns `PropKey`'s values, already in order. The\nconverters stay for keys held as numbers.\n\nThe old type, the keys of `PropKeyObj`, also took numbers; the bench\nand two of `prop-key.test.ts`'s casts now say what they pass.\n`PropKeyObj`'s tests port to `PropKey`, and `hierarchy.test.ts`\nnames its keys as members.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:22:21-05:00",
+          "tree_id": "c1eb7989806d2ab540b77a05a1f89981ed1340b8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/08bf6f6ee982f1f8bf2394430c8221fdf3bda879"
+        },
+        "date": 1796945985375,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
