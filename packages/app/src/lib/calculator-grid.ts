@@ -19,7 +19,8 @@ export type GridPanelId =
   | "props-chart"
   | "properties"
   | "fpd-graph"
-  | "composition";
+  | "composition"
+  | "overview";
 
 /** Default layout of the calculator's panels at each breakpoint */
 export const DEFAULT_GRID_LAYOUTS: ResponsiveLayouts = makeDefaultLayouts();
@@ -42,6 +43,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     "properties":  { i: "properties",  h, resizeHandles: horizVert, minW: 4 },
     "fpd-graph":   { i: "fpd-graph",   h, resizeHandles: horizVert },
     "composition": { i: "composition", h, resizeHandles: horizVert, minW: 5 },
+    "overview":    { i: "overview",    h, resizeHandles: horizVert, minW: 4 },
   } satisfies Record<GridPanelId, Partial<LayoutItem>>;
 
   /** Merge override properties into a base layout item, producing a fully-typed `LayoutItem` */
@@ -57,6 +59,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("properties",  { x:  0, y:     h, w:   7 }),
     update("fpd-graph",   { x:  7, y:     h, w:  10 }),
     update("composition", { x: 17, y:     h, w:  15 }),
+    update("overview",    { x:  0, y: h * 2, w:   7 }),
   ];
 
   // prettier-ignore
@@ -67,6 +70,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("properties",  { x:  0, y:     h, w:   7 }),
     update("fpd-graph",   { x:  7, y:    14, w:   9, h: 8 }),
     update("composition", { x: 16, y:    14, w:   8 }),
+    update("overview",    { x:  0, y: h * 2, w:   7 }),
   ];
 
   // prettier-ignore
@@ -77,6 +81,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("properties",  { x:  0, y:     h, w:   6 }),
     update("fpd-graph",   { x:  6, y:    14, w:  10, h: 8 }),
     update("composition", { x:  0, y: h * 2, w:  FW }),
+    update("overview",    { x:  0, y: h * 3, w:   6 }),
   ];
 
   // prettier-ignore
@@ -87,6 +92,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("props-chart", { x:  4, y:     h, w:  8 }),
     update("fpd-graph",   { x:  0, y: h * 2, w:  6 }),
     update("composition", { x:  6, y: h * 2, w:  6 }),
+    update("overview",    { x:  0, y: h * 3, w:  4 }),
   ];
 
   // prettier-ignore
@@ -97,6 +103,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("properties",  { x:  0, y: h * 3, w:  FW }),
     update("fpd-graph",   { x:  0, y: h * 4, w:  FW, h: h - 1 }),
     update("composition", { x:  0, y: h * 5 - 1, w: FW }),
+    update("overview",    { x:  0, y: h * 6 - 1, w: FW }),
   ];
 
   /** A layout with each `FW` width resolved to the breakpoint's column count */

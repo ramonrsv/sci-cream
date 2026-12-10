@@ -1649,8 +1649,8 @@ describe("WatchersView validation", () => {
     );
 
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
-    expect(screen.getByTestId("watcher-issues")).toBeInTheDocument();
-    expect(screen.getByTestId("watcher-issues-toggle")).toHaveAccessibleName(/1 error/);
+    expect(screen.getByTestId("issues-chip")).toBeInTheDocument();
+    expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 error/);
     const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Error);
   });
@@ -1675,7 +1675,7 @@ describe("WatchersView validation", () => {
     );
 
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
-    expect(screen.getByTestId("watcher-issues-toggle")).toHaveAccessibleName(/1 warning/);
+    expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 warning/);
     const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Warning);
   });
@@ -1693,7 +1693,7 @@ describe("WatchersView validation", () => {
       />,
     );
 
-    expect(screen.queryByTestId("watcher-issues")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("issues-chip")).not.toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
   });

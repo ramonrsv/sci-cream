@@ -15,9 +15,12 @@ import {
 
 import {
   DEFAULT_PROFILE_SETTING,
+  detectProfile,
   getComposedRanges,
   isValidProfileSetting,
+  makeProfileSetting,
   resolveProfile,
+  toggleFlavor,
   type ProfileSetting,
 } from "./profile";
 
@@ -113,6 +116,82 @@ describe("resolveProfile", () => {
       style: Style.Sorbet,
       flavors: [Flavor.Chocolate],
     });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// detectProfile
+// ---------------------------------------------------------------------------
+
+describe("detectProfile", () => {
+  it("reads the base the style takes, and the flavors", () => {
+    expect(detectProfile(Style.IceCream, CUSTARD)).toEqual({
+      style: Style.IceCream,
+      base: IceCreamBase.Custard,
+      flavors: [],
+    });
+    expect(detectProfile(Style.Gelato, CUSTARD)).toEqual({
+      style: Style.Gelato,
+      base: GelatoBase.Yellow,
+      flavors: [],
+    });
+    expect(detectProfile(Style.IceCream, CHOCOLATE)).toEqual({
+      style: Style.IceCream,
+      base: IceCreamBase.Normal,
+      flavors: [Flavor.Chocolate],
+    });
+  });
+
+  it("reads no base for a style that takes none", () => {
+    expect(detectProfile(Style.Sorbet, CHOCOLATE)).toEqual({
+      style: Style.Sorbet,
+      flavors: [Flavor.Chocolate],
+    });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// makeProfileSetting
+// ---------------------------------------------------------------------------
+
+describe("makeProfileSetting", () => {
+  it("reads the base from the mix for a style that takes one, with no tier", () => {
+    expect(makeProfileSetting(Style.IceCream, "auto")).toEqual(DEFAULT_PROFILE_SETTING);
+    expect(makeProfileSetting(Style.Gelato, [Flavor.Nut])).toEqual({
+      style: Style.Gelato,
+      base: "auto",
+      flavors: [Flavor.Nut],
+    });
+  });
+
+  it("gives no base to a style that takes none, keeping the flavors", () => {
+    expect(makeProfileSetting(Style.FrozenYogurt, [Flavor.Chocolate])).toEqual({
+      style: Style.FrozenYogurt,
+      flavors: [Flavor.Chocolate],
+    });
+    expect(makeProfileSetting(Style.Sorbet, "auto")).toEqual({
+      style: Style.Sorbet,
+      flavors: "auto",
+    });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// toggleFlavor
+// ---------------------------------------------------------------------------
+
+describe("toggleFlavor", () => {
+  it("adds a flavor not there, in Flavor's order", () => {
+    expect(toggleFlavor([Flavor.Alcohol], Flavor.Chocolate)).toEqual([
+      Flavor.Chocolate,
+      Flavor.Alcohol,
+    ]);
+    expect(toggleFlavor([], Flavor.Nut)).toEqual([Flavor.Nut]);
+  });
+
+  it("removes a flavor there", () => {
+    expect(toggleFlavor([Flavor.Chocolate, Flavor.Nut], Flavor.Chocolate)).toEqual([Flavor.Nut]);
+    expect(toggleFlavor([Flavor.Nut], Flavor.Nut)).toEqual([]);
   });
 });
 

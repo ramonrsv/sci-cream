@@ -55,6 +55,32 @@ export function resolveProfile(setting: ProfileSetting, composition: Composition
   }
 }
 
+/** What `composition` reads as for `style`: its base, where the style takes one, and its flavors */
+export function detectProfile(style: Style, composition: Composition): Profile {
+  return resolveProfile(makeProfileSetting(style, "auto"), composition);
+}
+
+/** `style` with `flavors`, any tier, and its base read from the mix where it takes one */
+export function makeProfileSetting(style: Style, flavors: Flavor[] | "auto"): ProfileSetting {
+  switch (style) {
+    case Style.IceCream:
+      return { style, base: "auto", flavors };
+    case Style.Gelato:
+      return { style, base: "auto", flavors };
+    case Style.FrozenYogurt:
+    case Style.Sherbet:
+    case Style.Sorbet:
+      return { style, flavors };
+  }
+}
+
+/** `flavors` with `flavor` added, or removed if there, in `Flavor`'s order */
+export function toggleFlavor(flavors: readonly Flavor[], flavor: Flavor): Flavor[] {
+  const toggled = new Set(flavors);
+  if (!toggled.delete(flavor)) toggled.add(flavor);
+  return Object.values(Flavor).filter((member) => toggled.has(member));
+}
+
 /** Whether `values` holds `value`, as the name of one of an enum's members */
 function isMember(values: Record<string, string>, value: unknown): boolean {
   return typeof value === "string" && Object.values(values).includes(value);

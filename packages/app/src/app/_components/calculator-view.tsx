@@ -11,6 +11,7 @@ import {
 import type { LightRecipe } from "@workspace/sci-cream";
 
 import { CompositionBreakdownPanel } from "@/app/_components/composition-breakdown-panel";
+import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-panel";
 import { PropertiesPanel } from "@/app/_components/properties-panel";
 import { PropertiesChartPanel } from "@/app/_components/properties-chart-panel";
 import { FpdGraphPanel } from "@/app/_components/fpd-graph-panel";
@@ -37,6 +38,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import {
   DEFAULT_PROFILE_SETTING,
+  detectProfile,
   getComposedRanges,
   isValidProfileSetting,
   resolveProfile,
@@ -77,18 +79,20 @@ export function CalculatorView() {
   const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.watcherTargets, {});
 
   // The profile the main recipe is graded against: persisted, its "auto"s read from the recipe.
-  const [profileSetting] = usePersistedState<ProfileSetting>(
+  const profileSettingState = usePersistedState<ProfileSetting>(
     STORAGE_KEYS.calculatorProfile,
     DEFAULT_PROFILE_SETTING,
     { isValid: isValidProfileSetting },
   );
+  const profileSetting = profileSettingState[STATE_VAL];
 
   const mainMixProperties = recipes[0].mixProperties;
-  const { ranges } = useMemo(() => {
+  const { ranges, issues, detected } = useMemo(() => {
     // The getter copies the composition into a new WASM object, freed once read.
     const composition = mainMixProperties.composition;
     try {
-      return getComposedRanges(resolveProfile(profileSetting, composition));
+      const detected = detectProfile(profileSetting.style, composition);
+      return { ...getComposedRanges(resolveProfile(profileSetting, composition)), detected };
     } finally {
       composition.free();
     }
@@ -117,6 +121,7 @@ export function CalculatorView() {
   };
 
   const propertiesChartPanelProps = { recipes, ranges, targets: targetsState[STATE_VAL] };
+  const profileProps = { settingState: profileSettingState, detected };
 
   const [layouts, setLayouts] = useState<ResponsiveLayouts>(DEFAULT_GRID_LAYOUTS);
   const hydratedRef = useRef(false);
@@ -158,6 +163,7 @@ export function CalculatorView() {
     "props-chart": <PropertiesChartPanel {...propertiesChartPanelProps} />,
     "fpd-graph":   <FpdGraphPanel recipes={recipes} />,
     "watchers":    <WatchersPanel {...watchersPanelProps} />,
+    "overview":    <PropertiesOverviewPanel profile={profileProps} issues={issues} />,
   };
 
   return (

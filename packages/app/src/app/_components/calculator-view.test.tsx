@@ -90,6 +90,11 @@ describe("CalculatorView", () => {
     expect(container.querySelectorAll("#recipe-editor-panel").length).toBe(1);
   });
 
+  it("should render one PropertiesOverviewPanel component", () => {
+    const { container } = render(<CalculatorView />);
+    expect(container.querySelectorAll("#properties-overview-panel").length).toBe(1);
+  });
+
   it("should render one PropertiesPanel component", () => {
     const { container } = render(<CalculatorView />);
     expect(container.querySelectorAll("#properties-panel").length).toBe(1);

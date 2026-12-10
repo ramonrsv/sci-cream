@@ -245,8 +245,8 @@ test.describe("Visual Regression: WatchersView balancing issues", () => {
     const view = await locateWatchersViewAndExpectVisible(page);
     await expect(view).toHaveScreenshot("watchers-view-warnings-and-error-highlights.png");
 
-    await view.getByTestId("watcher-issues-toggle").click();
-    const popup = page.locator(`[data-testid="watcher-issues-popup"]`);
+    await view.getByTestId("issues-chip-toggle").click();
+    const popup = page.locator(`[data-testid="issues-chip-popup"]`);
     await expect(popup).toBeVisible();
     await expect(popup).toHaveScreenshot("watcher-issues-popup.png");
   });

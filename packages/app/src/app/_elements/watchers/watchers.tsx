@@ -83,7 +83,7 @@ import {
   type PropRange,
 } from "@workspace/sci-cream";
 
-import { WatcherIssues, KeyIssue } from "@/app/_elements/watchers/watcher-issues";
+import { IssuesChip } from "@/app/_elements/issues-chip";
 import {
   DeltaToggle,
   DeltaToggleSelect,
@@ -264,6 +264,15 @@ function getDisplayValue(propKey: PropKey, recipe: RecipeSummary): number | unde
     QtyToggle.Percentage,
     isPropKeyQuantity(propKey),
   );
+}
+
+/**
+ * Per-key issue summary attached to a `WatcherCard`: its severity and the message(s) to show.
+ * When multiple issues are present for a key, error severity takes precedence over warning.
+ */
+export interface KeyIssue {
+  severity: Severity;
+  titles: string[];
 }
 
 /**
@@ -654,7 +663,7 @@ export function WatchersGrid({
  * non-empty reference. These need a `wasmBridge`, so bare renders stay read-only.
  *
  * When a `wasmBridge` is present, targets are validated live via `validate_recipe_targets`: a
- * {@link WatcherIssues} chip in the toolbar summarizes any errors and warnings (its popover lists
+ * {@link IssuesChip} in the toolbar summarizes any errors and warnings (its popover lists
  * the messages), the affected cards are marked, and the Balance button is disabled while any error
  * stands (warnings are advisory).
  */
@@ -1042,7 +1051,7 @@ export function WatchersView({
           <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1 pr-1.5">
             {/* Issues cluster */}
             {(issues.length > 0 || balanceError !== undefined) && (
-              <WatcherIssues issues={issues} extraError={balanceError} />
+              <IssuesChip label="Balancing issues" issues={issues} extraError={balanceError} />
             )}
             {/* Fill-targets cluster: fill targets from ref (A/B), from current (M), or clear */}
             <div className="flex items-center">

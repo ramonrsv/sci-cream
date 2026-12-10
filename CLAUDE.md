@@ -446,8 +446,8 @@ the category word by default; keep it only when it earns its place:
 2. **Inseparable from the kind** — the token names a control/wrapper whose kind is essential and a
    bare noun would underdescribe it: `selects/*-select`, `_providers/*-provider`, the `use-` hook
    prefix. (Contrast `tables/` / `charts/`, which display data named for its subject.)
-3. **Too generic alone** — dropping leaves a bare common word: `watchers/watcher-issues.tsx`, not
-   `issues.tsx`.
+3. **Too generic alone** — dropping leaves a bare common word: a watcher's issues in `watchers/`
+   would be `watcher-issues.tsx`, not `issues.tsx`.
 
 Cross-directory bare-name repeats are fine (the path disambiguates), so avoiding them is not a reason
 to keep the word. Each file drops only its own directory's word: the batch-builder reducers are
@@ -455,9 +455,9 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 (tables/ drops "table").
 
 - **`app/_components/calculator-view.tsx`** — the calculator, which `calculator/page.tsx` renders
-  at `/calculator`. A responsive drag-and-drop grid (`react-grid-layout`) of five `*Panel`
-  composites: `RecipeEditorPanel`, `PropertiesPanel`, `CompositionBreakdownPanel`,
-  `PropertiesChartPanel`, `FpdGraphPanel`.
+  at `/calculator`. A responsive drag-and-drop grid (`react-grid-layout`) of seven `*Panel`
+  composites: `RecipeEditorPanel`, `WatchersPanel`, `PropertiesPanel`, `CompositionBreakdownPanel`,
+  `PropertiesChartPanel`, `FpdGraphPanel`, `PropertiesOverviewPanel`.
 - **`app/_components/`** — major/composite components a page renders. The calculator's `*Panel`
   composites each add grid-layout chrome (drag handle, `grid-component` wrapper, slot filter)
   around a reusable view from `_elements/`; the `*-search` composites, `detail-panel`,

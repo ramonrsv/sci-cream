@@ -54,6 +54,12 @@ test.describe("Visual Regression: Panels, Empty State", () => {
     await expect(panel).toHaveScreenshot("properties-panel-empty.png");
   });
 
+  test("empty overview panel", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+    const panel = await locatePanelAndExpectVisible(page, "#properties-overview-panel");
+    await expect(panel).toHaveScreenshot("properties-overview-panel-empty.png");
+  });
+
   test("empty composition panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
