@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796945986018,
+  "lastUpdate": 1796946051748,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -740789,6 +740789,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.17%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "08bf6f6ee982f1f8bf2394430c8221fdf3bda879",
+          "message": "Name property keys as PropKey members\n\n`PropKey` becomes a name object in `enums.ts`, joining the names of\n`CompKey`, `RatioKey`, and `FpdKey`, so a key is `PropKey.MilkFat`\nwhere it was `compToPropKey(CompKey.MilkFat)`, across the app, the\ncrate's tests, the benches, and the README. `PropKeyObj` goes, and\n`getPropKeys` returns `PropKey`'s values, already in order. The\nconverters stay for keys held as numbers.\n\nThe old type, the keys of `PropKeyObj`, also took numbers; the bench\nand two of `prop-key.test.ts`'s casts now say what they pass.\n`PropKeyObj`'s tests port to `PropKey`, and `hierarchy.test.ts`\nnames its keys as members.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:22:21-05:00",
+          "tree_id": "c1eb7989806d2ab540b77a05a1f89981ed1340b8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/08bf6f6ee982f1f8bf2394430c8221fdf3bda879"
+        },
+        "date": 1796945937628,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 38659,
+            "range": "±18.02%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 428487,
+            "range": "±1.28%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32254,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 831255,
+            "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
