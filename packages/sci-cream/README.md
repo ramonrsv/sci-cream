@@ -492,8 +492,7 @@ import {
   LightRecipe,
   CompKey,
   FpdKey,
-  compToPropKey,
-  fpdToPropKey,
+  PropKey,
   getMixProperty,
 } from "@workspace/sci-cream";
 
@@ -536,8 +535,8 @@ expect(fpd.get(FpdKey.ServingTemp)).toBeCloseTo(-13.598);
 expect(fpd.get(FpdKey.HardnessAt14C)).toBeCloseTo(75.81);
 
 // Via prop keys:
-expect(getMixProperty(mix_properties, compToPropKey(CompKey.Energy))).toBeCloseTo(231.914);
-expect(getMixProperty(mix_properties, fpdToPropKey(FpdKey.FPD))).toBeCloseTo(-3.603);
+expect(getMixProperty(mix_properties, PropKey.Energy)).toBeCloseTo(231.914);
+expect(getMixProperty(mix_properties, PropKey.FPD)).toBeCloseTo(-3.603);
 ```
 
 <br>

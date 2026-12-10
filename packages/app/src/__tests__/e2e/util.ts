@@ -3,8 +3,6 @@ import { expect, type Page, type Locator } from "@playwright/test";
 import {
   CompKey,
   comp_key_as_med_str,
-  FpdKey,
-  fpdToPropKey,
   PropKey,
   prop_key_as_med_str,
   getMixProperty,
@@ -316,7 +314,7 @@ export async function getRecipeUpdateCheckElements(
     ? renderedRecipeColumnIdx(recipeId, populatedRecipeIds)
     : recipeIdToIdx(recipeId);
 
-  const servingTempPropKey = fpdToPropKey(FpdKey.ServingTemp);
+  const servingTempPropKey = PropKey.ServingTemp;
 
   const ingNameInput = getIngredientNameInputAtIdx(page, ingIdx);
   const ingQtyInput = getIngredientQtyInputAtIdx(page, ingIdx);
@@ -361,7 +359,7 @@ export function getExpectedRecipeUpdateValues(
   const ingQty = lightRecipe[ingIdx][1] as number;
 
   const mixProps = WASM_BRIDGE.calculate_recipe_mix_properties(lightRecipe);
-  const servingTempVal = getMixProperty(mixProps, fpdToPropKey(FpdKey.ServingTemp));
+  const servingTempVal = getMixProperty(mixProps, PropKey.ServingTemp);
 
   const ingComp = WASM_BRIDGE.get_ingredient_by_name(ingName).composition;
   const ingCompPacVal = ingComp.get(CompKey.TotalPAC);

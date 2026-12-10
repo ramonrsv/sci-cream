@@ -34,12 +34,8 @@ import {
 import {
   CompKey,
   RatioKey,
-  FpdKey,
   PropKey,
   MixProperties,
-  compToPropKey,
-  ratioToPropKey,
-  fpdToPropKey,
   getMixProperty,
   getMixScopePropKeys,
   isPropKeyQuantity,
@@ -306,7 +302,7 @@ describe("PropertiesBarChart", () => {
     });
 
     it("should normalize the main bar heights onto each property's own 0–100 track", () => {
-      const propKeys: PropKey[] = [compToPropKey(CompKey.MSNF), ratioToPropKey(RatioKey.AbsPAC)];
+      const propKeys: PropKey[] = [PropKey.MSNF, PropKey.AbsPAC];
       const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
       const data = capturedBarProps!.data.datasets[0].data;
@@ -322,7 +318,7 @@ describe("PropertiesBarChart", () => {
     });
 
     it("should draw a normalized acceptable-range band only for keys that have a range", () => {
-      const rangeKey = compToPropKey(CompKey.MSNF);
+      const rangeKey = PropKey.MSNF;
       const noRangeKey = getMixScopePropKeys().find((k) => !getAcceptablePropertyRange(k))!;
       const propKeys: PropKey[] = [rangeKey, noRangeKey];
       const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
@@ -348,9 +344,9 @@ describe("PropertiesBarChart", () => {
   // ---- Target Markers -------------------------------------------------------------------------
 
   describe("Target Markers", () => {
-    const MSNF = compToPropKey(CompKey.MSNF);
-    const SALT = compToPropKey(CompKey.Salt);
-    const ABS_PAC = ratioToPropKey(RatioKey.AbsPAC);
+    const MSNF = PropKey.MSNF;
+    const SALT = PropKey.Salt;
+    const ABS_PAC = PropKey.AbsPAC;
 
     it("should carry targets as a blue solid tick-marker series aligned to the labels", () => {
       renderFromContext([RecipeID.Main], [MSNF, SALT, ABS_PAC], { [MSNF]: 10, [SALT]: 0.2 });
@@ -401,7 +397,7 @@ describe("PropertiesBarChart", () => {
   // ---- Tooltip --------------------------------------------------------------------------------
 
   describe("Tooltip", () => {
-    const MSNF = compToPropKey(CompKey.MSNF);
+    const MSNF = PropKey.MSNF;
 
     it("adds the target as an invisible overlay dataset, second after the main recipe", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
@@ -463,7 +459,7 @@ describe("PropertiesBarChart", () => {
   // ---- Normalization modes --------------------------------------------------------------------
 
   describe("Normalization modes", () => {
-    const MSNF = compToPropKey(CompKey.MSNF);
+    const MSNF = PropKey.MSNF;
 
     it("FullSpread (default) frames each property over the union of its points", () => {
       const { recipeCtx } = renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
@@ -570,7 +566,7 @@ describe("PropertiesBarChart", () => {
 
   describe("Labels", () => {
     it("should render a plain short-string label per provided propKey (no scale suffix)", () => {
-      const propKeys: PropKey[] = [ratioToPropKey(RatioKey.AbsPAC), fpdToPropKey(FpdKey.FPD)];
+      const propKeys: PropKey[] = [PropKey.AbsPAC, PropKey.FPD];
       renderFromContext([], propKeys);
       expect(capturedBarProps!.data.labels).toEqual(propKeys.map(prop_key_as_short_str));
       // No normalization suffixes leak into the labels.
@@ -708,10 +704,10 @@ describe("PropertiesChartView", () => {
     it("Auto filter hides default keys that are inactive in the recipe", () => {
       renderViewFromContext([RecipeID.Main]);
       const labels = capturedBarProps!.data.labels;
-      expect(labels).toContain(prop_key_as_short_str(compToPropKey(CompKey.MilkFat)));
+      expect(labels).toContain(prop_key_as_short_str(PropKey.MilkFat));
 
       // NutSNF is a default key but inactive (no nuts in the main recipe), so it is filtered out.
-      expect(labels).not.toContain(prop_key_as_short_str(compToPropKey(CompKey.NutSNF)));
+      expect(labels).not.toContain(prop_key_as_short_str(PropKey.NutSNF));
     });
 
     it("Auto filter shows unconditional keys but no inactive keys for an empty recipe", () => {
@@ -721,7 +717,7 @@ describe("PropertiesChartView", () => {
         expect(labels).toContain(prop_key_as_short_str(key));
       }
       // MilkFat is a default key, but inactive in an empty recipe and not unconditional.
-      expect(labels).not.toContain(prop_key_as_short_str(compToPropKey(CompKey.MilkFat)));
+      expect(labels).not.toContain(prop_key_as_short_str(PropKey.MilkFat));
     });
   });
 
@@ -731,8 +727,8 @@ describe("PropertiesChartView", () => {
 
       await configCustomKeysAll(container);
 
-      const EmulsPerFatPropKey = ratioToPropKey(RatioKey.EmulsifiersPerFat);
-      const AbsPACPropKey = ratioToPropKey(RatioKey.AbsPAC);
+      const EmulsPerFatPropKey = PropKey.EmulsifiersPerFat;
+      const AbsPACPropKey = PropKey.AbsPAC;
       const EmulsPerFatLabel = prop_key_as_short_str(EmulsPerFatPropKey);
       const AbsPACLabel = prop_key_as_short_str(AbsPACPropKey);
 
@@ -772,10 +768,10 @@ describe("PropertiesChartView", () => {
 
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
       for (const key of [
-        ratioToPropKey(RatioKey.EmulsifiersPerFat),
-        ratioToPropKey(RatioKey.StabilizersPerWater),
-        ratioToPropKey(RatioKey.AbsPAC),
-        fpdToPropKey(FpdKey.ServingTemp),
+        PropKey.EmulsifiersPerFat,
+        PropKey.StabilizersPerWater,
+        PropKey.AbsPAC,
+        PropKey.ServingTemp,
       ]) {
         expect(data.labels).toContain(prop_key_as_short_str(key));
         const actual = data.datasets[0].data[getPropIndex(data.labels, key)];

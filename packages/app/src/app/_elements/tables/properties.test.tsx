@@ -24,11 +24,7 @@ import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { applyQtyToggleAndFormat, computeDeltaAndFormat } from "@/lib/comp-value-format";
 
 import {
-  CompKey,
-  FpdKey,
   PropKey,
-  compToPropKey,
-  fpdToPropKey,
   getPropKeys,
   getMixProperty,
   isPropKeyQuantity,
@@ -41,14 +37,14 @@ import { makeMockRecipeContext, setQtyToggle, setDeltaToggle } from "@/__tests__
 import { RecipeID } from "@/__tests__/assets";
 
 const SAMPLE_PROP_KEYS: PropKey[] = [
-  compToPropKey(CompKey.MilkFat),
-  compToPropKey(CompKey.TotalFats),
-  compToPropKey(CompKey.MSNF),
-  compToPropKey(CompKey.TotalSugars),
-  compToPropKey(CompKey.TotalSolids),
-  compToPropKey(CompKey.Water),
-  fpdToPropKey(FpdKey.FPD),
-  fpdToPropKey(FpdKey.ServingTemp),
+  PropKey.MilkFat,
+  PropKey.TotalFats,
+  PropKey.MSNF,
+  PropKey.TotalSugars,
+  PropKey.TotalSolids,
+  PropKey.Water,
+  PropKey.FPD,
+  PropKey.ServingTemp,
 ];
 
 // ---------------------------------------------------------------------------
@@ -170,7 +166,7 @@ describe("PropertiesTable", () => {
         />,
       );
 
-      const propKey = compToPropKey(CompKey.TotalFats);
+      const propKey = PropKey.TotalFats;
       const expected = applyQtyToggleAndFormat(
         getMixProperty(recipes[0].mixProperties, propKey),
         recipes[0].mixTotal!,
@@ -193,7 +189,7 @@ describe("PropertiesTable", () => {
         />,
       );
 
-      const propKey = compToPropKey(CompKey.TotalFats);
+      const propKey = PropKey.TotalFats;
       const expected = applyQtyToggleAndFormat(
         getMixProperty(recipes[0].mixProperties, propKey),
         recipes[0].mixTotal!,
@@ -208,7 +204,7 @@ describe("PropertiesTable", () => {
   });
 
   describe("Delta Mode", () => {
-    const DELTA_PROP_KEY = compToPropKey(CompKey.TotalFats);
+    const DELTA_PROP_KEY = PropKey.TotalFats;
 
     /** Returns the value cells of the row for `propKey`, as trimmed strings. */
     const getRowCells = (propKey: PropKey) => {
@@ -364,17 +360,15 @@ describe("PropertiesView", () => {
     it("should display property names using prop_key_as_med_str", () => {
       const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
       render(<PropertiesView recipes={recipes} />);
-      const milkFatKey = compToPropKey(CompKey.MilkFat);
+      const milkFatKey = PropKey.MilkFat;
       expect(screen.getByText(prop_key_as_med_str(milkFatKey))).toBeInTheDocument();
     });
 
     it("should display FPD property rows for a non-empty recipe", () => {
       const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
       render(<PropertiesView recipes={recipes} />);
-      expect(screen.getByText(prop_key_as_med_str(fpdToPropKey(FpdKey.FPD)))).toBeInTheDocument();
-      expect(
-        screen.getByText(prop_key_as_med_str(fpdToPropKey(FpdKey.ServingTemp))),
-      ).toBeInTheDocument();
+      expect(screen.getByText(prop_key_as_med_str(PropKey.FPD))).toBeInTheDocument();
+      expect(screen.getByText(prop_key_as_med_str(PropKey.ServingTemp))).toBeInTheDocument();
     });
 
     it("should not show keys outside DEFAULT_SELECTED_PROPERTIES in Custom mode", async () => {

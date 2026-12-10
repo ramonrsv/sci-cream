@@ -17,12 +17,8 @@ import {
   MixProperties,
 } from "../../wasm/index";
 
+import { PropKey } from "./enums";
 import { getTsEnumStringKeys } from "./util";
-
-/** Union of all `CompKey`, `RatioKey`, and `FpdKey` enum members, used as a unified property key*/
-export const PropKeyObj = { ...CompKey, ...RatioKey, ...FpdKey } as const;
-
-export type PropKey = keyof typeof PropKeyObj;
 
 const COMP_KEY_SET: ReadonlySet<string> = new Set(getTsEnumStringKeys(CompKey));
 const RATIO_KEY_SET: ReadonlySet<string> = new Set(getTsEnumStringKeys(RatioKey));
@@ -81,24 +77,9 @@ export function getRatioKeyParts(ratio_key: RatioKey): [PropKey, PropKey] {
   return get_ratio_key_parts(ratio_key) as [PropKey, PropKey];
 }
 
-/**
- * Returns all `PropKey`s in the correct order: `CompKey`, then `RatioKey`, then `FpdKey` values.
- *
- * It's necessary to use this function instead of `Object.keys(PropKeyObj)` in order to maintain
- * the correct order of the keys as given by the `getTsEnumStringKeys` of each enum.
- *
- * **Note**: This function uses `getTsEnumStringKeys` on each enum separately rather than
- * `Object.keys(PropKeyObj)` to preserve the correct ordering. `getTsEnumStringKeys(PropKeyObj)`
- * does not work correctly since it uses `Object.values()` internally. `Object.keys(PropKeyObj)`
- * does produce the correct unique keys but does not guarantee the correct order, which is important
- * for any logic that relies on the order of the keys (e.g. consistent display order in UI).
- */
+/** Returns all `PropKey`s: `CompKey`'s, then `RatioKey`'s, then `FpdKey`'s, each in its order */
 export function getPropKeys(): PropKey[] {
-  return [
-    ...getTsEnumStringKeys(CompKey),
-    ...getTsEnumStringKeys(RatioKey),
-    ...getTsEnumStringKeys(FpdKey),
-  ] as PropKey[];
+  return Object.values(PropKey);
 }
 
 /** Dispatches a `PropKey` to the matching typed callback, throwing if the key is unrecognized. */

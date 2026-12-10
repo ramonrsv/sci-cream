@@ -5,10 +5,6 @@ import {
   Bridge,
   new_ingredient_database_seeded_from_embedded_data,
   getMixProperty,
-  CompKey,
-  RatioKey,
-  compToPropKey,
-  ratioToPropKey,
   Priority,
   BalanceTargets,
   getAllNativeBalancingKeys,
@@ -36,13 +32,13 @@ const bridge = new Bridge(new_ingredient_database_seeded_from_embedded_data());
 const mixProps = recipe.calculate_mix_properties();
 
 const priorities = new Map<PropKey, Priority>([
-  [compToPropKey(CompKey.MilkFat), Priority.High],
-  [compToPropKey(CompKey.MSNF), Priority.High],
-  [ratioToPropKey(RatioKey.AbsNetPAC), Priority.Critical],
+  [PropKey.MilkFat, Priority.High],
+  [PropKey.MSNF, Priority.High],
+  [PropKey.AbsNetPAC, Priority.Critical],
 ]);
 
 const native_targets = getAllNativeBalancingKeys()
-  .map((key) => [key, getMixProperty(mixProps, key)])
+  .map((key) => [key, getMixProperty(mixProps, key)] as const)
   .map(([key, value]) => [
     key,
     value,

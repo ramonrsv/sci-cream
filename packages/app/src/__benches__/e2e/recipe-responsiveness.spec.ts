@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
-import { CompKey, comp_key_as_med_str, compToPropKey } from "@workspace/sci-cream";
+import { CompKey, comp_key_as_med_str, PropKey } from "@workspace/sci-cream";
 
 import { RecipeID, getRecipeText, getLightRecipe } from "@/__tests__/assets";
 
@@ -132,7 +132,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
       await expect(ingNameInput).toHaveValue("2% Milk");
 
       const ingQtyInput = getIngredientQtyInputAtIdx(page, 0);
-      const milkFatPropValue = getPropertiesPanelValueElement(page, compToPropKey(CompKey.MilkFat));
+      const milkFatPropValue = getPropertiesPanelValueElement(page, PropKey.MilkFat);
 
       return timeExecution(async () => {
         await ingQtyInput.fill("100");

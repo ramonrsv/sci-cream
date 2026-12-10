@@ -6,9 +6,16 @@ import {
   detect_flavors,
 } from "../../wasm/index";
 
-import { Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style } from "./enums";
+import {
+  Flavor,
+  FrozenYogurtTier,
+  GelatoBase,
+  IceCreamBase,
+  IceCreamTier,
+  PropKey,
+  Style,
+} from "./enums";
 import { IssueView } from "./issue";
-import { PropKey } from "./prop-key";
 
 /**
  * A style with the tier and base it takes, mirroring the Rust `StyleProfile` in its serde form

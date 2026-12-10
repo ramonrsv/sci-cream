@@ -15,8 +15,8 @@ import {
   MixProperties,
 } from "../../wasm/index";
 
+import { PropKey } from "./enums";
 import {
-  PropKey,
   getPropKeys,
   getMixProperty,
   prop_key_as_short_str,

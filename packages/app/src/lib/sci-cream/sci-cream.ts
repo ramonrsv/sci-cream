@@ -1,9 +1,7 @@
 import {
   CompKey,
-  FpdKey,
   PropKey,
   compToPropKey,
-  fpdToPropKey,
   getTypicalBalancingKeys,
   getWasmEnums,
   groupEnabledKeys,
@@ -62,9 +60,9 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set(getTypicalBalan
  * chart and watchers view, as opposed to a blank panel.
  */
 export const UNCONDITIONAL_AUTO_PROPERTIES: Set<PropKey> = new Set([
-  compToPropKey(CompKey.TotalSolids),
-  compToPropKey(CompKey.POD),
-  fpdToPropKey(FpdKey.ServingTemp),
+  PropKey.TotalSolids,
+  PropKey.POD,
+  PropKey.ServingTemp,
 ]);
 
 /**

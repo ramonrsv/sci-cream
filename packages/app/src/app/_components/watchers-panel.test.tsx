@@ -6,15 +6,15 @@ import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { WatchersPanel } from "@/app/_components/watchers-panel";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
-import { CompKey, FpdKey, compToPropKey, fpdToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 import { makeMockRecipeContext } from "@/__tests__/unit/util";
 import { RecipeID } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
 
-const MSNF = compToPropKey(CompKey.MSNF);
-const TOTAL_SOLIDS = compToPropKey(CompKey.TotalSolids);
-const SERVING_TEMP = fpdToPropKey(FpdKey.ServingTemp);
+const MSNF = PropKey.MSNF;
+const TOTAL_SOLIDS = PropKey.TotalSolids;
+const SERVING_TEMP = PropKey.ServingTemp;
 
 describe("WatchersPanel", () => {
   beforeEach(() => {

@@ -11,7 +11,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
 import { getSelectedOptionLabel, selectOption } from "@/__tests__/unit/select";
 
-import { CompKey, compToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 // ---------------------------------------------------------------------------
 // Test helpers, mocks, and setup
@@ -174,7 +174,7 @@ describe("CalculatorView", () => {
 
   describe("balancing targets", () => {
     // TotalSolids is unconditionally shown, so its watcher card exists even for empty recipes.
-    const TOTAL_SOLIDS = compToPropKey(CompKey.TotalSolids);
+    const TOTAL_SOLIDS = PropKey.TotalSolids;
     const targetInput = () =>
       screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}-target`) as HTMLInputElement;
 

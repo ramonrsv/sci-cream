@@ -1,5 +1,4 @@
-import { Severity } from "./enums";
-import { PropKey } from "./prop-key";
+import { PropKey, Severity } from "./enums";
 
 /**
  * A single issue, flattened for rendering, mirroring the Rust `IssueView`

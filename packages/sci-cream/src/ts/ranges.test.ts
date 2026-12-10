@@ -2,28 +2,22 @@ import { expect, test } from "vitest";
 
 import {
   Bridge,
-  CompKey,
   Composition,
-  FpdKey,
   get_all_spec_entries,
   new_ingredient_database_seeded_from_specs,
 } from "../../wasm/index";
 
-import { Flavor, GelatoBase, IceCreamBase, IceCreamTier, Severity, Style } from "./enums";
+import { Flavor, GelatoBase, IceCreamBase, IceCreamTier, PropKey, Severity, Style } from "./enums";
 import { LightRecipe } from "./light-recipe";
-import { PropKey, compToPropKey, fpdToPropKey } from "./prop-key";
 import { Profile, PropRange, composeRanges, detectBase, detectFlavors } from "./ranges";
 
 const ICE_CREAM: Profile = { style: Style.IceCream, flavors: [] };
 
 test("composeRanges gives ice cream's own ranges for an ice cream profile", () => {
   const testCases: [PropKey, PropRange][] = [
-    [compToPropKey(CompKey.MSNF), { acceptable: { min: 5, max: 15 }, ideal: { min: 10, max: 12 } }],
-    [
-      compToPropKey(CompKey.TotalSolids),
-      { acceptable: { min: 28, max: 45 }, ideal: { min: 37, max: 42 } },
-    ],
-    [fpdToPropKey(FpdKey.ServingTemp), { acceptable: { min: -18, max: -10 }, ideal: null }],
+    [PropKey.MSNF, { acceptable: { min: 5, max: 15 }, ideal: { min: 10, max: 12 } }],
+    [PropKey.TotalSolids, { acceptable: { min: 28, max: 45 }, ideal: { min: 37, max: 42 } }],
+    [PropKey.ServingTemp, { acceptable: { min: -18, max: -10 }, ideal: null }],
   ];
 
   const { ranges, issues } = composeRanges(ICE_CREAM);
@@ -35,9 +29,9 @@ test("composeRanges gives ice cream's own ranges for an ice cream profile", () =
 
 test("composeRanges leaves out keys the profile doesn't grade", () => {
   const { ranges } = composeRanges(ICE_CREAM);
-  expect(ranges.get(compToPropKey(CompKey.CocoaSNF))).toBeUndefined(); // graded with Chocolate only
-  expect(ranges.get(compToPropKey(CompKey.Water))).toBeUndefined();
-  expect(ranges.get(fpdToPropKey(FpdKey.FPD))).toBeUndefined();
+  expect(ranges.get(PropKey.CocoaSNF)).toBeUndefined(); // graded with Chocolate only
+  expect(ranges.get(PropKey.Water)).toBeUndefined();
+  expect(ranges.get(PropKey.FPD)).toBeUndefined();
 });
 
 test("composeRanges applies the profile's tier, base, and flavors", () => {
@@ -46,25 +40,16 @@ test("composeRanges applies the profile's tier, base, and flavors", () => {
     tier: IceCreamTier.Premium,
     flavors: [Flavor.Chocolate],
   }).ranges;
-  expect(premiumChocolate.get(compToPropKey(CompKey.TotalFats))?.acceptable).toEqual({
-    min: 12,
-    max: 14,
-  });
-  expect(premiumChocolate.get(compToPropKey(CompKey.POD))?.acceptable).toEqual({
-    min: 13,
-    max: 29,
-  });
-  expect(premiumChocolate.get(compToPropKey(CompKey.CocoaSNF))?.acceptable).toEqual({
-    min: 2,
-    max: 10,
-  });
+  expect(premiumChocolate.get(PropKey.TotalFats)?.acceptable).toEqual({ min: 12, max: 14 });
+  expect(premiumChocolate.get(PropKey.POD)?.acceptable).toEqual({ min: 13, max: 29 });
+  expect(premiumChocolate.get(PropKey.CocoaSNF)?.acceptable).toEqual({ min: 2, max: 10 });
 
   const eggFree = composeRanges({
     style: Style.IceCream,
     base: IceCreamBase.EggFree,
     flavors: [],
   }).ranges;
-  expect(eggFree.get(compToPropKey(CompKey.EggSolids))?.acceptable).toEqual({ min: 0, max: 0.5 });
+  expect(eggFree.get(PropKey.EggSolids)?.acceptable).toEqual({ min: 0, max: 0.5 });
 });
 
 test("composeRanges treats an undefined tier or base as omitted", () => {
@@ -82,12 +67,12 @@ test("composeRanges reports what doesn't reconcile as issues", () => {
   expect(issues).toEqual([
     {
       severity: Severity.Warning,
-      keys: [compToPropKey(CompKey.POD)],
+      keys: [PropKey.POD],
       message:
         "The rules of Sherbet, Alcohol push the ideal band of 'POD' outside its acceptable range",
     },
   ]);
-  expect(ranges.get(compToPropKey(CompKey.POD))?.ideal).toBeNull();
+  expect(ranges.get(PropKey.POD)?.ideal).toBeNull();
 });
 
 test("composeRanges throws on a flavor named twice", () => {

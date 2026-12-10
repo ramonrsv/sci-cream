@@ -1,6 +1,6 @@
 import { test, expect, Page, Locator } from "@playwright/test";
 
-import { CompKey, compToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import {
@@ -490,9 +490,9 @@ test.describe("Visual Regression: Panels, Properties Chart Horizontal Orientatio
 
 /** Targets (percentage units) on keys the Auto filter keeps for Main, offset so ticks stand out. */
 const CHART_TARGETS: Record<string, number> = {
-  [compToPropKey(CompKey.TotalSolids)]: 40,
-  [compToPropKey(CompKey.MSNF)]: 11,
-  [compToPropKey(CompKey.MilkFat)]: 14,
+  [PropKey.TotalSolids]: 40,
+  [PropKey.MSNF]: 11,
+  [PropKey.MilkFat]: 14,
 };
 
 test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", () => {

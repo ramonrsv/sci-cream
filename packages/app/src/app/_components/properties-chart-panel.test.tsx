@@ -6,7 +6,7 @@ import { render, cleanup } from "@testing-library/react";
 
 import { PropertiesChartPanel } from "@/app/_components/properties-chart-panel";
 
-import { CompKey, compToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 import { RecipeID } from "@/__tests__/assets";
 import { makeMockRecipeContext } from "@/__tests__/unit/util";
@@ -111,7 +111,7 @@ describe("PropertiesChartPanel", () => {
   describe("Target Threading", () => {
     it("should thread targets through to the chart as a tick-marker series", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
-      const targets = { [compToPropKey(CompKey.MilkFat)]: 10 };
+      const targets = { [PropKey.MilkFat]: 10 };
       render(<PropertiesChartPanel recipes={recipeCtx.recipes} targets={targets} />);
       const markerLabels = capturedBarProps!.options.plugins.rangeMeter.tickMarkers.map(
         (m) => m.label,

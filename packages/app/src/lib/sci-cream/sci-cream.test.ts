@@ -1,14 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import {
-  CompKey,
-  FpdKey,
-  RatioKey,
-  composeRanges,
-  compToPropKey,
-  fpdToPropKey,
-  ratioToPropKey,
-} from "@workspace/sci-cream";
+import { CompKey, composeRanges, PropKey } from "@workspace/sci-cream";
 
 import {
   groupEnabledCompKeys,
@@ -57,12 +49,12 @@ describe("groupEnabledCompKeys", () => {
 // ---------------------------------------------------------------------------
 
 describe("makeAutoHeuristicFunction", () => {
-  const MILK_FAT = compToPropKey(CompKey.MilkFat); // default key, active in every test recipe
-  const NUT_SNF = compToPropKey(CompKey.NutSNF); // default key, inactive (no nuts in the recipes)
-  const STAB_PER_WATER = ratioToPropKey(RatioKey.StabilizersPerWater); // default ratio key
-  const EMULS_PER_FAT = ratioToPropKey(RatioKey.EmulsifiersPerFat); // default ratio key
-  const WATER = compToPropKey(CompKey.Water); // active, but not a default key
-  const ABS_PAC = ratioToPropKey(RatioKey.AbsPAC); // not a default key (default has AbsNetPAC)
+  const MILK_FAT = PropKey.MilkFat; // default key, active in every test recipe
+  const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipes)
+  const STAB_PER_WATER = PropKey.StabilizersPerWater; // default ratio key
+  const EMULS_PER_FAT = PropKey.EmulsifiersPerFat; // default ratio key
+  const WATER = PropKey.Water; // active, but not a default key
+  const ABS_PAC = PropKey.AbsPAC; // not a default key (default has AbsNetPAC)
 
   it("fixtures encode the default-set membership the cases below rely on", () => {
     expect(DEFAULT_SELECTED_PROPERTIES.has(MILK_FAT)).toBe(true);
@@ -158,17 +150,14 @@ describe("getAcceptablePropertyRange", () => {
   });
 
   it("returns the acceptable range of a key DEFAULT_PROFILE grades", () => {
-    expect(getAcceptablePropertyRange(compToPropKey(CompKey.MSNF))).toEqual({ min: 5, max: 15 });
-    expect(getAcceptablePropertyRange(compToPropKey(CompKey.MilkFat))).toEqual({ min: 0, max: 20 });
-    expect(getAcceptablePropertyRange(fpdToPropKey(FpdKey.ServingTemp))).toEqual({
-      min: -18,
-      max: -10,
-    });
+    expect(getAcceptablePropertyRange(PropKey.MSNF)).toEqual({ min: 5, max: 15 });
+    expect(getAcceptablePropertyRange(PropKey.MilkFat)).toEqual({ min: 0, max: 20 });
+    expect(getAcceptablePropertyRange(PropKey.ServingTemp)).toEqual({ min: -18, max: -10 });
   });
 
   it("returns undefined for a key DEFAULT_PROFILE doesn't grade", () => {
-    expect(getAcceptablePropertyRange(compToPropKey(CompKey.Water))).toBeUndefined();
-    expect(getAcceptablePropertyRange(compToPropKey(CompKey.CocoaSNF))).toBeUndefined();
-    expect(getAcceptablePropertyRange(fpdToPropKey(FpdKey.FPD))).toBeUndefined();
+    expect(getAcceptablePropertyRange(PropKey.Water)).toBeUndefined();
+    expect(getAcceptablePropertyRange(PropKey.CocoaSNF)).toBeUndefined();
+    expect(getAcceptablePropertyRange(PropKey.FPD)).toBeUndefined();
   });
 });

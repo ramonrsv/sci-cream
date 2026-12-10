@@ -13,17 +13,12 @@ import { ColorMode } from "@/app/_elements/selects/color-toggle-select";
 
 import {
   Bridge as WasmBridge,
-  CompKey,
-  FpdKey,
-  RatioKey,
   Priority,
   Severity,
-  compToPropKey,
-  fpdToPropKey,
-  ratioToPropKey,
   type LightRecipe,
   type BalanceTargets,
   type BalanceLocks,
+  PropKey,
 } from "@workspace/sci-cream";
 
 import { makeMockRecipe, makeMockRecipeContext, setKeyFilterSelect } from "@/__tests__/unit/util";
@@ -33,14 +28,14 @@ import { WASM_BRIDGE } from "@/__tests__/util";
 import { roundToCompositionValueFormat } from "@/lib/comp-value-format";
 import { DeltaToggle } from "../selects/delta-toggle-select";
 
-const MSNF = compToPropKey(CompKey.MSNF);
-const TOTAL_SOLIDS = compToPropKey(CompKey.TotalSolids);
-const SERVING_TEMP = fpdToPropKey(FpdKey.ServingTemp);
-const TOTAL_FATS = compToPropKey(CompKey.TotalFats);
-const TOTAL_SUGARS = compToPropKey(CompKey.TotalSugars); // no defined range
-const MILK_FAT = compToPropKey(CompKey.MilkFat); // default key, active in the main test recipe
-const NUT_SNF = compToPropKey(CompKey.NutSNF); // default key, inactive (no nuts in the recipe)
-const EMULS_PER_FAT = ratioToPropKey(RatioKey.EmulsifiersPerFat); // default ratio key
+const MSNF = PropKey.MSNF;
+const TOTAL_SOLIDS = PropKey.TotalSolids;
+const SERVING_TEMP = PropKey.ServingTemp;
+const TOTAL_FATS = PropKey.TotalFats;
+const TOTAL_SUGARS = PropKey.TotalSugars; // no defined range
+const MILK_FAT = PropKey.MilkFat; // default key, active in the main test recipe
+const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipe)
+const EMULS_PER_FAT = PropKey.EmulsifiersPerFat; // default ratio key
 
 describe("WatcherCard", () => {
   beforeEach(() => {
@@ -1216,7 +1211,7 @@ describe("WatchersView Balance", () => {
     // Energy is a CompKey but not in DEFAULT_SELECTED_PROPERTIES, so the Auto filter hides it; a
     // target on it from a prior session must not enable Balance, since the user can't see the
     // card and would be surprised by silent inclusion in the balance call.
-    const ENERGY = compToPropKey(CompKey.Energy);
+    const ENERGY = PropKey.Energy;
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [ENERGY]: 200 }));
     const main = makeMockRecipe(RecipeID.Main);
     render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
@@ -1237,9 +1232,9 @@ describe("WatchersView Balance", () => {
     localStorage.setItem(
       STORAGE_KEYS.watcherTargets,
       JSON.stringify({
-        [compToPropKey(CompKey.MilkFat)]: 14,
+        [PropKey.MilkFat]: 14,
         [MSNF]: 10,
-        [compToPropKey(CompKey.TotalSugars)]: 17,
+        [PropKey.TotalSugars]: 17,
         [TOTAL_SOLIDS]: 41,
       }),
     );
@@ -1430,7 +1425,7 @@ describe("WatchersView Fill from Ref", () => {
 });
 
 describe("WatchersView validation", () => {
-  const MILK_FAT = compToPropKey(CompKey.MilkFat);
+  const MILK_FAT = PropKey.MilkFat;
 
   beforeEach(() => {
     vi.clearAllMocks();

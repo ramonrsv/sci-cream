@@ -1,6 +1,6 @@
 import { display_hierarchy, structural_hierarchy } from "../../wasm/index";
 
-import { PropKey } from "./prop-key";
+import { PropKey } from "./enums";
 
 /** A node in the display composition hierarchy forest. */
 export interface HierarchyTree {

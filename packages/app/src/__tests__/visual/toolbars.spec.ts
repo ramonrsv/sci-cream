@@ -13,7 +13,7 @@ import {
   locateWatcherCardByKeyAndExpectVisible,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
-import { CompKey, compToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 test.describe("Visual Regression: Toolbars, Space Constraints", () => {
   for (const { name, viewport, screenshot, hasTouch } of VIEWPORTS) {
@@ -64,8 +64,8 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       test("toolbar overflow - calculator - watchers view", async ({ page, browserName }) => {
         page.setViewportSize(viewport);
 
-        const TOTAL_SOLIDS = compToPropKey(CompKey.TotalSolids);
-        const SUCRALOSE = compToPropKey(CompKey.Sucralose);
+        const TOTAL_SOLIDS = PropKey.TotalSolids;
+        const SUCRALOSE = PropKey.Sucralose;
 
         await presetWatcherSelection(page, [TOTAL_SOLIDS, SUCRALOSE]);
 

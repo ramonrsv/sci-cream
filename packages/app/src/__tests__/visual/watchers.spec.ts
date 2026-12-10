@@ -1,8 +1,6 @@
 import { test, expect, Page } from "@playwright/test";
 
 import {
-  CompKey,
-  compToPropKey,
   getPropKeys,
   getMixProperty,
   isBalanceableKey,
@@ -46,11 +44,11 @@ async function locateWatchersViewAndExpectVisible(page: Page) {
  * If definitions change in the future that alter those behaviors, then the invariant check below
  * will fail loudly so the test choices can be updated.
  */
-const KEY_IN_AUTO_FILTER = compToPropKey(CompKey.TotalSolids);
-const KEY_WITH_RANGE = compToPropKey(CompKey.MSNF);
-const KEY_WITHOUT_RANGE = compToPropKey(CompKey.TotalSugars);
-const KEY_MIXED_REF_VALS = compToPropKey(CompKey.ABV);
-const KEY_UNAFFECTABLE = compToPropKey(CompKey.Sucralose);
+const KEY_IN_AUTO_FILTER = PropKey.TotalSolids;
+const KEY_WITH_RANGE = PropKey.MSNF;
+const KEY_WITHOUT_RANGE = PropKey.TotalSugars;
+const KEY_MIXED_REF_VALS = PropKey.ABV;
+const KEY_UNAFFECTABLE = PropKey.Sucralose;
 
 test("KEY_WITH_RANGE and KEY_WITHOUT_RANGE match the current range definitions", () => {
   expect(getAcceptablePropertyRange(KEY_WITH_RANGE)).toBeDefined();

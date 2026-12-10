@@ -5,9 +5,9 @@ import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
 import { WatcherIssues } from "@/app/_elements/watchers/watcher-issues";
 
-import { CompKey, IssueView, Severity, compToPropKey } from "@workspace/sci-cream";
+import { IssueView, Severity, PropKey } from "@workspace/sci-cream";
 
-const MILK_FAT = compToPropKey(CompKey.MilkFat);
+const MILK_FAT = PropKey.MilkFat;
 
 const errorIssue: IssueView = {
   severity: Severity.Error,

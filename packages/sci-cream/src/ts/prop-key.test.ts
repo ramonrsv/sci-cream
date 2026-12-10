@@ -11,9 +11,8 @@ import {
   fpd_key_as_med_str,
 } from "../../wasm/index";
 
+import { PropKey } from "./enums";
 import {
-  PropKey,
-  PropKeyObj,
   compToPropKey,
   ratioToPropKey,
   fpdToPropKey,
@@ -38,21 +37,21 @@ test("Import from sci-cream wasm package, at sci-cream", () => {
   expect(comp_key_as_med_str(CompKey.MilkFat)).toBe("Milk Fat");
 });
 
-test("PropKeyObj enum contains all CompKey, RatioKey, and FpdKey values", () => {
+test("PropKey contains all CompKey, RatioKey, and FpdKey names", () => {
   const compStrKeys = getTsEnumStringKeys(CompKey);
   const ratioStrKeys = getTsEnumStringKeys(RatioKey);
   const fpdStrKeys = getTsEnumStringKeys(FpdKey);
 
   for (const compStrKey of compStrKeys) {
-    expect(Object.keys(PropKeyObj)).toContain(compStrKey);
+    expect(Object.keys(PropKey)).toContain(compStrKey);
   }
 
   for (const ratioStrKey of ratioStrKeys) {
-    expect(Object.keys(PropKeyObj)).toContain(ratioStrKey);
+    expect(Object.keys(PropKey)).toContain(ratioStrKey);
   }
 
   for (const fpdStrKey of fpdStrKeys) {
-    expect(Object.keys(PropKeyObj)).toContain(fpdStrKey);
+    expect(Object.keys(PropKey)).toContain(fpdStrKey);
   }
 });
 
@@ -66,8 +65,8 @@ test("getPropKeys returns all PropKey values in correct order", () => {
 
   expect(propKeys).toStrictEqual(expectedPropKeys);
 
-  // getTsEnumStringKeys(PropKeyObj) returns the keys in an arbitrary order
-  expect(propKeys).not.toStrictEqual(getTsEnumStringKeys(PropKeyObj));
+  // PropKey's names, keys and values alike, keep that order
+  expect(Object.keys(PropKey)).toStrictEqual(expectedPropKeys);
 });
 
 test("prop_key_as_short_str works for all PropKey values", () => {
@@ -149,13 +148,13 @@ test("comp_key_as_med_str works for CompKey/FpdKey number values via PropKey", (
 
   for (const compNumKey of compNumKeys) {
     const compKeyMedStr = comp_key_as_med_str(compNumKey as unknown as CompKey);
-    const propKeyMedStr = prop_key_as_med_str(CompKey[compNumKey]);
+    const propKeyMedStr = prop_key_as_med_str(CompKey[compNumKey] as unknown as PropKey);
     expect(propKeyMedStr).toBe(compKeyMedStr);
   }
 
   for (const fpdNumKey of fpdNumKeys) {
     const fpdKeyMedStr = fpd_key_as_med_str(fpdNumKey as unknown as FpdKey);
-    const propKeyMedStr = prop_key_as_med_str(FpdKey[fpdNumKey]);
+    const propKeyMedStr = prop_key_as_med_str(FpdKey[fpdNumKey] as unknown as PropKey);
     expect(propKeyMedStr).toBe(fpdKeyMedStr);
   }
 });
@@ -180,9 +179,9 @@ test("comp_key_as_med_str works for CompKey/FpdKey via comp/fpdToPropKey", () =>
 test("getMixProperty", () => {
   const mixProperties = new MixProperties();
 
-  expect(getMixProperty(mixProperties, "MilkFat")).toBe(0);
+  expect(getMixProperty(mixProperties, PropKey.MilkFat)).toBe(0);
   expect(getMixProperty(mixProperties, CompKey[CompKey.MilkFat] as PropKey)).toBe(0);
-  expect(getMixProperty(mixProperties, "FPD")).toBe(0);
+  expect(getMixProperty(mixProperties, PropKey.FPD)).toBe(0);
   expect(getMixProperty(mixProperties, FpdKey[FpdKey.FPD] as PropKey)).toBe(0);
   expect(getMixProperty(mixProperties, compToPropKey(CompKey.MilkFat))).toBe(0);
   expect(getMixProperty(mixProperties, fpdToPropKey(FpdKey.FPD))).toBe(0);
@@ -198,7 +197,7 @@ test("getMixProperty throws for invalid PropKey", () => {
 });
 
 test("propToCompKey returns the correct CompKey for all CompKey PropKeys", () => {
-  expect(propToCompKey("MilkFat")).toBe(CompKey.MilkFat);
+  expect(propToCompKey(PropKey.MilkFat)).toBe(CompKey.MilkFat);
 
   for (const key of getWasmEnums(CompKey)) {
     const propKey = compToPropKey(key);
@@ -216,7 +215,7 @@ test("propToCompKey throws for non-CompKey PropKeys", () => {
 });
 
 test("propToRatioKey returns the correct RatioKey for all RatioKey PropKeys", () => {
-  expect(propToRatioKey("AbsPAC")).toBe(RatioKey.AbsPAC);
+  expect(propToRatioKey(PropKey.AbsPAC)).toBe(RatioKey.AbsPAC);
 
   for (const key of getWasmEnums(RatioKey)) {
     const propKey = ratioToPropKey(key);
@@ -234,7 +233,7 @@ test("propToRatioKey throws for non-RatioKey PropKeys", () => {
 });
 
 test("propToFpdKey returns the correct FpdKey for all FpdKey PropKeys", () => {
-  expect(propToFpdKey("FPD")).toBe(FpdKey.FPD);
+  expect(propToFpdKey(PropKey.FPD)).toBe(FpdKey.FPD);
 
   for (const key of getWasmEnums(FpdKey)) {
     const propKey = fpdToPropKey(key);

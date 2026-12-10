@@ -389,7 +389,8 @@ C-like enum it uses is a `wasm_bindgen` export, the source of its names and numb
 - `enums.ts` reads the numeric enums from wasm-bindgen's glue, `wasm/index_bg.js`, which defines
   them without loading the WASM, so its entry serves code that can't load it. The main entry
   re-exports it.
-- `PropKey` is by name: the names of `CompKey`, `RatioKey`, and `FpdKey`, whose numbers overlap.
+- `PropKey` is by name: `enums.ts` joins the names of `CompKey`, `RatioKey`, and `FpdKey`, whose
+  numbers overlap, so a key is `PropKey.MilkFat`; `prop-key.ts` converts a number held at runtime.
 - An enum with data crosses in serde's shape, mirrored as a TS union type: `Lock`, `StyleProfile`.
 
 A name object's type is a union of literals, so a literal type-checks too: the convention, not the

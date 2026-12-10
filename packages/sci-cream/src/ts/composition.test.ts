@@ -6,7 +6,7 @@ import {
   Composition,
   get_ratio_key_parts,
   new_ingredient_database_seeded_from_embedded_data,
-  compToPropKey,
+  PropKey,
 } from "../../dist/index";
 
 test("Composition NaN values", () => {
@@ -35,7 +35,7 @@ test("Composition NaN values", () => {
 });
 
 test("get_ratio_key_parts returns the expected CompKey parts, as (PropKey, PropKey)", () => {
-  const parts = [compToPropKey(CompKey.TotalEmulsifiers), compToPropKey(CompKey.TotalFats)];
+  const parts = [PropKey.TotalEmulsifiers, PropKey.TotalFats];
   const wasm_parts = get_ratio_key_parts(RatioKey.EmulsifiersPerFat);
 
   expect(wasm_parts).toEqual(parts);

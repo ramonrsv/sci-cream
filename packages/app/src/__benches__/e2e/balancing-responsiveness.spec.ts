@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-import { CompKey, compToPropKey } from "@workspace/sci-cream";
+import { PropKey } from "@workspace/sci-cream";
 
 import {
   setupWatchersForBalancing,
@@ -23,7 +23,7 @@ import {
 const COUNT_TIME_RUNS = 10; // Number of runs for each execution time benchmark
 
 /** Watched property for each bench: balanceable, present in Main, and in the Auto filter set. */
-const KEY = compToPropKey(CompKey.TotalSolids);
+const KEY = PropKey.TotalSolids;
 
 /** Unreachable total-solids target — surfaces a validation issue on {@link KEY}. */
 const ERROR_TARGET = "999";

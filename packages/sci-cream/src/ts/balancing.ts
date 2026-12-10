@@ -4,9 +4,8 @@ import {
   get_typical_balancing_keys,
 } from "../../wasm/index";
 
-import { Priority } from "./enums";
+import { Priority, PropKey } from "./enums";
 import { IssueView } from "./issue";
-import { PropKey } from "./prop-key";
 
 /**
  * A set of balancing targets: `[PropKey, value, Priority?]` tuples. The third target is an optional

@@ -1,13 +1,6 @@
 import { expect, test } from "vitest";
 
-import {
-  CompKey,
-  FpdKey,
-  RatioKey,
-  compToPropKey,
-  ratioToPropKey,
-  getTsEnumStringKeys,
-} from "../../dist/index";
+import { FpdKey, getTsEnumStringKeys, PropKey } from "../../dist/index";
 
 import { fpdToPropKey } from "./prop-key";
 import { getWasmEnums } from "./util";
@@ -21,10 +14,10 @@ import {
 
 test("getAllBalanceableKeys returns valid PropKey values", () => {
   const balanceableKeys = getAllBalanceableKeys();
-  expect(balanceableKeys).toContain(compToPropKey(CompKey.MilkFat));
-  expect(balanceableKeys).toContain(compToPropKey(CompKey.MSNF));
-  expect(balanceableKeys).toContain(ratioToPropKey(RatioKey.AbsNetPAC));
-  expect(balanceableKeys).toContain(fpdToPropKey(FpdKey.ServingTemp));
+  expect(balanceableKeys).toContain(PropKey.MilkFat);
+  expect(balanceableKeys).toContain(PropKey.MSNF);
+  expect(balanceableKeys).toContain(PropKey.AbsNetPAC);
+  expect(balanceableKeys).toContain(PropKey.ServingTemp);
 });
 
 test("getAllBalanceableKeys includes every FpdKey", () => {
@@ -36,9 +29,9 @@ test("getAllBalanceableKeys includes every FpdKey", () => {
 
 test("getAllNativeBalancingKeys returns valid PropKey values", () => {
   const nativeKeys = getAllNativeBalancingKeys();
-  expect(nativeKeys).toContain(compToPropKey(CompKey.MilkFat));
-  expect(nativeKeys).toContain(compToPropKey(CompKey.MSNF));
-  expect(nativeKeys).toContain(ratioToPropKey(RatioKey.AbsNetPAC));
+  expect(nativeKeys).toContain(PropKey.MilkFat);
+  expect(nativeKeys).toContain(PropKey.MSNF);
+  expect(nativeKeys).toContain(PropKey.AbsNetPAC);
 });
 
 test("getAllNativeBalancingKeys is a subset of getAllBalanceableKeys", () => {
@@ -52,17 +45,17 @@ test("getAllNativeBalancingKeys does not return keys with proxies", () => {
   const nativeKeys = getAllNativeBalancingKeys();
 
   // @todo Consider exposing proxy information from Rust/WASM
-  for (const key of [compToPropKey(CompKey.ABV), ...getTsEnumStringKeys(FpdKey)]) {
+  for (const key of [PropKey.ABV, ...getTsEnumStringKeys(FpdKey)]) {
     expect(nativeKeys).not.toContain(key);
   }
 });
 
 test("getTypicalBalancingKeys returns valid PropKey values", () => {
   const typicalKeys = getTypicalBalancingKeys();
-  expect(typicalKeys).toContain(compToPropKey(CompKey.MilkFat));
-  expect(typicalKeys).toContain(compToPropKey(CompKey.MSNF));
-  expect(typicalKeys).toContain(compToPropKey(CompKey.ABV));
-  expect(typicalKeys).toContain(fpdToPropKey(FpdKey.ServingTemp));
+  expect(typicalKeys).toContain(PropKey.MilkFat);
+  expect(typicalKeys).toContain(PropKey.MSNF);
+  expect(typicalKeys).toContain(PropKey.ABV);
+  expect(typicalKeys).toContain(PropKey.ServingTemp);
 });
 
 test("getTypicalBalancingKeys is a subset of getAllBalanceableKeys", () => {
@@ -85,9 +78,9 @@ test("isBalanceableKey returns true for every FpdKey", () => {
 });
 
 test("isBalanceableKey returns true for known balanceable keys", () => {
-  expect(isBalanceableKey(compToPropKey(CompKey.MilkFat))).toBe(true);
-  expect(isBalanceableKey(compToPropKey(CompKey.MSNF))).toBe(true);
-  expect(isBalanceableKey(compToPropKey(CompKey.ABV))).toBe(true);
-  expect(isBalanceableKey(ratioToPropKey(RatioKey.AbsNetPAC))).toBe(true);
-  expect(isBalanceableKey(fpdToPropKey(FpdKey.ServingTemp))).toBe(true);
+  expect(isBalanceableKey(PropKey.MilkFat)).toBe(true);
+  expect(isBalanceableKey(PropKey.MSNF)).toBe(true);
+  expect(isBalanceableKey(PropKey.ABV)).toBe(true);
+  expect(isBalanceableKey(PropKey.AbsNetPAC)).toBe(true);
+  expect(isBalanceableKey(PropKey.ServingTemp)).toBe(true);
 });

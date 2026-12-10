@@ -46,3 +46,11 @@ export type GelatoBase = (typeof GelatoBase)[keyof typeof GelatoBase];
 /** An added ingredient that shifts a mix's balance, the Rust `Flavor` by name */
 export const Flavor = makeStrEnumFromTsEnum(generated.TsFlavor);
 export type Flavor = (typeof Flavor)[keyof typeof Flavor];
+
+/** A property's key by name: a `CompKey`, `RatioKey`, or `FpdKey`, whose numbers overlap */
+export const PropKey = Object.freeze({
+  ...makeStrEnumFromTsEnum(generated.CompKey),
+  ...makeStrEnumFromTsEnum(generated.RatioKey),
+  ...makeStrEnumFromTsEnum(generated.FpdKey),
+});
+export type PropKey = (typeof PropKey)[keyof typeof PropKey];

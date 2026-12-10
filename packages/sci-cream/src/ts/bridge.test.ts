@@ -7,14 +7,13 @@ import {
   new_ingredient_database_seeded_from_specs,
   Bridge,
   CompKey,
-  FpdKey,
   isCompKey,
-  compToPropKey,
   IngredientDatabase,
   OnConflict,
+  PropKey,
 } from "../../dist/index";
 
-import { fpdToPropKey, getMixProperty, propToCompKey, propToRatioKey } from "./prop-key";
+import { getMixProperty, propToCompKey, propToRatioKey } from "./prop-key";
 import { BalancingReport, BalanceTargets, BalanceLocks } from "./balancing";
 import { Priority, Severity } from "./enums";
 import { LightRecipe } from "./light-recipe";
@@ -133,17 +132,17 @@ test("Bridge.calculate_recipe_mix_properties", () => {
   const mix_properties = bridge.calculate_recipe_mix_properties(lightRecipe);
   expect(mix_properties).toBeDefined();
   expect(mix_properties).toBeInstanceOf(MixProperties);
-  expect(getMixProperty(mix_properties, compToPropKey(CompKey.MilkFat))).toBeCloseTo(13.6367, 4);
+  expect(getMixProperty(mix_properties, PropKey.MilkFat)).toBeCloseTo(13.6367, 4);
 });
 
 test("Bridge.balance_recipe", () => {
   const bridge = new Bridge(make_seeded_db());
 
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), 14],
-    [compToPropKey(CompKey.MSNF), 10],
-    [compToPropKey(CompKey.TotalSugars), 17],
-    [compToPropKey(CompKey.TotalSolids), 41],
+    [PropKey.MilkFat, 14],
+    [PropKey.MSNF, 10],
+    [PropKey.TotalSugars, 17],
+    [PropKey.TotalSolids, 41],
   ];
 
   const balanced = bridge.balance_recipe(lightRecipe, targets) as LightRecipe;
@@ -175,10 +174,10 @@ test("Bridge.balance_recipe scales to an explicit total_amount", () => {
   const bridge = new Bridge(make_seeded_db());
 
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), 14],
-    [compToPropKey(CompKey.MSNF), 10],
-    [compToPropKey(CompKey.TotalSugars), 17],
-    [compToPropKey(CompKey.TotalSolids), 41],
+    [PropKey.MilkFat, 14],
+    [PropKey.MSNF, 10],
+    [PropKey.TotalSugars, 17],
+    [PropKey.TotalSolids, 41],
   ];
 
   const balanced = bridge.balance_recipe(lightRecipe, targets, 1000) as LightRecipe;
@@ -200,8 +199,8 @@ test("Bridge.balance_recipe scales to an explicit total_amount", () => {
 test("Bridge.balance_recipe infers the current total when total_amount is omitted/undefined", () => {
   const bridge = new Bridge(make_seeded_db());
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), 14],
-    [compToPropKey(CompKey.MSNF), 10],
+    [PropKey.MilkFat, 14],
+    [PropKey.MSNF, 10],
   ];
 
   const originalTotal = lightRecipe.reduce((sum, line) => sum + line[1], 0);
@@ -220,18 +219,18 @@ test("Bridge.balance_recipe applies priorities", () => {
   const bridge = new Bridge(make_seeded_db());
 
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.Energy), 200],
-    [compToPropKey(CompKey.MilkFat), 12],
-    [compToPropKey(CompKey.MSNF), 8],
-    [compToPropKey(CompKey.POD), 0.5],
+    [PropKey.Energy, 200],
+    [PropKey.MilkFat, 12],
+    [PropKey.MSNF, 8],
+    [PropKey.POD, 0.5],
   ];
 
   // Same targets, but with POD raised to Critical priority.
   const prioritizedTargets: BalanceTargets = [
-    [compToPropKey(CompKey.Energy), 200],
-    [compToPropKey(CompKey.MilkFat), 12],
-    [compToPropKey(CompKey.MSNF), 8],
-    [compToPropKey(CompKey.POD), 0.5, Priority.Critical],
+    [PropKey.Energy, 200],
+    [PropKey.MilkFat, 12],
+    [PropKey.MSNF, 8],
+    [PropKey.POD, 0.5, Priority.Critical],
   ];
 
   const defaultBalanced = bridge.balance_recipe(lightRecipe, targets) as LightRecipe;
@@ -250,8 +249,8 @@ test("Bridge.balance_recipe holds a locked line fixed", () => {
   const bridge = new Bridge(make_seeded_db());
 
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), 14],
-    [compToPropKey(CompKey.MSNF), 10],
+    [PropKey.MilkFat, 14],
+    [PropKey.MSNF, 10],
   ];
 
   // Lock the Vanilla Extract line at its current amount: it must survive balancing untouched.
@@ -273,7 +272,7 @@ test("Bridge.balance_recipe holds a locked line fixed", () => {
 test("Bridge.balance_recipe throws on unknown ingredient", () => {
   const bridge = new Bridge(make_seeded_db());
   const badRecipe: LightRecipe = [["Nonexistent Ingredient", 100]];
-  const targets: BalanceTargets = [[compToPropKey(CompKey.MilkFat), 10]];
+  const targets: BalanceTargets = [[PropKey.MilkFat, 10]];
 
   expect(() => bridge.balance_recipe(badRecipe, targets)).toThrow();
 });
@@ -282,15 +281,15 @@ test("Bridge.balance_recipe translates a ServingTemp target to its ratio proxy",
   const bridge = new Bridge(make_seeded_db());
 
   const targets: BalanceTargets = [
-    [fpdToPropKey(FpdKey.ServingTemp), -13],
-    [compToPropKey(CompKey.TotalSolids), 41],
+    [PropKey.ServingTemp, -13],
+    [PropKey.TotalSolids, 41],
   ];
 
   const balanced = bridge.balance_recipe(lightRecipe, targets) as LightRecipe;
   const mixProperties = bridge.calculate_recipe_mix_properties(balanced);
 
-  expect(getMixProperty(mixProperties, fpdToPropKey(FpdKey.ServingTemp))).toBeCloseTo(-13, 2);
-  expect(getMixProperty(mixProperties, compToPropKey(CompKey.TotalSolids))).toBeCloseTo(41, 2);
+  expect(getMixProperty(mixProperties, PropKey.ServingTemp)).toBeCloseTo(-13, 2);
+  expect(getMixProperty(mixProperties, PropKey.TotalSolids)).toBeCloseTo(41, 2);
 });
 
 test("Bridge.balance_recipe translates an ABV target to its Alcohol proxy", () => {
@@ -301,7 +300,7 @@ test("Bridge.balance_recipe translates an ABV target to its Alcohol proxy", () =
     ["Grand Marnier Cordon Rouge", 10],
   ];
 
-  const targets: BalanceTargets = [[compToPropKey(CompKey.ABV), 4]];
+  const targets: BalanceTargets = [[PropKey.ABV, 4]];
 
   const balanced = bridge.balance_recipe(boozyRecipe, targets) as LightRecipe;
   const comp = bridge.calculate_recipe_composition(balanced);
@@ -313,26 +312,23 @@ test("Bridge.validate_recipe_targets reports a proxy target clash", () => {
   const bridge = new Bridge(make_seeded_db());
   // ServingTemp and HardnessAt14C both translate to an AbsNetPAC target, so together they clash.
   const targets: BalanceTargets = [
-    [fpdToPropKey(FpdKey.ServingTemp), -13],
-    [fpdToPropKey(FpdKey.HardnessAt14C), 70],
+    [PropKey.ServingTemp, -13],
+    [PropKey.HardnessAt14C, 70],
   ];
 
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
   const errors = report.issues.filter((issue) => issue.severity === Severity.Error);
 
   expect(errors.length).toBe(1);
-  expect(errors[0].keys).toEqual([
-    fpdToPropKey(FpdKey.ServingTemp),
-    fpdToPropKey(FpdKey.HardnessAt14C),
-  ]);
+  expect(errors[0].keys).toEqual([PropKey.ServingTemp, PropKey.HardnessAt14C]);
 });
 
 test("Bridge.validate_recipe_targets returns empty report for valid targets", () => {
   const bridge = new Bridge(make_seeded_db());
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), 14],
-    [compToPropKey(CompKey.MSNF), 10],
-    [compToPropKey(CompKey.TotalSugars), 17],
+    [PropKey.MilkFat, 14],
+    [PropKey.MSNF, 10],
+    [PropKey.TotalSugars, 17],
   ];
 
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
@@ -343,7 +339,7 @@ test("Bridge.validate_recipe_targets returns empty report for valid targets", ()
 
 test("Bridge.validate_recipe_targets reports OutOfDomainTarget error", () => {
   const bridge = new Bridge(make_seeded_db());
-  const targets: BalanceTargets = [[compToPropKey(CompKey.MilkFat), -5]];
+  const targets: BalanceTargets = [[PropKey.MilkFat, -5]];
 
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
 
@@ -366,8 +362,8 @@ test("Bridge.validate_recipe_targets tolerates a display-rounded target on a pin
   // Round each part to display precision, as the app does, so the implied ratio drifts off the pin.
   const round2 = (x: number) => Math.round(x * 100) / 100;
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MSNF), round2(comp.get(CompKey.MSNF))],
-    [compToPropKey(CompKey.MilkFat), round2(comp.get(CompKey.MilkFat))],
+    [PropKey.MSNF, round2(comp.get(CompKey.MSNF))],
+    [PropKey.MilkFat, round2(comp.get(CompKey.MilkFat))],
   ];
 
   // The RatioInfeasibility message is the only one carrying "the ingredients allow".
@@ -384,7 +380,7 @@ test("Bridge.validate_recipe_targets tolerates a display-rounded target on a pin
 test("Bridge.validate_recipe_targets throws on unknown ingredient", () => {
   const bridge = new Bridge(make_seeded_db());
   const badRecipe: LightRecipe = [["Nonexistent Ingredient", 100]];
-  const targets: BalanceTargets = [[compToPropKey(CompKey.MilkFat), 14]];
+  const targets: BalanceTargets = [[PropKey.MilkFat, 14]];
 
   expect(() => bridge.validate_recipe_targets(badRecipe, targets)).toThrow();
 });
@@ -450,8 +446,8 @@ test("Bridge.balance_recipe with evaporation hits post-evaporation targets", () 
 
   const post = bridge.calculate_recipe_composition(chocolatePreEvaporation, 150);
   const targets: BalanceTargets = [
-    [compToPropKey(CompKey.MilkFat), post.get(CompKey.MilkFat)],
-    [compToPropKey(CompKey.TotalSolids), post.get(CompKey.TotalSolids)],
+    [PropKey.MilkFat, post.get(CompKey.MilkFat)],
+    [PropKey.TotalSolids, post.get(CompKey.TotalSolids)],
   ];
 
   const balanced = bridge.balance_recipe(
