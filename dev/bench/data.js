@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942406874,
+  "lastUpdate": 1796942457923,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -839696,6 +839696,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.52,
             "range": "0.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a877add277ea55cd74d462e7ca91994f1cd60be9",
+          "message": "Derive TS name enums from wasm-bindgen exports\n\nThe enums that cross the WASM boundary by name, `Priority`,\n`Severity`, and the profile enums, are no longer written by hand in\nTS. Each is a `wasm_bindgen` export named `Ts<Name>`, and the new\n`enums.ts` derives from it a name object, as in `Style.IceCream`,\nwhose type is the union of its names. `makeStrEnumFromTsEnum` is now\ntyped precisely, to keep those literals.\n\n`enums.ts` reads the numeric enums from wasm-bindgen's glue, which\ndefines them without loading the WASM, so it is also an entry of its\nown, `@workspace/sci-cream/enums`, for code that can't load WASM. The\nmain entry re-exports it.\n\n`IssueView` carries the `Severity` itself, so its values become\n`Error`, `Warning`, and `Info` in place of the lowercase labels. The\n`*Name` aliases go, and code and tests use members, not literals. A\nwatcher card looks up its accent classes by severity rather than\nbuilding them from the value. CLAUDE.md documents the convention.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T14:14:05-05:00",
+          "tree_id": "baa6d82840087911af0e6f8c4c5728a1469ba3e7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a877add277ea55cd74d462e7ca91994f1cd60be9"
+        },
+        "date": 1796942344375,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.57,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.15,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.11,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 191,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 191,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.7,
+            "range": "3.79",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.5,
+            "range": "0.32",
             "unit": "ms"
           }
         ]
