@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942040700,
+  "lastUpdate": 1796942047564,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -875140,6 +875140,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2616.46,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b",
+          "message": "Mirror Rust's Severity as a TS string enum\n\n`IssueSeverity`, a union of the labels, becomes `Severity`, a string\nenum named and shaped like the Rust one, as `Priority` is: `Error`,\n`Warning`, and `Info`, valued by those labels. The app's watchers\ncompare against `Severity.Error` and the rest, not string literals.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:42:59-05:00",
+          "tree_id": "6be2ff3de0bcad44e62c850ce616645d5d4f9c3f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b"
+        },
+        "date": 1796941955029,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1339.79,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 405.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2196.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.26,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 106.77,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 21.28,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 779.29,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2617.04,
             "unit": "KB"
           }
         ]
