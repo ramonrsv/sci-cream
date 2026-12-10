@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938920517,
+  "lastUpdate": 1796939235396,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -872649,6 +872649,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2617.45,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "53506b1836b73d4ac6af1fea40e7907ff83090d4",
+          "message": "Share one issue view across balancing and profiles\n\nReplace `BalancingIssueView` and `ProfileIssueView` with one\n`wasm::IssueView { severity, keys: Vec<PropKey>, message }`, built\nfrom either issue by `From`. Balancing's keys convert to `PropKey`s,\nwhich serialize alike; a profile's one key becomes `keys: [key]`.\n\nOn the TS side, `issue.ts` holds `IssueSeverity` and `IssueView`,\nwhich replace `BalancingIssueView` and `ranges.ts`'s `ProfileIssue`\nwith its own `\"error\" | \"warning\"`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:39:13-05:00",
+          "tree_id": "41677ce933333ba9b44dcd38187e503f01be4845",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/53506b1836b73d4ac6af1fea40e7907ff83090d4"
+        },
+        "date": 1796939155968,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1339.79,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 405.98,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2195.75,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.08,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 106.77,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 21.28,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 779.04,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2616.46,
             "unit": "KB"
           }
         ]
