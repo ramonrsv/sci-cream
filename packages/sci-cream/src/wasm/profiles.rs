@@ -8,16 +8,13 @@ use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::Composition as RustComposition,
-    profiles::{Base, ComposedRanges, Profile, ProfileIssue, Style, compose_ranges, detect_base, detect_flavors},
+    profiles::{Base, ComposedRanges, Profile, Style, compose_ranges, detect_base, detect_flavors},
     properties::PropKey,
-    wasm::{Composition, error::JsResult, util::to_js},
+    wasm::{Composition, error::JsResult, issue::IssueView, util::to_js},
 };
 
 #[cfg(doc)]
-use crate::{
-    balancing::Severity,
-    profiles::{ComposedRange, PropRange},
-};
+use crate::profiles::{ComposedRange, PropRange};
 
 /// A range's bounds, flattened for the WASM/JS boundary
 #[derive(Serialize, PartialEq, Copy, Clone, Debug)]
@@ -48,24 +45,13 @@ pub struct ComposedRangeView {
     pub ideal: Option<BoundsView>,
 }
 
-/// A [`ProfileIssue`], flattened for the WASM/JS boundary, as balancing's issues are
-#[derive(Serialize, PartialEq, Eq, Debug)]
-pub struct ProfileIssueView {
-    /// The issue's [`Severity`], as a string: "error" or "warning"
-    pub severity: &'static str,
-    /// The key the issue concerns, a `PropKey` string on the JS side
-    pub key: PropKey,
-    /// The human-readable message describing the issue
-    pub message: String,
-}
-
 /// The WASM/JS-facing form of [`ComposedRanges`]
 #[derive(Serialize, PartialEq, Debug)]
 pub struct ComposedRangesView {
     /// The ranges, in [`ComposedRanges::ranges`]'s order
     pub ranges: Vec<ComposedRangeView>,
     /// The issues, in [`ComposedRanges::issues`]'s order
-    pub issues: Vec<ProfileIssueView>,
+    pub issues: Vec<IssueView>,
 }
 
 impl From<&ComposedRanges> for ComposedRangesView {
@@ -79,17 +65,7 @@ impl From<&ComposedRanges> for ComposedRangesView {
                 ideal: composed.range.ideal.as_ref().map(Into::into),
             })
             .collect();
-        let issues = composed
-            .issues
-            .iter()
-            .map(|issue| ProfileIssueView {
-                severity: issue.severity().label(),
-                key: match issue {
-                    ProfileIssue::EmptyRange { key, .. } | ProfileIssue::EmptyIdeal { key, .. } => *key,
-                },
-                message: issue.to_string(),
-            })
-            .collect();
+        let issues = composed.issues.iter().map(IssueView::from).collect();
         Self { ranges, issues }
     }
 }
@@ -146,7 +122,7 @@ mod tests {
     use super::*;
     use crate::{
         composition::CompKey,
-        profiles::{ComposedRange, Facet, Flavor, PropRange},
+        profiles::{ComposedRange, Facet, Flavor, ProfileIssue, PropRange},
     };
 
     fn sample_composed_ranges() -> ComposedRanges {
@@ -186,9 +162,9 @@ mod tests {
                         ideal: None,
                     },
                 ],
-                issues: vec![ProfileIssueView {
+                issues: vec![IssueView {
                     severity: "warning",
-                    key: CompKey::POD.into(),
+                    keys: vec![CompKey::POD.into()],
                     message: composed.issues[0].to_string(),
                 }],
             }
@@ -207,7 +183,7 @@ mod tests {
                 ],
                 "issues": [{
                     "severity": "warning",
-                    "key": "POD",
+                    "keys": ["POD"],
                     "message": "The rules of Sorbet, Alcohol push the ideal band of 'POD' outside its acceptable range",
                 }],
             })

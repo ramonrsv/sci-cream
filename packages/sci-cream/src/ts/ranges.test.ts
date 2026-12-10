@@ -77,7 +77,7 @@ test("composeRanges reports what doesn't reconcile as issues", () => {
   expect(issues).toEqual([
     {
       severity: "warning",
-      key: compToPropKey(CompKey.POD),
+      keys: [compToPropKey(CompKey.POD)],
       message:
         "The rules of Sherbet, Alcohol push the ideal band of 'POD' outside its acceptable range",
     },

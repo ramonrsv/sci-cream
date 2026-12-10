@@ -11,6 +11,7 @@ import {
   detect_flavors,
 } from "../../wasm/index";
 
+import { IssueView } from "./issue";
 import { PropKey } from "./prop-key";
 
 /** A `Style` member's name, as a profile names its style */
@@ -54,25 +55,18 @@ export interface PropRange {
   ideal: Bounds | null;
 }
 
-/** What doesn't reconcile among a profile's entries, mirroring the Rust `ProfileIssueView` */
-export interface ProfileIssue {
-  /** "error" where the key's range is empty, so it has none; "warning" where its ideal band is */
-  severity: "error" | "warning";
-  key: PropKey;
-  message: string;
-}
-
 /** A profile's composed ranges, and the issues found composing them */
 export interface ComposedRanges {
   /** Each graded key's range, in the order the profile's entries first set them */
   ranges: ReadonlyMap<PropKey, PropRange>;
-  issues: readonly ProfileIssue[];
+  /** What doesn't reconcile: an `error` per empty range, a `warning` per empty ideal band */
+  issues: readonly IssueView[];
 }
 
 /** The Rust `ComposedRangesView`, as `compose_ranges` returns it */
 interface ComposedRangesView {
   ranges: ({ key: PropKey } & PropRange)[];
-  issues: ProfileIssue[];
+  issues: IssueView[];
 }
 
 /**

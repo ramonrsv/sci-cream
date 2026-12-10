@@ -4,6 +4,7 @@ export * from "./balancing";
 export * from "./data.ingredients";
 export * from "./data.recipes";
 export * from "./hierarchy";
+export * from "./issue";
 export * from "./light-recipe";
 export * from "./optimizations";
 export * from "./prop-key";

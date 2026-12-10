@@ -19,7 +19,7 @@ use crate::{
 };
 
 #[cfg(doc)]
-use crate::{balancing::BalancingIssue, error::Error, wasm::balancing::BalancingIssueView};
+use crate::{balancing::BalancingIssue, error::Error, wasm::issue::IssueView};
 
 /// WASM Bridge for calculating recipe compositions and mix properties
 ///
@@ -389,7 +389,7 @@ impl Bridge {
     ///
     /// Returns the report flattened to a JS-facing view: an `issues` array where each entry carries
     /// `severity` as string, the affected `keys`, and a human-readable `message`. This keeps the TS
-    /// side from mirroring the [`BalancingIssue`] variants (see [`BalancingIssueView`]).
+    /// side from mirroring the [`BalancingIssue`] variants (see [`IssueView`]).
     ///
     /// `locked` is an optional array of `[lineIndex, Lock]` pairs marking the lines held fixed.
     ///

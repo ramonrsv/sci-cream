@@ -8,50 +8,24 @@ use crate::{
         BalanceKey, BalancingReport, get_all_balanceable_keys, get_all_native_balancing_keys,
         get_typical_balancing_keys,
     },
-    wasm::util::to_js,
+    wasm::{issue::IssueView, util::to_js},
 };
 
 #[cfg(doc)]
-use crate::{
-    balancing::{BalancingIssue, Severity},
-    properties::PropKey,
-};
+use crate::properties::PropKey;
 
-/// A single balancing issue, flattened for the WASM/JS boundary.
-///
-/// Carries the issue's [`Severity`] as a string ("error", "warning", or "information"), the
-/// [`BalanceKey`]s it concerns (from [`BalancingIssue::affected_keys`]), and the human-readable text
-/// (from the issue's [`Display`](std::fmt::Display) impl). Flattening here keeps the TS side from
-/// having to mirror the Rust [`BalancingIssue`] variants — it renders this view directly.
-#[derive(Serialize, Debug)]
-pub struct BalancingIssueView {
-    /// The severity of the issue, as a string ("error", "warning", or "information").
-    pub severity: &'static str,
-    /// The keys this issue concerns, for relating it back to the offending target(s).
-    pub keys: Vec<BalanceKey>,
-    /// The human-readable message describing the issue.
-    pub message: String,
-}
-
-/// The WASM/JS-facing form of a [`BalancingReport`]: a flat list of [`BalancingIssueView`]s.
+/// The WASM/JS-facing form of a [`BalancingReport`]: a flat list of [`IssueView`]s.
 #[derive(Serialize, Debug)]
 pub struct BalancingReportView {
     /// The issues found in the report.
-    pub issues: Vec<BalancingIssueView>,
+    pub issues: Vec<IssueView>,
 }
 
 impl From<&BalancingReport> for BalancingReportView {
     fn from(report: &BalancingReport) -> Self {
-        let issues = report
-            .issues
-            .iter()
-            .map(|issue| BalancingIssueView {
-                severity: issue.severity().label(),
-                keys: issue.affected_keys(),
-                message: issue.to_string(),
-            })
-            .collect();
-        Self { issues }
+        Self {
+            issues: report.issues.iter().map(IssueView::from).collect(),
+        }
     }
 }
 

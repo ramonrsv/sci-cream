@@ -397,7 +397,7 @@ fn report_balance_quality(
 /// Echoes the scenario inputs (palette `names` when given, and each target's value with its
 /// [`Priority`] when set), then the user-facing [`BalancingReport`] rendering from
 /// [`validate_balancing_targets`] — the same text that crosses the WASM boundary as
-/// `BalancingIssueView.message`. Snapshotting it keeps the wording under review: clear, correctly
+/// `IssueView.message`. Snapshotting it keeps the wording under review: clear, correctly
 /// attributed to keys, and free of spurious or duplicate issues.
 fn report_balancing_issues(
     comps: &[Composition],

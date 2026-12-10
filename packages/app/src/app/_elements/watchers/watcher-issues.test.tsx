@@ -5,17 +5,17 @@ import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
 import { WatcherIssues } from "@/app/_elements/watchers/watcher-issues";
 
-import { BalancingIssueView, CompKey, compToPropKey } from "@workspace/sci-cream";
+import { CompKey, IssueView, compToPropKey } from "@workspace/sci-cream";
 
 const MILK_FAT = compToPropKey(CompKey.MilkFat);
 
-const errorIssue: BalancingIssueView = {
+const errorIssue: IssueView = {
   severity: "error",
   keys: [MILK_FAT],
   message: "Milk Fat target -2 is negative",
 };
 
-const warningIssue: BalancingIssueView = {
+const warningIssue: IssueView = {
   severity: "warning",
   keys: [MILK_FAT],
   message: "Milk Fat target 99 is outside the reachable range [0, 40]",
@@ -71,7 +71,7 @@ describe("WatcherIssues", () => {
   });
 
   it("surfaces information notes after errors and warnings, counted as notes", () => {
-    const infoIssue: BalancingIssueView = {
+    const infoIssue: IssueView = {
       severity: "information",
       keys: [MILK_FAT],
       message: "3 targets with only 2 ingredients: at most 1 can be met exactly",

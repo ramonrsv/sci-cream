@@ -2,7 +2,7 @@
 
 import { AlertCircle, AlertTriangle, Info, X } from "lucide-react";
 
-import { BalancingIssueView, IssueSeverity } from "@workspace/sci-cream";
+import { IssueSeverity, IssueView } from "@workspace/sci-cream";
 
 import { COMPONENT_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
@@ -48,7 +48,7 @@ export function WatcherIssues({
   extraError,
   className = "",
 }: {
-  issues: BalancingIssueView[];
+  issues: IssueView[];
   extraError?: string;
   className?: string;
 }) {
