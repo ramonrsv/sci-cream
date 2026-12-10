@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796945736575,
+  "lastUpdate": 1796945958806,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -878461,6 +878461,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2641.63,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "08bf6f6ee982f1f8bf2394430c8221fdf3bda879",
+          "message": "Name property keys as PropKey members\n\n`PropKey` becomes a name object in `enums.ts`, joining the names of\n`CompKey`, `RatioKey`, and `FpdKey`, so a key is `PropKey.MilkFat`\nwhere it was `compToPropKey(CompKey.MilkFat)`, across the app, the\ncrate's tests, the benches, and the README. `PropKeyObj` goes, and\n`getPropKeys` returns `PropKey`'s values, already in order. The\nconverters stay for keys held as numbers.\n\nThe old type, the keys of `PropKeyObj`, also took numbers; the bench\nand two of `prop-key.test.ts`'s casts now say what they pass.\n`PropKeyObj`'s tests port to `PropKey`, and `hierarchy.test.ts`\nnames its keys as members.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:22:21-05:00",
+          "tree_id": "c1eb7989806d2ab540b77a05a1f89981ed1340b8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/08bf6f6ee982f1f8bf2394430c8221fdf3bda879"
+        },
+        "date": 1796945868491,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1340.15,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 405.95,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2103.67,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 654.43,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 108.86,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.18,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 785.06,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2639.96,
             "unit": "KB"
           }
         ]
