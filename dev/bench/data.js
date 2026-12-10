@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796937800921,
+  "lastUpdate": 1796937859537,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -734061,6 +734061,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.95%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2b48c24d26dc8ad0fd71188bb0a6928623e85e4",
+          "message": "Compose property ranges by mix profile\n\nA `Profile` names a mix's style, with the tier and base the style\ntakes, and its flavors, each a facet with an entry of range rules in\n`profiles::entries`. A `StyleProfile` carries each style's own tier\nand base enums, under its tradition's names: ice cream's eight tiers\nand its egg-free, normal, and custard bases, gelato's white and\nyellow bases, and frozen yogurt's non-fat and regular tiers. No\nprofile can name a tier or base its style doesn't take.\n\n`compose_ranges` folds the entries in layers, style, tier, base, then\nflavors, each applying its `Set`, `Scale`, `Shift`, and `Clamp`\noperations in that order, so any set of flavors composes without data\nof its own. Each key gets a `PropRange`, an acceptable range with an\noptional ideal band, clipped to the key's target domain.\n\nWhat doesn't reconcile is a `ProfileIssue`: a range left empty, an\nerror, which leaves the key out of the ranges, or an ideal band pushed\noutside its range, a warning.\n\n`detect_base` and `detect_flavors` read a mix's base and flavors from\nits composition: custard at 2.5% yolk solids, Cree's minimum, the\negg-free bases up to 0.5% egg solids, chocolate at 2% cocoa SNF, nut\nat 2% nut SNF, and alcohol at 1.5% ABV.\n\n`target_domain` moves from balancing to each key type, with `PropKey`\npassing it through, as `BalanceKey` does.\n\nThe ranges are Sci-Cream's, informed by the sources each entry cites.\nTests check that every valid profile composes to sound ranges, and the\nembedded reference recipes against their profiles' ranges, with the\nknown misses listed.\n\nThe docs of the styles, tiers, and bases give their loose ties to US\nand EU regulation, citing two new references: Regulation (EC) No\n1924/2006 and the Euroglaces code for edible ices. The chocolate line\ncites two more, for Codex's revoked standard for edible ices, the\nstyles' docs one more, Underbelly's article on what gelato is, and the\negg fat ranges one more, USDA's frozen pasteurized egg yolk. Ice\ncream's bases cite three more, for traditional Philadelphia style:\nFarmer's and Rorer's cookbooks and Lebovitz's The Perfect Scoop.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T10:09:08-05:00",
+          "tree_id": "619f7a91541c575983a08c269fec88d8db858fe4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2b48c24d26dc8ad0fd71188bb0a6928623e85e4"
+        },
+        "date": 1796937747575,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46921,
+            "range": "±1.52%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 431226,
+            "range": "±0.56%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 30765,
+            "range": "±1.20%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 338381,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
