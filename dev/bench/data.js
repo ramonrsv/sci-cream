@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938779088,
+  "lastUpdate": 1796938869886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -836109,6 +836109,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.02,
             "range": "0.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0",
+          "message": "Serialize all WASM results JSON-compatibly\n\nShare profiles' `to_js` as `wasm::util::to_js` and route every\nRust-to-JS serialization through it, so the whole module hands JS\n`null` for `None` and plain objects for maps, including the structs\n`#[serde(flatten)]` serializes as maps. No output changes: the calls\nthat used the default serializer carry no `Option`s or maps.\n\n`Recipe::validate_targets` now returns a `BalancingReportView`, the\nshape the bridge's `validate_recipe_targets` returns, rather than the\nraw `BalancingReport`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T11:58:47-05:00",
+          "tree_id": "28b2a36564921da7b6b9c83ceaf64a4455a62c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0"
+        },
+        "date": 1796938735307,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 73.97,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.06,
+            "range": "4.19",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.04,
+            "range": "4.19",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 188.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 188.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.91,
+            "range": "3.93",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.01,
+            "range": "0.37",
             "unit": "ms"
           }
         ]
