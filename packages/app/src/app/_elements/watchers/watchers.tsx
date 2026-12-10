@@ -79,6 +79,7 @@ import {
   prop_key_as_short_str,
   Priority,
   BalancingReport,
+  Severity,
   type LightRecipe,
   type BalanceTargets,
   type BalanceLocks,
@@ -383,7 +384,7 @@ export function WatcherCard({
               data-testid={`watcher-card-${String(propKey)}-issue`}
               data-severity={issue.severity}
             >
-              {issue.severity === "error" ? (
+              {issue.severity === Severity.Error ? (
                 <AlertCircle size={COMPONENT_ACTION_ICON_SIZE - 5} />
               ) : (
                 <AlertTriangle size={COMPONENT_ACTION_ICON_SIZE - 5} />
@@ -837,7 +838,7 @@ export function WatchersView({
   }, [wasmBridge, main, balanceTargetsKey, balanceLocksKey]);
 
   const issues = report?.issues ?? [];
-  const errorCount = issues.filter((issue) => issue.severity === "error").length;
+  const errorCount = issues.filter((issue) => issue.severity === Severity.Error).length;
   const hasErrors = errorCount > 0;
 
   // Per-key issue marks for the cards: an issue may touch several keys, and a key may collect
@@ -849,7 +850,7 @@ export function WatchersView({
         const existing = map[key as PropKey];
         if (existing) {
           existing.titles.push(message);
-          if (severity === "error") existing.severity = "error";
+          if (severity === Severity.Error) existing.severity = Severity.Error;
         } else {
           map[key as PropKey] = { severity, titles: [message] };
         }

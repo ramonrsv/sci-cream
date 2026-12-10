@@ -1,10 +1,15 @@
 import { PropKey } from "./prop-key";
 
 /**
- * Severity of an issue: `error` makes the result unsound, `warning` makes it suspect, and
- * `information` is an advisory note, such as balancing's over-determination, that blocks nothing.
+ * An issue's severity, mirroring the Rust `Severity` with its labels as values: `Error` makes the
+ * result unsound, `Warning` makes it suspect, and `Info` is an advisory note, such as balancing's
+ * over-determination, that blocks nothing.
  */
-export type IssueSeverity = "error" | "warning" | "information";
+export enum Severity {
+  Error = "error",
+  Warning = "warning",
+  Info = "information",
+}
 
 /**
  * A single issue, flattened for rendering, mirroring the Rust `IssueView`
@@ -15,8 +20,8 @@ export type IssueSeverity = "error" | "warning" | "information";
  * therefore need no TypeScript changes — they surface here automatically.
  */
 export interface IssueView {
-  /** Only balancing's issues are ever `information` */
-  severity: IssueSeverity;
+  /** Only balancing's issues are ever `Info` */
+  severity: Severity;
   /** The keys the issue concerns; a profile's issue has one */
   keys: PropKey[];
   message: string;

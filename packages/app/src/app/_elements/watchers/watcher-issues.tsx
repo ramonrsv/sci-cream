@@ -2,7 +2,7 @@
 
 import { AlertCircle, AlertTriangle, Info, X } from "lucide-react";
 
-import { IssueSeverity, IssueView } from "@workspace/sci-cream";
+import { IssueView, Severity } from "@workspace/sci-cream";
 
 import { COMPONENT_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
@@ -12,7 +12,7 @@ import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
  * a key collects several issues, error severity wins over warning.
  */
 export interface KeyIssue {
-  severity: IssueSeverity;
+  severity: Severity;
   titles: string[];
 }
 
@@ -52,9 +52,9 @@ export function WatcherIssues({
   extraError?: string;
   className?: string;
 }) {
-  const errors = issues.filter((issue) => issue.severity === "error");
-  const warnings = issues.filter((issue) => issue.severity === "warning");
-  const infos = issues.filter((issue) => issue.severity === "information");
+  const errors = issues.filter((issue) => issue.severity === Severity.Error);
+  const warnings = issues.filter((issue) => issue.severity === Severity.Warning);
+  const infos = issues.filter((issue) => issue.severity === Severity.Info);
   const errorCount = errors.length + (extraError ? 1 : 0);
   const warningCount = warnings.length;
   const infoCount = infos.length;
