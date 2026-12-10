@@ -40,35 +40,35 @@ export function fpdToPropKey(fpd_key: FpdKey): PropKey {
 }
 
 /** Returns true if the given `PropKey` corresponds to a `CompKey`. */
-export function isCompKey(prop_key: PropKey): boolean {
-  return COMP_KEY_SET.has(prop_key as string);
+export function isCompKey(prop_key: PropKey): prop_key is keyof typeof CompKey {
+  return COMP_KEY_SET.has(prop_key);
 }
 
 /** Returns true if the given `PropKey` corresponds to a `RatioKey`. */
-export function isRatioKey(prop_key: PropKey): boolean {
-  return RATIO_KEY_SET.has(prop_key as string);
+export function isRatioKey(prop_key: PropKey): prop_key is keyof typeof RatioKey {
+  return RATIO_KEY_SET.has(prop_key);
 }
 
 /** Returns true if the given `PropKey` corresponds to an `FpdKey`. */
-export function isFpdKey(prop_key: PropKey): boolean {
-  return FPD_KEY_SET.has(prop_key as string);
+export function isFpdKey(prop_key: PropKey): prop_key is keyof typeof FpdKey {
+  return FPD_KEY_SET.has(prop_key);
 }
 
 /** Converts a `PropKey` to its equivalent `CompKey` value, throwing if it's not a `CompKey`. */
 export function propToCompKey(prop_key: PropKey): CompKey {
-  if (isCompKey(prop_key)) return CompKey[prop_key as keyof typeof CompKey];
+  if (isCompKey(prop_key)) return CompKey[prop_key];
   throw new Error("PropKey is not a CompKey: " + prop_key);
 }
 
 /** Converts a `PropKey` to its equivalent `RatioKey` value, throwing if it's not a `RatioKey`. */
 export function propToRatioKey(prop_key: PropKey): RatioKey {
-  if (isRatioKey(prop_key)) return RatioKey[prop_key as keyof typeof RatioKey];
+  if (isRatioKey(prop_key)) return RatioKey[prop_key];
   throw new Error("PropKey is not a RatioKey: " + prop_key);
 }
 
 /** Converts a `PropKey` to its equivalent `FpdKey` value, throwing if it's not an `FpdKey`. */
 export function propToFpdKey(prop_key: PropKey): FpdKey {
-  if (isFpdKey(prop_key)) return FpdKey[prop_key as keyof typeof FpdKey];
+  if (isFpdKey(prop_key)) return FpdKey[prop_key];
   throw new Error("PropKey is not an FpdKey: " + prop_key);
 }
 
@@ -89,9 +89,9 @@ function dispatchPropKeyCallback<T>(
   onRatio: (k: RatioKey) => T,
   onFpd: (k: FpdKey) => T,
 ): T {
-  if (isCompKey(prop_key)) return onComp(CompKey[prop_key as keyof typeof CompKey]);
-  if (isRatioKey(prop_key)) return onRatio(RatioKey[prop_key as keyof typeof RatioKey]);
-  if (isFpdKey(prop_key)) return onFpd(FpdKey[prop_key as keyof typeof FpdKey]);
+  if (isCompKey(prop_key)) return onComp(CompKey[prop_key]);
+  if (isRatioKey(prop_key)) return onRatio(RatioKey[prop_key]);
+  if (isFpdKey(prop_key)) return onFpd(FpdKey[prop_key]);
   throw new Error("Invalid PropKey: " + prop_key);
 }
 
@@ -166,9 +166,8 @@ export function isPropKeyQuantity(prop_key: PropKey): boolean {
 /**
  * Returns `true` when a `PropKey` is meaningful in a whole-mix context, not per-ingredient.
  *
- * Non-ratio keys are always mix-meaningful. A ratio key is filtered out only when its
- * `KeyScope` is `Ingredient` (e.g. sweetener-classification ratios like PAC:POD that describe a
- * single ingredient, not a mix). Used to filter property/target dropdowns for mix composition.
+ * Non-ratio keys always are; a ratio key is not when its `KeyScope` is `Ingredient`, as for
+ * sweetener-classification ratios like PAC:POD, which describe a single ingredient, not a mix.
  */
 export function isPropKeyMixScope(prop_key: PropKey): boolean {
   return !isRatioKey(prop_key) || ratio_key_scope(propToRatioKey(prop_key)) !== KeyScope.Ingredient;
