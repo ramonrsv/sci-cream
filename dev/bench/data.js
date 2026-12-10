@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796945173582,
+  "lastUpdate": 1796945736575,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -689470,6 +689470,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 729.38,
             "range": "30.82",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b8958c8ba777344ca5e8f726b1c2c6d1204764dc",
+          "message": "Derive Category's names and drop schema-category\n\nThe Rust `Category` exports as `TsCategory`, and `enums.ts` derives\nthe `Category` name object from it, as it does the other enums that\ncross by name. The Drizzle schema builds `categoryEnum` from it,\nthrough `@workspace/sci-cream/enums`, which drizzle-kit loads without\nWASM, so the hand-written `schema-category.js`, its package export,\nand its parity test go. `db:generate` reports no schema change.\n\nTests that build an `Ingredient` from the numeric enum name it\n`TsCategory`, and the seed script and its test cast a spec's\ncategory `as Category`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:01:25-05:00",
+          "tree_id": "70cc1315c78eef7bb7930976e74363158fc7ce9e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b8958c8ba777344ca5e8f726b1c2c6d1204764dc"
+        },
+        "date": 1796945646778,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 102.16,
+            "range": "44.50",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 795.63,
+            "range": "14.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.38,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.25,
+            "range": "3.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 115.38,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 61.38,
+            "range": "4.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.2,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.08,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 548,
+            "range": "24.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 583.5,
+            "range": "20.83",
             "unit": "ms"
           }
         ]
