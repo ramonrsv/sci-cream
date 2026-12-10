@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938239457,
+  "lastUpdate": 1796938245890,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -129316,6 +129316,204 @@ window.BENCHMARK_DATA = {
           {
             "name": "fast_interpolate_pairs(near_end)",
             "value": 11,
+            "range": "± 0",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2b48c24d26dc8ad0fd71188bb0a6928623e85e4",
+          "message": "Compose property ranges by mix profile\n\nA `Profile` names a mix's style, with the tier and base the style\ntakes, and its flavors, each a facet with an entry of range rules in\n`profiles::entries`. A `StyleProfile` carries each style's own tier\nand base enums, under its tradition's names: ice cream's eight tiers\nand its egg-free, normal, and custard bases, gelato's white and\nyellow bases, and frozen yogurt's non-fat and regular tiers. No\nprofile can name a tier or base its style doesn't take.\n\n`compose_ranges` folds the entries in layers, style, tier, base, then\nflavors, each applying its `Set`, `Scale`, `Shift`, and `Clamp`\noperations in that order, so any set of flavors composes without data\nof its own. Each key gets a `PropRange`, an acceptable range with an\noptional ideal band, clipped to the key's target domain.\n\nWhat doesn't reconcile is a `ProfileIssue`: a range left empty, an\nerror, which leaves the key out of the ranges, or an ideal band pushed\noutside its range, a warning.\n\n`detect_base` and `detect_flavors` read a mix's base and flavors from\nits composition: custard at 2.5% yolk solids, Cree's minimum, the\negg-free bases up to 0.5% egg solids, chocolate at 2% cocoa SNF, nut\nat 2% nut SNF, and alcohol at 1.5% ABV.\n\n`target_domain` moves from balancing to each key type, with `PropKey`\npassing it through, as `BalanceKey` does.\n\nThe ranges are Sci-Cream's, informed by the sources each entry cites.\nTests check that every valid profile composes to sound ranges, and the\nembedded reference recipes against their profiles' ranges, with the\nknown misses listed.\n\nThe docs of the styles, tiers, and bases give their loose ties to US\nand EU regulation, citing two new references: Regulation (EC) No\n1924/2006 and the Euroglaces code for edible ices. The chocolate line\ncites two more, for Codex's revoked standard for edible ices, the\nstyles' docs one more, Underbelly's article on what gelato is, and the\negg fat ranges one more, USDA's frozen pasteurized egg yolk. Ice\ncream's bases cite three more, for traditional Philadelphia style:\nFarmer's and Rorer's cookbooks and Lebovitz's The Perfect Scoop.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T10:09:08-05:00",
+          "tree_id": "619f7a91541c575983a08c269fec88d8db858fe4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2b48c24d26dc8ad0fd71188bb0a6928623e85e4"
+        },
+        "date": 1796938131373,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "bridge.calculate_recipe_composition",
+            "value": 4564,
+            "range": "± 118",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bridge.calculate_recipe_mix_properties",
+            "value": 177269,
+            "range": "± 1390",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "recipe.calculate_composition",
+            "value": 2841,
+            "range": "± 31",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "recipe.calculate_mix_properties",
+            "value": 174908,
+            "range": "± 1282",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sweetener_spec_to_composition",
+            "value": 5134,
+            "range": "± 17",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_simple_spec_to_composition(milk)",
+            "value": 4955,
+            "range": "± 72",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(milk_g)",
+            "value": 5020,
+            "range": "± 18",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(milk_ml)",
+            "value": 5054,
+            "range": "± 60",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(sweet_g)",
+            "value": 5020,
+            "range": "± 30",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(sweet_ml)",
+            "value": 5193,
+            "range": "± 43",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_sheet_spec_to_composition(milk)",
+            "value": 5327,
+            "range": "± 148",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_sheet_spec_to_composition(sweet)",
+            "value": 5312,
+            "range": "± 147",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "balance_compositions_nalgebra(recipe...)",
+            "value": 110988,
+            "range": "± 658",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "balance_compositions_nnls(recipe...)",
+            "value": 114467,
+            "range": "± 1014",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "validate_balancing_targets(native_keys)",
+            "value": 234839813,
+            "range": "± 710680",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "validate_balancing_targets(typical_keys)",
+            "value": 630080,
+            "range": "± 5729",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/get_sweep",
+            "value": 6652,
+            "range": "± 125",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/fast_get_sweep",
+            "value": 70,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/build",
+            "value": 6488,
+            "range": "± 34",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Interpolation, Goff & Hartel)",
+            "value": 104909,
+            "range": "± 606",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Polynomial, Goff & Hartel)",
+            "value": 101156,
+            "range": "± 799",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "value": 171282,
+            "range": "± 1797",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "value": 169368,
+            "range": "± 913",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(sweep)",
+            "value": 328429,
+            "range": "± 3087",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(sweep)",
+            "value": 14369,
+            "range": "± 84",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(near_start)",
+            "value": 4,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(near_end)",
+            "value": 633,
+            "range": "± 50",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(near_start)",
+            "value": 14,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(near_end)",
+            "value": 14,
             "range": "± 0",
             "unit": "ns/iter"
           }
