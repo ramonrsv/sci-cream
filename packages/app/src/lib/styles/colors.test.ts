@@ -14,6 +14,10 @@ import {
   worseStatusColor,
 } from "./colors";
 
+import { PropKey } from "@workspace/sci-cream";
+
+import { ICE_CREAM_RANGES } from "@/__tests__/unit/util";
+
 test("addOrUpdateAlpha correctly replaces alpha value", () => {
   expect(addOrUpdateAlpha("rgba(100, 150, 200, 0.8)", 0.5)).toBe("rgba(100, 150, 200, 0.5)");
 });
@@ -77,7 +81,7 @@ test("getTargetColor with custom stepPercent", () => {
 });
 
 test("getRangeColor returns correct colors based on value's position in range", () => {
-  const range = { min: 0, max: 100 };
+  const range = { acceptable: { min: 0, max: 100 }, ideal: { min: 15, max: 85 } };
   expect(getRangeColor(15, range)).toBe(Color.GraphGreen);
   expect(getRangeColor(50, range)).toBe(Color.GraphGreen);
   expect(getRangeColor(75, range)).toBe(Color.GraphGreen);
@@ -89,8 +93,32 @@ test("getRangeColor returns correct colors based on value's position in range", 
   expect(getRangeColor(130, range)).toBe(Color.GraphRedDull);
 });
 
+test("getRangeColor is green across the acceptable range where there is no ideal band", () => {
+  const range = { acceptable: { min: 0, max: 100 }, ideal: null };
+  expect(getRangeColor(0, range)).toBe(Color.GraphGreen);
+  expect(getRangeColor(50, range)).toBe(Color.GraphGreen);
+  expect(getRangeColor(100, range)).toBe(Color.GraphGreen);
+  expect(getRangeColor(-15, range)).toBe(Color.GraphOrange);
+  expect(getRangeColor(115, range)).toBe(Color.GraphOrange);
+  expect(getRangeColor(-30, range)).toBe(Color.GraphRedDull);
+  expect(getRangeColor(130, range)).toBe(Color.GraphRedDull);
+});
+
+test("getRangeColor grades against a profile's ranges", () => {
+  // A salt-free mix is green on Salt 0-0.2, which has no ideal band.
+  const salt = ICE_CREAM_RANGES.get(PropKey.Salt)!;
+  expect(salt).toEqual({ acceptable: { min: 0, max: 0.2 }, ideal: null });
+  expect(getRangeColor(0, salt)).toBe(Color.GraphGreen);
+
+  // TotalFats 10 is acceptable, 0-30, but short of its ideal band, 12-20.
+  const totalFats = ICE_CREAM_RANGES.get(PropKey.TotalFats)!;
+  expect(totalFats).toEqual({ acceptable: { min: 0, max: 30 }, ideal: { min: 12, max: 20 } });
+  expect(getRangeColor(10, totalFats)).toBe(Color.GraphYellow);
+  expect(getRangeColor(16, totalFats)).toBe(Color.GraphGreen);
+});
+
 test("getRangeColor with custom stepPercent", () => {
-  const range = { min: 0, max: 100 };
+  const range = { acceptable: { min: 0, max: 100 }, ideal: { min: 20, max: 80 } };
   expect(getRangeColor(20, range, 0.2)).toBe(Color.GraphGreen);
   expect(getRangeColor(50, range, 0.2)).toBe(Color.GraphGreen);
   expect(getRangeColor(80, range, 0.2)).toBe(Color.GraphGreen);

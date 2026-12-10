@@ -197,6 +197,20 @@ describe("RangeMeter", () => {
     expect(parseFloat(band.style.right)).toBeCloseTo(100 - pct(range.max));
   });
 
+  it("marks the ideal band across the acceptable band, or none without one", () => {
+    const { container } = render(
+      <RangeMeter range={range} ideal={{ min: 2, max: 7 }} valueColor="red" />,
+    );
+    const band = container.querySelector<HTMLElement>(".range-meter-band")!;
+    expect(band.style.getPropertyValue("--ideal-from")).toBe("20%");
+    expect(band.style.getPropertyValue("--ideal-to")).toBe("70%");
+
+    const { container: noIdeal } = render(<RangeMeter range={range} valueColor="red" />);
+    const plainBand = noIdeal.querySelector<HTMLElement>(".range-meter-band")!;
+    expect(plainBand.style.getPropertyValue("--ideal-from")).toBe("");
+    expect(plainBand.style.getPropertyValue("--ideal-to")).toBe("");
+  });
+
   it("renders the value marker at its normalized position, tagged with the testid prefix", () => {
     const { getByTestId } = render(
       <RangeMeter range={range} value={5} valueColor="red" testIdPrefix="rm" />,

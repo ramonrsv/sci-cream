@@ -78,8 +78,9 @@ interface TickMarkerOpts {
 }
 
 interface RangeMeterOptions {
-  bandRanges: ({ yMin: number; yMax: number } | null)[];
+  bands: { index: number; yMin: number; yMax: number; idealFrom: number; idealTo: number }[];
   bandColor: string;
+  bandOuterColor: string;
   tickMarkers: TickMarkerOpts[];
   horizontal: boolean;
 }
@@ -329,20 +330,34 @@ describe("PropertiesBarChart", () => {
       const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
 
-      const { bandRanges } = capturedBarProps!.options.plugins.rangeMeter;
-      expect(bandRanges).toHaveLength(propKeys.length);
+      // The range key has a band, and the range-less key none.
+      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
+      expect(bands.map((band) => band.index)).toEqual([0]);
 
       // The range key's band is the acceptable range mapped into its normalized domain.
       const range = acceptableRange(rangeKey)!;
       const value = truePropValue(mixProperties!, mixTotal!, rangeKey);
       const domain = computeMeterDomain([range.min, range.max, value])!;
-      expect(bandRanges[0]).not.toBeNull();
-      expect(bandRanges[0]!.yMin).toBeCloseTo(valueToMeterPct(range.min, domain));
-      expect(bandRanges[0]!.yMax).toBeCloseTo(valueToMeterPct(range.max, domain));
-      expect(bandRanges[0]!.yMin).toBeLessThan(bandRanges[0]!.yMax);
+      expect(bands[0].yMin).toBeCloseTo(valueToMeterPct(range.min, domain));
+      expect(bands[0].yMax).toBeCloseTo(valueToMeterPct(range.max, domain));
+      expect(bands[0].yMin).toBeLessThan(bands[0].yMax);
+    });
 
-      // The range-less key has no band.
-      expect(bandRanges[1]).toBeNull();
+    it("should mark the ideal band within each band, or the whole band without one", () => {
+      // MSNF's ideal band, 10-12, runs from half to 70% of its acceptable range, 5-15.
+      expect(ICE_CREAM_RANGES.get(PropKey.MSNF)).toEqual({
+        acceptable: { min: 5, max: 15 },
+        ideal: { min: 10, max: 12 },
+      });
+      expect(ICE_CREAM_RANGES.get(PropKey.MilkFat)?.ideal).toBeNull();
+      renderFromContext([RecipeID.Main], [PropKey.MSNF, PropKey.MilkFat]);
+
+      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
+      expect(bands.map((band) => band.index)).toEqual([0, 1]);
+      expect(bands[0].idealFrom).toBeCloseTo(0.5);
+      expect(bands[0].idealTo).toBeCloseTo(0.7);
+      expect(bands[1].idealFrom).toBe(0);
+      expect(bands[1].idealTo).toBe(1);
     });
   });
 
@@ -504,7 +519,7 @@ describe("PropertiesBarChart", () => {
 
     it("FillRange frames the acceptable range with symmetric padding on the track", () => {
       renderFromContext([RecipeID.Main], [MSNF], undefined, NormMode.FillRange);
-      const band = capturedBarProps!.options.plugins.rangeMeter.bandRanges[0]!;
+      const band = capturedBarProps!.options.plugins.rangeMeter.bands[0];
       // domain === range, so the band sits at the padded range edges regardless of the values.
       expect(band.yMin).toBeCloseTo(100 / 7);
       expect(band.yMax).toBeCloseTo(600 / 7);
@@ -761,8 +776,8 @@ describe("PropertiesChartView", () => {
       // Every property is absent or zero on an empty recipe, so no bar is drawn.
       capturedBarProps!.data.datasets[0].data.forEach((v) => expect(v).toBeNaN());
       // Keys that carry an acceptable range still render their band.
-      const { bandRanges } = capturedBarProps!.options.plugins.rangeMeter;
-      expect(bandRanges.some((band) => band !== null)).toBe(true);
+      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
+      expect(bands.length).toBeGreaterThan(0);
     });
 
     it("should normalize values and use plain (unscaled) labels", async () => {

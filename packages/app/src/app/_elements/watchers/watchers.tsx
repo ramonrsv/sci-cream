@@ -79,6 +79,7 @@ import {
   type LightRecipe,
   type BalanceTargets,
   type BalanceLocks,
+  type Bounds,
   type PropRange,
 } from "@workspace/sci-cream";
 
@@ -203,6 +204,12 @@ function formatRange(range: { min: number; max: number }): string {
   return `[${formatCompositionValue(range.min).trim()}, ${formatCompositionValue(range.max).trim()}]`;
 }
 
+/** A range meter's title: its acceptable range, and its ideal band where it has one */
+function meterTitle(acceptable: Bounds, ideal: Bounds | undefined): string {
+  const title = `Acceptable range ${formatRange(acceptable)}`;
+  return ideal ? `${title}, ideal ${formatRange(ideal)}` : title;
+}
+
 /**
  * Filter a `TargetsMap` to balanceable entries that are currently watched (in `enabledSet`), as
  * the `[keyName, value, priority?][]` expected by `Bridge.balance_recipe` for the flat name <-> JS.
@@ -314,12 +321,13 @@ export function WatcherCard({
   onRemove: () => void;
 }) {
   const acceptable = range?.acceptable;
+  const ideal = range?.ideal ?? undefined;
   const mainVal = getDisplayValue(propKey, main);
 
   // Compare against the rounded value, so the card grades what the user reads off it.
   const mainRound = roundToCompositionValueFormat(mainVal);
 
-  const colorInputVals = { range: acceptable, value: mainRound, target };
+  const colorInputVals = { range, value: mainRound, target };
   // The rail follows the chosen `colorMode`; the meter marker always tracks range position.
   const railColor: Color = resolveStatusColor(colorMode, colorInputVals);
   const markerColor: Color = resolveStatusColor(ColorMode.Range, colorInputVals);
@@ -482,12 +490,12 @@ export function WatcherCard({
           )}
         </div>
 
-        {/* Range meter (signature): acceptable band + current marker + target/reference ticks */}
+        {/* Range meter (signature): acceptable and ideal bands, marker, target/reference ticks */}
         {showRange && meterRange && (
           <div
             className="flex items-center gap-1"
             aria-hidden
-            title={`Acceptable range ${formatRange(meterRange)}`}
+            title={meterTitle(meterRange, ideal)}
           >
             <span className="text-secondary text-[10px] leading-none">
               {formatCompositionValue(meterRange.min).trim()}
@@ -495,6 +503,7 @@ export function WatcherCard({
             {/* Marker and ref ticks share one scale, so both take the rounded display value. */}
             <RangeMeter
               range={meterRange}
+              ideal={ideal}
               value={mainRound}
               valueColor={getCssColor(markerColor)}
               refs={

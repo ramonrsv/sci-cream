@@ -87,8 +87,18 @@ import {
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-/** A vertical band marking the acceptable range for one property, in chart (modified) units. */
-type BandRange = { yMin: number; yMax: number } | null;
+/**
+ * A band marking the acceptable range of the property at `index`, in chart (modified) units, its
+ * ideal band running `idealFrom` to `idealTo` of its length, as fractions; the whole band without
+ * one.
+ */
+interface Band {
+  index: number;
+  yMin: number;
+  yMax: number;
+  idealFrom: number;
+  idealTo: number;
+}
 
 /**
  * A series rendered as horizontal tick markers across the bars — a reference recipe or the
@@ -105,8 +115,15 @@ interface TickMarker {
 
 /** Per-instance options the {@link rangeMeterPlugin} reads from `options.plugins.rangeMeter`. */
 interface RangeMeterOptions {
-  bandRanges: BandRange[];
+  /**
+   * The properties' bands, none for a property without one: Chart.js resolves an options array of
+   * objects item by item, so a `null` in it would read as an object.
+   */
+  bands: Band[];
+  /** Tint over the ideal band */
   bandColor: string;
+  /** Tint over the rest of the acceptable range */
+  bandOuterColor: string;
   tickMarkers: TickMarker[];
   /** When `true`, bars run horizontally (`indexAxis: "y"`); the overlay geometry is mirrored. */
   horizontal: boolean;
@@ -202,7 +219,8 @@ function barCrossAxis(
 }
 
 /**
- * Draws the range-meter overlay: a soft acceptable-range band behind each bar and each tick-marker
+ * Draws the range-meter overlay: a soft acceptable-range band behind each bar, green over the ideal
+ * band and yellow outside it, as the watcher meter's `.range-meter-band`, and each tick-marker
  * series (reference recipes, balancing targets) across the bars. Geometry tracks the bar elements,
  * mirrored when `options.horizontal`. Reads its data from `options.plugins.rangeMeter`.
  */
@@ -210,7 +228,7 @@ const rangeMeterPlugin: Plugin<"bar", RangeMeterOptions> = {
   id: "rangeMeter",
 
   beforeDatasetsDraw(chart, _args, options) {
-    if (!options?.bandRanges) return;
+    if (!options?.bands?.length) return;
 
     const { ctx, chartArea } = chart;
     const meta = chart.getDatasetMeta(0);
@@ -219,11 +237,10 @@ const rangeMeterPlugin: Plugin<"bar", RangeMeterOptions> = {
 
     ctx.save();
     clipToChartArea(ctx, chartArea);
-    ctx.fillStyle = options.bandColor;
 
-    options.bandRanges.forEach((range, i) => {
-      const el = meta.data[i];
-      if (!range || !el) return;
+    options.bands.forEach((band) => {
+      const el = meta.data[band.index];
+      if (!el) return;
 
       const { center, thickness } = barCrossAxis(el, horizontal);
       const r = valueSpanRect(
@@ -231,10 +248,24 @@ const rangeMeterPlugin: Plugin<"bar", RangeMeterOptions> = {
         valueScale,
         center,
         thickness * BAND_WIDTH_FACTOR,
-        range.yMin,
-        range.yMax,
+        band.yMin,
+        band.yMax,
       );
       const radius = Math.min(BAND_CORNER_RADIUS, Math.abs(r.w) / 2, Math.abs(r.h) / 2);
+
+      // Hard stops along the value axis, from the band's `yMin` end to its `yMax` end.
+      const from = valueScale.getPixelForValue(band.yMin);
+      const to = valueScale.getPixelForValue(band.yMax);
+      const gradient = horizontal
+        ? ctx.createLinearGradient(from, 0, to, 0)
+        : ctx.createLinearGradient(0, from, 0, to);
+      gradient.addColorStop(0, options.bandOuterColor);
+      gradient.addColorStop(band.idealFrom, options.bandOuterColor);
+      gradient.addColorStop(band.idealFrom, options.bandColor);
+      gradient.addColorStop(band.idealTo, options.bandColor);
+      gradient.addColorStop(band.idealTo, options.bandOuterColor);
+      gradient.addColorStop(1, options.bandOuterColor);
+      ctx.fillStyle = gradient;
 
       ctx.beginPath();
       ctx.roundRect(r.x, r.y, r.w, r.h, radius);
@@ -382,7 +413,8 @@ export function PropertiesBarChart({
    * `color` is the `colorMode` status color, or a lighter gray when that mode has nothing to score.
    */
   const meters = propKeys.map((propKey) => {
-    const range = ranges.get(propKey)?.acceptable;
+    const propRange = ranges.get(propKey);
+    const range = propRange?.acceptable;
     const mainValue = getPropertyValue(propKey, main.mixProperties, main.mixTotal!);
     const refValues = refs.map((ref) =>
       getPropertyValue(propKey, ref.mixProperties, ref.mixTotal!),
@@ -395,9 +427,10 @@ export function PropertiesBarChart({
       refValues,
       target,
     });
-    const status = resolveStatusColor(colorMode, { range, value: mainValue, target });
+    const status = resolveStatusColor(colorMode, { range: propRange, value: mainValue, target });
     const color = status === Color.GraphGray ? noRangeBarColor : getColor(status);
-    return { range, domain, padFrac, mainValue, refValues, target, color };
+    const ideal = propRange?.ideal ?? undefined;
+    return { range, ideal, domain, padFrac, mainValue, refValues, target, color };
   });
 
   /** Normalizes a true value into its property's 0–100 track, or `NaN` when not drawable. */
@@ -411,18 +444,27 @@ export function PropertiesBarChart({
   const mainBarColors = meters.map((m) => m.color);
   const mainData = meters.map((m) => norm(m.mainValue, m.domain, m.padFrac));
 
-  /** Acceptable-range bands (normalized track units) per property, drawn behind the bars. */
-  const bandRanges: BandRange[] = meters.map((m) =>
-    m.range && m.domain
-      ? {
-          yMin: valueToMeterPct(m.range.min, m.domain, m.padFrac),
-          yMax: valueToMeterPct(m.range.max, m.domain, m.padFrac),
-        }
-      : null,
-  );
+  /**
+   * Acceptable-range bands (normalized track units), drawn behind the bars, for each range with a
+   * span: the domain holds the range, so the ideal band's fractions are unscaled.
+   */
+  const bands: Band[] = meters.flatMap(({ range, ideal, domain, padFrac }, index) => {
+    if (!range || range.max <= range.min || !domain) return [];
+    const fraction = (value: number) => (value - range.min) / (range.max - range.min);
+    return [
+      {
+        index,
+        yMin: valueToMeterPct(range.min, domain, padFrac),
+        yMax: valueToMeterPct(range.max, domain, padFrac),
+        idealFrom: ideal ? fraction(ideal.min) : 0,
+        idealTo: ideal ? fraction(ideal.max) : 1,
+      },
+    ];
+  });
 
-  /** Soft tint for the acceptable-range band, matching WatcherCard's `.range-meter-band`. */
+  /** Soft tints for the bands, matching WatcherCard's `.range-meter-band`. */
   const bandColor = addOrUpdateAlpha(mainColor, RANGE_BAND_ALPHA);
+  const bandOuterColor = addOrUpdateAlpha(getColor(Color.GraphYellow), RANGE_BAND_ALPHA);
 
   /**
    * Reference recipes as tick markers: solid for the first, dashed for the second so they stay
@@ -573,7 +615,7 @@ export function PropertiesBarChart({
     // Disable the canvas entry/resize animation under reduced motion so screenshots are stable.
     animation: prefersReducedMotion() ? false : undefined,
     plugins: {
-      rangeMeter: { bandRanges, bandColor, tickMarkers, horizontal },
+      rangeMeter: { bands, bandColor, bandOuterColor, tickMarkers, horizontal },
       legend: {
         display: tickMarkers.length > 0,
         position: "top",

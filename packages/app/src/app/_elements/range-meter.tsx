@@ -117,16 +117,23 @@ export function resolveMeterDomain(
   }
 }
 
+/** Position (0–100) of `value` across the band spanning `range`, unpadded */
+function bandPct(value: number, range: MeterRange): number {
+  return (100 * (value - range.min)) / (range.max - range.min);
+}
+
 /**
- * Purely presentational horizontal range-meter: a soft acceptable-range band, reference ticks, an
- * optional target tick (blue), and the main value marker, each positioned within `range` (padded)
- * via {@link valueToMeterPct}. Endpoints/labels stay caller-owned.
+ * Purely presentational horizontal range-meter: a soft acceptable-range band, green over `ideal`
+ * and yellow outside it, or green throughout without one, reference ticks, an optional target tick
+ * (blue), and the main value marker, each positioned within `range` (padded) via
+ * {@link valueToMeterPct}. Endpoints/labels stay caller-owned.
  *
- * `range` must be non-degenerate (`max > min`). Reference and target ticks are drawn only for
- * usable numbers; the caller supplies the already-filtered `refs`.
+ * `range` must be non-degenerate (`max > min`), and `ideal` within it. Reference and target ticks
+ * are drawn only for usable numbers; the caller supplies the already-filtered `refs`.
  */
 export function RangeMeter({
   range,
+  ideal,
   value,
   valueColor,
   refs = [],
@@ -134,6 +141,7 @@ export function RangeMeter({
   testIdPrefix,
 }: {
   range: MeterRange;
+  ideal?: MeterRange;
   value?: number;
   valueColor: string;
   refs?: { key: string; value: number }[];
@@ -144,10 +152,18 @@ export function RangeMeter({
     <div className="range-meter" data-testid={testIdPrefix ? `${testIdPrefix}-meter` : undefined}>
       <div
         className="range-meter-band"
-        style={{
-          left: `${valueToMeterPct(range.min, range)}%`,
-          right: `${100 - valueToMeterPct(range.max, range)}%`,
-        }}
+        style={
+          {
+            left: `${valueToMeterPct(range.min, range)}%`,
+            right: `${100 - valueToMeterPct(range.max, range)}%`,
+            ...(ideal === undefined
+              ? {}
+              : {
+                  "--ideal-from": `${bandPct(ideal.min, range)}%`,
+                  "--ideal-to": `${bandPct(ideal.max, range)}%`,
+                }),
+          } as React.CSSProperties
+        }
       />
       {refs.map((ref) => (
         <span

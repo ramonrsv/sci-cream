@@ -83,13 +83,31 @@ describe("WatcherCard", () => {
         onRemove={vi.fn()}
       />,
     );
-    // MSNF range is { min: 5, max: 15 }: shown as a meter, with the bounds as flanking labels and
-    // in the row's title.
+    // MSNF's range is 5-15, its ideal band 10-12: shown as a meter, with the bounds as flanking
+    // labels, and both in the row's title.
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-meter`)).toBeInTheDocument();
     const meterRow = container.querySelector('[title^="Acceptable range"]');
-    expect(meterRow?.getAttribute("title")).toBe("Acceptable range [5, 15]");
+    expect(meterRow?.getAttribute("title")).toBe("Acceptable range [5, 15], ideal [10, 12]");
     expect(meterRow?.textContent).toContain("5");
     expect(meterRow?.textContent).toContain("15");
+  });
+
+  it("titles the meter with the acceptable range alone where there is no ideal band", () => {
+    const main = makeMockRecipe(RecipeID.Main);
+    const { container } = render(
+      <WatcherCard
+        propKey={PropKey.MilkFat}
+        range={ICE_CREAM_RANGES.get(PropKey.MilkFat)}
+        main={main}
+        deltaToggle={DeltaToggle.Off}
+        target={undefined}
+        onTargetChange={vi.fn()}
+        onPriorityChange={vi.fn()}
+        onRemove={vi.fn()}
+      />,
+    );
+    const meterRow = container.querySelector('[title^="Acceptable range"]');
+    expect(meterRow?.getAttribute("title")).toBe("Acceptable range [0, 20]");
   });
 
   it("omits the range meter when no range is defined", () => {
@@ -207,9 +225,10 @@ describe("WatcherCard", () => {
     const main = makeMockRecipe(RecipeID.Main);
 
     // Sanity-check via the underlying helper to confirm the test recipe falls in a known band
-    const range = { min: 5, max: 15 };
-    const mainColor = getRangeColor(10, range);
-    expect(mainColor).toBe(Color.GraphGreen); // ideal band (15-85%)
+    const range = ICE_CREAM_RANGES.get(MSNF)!;
+    const mainColor = getRangeColor(8.84, range);
+    expect(mainColor).toBe(Color.GraphYellow); // acceptable, 5-15, short of ideal, 10-12
+    expect(getRangeColor(11, range)).toBe(Color.GraphGreen); // within ideal
     expect(getRangeColor(4, range)).toBe(Color.GraphOrange); // expanded but out of range
     expect(getRangeColor(0, range)).toBe(Color.GraphRedDull); // far out
 
@@ -238,21 +257,40 @@ describe("WatcherCard", () => {
   });
 
   /** The card's status rail is its root's first child; returns its inline background color. */
-  function railColor(container: HTMLElement): string {
-    const card = container.querySelector(`[data-testid="watcher-card-${String(MSNF)}"]`)!;
+  function railColor(container: HTMLElement, propKey: PropKey = MSNF): string {
+    const card = container.querySelector(`[data-testid="watcher-card-${String(propKey)}"]`)!;
     return (card.firstElementChild as HTMLElement).style.backgroundColor;
   }
 
   /** The range-meter current-value marker's inline background color. */
-  function markerColor(container: HTMLElement): string {
+  function markerColor(container: HTMLElement, propKey: PropKey = MSNF): string {
     const marker = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-meter-current"]`,
+      `[data-testid="watcher-card-${String(propKey)}-meter-current"]`,
     ) as HTMLElement;
     return marker.style.backgroundColor;
   }
 
+  it("colors the rail and marker green under Range mode within the ideal band", () => {
+    // TotalFats ~= 15.6 is within its ideal band, 12-20.
+    const { container } = render(
+      <WatcherCard
+        propKey={TOTAL_FATS}
+        range={ICE_CREAM_RANGES.get(TOTAL_FATS)}
+        main={makeMockRecipe(RecipeID.Main)}
+        deltaToggle={DeltaToggle.Off}
+        target={undefined}
+        colorMode={ColorMode.Range}
+        onTargetChange={vi.fn()}
+        onPriorityChange={vi.fn()}
+        onRemove={vi.fn()}
+      />,
+    );
+    expect(railColor(container, TOTAL_FATS)).toBe(getCssColor(Color.GraphGreen));
+    expect(markerColor(container, TOTAL_FATS)).toBe(getCssColor(Color.GraphGreen));
+  });
+
   it("colors the rail by range position under Range mode, ignoring the target", () => {
-    // MSNF value 10 is ideal within its { min: 5, max: 15 } range → green regardless of target.
+    // MSNF ~= 8.84 is acceptable, 5-15, but short of ideal, 10-12 → yellow regardless of target.
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
@@ -266,7 +304,7 @@ describe("WatcherCard", () => {
         onRemove={vi.fn()}
       />,
     );
-    expect(railColor(container)).toBe(getCssColor(Color.GraphGreen));
+    expect(railColor(container)).toBe(getCssColor(Color.GraphYellow));
   });
 
   it("colors the rail by target proximity under Auto mode when a target is set", () => {
@@ -288,8 +326,8 @@ describe("WatcherCard", () => {
   });
 
   it("keeps the range-meter marker on range position even when the rail follows the target", () => {
-    // Under Auto with a far target the rail goes red, but the meter marker stays range-green (10 is
-    // ideal within { min: 5, max: 15 }) as the meter shows range position, not target proximity.
+    // Under Auto with a far target the rail goes red, but the meter marker stays range-yellow
+    // (~8.84 is short of ideal, 10-12) as the meter shows range position, not target proximity.
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
@@ -304,7 +342,7 @@ describe("WatcherCard", () => {
       />,
     );
     expect(railColor(container)).toBe(getCssColor(Color.GraphRedDull));
-    expect(markerColor(container)).toBe(getCssColor(Color.GraphGreen));
+    expect(markerColor(container)).toBe(getCssColor(Color.GraphYellow));
   });
 
   it("shows a gray rail under Target mode with no target (no range fallback)", () => {
@@ -409,7 +447,7 @@ describe("WatcherCard", () => {
   });
 
   it("rounds the imported value to the step's decimal precision", () => {
-    // MSNF main ~= 8.87, so the computed targetStep is "0.5" → 1 decimal of precision.
+    // MSNF main ~= 8.84, so the computed targetStep is "0.5" → 1 decimal of precision.
     // Ref A's MSNF is a raw WASM value with many decimals; the import must round it to 1 dp.
     const main = makeMockRecipe(RecipeID.Main);
     const refA = makeMockRecipe(RecipeID.RefA);
@@ -927,7 +965,7 @@ describe("WatcherCard delta (relative)", () => {
   };
 
   it("suffixes the relative magnitude with a percent sign", () => {
-    // target=100 is far above Main's MSNF (~8.87); a non-zero relative magnitude is shown.
+    // target=100 is far above Main's MSNF (~8.84); a non-zero relative magnitude is shown.
     expect(renderDeltaText(DeltaToggle.Relative, 100)).toContain("%");
   });
 
@@ -937,7 +975,7 @@ describe("WatcherCard delta (relative)", () => {
   });
 
   it("renders an up-triangle when the target is below the current value", () => {
-    // target=5 is below Main's MSNF (~8.87) and non-zero (avoids the divide-by-zero edge).
+    // target=5 is below Main's MSNF (~8.84) and non-zero (avoids the divide-by-zero edge).
     expect(renderDeltaText(DeltaToggle.Relative, 5).startsWith("▲")).toBe(true);
   });
 

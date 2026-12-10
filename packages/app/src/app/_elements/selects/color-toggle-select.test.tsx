@@ -26,8 +26,8 @@ import {
 // ---------------------------------------------------------------------------
 
 describe("resolveStatusColor", () => {
-  // span 80; ideal band (15% inset) is [22, 78]; in-range-but-non-ideal is [10,22) or (78,90].
-  const range = { min: 10, max: 90 };
+  // In-range-but-non-ideal is [10, 22) or (78, 90].
+  const range = { acceptable: { min: 10, max: 90 }, ideal: { min: 22, max: 78 } };
 
   it("returns gray when the value is not a usable number", () => {
     expect(resolveStatusColor(ColorMode.Range, { range, value: undefined })).toBe(Color.GraphGray);
@@ -35,10 +35,17 @@ describe("resolveStatusColor", () => {
   });
 
   describe("Range mode", () => {
-    it("scores position within the acceptable range", () => {
+    it("scores position within the ideal band and acceptable range", () => {
       expect(resolveStatusColor(ColorMode.Range, { range, value: 50 })).toBe(Color.GraphGreen);
       expect(resolveStatusColor(ColorMode.Range, { range, value: 12 })).toBe(Color.GraphYellow);
       expect(resolveStatusColor(ColorMode.Range, { range, value: 200 })).toBe(Color.GraphRedDull);
+    });
+
+    it("scores green across the acceptable range where there is no ideal band", () => {
+      const acceptableOnly = { acceptable: range.acceptable, ideal: null };
+      expect(resolveStatusColor(ColorMode.Range, { range: acceptableOnly, value: 12 })).toBe(
+        Color.GraphGreen,
+      );
     });
 
     it("returns gray when there is no range", () => {
@@ -46,7 +53,8 @@ describe("resolveStatusColor", () => {
     });
 
     it("returns gray for a degenerate range (max <= min)", () => {
-      expect(resolveStatusColor(ColorMode.Range, { range: { min: 5, max: 5 }, value: 5 })).toBe(
+      const degenerate = { acceptable: { min: 5, max: 5 }, ideal: null };
+      expect(resolveStatusColor(ColorMode.Range, { range: degenerate, value: 5 })).toBe(
         Color.GraphGray,
       );
     });

@@ -7,14 +7,16 @@ import { leafKey } from "@/lib/storage-keys";
 import { SELECT_ICON_SIZE } from "@/lib/styles/sizes";
 
 import { Select, type SelectOption } from "@/app/_elements/selects/select";
-import { MeterRange, isUsableNumber } from "@/app/_elements/range-meter";
+import { isUsableNumber } from "@/app/_elements/range-meter";
 import { Color, getRangeColor, getTargetColor, worseStatusColor } from "@/lib/styles/colors";
+
+import type { PropRange } from "@workspace/sci-cream";
 
 /** What a value's status color conveys; see {@link resolveStatusColor}. */
 export enum ColorMode {
   /// Target proximity when a target is set, else range position; gray when neither applies.
   Auto = "Auto",
-  /// Position within the acceptable range; gray when the key has no range.
+  /// Position within the ideal band and acceptable range; gray when the key has no range.
   Range = "Range",
   /// Proximity to the balancing target; gray when no target is set.
   Target = "Target",
@@ -41,11 +43,12 @@ export const COLOR_MODE_SHORT_LABELS: Record<ColorMode, string> = {
  */
 export function resolveStatusColor(
   mode: ColorMode,
-  { range, value, target }: { range?: MeterRange; value?: number; target?: number },
+  { range, value, target }: { range?: PropRange; value?: number; target?: number },
 ): Color {
   if (!isUsableNumber(value)) return Color.GraphGray;
 
-  const rangeColor = range && range.max > range.min ? getRangeColor(value, range) : undefined;
+  const rangeColor =
+    range && range.acceptable.max > range.acceptable.min ? getRangeColor(value, range) : undefined;
   const targetColor =
     isUsableNumber(target) && target !== 0 ? getTargetColor(value, target) : undefined;
 

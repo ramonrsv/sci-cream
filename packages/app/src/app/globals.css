@@ -373,10 +373,20 @@ body {
     @apply bg-brd;
   }
 
-  /* Soft acceptable-range band tint. The `/25` alpha is mirrored by `RANGE_BAND_ALPHA` in
+  /* Soft acceptable-range band tint: green from `--ideal-from` to `--ideal-to` of its width, the
+     ideal band, yellow outside it. The 25% alpha is mirrored by `RANGE_BAND_ALPHA` in
      `lib/styles/colors.ts` for the canvas chart's matching band; keep the two in sync. */
   .range-meter-band {
-    @apply bg-graph-green/25 absolute inset-y-0 rounded-full;
+    --band-ideal: color-mix(in oklab, var(--color-graph-green) 25%, transparent);
+    --band-outer: color-mix(in oklab, var(--color-graph-yellow) 25%, transparent);
+    @apply absolute inset-y-0 rounded-full;
+    background-image: linear-gradient(
+      to right,
+      var(--band-outer) var(--ideal-from, 0%),
+      var(--band-ideal) var(--ideal-from, 0%),
+      var(--band-ideal) var(--ideal-to, 100%),
+      var(--band-outer) var(--ideal-to, 100%)
+    );
   }
 
   .range-meter-marker {

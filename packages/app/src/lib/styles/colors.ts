@@ -1,6 +1,8 @@
 import { colord, extend } from "colord";
 import mixPlugin from "colord/plugins/mix";
 
+import type { PropRange } from "@workspace/sci-cream";
+
 extend([mixPlugin]);
 
 /**
@@ -131,9 +133,9 @@ export type ColorToken = Color | ThemeColor | CategoryColor;
 const SSR_DEFAULT_COLOR = "rgba(0, 0, 0, 1)";
 
 /**
- * Alpha for the soft acceptable-range band tint drawn behind a chart bar. Mirrors the
- * `.range-meter-band` `/25` alpha in `globals.css` so the canvas chart and the DOM range meter
- * read identically; keep the two in sync.
+ * Alpha for the soft range band tints drawn behind a chart bar, green over the ideal band and
+ * yellow outside it. Mirrors the `.range-meter-band` 25% in `globals.css` so the canvas chart and
+ * the DOM range meter read identically; keep the two in sync.
  */
 export const RANGE_BAND_ALPHA = 0.25;
 
@@ -238,29 +240,23 @@ export function getTargetColor(value: number, target: number, stepPercent: numbe
 }
 
 /**
- * Returns a `Color` representing how `value` sits within the acceptable `{ min, max }` range, with
- * the regions delineated by `stepPercent` as a percentage of the total range span (default 15%):
+ * Returns a `Color` for where `value` sits in `range`, with a margin outside the acceptable range
+ * of `stepPercent` of its span (default 15%):
  *
- * - Green — within the inner ideal band `{min + span * stepPercent, max - span * stepPercent}`
- * - Yellow — within the range but outside the ideal band
- * - Orange — within `{min - span * stepPercent, min}` or `{max, max + span * stepPercent}`
- * - RedDull — below `min - span * stepPercent` or above `max + span * stepPercent`
- *
- * Note: A `stepPercent` of zero yields a pure Green/Red split at the `min` and `max` thresholds.
+ * - Green — within the ideal band, or within the acceptable range where there is none
+ * - Yellow — within the acceptable range, outside the ideal band
+ * - Orange — within the margin outside the acceptable range
+ * - RedDull — past the margin
  */
-export function getRangeColor(
-  value: number,
-  range: { min: number; max: number },
-  stepPercent: number = 0.15,
-): Color {
-  const span = range.max - range.min;
-  const idealMin = range.min + span * stepPercent;
-  const idealMax = range.max - span * stepPercent;
-  const expandedMin = range.min - span * stepPercent;
-  const expandedMax = range.max + span * stepPercent;
+export function getRangeColor(value: number, range: PropRange, stepPercent: number = 0.15): Color {
+  const { acceptable, ideal } = range;
+  const green = ideal ?? acceptable;
+  const margin = (acceptable.max - acceptable.min) * stepPercent;
 
-  if (value >= idealMin && value <= idealMax) return Color.GraphGreen;
-  if (value >= range.min && value <= range.max) return Color.GraphYellow;
-  if (value >= expandedMin && value <= expandedMax) return Color.GraphOrange;
+  if (value >= green.min && value <= green.max) return Color.GraphGreen;
+  if (value >= acceptable.min && value <= acceptable.max) return Color.GraphYellow;
+  if (value >= acceptable.min - margin && value <= acceptable.max + margin) {
+    return Color.GraphOrange;
+  }
   return Color.GraphRedDull;
 }
