@@ -1,15 +1,5 @@
+import { Severity } from "./enums";
 import { PropKey } from "./prop-key";
-
-/**
- * An issue's severity, mirroring the Rust `Severity` with its labels as values: `Error` makes the
- * result unsound, `Warning` makes it suspect, and `Info` is an advisory note, such as balancing's
- * over-determination, that blocks nothing.
- */
-export enum Severity {
-  Error = "error",
-  Warning = "warning",
-  Info = "information",
-}
 
 /**
  * A single issue, flattened for rendering, mirroring the Rust `IssueView`

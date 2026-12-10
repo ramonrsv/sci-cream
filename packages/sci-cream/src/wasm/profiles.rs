@@ -123,6 +123,7 @@ mod tests {
     use crate::{
         composition::CompKey,
         profiles::{ComposedRange, Facet, Flavor, ProfileIssue, PropRange},
+        validate::Severity,
     };
 
     fn sample_composed_ranges() -> ComposedRanges {
@@ -163,7 +164,7 @@ mod tests {
                     },
                 ],
                 issues: vec![IssueView {
-                    severity: "warning",
+                    severity: Severity::Warning,
                     keys: vec![CompKey::POD.into()],
                     message: composed.issues[0].to_string(),
                 }],
@@ -182,7 +183,7 @@ mod tests {
                     { "key": "Salt", "acceptable": { "min": 0.0, "max": 0.2 }, "ideal": null },
                 ],
                 "issues": [{
-                    "severity": "warning",
+                    "severity": "Warning",
                     "keys": ["POD"],
                     "message": "The rules of Sorbet, Alcohol push the ideal band of 'POD' outside its acceptable range",
                 }],

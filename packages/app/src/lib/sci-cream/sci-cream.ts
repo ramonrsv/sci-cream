@@ -15,6 +15,8 @@ import {
   propToCompKey,
   getRatioKeyParts,
   composeRanges,
+  IceCreamBase,
+  Style,
   type Bounds,
   type Profile,
 } from "@workspace/sci-cream";
@@ -110,7 +112,11 @@ export function makeAutoHeuristicFunction(
 }
 
 /** The profile the app grades recipes against: ice cream, no tier, normal base, no flavors */
-export const DEFAULT_PROFILE: Profile = { style: "IceCream", base: "Normal", flavors: [] };
+export const DEFAULT_PROFILE: Profile = {
+  style: Style.IceCream,
+  base: IceCreamBase.Normal,
+  flavors: [],
+};
 
 /** {@link DEFAULT_PROFILE}'s composed ranges; stable, so composed once */
 const DEFAULT_RANGES = composeRanges(DEFAULT_PROFILE);

@@ -15,7 +15,8 @@ import {
 } from "../../dist/index";
 
 import { fpdToPropKey, getMixProperty, propToCompKey, propToRatioKey } from "./prop-key";
-import { Priority, BalancingReport, BalanceTargets, BalanceLocks } from "./balancing";
+import { BalancingReport, BalanceTargets, BalanceLocks } from "./balancing";
+import { Priority, Severity } from "./enums";
 import { LightRecipe } from "./light-recipe";
 
 const lightRecipe: LightRecipe = [
@@ -317,7 +318,7 @@ test("Bridge.validate_recipe_targets reports a proxy target clash", () => {
   ];
 
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
-  const errors = report.issues.filter((issue) => issue.severity === "error");
+  const errors = report.issues.filter((issue) => issue.severity === Severity.Error);
 
   expect(errors.length).toBe(1);
   expect(errors[0].keys).toEqual([
@@ -347,8 +348,8 @@ test("Bridge.validate_recipe_targets reports OutOfDomainTarget error", () => {
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
 
   expect(report).toBeDefined();
-  expect(report.issues.filter((i) => i.severity === "error").length).toBeGreaterThan(0);
-  expect(report.issues[0].severity).toBe("error");
+  expect(report.issues.filter((i) => i.severity === Severity.Error).length).toBeGreaterThan(0);
+  expect(report.issues[0].severity).toBe(Severity.Error);
   expect(report.issues[0].message).toContain("-5");
 });
 

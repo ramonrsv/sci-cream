@@ -39,7 +39,7 @@ use crate::profiles::{CUSTARD_YOLK_SOLIDS_LINE, EGG_FREE_EGG_SOLIDS_LINE, RangeR
 #[derive(EnumDiscriminants, Hash, PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[strum_discriminants(name(Style), derive(EnumIter, Hash, PartialOrd, Ord, Serialize, Deserialize))]
 #[strum_discriminants(doc = "What kind of frozen dessert a mix is: a [`StyleProfile`] without its tier and base")]
-#[cfg_attr(feature = "wasm", strum_discriminants(wasm_bindgen))]
+#[cfg_attr(feature = "wasm", strum_discriminants(wasm_bindgen(js_name = "TsStyle")))]
 #[serde(tag = "style")]
 pub enum StyleProfile {
     /// Ice cream, from egg-free to custard, as [`IceCreamBase`] names them
@@ -97,7 +97,7 @@ pub enum Tier {
 #[doc = include_str!("../../docs/references/index/52.md")]
 #[doc = include_str!("../../docs/references/index/153.md")]
 #[doc = include_str!("../../docs/references/index/154.md")]
-#[cfg_attr(feature = "wasm", wasm_bindgen)]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsIceCreamTier"))]
 #[derive(EnumIter, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum IceCreamTier {
     /// Non-fat, under 0.5% fat
@@ -127,7 +127,7 @@ pub enum IceCreamTier {
 #[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/52.md")]
 #[doc = include_str!("../../docs/references/index/153.md")]
-#[cfg_attr(feature = "wasm", wasm_bindgen)]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsFrozenYogurtTier"))]
 #[derive(EnumIter, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum FrozenYogurtTier {
     /// Non-fat, under 0.5% fat
@@ -171,7 +171,7 @@ pub enum Base {
 #[doc = include_str!("../../docs/references/index/158.md")]
 #[doc = include_str!("../../docs/references/index/159.md")]
 #[doc = include_str!("../../docs/references/index/160.md")]
-#[cfg_attr(feature = "wasm", wasm_bindgen)]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsIceCreamBase"))]
 #[derive(EnumIter, Default, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum IceCreamBase {
     /// Made without eggs but for a trace, [`EGG_FREE_EGG_SOLIDS_LINE`], as Philadelphia style is
@@ -190,7 +190,7 @@ pub enum IceCreamBase {
 /// ingredients take no egg (Corvitto, 2005, p. 147)[^3], and egg yolk creams, _crema all'uovo_,
 /// built on yolk (Corvitto, 2005, p. 175)[^3].
 #[doc = include_str!("../../docs/references/index/3.md")]
-#[cfg_attr(feature = "wasm", wasm_bindgen)]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsGelatoBase"))]
 #[derive(EnumIter, Default, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum GelatoBase {
     /// The white base, _base bianca_: without eggs but for a trace, [`EGG_FREE_EGG_SOLIDS_LINE`]
@@ -201,7 +201,7 @@ pub enum GelatoBase {
 }
 
 /// An added ingredient that shifts a mix's balance, any number per [`Profile`]
-#[cfg_attr(feature = "wasm", wasm_bindgen)]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsFlavor"))]
 #[derive(EnumIter, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum Flavor {
     /// Chocolate or cocoa

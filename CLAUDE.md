@@ -372,6 +372,31 @@ and `dist/`. Notable helpers:
 - **`bibliography.ts`** — the bibliography `gen:data` writes, with `citeBibliography`
   (`citations.ts`), a separate vite entry (`@workspace/sci-cream/bibliography`) like the Reference,
   for the app's pages to cite by number.
+- **`enums.ts`** — the name objects of the enums that cross by name, a separate vite entry
+  (`@workspace/sci-cream/enums`) that loads no WASM; see below.
+
+#### Enums across the WASM boundary
+
+TS names an enum's members `Enum.Variant`, never by a literal, and copies no enum by hand: each
+C-like enum it uses is a `wasm_bindgen` export, the source of its names and numbers.
+
+- **By number**: an enum TS passes only straight to `wasm_bindgen` functions, like the keys on the
+  hot path, `composition.get(CompKey.MilkFat)`. TS uses the numeric enum wasm-bindgen generates.
+- **By name**: an enum serde reads or writes, or that's saved, since serde-wasm-bindgen reads an
+  enum only by name. Rust exports its numeric enum as `wasm_bindgen(js_name = "TsPriority")`, and
+  `enums.ts` derives the name object and its type,
+  `export const Priority = makeStrEnumFromTsEnum(generated.TsPriority)`. Rust sends the enum
+  itself, never a label mapped from it; where a `wasm_bindgen` function takes one directly, the
+  wrapper converts, `TsStyle[style]`.
+- `enums.ts` reads the numeric enums from wasm-bindgen's glue, `wasm/index_bg.js`, which defines
+  them without loading the WASM, so its entry serves code that can't load it. The main entry
+  re-exports it.
+- `PropKey` is by name: the names of `CompKey`, `RatioKey`, and `FpdKey`, whose numbers overlap.
+- An enum with data crosses in serde's shape, mirrored as a TS union type: `Lock`, `StyleProfile`.
+
+A name object's type is a union of literals, so a literal type-checks too: the convention, not the
+compiler, keeps code to members, since a brand refusing literals would also stop TS narrowing on
+them, in a `switch` or a union's discriminant.
 
 ### Next.js app (`packages/app/src/`)
 

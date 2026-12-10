@@ -11,8 +11,10 @@ export default defineConfig({
         index: path.resolve(import.meta.dirname, "src/ts/index.ts"),
         // Apart from the main entry, so the chapters' HTML stays out of client bundles
         reference: path.resolve(import.meta.dirname, "src/ts/reference.ts"),
-        // Likewise for the bibliography's definitions
+        // Apart from the main entry, so the bibliography's definitions stay out of client bundles
         bibliography: path.resolve(import.meta.dirname, "src/ts/bibliography.ts"),
+        // Apart from the main entry, which loads the WASM, for code that can't load it
+        enums: path.resolve(import.meta.dirname, "src/ts/enums.ts"),
       },
       name: "MyLibrary",
       fileName: (_format, entryName) => `${entryName}.js`,

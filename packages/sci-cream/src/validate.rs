@@ -23,6 +23,9 @@
 use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "wasm")]
+use wasm_bindgen::prelude::*;
+
 use crate::{
     constants::tolerances::COMPOSITION_EPSILON,
     error::{Error, Result},
@@ -72,6 +75,7 @@ pub trait Validate {
 /// The issues it grades:
 /// - [`BalancingIssue`], from [`validate_balancing_targets`]
 /// - [`ProfileIssue`], from [`compose_ranges`]
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsSeverity"))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Severity {
     /// The issue makes the result unsound, e.g. balancing would panic or produce `NaN`, or a

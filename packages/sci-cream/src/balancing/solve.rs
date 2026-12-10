@@ -9,6 +9,9 @@ use ndarray::{Array1, Array2};
 use nnls::nnls;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "wasm")]
+use wasm_bindgen::prelude::*;
+
 use crate::{
     balancing::{
         keys::{BalanceKey, target_row_coeff, target_row_rhs},
@@ -56,6 +59,7 @@ pub enum Weighting {
 /// to the numeric weight the solvers ([`balance_compositions_nnls`],
 /// [`balance_compositions_nalgebra`]) consume. [`Priority::Normal`] is the default and maps to a
 /// weight of 1 — the unprioritized behavior — so an empty priority list leaves the solve unchanged.
+#[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsPriority"))]
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Priority {
     /// Lowest priority; weight multiplier [`LOW_PRIORITY_WEIGHT`].

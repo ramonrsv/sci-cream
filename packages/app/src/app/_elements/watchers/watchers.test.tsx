@@ -17,6 +17,7 @@ import {
   FpdKey,
   RatioKey,
   Priority,
+  Severity,
   compToPropKey,
   fpdToPropKey,
   ratioToPropKey,
@@ -1452,7 +1453,7 @@ describe("WatchersView validation", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
-      { severity: "error", keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
+      { severity: Severity.Error, keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
     ]);
     render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
@@ -1460,7 +1461,7 @@ describe("WatchersView validation", () => {
     expect(screen.getByTestId("watcher-issues")).toBeInTheDocument();
     expect(screen.getByTestId("watcher-issues-toggle")).toHaveAccessibleName(/1 error/);
     const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
-    expect(mark).toHaveAttribute("data-severity", "error");
+    expect(mark).toHaveAttribute("data-severity", Severity.Error);
   });
 
   it("keeps Balance enabled and marks the card for a warning-only report", () => {
@@ -1468,7 +1469,7 @@ describe("WatchersView validation", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
       {
-        severity: "warning",
+        severity: Severity.Warning,
         keys: [MILK_FAT],
         message: "Milk Fat target 99 is outside the reachable range [0, 40]",
       },
@@ -1478,7 +1479,7 @@ describe("WatchersView validation", () => {
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
     expect(screen.getByTestId("watcher-issues-toggle")).toHaveAccessibleName(/1 warning/);
     const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
-    expect(mark).toHaveAttribute("data-severity", "warning");
+    expect(mark).toHaveAttribute("data-severity", Severity.Warning);
   });
 
   it("shows no issues strip and leaves Balance enabled for an empty report", () => {
@@ -1746,7 +1747,7 @@ describe("WatchersView Auto-balance", () => {
       has_ingredient: () => true,
       balance_recipe: balanceSpy,
       validate_recipe_targets: () => ({
-        issues: [{ severity: "error", keys: [String(MSNF)], message: "infeasible" }],
+        issues: [{ severity: Severity.Error, keys: [String(MSNF)], message: "infeasible" }],
       }),
     } as unknown as WasmBridge;
 
@@ -1769,7 +1770,7 @@ describe("WatchersView Auto-balance", () => {
       has_ingredient: () => true,
       balance_recipe: vi.fn(() => []),
       validate_recipe_targets: () => ({
-        issues: [{ severity: "error", keys: [String(MSNF)], message: "infeasible" }],
+        issues: [{ severity: Severity.Error, keys: [String(MSNF)], message: "infeasible" }],
       }),
     } as unknown as WasmBridge;
 
@@ -1794,7 +1795,7 @@ describe("WatchersView Auto-balance", () => {
       has_ingredient: () => true,
       balance_recipe: vi.fn(() => []),
       validate_recipe_targets: () => ({
-        issues: [{ severity: "error", keys: [String(MSNF)], message: "infeasible" }],
+        issues: [{ severity: Severity.Error, keys: [String(MSNF)], message: "infeasible" }],
       }),
     } as unknown as WasmBridge;
 

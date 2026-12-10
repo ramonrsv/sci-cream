@@ -445,7 +445,7 @@ body {
     }
   }
 
-  /* Severity accents selected by `issue-text-${severity}` / `issue-border-${severity}`. */
+  /* Severity accents for an issue's text and border. */
   .issue-text-error {
     @apply text-err;
   }

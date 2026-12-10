@@ -21,6 +21,11 @@
     "./bibliography": {
       "types": "./dist/bibliography.d.ts",
       "import": "./dist/bibliography.js"
+    },
+    "./enums": {
+      "types": "./dist/enums.d.ts",
+      "import": "./dist/enums.js",
+      "require": "./dist/enums.js"
     }
   },
   "files": [

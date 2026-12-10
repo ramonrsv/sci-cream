@@ -4,21 +4,9 @@ import {
   get_typical_balancing_keys,
 } from "../../wasm/index";
 
+import { Priority } from "./enums";
 import { IssueView } from "./issue";
 import { PropKey } from "./prop-key";
-
-/**
- * Represents the priority levels for balancing recipe properties
- *
- * This mirrors the `Priority` enum in Rust with string values to allow it to be deserialized in
- * the same manner as the `PropKey` and `BalanceKey` enums, which also use string values in TS.
- */
-export enum Priority {
-  Low = "Low",
-  Normal = "Normal",
-  High = "High",
-  Critical = "Critical",
-}
 
 /**
  * A set of balancing targets: `[PropKey, value, Priority?]` tuples. The third target is an optional

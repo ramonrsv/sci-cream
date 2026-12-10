@@ -113,6 +113,13 @@ const DELTA_TINT_PERCENT = 25;
 /** Ordered priority cycle for the click-to-cycle control: Low → Normal → High → Critical → Low. */
 const PRIORITY_CYCLE = [Priority.Low, Priority.Normal, Priority.High, Priority.Critical] as const;
 
+/** A card's accent classes by its issue's severity: the card's ring, and its issue icon's color */
+const ISSUE_CLASSES: Record<Severity, { card: string; text: string }> = {
+  [Severity.Error]: { card: "issue-card-error", text: "issue-text-error" },
+  [Severity.Warning]: { card: "issue-card-warning", text: "issue-text-warning" },
+  [Severity.Info]: { card: "", text: "" },
+};
+
 /** The next priority in {@link PRIORITY_CYCLE}, wrapping back to Low after Critical. */
 function nextPriority(priority: Priority): Priority {
   const i = PRIORITY_CYCLE.indexOf(priority);
@@ -336,8 +343,8 @@ export function WatcherCard({
   const meterRange = range && range.max > range.min ? range : undefined;
   const nonEmptyRefs = refs.filter((ref) => !isRecipeEmpty(ref));
 
-  const issueBorderClass = issue ? `issue-card-${issue.severity}` : "";
-  const issueTextClass = issue ? `issue-text-${issue.severity}` : "";
+  const issueBorderClass = issue ? ISSUE_CLASSES[issue.severity].card : "";
+  const issueTextClass = issue ? ISSUE_CLASSES[issue.severity].text : "";
 
   return (
     <div

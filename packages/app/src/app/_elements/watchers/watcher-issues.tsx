@@ -36,10 +36,10 @@ function summarize(errorCount: number, warningCount: number, infoCount: number):
  * The chip lives in the watchers toolbar — always-present chrome — so surfacing issues never shifts
  * the card grid. It shows per-severity counts (red errors, amber warnings, blue notes); clicking it
  * opens a capped, scrollable list of messages rendered through a portal (`.popup`), so the detail
- * overlays the grid rather than displacing it. Errors are listed first (red), then warnings (amber),
- * then information notes (blue). The wording, severity, and affected keys all come from the crate via
- * `validate_recipe_targets`, so this is purely presentational. `extraError` (a raw runtime
- * balance-failure string) is shown as an extra error line so all problems share one place.
+ * overlays the grid rather than displacing it. Errors are listed first (red), then warnings
+ * (amber), then information notes (blue). The wording, severity, and affected keys all come from
+ * the crate via `validate_recipe_targets`, so this is purely presentational. `extraError` (a raw
+ * runtime balance-failure string) is shown as an extra error line so all problems share one place.
  *
  * The caller is responsible for only mounting this when there is something to show.
  */
@@ -117,7 +117,7 @@ export function WatcherIssues({
                   <li
                     className="msg-error px-1.5 py-0.5"
                     data-testid="watcher-issue"
-                    data-severity="error"
+                    data-severity={Severity.Error}
                   >
                     {extraError}
                   </li>
@@ -127,7 +127,7 @@ export function WatcherIssues({
                     key={issue.message}
                     className="msg-error px-1.5 py-0.5"
                     data-testid="watcher-issue"
-                    data-severity="error"
+                    data-severity={Severity.Error}
                   >
                     {issue.message}
                   </li>
@@ -137,7 +137,7 @@ export function WatcherIssues({
                     key={issue.message}
                     className="msg-warning px-1.5 py-0.5"
                     data-testid="watcher-issue"
-                    data-severity="warning"
+                    data-severity={Severity.Warning}
                   >
                     {issue.message}
                   </li>
@@ -147,7 +147,7 @@ export function WatcherIssues({
                     key={issue.message}
                     className="msg-information px-1.5 py-0.5"
                     data-testid="watcher-issue"
-                    data-severity="information"
+                    data-severity={Severity.Info}
                   >
                     {issue.message}
                   </li>

@@ -9,11 +9,12 @@ import {
   new_ingredient_database_seeded_from_specs,
 } from "../../wasm/index";
 
+import { Flavor, GelatoBase, IceCreamBase, IceCreamTier, Severity, Style } from "./enums";
 import { LightRecipe } from "./light-recipe";
 import { PropKey, compToPropKey, fpdToPropKey } from "./prop-key";
 import { Profile, PropRange, composeRanges, detectBase, detectFlavors } from "./ranges";
 
-const ICE_CREAM: Profile = { style: "IceCream", flavors: [] };
+const ICE_CREAM: Profile = { style: Style.IceCream, flavors: [] };
 
 test("composeRanges gives ice cream's own ranges for an ice cream profile", () => {
   const testCases: [PropKey, PropRange][] = [
@@ -41,9 +42,9 @@ test("composeRanges leaves out keys the profile doesn't grade", () => {
 
 test("composeRanges applies the profile's tier, base, and flavors", () => {
   const premiumChocolate = composeRanges({
-    style: "IceCream",
-    tier: "Premium",
-    flavors: ["Chocolate"],
+    style: Style.IceCream,
+    tier: IceCreamTier.Premium,
+    flavors: [Flavor.Chocolate],
   }).ranges;
   expect(premiumChocolate.get(compToPropKey(CompKey.TotalFats))?.acceptable).toEqual({
     min: 12,
@@ -58,13 +59,17 @@ test("composeRanges applies the profile's tier, base, and flavors", () => {
     max: 10,
   });
 
-  const eggFree = composeRanges({ style: "IceCream", base: "EggFree", flavors: [] }).ranges;
+  const eggFree = composeRanges({
+    style: Style.IceCream,
+    base: IceCreamBase.EggFree,
+    flavors: [],
+  }).ranges;
   expect(eggFree.get(compToPropKey(CompKey.EggSolids))?.acceptable).toEqual({ min: 0, max: 0.5 });
 });
 
 test("composeRanges treats an undefined tier or base as omitted", () => {
   const undefinedParts: Profile = {
-    style: "IceCream",
+    style: Style.IceCream,
     tier: undefined,
     base: undefined,
     flavors: [],
@@ -73,10 +78,10 @@ test("composeRanges treats an undefined tier or base as omitted", () => {
 });
 
 test("composeRanges reports what doesn't reconcile as issues", () => {
-  const { ranges, issues } = composeRanges({ style: "Sherbet", flavors: ["Alcohol"] });
+  const { ranges, issues } = composeRanges({ style: Style.Sherbet, flavors: [Flavor.Alcohol] });
   expect(issues).toEqual([
     {
-      severity: "warning",
+      severity: Severity.Warning,
       keys: [compToPropKey(CompKey.POD)],
       message:
         "The rules of Sherbet, Alcohol push the ideal band of 'POD' outside its acceptable range",
@@ -86,14 +91,16 @@ test("composeRanges reports what doesn't reconcile as issues", () => {
 });
 
 test("composeRanges throws on a flavor named twice", () => {
-  expect(() => composeRanges({ style: "IceCream", flavors: ["Nut", "Nut"] })).toThrow();
+  expect(() =>
+    composeRanges({ style: Style.IceCream, flavors: [Flavor.Nut, Flavor.Nut] }),
+  ).toThrow();
 });
 
 test("detectBase and detectFlavors read an all-water mix as egg-free and unflavored", () => {
   const water = new Composition();
-  expect(detectBase("IceCream", water)).toBe("EggFree");
-  expect(detectBase("Gelato", water)).toBe("White");
-  expect(detectBase("Sorbet", water)).toBeUndefined();
+  expect(detectBase(Style.IceCream, water)).toBe(IceCreamBase.EggFree);
+  expect(detectBase(Style.Gelato, water)).toBe(GelatoBase.White);
+  expect(detectBase(Style.Sorbet, water)).toBeUndefined();
   expect(detectFlavors(water)).toEqual([]);
 });
 
@@ -111,8 +118,8 @@ test("detectBase and detectFlavors read a recipe's base and flavors", () => {
     ["Dextrose", 45],
     ["Fructose", 32],
   ]);
-  expect(detectBase("IceCream", chocolate)).toBe("Normal");
-  expect(detectFlavors(chocolate)).toEqual(["Chocolate"]);
+  expect(detectBase(Style.IceCream, chocolate)).toBe(IceCreamBase.Normal);
+  expect(detectFlavors(chocolate)).toEqual([Flavor.Chocolate]);
 
   // About 6% yolk solids, over the custard line
   const custard = composition([
@@ -121,7 +128,7 @@ test("detectBase and detectFlavors read a recipe's base and flavors", () => {
     ["Egg Yolk", 120],
     ["Sucrose", 150],
   ]);
-  expect(detectBase("IceCream", custard)).toBe("Custard");
-  expect(detectBase("Gelato", custard)).toBe("Yellow");
+  expect(detectBase(Style.IceCream, custard)).toBe(IceCreamBase.Custard);
+  expect(detectBase(Style.Gelato, custard)).toBe(GelatoBase.Yellow);
   expect(detectFlavors(custard)).toEqual([]);
 });

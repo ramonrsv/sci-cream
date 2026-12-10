@@ -1,31 +1,14 @@
 import {
   Composition,
-  Flavor,
-  FrozenYogurtTier,
-  GelatoBase,
-  IceCreamBase,
-  IceCreamTier,
-  Style,
+  TsStyle,
   compose_ranges,
   detect_base,
   detect_flavors,
 } from "../../wasm/index";
 
+import { Flavor, FrozenYogurtTier, GelatoBase, IceCreamBase, IceCreamTier, Style } from "./enums";
 import { IssueView } from "./issue";
 import { PropKey } from "./prop-key";
-
-/** A `Style` member's name, as a profile names its style */
-export type StyleName = keyof typeof Style;
-/** An `IceCreamTier` member's name, as a profile names its tier */
-export type IceCreamTierName = keyof typeof IceCreamTier;
-/** A `FrozenYogurtTier` member's name, as a profile names its tier */
-export type FrozenYogurtTierName = keyof typeof FrozenYogurtTier;
-/** An `IceCreamBase` member's name, as a profile names its base */
-export type IceCreamBaseName = keyof typeof IceCreamBase;
-/** A `GelatoBase` member's name, as a profile names its base */
-export type GelatoBaseName = keyof typeof GelatoBase;
-/** A `Flavor` member's name, as a profile names its flavors */
-export type FlavorName = keyof typeof Flavor;
 
 /**
  * A style with the tier and base it takes, mirroring the Rust `StyleProfile` in its serde form
@@ -34,14 +17,14 @@ export type FlavorName = keyof typeof Flavor;
  * takes its default base, `Normal` for ice cream and `White` for gelato.
  */
 export type StyleProfile =
-  | { style: "IceCream"; tier?: IceCreamTierName; base?: IceCreamBaseName }
-  | { style: "Gelato"; base?: GelatoBaseName }
-  | { style: "FrozenYogurt"; tier?: FrozenYogurtTierName }
-  | { style: "Sherbet" }
-  | { style: "Sorbet" };
+  | { style: typeof Style.IceCream; tier?: IceCreamTier; base?: IceCreamBase }
+  | { style: typeof Style.Gelato; base?: GelatoBase }
+  | { style: typeof Style.FrozenYogurt; tier?: FrozenYogurtTier }
+  | { style: typeof Style.Sherbet }
+  | { style: typeof Style.Sorbet };
 
 /** What a mix is, mirroring the Rust `Profile`: its style, with tier and base, and its flavors */
-export type Profile = StyleProfile & { flavors: FlavorName[] };
+export type Profile = StyleProfile & { flavors: Flavor[] };
 
 /** A range's bounds */
 export interface Bounds {
@@ -92,14 +75,14 @@ export function composeRanges(profile: Profile): ComposedRanges {
  * `undefined` for a style that takes no base; wraps the Rust `detect_base`
  */
 export function detectBase(
-  style: StyleName,
+  style: Style,
   composition: Composition,
-): IceCreamBaseName | GelatoBaseName | undefined {
-  const base = detect_base(Style[style], composition) as IceCreamBaseName | GelatoBaseName | null;
+): IceCreamBase | GelatoBase | undefined {
+  const base = detect_base(TsStyle[style], composition) as IceCreamBase | GelatoBase | null;
   return base ?? undefined;
 }
 
 /** The flavors a mix has, read from its composition at Sci-Cream's lines; wraps `detect_flavors` */
-export function detectFlavors(composition: Composition): FlavorName[] {
-  return detect_flavors(composition) as FlavorName[];
+export function detectFlavors(composition: Composition): Flavor[] {
+  return detect_flavors(composition) as Flavor[];
 }

@@ -41,9 +41,9 @@ describe("WatcherIssues", () => {
     expect(screen.getByTestId("watcher-issues-popup")).toBeInTheDocument();
     const lines = screen.getAllByTestId("watcher-issue");
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toHaveAttribute("data-severity", "error");
+    expect(lines[0]).toHaveAttribute("data-severity", Severity.Error);
     expect(lines[0]).toHaveTextContent(errorIssue.message);
-    expect(lines[1]).toHaveAttribute("data-severity", "warning");
+    expect(lines[1]).toHaveAttribute("data-severity", Severity.Warning);
     expect(lines[1]).toHaveTextContent(warningIssue.message);
   });
 
@@ -67,7 +67,7 @@ describe("WatcherIssues", () => {
     const lines = screen.getAllByTestId("watcher-issue");
     expect(lines).toHaveLength(1);
     expect(lines[0]).toHaveTextContent("infeasible");
-    expect(lines[0]).toHaveAttribute("data-severity", "error");
+    expect(lines[0]).toHaveAttribute("data-severity", Severity.Error);
   });
 
   it("surfaces information notes after errors and warnings, counted as notes", () => {
@@ -83,7 +83,7 @@ describe("WatcherIssues", () => {
     fireEvent.click(toggle);
     const lines = screen.getAllByTestId("watcher-issue");
     expect(lines).toHaveLength(3);
-    expect(lines[2]).toHaveAttribute("data-severity", "information");
+    expect(lines[2]).toHaveAttribute("data-severity", Severity.Info);
     expect(lines[2]).toHaveTextContent(infoIssue.message);
   });
 });

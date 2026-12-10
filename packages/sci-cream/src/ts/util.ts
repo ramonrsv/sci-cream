@@ -13,13 +13,18 @@ export function tsEnumToStr<E extends object, K extends keyof E>(enumObj: E, key
   return enumObj[enumObj[key] as unknown as keyof E] as unknown as string;
 }
 
-/** Builds a frozen string-keyed enum object from the string values of a TypeScript enum. */
-export function makeStrEnumFromTsEnum<E extends object>(enumObj: E): { [key: string]: string } {
-  const result = {} as { [key: string]: string };
+/** The member names of a numeric TypeScript enum, without its reverse mapping's numeric keys. */
+export type TsEnumNames<E> = Exclude<Extract<keyof E, string>, `${number}`>;
+
+/** Builds a frozen object of a numeric TypeScript enum's member names, each valued by itself. */
+export function makeStrEnumFromTsEnum<E extends { [key: number]: string }>(
+  enumObj: E,
+): { readonly [K in TsEnumNames<E>]: K } {
+  const result: { [key: string]: string } = {};
   getTsEnumStrings(enumObj).forEach((key) => {
-    result[key as unknown as string] = key;
+    result[key] = key;
   });
-  return Object.freeze(result);
+  return Object.freeze(result) as { readonly [K in TsEnumNames<E>]: K };
 }
 
 /**
