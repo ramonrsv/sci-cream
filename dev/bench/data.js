@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796940223411,
+  "lastUpdate": 1796940305807,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -686821,6 +686821,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 722.25,
             "range": "28.10",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "53506b1836b73d4ac6af1fea40e7907ff83090d4",
+          "message": "Share one issue view across balancing and profiles\n\nReplace `BalancingIssueView` and `ProfileIssueView` with one\n`wasm::IssueView { severity, keys: Vec<PropKey>, message }`, built\nfrom either issue by `From`. Balancing's keys convert to `PropKey`s,\nwhich serialize alike; a profile's one key becomes `keys: [key]`.\n\nOn the TS side, `issue.ts` holds `IssueSeverity` and `IssueView`,\nwhich replace `BalancingIssueView` and `ranges.ts`'s `ProfileIssue`\nwith its own `\"error\" | \"warning\"`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:39:13-05:00",
+          "tree_id": "41677ce933333ba9b44dcd38187e503f01be4845",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/53506b1836b73d4ac6af1fea40e7907ff83090d4"
+        },
+        "date": 1796940191948,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 47.5,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47.38,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 57.63,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2318.75,
+            "range": "81.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 397.13,
+            "range": "10.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 411.63,
+            "range": "5.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 420.63,
+            "range": "7.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 20364.75,
+            "range": "110.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.66,
+            "range": "2.71",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 56.09,
+            "range": "43.86",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": -1.38,
+            "range": "185.19",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 906.38,
+            "range": "21.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 60.38,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.63,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 140.75,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 84.13,
+            "range": "2.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.41,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 39.38,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 642.13,
+            "range": "13.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 713.13,
+            "range": "26.80",
             "unit": "ms"
           }
         ]
