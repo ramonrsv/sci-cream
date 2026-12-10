@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796944802122,
+  "lastUpdate": 1796944892106,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -841456,6 +841456,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.5,
             "range": "0.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b8958c8ba777344ca5e8f726b1c2c6d1204764dc",
+          "message": "Derive Category's names and drop schema-category\n\nThe Rust `Category` exports as `TsCategory`, and `enums.ts` derives\nthe `Category` name object from it, as it does the other enums that\ncross by name. The Drizzle schema builds `categoryEnum` from it,\nthrough `@workspace/sci-cream/enums`, which drizzle-kit loads without\nWASM, so the hand-written `schema-category.js`, its package export,\nand its parity test go. `db:generate` reports no schema change.\n\nTests that build an `Ingredient` from the numeric enum name it\n`TsCategory`, and the seed script and its test cast a spec's\ncategory `as Category`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:01:25-05:00",
+          "tree_id": "70cc1315c78eef7bb7930976e74363158fc7ce9e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b8958c8ba777344ca5e8f726b1c2c6d1204764dc"
+        },
+        "date": 1796944778179,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.89,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.38,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.35,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 194,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 194,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.54,
+            "range": "0.39",
             "unit": "ms"
           }
         ]
