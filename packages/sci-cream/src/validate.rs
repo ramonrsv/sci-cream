@@ -21,6 +21,7 @@
 //! ```
 
 use approx::AbsDiffEq;
+use serde::{Deserialize, Serialize};
 
 use crate::{
     constants::tolerances::COMPOSITION_EPSILON,
@@ -28,7 +29,12 @@ use crate::{
 };
 
 #[cfg(doc)]
-use crate::{composition::Composition, specs::IngredientSpec};
+use crate::{
+    balancing::{BalancingIssue, validate_balancing_targets},
+    composition::Composition,
+    profiles::{ProfileIssue, compose_ranges},
+    specs::IngredientSpec,
+};
 
 /// Trait for validating complex data structures, e.g. [`Composition`] and [`IngredientSpec`]s.
 ///
@@ -59,6 +65,22 @@ pub trait Validate {
         self.validate()?;
         Ok(self)
     }
+}
+
+/// An issue's severity: whether it makes the result unsound, merely suspect, or is only advisory.
+///
+/// The issues it grades:
+/// - [`BalancingIssue`], from [`validate_balancing_targets`]
+/// - [`ProfileIssue`], from [`compose_ranges`]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Severity {
+    /// The issue makes the result unsound, e.g. balancing would panic or produce `NaN`, or a
+    /// profile's rules leave a key's acceptable range empty
+    Error,
+    /// The issue is suspicious, but the result is still usable on a best-effort basis
+    Warning,
+    /// Advisory only, an observation that never blocks the result
+    Info,
 }
 
 /// The absolute slack allowed for a relative-tolerance comparison at the given `scale`.

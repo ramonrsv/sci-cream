@@ -10,11 +10,12 @@ use std::fmt;
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    balancing::{BalanceKey, BalancingIssue, BalancingReport, Severity},
+    balancing::{BalanceKey, BalancingIssue, BalancingReport},
     composition::{CompKey, RatioKey},
     fpd::FpdKey,
     profiles::{Base, Facet, ProfileIssue, Tier},
     properties::PropKey,
+    validate::Severity,
 };
 
 /// Trait to convert keys to display-friendly strings at varying levels of verbosity.

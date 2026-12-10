@@ -5,7 +5,7 @@ use serde::Serialize;
 use crate::{balancing::BalancingIssue, profiles::ProfileIssue, properties::PropKey};
 
 #[cfg(doc)]
-use crate::balancing::Severity;
+use crate::validate::Severity;
 
 /// A [`BalancingIssue`] or [`ProfileIssue`], flattened for the WASM/JS boundary
 ///

@@ -20,7 +20,7 @@ use crate::{
         MAX_NUM_GROUP_SIZE_FOR_TYPICAL,
     },
     error::{Error, Result},
-    validate::{are_equal_rel, is_subset, is_subset_rel, is_within_range_rel},
+    validate::{Severity, are_equal_rel, is_subset, is_subset_rel, is_within_range_rel},
 };
 
 // Referenced only in doc comments (the validated entry points live in `solve`).
@@ -29,17 +29,6 @@ use crate::{
     balancing::solve::{balance_compositions, constrainable_targets},
     composition::RatioKey,
 };
-
-/// The severity of a [`BalancingIssue`]: whether it makes balancing unsound or merely suspect.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Severity {
-    /// The issue makes balancing unsound (e.g. it would panic or produce `NaN`); it is rejected.
-    Error,
-    /// The issue is suspicious, but balancing can still proceed on a best-effort basis.
-    Warning,
-    /// Advisory only — an observation about the solve that never blocks it.
-    Info,
-}
 
 /// A single problem detected in a set of balancing inputs by [`validate_balancing_targets`].
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

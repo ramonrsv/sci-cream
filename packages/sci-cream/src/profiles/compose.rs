@@ -5,10 +5,10 @@ use std::ops::RangeInclusive;
 use serde::Serialize;
 
 use crate::{
-    balancing::Severity,
     error::{Error, Result},
     profiles::{Facet, Profile, PropRange, RangeOp, RangeRule},
     properties::PropKey,
+    validate::Severity,
 };
 
 #[cfg(doc)]
