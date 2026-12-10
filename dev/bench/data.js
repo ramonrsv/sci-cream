@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938150693,
+  "lastUpdate": 1796938155978,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -847925,6 +847925,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f2b48c24d26dc8ad0fd71188bb0a6928623e85e4"
         },
         "date": 1796937880562,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dcd819107f91253416d05c633b1a2efd512a03d6",
+          "message": "Expose mix profiles to WASM and the app\n\nThe profile enums, IceCreamTier, FrozenYogurtTier, IceCreamBase,\nGelatoBase, Flavor, and Style, export through wasm_bindgen, so the\nTypeScript side names their members as the strings serde reads.\n\n`compose_ranges`, `detect_base`, and `detect_flavors` are WASM free\nfunctions. Their results cross as views, as balancing's do: each range\nwith its acceptable bounds and ideal band, and each issue with its\nseverity, key, and a message from a new `Display` for `ProfileIssue`\nand `Facet`. `Severity::label` replaces the copies of its labels.\n\n`ranges.ts` wraps them as `composeRanges`, `detectBase`, and\n`detectFlavors`, with `Profile` types, in place of the placeholder\nranges. The app grades recipes against a fixed profile, ice cream with\nthe normal base, no tier, and no flavors, through its own\n`getAcceptablePropertyRange`. It grades 14 keys where the placeholder\ngraded 3, so the tests' key without a range is now total sugars.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T11:11:30-05:00",
+          "tree_id": "b1a907f6a3d905dcad7392ddd19b72d3e929b826",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dcd819107f91253416d05c633b1a2efd512a03d6"
+        },
+        "date": 1796938154832,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
