@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
 import {
   ResponsiveGridLayout,
   ResponsiveLayouts,
@@ -35,6 +35,13 @@ import {
 import { loadStoredLayouts, onLayoutReset, saveLayouts } from "@/lib/calculator-layout";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
+import {
+  DEFAULT_PROFILE_SETTING,
+  getComposedRanges,
+  isValidProfileSetting,
+  resolveProfile,
+  type ProfileSetting,
+} from "@/lib/sci-cream/profile";
 import { useGridDebug } from "@/lib/hooks/use-grid-debug";
 import { STATE_VAL, STATE_SET } from "@/lib/util";
 
@@ -69,6 +76,24 @@ export function CalculatorView() {
   // Balancing targets: persisted, edited by the watchers panel, read by the properties chart.
   const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.watcherTargets, {});
 
+  // The profile the main recipe is graded against: persisted, its "auto"s read from the recipe.
+  const [profileSetting] = usePersistedState<ProfileSetting>(
+    STORAGE_KEYS.calculatorProfile,
+    DEFAULT_PROFILE_SETTING,
+    { isValid: isValidProfileSetting },
+  );
+
+  const mainMixProperties = recipes[0].mixProperties;
+  const { ranges } = useMemo(() => {
+    // The getter copies the composition into a new WASM object, freed once read.
+    const composition = mainMixProperties.composition;
+    try {
+      return getComposedRanges(resolveProfile(profileSetting, composition));
+    } finally {
+      composition.free();
+    }
+  }, [profileSetting, mainMixProperties]);
+
   /** Apply a balanced light recipe (from `Bridge.balance_recipe`) onto the main recipe (slot 0) */
   const onApplyBalancedMain = (balanced: LightRecipe) => {
     const current = recipeContext.recipes[0];
@@ -84,13 +109,14 @@ export function CalculatorView() {
 
   const watchersPanelProps = {
     recipes,
+    ranges,
     wasmBridge: wasmResources.wasmBridge,
     onApplyBalancedMain,
     autoBalanceState,
     targetsState,
   };
 
-  const propertiesChartPanelProps = { recipes, targets: targetsState[STATE_VAL] };
+  const propertiesChartPanelProps = { recipes, ranges, targets: targetsState[STATE_VAL] };
 
   const [layouts, setLayouts] = useState<ResponsiveLayouts>(DEFAULT_GRID_LAYOUTS);
   const hydratedRef = useRef(false);

@@ -65,11 +65,7 @@ import {
   BAR_GRADIENT_TOP_ALPHA,
 } from "@/lib/styles/colors";
 
-import {
-  DEFAULT_SELECTED_PROPERTIES,
-  getAcceptablePropertyRange,
-  makeAutoHeuristicFunction,
-} from "@/lib/sci-cream/sci-cream";
+import { DEFAULT_SELECTED_PROPERTIES, makeAutoHeuristicFunction } from "@/lib/sci-cream/sci-cream";
 import {
   MeterRange,
   resolveMeterDomain,
@@ -86,6 +82,7 @@ import {
   MixProperties,
   prop_key_as_short_str,
   prop_key_as_med_str,
+  type PropRange,
 } from "@workspace/sci-cream";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
@@ -309,6 +306,7 @@ export function PropertiesBarChart({
   main,
   refs = [],
   propKeys,
+  ranges,
   targets = {},
   normMode = NormMode.FullSpread,
   colorMode = ColorMode.Auto,
@@ -316,6 +314,8 @@ export function PropertiesBarChart({
   main: RecipeSummary;
   refs?: RecipeSummary[];
   propKeys: PropKey[];
+  /** The range of each key the main recipe's profile grades */
+  ranges: ReadonlyMap<PropKey, PropRange>;
   targets?: TargetsMap;
   normMode?: NormMode;
   colorMode?: ColorMode;
@@ -382,7 +382,7 @@ export function PropertiesBarChart({
    * `color` is the `colorMode` status color, or a lighter gray when that mode has nothing to score.
    */
   const meters = propKeys.map((propKey) => {
-    const range = getAcceptablePropertyRange(propKey) ?? undefined;
+    const range = ranges.get(propKey)?.acceptable;
     const mainValue = getPropertyValue(propKey, main.mixProperties, main.mixTotal!);
     const refValues = refs.map((ref) =>
       getPropertyValue(propKey, ref.mixProperties, ref.mixTotal!),
@@ -650,6 +650,7 @@ export function PropertiesBarChart({
 export function PropertiesChartView({
   main,
   refs = [],
+  ranges,
   targets,
   toolbarPrefix,
   defaultSelected = DEFAULT_SELECTED_PROPERTIES,
@@ -657,6 +658,8 @@ export function PropertiesChartView({
 }: {
   main: Recipe;
   refs?: RecipeSummary[];
+  /** The range of each key the main recipe's profile grades */
+  ranges: ReadonlyMap<PropKey, PropRange>;
   targets?: TargetsMap;
   toolbarPrefix?: ReactNode;
   defaultSelected?: Set<PropKey>;
@@ -738,6 +741,7 @@ export function PropertiesChartView({
           main={main}
           refs={refs}
           propKeys={getEnabledProps()}
+          ranges={ranges}
           targets={targets}
           normMode={normMode}
           colorMode={colorMode}

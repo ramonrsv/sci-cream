@@ -10,7 +10,11 @@ import {
 } from "@workspace/sci-cream";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
-import { getAcceptablePropertyRange } from "@/lib/sci-cream/sci-cream";
+import {
+  DEFAULT_PROFILE_SETTING,
+  getComposedRanges,
+  resolveProfile,
+} from "@/lib/sci-cream/profile";
 import {
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
@@ -39,10 +43,10 @@ async function locateWatchersViewAndExpectVisible(page: Page) {
  * `PropKey`s used to exercise the various code paths in `WatcherCard` close-ups, e.g. with and
  * without range, with and without reference values, etc.
  *
- * These are intentionally chosen for their specific behavior, e.g. `getAcceptablePropertyRange`,
- * whether the reference recipe(s) have a non-zero value for it, etc., not for what they represent.
- * If definitions change in the future that alter those behaviors, then the invariant check below
- * will fail loudly so the test choices can be updated.
+ * These are intentionally chosen for their specific behavior, e.g. whether {@link MAIN_RANGES} has
+ * a range for it, whether the reference recipe(s) have a non-zero value for it, etc., not for what
+ * they represent. If definitions change in the future that alter those behaviors, then the
+ * invariant check below will fail loudly so the test choices can be updated.
  */
 const KEY_IN_AUTO_FILTER = PropKey.TotalSolids;
 const KEY_WITH_RANGE = PropKey.MSNF;
@@ -50,9 +54,17 @@ const KEY_WITHOUT_RANGE = PropKey.TotalSugars;
 const KEY_MIXED_REF_VALS = PropKey.ABV;
 const KEY_UNAFFECTABLE = PropKey.Sucralose;
 
+/** The ranges the calculator grades the main recipe against, under the default profile setting */
+const MAIN_RANGES = getComposedRanges(
+  resolveProfile(
+    DEFAULT_PROFILE_SETTING,
+    WASM_BRIDGE.calculate_recipe_composition(getLightRecipe(RecipeID.Main)),
+  ),
+).ranges;
+
 test("KEY_WITH_RANGE and KEY_WITHOUT_RANGE match the current range definitions", () => {
-  expect(getAcceptablePropertyRange(KEY_WITH_RANGE)).toBeDefined();
-  expect(getAcceptablePropertyRange(KEY_WITHOUT_RANGE)).toBeUndefined();
+  expect(MAIN_RANGES.get(KEY_WITH_RANGE)).toBeDefined();
+  expect(MAIN_RANGES.get(KEY_WITHOUT_RANGE)).toBeUndefined();
 });
 
 test("KEY_MIXED_REF_VALS has a value for Ref B but not Ref A recipes", () => {

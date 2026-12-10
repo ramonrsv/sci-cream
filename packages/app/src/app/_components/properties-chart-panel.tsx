@@ -1,6 +1,7 @@
 "use client";
 
 import { GripVertical } from "lucide-react";
+import type { PropKey, PropRange } from "@workspace/sci-cream";
 
 import { Recipe, filterActiveSlots } from "@/lib/recipe/recipe";
 import { PropertiesChartView } from "@/app/_elements/charts/properties-chart";
@@ -13,13 +14,16 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
  * handle.
  *
  * Applies slot filtering so the chart shows the main recipe plus any non-empty reference recipes.
- * `targets` (optional, read-only) carries the page-owned balancing targets for tick display.
+ * `ranges` grades the main recipe, under the profile the page resolves for it. `targets`
+ * (optional, read-only) carries the page-owned balancing targets for tick display.
  */
 export function PropertiesChartPanel({
   recipes,
+  ranges,
   targets,
 }: {
   recipes: Recipe[];
+  ranges: ReadonlyMap<PropKey, PropRange>;
   targets?: TargetsMap;
 }) {
   const active = filterActiveSlots(recipes);
@@ -28,6 +32,7 @@ export function PropertiesChartPanel({
       <PropertiesChartView
         main={active[0]}
         refs={active.slice(1)}
+        ranges={ranges}
         targets={targets}
         toolbarPrefix={<GripVertical size={DRAG_HANDLE_ICON_SIZE} className="drag-handle" />}
         persistKey={STORAGE_KEYS.propertiesChartPanelView}

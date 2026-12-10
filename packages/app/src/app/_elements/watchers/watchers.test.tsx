@@ -21,7 +21,12 @@ import {
   PropKey,
 } from "@workspace/sci-cream";
 
-import { makeMockRecipe, makeMockRecipeContext, setKeyFilterSelect } from "@/__tests__/unit/util";
+import {
+  ICE_CREAM_RANGES,
+  makeMockRecipe,
+  makeMockRecipeContext,
+  setKeyFilterSelect,
+} from "@/__tests__/unit/util";
 import { selectOption, getSelectedOptionLabel } from "@/__tests__/unit/select";
 import { RecipeID } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
@@ -52,6 +57,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -68,6 +74,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -90,6 +97,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={TOTAL_SUGARS}
+        range={ICE_CREAM_RANGES.get(TOTAL_SUGARS)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -109,6 +117,7 @@ describe("WatcherCard", () => {
       const { container } = render(
         <WatcherCard
           propKey={MSNF}
+          range={ICE_CREAM_RANGES.get(MSNF)}
           main={main}
           deltaToggle={DeltaToggle.Off}
           target={target}
@@ -138,6 +147,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[{ ...main, id: "Ref A" }]}
         deltaToggle={DeltaToggle.Off}
@@ -160,6 +170,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA, refB]}
         deltaToggle={DeltaToggle.Off}
@@ -178,6 +189,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -204,6 +216,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -243,6 +256,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={makeMockRecipe(RecipeID.Main)}
         deltaToggle={DeltaToggle.Off}
         target={1000}
@@ -260,6 +274,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={makeMockRecipe(RecipeID.Main)}
         deltaToggle={DeltaToggle.Off}
         target={1000}
@@ -278,6 +293,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={makeMockRecipe(RecipeID.Main)}
         deltaToggle={DeltaToggle.Off}
         target={1000}
@@ -295,6 +311,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={makeMockRecipe(RecipeID.Main)}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -313,6 +330,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -332,6 +350,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -351,6 +370,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA]}
         deltaToggle={DeltaToggle.Off}
@@ -370,6 +390,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA]}
         deltaToggle={DeltaToggle.Off}
@@ -396,6 +417,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA]}
         deltaToggle={DeltaToggle.Off}
@@ -416,6 +438,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -433,6 +456,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -450,6 +474,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -469,6 +494,7 @@ describe("WatcherCard", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -487,6 +513,7 @@ describe("WatcherCard", () => {
     const { rerender } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -502,6 +529,7 @@ describe("WatcherCard", () => {
     rerender(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -520,6 +548,7 @@ describe("WatcherCard", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={emptyMain}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -555,6 +584,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA]}
         deltaToggle={DeltaToggle.Absolute}
@@ -583,6 +613,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[emptyRef]}
         deltaToggle={DeltaToggle.Off}
@@ -605,6 +636,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[stubRef]}
         deltaToggle={DeltaToggle.Off}
@@ -629,6 +661,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={undefined}
@@ -649,6 +682,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={emptyMain}
         deltaToggle={DeltaToggle.Absolute}
         target={9.5}
@@ -669,6 +703,7 @@ describe("WatcherCard delta", () => {
     const { container, rerender } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={undefined}
@@ -683,6 +718,7 @@ describe("WatcherCard delta", () => {
     rerender(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={current}
@@ -708,6 +744,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={target}
@@ -727,6 +764,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={100} // far above Main's MSNF (~9)
@@ -755,6 +793,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={0} // below Main's MSNF (~9)
@@ -783,6 +822,7 @@ describe("WatcherCard delta", () => {
     const probe = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={undefined}
@@ -817,6 +857,7 @@ describe("WatcherCard delta", () => {
         const { container } = render(
           <WatcherCard
             propKey={MSNF}
+            range={ICE_CREAM_RANGES.get(MSNF)}
             main={main}
             deltaToggle={DeltaToggle.Absolute}
             target={undefined}
@@ -834,6 +875,7 @@ describe("WatcherCard delta", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={current}
@@ -868,6 +910,7 @@ describe("WatcherCard delta (relative)", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={deltaToggle}
         target={target}
@@ -913,6 +956,7 @@ describe("WatcherCard delta (relative)", () => {
         const { container } = render(
           <WatcherCard
             propKey={MSNF}
+            range={ICE_CREAM_RANGES.get(MSNF)}
             main={main}
             deltaToggle={DeltaToggle.Relative}
             target={undefined}
@@ -930,6 +974,7 @@ describe("WatcherCard delta (relative)", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Relative}
         target={current}
@@ -961,6 +1006,7 @@ describe("WatcherCard delta (relative)", () => {
     const { container } = render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -986,7 +1032,7 @@ describe("WatchersView", () => {
 
   it("renders the default selected properties as cards", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     // Default selection = properties with a defined acceptable range
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}`)).toBeInTheDocument();
     expect(screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
@@ -995,7 +1041,7 @@ describe("WatchersView", () => {
 
   it("Auto filter hides default keys that are inactive in the recipe", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     expect(screen.getByTestId(`watcher-card-${String(MILK_FAT)}`)).toBeInTheDocument();
 
     // NutSNF is a default key but inactive (no nuts in the recipe), so it is filtered out by Auto
@@ -1005,7 +1051,11 @@ describe("WatchersView", () => {
   it("Auto filter ignores empty unfiltered ref slots", () => {
     // Empty ref slots reach the view unfiltered; their zero/NaN values must not activate keys.
     render(
-      <WatchersView main={makeEmptyRecipe(0)} refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]} />,
+      <WatchersView
+        main={makeEmptyRecipe(0)}
+        ranges={ICE_CREAM_RANGES}
+        refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]}
+      />,
     );
     expect(screen.queryByTestId(`watcher-card-${String(EMULS_PER_FAT)}`)).not.toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}`)).not.toBeInTheDocument();
@@ -1018,7 +1068,9 @@ describe("WatchersView", () => {
     const persistKey = "test-watcher-view";
     localStorage.setItem(`${persistKey}:selected`, JSON.stringify([TOTAL_FATS]));
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} persistKey={persistKey} />);
+    const { container } = render(
+      <WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />,
+    );
     await act(async () => {});
 
     // Default filter is Auto (ignores selection); switch to Custom to observe the hydrated set
@@ -1031,7 +1083,7 @@ describe("WatchersView", () => {
   it("hydrates target values from localStorage on mount", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("9.5");
   });
@@ -1039,7 +1091,9 @@ describe("WatchersView", () => {
   it("persists the selection to localStorage after removal (Custom filter)", async () => {
     const persistKey = "test-watcher-view";
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} persistKey={persistKey} />);
+    const { container } = render(
+      <WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />,
+    );
     // Removal only applies under the Custom filter, where the remove button is shown.
     await selectOption(container, "#key-filter-select", KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
@@ -1051,7 +1105,7 @@ describe("WatchersView", () => {
 
   it("persists target value changes to localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
@@ -1060,7 +1114,13 @@ describe("WatchersView", () => {
 
   it("renders caller-owned targets when targetsState is provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        targetsState={[{ [MSNF]: 7.5 }, vi.fn()]}
+      />,
+    );
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("7.5");
   });
@@ -1068,7 +1128,7 @@ describe("WatchersView", () => {
   it("routes target edits through the caller-owned setter, not localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const setTargets = vi.fn();
-    render(<WatchersView main={main} targetsState={[{}, setTargets]} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} targetsState={[{}, setTargets]} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
 
@@ -1082,7 +1142,7 @@ describe("WatchersView", () => {
   it("does not hydrate stored targets when targetsState is caller-owned", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} targetsState={[{}, vi.fn()]} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} targetsState={[{}, vi.fn()]} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("");
   });
@@ -1090,14 +1150,14 @@ describe("WatchersView", () => {
   it("hydrates priorities from localStorage on mount", () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     const button = screen.getByTestId(`watcher-card-${String(MSNF)}-priority`);
     expect(button).toHaveAttribute("data-priority", Priority.High);
   });
 
   it("persists priority changes to localStorage when the cycle button is clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     // Default is Normal; one click cycles to High.
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
@@ -1107,7 +1167,7 @@ describe("WatchersView", () => {
   it("drops the priority entry when cycled back to Normal, keeping the map sparse", () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.Low }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     // Hydrated as Low; one click advances to Normal, which drops the entry.
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
@@ -1117,7 +1177,7 @@ describe("WatchersView", () => {
   it("drops a removed key's priority entry from localStorage (Custom filter)", async () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} />);
+    const { container } = render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     await selectOption(container, "#key-filter-select", KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
@@ -1126,7 +1186,7 @@ describe("WatchersView", () => {
 
   it("hides remove buttons under the Auto filter and shows them under Custom", async () => {
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} />);
+    const { container } = render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     // Default filter is Auto: removal is a no-op there, so no remove buttons are rendered.
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-remove`)).not.toBeInTheDocument();
 
@@ -1136,7 +1196,9 @@ describe("WatchersView", () => {
 
   it("passes the active reference recipes to each card", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefB]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[2]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[2]]} />,
+    );
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref B`)).toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
   });
@@ -1149,7 +1211,11 @@ describe("WatchersView", () => {
     it("writes the KeyFilter leaf key when the select changes", async () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(
-        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
+        <WatchersView
+          main={recipeCtx.recipes[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.watchersPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -1163,7 +1229,11 @@ describe("WatchersView", () => {
       localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Custom));
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(
-        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
+        <WatchersView
+          main={recipeCtx.recipes[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.watchersPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -1184,26 +1254,47 @@ describe("WatchersView Balance", () => {
 
   it("does not render the Balance button when wiring props are absent", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     expect(screen.queryByTestId("watchers-balance-button")).not.toBeInTheDocument();
   });
 
   it("renders the Balance button when both wasmBridge and onApplyBalancedMain are provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("watchers-balance-button")).toBeInTheDocument();
   });
 
   it("Balance is disabled when no CompKey targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
 
   it("Balance is enabled when at least one CompKey target is set on a non-empty main", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
   });
 
@@ -1214,7 +1305,14 @@ describe("WatchersView Balance", () => {
     const ENERGY = PropKey.Energy;
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [ENERGY]: 200 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.queryByTestId(`watcher-card-${String(ENERGY)}`)).not.toBeInTheDocument();
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
@@ -1223,7 +1321,12 @@ describe("WatchersView Balance", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
     const emptyMain = makeEmptyRecipe(0);
     render(
-      <WatchersView main={emptyMain} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />,
+      <WatchersView
+        main={emptyMain}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
     );
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
@@ -1240,7 +1343,14 @@ describe("WatchersView Balance", () => {
     );
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={onApply} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={onApply}
+      />,
+    );
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
     expect(onApply).toHaveBeenCalledTimes(1);
     const arg = onApply.mock.calls[0][0] as LightRecipe;
@@ -1271,7 +1381,14 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={spyBridge}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
@@ -1306,7 +1423,14 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={spyBridge}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
@@ -1327,7 +1451,14 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={throwingBridge} onApplyBalancedMain={onApply} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={throwingBridge}
+        onApplyBalancedMain={onApply}
+      />,
+    );
     const button = screen.getByTestId("watchers-balance-button");
     fireEvent.click(button);
 
@@ -1356,7 +1487,13 @@ describe("WatchersView Fill from Ref", () => {
 
   it("renders one fill button per non-empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], ctx.recipes[2]]} />);
+    render(
+      <WatchersView
+        main={ctx.recipes[0]}
+        ranges={ICE_CREAM_RANGES}
+        refs={[ctx.recipes[1], ctx.recipes[2]]}
+      />,
+    );
     expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
     expect(screen.getByTestId("watchers-fill-all-Ref B")).toBeInTheDocument();
   });
@@ -1364,14 +1501,22 @@ describe("WatchersView Fill from Ref", () => {
   it("does not render a fill button for an empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
     const emptyRefB = makeEmptyRecipe(2);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], emptyRefB]} />);
+    render(
+      <WatchersView
+        main={ctx.recipes[0]}
+        ranges={ICE_CREAM_RANGES}
+        refs={[ctx.recipes[1], emptyRefB]}
+      />,
+    );
     expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
     expect(screen.queryByTestId("watchers-fill-all-Ref B")).not.toBeInTheDocument();
   });
 
   it("populates targets for currently-watched keys from the ref's values when clicked", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
+    );
 
     // Sanity-check: target inputs start empty for default-watched keys
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
@@ -1393,7 +1538,9 @@ describe("WatchersView Fill from Ref", () => {
   it("overwrites existing targets when clicked", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 99 }));
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
+    );
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("99");
@@ -1404,7 +1551,9 @@ describe("WatchersView Fill from Ref", () => {
 
   it("snaps imported values to the target composition value format", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
+    );
     fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
 
     // Fixed-point check: re-snapping a step-snapped value to the same step is a no-op. Stronger
@@ -1417,7 +1566,9 @@ describe("WatchersView Fill from Ref", () => {
 
   it("persists filled targets to localStorage", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
+    );
     fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
     expect(typeof stored[MSNF]).toBe("number");
@@ -1450,7 +1601,14 @@ describe("WatchersView validation", () => {
     const bridge = makeValidatingBridge([
       { severity: Severity.Error, keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
     ]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={bridge}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
     expect(screen.getByTestId("watcher-issues")).toBeInTheDocument();
@@ -1469,7 +1627,14 @@ describe("WatchersView validation", () => {
         message: "Milk Fat target 99 is outside the reachable range [0, 40]",
       },
     ]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={bridge}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
     expect(screen.getByTestId("watcher-issues-toggle")).toHaveAccessibleName(/1 warning/);
@@ -1481,7 +1646,14 @@ describe("WatchersView validation", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={bridge}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     expect(screen.queryByTestId("watcher-issues")).not.toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
@@ -1501,13 +1673,20 @@ describe("WatchersView Total amount", () => {
 
   it("does not render the total input without balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} wasmBridge={WASM_BRIDGE} />);
     expect(screen.queryByTestId("watchers-total-input")).not.toBeInTheDocument();
   });
 
   it("is empty when no total is set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     expect(screen.getByTestId("watchers-total-input")).toHaveValue(null);
   });
@@ -1515,14 +1694,28 @@ describe("WatchersView Total amount", () => {
   it("shows the persisted total", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     expect(screen.getByTestId("watchers-total-input")).toHaveValue(1000);
   });
 
   it("persists a new total on change", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     const input = screen.getByTestId("watchers-total-input");
     fireEvent.change(input, { target: { value: "1500" } });
@@ -1534,7 +1727,14 @@ describe("WatchersView Total amount", () => {
   it("clears the total when the input is emptied", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     const input = screen.getByTestId("watchers-total-input");
     fireEvent.change(input, { target: { value: "" } });
@@ -1556,7 +1756,14 @@ describe("WatchersView Auto-balance", () => {
 
   it("does not render the Auto toggle without autoBalanceState", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.queryByTestId("watchers-auto-balance-toggle")).not.toBeInTheDocument();
   });
 
@@ -1565,6 +1772,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[false, vi.fn()]}
@@ -1580,6 +1788,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1596,6 +1805,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[false, vi.fn()]}
@@ -1612,6 +1822,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1631,6 +1842,7 @@ describe("WatchersView Auto-balance", () => {
     const { rerender } = render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1652,6 +1864,7 @@ describe("WatchersView Auto-balance", () => {
     rerender(
       <WatchersView
         main={withAddedIngredient}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1680,6 +1893,7 @@ describe("WatchersView Auto-balance", () => {
       render(
         <WatchersView
           main={main}
+          ranges={ICE_CREAM_RANGES}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={[true, vi.fn()]}
@@ -1701,6 +1915,7 @@ describe("WatchersView Auto-balance", () => {
       render(
         <WatchersView
           main={main}
+          ranges={ICE_CREAM_RANGES}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={[true, vi.fn()]}
@@ -1725,6 +1940,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={makeEmptyRecipe(0)}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1749,6 +1965,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[true, vi.fn()]}
@@ -1772,6 +1989,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[true, vi.fn()]}
@@ -1797,6 +2015,7 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
+        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[false, vi.fn()]}
@@ -1818,6 +2037,7 @@ describe("WatchersView Auto-balance", () => {
       return (
         <WatchersView
           main={main}
+          ranges={ICE_CREAM_RANGES}
           wasmBridge={WASM_BRIDGE}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={autoBalanceState}
@@ -1853,6 +2073,7 @@ describe("WatcherCard visibility", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -1870,6 +2091,7 @@ describe("WatcherCard visibility", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Absolute}
         target={9.5}
@@ -1891,6 +2113,7 @@ describe("WatcherCard visibility", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         refs={[refA]}
         deltaToggle={DeltaToggle.Off}
@@ -1920,6 +2143,7 @@ describe("WatcherCard clear target", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -1937,6 +2161,7 @@ describe("WatcherCard clear target", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -1954,6 +2179,7 @@ describe("WatcherCard clear target", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={undefined}
@@ -1971,6 +2197,7 @@ describe("WatcherCard clear target", () => {
     render(
       <WatcherCard
         propKey={MSNF}
+        range={ICE_CREAM_RANGES.get(MSNF)}
         main={main}
         deltaToggle={DeltaToggle.Off}
         target={9.5}
@@ -1998,13 +2225,27 @@ describe("WatchersView Set from current", () => {
 
   it("renders the fill-from-current (M) button with balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("watchers-fill-all-main")).toBeInTheDocument();
   });
 
   it("populates targets for watched keys from the current recipe when clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("");
@@ -2030,7 +2271,14 @@ describe("WatchersView Clear all targets", () => {
 
   it("is disabled when no targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("watchers-clear-targets")).toBeDisabled();
   });
 
@@ -2040,7 +2288,14 @@ describe("WatchersView Clear all targets", () => {
       JSON.stringify({ [MSNF]: 9.5, [TOTAL_SOLIDS]: 40 }),
     );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("9.5");
@@ -2056,7 +2311,14 @@ describe("WatchersView Clear all targets", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(
+      <WatchersView
+        main={main}
+        ranges={ICE_CREAM_RANGES}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+      />,
+    );
 
     fireEvent.click(screen.getByTestId("watchers-clear-targets"));
 
@@ -2077,7 +2339,7 @@ describe("WatchersView visibility toggles", () => {
 
   it("renders the three visibility toggle buttons", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     expect(screen.getByTestId("watchers-toggle-range")).toBeInTheDocument();
     expect(screen.getByTestId("watchers-toggle-target")).toBeInTheDocument();
     expect(screen.getByTestId("watchers-toggle-refs")).toBeInTheDocument();
@@ -2085,7 +2347,7 @@ describe("WatchersView visibility toggles", () => {
 
   it("hides the range meter when the range toggle is turned off", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-meter`)).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("watchers-toggle-range"));
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-meter`)).not.toBeInTheDocument();
@@ -2093,7 +2355,7 @@ describe("WatchersView visibility toggles", () => {
 
   it("hides the target inputs when the target toggle is turned off", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-target`)).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("watchers-toggle-target"));
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-target`)).not.toBeInTheDocument();
@@ -2101,7 +2363,9 @@ describe("WatchersView visibility toggles", () => {
 
   it("hides the reference values when the refs toggle is turned off", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(
+      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
+    );
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("watchers-toggle-refs"));
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
@@ -2110,7 +2374,7 @@ describe("WatchersView visibility toggles", () => {
   it("persists a toggle change to its localStorage leaf key", async () => {
     const persistKey = "test-watcher-view";
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} persistKey={persistKey} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />);
     fireEvent.click(screen.getByTestId("watchers-toggle-range"));
     await act(async () => {});
     expect(localStorage.getItem(`${persistKey}:${STORAGE_KEYS.watcherShowRange}`)).toBe(
@@ -2122,7 +2386,7 @@ describe("WatchersView visibility toggles", () => {
     const persistKey = "test-watcher-view";
     localStorage.setItem(`${persistKey}:${STORAGE_KEYS.watcherShowRange}`, JSON.stringify(false));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} persistKey={persistKey} />);
+    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />);
     await act(async () => {});
     expect(screen.getByTestId("watchers-toggle-range")).toHaveAttribute("aria-pressed", "false");
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-meter`)).not.toBeInTheDocument();

@@ -8,7 +8,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 import { PropKey } from "@workspace/sci-cream";
 
-import { makeMockRecipeContext } from "@/__tests__/unit/util";
+import { ICE_CREAM_RANGES, makeMockRecipeContext } from "@/__tests__/unit/util";
 import { RecipeID } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
 
@@ -31,25 +31,31 @@ describe("WatchersPanel", () => {
   describe("Panel Chrome", () => {
     it("should render with the correct id", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      const { container } = render(
+        <WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />,
+      );
       expect(container.querySelector("#watchers-panel")).toBeInTheDocument();
     });
 
     it("should render with the grid-component class", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      const { container } = render(
+        <WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />,
+      );
       expect(container.querySelector(".grid-component")).toBeInTheDocument();
     });
 
     it("should render a drag handle", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      const { container } = render(
+        <WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />,
+      );
       expect(container.querySelector(".drag-handle")).toBeInTheDocument();
     });
 
     it("should render the underlying watchers view", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      render(<WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
       // At least the TOTAL_SOLIDS card from the default selection should be visible
       expect(screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
       expect(screen.getByTestId(`watcher-card-${String(SERVING_TEMP)}`)).toBeInTheDocument();
@@ -61,7 +67,7 @@ describe("WatchersPanel", () => {
   describe("Slot Filtering", () => {
     it("should show no ref rows when all references are empty", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      render(<WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
       expect(
         screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`),
       ).not.toBeInTheDocument();
@@ -72,7 +78,7 @@ describe("WatchersPanel", () => {
 
     it("should show only non-empty reference rows", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.RefB]);
-      render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      render(<WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
 
       const refB = screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref B`);
       expect(refB).toBeInTheDocument();
@@ -86,7 +92,7 @@ describe("WatchersPanel", () => {
 
     it("should show both reference rows when both are populated", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.RefA, RecipeID.RefB]);
-      render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      render(<WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
 
       const refA = screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`);
       expect(refA).toBeInTheDocument();
@@ -103,7 +109,7 @@ describe("WatchersPanel", () => {
   describe("Balance Wiring", () => {
     it("hides the Balance button when wiring props are omitted", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
-      render(<WatchersPanel recipes={recipeCtx.recipes} />);
+      render(<WatchersPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
       expect(screen.queryByTestId("watchers-balance-button")).not.toBeInTheDocument();
     });
 
@@ -112,6 +118,7 @@ describe("WatchersPanel", () => {
       render(
         <WatchersPanel
           recipes={recipeCtx.recipes}
+          ranges={ICE_CREAM_RANGES}
           wasmBridge={WASM_BRIDGE}
           onApplyBalancedMain={vi.fn()}
         />,
@@ -126,6 +133,7 @@ describe("WatchersPanel", () => {
       render(
         <WatchersPanel
           recipes={recipeCtx.recipes}
+          ranges={ICE_CREAM_RANGES}
           wasmBridge={WASM_BRIDGE}
           onApplyBalancedMain={onApply}
         />,
@@ -141,7 +149,11 @@ describe("WatchersPanel", () => {
     it("forwards targetsState so the view renders the caller-owned targets", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       render(
-        <WatchersPanel recipes={recipeCtx.recipes} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />,
+        <WatchersPanel
+          recipes={recipeCtx.recipes}
+          ranges={ICE_CREAM_RANGES}
+          targetsState={[{ [MSNF]: 7.5 }, vi.fn()]}
+        />,
       );
       const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
       expect(input.value).toBe("7.5");

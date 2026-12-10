@@ -18,6 +18,7 @@ export const STORAGE_KEYS = {
   recipeStores: "recipe-stores",
   sidebarPinned: "sidebar-pinned",
   calculatorLayouts: "calculator-layouts",
+  calculatorProfile: "calculator-profile",
   groupBy: "group-by",
 
   // ---- Watchers: targets, priorities, total, show toggles; keys via useKeyFilterState -----------

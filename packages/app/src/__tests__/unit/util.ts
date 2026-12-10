@@ -13,11 +13,14 @@ import {
   DELTA_TOGGLE_SHORT_LABELS,
 } from "@/app/_elements/selects/delta-toggle-select";
 import { selectOption } from "@/__tests__/unit/select";
+import { getComposedRanges } from "@/lib/sci-cream/profile";
 
 import {
   CompKey,
   FpdKey,
+  IceCreamBase,
   PropKey,
+  Style,
   compToPropKey,
   fpdToPropKey,
   comp_key_as_med_str,
@@ -27,6 +30,13 @@ import {
 
 import { RecipeID, getLightRecipe, recipeIdToIdx, recipeIdToOption } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
+
+/** The ranges of ice cream with the normal base and no flavors, which the unit tests grade against */
+export const ICE_CREAM_RANGES = getComposedRanges({
+  style: Style.IceCream,
+  base: IceCreamBase.Normal,
+  flavors: [],
+}).ranges;
 
 /** Builds a Recipe using the recipe asset for the requested RecipeID, at the corresponding idx */
 export function makeMockRecipe(recipeId: RecipeID) {

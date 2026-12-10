@@ -26,10 +26,7 @@ import {
   roundToCompositionValueFormat,
 } from "@/lib/comp-value-format";
 import { getSelectedOptionLabel } from "@/__tests__/unit/select";
-import {
-  UNCONDITIONAL_AUTO_PROPERTIES,
-  getAcceptablePropertyRange,
-} from "@/lib/sci-cream/sci-cream";
+import { UNCONDITIONAL_AUTO_PROPERTIES } from "@/lib/sci-cream/sci-cream";
 
 import {
   CompKey,
@@ -40,12 +37,14 @@ import {
   getMixScopePropKeys,
   isPropKeyQuantity,
   prop_key_as_short_str,
+  type Bounds,
 } from "@workspace/sci-cream";
 
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 import { RecipeID } from "@/__tests__/assets";
 import {
+  ICE_CREAM_RANGES,
   makeMockRecipeContext,
   getCompLabel,
   getPropIndex,
@@ -179,9 +178,14 @@ function truePropValue(
   );
 }
 
+/** `propKey`'s acceptable range in {@link ICE_CREAM_RANGES}, which the chart is given */
+function acceptableRange(propKey: PropKey): Bounds | undefined {
+  return ICE_CREAM_RANGES.get(propKey)?.acceptable;
+}
+
 /** Expected normalized (0–100) main bar height for a single-recipe render — mirrors the chart. */
 function expectedMainNorm(mixProps: MixProperties, mixTotal: number, propKey: PropKey): number {
-  const range = getAcceptablePropertyRange(propKey) ?? undefined;
+  const range = acceptableRange(propKey);
   const value = truePropValue(mixProps, mixTotal, propKey);
   const domain = computeMeterDomain([range?.min, range?.max, value]);
   return domain === undefined || value === undefined || Number.isNaN(value)
@@ -203,6 +207,7 @@ function renderFromContext(
     ...render(
       <PropertiesBarChart
         main={active[0]}
+        ranges={ICE_CREAM_RANGES}
         refs={active.slice(1)}
         propKeys={propKeys}
         targets={targets}
@@ -271,8 +276,8 @@ describe("PropertiesBarChart", () => {
     it("should set dataset colors for main recipe and reference recipes", () => {
       // Pick a range-bearing key and a range-less key to exercise both bar-color branches.
       const keys = getMixScopePropKeys();
-      const rangeKey = keys.find((k) => getAcceptablePropertyRange(k))!;
-      const noRangeKey = keys.find((k) => !getAcceptablePropertyRange(k))!;
+      const rangeKey = keys.find((k) => acceptableRange(k))!;
+      const noRangeKey = keys.find((k) => !acceptableRange(k))!;
       renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [rangeKey, noRangeKey]);
 
       const datasets = capturedBarProps!.data.datasets;
@@ -319,7 +324,7 @@ describe("PropertiesBarChart", () => {
 
     it("should draw a normalized acceptable-range band only for keys that have a range", () => {
       const rangeKey = PropKey.MSNF;
-      const noRangeKey = getMixScopePropKeys().find((k) => !getAcceptablePropertyRange(k))!;
+      const noRangeKey = getMixScopePropKeys().find((k) => !acceptableRange(k))!;
       const propKeys: PropKey[] = [rangeKey, noRangeKey];
       const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
@@ -328,7 +333,7 @@ describe("PropertiesBarChart", () => {
       expect(bandRanges).toHaveLength(propKeys.length);
 
       // The range key's band is the acceptable range mapped into its normalized domain.
-      const range = getAcceptablePropertyRange(rangeKey)!;
+      const range = acceptableRange(rangeKey)!;
       const value = truePropValue(mixProperties!, mixTotal!, rangeKey);
       const domain = computeMeterDomain([range.min, range.max, value])!;
       expect(bandRanges[0]).not.toBeNull();
@@ -653,7 +658,9 @@ describe("PropertiesChartView", () => {
     const active = filterActiveSlots(recipeCtx.recipes);
     return {
       recipeCtx,
-      ...render(<PropertiesChartView main={active[0]} refs={active.slice(1)} />),
+      ...render(
+        <PropertiesChartView main={active[0]} ranges={ICE_CREAM_RANGES} refs={active.slice(1)} />,
+      ),
     };
   }
 
@@ -801,7 +808,11 @@ describe("PropertiesChartView", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const active = filterActiveSlots(recipeCtx.recipes);
       const { container } = render(
-        <PropertiesChartView main={active[0]} persistKey={STORAGE_KEYS.propertiesChartPanelView} />,
+        <PropertiesChartView
+          main={active[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.propertiesChartPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -816,7 +827,11 @@ describe("PropertiesChartView", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const active = filterActiveSlots(recipeCtx.recipes);
       const { container } = render(
-        <PropertiesChartView main={active[0]} persistKey={STORAGE_KEYS.propertiesChartPanelView} />,
+        <PropertiesChartView
+          main={active[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.propertiesChartPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -827,7 +842,11 @@ describe("PropertiesChartView", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const active = filterActiveSlots(recipeCtx.recipes);
       const { container } = render(
-        <PropertiesChartView main={active[0]} persistKey={STORAGE_KEYS.propertiesChartPanelView} />,
+        <PropertiesChartView
+          main={active[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.propertiesChartPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -842,7 +861,11 @@ describe("PropertiesChartView", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const active = filterActiveSlots(recipeCtx.recipes);
       const { container } = render(
-        <PropertiesChartView main={active[0]} persistKey={STORAGE_KEYS.propertiesChartPanelView} />,
+        <PropertiesChartView
+          main={active[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.propertiesChartPanelView}
+        />,
       );
       await act(async () => {});
 
@@ -855,7 +878,11 @@ describe("PropertiesChartView", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const active = filterActiveSlots(recipeCtx.recipes);
       const { container } = render(
-        <PropertiesChartView main={active[0]} persistKey={STORAGE_KEYS.propertiesChartPanelView} />,
+        <PropertiesChartView
+          main={active[0]}
+          ranges={ICE_CREAM_RANGES}
+          persistKey={STORAGE_KEYS.propertiesChartPanelView}
+        />,
       );
       await act(async () => {});
 

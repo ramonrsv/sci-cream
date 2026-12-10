@@ -50,11 +50,7 @@ import {
   compositionFormatStep,
   TARGET_FEASIBILITY_REL_TOL,
 } from "@/lib/comp-value-format";
-import {
-  DEFAULT_SELECTED_PROPERTIES,
-  getAcceptablePropertyRange,
-  makeAutoHeuristicFunction,
-} from "@/lib/sci-cream/sci-cream";
+import { DEFAULT_SELECTED_PROPERTIES, makeAutoHeuristicFunction } from "@/lib/sci-cream/sci-cream";
 import { RangeMeter } from "@/app/_elements/range-meter";
 import { Color, getCssColor, getTargetColor, NO_RANGE_GRAY_ALPHA } from "@/lib/styles/colors";
 import {
@@ -83,6 +79,7 @@ import {
   type LightRecipe,
   type BalanceTargets,
   type BalanceLocks,
+  type PropRange,
 } from "@workspace/sci-cream";
 
 import { WatcherIssues, KeyIssue } from "@/app/_elements/watchers/watcher-issues";
@@ -283,6 +280,7 @@ function getDisplayValue(propKey: PropKey, recipe: RecipeSummary): number | unde
  */
 export function WatcherCard({
   propKey,
+  range,
   main,
   refs = [],
   deltaToggle,
@@ -299,6 +297,7 @@ export function WatcherCard({
   onRemove,
 }: {
   propKey: PropKey;
+  range: PropRange | undefined;
   main: RecipeSummary;
   refs?: RecipeSummary[];
   deltaToggle: DeltaToggle;
@@ -314,13 +313,13 @@ export function WatcherCard({
   onPriorityChange: (priority: Priority) => void;
   onRemove: () => void;
 }) {
-  const range = getAcceptablePropertyRange(propKey);
+  const acceptable = range?.acceptable;
   const mainVal = getDisplayValue(propKey, main);
 
   // Compare against the rounded value, so the card grades what the user reads off it.
   const mainRound = roundToCompositionValueFormat(mainVal);
 
-  const colorInputVals = { range, value: mainRound, target };
+  const colorInputVals = { range: acceptable, value: mainRound, target };
   // The rail follows the chosen `colorMode`; the meter marker always tracks range position.
   const railColor: Color = resolveStatusColor(colorMode, colorInputVals);
   const markerColor: Color = resolveStatusColor(ColorMode.Range, colorInputVals);
@@ -340,7 +339,7 @@ export function WatcherCard({
   );
   const targetMet = targetDelta?.magnitude === "0";
 
-  const meterRange = range && range.max > range.min ? range : undefined;
+  const meterRange = acceptable && acceptable.max > acceptable.min ? acceptable : undefined;
   const nonEmptyRefs = refs.filter((ref) => !isRecipeEmpty(ref));
 
   const issueBorderClass = issue ? ISSUE_CLASSES[issue.severity].card : "";
@@ -560,12 +559,13 @@ export function WatcherCard({
 
 /**
  * Bare grid of {@link WatcherCard}s, laid out via CSS auto-fill so the cards reflow to fill the
- * available width. Caller controls which property keys are shown, the target and priority maps, the
- * per-key validation issues (`issuesByKey`), and the per-card change/remove handlers. `removable`
- * (default `true`) is forwarded to every card to toggle its remove button.
+ * available width. Caller controls which property keys are shown, their `ranges`, the target and
+ * priority maps, the per-key validation issues (`issuesByKey`), and the per-card change/remove
+ * handlers. `removable` (default `true`) is forwarded to every card to toggle its remove button.
  */
 export function WatchersGrid({
   propKeys,
+  ranges,
   main,
   refs = [],
   deltaToggle,
@@ -582,6 +582,7 @@ export function WatchersGrid({
   onRemove,
 }: {
   propKeys: PropKey[];
+  ranges: ReadonlyMap<PropKey, PropRange>;
   main: RecipeSummary;
   refs?: RecipeSummary[];
   deltaToggle: DeltaToggle;
@@ -606,6 +607,7 @@ export function WatchersGrid({
         <WatcherCard
           key={String(propKey)}
           propKey={propKey}
+          range={ranges.get(propKey)}
           main={main}
           refs={refs}
           deltaToggle={deltaToggle}
@@ -650,6 +652,7 @@ export function WatchersGrid({
 export function WatchersView({
   main,
   refs = [],
+  ranges,
   toolbarPrefix,
   defaultSelected = DEFAULT_SELECTED_PROPERTIES,
   wasmBridge,
@@ -660,6 +663,8 @@ export function WatchersView({
 }: {
   main: Recipe;
   refs?: RecipeSummary[];
+  /** The range of each key the main recipe's profile grades */
+  ranges: ReadonlyMap<PropKey, PropRange>;
   toolbarPrefix?: ReactNode;
   defaultSelected?: Set<PropKey>;
   wasmBridge?: WasmBridge;
@@ -1131,6 +1136,7 @@ export function WatchersView({
       <div className="min-h-0 flex-1 overflow-y-auto">
         <WatchersGrid
           propKeys={enabledProps}
+          ranges={ranges}
           main={main}
           refs={refs}
           deltaToggle={deltaToggle}

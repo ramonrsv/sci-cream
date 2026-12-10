@@ -476,7 +476,10 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   utilities — no JSX, no React. `Recipe extends RecipeSummary` so display components that only
   need `id`/`name`/`mixProperties` can take the slim shape.
 - **`lib/sci-cream/sci-cream.ts`** — small helpers around `@workspace/sci-cream` types
-  (`isCompKeyQuantity`, `isPropKeyQuantity`, `getAcceptablePropertyRange`).
+  (`groupEnabledCompKeys`, `makeAutoHeuristicFunction`, `DEFAULT_SELECTED_PROPERTIES`).
+- **`lib/sci-cream/profile.ts`** — the calculator's `ProfileSetting`, the profile it grades the
+  main recipe against, its base and flavors either chosen or `"auto"`, read from the recipe:
+  `resolveProfile` gives the crate's `Profile`, and `getComposedRanges` its ranges, composed once.
 - **`lib/database/`** — Drizzle ORM schema (`schema.ts`), connection (`client.ts`), and the URL
   helper both share (`util.ts`). Six tables: `users`, `ingredients` (user-defined specs stored as
   JSON), `recipes` with `recipe_versions` (keyed `(recipe_id, version)`), and `batches` with
