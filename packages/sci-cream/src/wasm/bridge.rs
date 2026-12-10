@@ -14,7 +14,7 @@ use crate::{
     specs::entry::SpecEntry,
     wasm::{
         BalancingReportView, Composition, Ingredient, JsResult, MixProperties, balancing_locks_from_jsvalue,
-        balancing_targets_from_jsvalue, light_recipe_from_jsvalue, spec_entry_from_jsvalue,
+        balancing_targets_from_jsvalue, light_recipe_from_jsvalue, spec_entry_from_jsvalue, util::to_js,
     },
 };
 
@@ -362,7 +362,7 @@ impl Bridge {
         self.balance_recipe(&light_recipe, &targets, total_amount, locked.as_deref().unwrap_or(&[]), evaporation)
             .map_err(Into::<JsValue>::into)?
             .into_iter()
-            .map(|line| serde_wasm_bindgen::to_value(&line).map_err(Into::into))
+            .map(|line| to_js(&line))
             .collect::<JsResult<Vec<JsValue>>>()
             .map(Vec::into_boxed_slice)
     }
@@ -380,7 +380,7 @@ impl Bridge {
         self.deevaporate_recipe(&light_recipe, evaporation)
             .map_err(Into::<JsValue>::into)?
             .into_iter()
-            .map(|line| serde_wasm_bindgen::to_value(&line).map_err(Into::into))
+            .map(|line| to_js(&line))
             .collect::<JsResult<Vec<JsValue>>>()
             .map(Vec::into_boxed_slice)
     }
@@ -414,7 +414,7 @@ impl Bridge {
             .transpose()?;
 
         self.validate_recipe_targets(&light_recipe, &targets, rel_tol, locked.as_deref().unwrap_or(&[]), evaporation)
-            .map(|report| serde_wasm_bindgen::to_value(&BalancingReportView::from(&report)).map_err(Into::into))?
+            .map(|report| to_js(&BalancingReportView::from(&report)))?
     }
 
     /// WASM compatible wrapper for [`Bridge::clear`]

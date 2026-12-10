@@ -12,7 +12,7 @@ use crate::{
     composition::Composition as RustComposition,
     ingredient::Ingredient as RustIngredient,
     recipe::{Lock, OwnedLightRecipe, Recipe as RustRecipe, resolve_line_locks},
-    wasm::{Composition, Ingredient, JsResult, MixProperties},
+    wasm::{BalancingReportView, Composition, Ingredient, JsResult, MixProperties, util::to_js},
 };
 
 #[cfg(doc)]
@@ -167,11 +167,11 @@ impl Recipe {
 
     /// WASM compatible wrapper for [`validate_balancing_targets`]
     ///
-    /// Validates `targets` against the compositions of this recipe's ingredients, returning a
-    /// serialized [`BalancingReport`](crate::balancing::BalancingReport). Never errors on the
-    /// validation itself — all issues (errors and warnings) are reported in the returned object's
-    /// `issues` array. `locked` is an optional array of `[lineIndex, Lock]` pairs marking the lines
-    /// held fixed; omit it (or pass `null`) to lock nothing.
+    /// Validates `targets` against the compositions of this recipe's ingredients, returning the
+    /// [`BalancingReport`](crate::balancing::BalancingReport) as a [`BalancingReportView`]. Never
+    /// errors on the validation itself — all issues (errors and warnings) are reported in the
+    /// returned object's `issues` array. `locked` is an optional array of `[lineIndex, Lock]` pairs
+    /// marking the lines held fixed; omit it (or pass `null`) to lock nothing.
     ///
     /// # Errors
     ///
@@ -202,7 +202,7 @@ impl Recipe {
             .map(|(line, &lock)| (line.ingredient.composition.into(), lock))
             .collect();
 
-        serde_wasm_bindgen::to_value(&validate_balancing_targets(&comps, &targets, rel_tol, None)).map_err(Into::into)
+        to_js(&BalancingReportView::from(&validate_balancing_targets(&comps, &targets, rel_tol, None)))
     }
 }
 

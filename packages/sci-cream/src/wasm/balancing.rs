@@ -1,11 +1,14 @@
 //! WASM/JS-facing view of balancing reports and issues.
 
 use serde::Serialize;
-use serde_wasm_bindgen::Serializer;
 use wasm_bindgen::prelude::*;
 
-use crate::balancing::{
-    BalanceKey, BalancingReport, get_all_balanceable_keys, get_all_native_balancing_keys, get_typical_balancing_keys,
+use crate::{
+    balancing::{
+        BalanceKey, BalancingReport, get_all_balanceable_keys, get_all_native_balancing_keys,
+        get_typical_balancing_keys,
+    },
+    wasm::util::to_js,
 };
 
 #[cfg(doc)]
@@ -53,8 +56,7 @@ impl From<&BalancingReport> for BalancingReportView {
 }
 
 fn serialize_balance_key(key: BalanceKey) -> JsValue {
-    key.serialize(&Serializer::json_compatible())
-        .expect("BalanceKey should be serializable to JSON-compatible JS value")
+    to_js(&key).expect("BalanceKey should be serializable to JSON-compatible JS value")
 }
 
 /// WASM compatible wrapper for [`get_all_balanceable_keys`], returning an array of JS `PropKey`s.

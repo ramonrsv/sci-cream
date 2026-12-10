@@ -7,7 +7,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::{CompKey, Composition as RustComposition, RatioKey},
-    wasm::error::JsResult,
+    wasm::{error::JsResult, util::to_js},
 };
 
 /// Newtype wrapper around [`Composition`](RustComposition) for WASM interoperability.
@@ -58,7 +58,7 @@ impl From<Composition> for RustComposition {
 /// Returns a `serde::Error` if the input cannot be deserialized into a `RatioKey`.
 #[wasm_bindgen(js_name = "get_ratio_key_parts")]
 pub fn get_ratio_key_parts_wasm(key: RatioKey) -> JsResult<JsValue> {
-    serde_wasm_bindgen::to_value(&key.parts()).map_err(Into::into)
+    to_js(&key.parts())
 }
 
 #[cfg(test)]

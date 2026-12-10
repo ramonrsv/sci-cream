@@ -4,14 +4,13 @@
 use std::ops::RangeInclusive;
 
 use serde::Serialize;
-use serde_wasm_bindgen::Serializer;
 use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::Composition as RustComposition,
     profiles::{Base, ComposedRanges, Profile, ProfileIssue, Style, compose_ranges, detect_base, detect_flavors},
     properties::PropKey,
-    wasm::{Composition, error::JsResult},
+    wasm::{Composition, error::JsResult, util::to_js},
 };
 
 #[cfg(doc)]
@@ -93,11 +92,6 @@ impl From<&ComposedRanges> for ComposedRangesView {
             .collect();
         Self { ranges, issues }
     }
-}
-
-/// Serializes `value` for JS, with maps as objects and `None` as `null`
-fn to_js(value: &impl Serialize) -> JsResult<JsValue> {
-    value.serialize(&Serializer::json_compatible()).map_err(Into::into)
 }
 
 /// WASM compatible wrapper for [`compose_ranges`], returning a [`ComposedRangesView`]

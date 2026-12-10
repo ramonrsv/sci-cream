@@ -9,7 +9,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::{display_hierarchy, structural_hierarchy},
-    wasm::JsResult,
+    wasm::{JsResult, util::to_js},
 };
 
 #[cfg(doc)]
@@ -24,7 +24,7 @@ use crate::composition::CompKey;
 /// Returns a serialization error if the forest cannot be converted to a `JsValue`.
 #[wasm_bindgen(js_name = "structural_hierarchy")]
 pub fn structural_hierarchy_wasm() -> JsResult<JsValue> {
-    serde_wasm_bindgen::to_value(structural_hierarchy()).map_err(Into::into)
+    to_js(structural_hierarchy())
 }
 
 /// Returns the display composition hierarchy, faithful to the underlying DAG — a key shared by
@@ -37,5 +37,5 @@ pub fn structural_hierarchy_wasm() -> JsResult<JsValue> {
 /// Returns a serialization error if the forest cannot be converted to a `JsValue`.
 #[wasm_bindgen(js_name = "display_hierarchy")]
 pub fn display_hierarchy_wasm() -> JsResult<JsValue> {
-    serde_wasm_bindgen::to_value(display_hierarchy()).map_err(Into::into)
+    to_js(display_hierarchy())
 }

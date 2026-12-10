@@ -34,6 +34,7 @@ pub mod log;
 pub mod profiles;
 pub mod properties;
 pub mod recipe;
+mod util;
 
 pub use balancing::*;
 #[cfg(feature = "database")]

@@ -1,7 +1,5 @@
 //! WASM compatible wrappers for [`crate::data`] functions and trait methods.
 
-use serde::ser::Serialize;
-use serde_wasm_bindgen::Serializer;
 use wasm_bindgen::prelude::*;
 
 use crate::{
@@ -10,26 +8,22 @@ use crate::{
         get_all_spec_entries, get_independent_ingredient_spec_by_name, get_spec_entry_by_name,
     },
     specs::{IngredientSpec, SpecEntry},
-    wasm::JsResult,
+    wasm::{JsResult, util::to_js},
 };
 
 #[cfg(doc)]
 use crate::error::Error;
 
 fn serialize_spec_entry(spec: &SpecEntry) -> JsValue {
-    spec.serialize(&Serializer::json_compatible())
-        .expect("SpecEntry should be serializable to JSON-compatible JS value")
+    to_js(spec).expect("SpecEntry should be serializable to JSON-compatible JS value")
 }
 
 fn serialize_ingredient_spec(spec: &IngredientSpec) -> JsValue {
-    spec.serialize(&Serializer::json_compatible())
-        .expect("IngredientSpec should be serializable to JSON-compatible JS value")
+    to_js(spec).expect("IngredientSpec should be serializable to JSON-compatible JS value")
 }
 
 fn serialize_recipe_entry(recipe: &RecipeEntry) -> JsValue {
-    recipe
-        .serialize(&Serializer::json_compatible())
-        .expect("RecipeEntry should be serializable to JSON-compatible JS value")
+    to_js(recipe).expect("RecipeEntry should be serializable to JSON-compatible JS value")
 }
 
 /// WASM compatible wrapper for [`get_all_spec_entries`]
