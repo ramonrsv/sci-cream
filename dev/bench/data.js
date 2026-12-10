@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938595627,
+  "lastUpdate": 1796938779088,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -735489,6 +735489,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 334460,
             "range": "±1.04%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0",
+          "message": "Serialize all WASM results JSON-compatibly\n\nShare profiles' `to_js` as `wasm::util::to_js` and route every\nRust-to-JS serialization through it, so the whole module hands JS\n`null` for `None` and plain objects for maps, including the structs\n`#[serde(flatten)]` serializes as maps. No output changes: the calls\nthat used the default serializer carry no `Option`s or maps.\n\n`Recipe::validate_targets` now returns a `BalancingReportView`, the\nshape the bridge's `validate_recipe_targets` returns, rather than the\nraw `BalancingReport`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T11:58:47-05:00",
+          "tree_id": "28b2a36564921da7b6b9c83ceaf64a4455a62c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0"
+        },
+        "date": 1796938675818,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 52022,
+            "range": "±0.90%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 510836,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 36274,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 420325,
+            "range": "±1.12%",
             "unit": "ops/sec",
             "extra": "91 samples"
           }
