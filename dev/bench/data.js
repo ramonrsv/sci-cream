@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942086111,
+  "lastUpdate": 1796942194039,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -839273,6 +839273,84 @@ window.BENCHMARK_DATA = {
           {
             "name": "TTFB",
             "value": 3.75,
+            "range": "0.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b",
+          "message": "Mirror Rust's Severity as a TS string enum\n\n`IssueSeverity`, a union of the labels, becomes `Severity`, a string\nenum named and shaped like the Rust one, as `Priority` is: `Error`,\n`Warning`, and `Info`, valued by those labels. The app's watchers\ncompare against `Severity.Error` and the rest, not string literals.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:42:59-05:00",
+          "tree_id": "6be2ff3de0bcad44e62c850ce616645d5d4f9c3f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b"
+        },
+        "date": 1796942080200,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.11,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.87,
+            "range": "4.86",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.82,
+            "range": "4.88",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 210,
+            "range": "15.87",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 33,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 210,
+            "range": "15.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.09,
+            "range": "4.76",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.52,
             "range": "0.41",
             "unit": "ms"
           }
