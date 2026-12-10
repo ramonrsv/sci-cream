@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796940075249,
+  "lastUpdate": 1796940122411,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -838135,6 +838135,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.31,
             "range": "0.39",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b5d4c5fe86ffaa66a2d6c0e1d6579ff5ec7aaec5",
+          "message": "Move Severity from balancing to validate\n\n`Severity` grades profiles' issues as well as balancing's, so it\nmoves to `crate::validate`, with docs no longer tied to balancing.\n`sci_cream::balancing::Severity` is now\n`sci_cream::validate::Severity`, with no re-export.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:39:13-05:00",
+          "tree_id": "47752c7b964f6d1aba8dcc7fca0f13f4491cc532",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b5d4c5fe86ffaa66a2d6c0e1d6579ff5ec7aaec5"
+        },
+        "date": 1796940009301,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.59,
+            "range": "5.03",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.21,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.17,
+            "range": "0.96",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 205,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 205,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 73.2,
+            "range": "4.95",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.75,
+            "range": "0.41",
             "unit": "ms"
           }
         ]
