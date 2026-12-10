@@ -364,8 +364,6 @@ and `dist/`. Notable helpers:
 - **`optimizations.ts`** — performance helpers for hot paths.
 - **`prop-key.ts`** — `compToPropKey` / `fpdToPropKey` / `getMixProperty` for unified property
   access by key.
-- **`schema-category.js`** — separately exported (`@workspace/sci-cream/schema-category`) so the
-  app's Drizzle schema can use the `SchemaCategory` enum without pulling in WASM.
 - **`reference.ts`** — the Reference's chapters, a separate vite entry
   (`@workspace/sci-cream/reference`) so their HTML stays out of the main entry's client bundles,
   which link into them through `referenceAnchorUrl` (`reference-anchors.ts`).
@@ -482,8 +480,8 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   helper both share (`util.ts`). Six tables: `users`, `ingredients` (user-defined specs stored as
   JSON), `recipes` with `recipe_versions` (keyed `(recipe_id, version)`), and `batches` with
   `batch_recipes` (keyed `(batch_id, position)`, holding a composite FK to `recipe_versions` for
-  provenance only). The `categoryEnum` is sourced from the Rust-defined `SchemaCategory` via
-  `@workspace/sci-cream/schema-category`.
+  provenance only). The `categoryEnum` takes the crate's `Category` names from
+  `@workspace/sci-cream/enums`, which loads no WASM.
 - **`lib/data/`** — every `"use server"` action, one module per domain (`ingredients`, `recipes`,
   `batches`, `comments`); each export is an endpoint a browser can POST to, keeping that surface
   enumerable. Pure logic stays in `lib/<domain>/`. No action takes a user identifier — the client's

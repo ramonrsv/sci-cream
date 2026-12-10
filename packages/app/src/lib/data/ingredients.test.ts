@@ -24,7 +24,7 @@ import { DataError } from "@/lib/result";
 
 import {
   into_ingredient_from_spec,
-  Category,
+  TsCategory,
   Ingredient,
   Composition,
   Bridge as WasmBridge,
@@ -82,7 +82,7 @@ function expectDrizzleSpecToMatch(
 /** Helper to assert that an `Ingredient` parsed from a spec matches the expected spec asset */
 function expectParsedIngredientToMatchSpec(ingParsed: Ingredient, spec: SpecAsset) {
   expect(ingParsed.name).toBe(spec.name);
-  expect(ingParsed.category).toBe(Category[spec.category as keyof typeof Category]);
+  expect(ingParsed.category).toBe(TsCategory[spec.category as keyof typeof TsCategory]);
   expect(ingParsed).toBeInstanceOf(Ingredient);
   expect(ingParsed.composition).toBeInstanceOf(Composition);
 }

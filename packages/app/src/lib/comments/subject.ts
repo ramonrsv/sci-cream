@@ -4,8 +4,8 @@
  * slug today, an ingredient name or an `"Author: Name"` recipe composite later.
  *
  * The source of truth for the type half: `schema.ts` builds the `comment_subject_type` enum from
- * {@link COMMENT_SUBJECT_TYPES}, as `categoryEnum` comes from the crate's `SchemaCategory`, so the
- * TS union and the database type cannot drift.
+ * {@link COMMENT_SUBJECT_TYPES}, as `categoryEnum` comes from the crate's `Category`, so the TS
+ * union and the database type cannot drift.
  */
 
 /** Every kind of thing a comment thread can hang off. Order is the Postgres enum's own order. */

@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import {
-  Category,
+  TsCategory,
   get_all_spec_entries,
   get_all_independent_ingredient_specs,
   IngredientDatabase,
@@ -63,7 +63,7 @@ test("IngredientDatabase.get_all_ingredients", () => {
 
     if (!isSpecEntryAlias(spec)) {
       expect(spec).toHaveProperty("category");
-      expect(ing.category).toEqual(Category[spec.category]);
+      expect(ing.category).toEqual(TsCategory[spec.category]);
     }
   }
 });
@@ -71,7 +71,7 @@ test("IngredientDatabase.get_all_ingredients", () => {
 test("IngredientDatabase.get_ingredients_by_category", () => {
   const db = new_ingredient_database_seeded_from_specs(get_all_spec_entries());
 
-  for (const category of getWasmEnums(Category)) {
+  for (const category of getWasmEnums(TsCategory)) {
     const ingredients = db.get_ingredients_by_category(category);
     expect(ingredients.length).toBeGreaterThan(0);
 
@@ -91,7 +91,7 @@ test("IngredientDatabase.get_ingredient_by_name", () => {
 
     if (!isSpecEntryAlias(jsonSpec)) {
       expect(jsonSpec).toHaveProperty("category");
-      expect(ing.category).toBe(Category[jsonSpec.category as keyof typeof Category]);
+      expect(ing.category).toBe(TsCategory[jsonSpec.category as keyof typeof TsCategory]);
     }
   }
 });

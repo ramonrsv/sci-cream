@@ -34,7 +34,7 @@ import {
 import { makeWasmResourcesFromEmbeddedData, type WasmResources } from "@/lib/resources/wasm";
 
 import {
-  Category,
+  TsCategory,
   CompKey,
   Ingredient,
   Composition,
@@ -203,7 +203,7 @@ describe("Recipe Helper Functions", () => {
     const withIngredient = (index: number) => {
       recipe.ingredientRows[index].ingredient = new Ingredient(
         `Ingredient ${index}`,
-        Category.Dairy,
+        TsCategory.Dairy,
         new Composition(),
       );
     };
@@ -244,7 +244,7 @@ describe("Recipe Helper Functions", () => {
     const withIngredient = (index: number) => {
       recipe.ingredientRows[index].ingredient = new Ingredient(
         `Ingredient ${index}`,
-        Category.Dairy,
+        TsCategory.Dairy,
         new Composition(),
       );
     };
@@ -339,8 +339,8 @@ describe("Recipe Helper Functions", () => {
     it("should create RecipeLines for valid rows", () => {
       const comp1 = new Composition();
       const comp2 = new Composition();
-      recipe.ingredientRows[0].ingredient = new Ingredient("Milk", Category.Dairy, comp1);
-      recipe.ingredientRows[1].ingredient = new Ingredient("Sugar", Category.Sweetener, comp2);
+      recipe.ingredientRows[0].ingredient = new Ingredient("Milk", TsCategory.Dairy, comp1);
+      recipe.ingredientRows[1].ingredient = new Ingredient("Sugar", TsCategory.Sweetener, comp2);
       recipe.ingredientRows[0].quantity = 50;
       recipe.ingredientRows[1].quantity = 30;
 

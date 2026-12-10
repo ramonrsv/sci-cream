@@ -18,7 +18,6 @@ import {
   UserInsert,
   usersTable,
   ingredientsTable,
-  SchemaCategory,
   recipesTable,
   recipeVersionsTable,
   batchesTable,
@@ -30,6 +29,7 @@ import { verifyDefined } from "@/lib/util";
 import * as schema from "@/lib/database/schema";
 
 import {
+  Category,
   IngredientSpecJson,
   getNonAliasIngredientSpecs,
   RecipeEntryJson,
@@ -89,7 +89,7 @@ async function seedUserIngredients(userEmail: string, ingredientSpecs: Ingredien
     const ingredient: typeof ingredientsTable.$inferInsert = {
       name: spec.name,
       user: user.id,
-      category: spec.category as (typeof SchemaCategory)[keyof typeof SchemaCategory],
+      category: spec.category as Category,
       spec: JSON.stringify(spec),
     };
 

@@ -19,6 +19,10 @@ export type Priority = (typeof Priority)[keyof typeof Priority];
 export const Severity = makeStrEnumFromTsEnum(generated.TsSeverity);
 export type Severity = (typeof Severity)[keyof typeof Severity];
 
+/** An ingredient's category, the Rust `Category` by name */
+export const Category = makeStrEnumFromTsEnum(generated.TsCategory);
+export type Category = (typeof Category)[keyof typeof Category];
+
 /** What kind of frozen dessert a mix is, the Rust `Style` by name */
 export const Style = makeStrEnumFromTsEnum(generated.TsStyle);
 export type Style = (typeof Style)[keyof typeof Style];

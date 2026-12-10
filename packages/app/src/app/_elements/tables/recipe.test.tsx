@@ -25,7 +25,12 @@ import { RecipeEditor, RecipeTable } from "@/app/_elements/tables/recipe";
 import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
 
-import { Category, Ingredient, into_ingredient_from_spec, Composition } from "@workspace/sci-cream";
+import {
+  TsCategory,
+  Ingredient,
+  into_ingredient_from_spec,
+  Composition,
+} from "@workspace/sci-cream";
 
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
@@ -946,7 +951,7 @@ describe("RecipeEditor", () => {
     expect(firstIngredientInput.className).not.toContain("outline-red-400");
   });
 
-  const mockIngredient = new Ingredient("2% Milk", Category.Dairy, new Composition());
+  const mockIngredient = new Ingredient("2% Milk", TsCategory.Dairy, new Composition());
 
   it("should WasmBridge.get_ingredient_by_name when a valid ingredient is entered", async () => {
     const get_ingredient_by_name_spy = vi.spyOn(wasmResources.wasmBridge, "get_ingredient_by_name");

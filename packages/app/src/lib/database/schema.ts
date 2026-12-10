@@ -19,8 +19,7 @@ import {
 import { COMMENT_SUBJECT_TYPES } from "@/lib/comments/subject";
 import { Rating } from "@/lib/rating";
 
-import { SchemaCategory } from "@workspace/sci-cream/schema-category";
-export { SchemaCategory };
+import { Category } from "@workspace/sci-cream/enums";
 
 // NOTE: drizzle-kit has a known bug (https://github.com/drizzle-team/drizzle-orm/issues/3274) where
 // composite unique constraint columns are introspected in column-position order. If the schema
@@ -42,8 +41,8 @@ export const usersTable = pgTable("users", {
 export type UserInsert = typeof usersTable.$inferInsert;
 export type UserSelect = typeof usersTable.$inferSelect;
 
-/** PostgreSQL enum type for ingredient categories, derived from the Rust `SchemaCategory` enum. */
-export const categoryEnum = pgEnum("category", SchemaCategory);
+/** PostgreSQL enum type for ingredient categories, derived from the Rust `Category` enum. */
+export const categoryEnum = pgEnum("category", Category);
 
 /**
  * PostgreSQL enum type for a recorded verdict, derived from `Rating`. Domain-neutral so other

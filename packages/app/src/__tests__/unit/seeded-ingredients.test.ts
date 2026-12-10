@@ -4,7 +4,7 @@ import { eq, and } from "drizzle-orm";
 
 import { db } from "@/lib/database/client";
 import { findUserByEmail } from "@/lib/data/support/users";
-import { ingredientsTable, SchemaCategory } from "@/lib/database/schema";
+import { ingredientsTable } from "@/lib/database/schema";
 
 import {
   getNonAliasIngredientSpecs,
@@ -13,6 +13,7 @@ import {
   new_ingredient_database_seeded_from_specs,
   into_ingredient_from_spec,
   Category,
+  TsCategory,
   Ingredient,
   Composition,
   getIndependentIngredientSpecs,
@@ -47,10 +48,7 @@ test("Create Ingredient from specs from DB", async () => {
         and(
           eq(ingredientsTable.name, spec.name),
           eq(ingredientsTable.user, user.id),
-          eq(
-            ingredientsTable.category,
-            spec.category as (typeof SchemaCategory)[keyof typeof SchemaCategory],
-          ),
+          eq(ingredientsTable.category, spec.category as Category),
         ),
       );
 
@@ -59,7 +57,7 @@ test("Create Ingredient from specs from DB", async () => {
     expect(ingDrizzle.user).toBe(user.id);
     expect(ingDrizzle.category).toBe(spec.category);
 
-    const expectedCategory = Category[spec.category as keyof typeof Category];
+    const expectedCategory = TsCategory[spec.category as Category];
 
     const ingParsed = (() => {
       if (isSpecEntryIndependent(spec)) {
