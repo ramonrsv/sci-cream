@@ -8,7 +8,9 @@
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    composition::Composition as RustComposition, fpd::FPD, properties::MixProperties as RustMixProperties,
+    composition::{CompKey, Composition as RustComposition, RatioKey},
+    fpd::{FPD, FpdKey},
+    properties::MixProperties as RustMixProperties,
     wasm::Composition,
 };
 
@@ -36,6 +38,24 @@ impl MixProperties {
     #[must_use]
     pub fn new() -> Self {
         Self::from(RustMixProperties::new())
+    }
+
+    /// Reads a [`CompKey`] value of [`composition`](Self::composition), without its getter's copy
+    #[must_use]
+    pub fn get_comp(&self, key: CompKey) -> f64 {
+        self.composition.get(key)
+    }
+
+    /// Reads a [`RatioKey`] value of [`composition`](Self::composition), without its getter's copy
+    #[must_use]
+    pub fn get_ratio(&self, key: RatioKey) -> f64 {
+        self.composition.get_ratio(key)
+    }
+
+    /// Reads an [`FpdKey`] value of [`fpd`](Self::fpd), without its getter's clone
+    #[must_use]
+    pub fn get_fpd(&self, key: FpdKey) -> f64 {
+        self.fpd.get(key)
     }
 }
 
@@ -68,7 +88,6 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::{composition::CompKey, fpd::FPD};
 
     static RUST_MIX_PROPS: LazyLock<RustMixProperties> = LazyLock::new(|| RustMixProperties {
         total_amount: 500.0,
@@ -86,6 +105,17 @@ mod tests {
         assert_eq_flt!(mix.total_amount, 0.0);
         assert_eq_flt!(mix.composition.get(CompKey::Energy), 0.0);
         assert_eq_flt!(mix.fpd.fpd, 0.0);
+    }
+
+    #[test]
+    fn get_methods_read_composition_and_fpd() {
+        let mix = MixProperties::from(RUST_MIX_PROPS.clone());
+        assert_eq_flt!(mix.get_comp(CompKey::Energy), 42.0);
+        assert_eq_flt!(mix.get_comp(CompKey::Water), 100.0);
+        assert_eq_flt!(mix.get_ratio(RatioKey::StabilizersPerWater), 0.0);
+        assert_true!(mix.get_ratio(RatioKey::EmulsifiersPerFat).is_nan());
+        assert_eq_flt!(mix.get_fpd(FpdKey::FPD), 0.0);
+        assert_eq_flt!(mix.get_fpd(FpdKey::HardnessAt14C), 75.0);
     }
 
     #[test]

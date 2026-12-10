@@ -72,7 +72,7 @@ export function CompositionBreakdown({
   /** Formats a totals-row cell value for the given comp key, applying the current qtyToggle */
   const formattedTotalCell = (compKey: CompKey) => {
     return applyQtyToggleAndFormat(
-      recipe.mixProperties.composition.get(compKey),
+      recipe.mixProperties.get_comp(compKey),
       mixMass,
       mixMass,
       qtyToggle,

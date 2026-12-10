@@ -147,9 +147,9 @@ export function prop_key_as_long_str(prop_key: PropKey): string {
 export function getMixProperty(mixProperties: MixProperties, prop_key: PropKey): number {
   return dispatchPropKeyCallback(
     prop_key,
-    (k) => mixProperties.composition.get(k),
-    (k) => mixProperties.composition.get_ratio(k),
-    (k) => mixProperties.fpd.get(k),
+    (k) => mixProperties.get_comp(k),
+    (k) => mixProperties.get_ratio(k),
+    (k) => mixProperties.get_fpd(k),
   );
 }
 
