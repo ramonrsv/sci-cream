@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796942047564,
+  "lastUpdate": 1796942086111,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -738140,6 +738140,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.30%",
             "unit": "ops/sec",
             "extra": "90 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b",
+          "message": "Mirror Rust's Severity as a TS string enum\n\n`IssueSeverity`, a union of the labels, becomes `Severity`, a string\nenum named and shaped like the Rust one, as `Priority` is: `Error`,\n`Warning`, and `Info`, valued by those labels. The app's watchers\ncompare against `Severity.Error` and the rest, not string literals.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T12:42:59-05:00",
+          "tree_id": "6be2ff3de0bcad44e62c850ce616645d5d4f9c3f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d8e9bb708329ed53b5e4990bfbab66c89d7fe6b"
+        },
+        "date": 1796941972402,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46329,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 447888,
+            "range": "±0.55%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31688,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 343923,
+            "range": "±1.13%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
