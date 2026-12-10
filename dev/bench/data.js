@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796938524795,
+  "lastUpdate": 1796938532289,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -871033,6 +871033,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2623.01,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0",
+          "message": "Serialize all WASM results JSON-compatibly\n\nShare profiles' `to_js` as `wasm::util::to_js` and route every\nRust-to-JS serialization through it, so the whole module hands JS\n`null` for `None` and plain objects for maps, including the structs\n`#[serde(flatten)]` serializes as maps. No output changes: the calls\nthat used the default serializer carry no `Option`s or maps.\n\n`Recipe::validate_targets` now returns a `BalancingReportView`, the\nshape the bridge's `validate_recipe_targets` returns, rather than the\nraw `BalancingReport`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T11:58:47-05:00",
+          "tree_id": "28b2a36564921da7b6b9c83ceaf64a4455a62c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e2d772668cb25cf2baf3f6e3cb180197a1d5e7c0"
+        },
+        "date": 1796938457034,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1340.46,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 407.69,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2196.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.23,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 106.77,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 21.28,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 779.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2617.45,
             "unit": "KB"
           }
         ]
