@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964275917,
+  "lastUpdate": 1796964280360,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -860080,6 +860080,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/4830c2816fa6909f8d2997054c7b28cded523dee"
         },
         "date": 1796963389833,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46e966a648e89e1d1dfd45c3b84a86ac7b0382d6",
+          "message": "Grade the calculator against a resolved profile\n\nThe calculator holds a profile setting, persisted in local storage:\na style, with a tier, and a base and flavors each either chosen or\n\"auto\", read from the main recipe. Its default is ice cream with\nthe base and flavors read, so detection grades the main recipe from\nnow on: cocoa past the chocolate line moves MSNF, solids, and POD\nonto chocolate's ranges. A stored setting naming a value the enums\nno longer have falls back to the default.\n\nprofile.ts resolves the setting against the main recipe's\ncomposition and composes its ranges, once per profile. They reach\nthe watchers and the properties chart as a required `ranges` prop,\neach watcher card taking its key's range, in place of the fixed\nprofile's getAcceptablePropertyRange.\n\nThe unit tests give the watchers and chart the fixed profile's\nranges, ice cream with the normal base and no flavors, so their\nexpectations hold.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:58:14-05:00",
+          "tree_id": "58cafbdf0d2890a28bce146d8f8875c00513b909",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46e966a648e89e1d1dfd45c3b84a86ac7b0382d6"
+        },
+        "date": 1796964279423,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
