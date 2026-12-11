@@ -129,7 +129,9 @@ function bandPct(value: number, range: MeterRange): number {
  * {@link valueToMeterPct}. Endpoints/labels stay caller-owned.
  *
  * `range` must be non-degenerate (`max > min`), and `ideal` within it. Reference and target ticks
- * are drawn only for usable numbers; the caller supplies the already-filtered `refs`.
+ * are drawn only for usable numbers; the caller supplies the already-filtered `refs`. `padFrac` is
+ * the overshoot past each edge of `range`, as a fraction of its width; `thick` draws a heavier
+ * track and marker.
  */
 export function RangeMeter({
   range,
@@ -138,6 +140,8 @@ export function RangeMeter({
   valueColor,
   refs = [],
   target,
+  padFrac = DEFAULT_PAD_FRAC,
+  thick = false,
   testIdPrefix,
 }: {
   range: MeterRange;
@@ -146,16 +150,22 @@ export function RangeMeter({
   valueColor: string;
   refs?: { key: string; value: number }[];
   target?: number;
+  padFrac?: number;
+  thick?: boolean;
   testIdPrefix?: string;
 }) {
+  const pct = (v: number) => valueToMeterPct(v, range, padFrac);
   return (
-    <div className="range-meter" data-testid={testIdPrefix ? `${testIdPrefix}-meter` : undefined}>
+    <div
+      className={thick ? "range-meter range-meter-thick" : "range-meter"}
+      data-testid={testIdPrefix ? `${testIdPrefix}-meter` : undefined}
+    >
       <div
         className="range-meter-band"
         style={
           {
-            left: `${valueToMeterPct(range.min, range)}%`,
-            right: `${100 - valueToMeterPct(range.max, range)}%`,
+            left: `${pct(range.min)}%`,
+            right: `${100 - pct(range.max)}%`,
             ...(ideal === undefined
               ? {}
               : {
@@ -170,7 +180,7 @@ export function RangeMeter({
           key={ref.key}
           className="range-meter-tick"
           style={{
-            left: `${valueToMeterPct(ref.value, range)}%`,
+            left: `${pct(ref.value)}%`,
             height: "0.5rem",
             backgroundColor: "currentColor",
             opacity: REFERENCE_TICK_ALPHA,
@@ -180,16 +190,13 @@ export function RangeMeter({
       {isUsableNumber(target) && (
         <span
           className="range-meter-tick"
-          style={{
-            left: `${valueToMeterPct(target, range)}%`,
-            backgroundColor: getCssColor(Color.GraphBlue),
-          }}
+          style={{ left: `${pct(target)}%`, backgroundColor: getCssColor(Color.GraphBlue) }}
         />
       )}
       {isUsableNumber(value) && (
         <span
           className="range-meter-marker"
-          style={{ left: `${valueToMeterPct(value, range)}%`, backgroundColor: valueColor }}
+          style={{ left: `${pct(value)}%`, backgroundColor: valueColor }}
           data-testid={testIdPrefix ? `${testIdPrefix}-meter-current` : undefined}
         />
       )}

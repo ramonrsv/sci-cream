@@ -443,6 +443,15 @@ body {
     @apply absolute top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full;
   }
 
+  /* A heavier meter, for a panel that gives each meter a row of its own (the Overview). */
+  .range-meter-thick {
+    @apply h-2;
+  }
+
+  .range-meter-thick .range-meter-marker {
+    @apply size-3.5 ring-2;
+  }
+
   /* Navigation Shell */
   .navbar {
     @apply bg-page;

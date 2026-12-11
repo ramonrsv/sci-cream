@@ -189,6 +189,20 @@ describe("RangeMeter", () => {
   const range: MeterRange = { min: 0, max: 10 };
   const pct = (v: number) => parseFloat(valueToMeterPct(v, range).toString());
 
+  it("draws a heavier track only when asked", () => {
+    const { container } = render(<RangeMeter range={range} thick valueColor="red" />);
+    expect(container.querySelector(".range-meter")).toHaveClass("range-meter-thick");
+    const { container: thin } = render(<RangeMeter range={range} valueColor="red" />);
+    expect(thin.querySelector(".range-meter")).not.toHaveClass("range-meter-thick");
+  });
+
+  it("pads the band by a chosen overshoot", () => {
+    const { container } = render(<RangeMeter range={range} padFrac={0.1} valueColor="red" />);
+    const band = container.querySelector<HTMLElement>(".range-meter-band")!;
+    expect(parseFloat(band.style.left)).toBeCloseTo(valueToMeterPct(0, range, 0.1));
+    expect(parseFloat(band.style.left)).toBeLessThan(pct(range.min));
+  });
+
   it("renders the acceptable-range band spanning the range within the padded domain", () => {
     const { container } = render(<RangeMeter range={range} valueColor="red" />);
     const band = container.querySelector<HTMLElement>(".range-meter-band")!;

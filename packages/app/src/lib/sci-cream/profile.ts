@@ -6,6 +6,12 @@ import {
   IceCreamTier,
   Style,
   composeRanges,
+  flavorAsStr,
+  frozenYogurtTierAsStr,
+  gelatoBaseAsStr,
+  iceCreamBaseAsStr,
+  iceCreamTierAsStr,
+  styleAsStr,
   type ComposedRanges,
   type Profile,
 } from "@workspace/sci-cream";
@@ -131,4 +137,19 @@ export function getComposedRanges(profile: Profile): ComposedRanges {
     COMPOSED_RANGES.set(key, composed);
   }
   return composed;
+}
+
+/** `profile` in one line, such as "Ice Cream · Premium · Custard · Chocolate, Nut" */
+export function profileSummary(profile: Profile): string {
+  const parts = [styleAsStr(profile.style)];
+  if (profile.style === Style.IceCream) {
+    if (profile.tier) parts.push(iceCreamTierAsStr(profile.tier));
+    if (profile.base) parts.push(iceCreamBaseAsStr(profile.base));
+  } else if (profile.style === Style.Gelato) {
+    if (profile.base) parts.push(gelatoBaseAsStr(profile.base));
+  } else if (profile.style === Style.FrozenYogurt && profile.tier) {
+    parts.push(frozenYogurtTierAsStr(profile.tier));
+  }
+  if (profile.flavors.length > 0) parts.push(profile.flavors.map(flavorAsStr).join(", "));
+  return parts.join(" · ");
 }

@@ -19,6 +19,7 @@ import {
   getComposedRanges,
   isValidProfileSetting,
   makeProfileSetting,
+  profileSummary,
   resolveProfile,
   toggleFlavor,
   type ProfileSetting,
@@ -240,5 +241,24 @@ describe("getComposedRanges", () => {
     const profile: Profile = { style: Style.Sorbet, flavors: [Flavor.Nut, Flavor.Alcohol] };
     const reordered: Profile = { style: Style.Sorbet, flavors: [Flavor.Alcohol, Flavor.Nut] };
     expect(getComposedRanges(reordered)).toBe(getComposedRanges(profile));
+  });
+});
+
+describe("profileSummary", () => {
+  it("joins the style, tier, base and flavors", () => {
+    const profile: Profile = {
+      style: Style.IceCream,
+      tier: IceCreamTier.Premium,
+      base: IceCreamBase.Custard,
+      flavors: [Flavor.Chocolate, Flavor.Nut],
+    };
+    expect(profileSummary(profile)).toBe("Ice Cream · Premium · Custard · Chocolate, Nut");
+  });
+
+  it("leaves out what the profile doesn't have", () => {
+    expect(profileSummary({ style: Style.Sorbet, flavors: [] })).toBe("Sorbet");
+    expect(profileSummary({ style: Style.Gelato, base: GelatoBase.White, flavors: [] })).toBe(
+      "Gelato · White",
+    );
   });
 });

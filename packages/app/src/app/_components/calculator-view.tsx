@@ -115,6 +115,7 @@ export function CalculatorView() {
 
   const propertiesChartPanelProps = { recipes, ranges, targets: targetsState[STATE_VAL] };
   const profileProps = { settingState: profileSettingState, detected };
+  const overviewPanelProps = { profile: profileProps, issues, main: recipes[0], ranges };
 
   const [layouts, setLayouts] = useState<ResponsiveLayouts>(DEFAULT_GRID_LAYOUTS);
   const hydratedRef = useRef(false);
@@ -156,7 +157,7 @@ export function CalculatorView() {
     "props-chart": <PropertiesChartPanel {...propertiesChartPanelProps} />,
     "fpd-graph":   <FpdGraphPanel recipes={recipes} />,
     "watchers":    <WatchersPanel {...watchersPanelProps} />,
-    "overview":    <PropertiesOverviewPanel profile={profileProps} issues={issues} />,
+    "overview":    <PropertiesOverviewPanel {...overviewPanelProps} />,
   };
 
   return (

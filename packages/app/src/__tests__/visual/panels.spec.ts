@@ -1,6 +1,6 @@
 import { test, expect, Page, Locator } from "@playwright/test";
 
-import { PropKey } from "@workspace/sci-cream";
+import { Flavor, IceCreamTier, PropKey, Style } from "@workspace/sci-cream";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import {
@@ -9,6 +9,8 @@ import {
 } from "@/app/_elements/selects/delta-toggle-select";
 import { NormMode, NORM_MODE_SHORT_LABELS } from "@/app/_elements/selects/normalize-toggle-select";
 import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
+import type { ProfileSetting } from "@/lib/sci-cream/profile";
+import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 import { RecipeID } from "@/__tests__/assets";
 import { makeRecipesTestName, makeRecipesScreenshotFilename } from "@/__tests__/visual/assets";
@@ -561,4 +563,182 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
       await expect(panel).toHaveScreenshot(`properties-chart-panel-norm-${suffix}.png`);
     });
   }
+});
+
+/** The profiles the Overview tests grade Main against, picked for the statuses they give it */
+const OVERVIEW_PROFILES = {
+  // All four statuses: 12 good, 1 acceptable, 2 just out of range and 1 out of range, of 16.
+  iceCreamLight: { style: Style.IceCream, tier: IceCreamTier.Light, base: "auto", flavors: "auto" },
+  // All four statuses again, on a style without a base, so the profile editor is a row shorter.
+  frozenYogurt: { style: Style.FrozenYogurt, flavors: "auto" },
+  // Alcohol's ranges clash with sherbet's, so composing them raises a profile issue.
+  sherbetAlcohol: { style: Style.Sherbet, flavors: [Flavor.Alcohol] },
+} satisfies Record<string, ProfileSetting>;
+
+/** Custom properties for the Overview: four the default profile ranges, then three it doesn't */
+const OVERVIEW_CUSTOM_KEYS = [
+  PropKey.TotalFats,
+  PropKey.MSNF,
+  PropKey.TotalSolids,
+  PropKey.POD,
+  PropKey.TotalSugars,
+  PropKey.Water,
+  PropKey.AbsPAC,
+];
+
+/** Store the calculator's profile before navigation, for the Overview to grade Main against */
+async function presetCalculatorProfile(page: Page, setting: ProfileSetting) {
+  await page.addInitScript(
+    ([k, s]) => {
+      localStorage.setItem(k, JSON.stringify(s));
+    },
+    [STORAGE_KEYS.calculatorProfile, setting] as const,
+  );
+}
+
+/** Store the Overview's Custom property filter and its picked keys before navigation */
+async function presetOverviewCustomKeys(page: Page, propKeys: PropKey[]) {
+  const root = STORAGE_KEYS.propertiesOverviewPanelView;
+  await page.addInitScript(
+    ([filterKey, selectedKey, keys]) => {
+      localStorage.setItem(filterKey, JSON.stringify("Custom"));
+      localStorage.setItem(selectedKey, JSON.stringify(keys));
+    },
+    [`${root}:filter`, `${root}:selected`, propKeys.map(String)] as const,
+  );
+}
+
+/** Paste Main, then locate the Overview panel and scroll it into view */
+async function goToOverviewWithMain(page: Page, browserName: string) {
+  await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+  const panel = await locatePanelAndExpectVisible(page, "#properties-overview-panel");
+  await panel.scrollIntoViewIfNeeded();
+  return panel;
+}
+
+/** Open the Overview's settings dropdown from its gear, and return the dropdown */
+async function openOverviewSettings(page: Page, panel: Locator) {
+  await panel.getByTestId("panel-settings-button").click();
+  const settings = page.getByTestId("panel-settings-panel");
+  await expect(settings).toBeVisible();
+  return settings;
+}
+
+test.describe("Visual Regression: Panels, Overview States", () => {
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    test(`Overview default profile, Main${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      const panel = await goToOverviewWithMain(page, browserName);
+
+      await expect(panel.getByTestId("overview-rows")).toBeVisible();
+      await expect(panel).toHaveScreenshot(`properties-overview-panel-main${theme}.png`);
+    });
+
+    test(`Overview all four statuses${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await presetCalculatorProfile(page, OVERVIEW_PROFILES.iceCreamLight);
+      const panel = await goToOverviewWithMain(page, browserName);
+
+      await expect(panel.getByTestId("overview-counts").locator("[data-status]")).toHaveCount(4);
+      await expect(panel).toHaveScreenshot(`properties-overview-panel-statuses${theme}.png`);
+    });
+
+    test(`Overview custom properties, some unranged${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await presetOverviewCustomKeys(page, OVERVIEW_CUSTOM_KEYS);
+      const panel = await goToOverviewWithMain(page, browserName);
+
+      await expect(panel.getByTestId("panel-settings-changed")).toBeVisible();
+      await expect(panel).toHaveScreenshot(`properties-overview-panel-custom${theme}.png`);
+    });
+  }
+
+  test("Overview header, all four status counts", async ({ page, browserName }) => {
+    await presetCalculatorProfile(page, OVERVIEW_PROFILES.iceCreamLight);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    const header = panel.getByTestId("panel-header");
+    await expect(header).toHaveScreenshot("properties-overview-header-statuses.png");
+  });
+
+  test("Overview all rows, scrolled through", async ({ page, browserName }) => {
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    const rows = panel.getByTestId("overview-rows");
+    expect(await captureFullContent(page, rows)).toMatchSnapshot(
+      "properties-overview-rows-full.png",
+    );
+  });
+
+  test("Overview frozen yogurt profile", async ({ page, browserName }) => {
+    await presetCalculatorProfile(page, OVERVIEW_PROFILES.frozenYogurt);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    await expect(panel).toHaveScreenshot("properties-overview-panel-frozen-yogurt.png");
+  });
+
+  test("Overview profile issues chip", async ({ page, browserName }) => {
+    await presetCalculatorProfile(page, OVERVIEW_PROFILES.sherbetAlcohol);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    await expect(panel).toHaveScreenshot("properties-overview-panel-issues.png");
+  });
+
+  test("Overview profile folded", async ({ page, browserName }) => {
+    await presetCalculatorProfile(page, OVERVIEW_PROFILES.iceCreamLight);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    await panel.getByTestId("panel-fold-toggle").click();
+    await expect(panel.getByTestId("panel-fold")).toHaveAttribute("data-open", "false");
+    await expect(panel).toHaveScreenshot("properties-overview-panel-folded.png");
+  });
+
+  test("Overview narrow panel stacks the profile fields", async ({ page, browserName }) => {
+    await presetCalculatorProfile(page, OVERVIEW_PROFILES.iceCreamLight);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    // Narrower than the profile editor's @sm container query, so each field takes its own row.
+    await panel.evaluate((el) => {
+      (el as HTMLElement).style.width = "260px";
+    });
+    await page.waitForTimeout(200);
+    await expect(panel).toHaveScreenshot("properties-overview-panel-narrow.png");
+  });
+
+  test("Overview settings dropdown, Auto", async ({ page, browserName }) => {
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    const settings = await openOverviewSettings(page, panel);
+    await expect(settings).toHaveScreenshot("properties-overview-settings-auto.png");
+  });
+
+  test("Overview settings dropdown, Custom", async ({ page, browserName }) => {
+    await presetOverviewCustomKeys(page, OVERVIEW_CUSTOM_KEYS);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    const settings = await openOverviewSettings(page, panel);
+    await expect(settings).toHaveScreenshot("properties-overview-settings-custom.png");
+  });
+
+  test("Overview custom properties list", async ({ page, browserName }) => {
+    await presetOverviewCustomKeys(page, OVERVIEW_CUSTOM_KEYS);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    const settings = await openOverviewSettings(page, panel);
+    await settings.locator("#customize-keys-button").click();
+    // The list's close button sits in the list's own popup, so its parent is that popup.
+    const list = page.getByTestId("key-filter-close").locator("..");
+    await expect(list).toBeVisible();
+    await expect(list).toHaveScreenshot("properties-overview-custom-keys-list.png");
+  });
+
+  test("Overview custom properties, none picked", async ({ page, browserName }) => {
+    await presetOverviewCustomKeys(page, []);
+    const panel = await goToOverviewWithMain(page, browserName);
+
+    await expect(panel.getByTestId("overview-empty")).toBeVisible();
+    await expect(panel).toHaveScreenshot("properties-overview-panel-custom-none.png");
+  });
 });

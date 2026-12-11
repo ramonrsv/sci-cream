@@ -4,6 +4,7 @@
  * saved state, whenever the variants of `CompKey`, `RatioKey`, or `FpdKey` change in name or order.
  */
 const SCI_CREAM_KEYS_VERSION = 3;
+const SCKV = `@${SCI_CREAM_KEYS_VERSION}`;
 
 /**
  * All keys of state that outlives a component: in `localStorage` (`usePersistedState`), or in
@@ -22,24 +23,25 @@ export const STORAGE_KEYS = {
   groupBy: "group-by",
 
   // ---- Watchers: targets, priorities, total, show toggles; keys via useKeyFilterState -----------
-  watcherTargets: `watcher-targets@${SCI_CREAM_KEYS_VERSION}`,
-  watcherPriorities: `watcher-priorities@${SCI_CREAM_KEYS_VERSION}`,
+  watcherTargets: `watcher-targets${SCKV}`,
+  watcherPriorities: `watcher-priorities${SCKV}`,
   watcherTotal: "watcher-total",
   watcherShowRange: "watcher-show-range",
   watcherShowTarget: "watcher-show-target",
   watcherShowRefs: "watcher-show-refs",
 
   // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx | :slot -----------
-  propertiesPanelView: `properties-panel-view@${SCI_CREAM_KEYS_VERSION}`,
-  compositionBreakdownPanelView: `composition-breakdown-panel-view@${SCI_CREAM_KEYS_VERSION}`,
-  propertiesChartPanelView: `properties-chart-panel-view@${SCI_CREAM_KEYS_VERSION}`,
-  watchersPanelView: `watchers-panel-view@${SCI_CREAM_KEYS_VERSION}`,
+  propertiesPanelView: `properties-panel-view${SCKV}`,
+  propertiesOverviewPanelView: `properties-overview-panel-view${SCKV}`, // Also :profile-open
+  compositionBreakdownPanelView: `composition-breakdown-panel-view${SCKV}`,
+  propertiesChartPanelView: `properties-chart-panel-view${SCKV}`,
+  watchersPanelView: `watchers-panel-view${SCKV}`,
   recipeEditorPanel: "recipe-editor-panel",
-  recipeSearchPropertiesView: `recipe-search-properties-view@${SCI_CREAM_KEYS_VERSION}`,
-  recipeSharePropertiesView: `share-properties-view@${SCI_CREAM_KEYS_VERSION}`,
+  recipeSearchPropertiesView: `recipe-search-properties-view${SCKV}`,
+  recipeSharePropertiesView: `share-properties-view${SCKV}`,
   recipeShareLoadAction: "share-load-action",
-  ingredientSearchCompositionView: `ingredient-search-composition-view@${SCI_CREAM_KEYS_VERSION}`,
-  ingredientShareCompositionView: `ingredient-share-composition-view@${SCI_CREAM_KEYS_VERSION}`,
+  ingredientSearchCompositionView: `ingredient-search-composition-view${SCKV}`,
+  ingredientShareCompositionView: `ingredient-share-composition-view${SCKV}`,
 
   // ---- Markdown-field roots, one per render site: ${root}:tab -----------------------------------
   recipeSearchComments: "recipe-search-comments",
