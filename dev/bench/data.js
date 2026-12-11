@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796966925654,
+  "lastUpdate": 1796967269270,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -697288,6 +697288,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 813.5,
             "range": "18.28",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4830c2816fa6909f8d2997054c7b28cded523dee",
+          "message": "Add display labels for profile facets\n\n`FacetAsStr`, in `display.rs`, gives each value of the facet enums\nits label, as `KeyAsStrings` does for keys, but one per value:\n`Style`, `IceCreamTier`, `FrozenYogurtTier`, `IceCreamBase`,\n`GelatoBase`, and `Flavor`. Two-word modifiers are hyphenated, as\nthey read before the style: \"Low-Fat\", \"Egg-Free\", \"Super-Premium\".\n\n`Facet`'s `Display` gives the labels too, so a profile issue reads\n\"The rules of Ice Cream, Custard\", not \"IceCream, Custard\". The\nprofile tree's test report keeps the variant names, so its reviewed\nsnapshots don't change.\n\n`wasm/display.rs` wraps each as `style_as_str` and the rest,\nreturning a `String`, since wasm_bindgen can't return a borrowed\nstr. `optimizations.ts` maps those once, by name, as `styleAsStr`\nand the rest, beside the keys' pre-built lookups.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:16:44-05:00",
+          "tree_id": "f84863e68b00d3d29902265c41774c8778a59ee6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4830c2816fa6909f8d2997054c7b28cded523dee"
+        },
+        "date": 1796967151232,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 52.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 62.75,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 70.38,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2711.5,
+            "range": "31.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 499.38,
+            "range": "7.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 505.5,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 521.5,
+            "range": "9.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24987.25,
+            "range": "65.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 64.12,
+            "range": "3.64",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.04,
+            "range": "9.57",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": -14.37,
+            "range": "72.01",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 918.13,
+            "range": "17.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 62.75,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 63.25,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 49.38,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 45.63,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 138.63,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 89.63,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 55.58,
+            "range": "0.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 42.48,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 660.13,
+            "range": "29.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 773,
+            "range": "37.62",
             "unit": "ms"
           }
         ]
