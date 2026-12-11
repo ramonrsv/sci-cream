@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964342165,
+  "lastUpdate": 1796964507283,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -883066,6 +883066,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/46e966a648e89e1d1dfd45c3b84a86ac7b0382d6"
         },
         "date": 1796964164324,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1341.24,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 406.1,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2107.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 656.64,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.16,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 788.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2653.31,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f15e8d62c9f16c7534c59ffc679f32dad76d82bb",
+          "message": "Grade against the profile's ideal bands\n\ngetRangeColor and resolveStatusColor take a PropRange: green within\nthe ideal band, or across the acceptable range where a key has none,\nyellow in the rest of the acceptable range, orange and red past it as\nbefore. This replaces the app's own band, the acceptable range less\n15% of its span at each end, which disagreed with the crate's.\n\nThe watcher meters and the chart's bands tint the acceptable range as\nit grades, green over the ideal band and yellow outside it, and the\nmeter's title gives both.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T22:49:10-05:00",
+          "tree_id": "6951cba396ba9ccfdcd67629a7dfbc2ecfa814af",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f15e8d62c9f16c7534c59ffc679f32dad76d82bb"
+        },
+        "date": 1796964393707,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
