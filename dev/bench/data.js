@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796970581943,
+  "lastUpdate": 1796970712538,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -852451,6 +852451,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.67,
             "range": "0.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e9d3c645fc4f2596074d78525af32edfb61fca",
+          "message": "Give the held-memory benches room to settle\n\nAfter a round trip through the routes, the heap takes four purges to\ndrop Blink's caches, then grows once by about 170 KB before it holds\nstill, so two readings first agree on the 7th purge. With 6 allowed,\nthe round-trip bench failed whenever the timing put it on the edge:\nin about a third of CI runs, and in every local run.\n\nAllow 10, and list the readings when the heap still doesn't settle,\nso a failure shows whether it was still falling, rising, or swinging.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:57:47-05:00",
+          "tree_id": "d0148298b38b2e61f5da31f08924a6aab44061ab",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e9d3c645fc4f2596074d78525af32edfb61fca"
+        },
+        "date": 1796970620455,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.34,
+            "range": "2.01",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.04,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14,
+            "range": "0.55",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150,
+            "range": "2.83",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150,
+            "range": "2.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.97,
+            "range": "2.07",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.11,
+            "range": "0.29",
             "unit": "ms"
           }
         ]
