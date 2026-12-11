@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796966540342,
+  "lastUpdate": 1796966596865,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -851064,6 +851064,80 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.46,
             "range": "0.36",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "id": "82651b3915d6183f0674fa968ceeeb0a3917e947",
+          "message": "Add ingredient category hues and status inks",
+          "timestamp": "2026-11-05T03:04:08Z",
+          "url": "https://github.com/ramonrsv/sci-cream/pull/1/commits/82651b3915d6183f0674fa968ceeeb0a3917e947"
+        },
+        "date": 1796966477661,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.04,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.39,
+            "range": "4.08",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.36,
+            "range": "4.05",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 198.5,
+            "range": "10.38",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 198.5,
+            "range": "10.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.71,
+            "range": "5.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.67,
+            "range": "0.43",
             "unit": "ms"
           }
         ]
