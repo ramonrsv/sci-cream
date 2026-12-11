@@ -6,8 +6,11 @@ import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
 import { RecipeID, recipeIdToOption } from "@/__tests__/assets";
 import {
   goToPageAndWaitFor,
-  getRecipeEditorPanelRecipeSelector,
-  getRecipeEditorPanelRecipeSelectBox,
+  getRecipeEditorSlotToggle,
+  getRecipeEditorSlotButton,
+  selectRecipeEditorSlot,
+  clearFocusAndHover,
+  parkCursor,
   getPropertiesPanelKeyFilterSelectInput,
   getPropertiesPanelKeyFilterSelectBox,
   getGroupBySelectInput,
@@ -222,40 +225,42 @@ test.describe("Visual Regression: GroupBySelect", () => {
 });
 
 // ---------------------------------------------------------------------------
-// RecipeSelect
+// RecipeSlotToggle
 // ---------------------------------------------------------------------------
 
-test.describe("Visual Regression: RecipeSelect", () => {
-  test("Select Main, RefA, RefB", async ({ page }) => {
+test.describe("Visual Regression: RecipeSlotToggle", () => {
+  test("Recipe, Ref A, Ref B checked", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const selector = getRecipeEditorPanelRecipeSelector(page);
-    const box = getRecipeEditorPanelRecipeSelectBox(page);
-    await expect(selector).toBeVisible();
+    const toggle = getRecipeEditorSlotToggle(page);
+    await expect(toggle).toBeVisible();
 
-    await selectOption(page, selector, recipeIdToOption(RecipeID.Main));
-    await expect(box).toHaveScreenshot("recipe-select-main.png");
+    await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.Main));
+    await clearFocusAndHover(page);
+    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-main.png");
 
-    await selectOption(page, selector, recipeIdToOption(RecipeID.RefA));
-    await expect(box).toHaveScreenshot("recipe-select-ref-a.png");
+    await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.RefA));
+    await clearFocusAndHover(page);
+    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-ref-a.png");
 
-    await selectOption(page, selector, recipeIdToOption(RecipeID.RefB));
-    await expect(box).toHaveScreenshot("recipe-select-ref-b.png");
+    await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.RefB));
+    await clearFocusAndHover(page);
+    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-ref-b.png");
   });
 
-  test("Clicked, hovered", async ({ page }) => {
+  test("Hovered, focused", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const selector = getRecipeEditorPanelRecipeSelector(page);
-    const box = getRecipeEditorPanelRecipeSelectBox(page);
-    await expect(selector).toBeVisible();
+    const toggle = getRecipeEditorSlotToggle(page);
+    await expect(toggle).toBeVisible();
 
-    await selector.click();
-    await expect(box).toHaveScreenshot("recipe-select-clicked.png");
+    await getRecipeEditorSlotButton(page, recipeIdToOption(RecipeID.RefA)).hover();
+    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-hovered.png");
 
-    await page.keyboard.press("Escape");
-    await selector.hover();
-    await expect(box).toHaveScreenshot("recipe-select-hovered.png");
+    // Focus without a click, so the button shows its focus-visible ring
+    await parkCursor(page);
+    await getRecipeEditorSlotButton(page, recipeIdToOption(RecipeID.Main)).focus();
+    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-focused.png");
   });
 });
 

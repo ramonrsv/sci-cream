@@ -2,7 +2,8 @@ import "@testing-library/jest-dom/vitest";
 
 import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { render, cleanup, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useState, useEffect } from "react";
 
 import { type Recipe } from "@/lib/recipe/recipe";
@@ -15,7 +16,7 @@ import {
   selectOption,
 } from "@/__tests__/unit/select";
 
-import { RecipeSelect, recipeIdxKey, useRecipeIdxState } from "./recipe-select";
+import { RecipeSelect, RecipeSlotToggle, recipeIdxKey, useRecipeIdxState } from "./recipe-select";
 
 // ---------------------------------------------------------------------------
 // Test helpers, mocks, and setup
@@ -143,6 +144,48 @@ describe("RecipeSelect", () => {
   it("renders no options when enabledRecipeIndices is empty", async () => {
     const { container } = render(<TestWrapper enabledRecipeIndices={[]} />);
     expect(await getSelectOptionLabels(container, "#recipe-selection")).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// RecipeSlotToggle component
+// ---------------------------------------------------------------------------
+
+describe("RecipeSlotToggle", () => {
+  /** Render the toggle over `ALL_RECIPES`, owning its slot state, starting on `initialIdx` */
+  function TestWrapper({ initialIdx = 0 }: { initialIdx?: number }) {
+    const idxState = useState<number>(initialIdx);
+    return <RecipeSlotToggle allRecipes={ALL_RECIPES} currentRecipeIdxState={idxState} />;
+  }
+
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("is a radio group named for the recipe slot", () => {
+    render(<TestWrapper />);
+    expect(screen.getByRole("radiogroup", { name: "Recipe slot" })).toBeInTheDocument();
+  });
+
+  it("has a radio per slot, empty or not, named for it", () => {
+    render(<TestWrapper />);
+    const names = screen.getAllByRole("radio").map((radio) => radio.textContent);
+    expect(names).toEqual(["Recipe", "Ref A", "Ref B"]);
+  });
+
+  it("checks the current slot only", () => {
+    render(<TestWrapper initialIdx={2} />);
+    expect(screen.getByRole("radio", { name: "Ref B" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Recipe" })).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("switches to the slot pressed", async () => {
+    const user = userEvent.setup();
+    render(<TestWrapper />);
+
+    await user.click(screen.getByRole("radio", { name: "Ref A" }));
+    expect(screen.getByRole("radio", { name: "Ref A" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("radio", { name: "Recipe" })).toHaveAttribute("aria-checked", "false");
   });
 });
 

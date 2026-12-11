@@ -35,8 +35,7 @@ import {
 
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
-import { makeMockRecipe } from "@/__tests__/unit/util";
-import { getSelectedOptionLabel, selectOption } from "@/__tests__/unit/select";
+import { getCheckedRecipeSlotLabel, makeMockRecipe, selectRecipeSlot } from "@/__tests__/unit/util";
 
 vi.mock("@workspace/sci-cream", async () => {
   const actual = await vi.importActual("@workspace/sci-cream");
@@ -300,9 +299,13 @@ describe("RecipeEditor", () => {
     } satisfies SessionResources);
   }
 
-  /** Wrapper component that wires the recipe-context spy into `useState` so edits reflect in DOM */
+  /**
+   * Wrapper component that wires the recipe-context spy into `useState` so edits reflect in DOM,
+   * and owns the batch size, as the calculator page does
+   */
   function RecipeEditorWithSpy({ onUserQuantityEdit }: { onUserQuantityEdit?: () => void } = {}) {
     const [recipeCtx, _setRecipeContext] = useState(recipeContext);
+    const batchSizeState = useState<number | undefined>(undefined);
 
     useEffect(() => {
       setRecipeContext.mockImplementation((value: SetStateAction<RecipeContext>) => {
@@ -315,6 +318,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeCtx, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={batchSizeState}
       />
     );
   }
@@ -356,10 +360,14 @@ describe("RecipeEditor", () => {
     await vi.waitFor(() => {}, { timeout: 100 });
   });
 
+  /** A batch size that stays unset, for tests that don't use it */
+  const NO_BATCH_SIZE: [number | undefined, () => void] = [undefined, () => {}];
+
   /** Build `RecipeEditor` props with the given enabled recipe indices and the current spy state */
   const makeRecipeEditorProps = (indices: number[]) => ({
     recipeCtxState: [recipeContext, setRecipeContext] as RecipeContextState,
     enabledRecipeIndices: indices,
+    batchSizeState: NO_BATCH_SIZE,
   });
 
   /** Populate slot 0 of `recipeContext` with the given name and a single valid ingredient row */
@@ -390,10 +398,10 @@ describe("RecipeEditor", () => {
 
   // ---- Rendering --------------------------------------------------------------------------------
 
-  it("should render recipe selector", () => {
+  it("should render the slot toggle on the main recipe", () => {
     const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0, 1])} />);
 
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Recipe");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Recipe");
   });
 
   it("should start on the slot retained under persistKey", () => {
@@ -405,25 +413,25 @@ describe("RecipeEditor", () => {
       </RetainedStateContext>,
     );
 
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Ref B");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Ref B");
   });
 
   it("should keep the selected slot when left and returned to", async () => {
     const { container, leaveAndReturn } = renderWithRetainedState(
       <RecipeEditor {...makeRecipeEditorProps([0, 1, 2])} persistKey="test-editor" />,
     );
-    await selectOption(container, "#recipe-selection", "Ref A");
+    await selectRecipeSlot(container, "Ref A");
 
     leaveAndReturn();
 
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Ref A");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Ref A");
   });
 
   it("should start on the main recipe when nothing is retained, as after a reload", () => {
     const { container } = renderWithRetainedState(
       <RecipeEditor {...makeRecipeEditorProps([0, 1, 2])} persistKey="test-editor" />,
     );
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Recipe");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Recipe");
   });
 
   it("should render action buttons", () => {
@@ -557,6 +565,116 @@ describe("RecipeEditor", () => {
     });
   });
 
+  // ---- Batch size and Scale ---------------------------------------------------------------------
+
+  describe("Batch size", () => {
+    /** Fill rows 0 and 1 with 300 g of milk and 100 g of sucrose, a 400 g recipe */
+    async function fillRecipe(user: ReturnType<typeof userEvent.setup>, container: HTMLElement) {
+      await user.type(getIngredientNameElement(container, 0), "2% Milk");
+      await user.type(getIngredientQuantityElement(container, 0), "300");
+      await user.type(getIngredientNameElement(container, 1), "Sucrose");
+      await user.type(getIngredientQuantityElement(container, 1), "100");
+    }
+
+    it("pairs Batch with Scale and Evap with de-evaporate, right-aligned below the actions", () => {
+      render(<RecipeEditorWithSpy />);
+
+      const scale = screen.getByRole("button", { name: "Scale" });
+      expect(scale).toBe(screen.getByTestId("recipe-scale-button"));
+      expect(scale).toHaveTextContent(/^$/);
+
+      const deevaporate = screen.getByTestId("recipe-evaporation-grams").nextElementSibling;
+      expect(deevaporate?.querySelector("svg")).not.toBeNull();
+
+      // Copy, paste, share and clear share the slot toggle's row, ahead of the amounts row.
+      const actions = screen.getByTestId("recipe-editor-actions");
+      expect(actions.previousElementSibling).toHaveAttribute("id", "recipe-slot-toggle");
+      expect(screen.getByTitle("Paste recipe from clipboard").closest("[data-testid]")).toBe(
+        actions,
+      );
+
+      // The amounts row follows, right-aligned like the actions, so its icons sit under theirs.
+      const amounts = screen.getByTestId("recipe-editor-amounts");
+      expect(actions.nextElementSibling).toBe(amounts);
+      expect(amounts).toHaveClass("justify-end");
+      expect(amounts).toContainElement(scale);
+    });
+
+    it("shows the recipe's total as a hint until a batch size is entered", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<RecipeEditorWithSpy />);
+      await fillRecipe(user, container);
+
+      const input = screen.getByTestId("recipe-batch-size");
+      expect(input).toHaveValue(null);
+      expect(input).toHaveAttribute("placeholder", "400");
+      expect(screen.getByTestId("recipe-scale-button")).toBeDisabled();
+    });
+
+    it("rescales every amount and the evaporation to the batch size on Scale", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<RecipeEditorWithSpy />);
+      await fillRecipe(user, container);
+      await user.type(screen.getByTestId("recipe-evaporation-grams"), "20");
+
+      await user.type(screen.getByTestId("recipe-batch-size"), "1000");
+      await user.click(screen.getByTestId("recipe-scale-button"));
+
+      expect(getIngredientQuantityElement(container, 0).value).toBe("750");
+      expect(getIngredientQuantityElement(container, 1).value).toBe("250");
+      expect(screen.getByTestId("recipe-evaporation-grams")).toHaveValue(50);
+      expect(recipeContext.recipes[0].mixTotal).toBe(1000);
+    });
+
+    it("scales when Enter is pressed in the batch size field", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<RecipeEditorWithSpy />);
+      await fillRecipe(user, container);
+
+      await user.type(screen.getByTestId("recipe-batch-size"), "200{Enter}");
+
+      expect(getIngredientQuantityElement(container, 0).value).toBe("150");
+      expect(getIngredientQuantityElement(container, 1).value).toBe("50");
+    });
+
+    it("disables Scale once the recipe makes the batch size", async () => {
+      const user = userEvent.setup();
+      const { container } = render(<RecipeEditorWithSpy />);
+      await fillRecipe(user, container);
+
+      await user.type(screen.getByTestId("recipe-batch-size"), "400");
+      expect(screen.getByTestId("recipe-scale-button")).toBeDisabled();
+    });
+
+    it("does not fire onUserQuantityEdit on Scale, as it only resizes the recipe", async () => {
+      const user = userEvent.setup();
+      const onUserQuantityEdit = vi.fn();
+      const { container } = render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
+      await fillRecipe(user, container);
+      onUserQuantityEdit.mockClear();
+
+      await user.type(screen.getByTestId("recipe-batch-size"), "1000");
+      await user.click(screen.getByTestId("recipe-scale-button"));
+      expect(onUserQuantityEdit).not.toHaveBeenCalled();
+    });
+
+    it("reads and sets a caller-owned batch size", async () => {
+      const user = userEvent.setup();
+      const setBatchSize = vi.fn();
+      render(
+        <RecipeEditor
+          recipeCtxState={[recipeContext, setRecipeContext]}
+          batchSizeState={[750, setBatchSize]}
+        />,
+      );
+
+      const input = screen.getByTestId("recipe-batch-size");
+      expect(input).toHaveValue(750);
+      await user.clear(input);
+      expect(setBatchSize).toHaveBeenLastCalledWith(undefined);
+    });
+  });
+
   // ---- onUserQuantityEdit (cancels continuous-balance mode) --------------------------------------------
 
   it("fires onUserQuantityEdit when a quantity is edited", async () => {
@@ -566,6 +684,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={NO_BATCH_SIZE}
       />,
     );
 
@@ -580,6 +699,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={NO_BATCH_SIZE}
       />,
     );
 
@@ -594,6 +714,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={NO_BATCH_SIZE}
       />,
     );
 
@@ -608,6 +729,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={NO_BATCH_SIZE}
       />,
     );
 
@@ -635,6 +757,7 @@ describe("RecipeEditor", () => {
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
         onUserQuantityEdit={onUserQuantityEdit}
+        batchSizeState={NO_BATCH_SIZE}
       />,
     );
     expect(onUserQuantityEdit).not.toHaveBeenCalled();
@@ -835,7 +958,7 @@ describe("RecipeEditor", () => {
 
   // ---- Recipe switch, copy, paste ---------------------------------------------------------------
 
-  it("should change recipe when selector changes", async () => {
+  it("should change recipe when another slot is picked", async () => {
     recipeContext.recipes[0].ingredientRows[0].name = "Ingredient A";
     recipeContext.recipes[0].ingredientRows[0].quantity = 10;
     recipeContext.recipes[1].ingredientRows[0].name = "Ingredient B";
@@ -857,14 +980,14 @@ describe("RecipeEditor", () => {
       ) as HTMLInputElement;
     }
 
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Recipe");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Recipe");
     await waitFor(() => {
       expect(getFirstSearchInputElement().value).toBe("Ingredient A");
       expect(getFirstQuantityInputElement().value).toBe("10");
     });
 
-    await selectOption(container, "#recipe-selection", "Ref A");
-    expect(getSelectedOptionLabel(container, "#recipe-selection")).toBe("Ref A");
+    await selectRecipeSlot(container, "Ref A");
+    expect(getCheckedRecipeSlotLabel(container)).toBe("Ref A");
     await waitFor(() => {
       expect(getFirstSearchInputElement().value).toBe("Ingredient B");
       expect(getFirstQuantityInputElement().value).toBe("20");
@@ -1130,7 +1253,7 @@ describe("RecipeEditor", () => {
       recipeContext.recipes[1].ingredientRows[0].quantity = 500;
       recipeContext.recipes[1].mixTotal = 500;
       const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0, 1])} />);
-      await selectOption(container, "#recipe-selection", "Ref A");
+      await selectRecipeSlot(container, "Ref A");
       // Off the main recipe, both the Save and branch buttons carry the wrong-slot title, disabled
       const controls = screen.getAllByTitle("Select main recipe to save");
       expect(controls).toHaveLength(2);
@@ -1495,7 +1618,7 @@ describe("RecipeEditor", () => {
       recipeContext.recipes[1].mixTotal = 500;
       recipeContext.recipes[1].savedRef = { recipeId: 7, versionNumber: 3 };
       const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0, 1])} />);
-      await selectOption(container, "#recipe-selection", "Ref A");
+      await selectRecipeSlot(container, "Ref A");
 
       expect(screen.getByTitle("Editing version 3")).toBeInTheDocument();
       expect(screen.queryByLabelText("New version")).not.toBeInTheDocument();

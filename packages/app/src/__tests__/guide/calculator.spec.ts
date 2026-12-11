@@ -1,7 +1,7 @@
 import { RecipeID } from "@/__tests__/assets";
 import {
   getEvaporationInput,
-  getRecipeEditorPanelRecipeSelectBox,
+  getRecipeEditorSlotToggle,
   goToPageAndPasteRecipes,
 } from "@/__tests__/e2e/util";
 import { guideShot } from "@/__tests__/guide/shot";
@@ -18,8 +18,8 @@ guideShot("recipe editor", async ({ page, browserName }) => {
     name: ["calculator", "recipe-editor"],
     frame: panel,
     callouts: [
-      { label: "A", target: getRecipeEditorPanelRecipeSelectBox(page) },
-      // Its label starts at its left edge, which a box pulled in to clear C would run over
+      { label: "A", target: getRecipeEditorSlotToggle(page) },
+      // Its label starts at its left edge, which a box pulled in to clear Batch would run over
       { label: "B", target: getEvaporationInput(page).locator(".."), outset: { left: 6 } },
       { label: "C", target: actions, placement: "top-right" },
       { label: "D", target: nameRow, placement: "left" },

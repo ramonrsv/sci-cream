@@ -1,11 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { getSelectedOptionLabel, selectOption } from "@/__tests__/e2e/select";
+import { selectOption } from "@/__tests__/e2e/select";
 import {
   getIngredientNameInputAtIdx,
-  getRecipeEditorPanelRecipeSelector,
+  getRecipeEditorSelectedSlot,
   goToPageAndWaitFor,
   navigateViaSidebar,
+  selectRecipeEditorSlot,
   selectRecipeByName,
   showSidebarItems,
   waitForHydration,
@@ -19,7 +20,7 @@ const EXPECT_TIMEOUT_MS = 12000;
 
 /** The slot the calculator's recipe editor shows, by its label: "Recipe", "Ref A", "Ref B". */
 function editorSlot(page: Page) {
-  return getSelectedOptionLabel(getRecipeEditorPanelRecipeSelector(page));
+  return getRecipeEditorSelectedSlot(page);
 }
 
 /** `/calculator` with any query, so a stray `?slot=` fails `toHaveURL`, not `waitForURL`. */
@@ -54,7 +55,7 @@ test.describe("Calculator recipe slot", () => {
     await loadRecipeIntoSlot(page, "Ref B");
     await expect.poll(() => editorSlot(page)).toBe("Ref B");
 
-    await selectOption(page, getRecipeEditorPanelRecipeSelector(page), "Ref A");
+    await selectRecipeEditorSlot(page, "Ref A");
     await navigateViaSidebar(page, "/ingredients");
 
     // A `?slot=` left in the history entry by the Load would put this back on Ref B
@@ -79,7 +80,7 @@ test.describe("Calculator recipe slot", () => {
     await expect.poll(() => editorSlot(page)).toBe("Recipe");
 
     // Only the selection resets; the recipe itself is stored with the editor's other slots
-    await selectOption(page, getRecipeEditorPanelRecipeSelector(page), "Ref B");
+    await selectRecipeEditorSlot(page, "Ref B");
     await expect(getIngredientNameInputAtIdx(page, 0)).not.toHaveValue("", {
       timeout: EXPECT_TIMEOUT_MS,
     });

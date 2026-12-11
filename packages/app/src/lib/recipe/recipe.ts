@@ -305,28 +305,77 @@ export function makeLightRecipeAllRows(recipe: Recipe): LightRecipe {
 }
 
 /**
- * Build the {@link BalanceLocks} list for `Bridge.balance_recipe` / `validate_recipe_targets`: one
- * `[lightRecipeIndex, { Amount }]` entry per locked, {@link isLockable} row. Indices are positions
- * within {@link makeLightRecipe}, so this applies the same {@link isLightRecipeEligible} filter
- * (line identity is positional). A locked zero-amount row pins the ingredient out at 0 g.
+ * Build the {@link BalanceLocks} list for `Bridge.balance_recipe` / `validate_recipe_targets`:
+ * one `[lightRecipeIndex, { Fraction }]` entry per locked, {@link isLockable} row. Indices are
+ * positions within {@link makeLightRecipe}, so this applies the same {@link isLightRecipeEligible}
+ * filter (line identity is positional). A locked zero-amount row pins the ingredient out at 0 g.
  *
- * `Amount` (absolute grams) over `Fraction` keeps a locked flavouring's taste-chosen grams when the
- * balancer resizes the batch to a pinned total.
+ * Each fraction is the row's grams over `batchSize`, the balanced recipe's final size, so a locked
+ * flavouring keeps its taste-chosen grams at the batch size, whatever size Balance runs at.
  */
 export function makeBalanceLocks(
   recipe: Recipe,
   hasIngredient: (name: string) => boolean,
+  batchSize: number,
 ): BalanceLocks {
   const locks: BalanceLocks = [];
   let lightIndex = 0;
   for (const row of recipe.ingredientRows) {
     if (!isLightRecipeEligible(row, hasIngredient)) continue;
     if (row.locked && isLockable(row, hasIngredient)) {
-      locks.push([lightIndex, { Amount: row.quantity }]);
+      locks.push([lightIndex, { Fraction: row.quantity / batchSize }]);
     }
     lightIndex++;
   }
   return locks;
+}
+
+/**
+ * Grams that Balance and its target checks run a recipe at. The balancer and the checks work in
+ * fractions of the batch, so the size changes nothing in the result, which Balance then resizes to
+ * the batch size, as Scale does, and rounds once when it is applied.
+ */
+export const BALANCE_BATCH_SIZE = 100;
+
+/** Inputs to `Bridge.balance_recipe` and `validate_recipe_targets` at {@link BALANCE_BATCH_SIZE} */
+export interface BalanceInputs {
+  /** The balanceable rows, scaled to total {@link BALANCE_BATCH_SIZE} grams */
+  lightRecipe: LightRecipe;
+  /** The locked rows, as fractions of `batchSize`; see {@link makeBalanceLocks} */
+  locks: BalanceLocks;
+  /** The evaporation's grams at `batchSize`, scaled to {@link BALANCE_BATCH_SIZE} with the rest */
+  evaporation: number | undefined;
+  /** Grams the balanced recipe is resized to: the batch size, else the rows' current total */
+  batchSize: number;
+}
+
+/**
+ * Build the {@link BalanceInputs} for `recipe` balanced to a `batchSize` grams batch, or to the
+ * current total of its balanceable rows when `batchSize` is unset. Returns `undefined` when those
+ * rows total nothing, leaving nothing to balance.
+ */
+export function makeBalanceInputs(
+  recipe: Recipe,
+  hasIngredient: (name: string) => boolean,
+  batchSize?: number,
+): BalanceInputs | undefined {
+  const rows = makeLightRecipe(recipe, hasIngredient);
+  const rowsTotal = rows.reduce((sum, [, quantity]) => sum + quantity, 0);
+  if (!(rowsTotal > 0)) return undefined;
+
+  const size = batchSize !== undefined && batchSize > 0 ? batchSize : rowsTotal;
+  const evaporation = recipe.evaporation;
+  return {
+    lightRecipe: scaleLightRecipe(rows, BALANCE_BATCH_SIZE / rowsTotal),
+    locks: makeBalanceLocks(recipe, hasIngredient, size),
+    evaporation: evaporation ? (evaporation * BALANCE_BATCH_SIZE) / size : evaporation,
+    batchSize: size,
+  };
+}
+
+/** Multiply every quantity in a light recipe by `factor`, unrounded */
+export function scaleLightRecipe(lightRecipe: LightRecipe, factor: number): LightRecipe {
+  return lightRecipe.map(([name, quantity]) => [name, quantity * factor] as LightRecipeLine);
 }
 
 /**
@@ -611,13 +660,41 @@ export function makeUpdatedRecipeFromStore(
   return updated;
 }
 
+/** Round a quantity in grams to the standard step just over 1% of it, up to 2 g, as Balance does */
+export function roundQuantity(quantity: number): number {
+  return roundToStep(quantity, standardInputStepByPercent(quantity, 1, 2));
+}
+
+/**
+ * Build a {@link RecipeUpdates} that resizes `recipe` to a `batchSize` grams batch: every quantity
+ * and the evaporation scaled by `batchSize / mixTotal`, then each quantity rounded once with
+ * {@link roundQuantity}. Locked rows scale too, as it's the same recipe at another size. Returns
+ * `undefined` for an empty recipe or a non-positive `batchSize`, which have nothing to scale.
+ *
+ * Rounding each row on its own can leave the total slightly off `batchSize`, as balancing can.
+ */
+export function makeResizedRecipeUpdates(
+  recipe: Recipe,
+  batchSize: number,
+): RecipeUpdates | undefined {
+  if (isRecipeEmpty(recipe) || !(batchSize > 0)) return undefined;
+
+  const factor = batchSize / recipe.mixTotal!;
+  return {
+    rows: recipe.ingredientRows
+      .filter((row) => row.quantity !== undefined)
+      .map((row) => ({ ...row, quantity: roundQuantity(row.quantity! * factor) })),
+    ...(recipe.evaporation ? { evaporation: roundQuantity(recipe.evaporation * factor) } : {}),
+  };
+}
+
 /**
  * Build a {@link RecipeUpdates} from a balanced light recipe (output of `Bridge.balance_recipe`),
  * zipping `[name, grams][]` back onto eligible rows by index (same filter as
  * {@link makeLightRecipe}) and rounding each to the recipe input's step precision.
  *
- * Independent per-row rounding can leave the summed total slightly off the balancer's target; an
- * acceptable difference. An explicit total to `Bridge.balance_recipe` keeps a consistent result.
+ * Independent per-row rounding can leave the summed total slightly off the batch size; an
+ * acceptable difference. Balance resizes its result to the batch size before this rounds it, once.
  *
  * Locked rows keep their current quantity verbatim (the balancer returns them fixed), so
  * re-rounding can't nudge them and a re-balance stays a fixed point.
@@ -643,9 +720,7 @@ export function makeBalancedRecipeUpdates(
   return {
     rows: eligibleIndices.map((i, balIdx) => {
       const row = recipe.ingredientRows[i];
-      const quantity = row.locked
-        ? row.quantity
-        : roundToStep(balanced[balIdx][1], standardInputStepByPercent(balanced[balIdx][1], 1, 2));
+      const quantity = row.locked ? row.quantity : roundQuantity(balanced[balIdx][1]);
       return { ...row, quantity };
     }),
   };

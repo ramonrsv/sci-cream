@@ -16,7 +16,12 @@ import {
   makeLightRecipe,
   makeLightRecipeAllRows,
   makeBalanceLocks,
+  makeBalanceInputs,
+  scaleLightRecipe,
+  BALANCE_BATCH_SIZE,
   makeBalancedRecipeUpdates,
+  makeResizedRecipeUpdates,
+  roundQuantity,
   makeUpdatedRecipe,
   makeUpdatedRecipeContext,
   makeUpdatedRow,
@@ -42,6 +47,8 @@ import {
   RecipeLine,
   Bridge as WasmBridge,
   new_ingredient_database_seeded_from_embedded_data,
+  PropKey,
+  type BalanceTargets,
   type LightRecipe,
 } from "@workspace/sci-cream";
 
@@ -433,12 +440,12 @@ describe("Recipe Helper Functions", () => {
     });
 
     it("returns an empty list when no rows are locked", () => {
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([]);
     });
 
-    it("emits [lightIndex, { Amount }] holding a locked row at its current grams", () => {
+    it("emits [lightIndex, { Fraction }] holding a locked row at its grams in the batch size", () => {
       recipe.ingredientRows[1].locked = true;
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([[1, { Amount: 30 }]]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([[1, { Fraction: 0.15 }]]);
     });
 
     it("indexes by light-recipe position, skipping non-eligible rows before a locked one", () => {
@@ -448,7 +455,7 @@ describe("Recipe Helper Functions", () => {
       recipe.ingredientRows[2].name = "Egg Yolk";
       recipe.ingredientRows[2].quantity = 20;
       recipe.ingredientRows[2].locked = true;
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([[1, { Amount: 20 }]]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([[1, { Fraction: 0.1 }]]);
     });
 
     it("omits a locked row that is not light-recipe eligible", () => {
@@ -458,33 +465,192 @@ describe("Recipe Helper Functions", () => {
         quantity: 10,
         locked: true,
       };
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([]);
     });
 
     it("skips a locked row with an unset (undefined) quantity (stays free)", () => {
       recipe.ingredientRows[0].quantity = undefined; // Whole Milk locked but no amount set
       recipe.ingredientRows[0].locked = true;
       recipe.ingredientRows[1].locked = true; // Sucrose, 30
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([[1, { Amount: 30 }]]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([[1, { Fraction: 0.15 }]]);
     });
 
-    it("emits { Amount: 0 } for a locked zero-amount row, pinning it out of the balance", () => {
+    it("emits { Fraction: 0 } for a locked zero-amount row, pinning it out of the balance", () => {
       recipe.ingredientRows[0].quantity = 0; // Whole Milk locked at 0 g
       recipe.ingredientRows[0].locked = true;
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([[0, { Amount: 0 }]]);
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([[0, { Fraction: 0 }]]);
     });
 
     it("emits an entry per locked row, preserving light-recipe order", () => {
       recipe.ingredientRows[0].locked = true;
       recipe.ingredientRows[1].locked = true;
-      expect(makeBalanceLocks(recipe, hasIngredient)).toEqual([
-        [0, { Amount: 50 }],
-        [1, { Amount: 30 }],
+      expect(makeBalanceLocks(recipe, hasIngredient, 200)).toEqual([
+        [0, { Fraction: 0.25 }],
+        [1, { Fraction: 0.15 }],
+      ]);
+    });
+  });
+
+  // ---- makeBalanceInputs, scaleLightRecipe -----------------------------------------------------
+
+  describe("makeBalanceInputs", () => {
+    let recipe: Recipe;
+    const wasmBridge = new WasmBridge(new_ingredient_database_seeded_from_embedded_data());
+    const hasIngredient = (name: string) => wasmBridge.has_ingredient(name);
+
+    beforeEach(() => {
+      recipe = makeEmptyRecipeContext().recipes[0];
+      recipe.ingredientRows[0].name = "Whole Milk";
+      recipe.ingredientRows[0].quantity = 150;
+      recipe.ingredientRows[1].name = "Sucrose";
+      recipe.ingredientRows[1].quantity = 50;
+    });
+
+    it("scales the rows to BALANCE_BATCH_SIZE grams", () => {
+      const inputs = makeBalanceInputs(recipe, hasIngredient, 1000)!;
+      expect(BALANCE_BATCH_SIZE).toBe(100);
+      expect(inputs.lightRecipe).toEqual([
+        ["Whole Milk", 75],
+        ["Sucrose", 25],
+      ]);
+      expect(inputs.batchSize).toBe(1000);
+    });
+
+    it("keeps the rows' current total without a batch size", () => {
+      expect(makeBalanceInputs(recipe, hasIngredient)!.batchSize).toBe(200);
+      expect(makeBalanceInputs(recipe, hasIngredient, 0)!.batchSize).toBe(200);
+    });
+
+    it("holds locked rows as fractions of the batch size", () => {
+      recipe.ingredientRows[1].locked = true;
+      expect(makeBalanceInputs(recipe, hasIngredient, 1000)!.locks).toEqual([
+        [1, { Fraction: 0.05 }],
+      ]);
+    });
+
+    it("scales the evaporation's grams at the batch size to BALANCE_BATCH_SIZE", () => {
+      recipe.evaporation = 60;
+      expect(makeBalanceInputs(recipe, hasIngredient, 1200)!.evaporation).toBe(5);
+      recipe.evaporation = undefined;
+      expect(makeBalanceInputs(recipe, hasIngredient, 1200)!.evaporation).toBeUndefined();
+    });
+
+    it("returns undefined when the balanceable rows total nothing", () => {
+      expect(makeBalanceInputs(makeEmptyRecipeContext().recipes[0], hasIngredient)).toBeUndefined();
+    });
+
+    // The balancer works in fractions of the batch, with its tolerances on fractions too, so
+    // running at BALANCE_BATCH_SIZE and resizing gives what a run at the batch size itself gives.
+    it.each([
+      [1000, undefined],
+      [2500, 60],
+    ])("balances at 100 g as at a %d g batch, evaporation %s", (batchSize, evaporation) => {
+      recipe.ingredientRows[2].name = "Heavy Cream";
+      recipe.ingredientRows[2].quantity = 80;
+      recipe.ingredientRows[3].name = "Egg Yolk";
+      recipe.ingredientRows[3].quantity = 20;
+      recipe.ingredientRows[3].locked = true;
+      recipe.evaporation = evaporation;
+      const targets: BalanceTargets = [[PropKey.TotalSolids, 40]];
+
+      const inputs = makeBalanceInputs(recipe, hasIngredient, batchSize)!;
+      const at100 = wasmBridge.balance_recipe(
+        inputs.lightRecipe,
+        targets,
+        BALANCE_BATCH_SIZE,
+        inputs.locks,
+        inputs.evaporation,
+      ) as LightRecipe;
+      const atSize = wasmBridge.balance_recipe(
+        makeLightRecipe(recipe, hasIngredient),
+        targets,
+        batchSize,
+        [[3, { Amount: 20 }]],
+        evaporation,
+      ) as LightRecipe;
+
+      const resized = scaleLightRecipe(at100, batchSize / BALANCE_BATCH_SIZE);
+      expect(resized.map(([name]) => name)).toEqual(atSize.map(([name]) => name));
+      resized.forEach(([, grams], i) => expect(grams).toBeCloseTo(atSize[i][1], 9));
+      expect(resized[3][1]).toBeCloseTo(20, 9);
+    });
+  });
+
+  describe("scaleLightRecipe", () => {
+    it("multiplies every quantity, unrounded", () => {
+      expect(
+        scaleLightRecipe(
+          [
+            ["Whole Milk", 75],
+            ["Sucrose", 1 / 3],
+          ],
+          3,
+        ),
+      ).toEqual([
+        ["Whole Milk", 225],
+        ["Sucrose", 1],
       ]);
     });
   });
 
   // ---- makeBalancedRecipeUpdates ----------------------------------------------------------------
+
+  describe("roundQuantity", () => {
+    it("rounds to the standard step just over 1% of the amount, up to 2 g", () => {
+      expect(roundQuantity(749.3)).toBe(750);
+      expect(roundQuantity(51.37)).toBe(51.5);
+      expect(roundQuantity(3.333)).toBe(3.35);
+    });
+  });
+
+  describe("makeResizedRecipeUpdates", () => {
+    let recipe: Recipe;
+
+    beforeEach(() => {
+      recipe = makeEmptyRecipeContext().recipes[0];
+      recipe.ingredientRows[0].name = "Whole Milk";
+      recipe.ingredientRows[0].quantity = 300;
+      recipe.ingredientRows[1].name = "Sucrose";
+      recipe.ingredientRows[1].quantity = 100;
+      recipe.mixTotal = 400;
+    });
+
+    it("scales every quantity by one factor so the recipe makes the batch size", () => {
+      const updates = makeResizedRecipeUpdates(recipe, 1000)!;
+      expect(updates.rows!.map((row) => row.quantity)).toEqual([750, 250]);
+    });
+
+    it("leaves rows without a quantity out of the updates", () => {
+      const updates = makeResizedRecipeUpdates(recipe, 1000)!;
+      expect(updates.rows!.map((row) => row.index)).toEqual([0, 1]);
+    });
+
+    it("scales locked rows too, keeping them locked", () => {
+      recipe.ingredientRows[1].locked = true;
+      const updates = makeResizedRecipeUpdates(recipe, 200)!;
+      expect(updates.rows![1]).toMatchObject({ quantity: 50, locked: true });
+    });
+
+    it("scales the evaporation by the same factor", () => {
+      recipe.evaporation = 20;
+      expect(makeResizedRecipeUpdates(recipe, 1000)!.evaporation).toBe(50);
+    });
+
+    it("leaves a recipe without evaporation without it", () => {
+      expect(makeResizedRecipeUpdates(recipe, 1000)).not.toHaveProperty("evaporation");
+    });
+
+    it("rounds each quantity once, after scaling", () => {
+      const updates = makeResizedRecipeUpdates(recipe, 333)!;
+      expect(updates.rows!.map((row) => row.quantity)).toEqual([250, 83]);
+    });
+
+    it("has nothing to scale in an empty recipe or to a non-positive batch size", () => {
+      expect(makeResizedRecipeUpdates(makeEmptyRecipeContext().recipes[0], 1000)).toBeUndefined();
+      expect(makeResizedRecipeUpdates(recipe, 0)).toBeUndefined();
+      expect(makeResizedRecipeUpdates(recipe, -5)).toBeUndefined();
+    });
+  });
 
   describe("makeBalancedRecipeUpdates", () => {
     let recipe: Recipe;

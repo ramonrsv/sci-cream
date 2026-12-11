@@ -9,7 +9,7 @@ import { RecipeID, getRecipeText, getLightRecipe } from "@/__tests__/assets";
 import {
   getIngredientNameInputAtIdx,
   getIngredientQtyInputAtIdx,
-  getRecipeEditorPanelRecipeSelector,
+  getRecipeEditorSlotButton,
   getPropertiesPanelQtyToggleSelectInput,
   getPropertiesPanelValueElement,
   getCompositionBreakdownPanelRecipeSelector,
@@ -174,7 +174,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.RefA);
 
-      const recipeGridRecipeSelect = getRecipeEditorPanelRecipeSelector(page);
+      const editorMainSlot = getRecipeEditorSlotButton(page, RecipeID.Main);
       const compGridRecipeSelect = getCompositionBreakdownPanelRecipeSelector(page);
 
       const elements = await getRecipeUpdateCheckElements(page, RecipeID.Main);
@@ -182,7 +182,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
       return timeExecution(async () => {
         await selectOption(page, compGridRecipeSelect, RecipeID.Main);
-        await selectOption(page, recipeGridRecipeSelect, RecipeID.Main);
+        await editorMainSlot.click();
         await expectRecipeElementsToHaveExpected(elements, expected);
       });
     });

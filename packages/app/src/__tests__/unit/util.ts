@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { expect } from "vitest";
-import { screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { act, screen, fireEvent, waitFor, within } from "@testing-library/react";
 
 import { makeEmptyRecipe, makeEmptyRecipeContext } from "@/lib/recipe/recipe";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
@@ -87,6 +87,22 @@ export const getFpdLabel = (fpdKey: FpdKey) => prop_key_as_med_str(fpdToPropKey(
 /** Returns the index of the requested propKey in the list of displayed labels */
 export const getPropIndex = (labels: string[], propKey: PropKey) =>
   labels.indexOf(prop_key_as_short_str(propKey));
+
+/** The label of the slot pressed in the `RecipeSlotToggle` within `scope`, e.g. "Ref A". */
+export function getCheckedRecipeSlotLabel(container: HTMLElement, scope = ""): string | undefined {
+  const checked = container.querySelector(`${scope} #recipe-slot-toggle [aria-checked="true"]`);
+  return checked?.textContent ?? undefined;
+}
+
+/** Press the slot labelled `label`, e.g. "Ref A", in the `RecipeSlotToggle` within `scope`. */
+export async function selectRecipeSlot(container: HTMLElement, label: string, scope = "") {
+  const slots = container.querySelectorAll<HTMLElement>(
+    `${scope} #recipe-slot-toggle [role="radio"]`,
+  );
+  const slot = [...slots].find((el) => el.textContent === label);
+  if (!slot) throw new Error(`no recipe slot labelled ${label}`);
+  await act(async () => fireEvent.click(slot));
+}
 
 /** Finds a `RecipeSelect` element and selects the requested RecipeID */
 export async function setRecipeSelect(container: HTMLElement, optionValue: RecipeID) {

@@ -3,11 +3,10 @@ import { test, expect, type Page } from "@playwright/test";
 import type { LightRecipe } from "@workspace/sci-cream";
 
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
-import { getSelectedOptionLabel } from "@/__tests__/e2e/select";
 import {
   fillRecipeAndWaitForUpdate,
   getIngredientNameInputAtIdx,
-  getRecipeEditorPanelRecipeSelector,
+  getRecipeEditorSelectedSlot,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
 } from "@/__tests__/e2e/util";
@@ -100,8 +99,7 @@ test.describe("Recipe Share Links", () => {
     await page.getByRole("button", { name: "Open in calculator" }).click();
 
     await expect(page).toHaveURL(/\/calculator$/);
-    const recipeSelect = getRecipeEditorPanelRecipeSelector(page);
-    await expect.poll(() => getSelectedOptionLabel(recipeSelect)).toBe("Recipe");
+    await expect.poll(() => getRecipeEditorSelectedSlot(page)).toBe("Recipe");
 
     await expect(getIngredientNameInputAtIdx(page, 0)).toHaveValue(String(rows[0][0]), {
       timeout: EXPECT_TIMEOUT_MS,

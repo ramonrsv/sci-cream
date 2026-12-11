@@ -54,7 +54,7 @@ import { STATE_VAL, STATE_SET } from "@/lib/util";
  *
  * All grid items can be resized horizontally and vertically.
  *
- * `RecipeEditor`'s `RecipeSelect` opens on the slot retained for it, default 0 ('Recipe'). Loading
+ * `RecipeEditor`'s slot toggle opens on the slot retained for it, default 0 ('Recipe'). Loading
  * a recipe into a slot from another route sets it first, see `useOpenCalculator`.
  */
 export function CalculatorView() {
@@ -76,6 +76,9 @@ export function CalculatorView() {
 
   // Balancing targets: persisted, edited by the Balancing panel, read by the properties chart.
   const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.balancingTargets, {});
+
+  // Batch size: persisted, set in the recipe editor, kept by the Balancing panel's Balance.
+  const batchSizeState = usePersistedState<number | undefined>(STORAGE_KEYS.batchSize, undefined);
 
   // The profile the main recipe is graded against: persisted, its "auto"s read from the recipe.
   const profileSettingState = usePersistedState<ProfileSetting>(
@@ -102,6 +105,7 @@ export function CalculatorView() {
   const recipeEditorPanelProps = {
     recipeCtxState,
     onUserQuantityEdit: () => autoBalanceState[STATE_SET](false),
+    batchSizeState,
   };
 
   const balancingPanelProps = {
@@ -110,6 +114,7 @@ export function CalculatorView() {
     onApplyBalancedMain,
     autoBalanceState,
     targetsState,
+    batchSize: batchSizeState[STATE_VAL],
   };
 
   const propertiesChartPanelProps = { recipes, ranges, targets: targetsState[STATE_VAL] };

@@ -49,7 +49,10 @@ describe("RecipeEditorPanel", () => {
     await vi.waitFor(() => {}, { timeout: 100 });
   });
 
-  const makePanelProps = () => ({ recipeCtxState: [recipeContext, vi.fn()] as RecipeContextState });
+  const makePanelProps = () => ({
+    recipeCtxState: [recipeContext, vi.fn()] as RecipeContextState,
+    batchSizeState: [undefined, vi.fn()] as [number | undefined, () => void],
+  });
 
   describe("Panel Chrome", () => {
     it("should render with the correct id", () => {

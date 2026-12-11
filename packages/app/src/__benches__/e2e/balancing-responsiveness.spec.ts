@@ -8,7 +8,7 @@ import {
   getBalancingRowIssue,
   getBalancingBalanceButton,
   getBalancingAutoBalanceToggle,
-  getBalancingTotalInput,
+  getRecipeEditorBatchSizeInput,
   getRecipeEditorQtyInputsSignature,
   type BalancingTargetSet,
 } from "@/__tests__/e2e/util";
@@ -28,14 +28,14 @@ const KEY = PropKey.TotalSolids;
 /** Unreachable total-solids target — surfaces a validation issue on {@link KEY}. */
 const ERROR_TARGET = "999";
 
-/** Two pinned batch totals (grams) alternated to force an observable recipe change per balance. */
+/** Two batch sizes (grams) alternated to force an observable recipe change per balance. */
 const TOTAL_A = "1000";
 const TOTAL_B = "1200";
 
-/** Distinct pinned totals fired back-to-back to probe rapid auto-balance settle/coalescing. */
+/** Distinct batch sizes fired back-to-back to probe rapid auto-balance settle/coalescing. */
 const RAPID_TOTALS = Array.from({ length: 50 }, (_, i) => String(1000 + i * 10));
 
-/** The burst's final total, whose settled recipe each run awaits; plus a distinct reset total. */
+/** The burst's final batch size, whose settled recipe each run awaits; plus a distinct reset. */
 const RAPID_FINAL_TOTAL = RAPID_TOTALS[RAPID_TOTALS.length - 1];
 const RAPID_RESET_TOTAL = "1000";
 
@@ -93,15 +93,15 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
     test(`should measure balance operation latency (${label})`, async ({ page, browserName }) => {
       await setupBalancingPanel(page, browserName, set, KEY);
 
-      const totalInput = getBalancingTotalInput(page);
+      const totalInput = getRecipeEditorBatchSizeInput(page);
       const balanceButton = getBalancingBalanceButton(page);
 
-      // Alternate the pinned total so each balance sizes the recipe differently from the previous
+      // Alternate the batch size so each balance sizes the recipe differently from the previous
       // result, guaranteeing an observable recipe change while the full target set is solved.
       let i = 0;
 
       await doBenchmarkTimeMeasurements(`Balance operation (${label})`, async () => {
-        await totalInput.fill(i++ % 2 === 0 ? TOTAL_A : TOTAL_B); // Untimed: sets the total only.
+        await totalInput.fill(i++ % 2 === 0 ? TOTAL_A : TOTAL_B); // Untimed: sets only batch size
         const before = await getRecipeEditorQtyInputsSignature(page);
 
         // Timed round-trip includes the post-solve re-validation, not just the solve: applying the
@@ -127,7 +127,7 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
       await autoToggle.click();
       await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
 
-      const totalInput = getBalancingTotalInput(page);
+      const totalInput = getRecipeEditorBatchSizeInput(page);
       let i = 0;
 
       await doBenchmarkTimeMeasurements(`Auto-balance re-balance (${label})`, async () => {
@@ -136,7 +136,7 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
         // As with the manual balance, this round-trip includes the post-solve re-validation that
         // reruns in the same render committing the polled qty inputs, not just the solve.
         return timeExecution(async () => {
-          // With auto-balance on, changing the pinned total itself triggers the re-balance (timed).
+          // With auto-balance on, changing the batch size itself triggers the re-balance (timed).
           await totalInput.fill(i++ % 2 === 0 ? TOTAL_A : TOTAL_B);
 
           await expect
@@ -156,7 +156,7 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
       await autoToggle.click();
       await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
 
-      const totalInput = getBalancingTotalInput(page);
+      const totalInput = getRecipeEditorBatchSizeInput(page);
 
       // Capture settled signatures once so runs can await each by positive equality; a bare
       // `.not.toBe` could match a transient mid-solve render. Guard that the two states differ.
@@ -176,7 +176,7 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
       expect(resetSig).not.toBe(finalSig);
 
       await doBenchmarkTimeMeasurements(`Auto-balance rapid updates (${label})`, async () => {
-        // Untimed: settle at the reset total so the timed run starts from a known state.
+        // Untimed: settle at the reset size so the timed run starts from a known state.
         await totalInput.fill(RAPID_RESET_TOTAL);
         await expect
           .poll(() => getRecipeEditorQtyInputsSignature(page), { timeout: SETTLE_TIMEOUT })

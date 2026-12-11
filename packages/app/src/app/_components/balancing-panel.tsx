@@ -16,7 +16,8 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
  *
  * `wasmBridge` and `onApplyBalancedMain` are forwarded to enable the toolbar's Balance button;
  * both are optional so the panel can render in tests without wiring the recipe-update path.
- * `targetsState` (optional) threads the page-owned targets map so other panels can read it.
+ * `targetsState` (optional) threads the page-owned targets map so other panels can read it, and
+ * `batchSize` the size set in the recipe editor, which Balance keeps.
  */
 export function BalancingPanel({
   recipes,
@@ -24,12 +25,14 @@ export function BalancingPanel({
   onApplyBalancedMain,
   autoBalanceState,
   targetsState,
+  batchSize,
 }: {
   recipes: Recipe[];
   wasmBridge?: WasmBridge;
   onApplyBalancedMain?: (balanced: LightRecipe) => void;
   autoBalanceState?: [boolean, Dispatch<SetStateAction<boolean>>];
   targetsState?: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
+  batchSize?: number;
 }) {
   return (
     <div id="balancing-panel" className="grid-component relative h-full w-full">
@@ -41,6 +44,7 @@ export function BalancingPanel({
         onApplyBalancedMain={onApplyBalancedMain}
         autoBalanceState={autoBalanceState}
         targetsState={targetsState}
+        batchSize={batchSize}
         persistKey={STORAGE_KEYS.balancingPanelView}
       />
     </div>

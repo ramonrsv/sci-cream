@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 
@@ -9,7 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { BalancingRow, BalancingView, type TargetsMap } from "@/app/_elements/balancing/balancing";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
-import { makeEmptyRecipe } from "@/lib/recipe/recipe";
+import { BALANCE_BATCH_SIZE, makeEmptyRecipe } from "@/lib/recipe/recipe";
 import { Color } from "@/lib/styles/colors";
 
 import {
@@ -621,7 +621,7 @@ describe("BalancingView Balance", () => {
     expect(targets).toContainEqual([String(TOTAL_SOLIDS), 41]);
   });
 
-  it("forwards a locked row to balance_recipe as [lightIndex, { Amount }]", () => {
+  it("forwards a locked row to balance_recipe as [lightIndex, { Fraction }] of the batch", () => {
     localStorage.setItem(
       STORAGE_KEYS.balancingTargets,
       JSON.stringify({ [MSNF]: 10, [TOTAL_SOLIDS]: 41 }),
@@ -630,7 +630,8 @@ describe("BalancingView Balance", () => {
     // Lock the second ingredient (Whipping Cream, 215 g); every mock row is eligible, so its
     // light-recipe index matches its row index.
     main.ingredientRows[1].locked = true;
-    const lockedAmount = main.ingredientRows[1].quantity;
+    const lockedAmount = main.ingredientRows[1].quantity!;
+    const rowsTotal = main.ingredientRows.reduce((sum, row) => sum + (row.quantity ?? 0), 0);
 
     const balanceSpy = vi.fn<
       (
@@ -650,7 +651,8 @@ describe("BalancingView Balance", () => {
     fireEvent.click(screen.getByTestId("balancing-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
-    expect(balanceSpy.mock.calls[0][3]).toEqual([[1, { Amount: lockedAmount }]]);
+    // Without a batch size, the batch is the rows' current total.
+    expect(balanceSpy.mock.calls[0][3]).toEqual([[1, { Fraction: lockedAmount / rowsTotal }]]);
   });
 
   it("surfaces a balance error and does not invoke onApplyBalancedMain when the bridge throws", () => {
@@ -835,7 +837,7 @@ describe("BalancingView validation", () => {
   });
 });
 
-describe("BalancingView Total amount", () => {
+describe("BalancingView Batch size", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -845,48 +847,65 @@ describe("BalancingView Total amount", () => {
     cleanup();
   });
 
-  it("does not render the total input without balancing support", () => {
+  /** The light recipe the spy bridge returns, as if balanced at 100 g */
+  const BALANCED_AT_100: LightRecipe = [
+    ["Whole Milk", 60],
+    ["Sucrose", 40],
+  ];
+
+  /** Render with one target and a bridge spying on `balance_recipe`, then press Balance. */
+  function balanceWithBatchSize(batchSize: number | undefined) {
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
+    const balanceSpy = vi.fn<
+      (recipe: LightRecipe, targets: BalanceTargets, total: number | undefined) => LightRecipe
+    >(() => BALANCED_AT_100);
+    const spyBridge = {
+      has_ingredient: () => true,
+      balance_recipe: balanceSpy,
+      validate_recipe_targets: () => ({ issues: [] }),
+    } as unknown as WasmBridge;
+    const onApply = vi.fn<(balanced: LightRecipe) => void>();
     const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} />);
+
+    render(
+      <BalancingView
+        main={main}
+        wasmBridge={spyBridge}
+        onApplyBalancedMain={onApply}
+        batchSize={batchSize}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("balancing-balance-button"));
+    return { balanceSpy, onApply, main };
+  }
+
+  /** `BALANCED_AT_100` resized to a `size` grams batch */
+  const resizedTo = (size: number) =>
+    BALANCED_AT_100.map(([name, grams]) => [name, grams * (size / BALANCE_BATCH_SIZE)]);
+
+  it("has no total input of its own, as the batch size is set in the recipe editor", () => {
+    const main = makeMockRecipe(RecipeID.Main);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.queryByTestId("balancing-total-input")).not.toBeInTheDocument();
   });
 
-  it("is empty when no total is set", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-
-    expect(screen.getByTestId("balancing-total-input")).toHaveValue(null);
+  it("balances the recipe scaled to 100 g", () => {
+    const { balanceSpy } = balanceWithBatchSize(1500);
+    expect(balanceSpy).toHaveBeenCalledTimes(1);
+    const [rows, , total] = balanceSpy.mock.calls[0];
+    expect(total).toBe(BALANCE_BATCH_SIZE);
+    expect(rows.reduce((sum, [, grams]) => sum + grams, 0)).toBeCloseTo(BALANCE_BATCH_SIZE, 9);
   });
 
-  it("shows the persisted total", () => {
-    localStorage.setItem(STORAGE_KEYS.balancingTotal, JSON.stringify(1000));
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-
-    expect(screen.getByTestId("balancing-total-input")).toHaveValue(1000);
+  it("resizes the result to the batch size when one is set", () => {
+    const { onApply } = balanceWithBatchSize(1500);
+    expect(onApply).toHaveBeenCalledWith(resizedTo(1500));
   });
 
-  it("persists a new total on change", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-
-    const input = screen.getByTestId("balancing-total-input");
-    fireEvent.change(input, { target: { value: "1500" } });
-
-    expect(input).toHaveValue(1500);
-    expect(localStorage.getItem(STORAGE_KEYS.balancingTotal)).toBe(JSON.stringify(1500));
-  });
-
-  it("clears the total when the input is emptied", () => {
-    localStorage.setItem(STORAGE_KEYS.balancingTotal, JSON.stringify(1000));
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-
-    const input = screen.getByTestId("balancing-total-input");
-    fireEvent.change(input, { target: { value: "" } });
-
-    expect(input).toHaveValue(null);
-    expect(localStorage.getItem(STORAGE_KEYS.balancingTotal)).not.toBe(JSON.stringify(1000));
+  it("resizes the result to the recipe's current total without a batch size", () => {
+    const { onApply, main } = balanceWithBatchSize(undefined);
+    const rowsTotal = main.ingredientRows.reduce((sum, row) => sum + (row.quantity ?? 0), 0);
+    expect(onApply).toHaveBeenCalledWith(resizedTo(rowsTotal));
   });
 });
 
@@ -951,22 +970,21 @@ describe("BalancingView Auto-balance", () => {
     expect(onApply).not.toHaveBeenCalled();
   });
 
-  it("re-balances when the total changes while auto is on", () => {
+  it("re-balances when the batch size changes while auto is on", () => {
     localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
-    render(
-      <BalancingView
-        main={main}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={onApply}
-        autoBalanceState={[true, vi.fn()]}
-      />,
-    );
+    const props = {
+      main,
+      wasmBridge: WASM_BRIDGE,
+      onApplyBalancedMain: onApply,
+      autoBalanceState: [true, vi.fn()] as [boolean, Dispatch<SetStateAction<boolean>>],
+    };
+    const { rerender } = render(<BalancingView {...props} batchSize={1000} />);
 
     onApply.mockClear(); // ignore the initial (mount) balance
 
-    fireEvent.change(screen.getByTestId("balancing-total-input"), { target: { value: "1200" } });
+    rerender(<BalancingView {...props} batchSize={1200} />);
     expect(onApply).toHaveBeenCalledTimes(1);
   });
 

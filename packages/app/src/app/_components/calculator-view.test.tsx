@@ -9,7 +9,7 @@ import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
-import { getSelectedOptionLabel, selectOption } from "@/__tests__/unit/select";
+import { getCheckedRecipeSlotLabel, selectRecipeSlot } from "@/__tests__/unit/util";
 
 import { PropKey } from "@workspace/sci-cream";
 
@@ -118,9 +118,8 @@ describe("CalculatorView", () => {
   // ---------------------------------------------------------------------------
 
   describe("recipe slot", () => {
-    const EDITOR_SELECT = "#recipe-editor-panel #recipe-selection";
-    const recipeLabel = (container: HTMLElement) =>
-      getSelectedOptionLabel(container, EDITOR_SELECT);
+    const EDITOR = "#recipe-editor-panel";
+    const recipeLabel = (container: HTMLElement) => getCheckedRecipeSlotLabel(container, EDITOR);
 
     it("defaults to slot 0 when none has been set for the editor", () => {
       const { container } = render(<CalculatorView />);
@@ -148,7 +147,7 @@ describe("CalculatorView", () => {
 
     it("keeps the slot the user selected when the page is left and returned to", async () => {
       const { container, leaveAndReturn } = renderWithRetainedState(<CalculatorView />);
-      await selectOption(container, EDITOR_SELECT, "Ref A");
+      await selectRecipeSlot(container, "Ref A", EDITOR);
 
       leaveAndReturn();
 
@@ -157,7 +156,7 @@ describe("CalculatorView", () => {
 
     it("opens on the main recipe again after a reload", async () => {
       const first = renderWithRetainedState(<CalculatorView />);
-      await selectOption(first.container, EDITOR_SELECT, "Ref A");
+      await selectRecipeSlot(first.container, "Ref A", EDITOR);
       first.unmount();
 
       const second = renderWithRetainedState(<CalculatorView />);
@@ -167,7 +166,7 @@ describe("CalculatorView", () => {
 
     it("is held in memory only, never in localStorage", async () => {
       const { container } = renderWithRetainedState(<CalculatorView />);
-      await selectOption(container, EDITOR_SELECT, "Ref A");
+      await selectRecipeSlot(container, "Ref A", EDITOR);
 
       expect(Object.keys(localStorage).some((key) => key.endsWith(":recipeIdx"))).toBe(false);
     });

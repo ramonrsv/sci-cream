@@ -84,17 +84,28 @@ export async function navigateViaSidebar(page: Page, path: string) {
   if (size) await page.mouse.move(size.width / 2, size.height / 2);
 }
 
-/** Scope of `RecipeEditorPanel`'s `RecipeSelect`; both its control and its box are read from it. */
-const RECIPE_EDITOR_RECIPE_SELECT = "#recipe-editor-panel #recipe-selection";
-
-/** Get `RecipeEditorPanel`'s recipe selector element, in `RecipeSelect` */
-export function getRecipeEditorPanelRecipeSelector(page: Page) {
-  return getSelectControl(page, RECIPE_EDITOR_RECIPE_SELECT);
+/** Get `RecipeEditorPanel`'s `RecipeSlotToggle`, the Recipe / Ref A / Ref B radio group */
+export function getRecipeEditorSlotToggle(page: Page) {
+  return page.locator("#recipe-editor-panel #recipe-slot-toggle");
 }
 
-/** Get `RecipeEditorPanel`'s whole `RecipeSelect` — box, mark, and control — for screenshots. */
-export function getRecipeEditorPanelRecipeSelectBox(page: Page) {
-  return getSelectBox(page, RECIPE_EDITOR_RECIPE_SELECT);
+/** Get the `RecipeEditorPanel` slot button labelled `label`: "Recipe", "Ref A" or "Ref B" */
+export function getRecipeEditorSlotButton(page: Page, label: string) {
+  return getRecipeEditorSlotToggle(page).getByRole("radio", { name: label, exact: true });
+}
+
+/** The label of the slot `RecipeEditorPanel` shows: "Recipe", "Ref A" or "Ref B" */
+export async function getRecipeEditorSelectedSlot(page: Page) {
+  return (
+    await getRecipeEditorSlotToggle(page).locator('[aria-checked="true"]').textContent()
+  )?.trim();
+}
+
+/** Show the slot labelled `label` in `RecipeEditorPanel`, and wait until it is checked */
+export async function selectRecipeEditorSlot(page: Page, label: string) {
+  const button = getRecipeEditorSlotButton(page, label);
+  await button.click();
+  await expect(button).toHaveAttribute("aria-checked", "true");
 }
 
 /** Get ingredient name search input element at the given index */
@@ -327,11 +338,10 @@ export async function getRecipeUpdateCheckElements(
 
 /** Helper function to set up components for recipe update checks */
 export async function configureComponentsForRecipeUpdateCheck(page: Page, recipeId: RecipeID) {
-  const editorRecipeSelect = getRecipeEditorPanelRecipeSelector(page);
   const compRecipeSelect = getCompositionBreakdownPanelRecipeSelector(page);
   const compKeyFilterSelect = getCompositionBreakdownPanelKeyFilterSelectInput(page);
 
-  await selectOption(page, editorRecipeSelect, recipeIdToOption(recipeId));
+  await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
   await selectOption(page, compKeyFilterSelect, KeyFilter.All);
 
   // `CompBreakdownPanel`'s recipe-select is not rendered if it was previously set to Main and only
@@ -479,8 +489,7 @@ export async function expectRecipePasteCompleted(
  * slots, so it may not leave components in the same state that they were before the function call.
  */
 export async function pasteRecipeIntoEditor(page: Page, browserName: string, recipeId: RecipeID) {
-  const editorRecipeSelect = getRecipeEditorPanelRecipeSelector(page);
-  await selectOption(page, editorRecipeSelect, recipeIdToOption(recipeId));
+  await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
 
   await pasteToClipboard(page, browserName, getRecipeText(recipeId));
   const pasteButton = getPasteButton(page);
@@ -521,8 +530,7 @@ export async function pasteRecipeAndWaitForUpdate(
  * so it may not leave components in the same state that they were before the function call.
  */
 export async function fillRecipeIntoEditor(page: Page, recipeId: RecipeID) {
-  const editorRecipeSelect = getRecipeEditorPanelRecipeSelector(page);
-  await selectOption(page, editorRecipeSelect, recipeIdToOption(recipeId));
+  await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
 
   await waitForRecipeEditorHydrationReady(page);
 
@@ -585,10 +593,9 @@ export async function fillRecipeAndWaitForUpdate(page: Page, recipeId: RecipeID,
 export async function clearRecipeAndWaitForUpdate(page: Page, recipeId: RecipeID) {
   const ingIdx = PASTE_CHECK_DEFAULT_ING_IDX;
 
-  const editorRecipeSelect = getRecipeEditorPanelRecipeSelector(page);
   const clearButton = getClearButton(page);
 
-  await selectOption(page, editorRecipeSelect, recipeIdToOption(recipeId));
+  await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
   await clearButton.click();
 
   const elements = await getRecipeUpdateCheckElements(page, recipeId, ingIdx);
@@ -807,9 +814,14 @@ export function getBalancingFillAllMainButton(page: Page) {
   return page.locator('[data-testid="balancing-fill-all-main"]');
 }
 
-/** Get the Balancing toolbar's pinned batch-total (grams) number input element. */
-export function getBalancingTotalInput(page: Page) {
-  return page.locator('[data-testid="balancing-total-input"]');
+/** Get the recipe editor's batch size (grams) input, which Scale and Balance size the recipe to */
+export function getRecipeEditorBatchSizeInput(page: Page) {
+  return page.locator('[data-testid="recipe-batch-size"]');
+}
+
+/** Get the recipe editor's Scale button, which resizes the shown recipe to the batch size */
+export function getRecipeEditorScaleButton(page: Page) {
+  return page.locator('[data-testid="recipe-scale-button"]');
 }
 
 /** Get a Balancing row's numeric target input element for the given `PropKey`. */

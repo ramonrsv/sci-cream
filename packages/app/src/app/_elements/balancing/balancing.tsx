@@ -27,9 +27,10 @@ import {
   Recipe,
   RecipeSummary,
   isRecipeEmpty,
-  makeBalanceLocks,
+  makeBalanceInputs,
+  scaleLightRecipe,
+  BALANCE_BATCH_SIZE,
   makeLightRecipe,
-  recipeHasIngredients,
 } from "@/lib/recipe/recipe";
 import {
   KeyFilter,
@@ -725,10 +726,10 @@ function TargetLegend() {
  * every change; on mount, initial values are hydrated from storage when present (else default).
  *
  * The header's actions are an issues chip, fill-all-targets buttons for the current recipe and
- * each non-empty reference, a clear button, a total-amount input (optional target total the
- * balancer sizes to), an Auto toggle (continuous balancing via `autoBalanceState`), and a Balance
- * button (runs the WASM balancer, then calls `onApplyBalancedMain`). Balancing needs a
- * `wasmBridge`, so bare renders stay read-only.
+ * each non-empty reference, a clear button, an Auto toggle (continuous balancing via
+ * `autoBalanceState`), and a Balance button (runs the WASM balancer, then calls
+ * `onApplyBalancedMain`). Balancing needs a `wasmBridge`, so bare renders stay read-only. Balance
+ * sizes the recipe to `batchSize`, set in the recipe editor, else keeps its current total.
  *
  * When a `wasmBridge` is present, targets are validated live via `validate_recipe_targets`: a
  * {@link IssuesChip} summarizes any errors and warnings (its popover lists the messages), the
@@ -744,6 +745,7 @@ export function BalancingView({
   onApplyBalancedMain,
   autoBalanceState,
   targetsState,
+  batchSize,
   persistKey,
 }: {
   main: Recipe;
@@ -756,6 +758,8 @@ export function BalancingView({
   autoBalanceState?: [boolean, Dispatch<SetStateAction<boolean>>];
   /** Targets map `[targets, setTargets]`, caller-owned; absent uses local persisted state. */
   targetsState?: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
+  /** Grams the balanced recipe should total, from the recipe editor; absent keeps its total. */
+  batchSize?: number;
   persistKey?: string;
 }) {
   const [deltaToggle, setDeltaToggle, supportedDeltaToggles] = useDeltaToggleState(persistKey, {
@@ -773,10 +777,6 @@ export function BalancingView({
     supportedKeyFilters: [KeyFilter.Auto, KeyFilter.Custom],
   });
 
-  const [pinnedTotal, setPinnedTotal] = usePersistedState<number | undefined>(
-    STORAGE_KEYS.balancingTotal,
-    undefined,
-  );
   const [autoBalance, setAutoBalance] = autoBalanceState ?? [false, undefined];
 
   // Targets can be caller-owned via `targetState`, else they are persisted locally as a fallback.
@@ -878,10 +878,11 @@ export function BalancingView({
   const enabledProps = getEnabledProps();
   const balanceTargets = targetsToBalanceArgs(targets, priorities, new Set(enabledProps));
 
-  // Rows pinned in the editor: held fixed while the rest balance around them. Derived from `main`.
-  const balanceLocks: BalanceLocks = wasmBridge
-    ? makeBalanceLocks(main, (n) => wasmBridge.has_ingredient(n))
-    : [];
+  // The recipe at the size Balance runs at, its locked rows held as fractions of the batch size.
+  const balanceInputs = wasmBridge
+    ? makeBalanceInputs(main, (n) => wasmBridge.has_ingredient(n), batchSize)
+    : undefined;
+  const balanceLocks: BalanceLocks = balanceInputs?.locks ?? [];
 
   // Stable string signatures of the small target/lock arrays, for use as memo/effect deps. The
   // target key captures priority changes too, since each target carries its priority inline.
@@ -898,26 +899,25 @@ export function BalancingView({
 
   // Validate targets live so issues surface before the user clicks Balance.
   const report = useMemo<BalancingReport | undefined>(() => {
-    if (!wasmBridge || !recipeHasIngredients(main) || balanceTargets.length === 0) {
+    if (!wasmBridge || !balanceInputs || balanceTargets.length === 0) {
       return undefined;
     }
 
     try {
-      const lightRecipe = makeLightRecipe(main, (n) => wasmBridge.has_ingredient(n));
       return wasmBridge.validate_recipe_targets(
-        lightRecipe,
+        balanceInputs.lightRecipe,
         balanceTargets,
         TARGET_FEASIBILITY_REL_TOL,
-        balanceLocks,
-        main.evaporation,
+        balanceInputs.locks,
+        balanceInputs.evaporation,
       ) as BalancingReport;
     } catch (err) {
       console.error("validate failed:", err);
       return undefined;
     }
-    // The keys stand in for `balanceTargets` and `balanceLocks`, which are rebuilt each render.
+    // The keys stand in for `balanceTargets` and `balanceInputs`, which are rebuilt each render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wasmBridge, main, balanceTargetsKey, balanceLocksKey]);
+  }, [wasmBridge, main, balanceTargetsKey, balanceLocksKey, batchSize]);
 
   const issues = report?.issues ?? [];
   const errorCount = issues.filter((issue) => issue.severity === Severity.Error).length;
@@ -955,27 +955,28 @@ export function BalancingView({
   /**
    * Balance the main recipe to the current targets, passing the result to `onApplyBalancedMain`.
    * NNLS failures (infeasible targets) surface as an inline error on the Balance button.
+   *
+   * The balancer runs at {@link BALANCE_BATCH_SIZE} grams, as the targets are checked; its result
+   * is resized to the batch size, else the recipe's current total, and rounded once on applying.
    */
   const onBalance = () => {
     // The 'Balance' button should not be enabled if any of these conditions aren't met
     verify(wasmBridge !== undefined, "wasmBridge undefined");
     verify(onApplyBalancedMain !== undefined, "onApplyBalancedMain undefined");
-    verify(recipeHasIngredients(main), "main recipe has no ingredients");
+    verify(balanceInputs !== undefined, "main recipe has no ingredients");
     verify(balanceTargets.length > 0, "no CompKey targets");
 
     try {
-      const lightRecipe = makeLightRecipe(main, (n) => wasmBridge.has_ingredient(n));
-
       const balanced = wasmBridge.balance_recipe(
-        lightRecipe,
+        balanceInputs.lightRecipe,
         balanceTargets,
-        pinnedTotal,
-        balanceLocks,
-        main.evaporation,
+        BALANCE_BATCH_SIZE,
+        balanceInputs.locks,
+        balanceInputs.evaporation,
       ) as LightRecipe;
 
       setBalanceFailure(undefined);
-      onApplyBalancedMain(balanced);
+      onApplyBalancedMain(scaleLightRecipe(balanced, balanceInputs.batchSize / BALANCE_BATCH_SIZE));
     } catch (err) {
       console.error("balance failed:", err);
       setBalanceFailure({ message: String(err), main, targetsKey: balanceTargetsKey });
@@ -995,12 +996,12 @@ export function BalancingView({
     });
   };
 
-  /** Clear every target value; priorities and the pinned total are left untouched. */
+  /** Clear every target value; priorities and the batch size are left untouched. */
   const onClearAllTargets = () => setTargets({});
 
   const balancingSupported = wasmBridge !== undefined && onApplyBalancedMain !== undefined;
   const balanceDisabled =
-    !balancingSupported || !recipeHasIngredients(main) || balanceTargets.length === 0 || hasErrors;
+    !balancingSupported || !balanceInputs || balanceTargets.length === 0 || hasErrors;
 
   // An Effect Event, so the effect below runs this render's `onBalance` without depending on it.
   const autoBalanceNow = useEffectEvent(() => onBalance());
@@ -1019,7 +1020,7 @@ export function BalancingView({
     balanceTargetsKey,
     balanceLocksKey,
     balanceIngredientsKey,
-    pinnedTotal,
+    batchSize,
     main.evaporation,
   ]);
 
@@ -1126,23 +1127,6 @@ export function BalancingView({
       </div>
       {balancingSupported && (
         <>
-          {/* Total cluster */}
-          <div className="flex items-center gap-0.5" title="Target batch amount in grams">
-            <span className="text-secondary ml-1 text-xs font-medium tracking-wide whitespace-nowrap uppercase">
-              Total (g)
-            </span>
-            <input
-              type="number"
-              min={0}
-              step={25}
-              className="boxed-input comp-val my-1 ml-0.5 w-14 px-0.5 py-0 text-sm"
-              value={pinnedTotal ?? ""}
-              placeholder={"—"}
-              onChange={(e) => setPinnedTotal(parseInputTarget(e))}
-              aria-label="Total batch amount in grams"
-              data-testid="balancing-total-input"
-            />
-          </div>
           {/* Auto-balance toggle + Balance cluster */}
           <div className="flex items-center gap-1">
             {/* Auto-balance (continuous) toggle */}

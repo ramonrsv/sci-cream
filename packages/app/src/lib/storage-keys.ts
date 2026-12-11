@@ -21,11 +21,11 @@ export const STORAGE_KEYS = {
   calculatorLayouts: "calculator-layouts",
   calculatorProfile: "calculator-profile",
   groupBy: "group-by",
+  batchSize: "batch-size", // Set in the recipe editor, kept by Balance
 
-  // ---- Balancing: targets, priorities, total, show toggles; keys via useKeyFilterState ----------
+  // ---- Balancing: targets, priorities, show toggles; keys via useKeyFilterState -----------------
   balancingTargets: `balancing-targets${SCKV}`,
   balancingPriorities: `balancing-priorities${SCKV}`,
-  balancingTotal: "balancing-total",
 
   // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx | :slot -----------
   propertiesPanelView: `properties-panel-view${SCKV}`,
