@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964257398,
+  "lastUpdate": 1796964275917,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -805027,6 +805027,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1121.18,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.81,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46e966a648e89e1d1dfd45c3b84a86ac7b0382d6",
+          "message": "Grade the calculator against a resolved profile\n\nThe calculator holds a profile setting, persisted in local storage:\na style, with a tier, and a base and flavors each either chosen or\n\"auto\", read from the main recipe. Its default is ice cream with\nthe base and flavors read, so detection grades the main recipe from\nnow on: cocoa past the chocolate line moves MSNF, solids, and POD\nonto chocolate's ranges. A stored setting naming a value the enums\nno longer have falls back to the default.\n\nprofile.ts resolves the setting against the main recipe's\ncomposition and composes its ranges, once per profile. They reach\nthe watchers and the properties chart as a required `ranges` prop,\neach watcher card taking its key's range, in place of the fixed\nprofile's getAcceptablePropertyRange.\n\nThe unit tests give the watchers and chart the fixed profile's\nranges, ice cream with the normal base and no flavors, so their\nexpectations hold.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:58:14-05:00",
+          "tree_id": "58cafbdf0d2890a28bce146d8f8875c00513b909",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46e966a648e89e1d1dfd45c3b84a86ac7b0382d6"
+        },
+        "date": 1796964192695,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 850.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1017.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 796.86,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 964.07,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 803.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 971.18,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 775.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 943.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 777.5,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 944.71,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1121.62,
             "unit": "KB"
           },
           {
