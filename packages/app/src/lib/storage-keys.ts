@@ -26,9 +26,6 @@ export const STORAGE_KEYS = {
   watcherTargets: `watcher-targets${SCKV}`,
   watcherPriorities: `watcher-priorities${SCKV}`,
   watcherTotal: "watcher-total",
-  watcherShowRange: "watcher-show-range",
-  watcherShowTarget: "watcher-show-target",
-  watcherShowRefs: "watcher-show-refs",
 
   // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx | :slot -----------
   propertiesPanelView: `properties-panel-view${SCKV}`,

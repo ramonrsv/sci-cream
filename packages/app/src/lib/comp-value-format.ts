@@ -113,7 +113,7 @@ export function formatCompositionValue(
  * Rounds a number to the nearest value that matches the composition value format.
  *
  * Snaps a number (e.g. one carrying floating-point noise) to its displayed precision, for example
- * so a {@link WatcherCard} target matches the value shown and balancing can hit it exactly.
+ * so a {@link BalancingRow} target matches the value shown and balancing can hit it exactly.
  *
  * @param num - The number to round - `undefined` is returned unchanged.
  */

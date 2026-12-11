@@ -35,20 +35,8 @@ import {
 } from "@/lib/sci-cream/overview";
 import { profileSummary, resolveProfile } from "@/lib/sci-cream/profile";
 import { leafKey } from "@/lib/storage-keys";
-import { Color, getCssColor, statusInk } from "@/lib/styles/colors";
+import { Color, getCssColor, statusInkCss, statusTintCss } from "@/lib/styles/colors";
 import { STATE_VAL } from "@/lib/util";
-
-/** The ink a status word wears: its status color's, or none, for the secondary text, ungraded */
-function statusTextColor(color: Color): string | undefined {
-  return color === Color.GraphGray ? undefined : getCssColor(statusInk(color));
-}
-
-/** The soft fill behind a status word: its status color, faint, or none, ungraded */
-function statusTint(color: Color): string | undefined {
-  return color === Color.GraphGray
-    ? undefined
-    : `color-mix(in oklab, ${getCssColor(color)} 16%, transparent)`;
-}
 
 /** One property: its name & status, then its value beside a meter of its range, where it has one */
 function OverviewRow({
@@ -76,8 +64,8 @@ function OverviewRow({
         <span
           className={`shrink-0 rounded-full px-2 text-right text-xs font-medium ${ungraded ? "text-secondary" : ""}`}
           style={{
-            color: statusTextColor(status.color),
-            backgroundColor: statusTint(status.color),
+            color: statusInkCss(status.color),
+            backgroundColor: statusTintCss(status.color),
           }}
           data-testid={`overview-status-${propKey}`}
         >
@@ -123,7 +111,7 @@ function StatusCounts({ statuses }: { statuses: readonly RangeStatus[] }) {
             <span
               key={color}
               className="comp-val min-w-5 rounded-full px-1.5 text-center font-medium"
-              style={{ color: statusTextColor(color), backgroundColor: statusTint(color) }}
+              style={{ color: statusInkCss(color), backgroundColor: statusTintCss(color) }}
               data-status={color}
               title={label}
               aria-label={label}

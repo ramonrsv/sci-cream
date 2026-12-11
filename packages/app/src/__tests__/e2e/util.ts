@@ -802,10 +802,15 @@ export function getWatcherCardIssue(page: Page, propKey: PropKey) {
   return page.locator(`[data-testid="watcher-card-${propKey}-issue"]`);
 }
 
-/** Scope of `WatchersPanel`'s `KeyFilterSelect`; its control and box are read from it. */
-const WATCHERS_KEY_FILTER_SELECT = "#watchers-panel #key-filter-select";
+/** Scope of `WatchersPanel`'s `KeyFilterSelect`, in its open settings; read its control and box */
+const WATCHERS_KEY_FILTER_SELECT = '[data-testid="panel-settings-panel"] #key-filter-select';
 
-/** Get `WatchersPanel`'s `KeyFilter` select input element, in `KeyFilterSelect` */
+/** Open `WatchersPanel`'s settings, behind the gear in its header, where its selects sit */
+export async function openWatchersPanelSettings(page: Page) {
+  await page.locator('#watchers-panel [data-testid="panel-settings-button"]').click();
+}
+
+/** Get `WatchersPanel`'s `KeyFilter` select input element, in its open settings */
 export function getWatchersPanelKeyFilterSelectInput(page: Page) {
   return getSelectControl(page, WATCHERS_KEY_FILTER_SELECT);
 }
@@ -817,8 +822,10 @@ export function getWatchersPanelKeyFilterSelectBox(page: Page) {
 
 /** Select `KeyFilter.Custom` in the watchers panel so the preset watcher selection is honored. */
 export async function selectWatchersKeyFilterCustom(page: Page) {
+  await openWatchersPanelSettings(page);
   const control = getWatchersPanelKeyFilterSelectInput(page);
   await selectOption(page, control, KeyFilter.Custom);
+  await page.keyboard.press("Escape"); // close the settings, which cover the rows
 }
 
 /** Concatenated values of the recipe editor's ingredient quantity inputs, as a change signal. */

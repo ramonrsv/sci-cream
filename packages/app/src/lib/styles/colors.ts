@@ -193,6 +193,18 @@ export function statusInk(color: Color): StatusInk {
   }
 }
 
+/** The ink for a status `Color` as CSS, or undefined for gray, ungraded, to keep the text's own */
+export function statusInkCss(color: Color): string | undefined {
+  return color === Color.GraphGray ? undefined : getCssColor(statusInk(color));
+}
+
+/** A soft fill of a status `Color` as CSS, `percent` strong, or undefined for gray, ungraded */
+export function statusTintCss(color: Color, percent: number = 16): string | undefined {
+  return color === Color.GraphGray
+    ? undefined
+    : `color-mix(in oklab, ${getCssColor(color)} ${String(percent)}%, transparent)`;
+}
+
 /** Any color token readable by {@link getColor} / {@link getCssColor}. */
 export type ColorToken = Color | ThemeColor | CategoryColor | IngredientColor | StatusInk;
 
@@ -287,8 +299,15 @@ export function worseStatusColor(a: Color, b: Color): Color {
 }
 
 /**
+ * The step between the target status colors, as a fraction of the target: within one step is
+ * green, two yellow, three orange, and past that red. Balancing's statuses share it.
+ */
+export const TARGET_COLOR_STEP = 0.05;
+
+/**
  * Returns a `Color` representing how close `value` is to `target` as a relative delta percentage,
- * with the regions delineated by `stepPercent` as percentage points (default 5%):
+ * with the regions delineated by `stepPercent` as percentage points (default
+ * {@link TARGET_COLOR_STEP}, 5%):
  *
  * - Green — delta <= (target * stepPercent), default within 5% of target
  * - Yellow — delta <= (target * 2 * stepPercent), default within 10% of target
@@ -298,7 +317,11 @@ export function worseStatusColor(a: Color, b: Color): Color {
  * Note: A `stepPercent` of zero yields a pure Green/Red split at the exact `target` threshold,
  * which should not be used as it is susceptible to floating-point precision issues.
  */
-export function getTargetColor(value: number, target: number, stepPercent: number = 0.05): Color {
+export function getTargetColor(
+  value: number,
+  target: number,
+  stepPercent: number = TARGET_COLOR_STEP,
+): Color {
   const delta = Math.abs(value - target) / Math.abs(target);
   if (delta <= stepPercent) return Color.GraphGreen;
   if (delta <= 2 * stepPercent) return Color.GraphYellow;

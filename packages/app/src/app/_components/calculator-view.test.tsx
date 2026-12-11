@@ -178,7 +178,7 @@ describe("CalculatorView", () => {
   // ---------------------------------------------------------------------------
 
   describe("balancing targets", () => {
-    // TotalSolids is unconditionally shown, so its watcher card exists even for empty recipes.
+    // TotalSolids is unconditionally shown, so its balancing row exists even for empty recipes.
     const TOTAL_SOLIDS = PropKey.TotalSolids;
     const targetInput = () =>
       screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}-target`) as HTMLInputElement;

@@ -106,7 +106,6 @@ export function CalculatorView() {
 
   const watchersPanelProps = {
     recipes,
-    ranges,
     wasmBridge: wasmResources.wasmBridge,
     onApplyBalancedMain,
     autoBalanceState,

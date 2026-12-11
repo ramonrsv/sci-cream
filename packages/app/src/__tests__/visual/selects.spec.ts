@@ -15,6 +15,7 @@ import {
   getCompositionBreakdownPanelQtyToggleSelectBox,
   getWatchersPanelKeyFilterSelectInput,
   getWatchersPanelKeyFilterSelectBox,
+  openWatchersPanelSettings,
   showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, getOpenSelectMenu, selectOption } from "@/__tests__/e2e/select";
@@ -67,6 +68,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await goToPageAndWaitFor(page, "/calculator");
 
     // The watchers panel's select, since the properties panel's offers no `Auto`
+    await openWatchersPanelSettings(page);
     const selector = getWatchersPanelKeyFilterSelectInput(page);
     const box = getWatchersPanelKeyFilterSelectBox(page);
     await expect(selector).toBeVisible();

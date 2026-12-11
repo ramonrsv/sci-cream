@@ -11,6 +11,7 @@ import {
   selectRecipeByName,
   presetWatcherSelection,
   locateWatcherCardByKeyAndExpectVisible,
+  selectWatchersKeyFilterCustom,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
 import { PropKey } from "@workspace/sci-cream";
@@ -76,9 +77,8 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
           RecipeID.RefB,
         ]);
 
-        // Select the "Custom" key filter to reveal the "customize" button
-        const selector = getSelectControl(page, "#watchers-panel #key-filter-select");
-        await selectOption(page, selector, KeyFilter.Custom);
+        // Select the "Custom" key filter so the preset selection shows
+        await selectWatchersKeyFilterCustom(page);
 
         // Set targets to cause error and warnings so that the popup buttons are visible
         let card = await locateWatcherCardByKeyAndExpectVisible(page, TOTAL_SOLIDS);

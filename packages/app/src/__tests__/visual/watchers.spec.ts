@@ -10,7 +10,6 @@ import {
   propToCompKey,
 } from "@workspace/sci-cream";
 
-import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import {
   DEFAULT_PROFILE_SETTING,
   getComposedRanges,
@@ -21,17 +20,11 @@ import {
   goToPageAndPasteRecipes,
   presetWatcherSelection,
   locateWatcherCardByKeyAndExpectVisible,
+  selectWatchersKeyFilterCustom,
 } from "@/__tests__/e2e/util";
-import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
 import { makeRecipesTestName, makeRecipesScreenshotFilename } from "@/__tests__/visual/assets";
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
-
-/** Select `KeyFilter.Custom` to make the watcher-selection in `localStorage` visible */
-async function selectKeyFilterCustom(page: Page) {
-  const control = getSelectControl(page, "#watchers-panel #key-filter-select");
-  await selectOption(page, control, KeyFilter.Custom);
-}
 
 /** Locate the `WatchersView` and assert that it is visible. */
 async function locateWatchersViewAndExpectVisible(page: Page) {
@@ -102,7 +95,7 @@ test.describe("Visual Regression: WatcherCard, Empty State", () => {
     await presetWatcherSelection(page, [KEY_WITH_RANGE]);
 
     await goToPageAndWaitFor(page, "/calculator");
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITH_RANGE);
     await expect(card).toHaveScreenshot("watcher-card-with-range-empty.png");
@@ -112,7 +105,7 @@ test.describe("Visual Regression: WatcherCard, Empty State", () => {
     await presetWatcherSelection(page, [KEY_WITHOUT_RANGE]);
 
     await goToPageAndWaitFor(page, "/calculator");
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITHOUT_RANGE);
     await expect(card).toHaveScreenshot("watcher-card-no-range-empty.png");
@@ -125,7 +118,7 @@ test.describe("Visual Regression: WatcherCard, Main and Reference Recipes Popula
       await presetWatcherSelection(page, [propKey]);
 
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
-      await selectKeyFilterCustom(page);
+      await selectWatchersKeyFilterCustom(page);
 
       const card = await locateWatcherCardByKeyAndExpectVisible(page, propKey);
       await expect(card).toHaveScreenshot(
@@ -157,7 +150,7 @@ test.describe("Visual Regression: WatchersView, Main and Reference Recipes Popul
       await presetWatcherSelection(page, [KEY_WITH_RANGE, KEY_WITHOUT_RANGE, KEY_MIXED_REF_VALS]);
 
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
-      await selectKeyFilterCustom(page);
+      await selectWatchersKeyFilterCustom(page);
 
       const view = await locateWatchersViewAndExpectVisible(page);
       await expect(view).toHaveScreenshot(
@@ -186,7 +179,7 @@ test.describe("Visual Regression: WatcherCard remove button, highlights", () => 
     await expect(removeButton).toHaveCount(0);
     await expect(card).toHaveScreenshot("watcher-card-auto-filter.png");
 
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
     card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_IN_AUTO_FILTER);
     await expect(removeButton).toBeVisible();
     await expect(card).toHaveScreenshot("watcher-card-custom-filter.png");
@@ -195,7 +188,7 @@ test.describe("Visual Regression: WatcherCard remove button, highlights", () => 
   test("highlights for warnings and errors", async ({ page, browserName }) => {
     await presetWatcherSelection(page, [KEY_UNAFFECTABLE]);
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_UNAFFECTABLE);
     const input = card.getByTestId(`watcher-card-${KEY_UNAFFECTABLE}-target`);
@@ -212,7 +205,7 @@ test.describe("Visual Regression: WatcherCard priority toggle", () => {
   test("priority marker at each of the four priority states", async ({ page }) => {
     await presetWatcherSelection(page, [KEY_WITH_RANGE]);
     await goToPageAndWaitFor(page, "/calculator");
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
 
     const card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITH_RANGE);
     const priorityButton = card.getByTestId(`watcher-card-${KEY_WITH_RANGE}-priority`);
@@ -236,7 +229,7 @@ test.describe("Visual Regression: WatchersView balancing issues", () => {
   test("warnings and errors hint and dropdown", async ({ page, browserName }) => {
     await presetWatcherSelection(page, [KEY_WITH_RANGE, KEY_UNAFFECTABLE]);
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectKeyFilterCustom(page);
+    await selectWatchersKeyFilterCustom(page);
 
     let card = await locateWatcherCardByKeyAndExpectVisible(page, KEY_WITH_RANGE);
     let input = card.getByTestId(`watcher-card-${KEY_WITH_RANGE}-target`);

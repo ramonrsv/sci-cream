@@ -4,12 +4,13 @@ import { useState } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 
-import { WatcherCard, WatchersView, type TargetsMap } from "@/app/_elements/watchers/watchers";
+import userEvent from "@testing-library/user-event";
+
+import { BalancingRow, WatchersView, type TargetsMap } from "@/app/_elements/watchers/watchers";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { makeEmptyRecipe } from "@/lib/recipe/recipe";
-import { getRangeColor, getCssColor, Color } from "@/lib/styles/colors";
-import { ColorMode } from "@/app/_elements/selects/color-toggle-select";
+import { Color } from "@/lib/styles/colors";
 
 import {
   Bridge as WasmBridge,
@@ -19,14 +20,11 @@ import {
   type BalanceTargets,
   type BalanceLocks,
   PropKey,
+  getMixProperty,
+  prop_key_as_med_str,
 } from "@workspace/sci-cream";
 
-import {
-  ICE_CREAM_RANGES,
-  makeMockRecipe,
-  makeMockRecipeContext,
-  setKeyFilterSelect,
-} from "@/__tests__/unit/util";
+import { makeMockRecipe, makeMockRecipeContext } from "@/__tests__/unit/util";
 import { selectOption, getSelectedOptionLabel } from "@/__tests__/unit/select";
 import { RecipeID } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
@@ -37,12 +35,42 @@ const MSNF = PropKey.MSNF;
 const TOTAL_SOLIDS = PropKey.TotalSolids;
 const SERVING_TEMP = PropKey.ServingTemp;
 const TOTAL_FATS = PropKey.TotalFats;
-const TOTAL_SUGARS = PropKey.TotalSugars; // no defined range
 const MILK_FAT = PropKey.MilkFat; // default key, active in the main test recipe
 const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipe)
 const EMULS_PER_FAT = PropKey.EmulsifiersPerFat; // default ratio key
 
-describe("WatcherCard", () => {
+/** Open the panel's settings and pick `filter` for which properties it shows */
+async function chooseKeyFilter(filter: KeyFilter) {
+  const user = userEvent.setup();
+  await user.click(screen.getByTestId("panel-settings-button"));
+  await selectOption(document.body, "#key-filter-select", filter);
+}
+
+/** The main recipe's value for `propKey`, rounded as its row shows it */
+function mainValue(propKey: PropKey): number {
+  const main = makeMockRecipe(RecipeID.Main);
+  return roundToCompositionValueFormat(getMixProperty(main.mixProperties, propKey))!;
+}
+
+/** Render one {@link BalancingRow} for MSNF on the main recipe, with `props` over the defaults */
+function renderRow(props: Partial<Parameters<typeof BalancingRow>[0]> = {}) {
+  const handlers = { onTargetChange: vi.fn(), onPriorityChange: vi.fn(), onRemove: vi.fn() };
+  render(
+    <div style={{ display: "grid" }}>
+      <BalancingRow
+        propKey={MSNF}
+        main={makeMockRecipe(RecipeID.Main)}
+        deltaToggle={DeltaToggle.Relative}
+        target={undefined}
+        {...handlers}
+        {...props}
+      />
+    </div>,
+  );
+  return handlers;
+}
+
+describe("BalancingRow", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -52,887 +80,157 @@ describe("WatcherCard", () => {
     cleanup();
   });
 
-  it("renders the property name in the header", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.getByText("MSNF")).toBeInTheDocument();
+  it("shows the property's name, its value now, and no target", () => {
+    renderRow();
+    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    expect(row).toHaveTextContent(prop_key_as_med_str(MSNF));
+    expect(screen.getByTestId(`watcher-card-${MSNF}-value`).textContent).not.toBe("");
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("No target");
+    expect(row).toHaveAttribute("data-status", "");
+    expect(screen.queryByTestId(`watcher-card-${MSNF}-bar-fill`)).not.toBeInTheDocument();
   });
 
-  it("renders the acceptable range as a meter flanked by min/max labels when defined", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    // MSNF's range is 5-15, its ideal band 10-12: shown as a meter, with the bounds as flanking
-    // labels, and both in the row's title.
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-meter`)).toBeInTheDocument();
-    const meterRow = container.querySelector('[title^="Acceptable range"]');
-    expect(meterRow?.getAttribute("title")).toBe("Acceptable range [5, 15], ideal [10, 12]");
-    expect(meterRow?.textContent).toContain("5");
-    expect(meterRow?.textContent).toContain("15");
+  it("offers no clear button without a target", () => {
+    renderRow();
+    expect(screen.queryByTestId(`watcher-card-${MSNF}-clear-target`)).not.toBeInTheDocument();
   });
 
-  it("titles the meter with the acceptable range alone where there is no ideal band", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={PropKey.MilkFat}
-        range={ICE_CREAM_RANGES.get(PropKey.MilkFat)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const meterRow = container.querySelector('[title^="Acceptable range"]');
-    expect(meterRow?.getAttribute("title")).toBe("Acceptable range [0, 20]");
-  });
-
-  it("omits the range meter when no range is defined", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={TOTAL_SUGARS}
-        range={ICE_CREAM_RANGES.get(TOTAL_SUGARS)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(TOTAL_SUGARS)}-meter"]`),
-    ).toBeNull();
-  });
-
-  it("keeps a hand-entered target's precision in its input and on the meter tick", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const renderWithTarget = (target: number) => {
-      const { container } = render(
-        <WatcherCard
-          propKey={MSNF}
-          range={ICE_CREAM_RANGES.get(MSNF)}
-          main={main}
-          deltaToggle={DeltaToggle.Off}
-          target={target}
-          onTargetChange={vi.fn()}
-          onPriorityChange={vi.fn()}
-          onRemove={vi.fn()}
-        />,
-      );
-      const input = container.querySelector<HTMLInputElement>(
-        `[data-testid="watcher-card-${String(MSNF)}-target"]`,
-      )!;
-      // Without refs the only tick is the target's.
-      return {
-        shown: input.value,
-        tick: container.querySelector<HTMLElement>(".range-meter-tick")!,
-      };
-    };
-
-    // The balancer aims at what the input shows, so a finer target is not snapped to display.
-    const fine = renderWithTarget(10.567);
-    expect(fine.shown).toBe("10.567");
-    expect(fine.tick.style.left).not.toBe(renderWithTarget(10.6).tick.style.left);
-  });
-
-  it("puts a reference tick on the marker when the reference matches the current value", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[{ ...main, id: "Ref A" }]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    // The ref shows the same value as the card, so its tick must sit on the current marker.
-    const tick = container.querySelector<HTMLElement>(".range-meter-tick")!;
-    const marker = container.querySelector<HTMLElement>(".range-meter-marker")!;
-    expect(tick.style.left).toBe(marker.style.left);
-  });
-
-  it("renders one ref row per reference, omitting empty ones via caller filter", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    const refB = makeMockRecipe(RecipeID.RefB);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA, refB]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).toBeInTheDocument();
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref B`)).toBeInTheDocument();
-  });
-
-  it("renders no ref rows when no refs are provided", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      container.querySelector(`[data-testid^="watcher-card-${String(MSNF)}-ref-"]`),
-    ).toBeNull();
-  });
-
-  it("color-codes the status rail based on the value's position in the range", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-
-    // Sanity-check via the underlying helper to confirm the test recipe falls in a known band
-    const range = ICE_CREAM_RANGES.get(MSNF)!;
-    const mainColor = getRangeColor(8.84, range);
-    expect(mainColor).toBe(Color.GraphYellow); // acceptable, 5-15, short of ideal, 10-12
-    expect(getRangeColor(11, range)).toBe(Color.GraphGreen); // within ideal
-    expect(getRangeColor(4, range)).toBe(Color.GraphOrange); // expanded but out of range
-    expect(getRangeColor(0, range)).toBe(Color.GraphRedDull); // far out
-
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    // The first child of the card root is the status rail; expect an inline backgroundColor.
-    const card = container.querySelector(`[data-testid="watcher-card-${String(MSNF)}"]`)!;
-    const rail = card.firstElementChild as HTMLElement;
-    expect(rail.style.backgroundColor).not.toBe("");
-
-    // The range-meter current marker carries the same range-derived status color.
-    const marker = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-meter-current"]`,
-    ) as HTMLElement;
-    expect(marker.style.backgroundColor).not.toBe("");
-  });
-
-  /** The card's status rail is its root's first child; returns its inline background color. */
-  function railColor(container: HTMLElement, propKey: PropKey = MSNF): string {
-    const card = container.querySelector(`[data-testid="watcher-card-${String(propKey)}"]`)!;
-    return (card.firstElementChild as HTMLElement).style.backgroundColor;
-  }
-
-  /** The range-meter current-value marker's inline background color. */
-  function markerColor(container: HTMLElement, propKey: PropKey = MSNF): string {
-    const marker = container.querySelector(
-      `[data-testid="watcher-card-${String(propKey)}-meter-current"]`,
-    ) as HTMLElement;
-    return marker.style.backgroundColor;
-  }
-
-  it("colors the rail and marker green under Range mode within the ideal band", () => {
-    // TotalFats ~= 15.6 is within its ideal band, 12-20.
-    const { container } = render(
-      <WatcherCard
-        propKey={TOTAL_FATS}
-        range={ICE_CREAM_RANGES.get(TOTAL_FATS)}
-        main={makeMockRecipe(RecipeID.Main)}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        colorMode={ColorMode.Range}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(railColor(container, TOTAL_FATS)).toBe(getCssColor(Color.GraphGreen));
-    expect(markerColor(container, TOTAL_FATS)).toBe(getCssColor(Color.GraphGreen));
-  });
-
-  it("colors the rail by range position under Range mode, ignoring the target", () => {
-    // MSNF ~= 8.84 is acceptable, 5-15, but short of ideal, 10-12 → yellow regardless of target.
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={makeMockRecipe(RecipeID.Main)}
-        deltaToggle={DeltaToggle.Off}
-        target={1000}
-        colorMode={ColorMode.Range}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(railColor(container)).toBe(getCssColor(Color.GraphYellow));
-  });
-
-  it("colors the rail by target proximity under Auto mode when a target is set", () => {
-    // A far-off target (1000) is poor proximity, so Auto pulls the rail off green.
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={makeMockRecipe(RecipeID.Main)}
-        deltaToggle={DeltaToggle.Off}
-        target={1000}
-        colorMode={ColorMode.Auto}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(railColor(container)).toBe(getCssColor(Color.GraphRedDull));
-  });
-
-  it("keeps the range-meter marker on range position even when the rail follows the target", () => {
-    // Under Auto with a far target the rail goes red, but the meter marker stays range-yellow
-    // (~8.84 is short of ideal, 10-12) as the meter shows range position, not target proximity.
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={makeMockRecipe(RecipeID.Main)}
-        deltaToggle={DeltaToggle.Off}
-        target={1000}
-        colorMode={ColorMode.Auto}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(railColor(container)).toBe(getCssColor(Color.GraphRedDull));
-    expect(markerColor(container)).toBe(getCssColor(Color.GraphYellow));
-  });
-
-  it("shows a gray rail under Target mode with no target (no range fallback)", () => {
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={makeMockRecipe(RecipeID.Main)}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        colorMode={ColorMode.Target}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(railColor(container)).toBe(getCssColor(Color.GraphGray));
-  });
-
-  it("calls onTargetChange when the user types a target value", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onTargetChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={onTargetChange}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
-    fireEvent.change(input, { target: { value: "9.5" } });
-    expect(onTargetChange).toHaveBeenCalledWith(9.5);
-  });
-
-  it("clears the target when the input is emptied", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onTargetChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        onTargetChange={onTargetChange}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
-    fireEvent.change(input, { target: { value: "" } });
+  it("clears the target from the button inside the target box", () => {
+    const { onTargetChange } = renderRow({ target: 10 });
+    const clear = screen.getByRole("button", { name: `Clear ${prop_key_as_med_str(MSNF)} target` });
+    fireEvent.click(clear);
     expect(onTargetChange).toHaveBeenCalledWith(undefined);
   });
 
-  it("renders import buttons only for refs with a defined value", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-fill-Ref A`)).toBeInTheDocument();
+  it("marks a target the value matches as shown as met, with a check and a green row", () => {
+    renderRow({ target: mainValue(MSNF) });
+    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    expect(row).toHaveAttribute("data-status", Color.GraphGreen);
+    expect(row.style.backgroundColor).not.toBe("");
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-met`)).toBeInTheDocument();
+    expect(screen.queryByTestId(`watcher-card-${MSNF}-bar-fill`)).not.toBeInTheDocument();
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("Met");
   });
 
-  it("imports the ref's value into the target when the fill button is clicked", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    const onTargetChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={onTargetChange}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const fillBtn = screen.getByTestId(`watcher-card-${String(MSNF)}-fill-Ref A`);
-    fireEvent.click(fillBtn);
-    expect(onTargetChange).toHaveBeenCalledTimes(1);
-    const arg = onTargetChange.mock.calls[0][0] as number;
-    expect(typeof arg).toBe("number");
-    expect(Number.isNaN(arg)).toBe(false);
+  it("shows how far off a target within 5% is, in green, with no check or tint", () => {
+    renderRow({ target: mainValue(MSNF) / 0.98 });
+    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    expect(row).toHaveAttribute("data-status", Color.GraphGreen);
+    expect(row.style.backgroundColor).toBe("");
+    expect(screen.queryByTestId(`watcher-card-${MSNF}-target-met`)).not.toBeInTheDocument();
+    expect(screen.getByTestId(`watcher-card-${MSNF}-bar-fill`)).toBeInTheDocument();
+    const delta = screen.getByTestId(`watcher-card-${MSNF}-target-delta`);
+    expect(delta).toHaveTextContent("\u22122%");
+    expect(delta.style.color).not.toBe("");
   });
 
-  it("rounds the imported value to the step's decimal precision", () => {
-    // MSNF main ~= 8.84, so the computed targetStep is "0.5" → 1 decimal of precision.
-    // Ref A's MSNF is a raw WASM value with many decimals; the import must round it to 1 dp.
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    const onTargetChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={onTargetChange}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-fill-Ref A`));
-    const arg = onTargetChange.mock.calls[0][0] as number;
-    expect(arg).toBe(Number(arg.toFixed(1)));
+  it("grades a value under its target, and runs the bar left of the target", () => {
+    renderRow({ target: mainValue(MSNF) / 0.88 });
+    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    expect(row).toHaveAttribute("data-status", Color.GraphOrange);
+    expect(row.style.backgroundColor).toBe("");
+    const fill = screen.getByTestId(`watcher-card-${MSNF}-bar-fill`);
+    expect(parseFloat(fill.style.left)).toBeLessThan(50);
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("\u221212%");
   });
 
-  it("invokes onRemove when the close button is clicked", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onRemove = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={onRemove}
-      />,
+  it("runs the bar right of the target for a value over it, signed plus", () => {
+    renderRow({ target: mainValue(MSNF) / 1.3 });
+    expect(screen.getByTestId(`watcher-card-${MSNF}`)).toHaveAttribute(
+      "data-status",
+      Color.GraphRedDull,
     );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
-    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(parseFloat(screen.getByTestId(`watcher-card-${MSNF}-bar-fill`).style.left)).toBe(50);
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("+30%");
   });
 
-  it("hides the remove button when removable is false", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        removable={false}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
+  it("shows how far off in the value's units when off by is absolute", () => {
+    const value = mainValue(MSNF);
+    renderRow({ target: value + 2, deltaToggle: DeltaToggle.Absolute });
+    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent(
+      /^\u22122(\.0+)?$/,
     );
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-remove`)).not.toBeInTheDocument();
   });
 
-  it("reflects the current priority via the cycle button's data-priority attribute", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        priority={Priority.Critical}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const button = screen.getByTestId(`watcher-card-${String(MSNF)}-priority`);
-    expect(button).toHaveAttribute("data-priority", Priority.Critical);
-  });
-
-  it("cycles to the next priority (Normal → High) when the button is clicked", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onPriorityChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        onTargetChange={vi.fn()}
-        onPriorityChange={onPriorityChange}
-        onRemove={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
-    expect(onPriorityChange).toHaveBeenCalledWith(Priority.High);
-  });
-
-  it("wraps the priority cycle: Critical → Low → Normal", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onPriorityChange = vi.fn();
-    const { rerender } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        priority={Priority.Critical}
-        onTargetChange={vi.fn()}
-        onPriorityChange={onPriorityChange}
-        onRemove={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
-    expect(onPriorityChange).toHaveBeenLastCalledWith(Priority.Low);
-
-    rerender(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        priority={Priority.Low}
-        onTargetChange={vi.fn()}
-        onPriorityChange={onPriorityChange}
-        onRemove={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
-    expect(onPriorityChange).toHaveBeenLastCalledWith(Priority.Normal);
-  });
-
-  it("renders a placeholder value when the recipe is empty", () => {
-    const emptyMain = makeEmptyRecipe(0);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={emptyMain}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    // Main value cell renders a non-breaking-space placeholder to preserve layout
-    const valueCell = container.querySelector('[title="Current value"]');
-    expect(valueCell?.textContent).toBe(" ");
-
-    // Status rail is still rendered with an inline backgroundColor (neutral gray when no value).
-    const card = container.querySelector(`[data-testid="watcher-card-${String(MSNF)}"]`)!;
-    const rail = card.firstElementChild as HTMLElement;
-    expect(rail.style.backgroundColor).not.toBe("");
-  });
-});
-
-describe("WatcherCard delta", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    localStorage.clear();
-  });
-
-  afterEach(() => {
-    cleanup();
-  });
-
-  it("renders the ref's value and no per-reference delta", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA]}
-        deltaToggle={DeltaToggle.Absolute}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-
-    // The ref cell shows the fill button then the ref's value; no delta is rendered.
-    const refRow = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-ref-Ref A"]`,
-    )!;
-    const refNum = parseFloat((refRow.children[1] as HTMLElement).textContent!);
-    expect(Number.isFinite(refNum)).toBe(true);
-
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-ref-Ref A-delta"]`),
-    ).toBeNull();
-  });
-
-  it("filters out fully empty ref recipes entirely (no row rendered)", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const emptyRef = makeEmptyRecipe(1); // id = "Ref A", mixTotal=undefined → empty
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[emptyRef]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-ref-Ref A"]`),
-    ).toBeNull();
-  });
-
-  it("renders an invisible placeholder row when the ref recipe is non-empty but lacks a value for the key", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    // Non-empty ref (mixTotal > 0) with empty MixProperties → no value for MSNF.
-    const stubRef = makeEmptyRecipe(1);
-    stubRef.mixTotal = 100;
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[stubRef]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const row = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-ref-Ref A"]`,
-    ) as HTMLElement;
-    expect(row).not.toBeNull();
-    expect(row.style.visibility).toBe("hidden");
-    expect(row.getAttribute("aria-hidden")).toBe("true");
-  });
-
-  it("renders the target delta slot empty when target is undefined", () => {
-    // The slot is always present (fixed-width) so the input doesn't shift as a target comes and
-    // goes; with no target there is nothing to compare, so it renders empty.
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta).not.toBeNull();
-    expect(delta.textContent).toBe("");
-  });
-
-  it("renders the target delta slot empty when the main recipe has no value", () => {
-    const emptyMain = makeEmptyRecipe(0);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={emptyMain}
-        deltaToggle={DeltaToggle.Absolute}
-        target={9.5}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta).not.toBeNull();
-    expect(delta.textContent).toBe("");
-  });
-
-  it("renders a met indicator (no arrow/magnitude) when the target matches the current value", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container, rerender } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    // Setting the target to the displayed current value makes the delta round to zero (the residual
-    // is within display precision), which is the "target met" condition.
-    const current = parseFloat(container.querySelector('[title="Current value"]')!.textContent!);
-    rerender(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={current}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-target-met"]`),
-    ).not.toBeNull();
-    // The slot holds only the icon — no arrow glyph or magnitude text.
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta.textContent).toBe("");
-  });
-
-  /** Reads the delta chip's inline background tint for MSNF on a card with the given target. */
-  const renderDeltaChipBg = (target: number | undefined) => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={target}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const chip = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-delta-chip"]`,
-    ) as HTMLElement;
-    return chip.style.backgroundColor;
-  };
-
-  it("renders a down-triangle and grades the delta red when target far exceeds current", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={100} // far above Main's MSNF (~9)
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta).not.toBeNull();
-    // Direction is a down-triangle; the magnitude is unsigned (no "+").
-    expect(delta.textContent!.startsWith("▼")).toBe(true);
-    expect(delta.textContent).not.toContain("−");
-    expect(delta.textContent).not.toContain("-");
-    // The chip grades by target proximity; a target this far off tints red.
-    const chip = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-delta-chip"]`,
-    ) as HTMLElement;
-    expect(chip.style.backgroundColor).toContain(getCssColor(Color.GraphRedDull));
-  });
-
-  it("renders an up-triangle and leaves the delta untinted for a zero target", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={0} // below Main's MSNF (~9)
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta).not.toBeNull();
-    // Direction is an up-triangle; the magnitude is unsigned (no minus sign of any kind).
-    expect(delta.textContent!.startsWith("▲")).toBe(true);
-    expect(delta.textContent).not.toContain("+");
-    // Relative proximity is undefined at a zero target, so the chip stays untinted.
-    const chip = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-delta-chip"]`,
-    ) as HTMLElement;
-    expect(chip.style.backgroundColor).toBe("");
-  });
-
-  it("grades the delta tint by proximity as the target nears the current value", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    // Read the displayed current value so targets can be set relative to it.
-    const probe = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const current = parseFloat(
-      probe.container.querySelector('[title="Current value"]')!.textContent!,
-    );
-    cleanup();
-
-    // Targets kept clear of the 5/10/15% band edges so display rounding can't tip the color over.
-    const cases: [number, Color][] = [
-      [current * 1.02, Color.GraphGreen], // within 5%
-      [current * 1.08, Color.GraphYellow], // within 10%
-      [current * 1.13, Color.GraphOrange], // within 15%
-      [current * 1.4, Color.GraphRedDull], // beyond 15%
-    ];
-    for (const [target, expected] of cases) {
-      const bg = renderDeltaChipBg(target);
-      expect(bg).toContain(getCssColor(expected));
+  const shownOffBy = (toggle: DeltaToggle, ratios: number[]) =>
+    ratios.map((ratio) => {
       cleanup();
-    }
+      renderRow({ target: mainValue(MSNF) / ratio, deltaToggle: toggle });
+      return screen.getByTestId(`watcher-card-${MSNF}-target-delta`).textContent;
+    });
+
+  it("keeps the off by figures one width, decimal point aligned, when absolute", () => {
+    const shown = shownOffBy(DeltaToggle.Absolute, [0.88, 0.92, 1.3, 2.5]);
+    // Where the decimal point is, or where it would be after the last whole digit
+    const point = (text: string) => text.search(/\d(?=[.%\s]|$)/) + 1;
+    expect(new Set(shown.map((text) => text.length)).size).toBe(1);
+    expect(new Set(shown.map(point)).size).toBe(1);
   });
 
-  it("leaves the met delta untinted (the green check conveys the met state)", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const current = parseFloat(
-      (() => {
-        const { container } = render(
-          <WatcherCard
-            propKey={MSNF}
-            range={ICE_CREAM_RANGES.get(MSNF)}
-            main={main}
-            deltaToggle={DeltaToggle.Absolute}
-            target={undefined}
-            onTargetChange={vi.fn()}
-            onPriorityChange={vi.fn()}
-            onRemove={vi.fn()}
-          />,
-        );
-        const value = container.querySelector('[title="Current value"]')!.textContent!;
-        cleanup();
-        return value;
-      })(),
-    );
+  it("centers Met on the figures' decimal point when absolute, and plain when relative", () => {
+    const [met, figure] = shownOffBy(DeltaToggle.Absolute, [1, 0.88]);
+    expect(met?.trim()).toBe("Met");
+    expect(met?.length).toBe(figure?.length);
+    expect(met?.indexOf("e")).toBe(figure?.indexOf("."));
+    expect(shownOffBy(DeltaToggle.Relative, [1])).toEqual(["Met"]);
+  });
 
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={current}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
+  it("shows the off by percents plain, unpadded, when relative", () => {
+    expect(shownOffBy(DeltaToggle.Relative, [0.88, 0.92, 0.975, 2.5])).toEqual([
+      "\u221212%",
+      "\u22128%",
+      "\u22122.5%",
+      "+150%",
+    ]);
+  });
+
+  it("calls onTargetChange with a typed target, and with undefined when it's emptied", () => {
+    const { onTargetChange } = renderRow({ target: 9 });
+    const input = screen.getByTestId(`watcher-card-${MSNF}-target`);
+    fireEvent.change(input, { target: { value: "9.5" } });
+    expect(onTargetChange).toHaveBeenLastCalledWith(9.5);
+    fireEvent.change(input, { target: { value: "" } });
+    expect(onTargetChange).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it("fills the target from a reference's value, rounded as shown", () => {
+    const ref = makeMockRecipe(RecipeID.RefA);
+    const { onTargetChange } = renderRow({ refs: [ref] });
+    const button = screen.getByTestId(`watcher-card-${MSNF}-fill-${ref.id}`);
+    expect(button).toHaveAccessibleName(
+      `Use ${ref.id} value as ${prop_key_as_med_str(MSNF)} target`,
     );
-    // The met state shows the check, not the delta chip, so there is no tint element at all.
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-target-met"]`),
-    ).not.toBeNull();
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-delta-chip"]`),
-    ).toBeNull();
+    fireEvent.click(button);
+    const refValue = roundToCompositionValueFormat(getMixProperty(ref.mixProperties, MSNF));
+    expect(onTargetChange).toHaveBeenCalledWith(refValue);
+  });
+
+  it("cycles the balancing priority from its marker", () => {
+    const { onPriorityChange } = renderRow({ priority: Priority.Critical });
+    const button = screen.getByTestId(`watcher-card-${MSNF}-priority`);
+    expect(button).toHaveAttribute("data-priority", Priority.Critical);
+    fireEvent.click(button);
+    expect(onPriorityChange).toHaveBeenCalledWith(Priority.Low);
+  });
+
+  it("shows the remove button only when removable, and calls onRemove", () => {
+    const { onRemove } = renderRow();
+    fireEvent.click(screen.getByTestId(`watcher-card-${MSNF}-remove`));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    cleanup();
+    renderRow({ removable: false });
+    expect(screen.queryByTestId(`watcher-card-${MSNF}-remove`)).not.toBeInTheDocument();
+  });
+
+  it("marks an issue on the row, by its severity", () => {
+    renderRow({ issue: { severity: Severity.Error, titles: ["Too low"] } });
+    const issue = screen.getByTestId(`watcher-card-${MSNF}-issue`);
+    expect(issue).toHaveAttribute("data-severity", Severity.Error);
+    expect(issue).toHaveAttribute("title", "Too low");
   });
 });
 
-describe("WatcherCard delta (relative)", () => {
+describe("WatchersView header and summary", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -942,122 +240,64 @@ describe("WatcherCard delta (relative)", () => {
     cleanup();
   });
 
-  /** Reads the target-delta slot's text for MSNF on a card rendered with the given props. */
-  const renderDeltaText = (deltaToggle: DeltaToggle, target: number | undefined) => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={deltaToggle}
-        target={target}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta).not.toBeNull();
-    return delta.textContent ?? "";
-  };
-
-  it("suffixes the relative magnitude with a percent sign", () => {
-    // target=100 is far above Main's MSNF (~8.84); a non-zero relative magnitude is shown.
-    expect(renderDeltaText(DeltaToggle.Relative, 100)).toContain("%");
+  it("is titled Balancing, with its settings behind the gear", () => {
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    expect(screen.getByTestId("panel-title")).toHaveTextContent("Balancing");
+    expect(screen.queryByRole("button", { name: "Delta mode" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("panel-settings-button"));
+    expect(screen.getByTestId("panel-settings-panel")).toHaveTextContent("Properties");
+    expect(screen.getByTestId("panel-settings-panel")).toHaveTextContent("Off by");
+    expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
   });
 
-  it("renders a down-triangle when the target exceeds the current value", () => {
-    // Same direction convention as absolute mode: target above current points down (▼).
-    expect(renderDeltaText(DeltaToggle.Relative, 100).startsWith("▼")).toBe(true);
+  it("marks the gear changed once off by reads in units", async () => {
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByTestId("panel-settings-button"));
+    await selectOption(document.body, "#delta-toggle-select", "Abs");
+    expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
   });
 
-  it("renders an up-triangle when the target is below the current value", () => {
-    // target=5 is below Main's MSNF (~8.84) and non-zero (avoids the divide-by-zero edge).
-    expect(renderDeltaText(DeltaToggle.Relative, 5).startsWith("▲")).toBe(true);
+  it("shows neither banner nor summary without a target, and the legend under the rows", () => {
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    expect(screen.queryByTestId("balancing-banner")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("balancing-summary")).not.toBeInTheDocument();
+    const legend = screen.getByTestId("balancing-legend");
+    expect(legend).toHaveTextContent("Met, as shown");
+    expect(legend).toHaveTextContent("Good, within 5%");
   });
 
-  it("points the arrow the same way as absolute mode for the same target", () => {
-    // The arrow conveys direction-to-target; switching the magnitude between absolute and relative
-    // must not flip it. Compare the leading glyph across both modes for an identical target.
-    const absoluteArrow = renderDeltaText(DeltaToggle.Absolute, 100).charAt(0);
-    const relativeArrow = renderDeltaText(DeltaToggle.Relative, 100).charAt(0);
-    expect(relativeArrow).toBe(absoluteArrow);
+  it("shows a green Balanced banner when every target is within 5%", () => {
+    const targets = { [MSNF]: mainValue(MSNF), [TOTAL_SOLIDS]: mainValue(TOTAL_SOLIDS) * 0.99 };
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    const banner = screen.getByRole("status");
+    expect(banner).toHaveAttribute("data-testid", "balancing-banner");
+    expect(banner).toHaveTextContent("Balanced");
+    expect(banner).toHaveTextContent("All 2 targets are within 5%.");
+    expect(screen.queryByTestId("balancing-summary")).not.toBeInTheDocument();
   });
 
-  it("shows the met indicator (no arrow/magnitude) when the relative delta rounds to zero", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const current = parseFloat(
-      (() => {
-        const { container } = render(
-          <WatcherCard
-            propKey={MSNF}
-            range={ICE_CREAM_RANGES.get(MSNF)}
-            main={main}
-            deltaToggle={DeltaToggle.Relative}
-            target={undefined}
-            onTargetChange={vi.fn()}
-            onPriorityChange={vi.fn()}
-            onRemove={vi.fn()}
-          />,
-        );
-        const value = container.querySelector('[title="Current value"]')!.textContent!;
-        cleanup();
-        return value;
-      })(),
-    );
-
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Relative}
-        target={current}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-target-met"]`),
-    ).not.toBeNull();
-    const delta = container.querySelector(
-      `[data-testid="watcher-card-${String(MSNF)}-target-delta"]`,
-    ) as HTMLElement;
-    expect(delta.textContent).toBe("");
+  it("counts the targets within 5%, and the rest by status, while any is further off", () => {
+    const targets = { [MSNF]: mainValue(MSNF), [TOTAL_SOLIDS]: mainValue(TOTAL_SOLIDS) * 2 };
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    expect(screen.queryByTestId("balancing-banner")).not.toBeInTheDocument();
+    const summary = screen.getByTestId("balancing-summary");
+    expect(summary).toHaveTextContent("1 of 2 within 5%");
+    expect(summary).toHaveTextContent("1 far off");
+    const segments = Array.from(summary.querySelectorAll("[data-status]"));
+    expect(segments.map((s) => s.getAttribute("data-status"))).toEqual([
+      Color.GraphGreen,
+      Color.GraphRedDull,
+    ]);
   });
 
-  it("renders '-%' with no arrow when the relative target is zero", () => {
-    // A relative diff against a zero target is undefined; it shows the NaN dash with the percent
-    // suffix and no direction arrow, matching how NaN renders elsewhere.
-    const text = renderDeltaText(DeltaToggle.Relative, 0);
-    expect(text).toBe("-%");
-    expect(text).not.toContain("▲");
-    expect(text).not.toContain("▼");
-  });
-
-  it("omits the target-delta slot entirely when the delta toggle is Off", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      container.querySelector(`[data-testid="watcher-card-${String(MSNF)}-target-delta"]`),
-    ).toBeNull();
+  it("leaves a target for an unwatched property out of the count", () => {
+    const targets = { [MSNF]: mainValue(MSNF), [NUT_SNF]: 5 };
+    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    expect(screen.getByTestId("balancing-banner")).toHaveTextContent("The target is within 5%.");
   });
 });
+
 describe("WatchersView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -1070,7 +310,7 @@ describe("WatchersView", () => {
 
   it("renders the default selected properties as cards", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     // Default selection = properties with a defined acceptable range
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}`)).toBeInTheDocument();
     expect(screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
@@ -1079,7 +319,7 @@ describe("WatchersView", () => {
 
   it("Auto filter hides default keys that are inactive in the recipe", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     expect(screen.getByTestId(`watcher-card-${String(MILK_FAT)}`)).toBeInTheDocument();
 
     // NutSNF is a default key but inactive (no nuts in the recipe), so it is filtered out by Auto
@@ -1089,11 +329,7 @@ describe("WatchersView", () => {
   it("Auto filter ignores empty unfiltered ref slots", () => {
     // Empty ref slots reach the view unfiltered; their zero/NaN values must not activate keys.
     render(
-      <WatchersView
-        main={makeEmptyRecipe(0)}
-        ranges={ICE_CREAM_RANGES}
-        refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]}
-      />,
+      <WatchersView main={makeEmptyRecipe(0)} refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]} />,
     );
     expect(screen.queryByTestId(`watcher-card-${String(EMULS_PER_FAT)}`)).not.toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}`)).not.toBeInTheDocument();
@@ -1106,13 +342,11 @@ describe("WatchersView", () => {
     const persistKey = "test-watcher-view";
     localStorage.setItem(`${persistKey}:selected`, JSON.stringify([TOTAL_FATS]));
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />,
-    );
+    render(<WatchersView main={main} persistKey={persistKey} />);
     await act(async () => {});
 
     // Default filter is Auto (ignores selection); switch to Custom to observe the hydrated set
-    await selectOption(container, "#key-filter-select", KeyFilter.Custom);
+    await chooseKeyFilter(KeyFilter.Custom);
 
     expect(screen.getByTestId(`watcher-card-${String(TOTAL_FATS)}`)).toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}`)).not.toBeInTheDocument();
@@ -1121,7 +355,7 @@ describe("WatchersView", () => {
   it("hydrates target values from localStorage on mount", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("9.5");
   });
@@ -1129,11 +363,9 @@ describe("WatchersView", () => {
   it("persists the selection to localStorage after removal (Custom filter)", async () => {
     const persistKey = "test-watcher-view";
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(
-      <WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />,
-    );
+    render(<WatchersView main={main} persistKey={persistKey} />);
     // Removal only applies under the Custom filter, where the remove button is shown.
-    await selectOption(container, "#key-filter-select", KeyFilter.Custom);
+    await chooseKeyFilter(KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
     await act(async () => {});
     const stored = JSON.parse(localStorage.getItem(`${persistKey}:selected`) ?? "[]");
@@ -1143,7 +375,7 @@ describe("WatchersView", () => {
 
   it("persists target value changes to localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
@@ -1152,13 +384,7 @@ describe("WatchersView", () => {
 
   it("renders caller-owned targets when targetsState is provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        targetsState={[{ [MSNF]: 7.5 }, vi.fn()]}
-      />,
-    );
+    render(<WatchersView main={main} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("7.5");
   });
@@ -1166,7 +392,7 @@ describe("WatchersView", () => {
   it("routes target edits through the caller-owned setter, not localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const setTargets = vi.fn();
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} targetsState={[{}, setTargets]} />);
+    render(<WatchersView main={main} targetsState={[{}, setTargets]} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
 
@@ -1180,7 +406,7 @@ describe("WatchersView", () => {
   it("does not hydrate stored targets when targetsState is caller-owned", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} targetsState={[{}, vi.fn()]} />);
+    render(<WatchersView main={main} targetsState={[{}, vi.fn()]} />);
     const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("");
   });
@@ -1188,14 +414,14 @@ describe("WatchersView", () => {
   it("hydrates priorities from localStorage on mount", () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     const button = screen.getByTestId(`watcher-card-${String(MSNF)}-priority`);
     expect(button).toHaveAttribute("data-priority", Priority.High);
   });
 
   it("persists priority changes to localStorage when the cycle button is clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     // Default is Normal; one click cycles to High.
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
@@ -1205,7 +431,7 @@ describe("WatchersView", () => {
   it("drops the priority entry when cycled back to Normal, keeping the map sparse", () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.Low }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     // Hydrated as Low; one click advances to Normal, which drops the entry.
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
@@ -1215,8 +441,8 @@ describe("WatchersView", () => {
   it("drops a removed key's priority entry from localStorage (Custom filter)", async () => {
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
-    await selectOption(container, "#key-filter-select", KeyFilter.Custom);
+    render(<WatchersView main={main} />);
+    await chooseKeyFilter(KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
     expect(MSNF in stored).toBe(false);
@@ -1224,19 +450,17 @@ describe("WatchersView", () => {
 
   it("hides remove buttons under the Auto filter and shows them under Custom", async () => {
     const main = makeMockRecipe(RecipeID.Main);
-    const { container } = render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     // Default filter is Auto: removal is a no-op there, so no remove buttons are rendered.
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-remove`)).not.toBeInTheDocument();
 
-    await selectOption(container, "#key-filter-select", KeyFilter.Custom);
+    await chooseKeyFilter(KeyFilter.Custom);
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`)).toBeInTheDocument();
   });
 
   it("passes the active reference recipes to each card", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefB]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[2]]} />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[2]]} />);
     expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref B`)).toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
   });
@@ -1248,16 +472,12 @@ describe("WatchersView", () => {
 
     it("writes the KeyFilter leaf key when the select changes", async () => {
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(
-        <WatchersView
-          main={recipeCtx.recipes[0]}
-          ranges={ICE_CREAM_RANGES}
-          persistKey={STORAGE_KEYS.watchersPanelView}
-        />,
+      render(
+        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
       );
       await act(async () => {});
 
-      await setKeyFilterSelect(container, KeyFilter.Custom);
+      await chooseKeyFilter(KeyFilter.Custom);
       await act(async () => {});
 
       expect(localStorage.getItem(FILTER_KEY)).toBe(JSON.stringify(KeyFilter.Custom));
@@ -1266,16 +486,13 @@ describe("WatchersView", () => {
     it("restores the KeyFilter value on remount", async () => {
       localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Custom));
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(
-        <WatchersView
-          main={recipeCtx.recipes[0]}
-          ranges={ICE_CREAM_RANGES}
-          persistKey={STORAGE_KEYS.watchersPanelView}
-        />,
+      render(
+        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
       );
       await act(async () => {});
 
-      expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Custom);
+      fireEvent.click(screen.getByTestId("panel-settings-button"));
+      expect(getSelectedOptionLabel(document.body, "#key-filter-select")).toBe(KeyFilter.Custom);
     });
   });
 });
@@ -1292,47 +509,26 @@ describe("WatchersView Balance", () => {
 
   it("does not render the Balance button when wiring props are absent", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
+    render(<WatchersView main={main} />);
     expect(screen.queryByTestId("watchers-balance-button")).not.toBeInTheDocument();
   });
 
   it("renders the Balance button when both wasmBridge and onApplyBalancedMain are provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.getByTestId("watchers-balance-button")).toBeInTheDocument();
   });
 
   it("Balance is disabled when no CompKey targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
 
   it("Balance is enabled when at least one CompKey target is set on a non-empty main", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
   });
 
@@ -1343,14 +539,7 @@ describe("WatchersView Balance", () => {
     const ENERGY = PropKey.Energy;
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [ENERGY]: 200 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.queryByTestId(`watcher-card-${String(ENERGY)}`)).not.toBeInTheDocument();
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
@@ -1359,12 +548,7 @@ describe("WatchersView Balance", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
     const emptyMain = makeEmptyRecipe(0);
     render(
-      <WatchersView
-        main={emptyMain}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
+      <WatchersView main={emptyMain} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />,
     );
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
   });
@@ -1381,14 +565,7 @@ describe("WatchersView Balance", () => {
     );
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={onApply}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={onApply} />);
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
     expect(onApply).toHaveBeenCalledTimes(1);
     const arg = onApply.mock.calls[0][0] as LightRecipe;
@@ -1419,14 +596,7 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={spyBridge}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
@@ -1461,14 +631,7 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={spyBridge}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
     fireEvent.click(screen.getByTestId("watchers-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
@@ -1489,14 +652,7 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={throwingBridge}
-        onApplyBalancedMain={onApply}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={throwingBridge} onApplyBalancedMain={onApply} />);
     const button = screen.getByTestId("watchers-balance-button");
     fireEvent.click(button);
 
@@ -1525,13 +681,7 @@ describe("WatchersView Fill from Ref", () => {
 
   it("renders one fill button per non-empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-    render(
-      <WatchersView
-        main={ctx.recipes[0]}
-        ranges={ICE_CREAM_RANGES}
-        refs={[ctx.recipes[1], ctx.recipes[2]]}
-      />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], ctx.recipes[2]]} />);
     expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
     expect(screen.getByTestId("watchers-fill-all-Ref B")).toBeInTheDocument();
   });
@@ -1539,22 +689,14 @@ describe("WatchersView Fill from Ref", () => {
   it("does not render a fill button for an empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
     const emptyRefB = makeEmptyRecipe(2);
-    render(
-      <WatchersView
-        main={ctx.recipes[0]}
-        ranges={ICE_CREAM_RANGES}
-        refs={[ctx.recipes[1], emptyRefB]}
-      />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], emptyRefB]} />);
     expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
     expect(screen.queryByTestId("watchers-fill-all-Ref B")).not.toBeInTheDocument();
   });
 
   it("populates targets for currently-watched keys from the ref's values when clicked", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
     // Sanity-check: target inputs start empty for default-watched keys
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
@@ -1576,9 +718,7 @@ describe("WatchersView Fill from Ref", () => {
   it("overwrites existing targets when clicked", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 99 }));
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("99");
@@ -1589,9 +729,7 @@ describe("WatchersView Fill from Ref", () => {
 
   it("snaps imported values to the target composition value format", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
     fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
 
     // Fixed-point check: re-snapping a step-snapped value to the same step is a no-op. Stronger
@@ -1604,9 +742,7 @@ describe("WatchersView Fill from Ref", () => {
 
   it("persists filled targets to localStorage", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
-    );
+    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
     fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
     expect(typeof stored[MSNF]).toBe("number");
@@ -1639,14 +775,7 @@ describe("WatchersView validation", () => {
     const bridge = makeValidatingBridge([
       { severity: Severity.Error, keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
     ]);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={bridge}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
     expect(screen.getByTestId("issues-chip")).toBeInTheDocument();
@@ -1665,14 +794,7 @@ describe("WatchersView validation", () => {
         message: "Milk Fat target 99 is outside the reachable range [0, 40]",
       },
     ]);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={bridge}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
     expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 warning/);
@@ -1684,14 +806,7 @@ describe("WatchersView validation", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([]);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={bridge}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.queryByTestId("issues-chip")).not.toBeInTheDocument();
     expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
@@ -1711,20 +826,13 @@ describe("WatchersView Total amount", () => {
 
   it("does not render the total input without balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} wasmBridge={WASM_BRIDGE} />);
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} />);
     expect(screen.queryByTestId("watchers-total-input")).not.toBeInTheDocument();
   });
 
   it("is empty when no total is set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("watchers-total-input")).toHaveValue(null);
   });
@@ -1732,28 +840,14 @@ describe("WatchersView Total amount", () => {
   it("shows the persisted total", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("watchers-total-input")).toHaveValue(1000);
   });
 
   it("persists a new total on change", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     const input = screen.getByTestId("watchers-total-input");
     fireEvent.change(input, { target: { value: "1500" } });
@@ -1765,14 +859,7 @@ describe("WatchersView Total amount", () => {
   it("clears the total when the input is emptied", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     const input = screen.getByTestId("watchers-total-input");
     fireEvent.change(input, { target: { value: "" } });
@@ -1794,14 +881,7 @@ describe("WatchersView Auto-balance", () => {
 
   it("does not render the Auto toggle without autoBalanceState", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.queryByTestId("watchers-auto-balance-toggle")).not.toBeInTheDocument();
   });
 
@@ -1810,7 +890,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[false, vi.fn()]}
@@ -1826,7 +905,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1843,7 +921,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[false, vi.fn()]}
@@ -1860,7 +937,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1880,7 +956,6 @@ describe("WatchersView Auto-balance", () => {
     const { rerender } = render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1902,7 +977,6 @@ describe("WatchersView Auto-balance", () => {
     rerender(
       <WatchersView
         main={withAddedIngredient}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -1931,7 +1005,6 @@ describe("WatchersView Auto-balance", () => {
       render(
         <WatchersView
           main={main}
-          ranges={ICE_CREAM_RANGES}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={[true, vi.fn()]}
@@ -1953,7 +1026,6 @@ describe("WatchersView Auto-balance", () => {
       render(
         <WatchersView
           main={main}
-          ranges={ICE_CREAM_RANGES}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={[true, vi.fn()]}
@@ -1978,7 +1050,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={makeEmptyRecipe(0)}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
         autoBalanceState={[true, vi.fn()]}
@@ -2003,7 +1074,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[true, vi.fn()]}
@@ -2027,7 +1097,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[true, vi.fn()]}
@@ -2053,7 +1122,6 @@ describe("WatchersView Auto-balance", () => {
     render(
       <WatchersView
         main={main}
-        ranges={ICE_CREAM_RANGES}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[false, vi.fn()]}
@@ -2075,7 +1143,6 @@ describe("WatchersView Auto-balance", () => {
       return (
         <WatchersView
           main={main}
-          ranges={ICE_CREAM_RANGES}
           wasmBridge={WASM_BRIDGE}
           onApplyBalancedMain={vi.fn()}
           autoBalanceState={autoBalanceState}
@@ -2096,161 +1163,6 @@ describe("WatchersView Auto-balance", () => {
   });
 });
 
-describe("WatcherCard visibility", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    localStorage.clear();
-  });
-
-  afterEach(() => {
-    cleanup();
-  });
-
-  it("hides the range meter when showRange is false", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        showRange={false}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-meter`)).not.toBeInTheDocument();
-  });
-
-  it("hides the target input and its delta when showTarget is false", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Absolute}
-        target={9.5}
-        showTarget={false}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-target`)).not.toBeInTheDocument();
-    expect(
-      screen.queryByTestId(`watcher-card-${String(MSNF)}-target-delta`),
-    ).not.toBeInTheDocument();
-  });
-
-  it("hides the reference rows when showRefs is false", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const refA = makeMockRecipe(RecipeID.RefA);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        refs={[refA]}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        showRefs={false}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
-  });
-});
-
-describe("WatcherCard clear target", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    localStorage.clear();
-  });
-
-  afterEach(() => {
-    cleanup();
-  });
-
-  it("renders a clear-target button when a target is set", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-clear-target`)).toBeInTheDocument();
-  });
-
-  it("calls onTargetChange(undefined) when the clear-target button is clicked", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    const onTargetChange = vi.fn();
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        onTargetChange={onTargetChange}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-clear-target`));
-    expect(onTargetChange).toHaveBeenCalledWith(undefined);
-  });
-
-  it("does not render the clear-target button when no target is set", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={undefined}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      screen.queryByTestId(`watcher-card-${String(MSNF)}-clear-target`),
-    ).not.toBeInTheDocument();
-  });
-  it("does not render the clear-target button when showTarget is false", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatcherCard
-        propKey={MSNF}
-        range={ICE_CREAM_RANGES.get(MSNF)}
-        main={main}
-        deltaToggle={DeltaToggle.Off}
-        target={9.5}
-        showTarget={false}
-        onTargetChange={vi.fn()}
-        onPriorityChange={vi.fn()}
-        onRemove={vi.fn()}
-      />,
-    );
-    expect(
-      screen.queryByTestId(`watcher-card-${String(MSNF)}-clear-target`),
-    ).not.toBeInTheDocument();
-  });
-});
-
 describe("WatchersView Set from current", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -2263,27 +1175,13 @@ describe("WatchersView Set from current", () => {
 
   it("renders the fill-from-current (M) button with balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.getByTestId("watchers-fill-all-main")).toBeInTheDocument();
   });
 
   it("populates targets for watched keys from the current recipe when clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("");
@@ -2309,14 +1207,7 @@ describe("WatchersView Clear all targets", () => {
 
   it("is disabled when no targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.getByTestId("watchers-clear-targets")).toBeDisabled();
   });
 
@@ -2326,14 +1217,7 @@ describe("WatchersView Clear all targets", () => {
       JSON.stringify({ [MSNF]: 9.5, [TOTAL_SOLIDS]: 40 }),
     );
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
     expect(msnfInput.value).toBe("9.5");
@@ -2349,84 +1233,11 @@ describe("WatchersView Clear all targets", () => {
     localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
     localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(
-      <WatchersView
-        main={main}
-        ranges={ICE_CREAM_RANGES}
-        wasmBridge={WASM_BRIDGE}
-        onApplyBalancedMain={vi.fn()}
-      />,
-    );
+    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
     fireEvent.click(screen.getByTestId("watchers-clear-targets"));
 
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
     expect(stored[MSNF]).toBe(Priority.High);
-  });
-});
-
-describe("WatchersView visibility toggles", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    localStorage.clear();
-  });
-
-  afterEach(() => {
-    cleanup();
-  });
-
-  it("renders the three visibility toggle buttons", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
-    expect(screen.getByTestId("watchers-toggle-range")).toBeInTheDocument();
-    expect(screen.getByTestId("watchers-toggle-target")).toBeInTheDocument();
-    expect(screen.getByTestId("watchers-toggle-refs")).toBeInTheDocument();
-  });
-
-  it("hides the range meter when the range toggle is turned off", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-meter`)).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("watchers-toggle-range"));
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-meter`)).not.toBeInTheDocument();
-  });
-
-  it("hides the target inputs when the target toggle is turned off", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} />);
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-target`)).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("watchers-toggle-target"));
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-target`)).not.toBeInTheDocument();
-  });
-
-  it("hides the reference values when the refs toggle is turned off", () => {
-    const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(
-      <WatchersView main={ctx.recipes[0]} ranges={ICE_CREAM_RANGES} refs={[ctx.recipes[1]]} />,
-    );
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("watchers-toggle-refs"));
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
-  });
-
-  it("persists a toggle change to its localStorage leaf key", async () => {
-    const persistKey = "test-watcher-view";
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />);
-    fireEvent.click(screen.getByTestId("watchers-toggle-range"));
-    await act(async () => {});
-    expect(localStorage.getItem(`${persistKey}:${STORAGE_KEYS.watcherShowRange}`)).toBe(
-      JSON.stringify(false),
-    );
-  });
-
-  it("hydrates a toggle from localStorage on mount", async () => {
-    const persistKey = "test-watcher-view";
-    localStorage.setItem(`${persistKey}:${STORAGE_KEYS.watcherShowRange}`, JSON.stringify(false));
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} ranges={ICE_CREAM_RANGES} persistKey={persistKey} />);
-    await act(async () => {});
-    expect(screen.getByTestId("watchers-toggle-range")).toHaveAttribute("aria-pressed", "false");
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-meter`)).not.toBeInTheDocument();
   });
 });
