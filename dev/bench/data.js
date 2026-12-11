@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964845111,
+  "lastUpdate": 1796964938322,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -806598,6 +806598,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 16.87,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c673aa729e0162443501a496623c64285fed3eb5",
+          "message": "Add the profile editor in an overview panel\n\nThe calculator gains the properties overview's panel, placed after\nevery other panel in each default layout, its body opening with\nProfileEditor: the style, with its tier beside it where the editor is\nwide enough, the base, and the flavor chips.\n\nThe base select leads with Auto and names the detected base beside it,\namber where a chosen base disagrees; in auto, the pressed flavor chips\nare the detected ones, and a chosen chip detection disagrees with is\ndashed. Changing the style resets the tier and base.\n\nThe issues composing the profile's ranges show as a chip in the\noverview's toolbar. The watchers' WatcherIssues becomes IssuesChip in\n_elements/, shared by both panels, with a label naming its issues;\nKeyIssue moves into watchers.tsx.\n\nprofile.ts adds detectProfile, what the recipe reads as for a style,\nmakeProfileSetting, and toggleFlavor. Adding a panel changes the\nstored layouts' fingerprint, so saved layouts reset to the defaults\nonce.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:12-05:00",
+          "tree_id": "fb3de36ca896af5d88ab9eca3ea43afae59d9a71",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c673aa729e0162443501a496623c64285fed3eb5"
+        },
+        "date": 1796964819999,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 852.01,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1019.22,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 796.91,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 964.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 804.03,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 971.24,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 775.98,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 943.19,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 777.55,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 944.76,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1123.08,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.94,
             "unit": "KB"
           },
           {
