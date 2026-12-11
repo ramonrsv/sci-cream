@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797020045206,
+  "lastUpdate": 1797026354220,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -893993,6 +893993,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/dd67d081f44b99fb24d98da87600ed3376b996f3"
         },
         "date": 1797019121050,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0e0918d0f829e4dfe1f9c2bd37ced799bb92d633",
+          "message": "Replace Watchers with the Balancing panel\n\nGrade each target by its distance from the value, in the same 5%\nsteps as getTargetColor, now read from one TARGET_COLOR_STEP in\ncolors.ts. Each property is a row with its value, its target, a bar\nshowing how far off it is, the Off by figure and the reference\nbuttons. A row shows the check and \"Met\" only when the value matches\nthe target as displayed; within 5% it shows its Off by in green.\n\nMove the panel onto PanelHeader, with Properties and Off by behind\nthe gear. A banner of fixed height reads \"Balanced\" when every\ntarget is within 5%, else \"N of M within 5%\" with the other counts.\nA legend at the foot of the panel names the steps.\n\nCenter the column headers, set the value bolder than the target, and\nadd a clear button inside each target box, shown on hover or focus.\nIn Abs mode the Off by figures line up on the decimal point, with\n\"Met\" centered on them.\n\nDrop the color mode select and the range, target and refs toggles.\nMove the status ink and tint helpers into colors.ts as statusInkCss\nand statusTintCss, and use them in the Overview too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T16:37:50-05:00",
+          "tree_id": "3b2ee77751d2b5c544e91ee946e1622dc0a0b5fa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0e0918d0f829e4dfe1f9c2bd37ced799bb92d633"
+        },
+        "date": 1797026284403,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
