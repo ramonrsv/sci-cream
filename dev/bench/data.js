@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964822068,
+  "lastUpdate": 1796964837960,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -847558,6 +847558,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.35,
             "range": "0.39",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c673aa729e0162443501a496623c64285fed3eb5",
+          "message": "Add the profile editor in an overview panel\n\nThe calculator gains the properties overview's panel, placed after\nevery other panel in each default layout, its body opening with\nProfileEditor: the style, with its tier beside it where the editor is\nwide enough, the base, and the flavor chips.\n\nThe base select leads with Auto and names the detected base beside it,\namber where a chosen base disagrees; in auto, the pressed flavor chips\nare the detected ones, and a chosen chip detection disagrees with is\ndashed. Changing the style resets the tier and base.\n\nThe issues composing the profile's ranges show as a chip in the\noverview's toolbar. The watchers' WatcherIssues becomes IssuesChip in\n_elements/, shared by both panels, with a label naming its issues;\nKeyIssue moves into watchers.tsx.\n\nprofile.ts adds detectProfile, what the recipe reads as for a style,\nmakeProfileSetting, and toggleFlavor. Adding a panel changes the\nstored layouts' fingerprint, so saved layouts reset to the defaults\nonce.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:12-05:00",
+          "tree_id": "fb3de36ca896af5d88ab9eca3ea43afae59d9a71",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c673aa729e0162443501a496623c64285fed3eb5"
+        },
+        "date": 1796964697429,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 82.37,
+            "range": "8.20",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 24.14,
+            "range": "7.41",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 24.12,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 202,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 38,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 202,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.95,
+            "range": "8.15",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.05,
+            "range": "0.36",
             "unit": "ms"
           }
         ]
