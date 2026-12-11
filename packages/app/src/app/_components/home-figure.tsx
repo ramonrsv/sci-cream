@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 
-import { allRecipeEntries, type RecipeEntryJson } from "@workspace/sci-cream";
+import { FpdKey, allRecipeEntries, type RecipeEntryJson } from "@workspace/sci-cream";
 
 import { FpdGraph } from "@/app/_elements/charts/fpd-graph";
 import { docsHref } from "@/lib/docs";
@@ -45,7 +45,7 @@ export function HomeFigure() {
     const { name, recipe, evaporation: evap } = figureRecipe();
     const mixProperties = wasmResources.wasmBridge.calculate_recipe_mix_properties(recipe, evap);
     const summary: RecipeSummary = { id: "Recipe", name: name, mixProperties };
-    return { recipe: summary, servingTemp: mixProperties.fpd.serving_temp };
+    return { recipe: summary, servingTemp: mixProperties.get_fpd(FpdKey.ServingTemp) };
   }, [wasmResources]);
 
   // Free the prior `MixProperties` once a new one replaces it, never the live one.
