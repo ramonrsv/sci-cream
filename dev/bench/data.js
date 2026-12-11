@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796965156103,
+  "lastUpdate": 1796965342929,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -694711,6 +694711,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 543.38,
             "range": "31.82",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f15e8d62c9f16c7534c59ffc679f32dad76d82bb",
+          "message": "Grade against the profile's ideal bands\n\ngetRangeColor and resolveStatusColor take a PropRange: green within\nthe ideal band, or across the acceptable range where a key has none,\nyellow in the rest of the acceptable range, orange and red past it as\nbefore. This replaces the app's own band, the acceptable range less\n15% of its span at each end, which disagreed with the crate's.\n\nThe watcher meters and the chart's bands tint the acceptable range as\nit grades, green over the ideal band and yellow outside it, and the\nmeter's title gives both.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T22:49:10-05:00",
+          "tree_id": "6951cba396ba9ccfdcd67629a7dfbc2ecfa814af",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f15e8d62c9f16c7534c59ffc679f32dad76d82bb"
+        },
+        "date": 1796965252160,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 50.23,
+            "range": "102.47",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 778.13,
+            "range": "35.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 46.25,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.13,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 33.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 116.25,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 63.63,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.98,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.8,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 544,
+            "range": "24.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 601.25,
+            "range": "35.26",
             "unit": "ms"
           }
         ]
