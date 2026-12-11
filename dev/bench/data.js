@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797019600694,
+  "lastUpdate": 1797020045206,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -700564,6 +700564,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 534.63,
             "range": "22.62",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dd67d081f44b99fb24d98da87600ed3376b996f3",
+          "message": "Add the Overview panel and a shared panel header\n\nGrade the main recipe's properties against the profile's ranges, with\neach value set beside a range meter and its range values printed under\nthe meter, below the edges they mark (ideal values smaller, dropped\nwhere they would overlap). Meters are thicker in the Overview, with a\nshorter overshoot, and each row's status sits on a tinted fill.\n\nAdd a reusable PanelHeader: drag handle (toolbarPrefix), panel name,\na settings gear, the status counts as tinted pills, then the panel's\nactions. The gear opens the Overview's properties pick (Auto or\nCustom, with values that have no range shown without a meter), and a\nlegend at the foot of the panel names the four statuses.\n\nMove the profile editor into its own fold, built on a new Foldable\nelement, with a one-line summary when folded.\n\nAdd visual snapshots of the Overview in panels.spec.ts: the default\nprofile, each of the four statuses, Custom properties with unranged\nvalues, a scrolled list, the frozen yogurt profile, a profile issue,\nthe folded profile, a narrow panel, and the gear and Custom list open,\nwith the main states in light and dark.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T14:53:37-05:00",
+          "tree_id": "125f1d0c52e9ebcf57892b8435e1e98f72adc9fb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dd67d081f44b99fb24d98da87600ed3376b996f3"
+        },
+        "date": 1797019962391,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32.5,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.38,
+            "range": "1.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 37.38,
+            "range": "0.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1645.75,
+            "range": "50.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 274.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 287.25,
+            "range": "4.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 290.38,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 14078,
+            "range": "57.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.05,
+            "range": "3.70",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 48.24,
+            "range": "55.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 69.32,
+            "range": "37.38",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 719.5,
+            "range": "28.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 42.38,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 41.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 31.88,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 34.63,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 119.75,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 56.75,
+            "range": "1.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 38.39,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.96,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 532.75,
+            "range": "24.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 567.25,
+            "range": "34.73",
             "unit": "ms"
           }
         ]
