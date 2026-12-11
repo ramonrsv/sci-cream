@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796965466764,
+  "lastUpdate": 1796965472517,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -746394,6 +746394,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.22%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dbb074a5c2c6f1dfaca8d5f93b36e91ca26ad304",
+          "message": "Detect a mix's profile from its MixProperties\n\nThe calculator read the main mix's composition through its getter,\nwhich copies the field into a new WASM object it then had to free,\nand resolved and detected the profile in four calls across the\nboundary.\n\ndetect_profile reads a mix of a style as its base and flavors, with no\ntier. Its WASM export takes MixProperties and reads the composition in\nplace, replacing the exports of detect_base and detect_flavors;\nresolveProfile takes each \"auto\" from the detected profile, so the\ncalculator detects once and frees nothing. A profile's absent tier is\nno longer serialized as null, matching the TS Profile type.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:19-05:00",
+          "tree_id": "3536176c1dc1c03cdcb50dcbf18771d250c2aca2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dbb074a5c2c6f1dfaca8d5f93b36e91ca26ad304"
+        },
+        "date": 1796965372380,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69851,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 482871,
+            "range": "±1.37%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53413,
+            "range": "±1.41%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1019936,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
