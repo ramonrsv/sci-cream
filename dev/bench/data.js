@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797027300318,
+  "lastUpdate": 1797027483729,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -702202,6 +702202,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 618.63,
             "range": "27.45",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af774a1443758a55381ba50dea22b9b4e1cb75c4",
+          "message": "Rename Watchers to Balancing\n\nThe panel now balances targets rather than watching properties, so\nrename it throughout, with no change in behavior: files and folders,\ncomponents (BalancingView, BalancingPanel, BalancingRow), test ids\n(balancing-row-*, balancing-*), the e2e helpers, the visual specs and\ntheir snapshots, and the grid panel id.\n\nRename the localStorage keys too (balancing-targets,\nbalancing-priorities, balancing-total, balancing-panel-view), so saved\ntargets, panel settings and layouts start fresh once. The app is not\npublic yet, so there is nothing to migrate.\n\nLeave properties-chart.tsx to the Compare work beyond its import and\none link, and keep the old name in the changelog's history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T16:43:05-05:00",
+          "tree_id": "d67c4fc424b8d045e78217a9758bad138bfd3de0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af774a1443758a55381ba50dea22b9b4e1cb75c4"
+        },
+        "date": 1797027401626,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.38,
+            "range": "2.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 48.75,
+            "range": "2.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1875.13,
+            "range": "61.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 283.75,
+            "range": "3.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 277.88,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 297.75,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 14652.75,
+            "range": "194.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.25,
+            "range": "2.37",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 48.39,
+            "range": "66.11",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 69.98,
+            "range": "33.16",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 766.63,
+            "range": "28.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 47,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43.25,
+            "range": "1.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 38.13,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 37.38,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 118.13,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 58,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 40.32,
+            "range": "1.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.08,
+            "range": "1.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 540.25,
+            "range": "25.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 594.75,
+            "range": "26.48",
             "unit": "ms"
           }
         ]
