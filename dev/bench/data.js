@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797027483729,
+  "lastUpdate": 1797027997384,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -896265,6 +896265,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/af774a1443758a55381ba50dea22b9b4e1cb75c4"
         },
         "date": 1797026573053,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4e2b73add83145c3b53682be91548e0c11a805a7",
+          "message": "Rework the Balancing visual tests\n\nThe old tests covered the Watchers panel and missed what Balancing\nshows now. Cover each row state (Met, good, close, off, far off and\nno target) in Rel and Abs, the Balanced banner and the \"N of M within\n5%\" strip with a same-height check, the legend, the clear button on\nhover and focus, the settings dropdown, a narrow panel, and dark\nmode. Set targets from Main's values and check each row's state and\nthat no rows scroll out of view.\n\nAdd closePanelSettings and clearFocusAndHover helpers so the gear\nloses its pressed ring before screenshots. Drop 28 obsolete\nsnapshots and add 16 new ones.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T17:06:00-05:00",
+          "tree_id": "92bfb48e9649d53e637cfa60a891c1e433142216",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4e2b73add83145c3b53682be91548e0c11a805a7"
+        },
+        "date": 1797027928150,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
