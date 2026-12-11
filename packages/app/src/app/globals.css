@@ -127,6 +127,32 @@
   --color-alert-caution-brd: #cf222e;
 }
 
+/* Ingredient category hues: one per `Category`, for the swatches, dots, chips and tints that say
+   where an ingredient or a component comes from. Soft by design, since they sit beside the status
+   colors and must not be read as one; a hue is never the only cue, the category's name goes with
+   it. Slightly deeper in light so a dot still shows on white. Plain `:root`, read via `var()`. */
+:root {
+  --color-ingredient-dairy: #84b6f1;
+  --color-ingredient-sweetener: #bfa4f1;
+  --color-ingredient-fruit: #eb86b5;
+  --color-ingredient-chocolate: #a8775a;
+  --color-ingredient-nut: #a9bc4b;
+  --color-ingredient-egg: #e0b642;
+  --color-ingredient-alcohol: #8693ea;
+  --color-ingredient-stabilizer: #98a1be;
+  --color-ingredient-emulsifier: #c9ab7e;
+  --color-ingredient-flavouring: #f09d66;
+  --color-ingredient-miscellaneous: #a6a4a0;
+
+  /* Text inks for the four status colors: the word beside a status fill ("Ideal", "Near low
+     edge"). The graph fills are too light to read as text on white, so each has a darker ink
+     here, at least 4.5:1 on both page and surface; dark gets its own lighter set below. */
+  --color-status-green-ink: #0b7a55;
+  --color-status-yellow-ink: #8a6d00;
+  --color-status-orange-ink: #b4500e;
+  --color-status-red-ink: #c0302e;
+}
+
 /* Layout metrics read across files. Plain `:root`, since `@theme` drops unreferenced tokens. */
 :root {
   /* App header height: the header and spacer in `navbar.tsx`, and the docs rail's max-height. */
@@ -179,6 +205,25 @@
   /* Black drops below page and surface, or it coincides with them; pure white glares here. */
   --color-cat-white: #f4f4f2;
   --color-cat-black: #0d0d0c;
+
+  /* Ingredient hues lifted a touch for the dark surface; the same eleven, not a new palette. */
+  --color-ingredient-dairy: #8fbdf2;
+  --color-ingredient-sweetener: #c2a8f2;
+  --color-ingredient-fruit: #ee8dba;
+  --color-ingredient-chocolate: #b07e5e;
+  --color-ingredient-nut: #bccb72;
+  --color-ingredient-egg: #efd27a;
+  --color-ingredient-alcohol: #8e99ec;
+  --color-ingredient-stabilizer: #a0a8c2;
+  --color-ingredient-emulsifier: #d3ba94;
+  --color-ingredient-flavouring: #f2a877;
+  --color-ingredient-miscellaneous: #aeaca9;
+
+  /* Status inks for the dark surface, each at least 5.5:1 on page and surface. */
+  --color-status-green-ink: #3cc99a;
+  --color-status-yellow-ink: #e2c044;
+  --color-status-orange-ink: #f59a55;
+  --color-status-red-ink: #f47370;
 
   /* The alert palette's own dark set, from the plugin's `prefers-color-scheme: dark` block. */
   --color-alert-brd: #30363d;

@@ -1,7 +1,7 @@
 import { colord, extend } from "colord";
 import mixPlugin from "colord/plugins/mix";
 
-import type { PropRange } from "@workspace/sci-cream";
+import type { Category, PropRange } from "@workspace/sci-cream";
 
 extend([mixPlugin]);
 
@@ -126,8 +126,75 @@ export function categoryColorFromName(name: unknown): CategoryColor | undefined 
   return typeof name === "string" ? CATEGORY_COLORS_BY_NAME.get(name) : undefined;
 }
 
+/**
+ * Hue for each ingredient `Category`, overridden under `.dark` in `globals.css`. Kept apart from
+ * {@link CategoryColor}, which tells batch containers apart and carries no meaning: these name
+ * where an ingredient comes from, so the same category always wears the same hue.
+ */
+export enum IngredientColor {
+  Dairy = "--color-ingredient-dairy",
+  Sweetener = "--color-ingredient-sweetener",
+  Fruit = "--color-ingredient-fruit",
+  Chocolate = "--color-ingredient-chocolate",
+  Nut = "--color-ingredient-nut",
+  Egg = "--color-ingredient-egg",
+  Alcohol = "--color-ingredient-alcohol",
+  Stabilizer = "--color-ingredient-stabilizer",
+  Emulsifier = "--color-ingredient-emulsifier",
+  Flavouring = "--color-ingredient-flavouring",
+  Miscellaneous = "--color-ingredient-miscellaneous",
+}
+
+/** Exhaustive by type, so a new `Category` cannot ship without a hue. */
+const INGREDIENT_COLORS: Record<Category, IngredientColor> = {
+  Dairy: IngredientColor.Dairy,
+  Sweetener: IngredientColor.Sweetener,
+  Fruit: IngredientColor.Fruit,
+  Chocolate: IngredientColor.Chocolate,
+  Nut: IngredientColor.Nut,
+  Egg: IngredientColor.Egg,
+  Alcohol: IngredientColor.Alcohol,
+  Stabilizer: IngredientColor.Stabilizer,
+  Emulsifier: IngredientColor.Emulsifier,
+  Flavouring: IngredientColor.Flavouring,
+  Miscellaneous: IngredientColor.Miscellaneous,
+};
+
+/** The hue for ingredients of `category`. */
+export function ingredientColor(category: Category): IngredientColor {
+  return INGREDIENT_COLORS[category];
+}
+
+/**
+ * Text ink for each status color, overridden under `.dark` in `globals.css`. The status fills are
+ * theme-independent and too light to read as text on white, so the word beside a fill wears its
+ * ink instead.
+ */
+export enum StatusInk {
+  Green = "--color-status-green-ink",
+  Yellow = "--color-status-yellow-ink",
+  Orange = "--color-status-orange-ink",
+  Red = "--color-status-red-ink",
+}
+
+/** The ink for a status `Color`; throws for a non-status color, as {@link statusColorRank} does. */
+export function statusInk(color: Color): StatusInk {
+  switch (color) {
+    case Color.GraphGreen:
+      return StatusInk.Green;
+    case Color.GraphYellow:
+      return StatusInk.Yellow;
+    case Color.GraphOrange:
+      return StatusInk.Orange;
+    case Color.GraphRedDull:
+      return StatusInk.Red;
+    default:
+      throw new Error(`Invalid status color: ${color}`);
+  }
+}
+
 /** Any color token readable by {@link getColor} / {@link getCssColor}. */
-export type ColorToken = Color | ThemeColor | CategoryColor;
+export type ColorToken = Color | ThemeColor | CategoryColor | IngredientColor | StatusInk;
 
 /** Fallback color returned when running server-side (no `window.getComputedStyle` available) */
 const SSR_DEFAULT_COLOR = "rgba(0, 0, 0, 1)";

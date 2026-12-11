@@ -1,20 +1,27 @@
+import fs from "fs";
+import path from "path";
+
 import { expect, test } from "vitest";
 
 import {
   CATEGORY_COLORS,
   CategoryColor,
   Color,
+  IngredientColor,
+  StatusInk,
   addOrUpdateAlpha,
   categoryColorFromName,
   categoryColorInk,
   categoryColorName,
   getRangeColor,
   getTargetColor,
+  ingredientColor,
   isSolidCategoryColor,
+  statusInk,
   worseStatusColor,
 } from "./colors";
 
-import { PropKey } from "@workspace/sci-cream";
+import { Category, PropKey } from "@workspace/sci-cream";
 
 import { ICE_CREAM_RANGES } from "@/__tests__/unit/util";
 
@@ -157,5 +164,31 @@ test("exactly the achromatic colors are solid, and only they carry ink", () => {
   for (const color of CATEGORY_COLORS) {
     // The ink is a token name, not a `var()` call: the caller wraps it.
     expect(categoryColorInk(color)).toBe(isSolidCategoryColor(color) ? `${color}-ink` : undefined);
+  }
+});
+
+test("ingredientColor gives every category its own hue", () => {
+  const colors = Object.values(Category).map(ingredientColor);
+  expect(colors).toHaveLength(Object.values(IngredientColor).length);
+  expect(new Set(colors).size).toBe(colors.length);
+  expect(ingredientColor(Category.Dairy)).toBe(IngredientColor.Dairy);
+});
+
+test("statusInk pairs each status color with its ink", () => {
+  expect(statusInk(Color.GraphGreen)).toBe(StatusInk.Green);
+  expect(statusInk(Color.GraphYellow)).toBe(StatusInk.Yellow);
+  expect(statusInk(Color.GraphOrange)).toBe(StatusInk.Orange);
+  expect(statusInk(Color.GraphRedDull)).toBe(StatusInk.Red);
+  expect(() => statusInk(Color.GraphBlue)).toThrow("Invalid status color");
+});
+
+test("globals.css defines every ingredient hue and status ink in both themes", () => {
+  const css = fs.readFileSync(path.join(process.cwd(), "src", "app", "globals.css"), "utf8");
+  const dark = /^\.dark \{([^}]*)\}/m.exec(css)?.[1] ?? "";
+  const light = css.replace(/^\.dark \{[^}]*\}/m, "");
+
+  for (const token of [...Object.values(IngredientColor), ...Object.values(StatusInk)]) {
+    expect(light, `${token} light`).toMatch(new RegExp(`^\\s+${token}: #`, "m"));
+    expect(dark, `${token} dark`).toMatch(new RegExp(`^\\s+${token}: #`, "m"));
   }
 });
