@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964996827,
+  "lastUpdate": 1796965052046,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -693952,6 +693952,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 525.75,
             "range": "18.40",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "46e966a648e89e1d1dfd45c3b84a86ac7b0382d6",
+          "message": "Grade the calculator against a resolved profile\n\nThe calculator holds a profile setting, persisted in local storage:\na style, with a tier, and a base and flavors each either chosen or\n\"auto\", read from the main recipe. Its default is ice cream with\nthe base and flavors read, so detection grades the main recipe from\nnow on: cocoa past the chocolate line moves MSNF, solids, and POD\nonto chocolate's ranges. A stored setting naming a value the enums\nno longer have falls back to the default.\n\nprofile.ts resolves the setting against the main recipe's\ncomposition and composes its ranges, once per profile. They reach\nthe watchers and the properties chart as a required `ranges` prop,\neach watcher card taking its key's range, in place of the fixed\nprofile's getAcceptablePropertyRange.\n\nThe unit tests give the watchers and chart the fixed profile's\nranges, ice cream with the normal base and no flavors, so their\nexpectations hold.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:58:14-05:00",
+          "tree_id": "58cafbdf0d2890a28bce146d8f8875c00513b909",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/46e966a648e89e1d1dfd45c3b84a86ac7b0382d6"
+        },
+        "date": 1796964980295,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 119.09,
+            "range": "41.92",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 775.25,
+            "range": "30.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46.38,
+            "range": "2.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.88,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37,
+            "range": "2.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.75,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 115,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 63,
+            "range": "5.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 38.31,
+            "range": "1.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.4,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 507,
+            "range": "10.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 543.38,
+            "range": "31.82",
             "unit": "ms"
           }
         ]
