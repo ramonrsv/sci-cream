@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796966026888,
+  "lastUpdate": 1796966040010,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -850179,6 +850179,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.46,
             "range": "0.23",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ec8c2f659be944410dff97219c5fa90261e83567",
+          "message": "Read the home figure's serving temp in place\n\nThe fpd getter clones the whole FPD, curves included, into a new WASM\nobject, which the figure dropped unfreed after reading one value.\nget_fpd reads it without the copy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:19-05:00",
+          "tree_id": "97d05d7ff04606b650e67c3581c2fe4495d9587b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ec8c2f659be944410dff97219c5fa90261e83567"
+        },
+        "date": 1796965969315,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 54.01,
+            "range": "3.79",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.99,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.96,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 139,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 139,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 50.39,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.46,
+            "range": "0.36",
             "unit": "ms"
           }
         ]
