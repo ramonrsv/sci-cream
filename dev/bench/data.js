@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796972197899,
+  "lastUpdate": 1796972238692,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -750054,6 +750054,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.21%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "noreply@anthropic.com",
+            "name": "Claude",
+            "username": "claude"
+          },
+          "committer": {
+            "email": "ramonesibello@gmail.com",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be",
+          "message": "Add ingredient category hues and status inks\n\nThe first step of the frontend redesign: color tokens only, nothing uses them yet.\n\n- `--color-ingredient-*`: one hue per ingredient `Category`, a light and a dark set, with\n  `IngredientColor` and `ingredientColor(category)` to read them. Exhaustive by type, so a new\n  category cannot ship without a hue.\n- `--color-status-*-ink`: text inks for the four status colors, each at least 4.5:1 on page and\n  surface in light and 5.5:1 in dark, with `StatusInk` and `statusInk(color)`.\n\nA unit test checks that every token is defined in both themes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T01:52:14-05:00",
+          "tree_id": "d710ba7d8c3b4cee9fcaf2e344900e24861864bf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be"
+        },
+        "date": 1796972119830,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44253,
+            "range": "±1.21%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 436652,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32081,
+            "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 777934,
+            "range": "±3.65%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
           }
         ]
       }
