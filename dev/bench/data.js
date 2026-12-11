@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797019309340,
+  "lastUpdate": 1797019363737,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -855674,6 +855674,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.3,
             "range": "0.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dd67d081f44b99fb24d98da87600ed3376b996f3",
+          "message": "Add the Overview panel and a shared panel header\n\nGrade the main recipe's properties against the profile's ranges, with\neach value set beside a range meter and its range values printed under\nthe meter, below the edges they mark (ideal values smaller, dropped\nwhere they would overlap). Meters are thicker in the Overview, with a\nshorter overshoot, and each row's status sits on a tinted fill.\n\nAdd a reusable PanelHeader: drag handle (toolbarPrefix), panel name,\na settings gear, the status counts as tinted pills, then the panel's\nactions. The gear opens the Overview's properties pick (Auto or\nCustom, with values that have no range shown without a meter), and a\nlegend at the foot of the panel names the four statuses.\n\nMove the profile editor into its own fold, built on a new Foldable\nelement, with a one-line summary when folded.\n\nAdd visual snapshots of the Overview in panels.spec.ts: the default\nprofile, each of the four statuses, Custom properties with unranged\nvalues, a scrolled list, the frozen yogurt profile, a profile issue,\nthe folded profile, a narrow panel, and the gear and Custom list open,\nwith the main states in light and dark.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T14:53:37-05:00",
+          "tree_id": "125f1d0c52e9ebcf57892b8435e1e98f72adc9fb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dd67d081f44b99fb24d98da87600ed3376b996f3"
+        },
+        "date": 1797019277914,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.57,
+            "range": "5.65",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.91,
+            "range": "0.75",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.86,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 145.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 145.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.96,
+            "range": "5.64",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.31",
             "unit": "ms"
           }
         ]
