@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797027997384,
+  "lastUpdate": 1797028059796,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -816421,6 +816421,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/recipes route-only JS (gzip)",
             "value": 810.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 977.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 778.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 945.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 779.7,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 946.91,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1141.18,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 17.55,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4e2b73add83145c3b53682be91548e0c11a805a7",
+          "message": "Rework the Balancing visual tests\n\nThe old tests covered the Watchers panel and missed what Balancing\nshows now. Cover each row state (Met, good, close, off, far off and\nno target) in Rel and Abs, the Balanced banner and the \"N of M within\n5%\" strip with a same-height check, the legend, the clear button on\nhover and focus, the settings dropdown, a narrow panel, and dark\nmode. Set targets from Main's values and check each row's state and\nthat no rows scroll out of view.\n\nAdd closePanelSettings and clearFocusAndHover helpers so the gear\nloses its pressed ring before screenshots. Drop 28 obsolete\nsnapshots and add 16 new ones.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T17:06:00-05:00",
+          "tree_id": "92bfb48e9649d53e637cfa60a891c1e433142216",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4e2b73add83145c3b53682be91548e0c11a805a7"
+        },
+        "date": 1797027973064,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 857.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1024.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 803.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 970.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 810.44,
             "unit": "KB"
           },
           {
