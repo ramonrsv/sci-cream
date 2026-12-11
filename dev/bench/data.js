@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796963017421,
+  "lastUpdate": 1796963386030,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -804166,6 +804166,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1120.99,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 16.81,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4830c2816fa6909f8d2997054c7b28cded523dee",
+          "message": "Add display labels for profile facets\n\n`FacetAsStr`, in `display.rs`, gives each value of the facet enums\nits label, as `KeyAsStrings` does for keys, but one per value:\n`Style`, `IceCreamTier`, `FrozenYogurtTier`, `IceCreamBase`,\n`GelatoBase`, and `Flavor`. Two-word modifiers are hyphenated, as\nthey read before the style: \"Low-Fat\", \"Egg-Free\", \"Super-Premium\".\n\n`Facet`'s `Display` gives the labels too, so a profile issue reads\n\"The rules of Ice Cream, Custard\", not \"IceCream, Custard\". The\nprofile tree's test report keeps the variant names, so its reviewed\nsnapshots don't change.\n\n`wasm/display.rs` wraps each as `style_as_str` and the rest,\nreturning a `String`, since wasm_bindgen can't return a borrowed\nstr. `optimizations.ts` maps those once, by name, as `styleAsStr`\nand the rest, beside the keys' pre-built lookups.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:16:44-05:00",
+          "tree_id": "f84863e68b00d3d29902265c41774c8778a59ee6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4830c2816fa6909f8d2997054c7b28cded523dee"
+        },
+        "date": 1796963323156,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 850.03,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1017.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 796.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 964.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 803.94,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 971.15,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 775.89,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 943.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 777.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 944.68,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1121.18,
             "unit": "KB"
           },
           {
