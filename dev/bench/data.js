@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964950116,
+  "lastUpdate": 1796964996827,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -884962,6 +884962,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f15e8d62c9f16c7534c59ffc679f32dad76d82bb"
         },
         "date": 1796964393707,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1341.24,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 406.1,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2107.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 656.64,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.16,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 788.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2653.31,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c673aa729e0162443501a496623c64285fed3eb5",
+          "message": "Add the profile editor in an overview panel\n\nThe calculator gains the properties overview's panel, placed after\nevery other panel in each default layout, its body opening with\nProfileEditor: the style, with its tier beside it where the editor is\nwide enough, the base, and the flavor chips.\n\nThe base select leads with Auto and names the detected base beside it,\namber where a chosen base disagrees; in auto, the pressed flavor chips\nare the detected ones, and a chosen chip detection disagrees with is\ndashed. Changing the style resets the tier and base.\n\nThe issues composing the profile's ranges show as a chip in the\noverview's toolbar. The watchers' WatcherIssues becomes IssuesChip in\n_elements/, shared by both panels, with a label naming its issues;\nKeyIssue moves into watchers.tsx.\n\nprofile.ts adds detectProfile, what the recipe reads as for a style,\nmakeProfileSetting, and toggleFlavor. Adding a panel changes the\nstored layouts' fingerprint, so saved layouts reset to the defaults\nonce.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:12-05:00",
+          "tree_id": "fb3de36ca896af5d88ab9eca3ea43afae59d9a71",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c673aa729e0162443501a496623c64285fed3eb5"
+        },
+        "date": 1796964932464,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
