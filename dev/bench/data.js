@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797007024099,
+  "lastUpdate": 1797007032860,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -750925,6 +750925,58 @@ window.BENCHMARK_DATA = {
             "range": "±3.65%",
             "unit": "ops/sec",
             "extra": "88 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7a8ec9f1baf182822064de6a6e189a5fab7b4989",
+          "message": "Show ingredient category dots in recipe tables\n\nEach ingredient row in the recipe editor and the composition breakdown\nnow starts with a small dot in its category's hue. Rows with no\nresolved ingredient keep an invisible dot of the same size, so names\nstay aligned.\n\nThe read-only recipe table, in recipe search and shared recipes, marks\neach name too. Its rows hold names, not WASM ingredients, so\nRecipeTable takes an ingredientCategory lookup, which the views fill\nfrom their bridge with bridgeIngredientCategory.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T11:33:02-05:00",
+          "tree_id": "d26d1ce6efe51b55284d64bd05305e8e0494aba8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7a8ec9f1baf182822064de6a6e189a5fab7b4989"
+        },
+        "date": 1797006947696,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65590,
+            "range": "±0.47%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 587437,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51921,
+            "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1200085,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
