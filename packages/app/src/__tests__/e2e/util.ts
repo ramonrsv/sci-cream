@@ -16,6 +16,7 @@ import { rustdocFileOf } from "@/lib/rustdoc";
 import { formatCompositionValue, applyQtyToggleAndFormat } from "@/lib/comp-value-format";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
+import { DeltaToggle } from "@/app/_elements/selects/delta-toggle-select";
 
 import { verify } from "@/lib/util";
 
@@ -750,6 +751,28 @@ export async function presetBalancingSelection(page: Page, propKeys: PropKey[]) 
 }
 
 /**
+ * Inject the Balancing panel's view settings into `localStorage` before navigation: the `Custom`
+ * key filter with `propKeys` picked, and how "Off by" reads. Sets up its rows without opening its
+ * settings, unlike {@link selectBalancingKeyFilterCustom}.
+ */
+export async function presetBalancingView(
+  page: Page,
+  propKeys: PropKey[],
+  offBy: DeltaToggle.Absolute | DeltaToggle.Relative = DeltaToggle.Relative,
+) {
+  await presetBalancingSelection(page, propKeys);
+
+  const root = STORAGE_KEYS.balancingPanelView;
+  await page.addInitScript(
+    ([filterKey, filter, deltaKey, delta]) => {
+      localStorage.setItem(filterKey, JSON.stringify(filter));
+      localStorage.setItem(deltaKey, JSON.stringify(delta));
+    },
+    [`${root}:filter`, KeyFilter.Custom, `${root}:delta`, offBy] as const,
+  );
+}
+
+/**
  * Inject a `PropKey`-to-target map into `localStorage` before navigation, for the calculator to
  * hydrate on mount. Drives the chart's target ticks and the Balancing panel in screenshot tests.
  */
@@ -825,7 +848,29 @@ export async function selectBalancingKeyFilterCustom(page: Page) {
   await openBalancingPanelSettings(page);
   const control = getBalancingPanelKeyFilterSelectInput(page);
   await selectOption(page, control, KeyFilter.Custom);
-  await page.keyboard.press("Escape"); // close the settings, which cover the rows
+  await closePanelSettings(page); // they cover the rows
+}
+
+/**
+ * Drop focus and hover from whatever has them, such as a button just pressed or an input just
+ * filled, so screenshots show neither a focus ring nor a hover highlight.
+ */
+export async function clearFocusAndHover(page: Page) {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await parkCursor(page);
+}
+
+/**
+ * Close an open panel's settings dropdown, behind the gear in its header, with Escape.
+ *
+ * Escape hands focus back to the gear as if by keyboard, so it shows a focus ring, and the click
+ * that opened the dropdown leaves the cursor over the gear; both are cleared, see
+ * {@link clearFocusAndHover}, so the gear looks at rest in screenshots taken after.
+ */
+export async function closePanelSettings(page: Page) {
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("panel-settings-panel")).toBeHidden();
+  await clearFocusAndHover(page);
 }
 
 /** Concatenated values of the recipe editor's ingredient quantity inputs, as a change signal. */

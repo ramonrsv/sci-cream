@@ -1,7 +1,6 @@
 import { test, expect, Page } from "@playwright/test";
 
 import {
-  detectProfile,
   getPropKeys,
   getMixProperty,
   isBalanceableKey,
@@ -10,15 +9,19 @@ import {
   propToCompKey,
 } from "@workspace/sci-cream";
 
+import { DeltaToggle } from "@/app/_elements/selects/delta-toggle-select";
+import { roundToCompositionValueFormat, TARGET_FEASIBILITY_REL_TOL } from "@/lib/comp-value-format";
+import { targetStatus } from "@/lib/sci-cream/balancing";
+import { Color } from "@/lib/styles/colors";
 import {
-  DEFAULT_PROFILE_SETTING,
-  getComposedRanges,
-  resolveProfile,
-} from "@/lib/sci-cream/profile";
-import {
+  clearFocusAndHover,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
+  openBalancingPanelSettings,
+  parkCursor,
   presetBalancingSelection,
+  presetBalancingTargets,
+  presetBalancingView,
   locateBalancingRowByKeyAndExpectVisible,
   selectBalancingKeyFilterCustom,
 } from "@/__tests__/e2e/util";
@@ -34,35 +37,76 @@ async function locateBalancingViewAndExpectVisible(page: Page) {
 }
 
 /**
- * `PropKey`s used to exercise the various code paths in `BalancingRow` close-ups, e.g. with and
- * without range, with and without reference values, etc.
+ * `PropKey`s used to exercise particular code paths in `BalancingRow` close-ups, e.g. with and
+ * without reference values, a key the recipe can't change, etc.
  *
- * These are intentionally chosen for their specific behavior, e.g. whether {@link MAIN_RANGES} has
- * a range for it, whether the reference recipe(s) have a non-zero value for it, etc., not for what
- * they represent. If definitions change in the future that alter those behaviors, then the
- * invariant check below will fail loudly so the test choices can be updated.
+ * These are intentionally chosen for their specific behavior, e.g. whether the reference recipe(s)
+ * have a non-zero value for it, not for what they represent. If definitions change in the future
+ * that alter those behaviors, then the invariant checks below will fail loudly so the test choices
+ * can be updated.
  */
 const KEY_IN_AUTO_FILTER = PropKey.TotalSolids;
-const KEY_WITH_RANGE = PropKey.MSNF;
-const KEY_WITHOUT_RANGE = PropKey.TotalSugars;
 const KEY_MIXED_REF_VALS = PropKey.ABV;
 const KEY_UNAFFECTABLE = PropKey.Sucralose;
+const KEY_PRIORITY = PropKey.MSNF;
 
-/** The ranges the calculator grades the main recipe against, under the default profile setting */
-const MAIN_RANGES = getComposedRanges(
-  resolveProfile(
-    DEFAULT_PROFILE_SETTING,
-    detectProfile(
-      DEFAULT_PROFILE_SETTING.style,
-      WASM_BRIDGE.calculate_recipe_mix_properties(getLightRecipe(RecipeID.Main)),
-    ),
-  ),
-).ranges;
+/** Main's mix properties, which the targets below are set against */
+const MAIN_PROPS = WASM_BRIDGE.calculate_recipe_mix_properties(getLightRecipe(RecipeID.Main));
 
-test("KEY_WITH_RANGE and KEY_WITHOUT_RANGE match the current range definitions", () => {
-  expect(MAIN_RANGES.get(KEY_WITH_RANGE)).toBeDefined();
-  expect(MAIN_RANGES.get(KEY_WITHOUT_RANGE)).toBeUndefined();
-});
+/** Main's value for `propKey`, rounded as the Balancing rows show and grade it */
+function mainShown(propKey: PropKey): number {
+  return roundToCompositionValueFormat(getMixProperty(MAIN_PROPS, propKey))!;
+}
+
+/**
+ * A target for `propKey` that Main's shown value is `off` of, as a signed fraction of the target,
+ * positive when over; rounded as a target typed in would be.
+ */
+function targetOff(propKey: PropKey, off: number): number {
+  return roundToCompositionValueFormat(mainShown(propKey) / (1 + off))!;
+}
+
+/** A row set against Main: its key, how far Main is off its target, and the status that gives */
+interface TargetCase {
+  name: string;
+  propKey: PropKey;
+  off: number;
+  color: Color;
+  met?: boolean;
+}
+
+/**
+ * One row per status, each a different property of Main, so the off by figures vary in size: met,
+ * then good, close, off and far off, alternating under and over so the bars run both ways. Far off
+ * is past the bar's reach, so its bar runs to the end of the track.
+ */
+const BAND_CASES: TargetCase[] = [
+  { name: "met", propKey: PropKey.TotalSolids, off: 0, color: Color.GraphGreen, met: true },
+  { name: "good, under", propKey: PropKey.MSNF, off: -0.025, color: Color.GraphGreen },
+  { name: "close, over", propKey: PropKey.TotalFats, off: 0.075, color: Color.GraphYellow },
+  { name: "off, under", propKey: PropKey.TotalSugars, off: -0.125, color: Color.GraphOrange },
+  { name: "far off, over", propKey: PropKey.POD, off: 0.8, color: Color.GraphRedDull },
+];
+
+/** Every target good, so the panel shows its "Balanced" banner: one met, one under, one over */
+const BALANCED_CASES: TargetCase[] = [
+  BAND_CASES[0],
+  BAND_CASES[1],
+  { name: "good, over", propKey: PropKey.TotalFats, off: 0.02, color: Color.GraphGreen },
+];
+
+/** A property shown without a target, beside the targeted rows */
+const KEY_NO_TARGET = PropKey.Water;
+
+/** The targets of `cases`, keyed as {@link presetBalancingTargets} takes them */
+function targetsOf(cases: TargetCase[]): Record<string, number> {
+  return Object.fromEntries(cases.map((c) => [String(c.propKey), targetOff(c.propKey, c.off)]));
+}
+
+/** The rows of `cases`, then {@link KEY_NO_TARGET} */
+function keysOf(cases: TargetCase[]): PropKey[] {
+  return [...cases.map((c) => c.propKey), KEY_NO_TARGET];
+}
 
 test("KEY_MIXED_REF_VALS has a value for Ref B but not Ref A recipes", () => {
   const refAProps = WASM_BRIDGE.calculate_recipe_mix_properties(getLightRecipe(RecipeID.RefA));
@@ -90,82 +134,199 @@ test("All keys are balanceable", () => {
   }
 });
 
-test.describe("Visual Regression: BalancingRow, Empty State", () => {
-  test("with range, empty", async ({ page }) => {
-    await presetBalancingSelection(page, [KEY_WITH_RANGE]);
+test("Each target case grades Main as it says, and raises no target issues", () => {
+  for (const cases of [BAND_CASES, BALANCED_CASES]) {
+    for (const c of cases) {
+      const status = targetStatus(mainShown(c.propKey), targetOff(c.propKey, c.off));
+      expect(status?.color, c.name).toBe(c.color);
+      expect(status?.met, c.name).toBe(c.met === true);
+    }
 
-    await goToPageAndWaitFor(page, "/calculator");
-    await selectBalancingKeyFilterCustom(page);
-
-    const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_WITH_RANGE);
-    await expect(card).toHaveScreenshot("balancing-row-with-range-empty.png");
-  });
-
-  test("no range, empty", async ({ page }) => {
-    await presetBalancingSelection(page, [KEY_WITHOUT_RANGE]);
-
-    await goToPageAndWaitFor(page, "/calculator");
-    await selectBalancingKeyFilterCustom(page);
-
-    const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_WITHOUT_RANGE);
-    await expect(card).toHaveScreenshot("balancing-row-no-range-empty.png");
-  });
-});
-
-test.describe("Visual Regression: BalancingRow, Main and Reference Recipes Populated", () => {
-  const testBalancingRow = (prefix: string, propKey: PropKey, recipeIds: RecipeID[]) => {
-    test(makeRecipesTestName(prefix, recipeIds), async ({ page, browserName }) => {
-      await presetBalancingSelection(page, [propKey]);
-
-      await goToPageAndPasteRecipes(page, browserName, recipeIds);
-      await selectBalancingKeyFilterCustom(page);
-
-      const card = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
-      await expect(card).toHaveScreenshot(
-        makeRecipesScreenshotFilename(`balancing-row-${prefix}`, recipeIds),
-      );
-    });
-  };
-
-  const testCases: [string, PropKey][] = [
-    ["with range", KEY_WITH_RANGE],
-    ["no range", KEY_WITHOUT_RANGE],
-    ["mixed ref vals", KEY_MIXED_REF_VALS],
-  ];
-
-  for (const [prefix, propKey] of testCases) {
-    testBalancingRow(prefix, propKey, [RecipeID.Main]);
-    testBalancingRow(prefix, propKey, [RecipeID.Main, RecipeID.RefA]);
-    testBalancingRow(prefix, propKey, [RecipeID.Main, RecipeID.RefB]);
-    testBalancingRow(prefix, propKey, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-    testBalancingRow(prefix, propKey, [RecipeID.RefA]);
-    testBalancingRow(prefix, propKey, [RecipeID.RefB]);
-    testBalancingRow(prefix, propKey, [RecipeID.RefA, RecipeID.RefB]);
+    // An issue would outline its rows and add a chip to the header, muddying the shots.
+    const targets = cases.map((c) => [c.propKey, targetOff(c.propKey, c.off)] as const);
+    const report = WASM_BRIDGE.validate_recipe_targets(
+      getLightRecipe(RecipeID.Main),
+      targets as never,
+      TARGET_FEASIBILITY_REL_TOL,
+      [],
+      undefined,
+    ) as { issues: unknown[] };
+    expect(report.issues).toEqual([]);
   }
+
+  expect(mainShown(KEY_NO_TARGET)).toBeGreaterThan(0);
 });
 
-test.describe("Visual Regression: BalancingView, Main and Reference Recipes Populated", () => {
-  const testBalancingView = (recipeIds: RecipeID[]) => {
-    test(makeRecipesTestName("BalancingView", recipeIds), async ({ page, browserName }) => {
-      await presetBalancingSelection(page, [KEY_WITH_RANGE, KEY_WITHOUT_RANGE, KEY_MIXED_REF_VALS]);
+/**
+ * Preset the panel to show `cases` and {@link KEY_NO_TARGET} with their targets, Off by reading
+ * `offBy`, then paste Main and locate the panel. Asserts each row grades as its case says, and that
+ * every row fits without scrolling, so a shot of the panel holds them all.
+ */
+async function goToBalancingWithTargets(
+  page: Page,
+  browserName: string,
+  cases: TargetCase[],
+  offBy: DeltaToggle.Absolute | DeltaToggle.Relative = DeltaToggle.Relative,
+) {
+  await presetBalancingView(page, keysOf(cases), offBy);
+  await presetBalancingTargets(page, targetsOf(cases));
+  await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
 
+  const view = await locateBalancingViewAndExpectVisible(page);
+  await view.scrollIntoViewIfNeeded();
+
+  for (const c of cases) {
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, c.propKey);
+    await expect(row, c.name).toHaveAttribute("data-status", c.color);
+  }
+  const noTarget = await locateBalancingRowByKeyAndExpectVisible(page, KEY_NO_TARGET);
+  await expect(noTarget).toHaveAttribute("data-status", "");
+
+  const scroller = view.getByTestId("balancing-rows").locator("..");
+  expect(await scroller.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
+
+  await parkCursor(page);
+  return view;
+}
+
+test.describe("Visual Regression: BalancingView, target statuses", () => {
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    for (const [offBy, mode] of [
+      [DeltaToggle.Relative, "rel"],
+      [DeltaToggle.Absolute, "abs"],
+    ] as const) {
+      // Every status, its bar and its off by, the summary strip with its counts, and the legend.
+      // Under Abs, the figures line up on their decimal point, with Met centered on them.
+      test(`every status, off by ${mode}${theme}`, async ({ page, browserName }) => {
+        if (dark) await page.emulateMedia({ colorScheme: "dark" });
+        const view = await goToBalancingWithTargets(page, browserName, BAND_CASES, offBy);
+
+        await expect(view.getByTestId("balancing-summary")).toBeVisible();
+        await expect(view).toHaveScreenshot(`balancing-view-statuses-${mode}${theme}.png`);
+      });
+    }
+
+    test(`every target good, Balanced${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      const view = await goToBalancingWithTargets(page, browserName, BALANCED_CASES);
+
+      await expect(view.getByTestId("balancing-banner")).toBeVisible();
+      await expect(view).toHaveScreenshot(`balancing-view-balanced${theme}.png`);
+    });
+  }
+
+  test("Balanced banner and summary strip take the same height", async ({ page, browserName }) => {
+    const view = await goToBalancingWithTargets(page, browserName, BALANCED_CASES);
+
+    const banner = view.getByTestId("balancing-banner");
+    await expect(banner).toHaveScreenshot("balancing-banner.png");
+    const bannerHeight = (await banner.boundingBox())!.height;
+
+    // Push one target far off, so the banner gives way to the strip and its counts.
+    const { propKey } = BALANCED_CASES[2];
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
+    await row.getByTestId(`balancing-row-${propKey}-target`).fill("5");
+    await clearFocusAndHover(page);
+    await expect(row).toHaveAttribute("data-status", Color.GraphRedDull);
+
+    const summary = view.getByTestId("balancing-summary");
+    await expect(summary).toContainText("2 of 3 within 5%");
+    await expect(summary).toHaveScreenshot("balancing-summary.png");
+    expect((await summary.boundingBox())!.height).toBe(bannerHeight);
+  });
+
+  test("legend", async ({ page, browserName }) => {
+    const view = await goToBalancingWithTargets(page, browserName, BAND_CASES);
+
+    await expect(view.getByTestId("balancing-legend")).toHaveScreenshot("balancing-legend.png");
+  });
+
+  test("met row", async ({ page, browserName }) => {
+    await goToBalancingWithTargets(page, browserName, BAND_CASES);
+
+    const { propKey } = BAND_CASES[0];
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
+    await expect(row.getByTestId(`balancing-row-${propKey}-target-met`)).toBeVisible();
+    await expect(row).toHaveScreenshot("balancing-row-met.png");
+  });
+
+  test("narrow panel", async ({ page, browserName }) => {
+    const view = await goToBalancingWithTargets(page, browserName, BAND_CASES);
+
+    // Narrower than the rows' columns need, so the header's actions wrap and the rows scroll
+    await view.evaluate((el) => {
+      (el as HTMLElement).style.width = "380px";
+    });
+    await page.waitForTimeout(200);
+    await expect(view).toHaveScreenshot("balancing-view-narrow.png");
+  });
+});
+
+test.describe("Visual Regression: BalancingRow target input", () => {
+  test("clear button shows on hover, and on focus", async ({ page, browserName }) => {
+    await goToBalancingWithTargets(page, browserName, BAND_CASES);
+
+    // The close row, as it rests, then with its target hovered, then focused
+    const { propKey } = BAND_CASES[2];
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
+    const input = row.getByTestId(`balancing-row-${propKey}-target`);
+    const clear = row.getByTestId(`balancing-row-${propKey}-clear-target`);
+
+    await expect(clear).toHaveCSS("opacity", "0");
+    await expect(row).toHaveScreenshot("balancing-row-close.png");
+
+    await input.hover();
+    await expect(clear).toHaveCSS("opacity", "1");
+    await expect(row).toHaveScreenshot("balancing-row-clear-target-hover.png");
+
+    await parkCursor(page);
+    await input.focus();
+    await expect(clear).toHaveCSS("opacity", "1");
+    await expect(row).toHaveScreenshot("balancing-row-clear-target-focus.png");
+  });
+});
+
+test.describe("Visual Regression: BalancingView settings", () => {
+  test("settings dropdown, Custom and Abs", async ({ page, browserName }) => {
+    await presetBalancingView(page, keysOf(BAND_CASES), DeltaToggle.Absolute);
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    await openBalancingPanelSettings(page);
+    const settings = page.getByTestId("panel-settings-panel");
+    await expect(settings).toBeVisible();
+    await expect(settings).toHaveScreenshot("balancing-settings.png");
+  });
+});
+
+test.describe("Visual Regression: BalancingRow, Empty State", () => {
+  test("no recipe, no target", async ({ page }) => {
+    await presetBalancingView(page, [KEY_NO_TARGET]);
+    await goToPageAndWaitFor(page, "/calculator");
+
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, KEY_NO_TARGET);
+    await expect(row).toHaveScreenshot("balancing-row-empty.png");
+  });
+});
+
+test.describe("Visual Regression: BalancingRow, reference buttons", () => {
+  // A reference without a value for the key keeps its column, but hides its button.
+  const testMixedRefVals = (recipeIds: RecipeID[]) => {
+    test(makeRecipesTestName("mixed ref vals", recipeIds), async ({ page, browserName }) => {
+      await presetBalancingView(page, [KEY_MIXED_REF_VALS]);
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
-      await selectBalancingKeyFilterCustom(page);
 
-      const view = await locateBalancingViewAndExpectVisible(page);
-      await expect(view).toHaveScreenshot(
-        makeRecipesScreenshotFilename("balancing-view", recipeIds),
+      const row = await locateBalancingRowByKeyAndExpectVisible(page, KEY_MIXED_REF_VALS);
+      await clearFocusAndHover(page);
+      await expect(row).toHaveScreenshot(
+        makeRecipesScreenshotFilename("balancing-row-mixed-ref-vals", recipeIds),
       );
     });
   };
 
-  testBalancingView([RecipeID.Main]);
-  testBalancingView([RecipeID.Main, RecipeID.RefA]);
-  testBalancingView([RecipeID.Main, RecipeID.RefB]);
-  testBalancingView([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-  testBalancingView([RecipeID.RefA]);
-  testBalancingView([RecipeID.RefB]);
-  testBalancingView([RecipeID.RefA, RecipeID.RefB]);
+  testMixedRefVals([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+  testMixedRefVals([RecipeID.RefA, RecipeID.RefB]);
 });
 
 test.describe("Visual Regression: BalancingRow remove button, highlights", () => {
@@ -186,29 +347,29 @@ test.describe("Visual Regression: BalancingRow remove button, highlights", () =>
   });
 
   test("highlights for warnings and errors", async ({ page, browserName }) => {
-    await presetBalancingSelection(page, [KEY_UNAFFECTABLE]);
+    await presetBalancingView(page, [KEY_UNAFFECTABLE]);
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectBalancingKeyFilterCustom(page);
 
     const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_UNAFFECTABLE);
     const input = card.getByTestId(`balancing-row-${KEY_UNAFFECTABLE}-target`);
 
     await input.fill("2");
+    await clearFocusAndHover(page);
     await expect(card).toHaveScreenshot("balancing-row-warning-highlight.png");
 
     await input.fill("-2");
+    await clearFocusAndHover(page);
     await expect(card).toHaveScreenshot("balancing-row-error-highlight.png");
   });
 });
 
 test.describe("Visual Regression: BalancingRow priority toggle", () => {
   test("priority marker at each of the four priority states", async ({ page }) => {
-    await presetBalancingSelection(page, [KEY_WITH_RANGE]);
+    await presetBalancingView(page, [KEY_PRIORITY]);
     await goToPageAndWaitFor(page, "/calculator");
-    await selectBalancingKeyFilterCustom(page);
 
-    const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_WITH_RANGE);
-    const priorityButton = card.getByTestId(`balancing-row-${KEY_WITH_RANGE}-priority`);
+    const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_PRIORITY);
+    const priorityButton = card.getByTestId(`balancing-row-${KEY_PRIORITY}-priority`);
 
     await expect(card).toHaveScreenshot("balancing-row-priority-normal.png");
 
@@ -227,17 +388,17 @@ test.describe("Visual Regression: BalancingRow priority toggle", () => {
 
 test.describe("Visual Regression: BalancingView balancing issues", () => {
   test("warnings and errors hint and dropdown", async ({ page, browserName }) => {
-    await presetBalancingSelection(page, [KEY_WITH_RANGE, KEY_UNAFFECTABLE]);
+    await presetBalancingView(page, [KEY_PRIORITY, KEY_UNAFFECTABLE]);
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectBalancingKeyFilterCustom(page);
 
-    let card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_WITH_RANGE);
-    let input = card.getByTestId(`balancing-row-${KEY_WITH_RANGE}-target`);
+    let card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_PRIORITY);
+    let input = card.getByTestId(`balancing-row-${KEY_PRIORITY}-target`);
     await input.fill("-2");
 
     card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_UNAFFECTABLE);
     input = card.getByTestId(`balancing-row-${KEY_UNAFFECTABLE}-target`);
     await input.fill("2");
+    await clearFocusAndHover(page);
 
     const view = await locateBalancingViewAndExpectVisible(page);
     await expect(view).toHaveScreenshot("balancing-view-warnings-and-error-highlights.png");
