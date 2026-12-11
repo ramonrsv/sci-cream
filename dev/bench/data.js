@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796971704297,
+  "lastUpdate": 1796972155635,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -890585,6 +890585,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/62e9d3c645fc4f2596074d78525af32edfb61fca"
         },
         "date": 1796970482415,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "noreply@anthropic.com",
+            "name": "Claude",
+            "username": "claude"
+          },
+          "committer": {
+            "email": "ramonesibello@gmail.com",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be",
+          "message": "Add ingredient category hues and status inks\n\nThe first step of the frontend redesign: color tokens only, nothing uses them yet.\n\n- `--color-ingredient-*`: one hue per ingredient `Category`, a light and a dark set, with\n  `IngredientColor` and `ingredientColor(category)` to read them. Exhaustive by type, so a new\n  category cannot ship without a hue.\n- `--color-status-*-ink`: text inks for the four status colors, each at least 4.5:1 on page and\n  surface in light and 5.5:1 in dark, with `StatusInk` and `statusInk(color)`.\n\nA unit test checks that every token is defined in both themes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T01:52:14-05:00",
+          "tree_id": "d710ba7d8c3b4cee9fcaf2e344900e24861864bf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be"
+        },
+        "date": 1796972063487,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
