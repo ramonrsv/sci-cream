@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796966528109,
+  "lastUpdate": 1796966532963,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -864738,6 +864738,31 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ec8c2f659be944410dff97219c5fa90261e83567"
         },
         "date": 1796966025870,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "id": "82651b3915d6183f0674fa968ceeeb0a3917e947",
+          "message": "Add ingredient category hues and status inks",
+          "timestamp": "2026-11-05T03:04:08Z",
+          "url": "https://github.com/ramonrsv/sci-cream/pull/1/commits/82651b3915d6183f0674fa968ceeeb0a3917e947"
+        },
+        "date": 1796966531920,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
