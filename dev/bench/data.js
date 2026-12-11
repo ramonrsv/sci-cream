@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796971038024,
+  "lastUpdate": 1796971704297,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -698107,6 +698107,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 773,
             "range": "37.62",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e9d3c645fc4f2596074d78525af32edfb61fca",
+          "message": "Give the held-memory benches room to settle\n\nAfter a round trip through the routes, the heap takes four purges to\ndrop Blink's caches, then grows once by about 170 KB before it holds\nstill, so two readings first agree on the 7th purge. With 6 allowed,\nthe round-trip bench failed whenever the timing put it on the edge:\nin about a third of CI runs, and in every local run.\n\nAllow 10, and list the readings when the heap still doesn't settle,\nso a failure shows whether it was still falling, rising, or swinging.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:57:47-05:00",
+          "tree_id": "d0148298b38b2e61f5da31f08924a6aab44061ab",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e9d3c645fc4f2596074d78525af32edfb61fca"
+        },
+        "date": 1796971587700,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 51.75,
+            "range": "3.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 52.5,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 58.13,
+            "range": "4.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2375.38,
+            "range": "83.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 402.63,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 415.38,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 432.88,
+            "range": "10.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 20463.88,
+            "range": "56.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.9,
+            "range": "2.75",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 49.76,
+            "range": "27.04",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 92.83,
+            "range": "7.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 927.13,
+            "range": "29.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 62.5,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 66,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 48.38,
+            "range": "2.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 46.88,
+            "range": "2.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 142.63,
+            "range": "4.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 90.75,
+            "range": "3.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 55,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 41.71,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 686.88,
+            "range": "27.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 755.25,
+            "range": "36.05",
             "unit": "ms"
           }
         ]
