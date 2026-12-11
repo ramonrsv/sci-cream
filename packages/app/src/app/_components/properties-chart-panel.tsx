@@ -5,7 +5,7 @@ import type { PropKey, PropRange } from "@workspace/sci-cream";
 
 import { Recipe, filterActiveSlots } from "@/lib/recipe/recipe";
 import { PropertiesChartView } from "@/app/_elements/charts/properties-chart";
-import type { TargetsMap } from "@/app/_elements/watchers/watchers";
+import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { DRAG_HANDLE_ICON_SIZE } from "@/lib/styles/sizes";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 

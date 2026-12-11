@@ -362,7 +362,7 @@ body {
     @apply bg-surface text-txt-prim hover:border-brd-hov active:bg-act;
   }
 
-  /* Filled accent button for a panel's primary action (e.g. the watchers Balance button). */
+  /* Filled accent button for a panel's primary action, e.g. the Balancing panel's Balance button */
   .btn-primary {
     @apply cursor-pointer rounded-xl border border-transparent text-sm leading-tight font-semibold shadow-sm;
     @apply focus-visible:ring-2 focus-visible:outline-none;

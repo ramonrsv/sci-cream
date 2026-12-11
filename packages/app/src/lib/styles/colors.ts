@@ -222,8 +222,8 @@ export const RANGE_BAND_ALPHA = 0.25;
 export const NO_RANGE_GRAY_ALPHA = 0.9;
 
 /**
- * Alpha for reference-recipe tick markers: the chart ticks drawn over bars and the watcher range
- * meter's reference ticks. Applied as color alpha (chart) or element opacity (meter); same value.
+ * Alpha for reference-recipe tick markers: the chart ticks drawn over bars and a range meter's
+ * reference ticks. Applied as color alpha (chart) or element opacity (meter); same value.
  */
 export const REFERENCE_TICK_ALPHA = 0.7;
 

@@ -16,7 +16,7 @@ export function isGradableRange(range: PropRange): boolean {
 }
 
 /**
- * The status of `value` in `range`, graded as the chart and the watchers grade it, with the side
+ * The status of `value` in `range`, graded as the chart and Balancing grade it, with the side
  * it falls on: green within the ideal band, or the acceptable range without one; yellow outside
  * the ideal band; orange just outside the acceptable range; red past that. A property the profile
  * gives no range is not graded.

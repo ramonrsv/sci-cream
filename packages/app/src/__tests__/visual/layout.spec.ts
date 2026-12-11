@@ -123,7 +123,7 @@ test.describe("Visual Regression: Responsive Layout, calculator page", () => {
       await goToPageAndWaitFor(page, "/calculator");
 
       // In addition to providing a better visual representation of the layout, particularly
-      // size variable components like Watchers, it also makes chart snapshots deterministic.
+      // size variable components like Balancing, it also makes chart snapshots deterministic.
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.RefA);
       // Main last so that 'Recipe' is left selected in RecipeEditor
       await pasteRecipeAndWaitForUpdate(page, browserName, RecipeID.Main);

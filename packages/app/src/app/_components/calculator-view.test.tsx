@@ -181,20 +181,20 @@ describe("CalculatorView", () => {
     // TotalSolids is unconditionally shown, so its balancing row exists even for empty recipes.
     const TOTAL_SOLIDS = PropKey.TotalSolids;
     const targetInput = () =>
-      screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}-target`) as HTMLInputElement;
+      screen.getByTestId(`balancing-row-${String(TOTAL_SOLIDS)}-target`) as HTMLInputElement;
 
-    it("hydrates stored targets into the watchers panel", async () => {
-      localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [TOTAL_SOLIDS]: 30 }));
+    it("hydrates stored targets into the balancing panel", async () => {
+      localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [TOTAL_SOLIDS]: 30 }));
       render(<CalculatorView />);
       await act(async () => {});
       expect(targetInput().value).toBe("30");
     });
 
-    it("persists watcher target edits to localStorage", async () => {
+    it("persists balancing target edits to localStorage", async () => {
       render(<CalculatorView />);
       fireEvent.change(targetInput(), { target: { value: "12" } });
       await act(async () => {});
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
       expect(stored[TOTAL_SOLIDS]).toBe(12);
     });
   });

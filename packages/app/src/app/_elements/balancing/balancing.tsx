@@ -391,7 +391,7 @@ export function BalancingRow({
   const met = status?.met === true;
   const lean = status?.offFrac ?? (status && isUsableNumber(value) ? Math.sign(value) : 0);
   const name = prop_key_as_med_str(propKey);
-  const testIdPrefix = `watcher-card-${String(propKey)}`;
+  const testIdPrefix = `balancing-row-${String(propKey)}`;
 
   const issueBorderClass = issue ? ISSUE_CLASSES[issue.severity].card : "";
   const issueTextClass = issue ? ISSUE_CLASSES[issue.severity].text : "";
@@ -735,7 +735,7 @@ function TargetLegend() {
  * affected rows are marked, and the Balance button is disabled while any error stands (warnings
  * are advisory).
  */
-export function WatchersView({
+export function BalancingView({
   main,
   refs = [],
   toolbarPrefix,
@@ -774,20 +774,20 @@ export function WatchersView({
   });
 
   const [pinnedTotal, setPinnedTotal] = usePersistedState<number | undefined>(
-    STORAGE_KEYS.watcherTotal,
+    STORAGE_KEYS.balancingTotal,
     undefined,
   );
   const [autoBalance, setAutoBalance] = autoBalanceState ?? [false, undefined];
 
   // Targets can be caller-owned via `targetState`, else they are persisted locally as a fallback.
   const localTargetsState = usePersistedState<TargetsMap>(
-    targetsState === undefined ? STORAGE_KEYS.watcherTargets : undefined,
+    targetsState === undefined ? STORAGE_KEYS.balancingTargets : undefined,
     {},
   );
   const [targets, setTargets] = targetsState ?? localTargetsState;
 
   const [priorities, setPriorities] = usePersistedState<PrioritiesMap>(
-    STORAGE_KEYS.watcherPriorities,
+    STORAGE_KEYS.balancingPriorities,
     {},
   );
 
@@ -1092,7 +1092,7 @@ export function WatchersView({
             !enabledProps.some((k) => isUsableNumber(getDisplayValue(k, main)))
           }
           title="Fill targets for all watched properties from the current recipe"
-          data-testid="watchers-fill-all-main"
+          data-testid="balancing-fill-all-main"
         >
           <ArrowDown size={COMPONENT_ACTION_ICON_SIZE - 8} />
           <span className="pr-0.5 text-sm font-semibold">M</span>
@@ -1107,7 +1107,7 @@ export function WatchersView({
               onClick={() => onFillTargetsFrom(ref)}
               disabled={enabledProps.length === 0 || !hasAnyFillable}
               title={`Fill targets for all watched properties from ${ref.id}`}
-              data-testid={`watchers-fill-all-${ref.id}`}
+              data-testid={`balancing-fill-all-${ref.id}`}
             >
               <ArrowDown size={COMPONENT_ACTION_ICON_SIZE - 8} />
               <span className="pr-0.5 text-sm font-semibold">{letter}</span>
@@ -1119,7 +1119,7 @@ export function WatchersView({
           onClick={onClearAllTargets}
           disabled={Object.keys(targets).length === 0}
           title="Clear all target values"
-          data-testid="watchers-clear-targets"
+          data-testid="balancing-clear-targets"
         >
           <Eraser size={COMPONENT_ACTION_ICON_SIZE - 5} />
         </button>
@@ -1140,7 +1140,7 @@ export function WatchersView({
               placeholder={"—"}
               onChange={(e) => setPinnedTotal(parseInputTarget(e))}
               aria-label="Total batch amount in grams"
-              data-testid="watchers-total-input"
+              data-testid="balancing-total-input"
             />
           </div>
           {/* Auto-balance toggle + Balance cluster */}
@@ -1154,7 +1154,7 @@ export function WatchersView({
                 onClick={toggleAutoBalance}
                 aria-pressed={autoBalance}
                 title={autoBalanceTitle}
-                data-testid="watchers-auto-balance-toggle"
+                data-testid="balancing-auto-balance-toggle"
                 data-paused={autoBalancePaused}
               >
                 <RefreshCw size={COMPONENT_ACTION_ICON_SIZE - 6} />
@@ -1168,7 +1168,7 @@ export function WatchersView({
               onClick={onBalance}
               disabled={balanceDisabled}
               title={balanceTitle}
-              data-testid="watchers-balance-button"
+              data-testid="balancing-balance-button"
             >
               Balance
             </button>

@@ -3,14 +3,14 @@ import { test, expect } from "@playwright/test";
 import { PropKey } from "@workspace/sci-cream";
 
 import {
-  setupWatchersForBalancing,
-  getWatcherCardTargetInput,
-  getWatcherCardIssue,
-  getWatchersBalanceButton,
-  getWatchersAutoBalanceToggle,
-  getWatchersTotalInput,
+  setupBalancingPanel,
+  getBalancingRowTargetInput,
+  getBalancingRowIssue,
+  getBalancingBalanceButton,
+  getBalancingAutoBalanceToggle,
+  getBalancingTotalInput,
   getRecipeEditorQtyInputsSignature,
-  type WatcherTargetSet,
+  type BalancingTargetSet,
 } from "@/__tests__/e2e/util";
 
 import { formatTimeBenchmarkResultForUpload } from "@/__benches__/util";
@@ -46,7 +46,7 @@ const SETTLE_TIMEOUT = 15_000;
  * Target sets to benchmark across: the typical Auto-heuristic selection, and the worst-case valid
  * set of balanceable keys. Both validation and the solve scale with the number of active targets.
  */
-const TARGET_SETS: { label: string; set: WatcherTargetSet }[] = [
+const TARGET_SETS: { label: string; set: BalancingTargetSet }[] = [
   { label: "auto", set: "auto" },
   { label: "worst-case", set: "worst" },
 ];
@@ -72,10 +72,10 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
 
   for (const { label, set } of TARGET_SETS) {
     test(`should measure target validation latency (${label})`, async ({ page, browserName }) => {
-      await setupWatchersForBalancing(page, browserName, set, KEY);
+      await setupBalancingPanel(page, browserName, set, KEY);
 
-      const targetInput = getWatcherCardTargetInput(page, KEY);
-      const issue = getWatcherCardIssue(page, KEY);
+      const targetInput = getBalancingRowTargetInput(page, KEY);
+      const issue = getBalancingRowIssue(page, KEY);
       const metStr = await targetInput.inputValue();
 
       await doBenchmarkTimeMeasurements(`Target validation (${label})`, async () => {
@@ -91,10 +91,10 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
     });
 
     test(`should measure balance operation latency (${label})`, async ({ page, browserName }) => {
-      await setupWatchersForBalancing(page, browserName, set, KEY);
+      await setupBalancingPanel(page, browserName, set, KEY);
 
-      const totalInput = getWatchersTotalInput(page);
-      const balanceButton = getWatchersBalanceButton(page);
+      const totalInput = getBalancingTotalInput(page);
+      const balanceButton = getBalancingBalanceButton(page);
 
       // Alternate the pinned total so each balance sizes the recipe differently from the previous
       // result, guaranteeing an observable recipe change while the full target set is solved.
@@ -121,13 +121,13 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
       page,
       browserName,
     }) => {
-      await setupWatchersForBalancing(page, browserName, set, KEY);
+      await setupBalancingPanel(page, browserName, set, KEY);
 
-      const autoToggle = getWatchersAutoBalanceToggle(page);
+      const autoToggle = getBalancingAutoBalanceToggle(page);
       await autoToggle.click();
       await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
 
-      const totalInput = getWatchersTotalInput(page);
+      const totalInput = getBalancingTotalInput(page);
       let i = 0;
 
       await doBenchmarkTimeMeasurements(`Auto-balance re-balance (${label})`, async () => {
@@ -150,13 +150,13 @@ test.describe("Balancing Responsiveness Performance Benchmarks", () => {
       page,
       browserName,
     }) => {
-      await setupWatchersForBalancing(page, browserName, set, KEY);
+      await setupBalancingPanel(page, browserName, set, KEY);
 
-      const autoToggle = getWatchersAutoBalanceToggle(page);
+      const autoToggle = getBalancingAutoBalanceToggle(page);
       await autoToggle.click();
       await expect(autoToggle).toHaveAttribute("aria-pressed", "true");
 
-      const totalInput = getWatchersTotalInput(page);
+      const totalInput = getBalancingTotalInput(page);
 
       // Capture settled signatures once so runs can await each by positive equality; a bare
       // `.not.toBe` could match a transient mid-solve render. Guard that the two states differ.

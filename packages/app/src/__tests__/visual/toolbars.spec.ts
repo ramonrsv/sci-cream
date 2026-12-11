@@ -9,9 +9,9 @@ import {
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
   selectRecipeByName,
-  presetWatcherSelection,
-  locateWatcherCardByKeyAndExpectVisible,
-  selectWatchersKeyFilterCustom,
+  presetBalancingSelection,
+  locateBalancingRowByKeyAndExpectVisible,
+  selectBalancingKeyFilterCustom,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
 import { PropKey } from "@workspace/sci-cream";
@@ -62,13 +62,13 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         await expect(toolbar).toHaveScreenshot(`toolbar-recipes-properties-view-${screenshot}.png`);
       });
 
-      test("toolbar overflow - calculator - watchers view", async ({ page, browserName }) => {
+      test("toolbar overflow - calculator - balancing view", async ({ page, browserName }) => {
         page.setViewportSize(viewport);
 
         const TOTAL_SOLIDS = PropKey.TotalSolids;
         const SUCRALOSE = PropKey.Sucralose;
 
-        await presetWatcherSelection(page, [TOTAL_SOLIDS, SUCRALOSE]);
+        await presetBalancingSelection(page, [TOTAL_SOLIDS, SUCRALOSE]);
 
         // Paste two recipes to ensure that the fill-targets-from-ref buttons are visible
         await goToPageAndPasteRecipes(page, browserName, [
@@ -78,19 +78,19 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         ]);
 
         // Select the "Custom" key filter so the preset selection shows
-        await selectWatchersKeyFilterCustom(page);
+        await selectBalancingKeyFilterCustom(page);
 
         // Set targets to cause error and warnings so that the popup buttons are visible
-        let card = await locateWatcherCardByKeyAndExpectVisible(page, TOTAL_SOLIDS);
-        let input = card.getByTestId(`watcher-card-${TOTAL_SOLIDS}-target`);
+        let card = await locateBalancingRowByKeyAndExpectVisible(page, TOTAL_SOLIDS);
+        let input = card.getByTestId(`balancing-row-${TOTAL_SOLIDS}-target`);
         await input.fill("-2");
-        card = await locateWatcherCardByKeyAndExpectVisible(page, SUCRALOSE);
-        input = card.getByTestId(`watcher-card-${SUCRALOSE}-target`);
+        card = await locateBalancingRowByKeyAndExpectVisible(page, SUCRALOSE);
+        input = card.getByTestId(`balancing-row-${SUCRALOSE}-target`);
         await input.fill("2");
 
-        const toolbar = page.locator("#watchers-panel .toolbar");
+        const toolbar = page.locator("#balancing-panel .toolbar");
         await expect(toolbar).toHaveScreenshot(
-          `toolbar-calculator-watchers-view-${screenshot}.png`,
+          `toolbar-calculator-balancing-view-${screenshot}.png`,
         );
       });
     });

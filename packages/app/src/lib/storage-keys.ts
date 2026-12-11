@@ -1,5 +1,5 @@
 /**
- * Version of the sci-cream keys in saved selections, watcher targets, and priorities: `PropKey`
+ * Version of the sci-cream keys in saved selections, balancing targets, and priorities: `PropKey`
  * names, and `CompKey` numbers in the composition views. This should be bumped, which resets that
  * saved state, whenever the variants of `CompKey`, `RatioKey`, or `FpdKey` change in name or order.
  */
@@ -22,17 +22,17 @@ export const STORAGE_KEYS = {
   calculatorProfile: "calculator-profile",
   groupBy: "group-by",
 
-  // ---- Watchers: targets, priorities, total, show toggles; keys via useKeyFilterState -----------
-  watcherTargets: `watcher-targets${SCKV}`,
-  watcherPriorities: `watcher-priorities${SCKV}`,
-  watcherTotal: "watcher-total",
+  // ---- Balancing: targets, priorities, total, show toggles; keys via useKeyFilterState ----------
+  balancingTargets: `balancing-targets${SCKV}`,
+  balancingPriorities: `balancing-priorities${SCKV}`,
+  balancingTotal: "balancing-total",
 
   // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx | :slot -----------
   propertiesPanelView: `properties-panel-view${SCKV}`,
   propertiesOverviewPanelView: `properties-overview-panel-view${SCKV}`, // Also :profile-open
   compositionBreakdownPanelView: `composition-breakdown-panel-view${SCKV}`,
   propertiesChartPanelView: `properties-chart-panel-view${SCKV}`,
-  watchersPanelView: `watchers-panel-view${SCKV}`,
+  balancingPanelView: `balancing-panel-view${SCKV}`,
   recipeEditorPanel: "recipe-editor-panel",
   recipeSearchPropertiesView: `recipe-search-properties-view${SCKV}`,
   recipeSharePropertiesView: `share-properties-view${SCKV}`,

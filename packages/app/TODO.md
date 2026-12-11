@@ -15,11 +15,11 @@
 - [ ] `ShareErrorNotice` and `BatchErrorNotice` are byte-identical but for their `data-testid`.
       Share one view-level notice element, distinct from the inline `ActionError`.
 - [ ] Add `height` prop to `PropertiesTable` so that it can adapt the number of properties shown.
-- [ ] Targets not selected for balancing in `Watchers` can show in `PropertiesChart`; investigate.
+- [ ] Targets not selected for balancing in `Balancing` can show in `PropertiesChart`; investigate.
 - [ ] In the `PropertiesChart` tooltip, move the numeric value to the left so it does not overflow.
-- [ ] Make the reference and target ticks in `PropertiesBarChart` more visible. Also in watchers?
+- [ ] Make the reference and target ticks in `PropertiesBarChart` more visible. Also in Balancing?
 - [ ] Move the remaining inline icon `size={…}` literals (12, 13, 14 in `batch-builder`,
-      `batch-checklist`, `list-detail-shell`, `watcher-issues`) into named `styles/sizes` constants.
+      `batch-checklist`, `list-detail-shell`, `balancing`) into named `styles/sizes` constants.
 - [ ] Make the mobile docs contents panel overlay the article rather than push it down: at scroll
       offset 0 anchoring is suppressed, so opening shifts the body down and closing snaps it back.
       `.doc-toc` is already sticky, so `absolute inset-x-0 top-full` below `md`, plus dismiss keys.
@@ -91,7 +91,7 @@
 - [ ] Add more color to the interface, particularly the action buttons, favourite, rating badges.
 - [ ] Add support for different units of measurement (weight, energy, temperature) at the UI level.
 - [ ] Make a grouped `GroupBy` the default; it starts `Ungrouped` to match the first server render.
-- [ ] Add a way to resize a recipe without re-balancing it, probably beside `WatchersView`'s
+- [ ] Add a way to resize a recipe without re-balancing it, probably beside `BalancingView`'s
       total-amount input: scale every ingredient row to the new total rather than solving.
 - [ ] Pin a clapping-hands glyph the way `DELTA_GLYPH` is pinned and use it for `Rating.Great` in
       place of lucide's `Trophy`; U+1F44F extends the existing `U+1f44d-1f44e` face range.

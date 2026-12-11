@@ -192,7 +192,7 @@ export function PropertiesOverviewView({
 
   const empty = isRecipeEmpty(main);
 
-  // Values are already % of the mix; grade them rounded, as the row shows and watchers do.
+  // Values are already % of the mix; grade them rounded, as the row shows and Balancing does.
   const rows = empty
     ? []
     : keys.map((propKey) => {

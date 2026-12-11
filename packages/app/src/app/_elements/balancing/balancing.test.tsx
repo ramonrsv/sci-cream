@@ -6,7 +6,7 @@ import { render, screen, cleanup, fireEvent, act } from "@testing-library/react"
 
 import userEvent from "@testing-library/user-event";
 
-import { BalancingRow, WatchersView, type TargetsMap } from "@/app/_elements/watchers/watchers";
+import { BalancingRow, BalancingView, type TargetsMap } from "@/app/_elements/balancing/balancing";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { makeEmptyRecipe } from "@/lib/recipe/recipe";
@@ -82,17 +82,17 @@ describe("BalancingRow", () => {
 
   it("shows the property's name, its value now, and no target", () => {
     renderRow();
-    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    const row = screen.getByTestId(`balancing-row-${MSNF}`);
     expect(row).toHaveTextContent(prop_key_as_med_str(MSNF));
-    expect(screen.getByTestId(`watcher-card-${MSNF}-value`).textContent).not.toBe("");
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("No target");
+    expect(screen.getByTestId(`balancing-row-${MSNF}-value`).textContent).not.toBe("");
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent("No target");
     expect(row).toHaveAttribute("data-status", "");
-    expect(screen.queryByTestId(`watcher-card-${MSNF}-bar-fill`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${MSNF}-bar-fill`)).not.toBeInTheDocument();
   });
 
   it("offers no clear button without a target", () => {
     renderRow();
-    expect(screen.queryByTestId(`watcher-card-${MSNF}-clear-target`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${MSNF}-clear-target`)).not.toBeInTheDocument();
   });
 
   it("clears the target from the button inside the target box", () => {
@@ -104,50 +104,50 @@ describe("BalancingRow", () => {
 
   it("marks a target the value matches as shown as met, with a check and a green row", () => {
     renderRow({ target: mainValue(MSNF) });
-    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    const row = screen.getByTestId(`balancing-row-${MSNF}`);
     expect(row).toHaveAttribute("data-status", Color.GraphGreen);
     expect(row.style.backgroundColor).not.toBe("");
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-met`)).toBeInTheDocument();
-    expect(screen.queryByTestId(`watcher-card-${MSNF}-bar-fill`)).not.toBeInTheDocument();
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("Met");
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-met`)).toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${MSNF}-bar-fill`)).not.toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent("Met");
   });
 
   it("shows how far off a target within 5% is, in green, with no check or tint", () => {
     renderRow({ target: mainValue(MSNF) / 0.98 });
-    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    const row = screen.getByTestId(`balancing-row-${MSNF}`);
     expect(row).toHaveAttribute("data-status", Color.GraphGreen);
     expect(row.style.backgroundColor).toBe("");
-    expect(screen.queryByTestId(`watcher-card-${MSNF}-target-met`)).not.toBeInTheDocument();
-    expect(screen.getByTestId(`watcher-card-${MSNF}-bar-fill`)).toBeInTheDocument();
-    const delta = screen.getByTestId(`watcher-card-${MSNF}-target-delta`);
+    expect(screen.queryByTestId(`balancing-row-${MSNF}-target-met`)).not.toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${MSNF}-bar-fill`)).toBeInTheDocument();
+    const delta = screen.getByTestId(`balancing-row-${MSNF}-target-delta`);
     expect(delta).toHaveTextContent("\u22122%");
     expect(delta.style.color).not.toBe("");
   });
 
   it("grades a value under its target, and runs the bar left of the target", () => {
     renderRow({ target: mainValue(MSNF) / 0.88 });
-    const row = screen.getByTestId(`watcher-card-${MSNF}`);
+    const row = screen.getByTestId(`balancing-row-${MSNF}`);
     expect(row).toHaveAttribute("data-status", Color.GraphOrange);
     expect(row.style.backgroundColor).toBe("");
-    const fill = screen.getByTestId(`watcher-card-${MSNF}-bar-fill`);
+    const fill = screen.getByTestId(`balancing-row-${MSNF}-bar-fill`);
     expect(parseFloat(fill.style.left)).toBeLessThan(50);
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("\u221212%");
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent("\u221212%");
   });
 
   it("runs the bar right of the target for a value over it, signed plus", () => {
     renderRow({ target: mainValue(MSNF) / 1.3 });
-    expect(screen.getByTestId(`watcher-card-${MSNF}`)).toHaveAttribute(
+    expect(screen.getByTestId(`balancing-row-${MSNF}`)).toHaveAttribute(
       "data-status",
       Color.GraphRedDull,
     );
-    expect(parseFloat(screen.getByTestId(`watcher-card-${MSNF}-bar-fill`).style.left)).toBe(50);
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent("+30%");
+    expect(parseFloat(screen.getByTestId(`balancing-row-${MSNF}-bar-fill`).style.left)).toBe(50);
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent("+30%");
   });
 
   it("shows how far off in the value's units when off by is absolute", () => {
     const value = mainValue(MSNF);
     renderRow({ target: value + 2, deltaToggle: DeltaToggle.Absolute });
-    expect(screen.getByTestId(`watcher-card-${MSNF}-target-delta`)).toHaveTextContent(
+    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent(
       /^\u22122(\.0+)?$/,
     );
   });
@@ -156,7 +156,7 @@ describe("BalancingRow", () => {
     ratios.map((ratio) => {
       cleanup();
       renderRow({ target: mainValue(MSNF) / ratio, deltaToggle: toggle });
-      return screen.getByTestId(`watcher-card-${MSNF}-target-delta`).textContent;
+      return screen.getByTestId(`balancing-row-${MSNF}-target-delta`).textContent;
     });
 
   it("keeps the off by figures one width, decimal point aligned, when absolute", () => {
@@ -186,7 +186,7 @@ describe("BalancingRow", () => {
 
   it("calls onTargetChange with a typed target, and with undefined when it's emptied", () => {
     const { onTargetChange } = renderRow({ target: 9 });
-    const input = screen.getByTestId(`watcher-card-${MSNF}-target`);
+    const input = screen.getByTestId(`balancing-row-${MSNF}-target`);
     fireEvent.change(input, { target: { value: "9.5" } });
     expect(onTargetChange).toHaveBeenLastCalledWith(9.5);
     fireEvent.change(input, { target: { value: "" } });
@@ -196,7 +196,7 @@ describe("BalancingRow", () => {
   it("fills the target from a reference's value, rounded as shown", () => {
     const ref = makeMockRecipe(RecipeID.RefA);
     const { onTargetChange } = renderRow({ refs: [ref] });
-    const button = screen.getByTestId(`watcher-card-${MSNF}-fill-${ref.id}`);
+    const button = screen.getByTestId(`balancing-row-${MSNF}-fill-${ref.id}`);
     expect(button).toHaveAccessibleName(
       `Use ${ref.id} value as ${prop_key_as_med_str(MSNF)} target`,
     );
@@ -207,7 +207,7 @@ describe("BalancingRow", () => {
 
   it("cycles the balancing priority from its marker", () => {
     const { onPriorityChange } = renderRow({ priority: Priority.Critical });
-    const button = screen.getByTestId(`watcher-card-${MSNF}-priority`);
+    const button = screen.getByTestId(`balancing-row-${MSNF}-priority`);
     expect(button).toHaveAttribute("data-priority", Priority.Critical);
     fireEvent.click(button);
     expect(onPriorityChange).toHaveBeenCalledWith(Priority.Low);
@@ -215,22 +215,22 @@ describe("BalancingRow", () => {
 
   it("shows the remove button only when removable, and calls onRemove", () => {
     const { onRemove } = renderRow();
-    fireEvent.click(screen.getByTestId(`watcher-card-${MSNF}-remove`));
+    fireEvent.click(screen.getByTestId(`balancing-row-${MSNF}-remove`));
     expect(onRemove).toHaveBeenCalledTimes(1);
     cleanup();
     renderRow({ removable: false });
-    expect(screen.queryByTestId(`watcher-card-${MSNF}-remove`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${MSNF}-remove`)).not.toBeInTheDocument();
   });
 
   it("marks an issue on the row, by its severity", () => {
     renderRow({ issue: { severity: Severity.Error, titles: ["Too low"] } });
-    const issue = screen.getByTestId(`watcher-card-${MSNF}-issue`);
+    const issue = screen.getByTestId(`balancing-row-${MSNF}-issue`);
     expect(issue).toHaveAttribute("data-severity", Severity.Error);
     expect(issue).toHaveAttribute("title", "Too low");
   });
 });
 
-describe("WatchersView header and summary", () => {
+describe("BalancingView header and summary", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -241,7 +241,7 @@ describe("WatchersView header and summary", () => {
   });
 
   it("is titled Balancing, with its settings behind the gear", () => {
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
     expect(screen.getByTestId("panel-title")).toHaveTextContent("Balancing");
     expect(screen.queryByRole("button", { name: "Delta mode" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("panel-settings-button"));
@@ -251,7 +251,7 @@ describe("WatchersView header and summary", () => {
   });
 
   it("marks the gear changed once off by reads in units", async () => {
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
     const user = userEvent.setup();
     await user.click(screen.getByTestId("panel-settings-button"));
     await selectOption(document.body, "#delta-toggle-select", "Abs");
@@ -259,7 +259,7 @@ describe("WatchersView header and summary", () => {
   });
 
   it("shows neither banner nor summary without a target, and the legend under the rows", () => {
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} />);
+    render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
     expect(screen.queryByTestId("balancing-banner")).not.toBeInTheDocument();
     expect(screen.queryByTestId("balancing-summary")).not.toBeInTheDocument();
     const legend = screen.getByTestId("balancing-legend");
@@ -269,7 +269,9 @@ describe("WatchersView header and summary", () => {
 
   it("shows a green Balanced banner when every target is within 5%", () => {
     const targets = { [MSNF]: mainValue(MSNF), [TOTAL_SOLIDS]: mainValue(TOTAL_SOLIDS) * 0.99 };
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    render(
+      <BalancingView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />,
+    );
     const banner = screen.getByRole("status");
     expect(banner).toHaveAttribute("data-testid", "balancing-banner");
     expect(banner).toHaveTextContent("Balanced");
@@ -279,7 +281,9 @@ describe("WatchersView header and summary", () => {
 
   it("counts the targets within 5%, and the rest by status, while any is further off", () => {
     const targets = { [MSNF]: mainValue(MSNF), [TOTAL_SOLIDS]: mainValue(TOTAL_SOLIDS) * 2 };
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    render(
+      <BalancingView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />,
+    );
     expect(screen.queryByTestId("balancing-banner")).not.toBeInTheDocument();
     const summary = screen.getByTestId("balancing-summary");
     expect(summary).toHaveTextContent("1 of 2 within 5%");
@@ -293,12 +297,14 @@ describe("WatchersView header and summary", () => {
 
   it("leaves a target for an unwatched property out of the count", () => {
     const targets = { [MSNF]: mainValue(MSNF), [NUT_SNF]: 5 };
-    render(<WatchersView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />);
+    render(
+      <BalancingView main={makeMockRecipe(RecipeID.Main)} targetsState={[targets, vi.fn()]} />,
+    );
     expect(screen.getByTestId("balancing-banner")).toHaveTextContent("The target is within 5%.");
   });
 });
 
-describe("WatchersView", () => {
+describe("BalancingView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -310,63 +316,63 @@ describe("WatchersView", () => {
 
   it("renders the default selected properties as cards", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<BalancingView main={main} />);
     // Default selection = properties with a defined acceptable range
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}`)).toBeInTheDocument();
-    expect(screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
-    expect(screen.getByTestId(`watcher-card-${String(SERVING_TEMP)}`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(MSNF)}`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(SERVING_TEMP)}`)).toBeInTheDocument();
   });
 
   it("Auto filter hides default keys that are inactive in the recipe", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
-    expect(screen.getByTestId(`watcher-card-${String(MILK_FAT)}`)).toBeInTheDocument();
+    render(<BalancingView main={main} />);
+    expect(screen.getByTestId(`balancing-row-${String(MILK_FAT)}`)).toBeInTheDocument();
 
     // NutSNF is a default key but inactive (no nuts in the recipe), so it is filtered out by Auto
-    expect(screen.queryByTestId(`watcher-card-${String(NUT_SNF)}`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(NUT_SNF)}`)).not.toBeInTheDocument();
   });
 
   it("Auto filter ignores empty unfiltered ref slots", () => {
     // Empty ref slots reach the view unfiltered; their zero/NaN values must not activate keys.
     render(
-      <WatchersView main={makeEmptyRecipe(0)} refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]} />,
+      <BalancingView main={makeEmptyRecipe(0)} refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]} />,
     );
-    expect(screen.queryByTestId(`watcher-card-${String(EMULS_PER_FAT)}`)).not.toBeInTheDocument();
-    expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(EMULS_PER_FAT)}`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(MILK_FAT)}`)).not.toBeInTheDocument();
 
     // Unconditional keys still render so the panel is never blank.
-    expect(screen.getByTestId(`watcher-card-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
   });
 
   it("hydrates the selection from localStorage on mount", async () => {
-    const persistKey = "test-watcher-view";
+    const persistKey = "test-balancing-view";
     localStorage.setItem(`${persistKey}:selected`, JSON.stringify([TOTAL_FATS]));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} persistKey={persistKey} />);
+    render(<BalancingView main={main} persistKey={persistKey} />);
     await act(async () => {});
 
     // Default filter is Auto (ignores selection); switch to Custom to observe the hydrated set
     await chooseKeyFilter(KeyFilter.Custom);
 
-    expect(screen.getByTestId(`watcher-card-${String(TOTAL_FATS)}`)).toBeInTheDocument();
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}`)).not.toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(TOTAL_FATS)}`)).toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(MSNF)}`)).not.toBeInTheDocument();
   });
 
   it("hydrates target values from localStorage on mount", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    render(<BalancingView main={main} />);
+    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("9.5");
   });
 
   it("persists the selection to localStorage after removal (Custom filter)", async () => {
-    const persistKey = "test-watcher-view";
+    const persistKey = "test-balancing-view";
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} persistKey={persistKey} />);
+    render(<BalancingView main={main} persistKey={persistKey} />);
     // Removal only applies under the Custom filter, where the remove button is shown.
     await chooseKeyFilter(KeyFilter.Custom);
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
+    fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-remove`));
     await act(async () => {});
     const stored = JSON.parse(localStorage.getItem(`${persistKey}:selected`) ?? "[]");
     expect(stored).not.toContain(MSNF);
@@ -375,105 +381,114 @@ describe("WatchersView", () => {
 
   it("persists target value changes to localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    render(<BalancingView main={main} />);
+    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
     expect(stored[MSNF]).toBe(9.5);
   });
 
   it("renders caller-owned targets when targetsState is provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />);
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    render(<BalancingView main={main} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />);
+    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("7.5");
   });
 
   it("routes target edits through the caller-owned setter, not localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const setTargets = vi.fn();
-    render(<WatchersView main={main} targetsState={[{}, setTargets]} />);
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    render(<BalancingView main={main} targetsState={[{}, setTargets]} />);
+    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
     fireEvent.change(input, { target: { value: "9.5" } });
 
     expect(setTargets).toHaveBeenCalledTimes(1);
     // The setter receives a functional updater; apply it to observe the new entry.
     const updater = setTargets.mock.calls[0][0] as (prev: TargetsMap) => TargetsMap;
     expect(updater({})).toEqual({ [MSNF]: 9.5 });
-    expect(localStorage.getItem(STORAGE_KEYS.watcherTargets)).toBeNull();
+    expect(localStorage.getItem(STORAGE_KEYS.balancingTargets)).toBeNull();
   });
 
   it("does not hydrate stored targets when targetsState is caller-owned", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} targetsState={[{}, vi.fn()]} />);
-    const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    render(<BalancingView main={main} targetsState={[{}, vi.fn()]} />);
+    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
     expect(input.value).toBe("");
   });
 
   it("hydrates priorities from localStorage on mount", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
+    localStorage.setItem(
+      STORAGE_KEYS.balancingPriorities,
+      JSON.stringify({ [MSNF]: Priority.High }),
+    );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
-    const button = screen.getByTestId(`watcher-card-${String(MSNF)}-priority`);
+    render(<BalancingView main={main} />);
+    const button = screen.getByTestId(`balancing-row-${String(MSNF)}-priority`);
     expect(button).toHaveAttribute("data-priority", Priority.High);
   });
 
   it("persists priority changes to localStorage when the cycle button is clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<BalancingView main={main} />);
     // Default is Normal; one click cycles to High.
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
+    fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-priority`));
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
     expect(stored[MSNF]).toBe(Priority.High);
   });
 
   it("drops the priority entry when cycled back to Normal, keeping the map sparse", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.Low }));
+    localStorage.setItem(
+      STORAGE_KEYS.balancingPriorities,
+      JSON.stringify({ [MSNF]: Priority.Low }),
+    );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<BalancingView main={main} />);
     // Hydrated as Low; one click advances to Normal, which drops the entry.
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-priority`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
+    fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-priority`));
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
     expect(MSNF in stored).toBe(false);
   });
 
   it("drops a removed key's priority entry from localStorage (Custom filter)", async () => {
-    localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
+    localStorage.setItem(
+      STORAGE_KEYS.balancingPriorities,
+      JSON.stringify({ [MSNF]: Priority.High }),
+    );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<BalancingView main={main} />);
     await chooseKeyFilter(KeyFilter.Custom);
-    fireEvent.click(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
+    fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-remove`));
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
     expect(MSNF in stored).toBe(false);
   });
 
   it("hides remove buttons under the Auto filter and shows them under Custom", async () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
+    render(<BalancingView main={main} />);
     // Default filter is Auto: removal is a no-op there, so no remove buttons are rendered.
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-remove`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(MSNF)}-remove`)).not.toBeInTheDocument();
 
     await chooseKeyFilter(KeyFilter.Custom);
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-remove`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(MSNF)}-remove`)).toBeInTheDocument();
   });
 
   it("passes the active reference recipes to each card", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefB]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[2]]} />);
-    expect(screen.getByTestId(`watcher-card-${String(MSNF)}-ref-Ref B`)).toBeInTheDocument();
-    expect(screen.queryByTestId(`watcher-card-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[2]]} />);
+    expect(screen.getByTestId(`balancing-row-${String(MSNF)}-ref-Ref B`)).toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(MSNF)}-ref-Ref A`)).not.toBeInTheDocument();
   });
 
   // ---- Select persistence -----------------------------------------------------------------
 
   describe("Select persistence", () => {
-    const FILTER_KEY = `${STORAGE_KEYS.watchersPanelView}:filter`;
+    const FILTER_KEY = `${STORAGE_KEYS.balancingPanelView}:filter`;
 
     it("writes the KeyFilter leaf key when the select changes", async () => {
       const recipeCtx = makeMockRecipeContext([]);
       render(
-        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
+        <BalancingView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.balancingPanelView} />,
       );
       await act(async () => {});
 
@@ -487,7 +502,7 @@ describe("WatchersView", () => {
       localStorage.setItem(FILTER_KEY, JSON.stringify(KeyFilter.Custom));
       const recipeCtx = makeMockRecipeContext([]);
       render(
-        <WatchersView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.watchersPanelView} />,
+        <BalancingView main={recipeCtx.recipes[0]} persistKey={STORAGE_KEYS.balancingPanelView} />,
       );
       await act(async () => {});
 
@@ -497,7 +512,7 @@ describe("WatchersView", () => {
   });
 });
 
-describe("WatchersView Balance", () => {
+describe("BalancingView Balance", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -509,27 +524,27 @@ describe("WatchersView Balance", () => {
 
   it("does not render the Balance button when wiring props are absent", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} />);
-    expect(screen.queryByTestId("watchers-balance-button")).not.toBeInTheDocument();
+    render(<BalancingView main={main} />);
+    expect(screen.queryByTestId("balancing-balance-button")).not.toBeInTheDocument();
   });
 
   it("renders the Balance button when both wasmBridge and onApplyBalancedMain are provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.getByTestId("watchers-balance-button")).toBeInTheDocument();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.getByTestId("balancing-balance-button")).toBeInTheDocument();
   });
 
   it("Balance is disabled when no CompKey targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.getByTestId("balancing-balance-button")).toBeDisabled();
   });
 
   it("Balance is enabled when at least one CompKey target is set on a non-empty main", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.getByTestId("balancing-balance-button")).not.toBeDisabled();
   });
 
   it("Balance ignores targets for unwatched keys (filtered out of view)", () => {
@@ -537,25 +552,25 @@ describe("WatchersView Balance", () => {
     // target on it from a prior session must not enable Balance, since the user can't see the
     // card and would be surprised by silent inclusion in the balance call.
     const ENERGY = PropKey.Energy;
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [ENERGY]: 200 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [ENERGY]: 200 }));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.queryByTestId(`watcher-card-${String(ENERGY)}`)).not.toBeInTheDocument();
-    expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.queryByTestId(`balancing-row-${String(ENERGY)}`)).not.toBeInTheDocument();
+    expect(screen.getByTestId("balancing-balance-button")).toBeDisabled();
   });
 
   it("Balance is disabled when the main recipe is empty", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const emptyMain = makeEmptyRecipe(0);
     render(
-      <WatchersView main={emptyMain} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />,
+      <BalancingView main={emptyMain} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />,
     );
-    expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
+    expect(screen.getByTestId("balancing-balance-button")).toBeDisabled();
   });
 
   it("clicking Balance invokes onApplyBalancedMain with a same-length LightRecipe", () => {
     localStorage.setItem(
-      STORAGE_KEYS.watcherTargets,
+      STORAGE_KEYS.balancingTargets,
       JSON.stringify({
         [PropKey.MilkFat]: 14,
         [MSNF]: 10,
@@ -565,8 +580,8 @@ describe("WatchersView Balance", () => {
     );
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={onApply} />);
-    fireEvent.click(screen.getByTestId("watchers-balance-button"));
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={onApply} />);
+    fireEvent.click(screen.getByTestId("balancing-balance-button"));
     expect(onApply).toHaveBeenCalledTimes(1);
     const arg = onApply.mock.calls[0][0] as LightRecipe;
     expect(Array.isArray(arg)).toBe(true);
@@ -580,12 +595,12 @@ describe("WatchersView Balance", () => {
 
   it("attaches only non-Normal priorities to the targets forwarded to balance_recipe", () => {
     localStorage.setItem(
-      STORAGE_KEYS.watcherTargets,
+      STORAGE_KEYS.balancingTargets,
       JSON.stringify({ [MSNF]: 10, [TOTAL_SOLIDS]: 41 }),
     );
     // MSNF is raised to Critical; TOTAL_SOLIDS stays Normal (default) → carries no priority.
     localStorage.setItem(
-      STORAGE_KEYS.watcherPriorities,
+      STORAGE_KEYS.balancingPriorities,
       JSON.stringify({ [MSNF]: Priority.Critical }),
     );
     const main = makeMockRecipe(RecipeID.Main);
@@ -596,8 +611,8 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
-    fireEvent.click(screen.getByTestId("watchers-balance-button"));
+    render(<BalancingView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("balancing-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
     const targets = balanceSpy.mock.calls[0][1];
@@ -608,7 +623,7 @@ describe("WatchersView Balance", () => {
 
   it("forwards a locked row to balance_recipe as [lightIndex, { Amount }]", () => {
     localStorage.setItem(
-      STORAGE_KEYS.watcherTargets,
+      STORAGE_KEYS.balancingTargets,
       JSON.stringify({ [MSNF]: 10, [TOTAL_SOLIDS]: 41 }),
     );
     const main = makeMockRecipe(RecipeID.Main);
@@ -631,15 +646,15 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
-    fireEvent.click(screen.getByTestId("watchers-balance-button"));
+    render(<BalancingView main={main} wasmBridge={spyBridge} onApplyBalancedMain={vi.fn()} />);
+    fireEvent.click(screen.getByTestId("balancing-balance-button"));
 
     expect(balanceSpy).toHaveBeenCalledTimes(1);
     expect(balanceSpy.mock.calls[0][3]).toEqual([[1, { Amount: lockedAmount }]]);
   });
 
   it("surfaces a balance error and does not invoke onApplyBalancedMain when the bridge throws", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -652,8 +667,8 @@ describe("WatchersView Balance", () => {
       validate_recipe_targets: () => ({ issues: [] }),
     } as unknown as WasmBridge;
 
-    render(<WatchersView main={main} wasmBridge={throwingBridge} onApplyBalancedMain={onApply} />);
-    const button = screen.getByTestId("watchers-balance-button");
+    render(<BalancingView main={main} wasmBridge={throwingBridge} onApplyBalancedMain={onApply} />);
+    const button = screen.getByTestId("balancing-balance-button");
     fireEvent.click(button);
 
     expect(onApply).not.toHaveBeenCalled();
@@ -669,7 +684,7 @@ describe("WatchersView Balance", () => {
   });
 });
 
-describe("WatchersView Fill from Ref", () => {
+describe("BalancingView Fill from Ref", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -681,32 +696,34 @@ describe("WatchersView Fill from Ref", () => {
 
   it("renders one fill button per non-empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], ctx.recipes[2]]} />);
-    expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
-    expect(screen.getByTestId("watchers-fill-all-Ref B")).toBeInTheDocument();
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1], ctx.recipes[2]]} />);
+    expect(screen.getByTestId("balancing-fill-all-Ref A")).toBeInTheDocument();
+    expect(screen.getByTestId("balancing-fill-all-Ref B")).toBeInTheDocument();
   });
 
   it("does not render a fill button for an empty ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
     const emptyRefB = makeEmptyRecipe(2);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1], emptyRefB]} />);
-    expect(screen.getByTestId("watchers-fill-all-Ref A")).toBeInTheDocument();
-    expect(screen.queryByTestId("watchers-fill-all-Ref B")).not.toBeInTheDocument();
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1], emptyRefB]} />);
+    expect(screen.getByTestId("balancing-fill-all-Ref A")).toBeInTheDocument();
+    expect(screen.queryByTestId("balancing-fill-all-Ref B")).not.toBeInTheDocument();
   });
 
   it("populates targets for currently-watched keys from the ref's values when clicked", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
     // Sanity-check: target inputs start empty for default-watched keys
-    const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    const msnfInput = screen.getByTestId(
+      `balancing-row-${String(MSNF)}-target`,
+    ) as HTMLInputElement;
     const solidsInput = screen.getByTestId(
-      `watcher-card-${String(TOTAL_SOLIDS)}-target`,
+      `balancing-row-${String(TOTAL_SOLIDS)}-target`,
     ) as HTMLInputElement;
     expect(msnfInput.value).toBe("");
     expect(solidsInput.value).toBe("");
 
-    fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
+    fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
 
     // Both should now hold rounded numbers derived from Ref A's mix properties
     expect(msnfInput.value).not.toBe("");
@@ -716,40 +733,44 @@ describe("WatchersView Fill from Ref", () => {
   });
 
   it("overwrites existing targets when clicked", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 99 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 99 }));
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
-    const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    const msnfInput = screen.getByTestId(
+      `balancing-row-${String(MSNF)}-target`,
+    ) as HTMLInputElement;
     expect(msnfInput.value).toBe("99");
 
-    fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
+    fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
     expect(msnfInput.value).not.toBe("99");
   });
 
   it("snaps imported values to the target composition value format", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
-    fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
 
     // Fixed-point check: re-snapping a step-snapped value to the same step is a no-op. Stronger
     // than a decimal-place check because it catches half-step misses (e.g. 12.7 under step "0.5"
     // would pass a `toFixed(1)` check but isn't a multiple of 0.5).
-    const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    const msnfInput = screen.getByTestId(
+      `balancing-row-${String(MSNF)}-target`,
+    ) as HTMLInputElement;
     const parsed = parseFloat(msnfInput.value);
     expect(parsed).toBe(roundToCompositionValueFormat(parsed));
   });
 
   it("persists filled targets to localStorage", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
-    render(<WatchersView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
-    fireEvent.click(screen.getByTestId("watchers-fill-all-Ref A"));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
+    render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
+    fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
     expect(typeof stored[MSNF]).toBe("number");
   });
 });
 
-describe("WatchersView validation", () => {
+describe("BalancingView validation", () => {
   const MILK_FAT = PropKey.MilkFat;
 
   beforeEach(() => {
@@ -770,22 +791,22 @@ describe("WatchersView validation", () => {
     }) as unknown as WasmBridge;
 
   it("disables Balance and marks the card when validation reports an error", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
       { severity: Severity.Error, keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
     ]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
-    expect(screen.getByTestId("watchers-balance-button")).toBeDisabled();
+    expect(screen.getByTestId("balancing-balance-button")).toBeDisabled();
     expect(screen.getByTestId("issues-chip")).toBeInTheDocument();
     expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 error/);
-    const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
+    const mark = screen.getByTestId(`balancing-row-${String(MILK_FAT)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Error);
   });
 
   it("keeps Balance enabled and marks the card for a warning-only report", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
       {
@@ -794,27 +815,27 @@ describe("WatchersView validation", () => {
         message: "Milk Fat target 99 is outside the reachable range [0, 40]",
       },
     ]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
-    expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
+    expect(screen.getByTestId("balancing-balance-button")).not.toBeDisabled();
     expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 warning/);
-    const mark = screen.getByTestId(`watcher-card-${String(MILK_FAT)}-issue`);
+    const mark = screen.getByTestId(`balancing-row-${String(MILK_FAT)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Warning);
   });
 
   it("shows no issues strip and leaves Balance enabled for an empty report", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([]);
-    render(<WatchersView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.queryByTestId("issues-chip")).not.toBeInTheDocument();
-    expect(screen.queryByTestId(`watcher-card-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
-    expect(screen.getByTestId("watchers-balance-button")).not.toBeDisabled();
+    expect(screen.queryByTestId(`balancing-row-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
+    expect(screen.getByTestId("balancing-balance-button")).not.toBeDisabled();
   });
 });
 
-describe("WatchersView Total amount", () => {
+describe("BalancingView Total amount", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -826,50 +847,50 @@ describe("WatchersView Total amount", () => {
 
   it("does not render the total input without balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} />);
-    expect(screen.queryByTestId("watchers-total-input")).not.toBeInTheDocument();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} />);
+    expect(screen.queryByTestId("balancing-total-input")).not.toBeInTheDocument();
   });
 
   it("is empty when no total is set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    expect(screen.getByTestId("watchers-total-input")).toHaveValue(null);
+    expect(screen.getByTestId("balancing-total-input")).toHaveValue(null);
   });
 
   it("shows the persisted total", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
+    localStorage.setItem(STORAGE_KEYS.balancingTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    expect(screen.getByTestId("watchers-total-input")).toHaveValue(1000);
+    expect(screen.getByTestId("balancing-total-input")).toHaveValue(1000);
   });
 
   it("persists a new total on change", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const input = screen.getByTestId("watchers-total-input");
+    const input = screen.getByTestId("balancing-total-input");
     fireEvent.change(input, { target: { value: "1500" } });
 
     expect(input).toHaveValue(1500);
-    expect(localStorage.getItem(STORAGE_KEYS.watcherTotal)).toBe(JSON.stringify(1500));
+    expect(localStorage.getItem(STORAGE_KEYS.balancingTotal)).toBe(JSON.stringify(1500));
   });
 
   it("clears the total when the input is emptied", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTotal, JSON.stringify(1000));
+    localStorage.setItem(STORAGE_KEYS.balancingTotal, JSON.stringify(1000));
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const input = screen.getByTestId("watchers-total-input");
+    const input = screen.getByTestId("balancing-total-input");
     fireEvent.change(input, { target: { value: "" } });
 
     expect(input).toHaveValue(null);
-    expect(localStorage.getItem(STORAGE_KEYS.watcherTotal)).not.toBe(JSON.stringify(1000));
+    expect(localStorage.getItem(STORAGE_KEYS.balancingTotal)).not.toBe(JSON.stringify(1000));
   });
 });
 
-describe("WatchersView Auto-balance", () => {
+describe("BalancingView Auto-balance", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -881,29 +902,29 @@ describe("WatchersView Auto-balance", () => {
 
   it("does not render the Auto toggle without autoBalanceState", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.queryByTestId("watchers-auto-balance-toggle")).not.toBeInTheDocument();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.queryByTestId("balancing-auto-balance-toggle")).not.toBeInTheDocument();
   });
 
   it("renders the Auto toggle when autoBalanceState is provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={vi.fn()}
         autoBalanceState={[false, vi.fn()]}
       />,
     );
-    expect(screen.getByTestId("watchers-auto-balance-toggle")).toBeInTheDocument();
+    expect(screen.getByTestId("balancing-auto-balance-toggle")).toBeInTheDocument();
   });
 
   it("balances on mount when auto is on and a target is set", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -915,11 +936,11 @@ describe("WatchersView Auto-balance", () => {
   });
 
   it("does not balance when auto is off", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -931,11 +952,11 @@ describe("WatchersView Auto-balance", () => {
   });
 
   it("re-balances when the total changes while auto is on", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -945,16 +966,16 @@ describe("WatchersView Auto-balance", () => {
 
     onApply.mockClear(); // ignore the initial (mount) balance
 
-    fireEvent.change(screen.getByTestId("watchers-total-input"), { target: { value: "1200" } });
+    fireEvent.change(screen.getByTestId("balancing-total-input"), { target: { value: "1200" } });
     expect(onApply).toHaveBeenCalledTimes(1);
   });
 
   it("re-balances when the ingredient set changes while auto is on", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const onApply = vi.fn();
     const { rerender } = render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -975,7 +996,7 @@ describe("WatchersView Auto-balance", () => {
     };
 
     rerender(
-      <WatchersView
+      <BalancingView
         main={withAddedIngredient}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -998,12 +1019,12 @@ describe("WatchersView Auto-balance", () => {
   } as unknown as WasmBridge;
 
   it("surfaces a balance error when auto-balance fails on mount", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
       render(
-        <WatchersView
+        <BalancingView
           main={main}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
@@ -1012,19 +1033,19 @@ describe("WatchersView Auto-balance", () => {
       );
 
       expect(failingBalance).toHaveBeenCalledTimes(1);
-      expect(screen.getByTestId("watchers-balance-button").title).toContain("infeasible");
+      expect(screen.getByTestId("balancing-balance-button").title).toContain("infeasible");
     } finally {
       consoleErrorSpy.mockRestore();
     }
   });
 
   it("surfaces a balance error when a target change makes auto-balance fail", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
       render(
-        <WatchersView
+        <BalancingView
           main={main}
           wasmBridge={throwingBridge}
           onApplyBalancedMain={vi.fn()}
@@ -1034,21 +1055,21 @@ describe("WatchersView Auto-balance", () => {
 
       failingBalance.mockClear(); // ignore the initial (mount) balance
 
-      const input = screen.getByTestId(`watcher-card-${String(MSNF)}-target`);
+      const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`);
       fireEvent.change(input, { target: { value: "12" } });
 
       expect(failingBalance).toHaveBeenCalledTimes(1);
-      expect(screen.getByTestId("watchers-balance-button").title).toContain("infeasible");
+      expect(screen.getByTestId("balancing-balance-button").title).toContain("infeasible");
     } finally {
       consoleErrorSpy.mockRestore();
     }
   });
 
   it("does not balance an empty main even when auto is on", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const onApply = vi.fn();
     render(
-      <WatchersView
+      <BalancingView
         main={makeEmptyRecipe(0)}
         wasmBridge={WASM_BRIDGE}
         onApplyBalancedMain={onApply}
@@ -1060,7 +1081,7 @@ describe("WatchersView Auto-balance", () => {
   });
 
   it("does not balance while a target error stands", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const balanceSpy = vi.fn(() => []);
     const errorBridge = {
@@ -1072,7 +1093,7 @@ describe("WatchersView Auto-balance", () => {
     } as unknown as WasmBridge;
 
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
@@ -1084,7 +1105,7 @@ describe("WatchersView Auto-balance", () => {
   });
 
   it("grays out and flags the Auto toggle as paused when auto is on and a target error stands", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const errorBridge = {
       has_ingredient: () => true,
@@ -1095,7 +1116,7 @@ describe("WatchersView Auto-balance", () => {
     } as unknown as WasmBridge;
 
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
@@ -1103,13 +1124,13 @@ describe("WatchersView Auto-balance", () => {
       />,
     );
 
-    const toggle = screen.getByTestId("watchers-auto-balance-toggle");
+    const toggle = screen.getByTestId("balancing-auto-balance-toggle");
     expect(toggle).toHaveAttribute("data-paused", "true");
     expect(toggle).toHaveClass("opacity-50");
   });
 
   it("does not flag the Auto toggle as paused when auto is off despite a target error", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const errorBridge = {
       has_ingredient: () => true,
@@ -1120,7 +1141,7 @@ describe("WatchersView Auto-balance", () => {
     } as unknown as WasmBridge;
 
     render(
-      <WatchersView
+      <BalancingView
         main={main}
         wasmBridge={errorBridge}
         onApplyBalancedMain={vi.fn()}
@@ -1128,20 +1149,20 @@ describe("WatchersView Auto-balance", () => {
       />,
     );
 
-    const toggle = screen.getByTestId("watchers-auto-balance-toggle");
+    const toggle = screen.getByTestId("balancing-auto-balance-toggle");
     expect(toggle).toHaveAttribute("data-paused", "false");
     expect(toggle).not.toHaveClass("opacity-50");
   });
 
   it("clicking the Auto toggle turns it on and de-emphasizes the Balance button", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
 
     /** Owns the auto-balance toggle state so clicking the toggle updates it. */
     function StatefulAutoView() {
       const autoBalanceState = useState(false);
       return (
-        <WatchersView
+        <BalancingView
           main={main}
           wasmBridge={WASM_BRIDGE}
           onApplyBalancedMain={vi.fn()}
@@ -1151,8 +1172,8 @@ describe("WatchersView Auto-balance", () => {
     }
     render(<StatefulAutoView />);
 
-    const toggle = screen.getByTestId("watchers-auto-balance-toggle");
-    const balance = screen.getByTestId("watchers-balance-button");
+    const toggle = screen.getByTestId("balancing-auto-balance-toggle");
+    const balance = screen.getByTestId("balancing-balance-button");
     expect(toggle).toHaveAttribute("aria-pressed", "false");
     expect(balance).not.toHaveClass("opacity-50");
 
@@ -1163,7 +1184,7 @@ describe("WatchersView Auto-balance", () => {
   });
 });
 
-describe("WatchersView Set from current", () => {
+describe("BalancingView Set from current", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -1175,18 +1196,20 @@ describe("WatchersView Set from current", () => {
 
   it("renders the fill-from-current (M) button with balancing support", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.getByTestId("watchers-fill-all-main")).toBeInTheDocument();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.getByTestId("balancing-fill-all-main")).toBeInTheDocument();
   });
 
   it("populates targets for watched keys from the current recipe when clicked", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    const msnfInput = screen.getByTestId(
+      `balancing-row-${String(MSNF)}-target`,
+    ) as HTMLInputElement;
     expect(msnfInput.value).toBe("");
 
-    fireEvent.click(screen.getByTestId("watchers-fill-all-main"));
+    fireEvent.click(screen.getByTestId("balancing-fill-all-main"));
 
     // The filled value is a finite number snapped to the target composition-value format.
     const parsed = parseFloat(msnfInput.value);
@@ -1195,7 +1218,7 @@ describe("WatchersView Set from current", () => {
   });
 });
 
-describe("WatchersView Clear all targets", () => {
+describe("BalancingView Clear all targets", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -1207,37 +1230,42 @@ describe("WatchersView Clear all targets", () => {
 
   it("is disabled when no targets are set", () => {
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.getByTestId("watchers-clear-targets")).toBeDisabled();
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    expect(screen.getByTestId("balancing-clear-targets")).toBeDisabled();
   });
 
   it("clears every target and empties localStorage when clicked", () => {
     localStorage.setItem(
-      STORAGE_KEYS.watcherTargets,
+      STORAGE_KEYS.balancingTargets,
       JSON.stringify({ [MSNF]: 9.5, [TOTAL_SOLIDS]: 40 }),
     );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const msnfInput = screen.getByTestId(`watcher-card-${String(MSNF)}-target`) as HTMLInputElement;
+    const msnfInput = screen.getByTestId(
+      `balancing-row-${String(MSNF)}-target`,
+    ) as HTMLInputElement;
     expect(msnfInput.value).toBe("9.5");
 
-    fireEvent.click(screen.getByTestId("watchers-clear-targets"));
+    fireEvent.click(screen.getByTestId("balancing-clear-targets"));
 
     expect(msnfInput.value).toBe("");
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherTargets) ?? "{}");
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
     expect(Object.keys(stored)).toHaveLength(0);
   });
 
   it("leaves priorities untouched when clearing targets", () => {
-    localStorage.setItem(STORAGE_KEYS.watcherTargets, JSON.stringify({ [MSNF]: 9.5 }));
-    localStorage.setItem(STORAGE_KEYS.watcherPriorities, JSON.stringify({ [MSNF]: Priority.High }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 9.5 }));
+    localStorage.setItem(
+      STORAGE_KEYS.balancingPriorities,
+      JSON.stringify({ [MSNF]: Priority.High }),
+    );
     const main = makeMockRecipe(RecipeID.Main);
-    render(<WatchersView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
+    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    fireEvent.click(screen.getByTestId("watchers-clear-targets"));
+    fireEvent.click(screen.getByTestId("balancing-clear-targets"));
 
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.watcherPriorities) ?? "{}");
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
     expect(stored[MSNF]).toBe(Priority.High);
   });
 });

@@ -19,7 +19,7 @@ import {
 } from "chart.js";
 
 import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
-import type { TargetsMap } from "@/app/_elements/watchers/watchers";
+import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { useThemeRepaint } from "@/lib/theme";
 import {
   KeyFilter,
@@ -220,7 +220,7 @@ function barCrossAxis(
 
 /**
  * Draws the range-meter overlay: a soft acceptable-range band behind each bar, green over the ideal
- * band and yellow outside it, as the watcher meter's `.range-meter-band`, and each tick-marker
+ * band and yellow outside it, as {@link RangeMeter}'s `.range-meter-band`, and each tick-marker
  * series (reference recipes, balancing targets) across the bars. Geometry tracks the bar elements,
  * mirrored when `options.horizontal`. Reads its data from `options.plugins.rangeMeter`.
  */
@@ -328,7 +328,7 @@ const rangeMeterPlugin: Plugin<"bar", RangeMeterOptions> = {
  * main value, references, and target, so the acceptable-range band (drawn behind the bar) lands
  * on-screen and out-of-range values stay visible. The main recipe is a single status-colored bar
  * (colored per `colorMode`; see {@link resolveStatusColor}); each reference recipe and `targets`
- * ride along as tick markers across the bars — targets in blue to match {@link WatcherCard}'s
+ * ride along as tick markers across the bars — targets in blue to match {@link RangeMeter}'s
  * target tick. Bar heights compare only within a property, so the value axis is left unlabeled.
  *
  * Consumer is responsible for sizing the chart via a parent container.
@@ -377,10 +377,10 @@ export function PropertiesBarChart({
    * Returns the qty-toggled true (unnormalized) value for a property key, or `undefined` when the
    * property is absent or zero — an empty recipe, or a genuinely-zero property. `applyQtyToggle`
    * returns `undefined` for an exact-zero composition, and `getMixProperty` yields `NaN` for an
-   * absent one; both draw no bar, matching {@link WatcherCard}'s range meter.
+   * absent one; both draw no bar.
    *
    * The value is rounded via {@link roundToCompositionValueFormat}, so the bar geometry, the
-   * coloring and the tooltip all read the number the user sees, as {@link WatcherCard} does.
+   * coloring and the tooltip all read the number the user sees, as {@link BalancingRow} does.
    */
   const getPropertyValue = (
     propKey: PropKey,
@@ -462,7 +462,7 @@ export function PropertiesBarChart({
     ];
   });
 
-  /** Soft tints for the bands, matching WatcherCard's `.range-meter-band`. */
+  /** Soft tints for the bands, matching RangeMeter's `.range-meter-band`. */
   const bandColor = addOrUpdateAlpha(mainColor, RANGE_BAND_ALPHA);
   const bandOuterColor = addOrUpdateAlpha(getColor(Color.GraphYellow), RANGE_BAND_ALPHA);
 
@@ -684,7 +684,7 @@ export function PropertiesBarChart({
  * Properties bar chart with an attached toolbar (KeyFilter + NormMode) that owns its own state.
  *
  * `targets` (optional, read-only) is forwarded to the bare chart to draw the balancing targets
- * as tick markers; the calculator page owns the map and threads it from the watchers.
+ * as tick markers; the calculator page owns the map and threads it from Balancing.
  *
  * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by the
  * panel wrapper to inject a drag handle without breaking the toolbar layout.
@@ -740,7 +740,7 @@ export function PropertiesChartView({
    * Auto-filter heuristic: returns all active keys from `DEFAULT_SELECTED_PROPERTIES`.
    *
    * A key is active if it has a non-zero value in any reference recipe, or any ingredient in the
-   * main recipe; see {@link makeAutoHeuristicFunction}. Kept in sync with {@link WatchersView}.
+   * main recipe; see {@link makeAutoHeuristicFunction}. Kept in sync with {@link BalancingView}.
    */
   const autoHeuristic = makeAutoHeuristicFunction(main, refs);
 

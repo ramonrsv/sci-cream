@@ -15,7 +15,7 @@ export const GRID_COLS = { xl: 32, lg: 24, md: 16, sm: 12, xs: 8 };
 /** The key of each of the calculator's panels, in the grid and in its layouts */
 export type GridPanelId =
   | "recipe"
-  | "watchers"
+  | "balancing"
   | "props-chart"
   | "properties"
   | "fpd-graph"
@@ -38,7 +38,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const base = {
     "recipe":      { i: "recipe",      h, resizeHandles: horizVert, minW: 5 },
-    "watchers":    { i: "watchers",    h, resizeHandles: horizVert, minW: 4 },
+    "balancing":   { i: "balancing",   h, resizeHandles: horizVert, minW: 4 },
     "props-chart": { i: "props-chart", h, resizeHandles: horizVert },
     "properties":  { i: "properties",  h, resizeHandles: horizVert, minW: 4 },
     "fpd-graph":   { i: "fpd-graph",   h, resizeHandles: horizVert },
@@ -54,7 +54,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const xlLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
-    update("watchers",    { x:  7, y:     0, w:  12 }),
+    update("balancing",   { x:  7, y:     0, w:  12 }),
     update("props-chart", { x: 19, y:     0, w:  13 }),
     update("properties",  { x:  0, y:     h, w:   7 }),
     update("fpd-graph",   { x:  7, y:     h, w:  10 }),
@@ -65,7 +65,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const lgLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
-    update("watchers",    { x:  7, y:     0, w:  17, h: 7}),
+    update("balancing",   { x:  7, y:     0, w:  17, h: 7}),
     update("props-chart", { x:  7, y:     7, w:  17, h: 7 }),
     update("properties",  { x:  0, y:     h, w:   7 }),
     update("fpd-graph",   { x:  7, y:    14, w:   9, h: 8 }),
@@ -76,7 +76,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const mdLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   6 }),
-    update("watchers",    { x:  6, y:     0, w:  10, h: 7}),
+    update("balancing",   { x:  6, y:     0, w:  10, h: 7}),
     update("props-chart", { x:  6, y:     7, w:  10, h: 7 }),
     update("properties",  { x:  0, y:     h, w:   6 }),
     update("fpd-graph",   { x:  6, y:    14, w:  10, h: 8 }),
@@ -87,7 +87,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const smLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:  5 }),
-    update("watchers",    { x:  5, y:     0, w:  7 }),
+    update("balancing",   { x:  5, y:     0, w:  7 }),
     update("properties",  { x:  0, y:     h, w:  4 }),
     update("props-chart", { x:  4, y:     h, w:  8 }),
     update("fpd-graph",   { x:  0, y: h * 2, w:  6 }),
@@ -98,7 +98,7 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const xsLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:  FW }),
-    update("watchers",    { x:  0, y:     h, w:  FW }),
+    update("balancing",   { x:  0, y:     h, w:  FW }),
     update("props-chart", { x:  0, y: h * 2, w:  FW }),
     update("properties",  { x:  0, y: h * 3, w:  FW }),
     update("fpd-graph",   { x:  0, y: h * 4, w:  FW, h: h - 1 }),

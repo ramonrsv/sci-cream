@@ -735,11 +735,11 @@ export async function goToPageAndPasteRecipes(
 }
 
 /**
- * Inject a watcher-selection list into `localStorage` before navigation, so that `WatchersView`'s
- * mount-time hydration picks it up. Use to control which cards appear in screenshot tests.
+ * Inject a Balancing key selection into `localStorage` before navigation, for `BalancingView` to
+ * hydrate on mount. Use to control which rows appear in screenshot tests.
  */
-export async function presetWatcherSelection(page: Page, propKeys: PropKey[]) {
-  const key = `${STORAGE_KEYS.watchersPanelView}:selected`;
+export async function presetBalancingSelection(page: Page, propKeys: PropKey[]) {
+  const key = `${STORAGE_KEYS.balancingPanelView}:selected`;
 
   await page.addInitScript(
     ([k, keys]) => {
@@ -750,80 +750,80 @@ export async function presetWatcherSelection(page: Page, propKeys: PropKey[]) {
 }
 
 /**
- * Inject a `PropKey`-to-target map into `localStorage` before navigation for the calculator page's
- * mount-time hydration; drives the chart's target ticks (and the watchers) in screenshot tests.
+ * Inject a `PropKey`-to-target map into `localStorage` before navigation, for the calculator to
+ * hydrate on mount. Drives the chart's target ticks and the Balancing panel in screenshot tests.
  */
-export async function presetWatcherTargets(page: Page, targets: Record<string, number>) {
+export async function presetBalancingTargets(page: Page, targets: Record<string, number>) {
   await page.addInitScript(
     ([k, t]) => {
       localStorage.setItem(k, JSON.stringify(t));
     },
-    [STORAGE_KEYS.watcherTargets, targets] as const,
+    [STORAGE_KEYS.balancingTargets, targets] as const,
   );
 }
 
-/** Locate a watcher card by its `PropKey` and assert that it is visible. */
-export async function locateWatcherCardByKeyAndExpectVisible(page: Page, propKey: PropKey) {
-  const card = page.locator(`[data-testid="watcher-card-${propKey}"]`);
+/** Locate a Balancing row by its `PropKey` and assert that it is visible. */
+export async function locateBalancingRowByKeyAndExpectVisible(page: Page, propKey: PropKey) {
+  const card = page.locator(`[data-testid="balancing-row-${propKey}"]`);
   await expect(card).toBeVisible();
   return card;
 }
 
-/** Get the watchers toolbar's Balance button element. */
-export function getWatchersBalanceButton(page: Page) {
-  return page.locator('[data-testid="watchers-balance-button"]');
+/** Get the Balancing toolbar's Balance button element. */
+export function getBalancingBalanceButton(page: Page) {
+  return page.locator('[data-testid="balancing-balance-button"]');
 }
 
-/** Get the watchers toolbar's continuous auto-balance toggle button element. */
-export function getWatchersAutoBalanceToggle(page: Page) {
-  return page.locator('[data-testid="watchers-auto-balance-toggle"]');
+/** Get the Balancing toolbar's continuous auto-balance toggle button element. */
+export function getBalancingAutoBalanceToggle(page: Page) {
+  return page.locator('[data-testid="balancing-auto-balance-toggle"]');
 }
 
-/** Get the watchers toolbar's fill-targets-from-current-recipe (M) button element. */
-export function getWatchersFillAllMainButton(page: Page) {
-  return page.locator('[data-testid="watchers-fill-all-main"]');
+/** Get the Balancing toolbar's fill-targets-from-current-recipe (M) button element. */
+export function getBalancingFillAllMainButton(page: Page) {
+  return page.locator('[data-testid="balancing-fill-all-main"]');
 }
 
-/** Get the watchers toolbar's pinned batch-total (grams) number input element. */
-export function getWatchersTotalInput(page: Page) {
-  return page.locator('[data-testid="watchers-total-input"]');
+/** Get the Balancing toolbar's pinned batch-total (grams) number input element. */
+export function getBalancingTotalInput(page: Page) {
+  return page.locator('[data-testid="balancing-total-input"]');
 }
 
-/** Get a watcher card's numeric target input element for the given `PropKey`. */
-export function getWatcherCardTargetInput(page: Page, propKey: PropKey) {
-  return page.locator(`[data-testid="watcher-card-${propKey}-target"]`);
+/** Get a Balancing row's numeric target input element for the given `PropKey`. */
+export function getBalancingRowTargetInput(page: Page, propKey: PropKey) {
+  return page.locator(`[data-testid="balancing-row-${propKey}-target"]`);
 }
 
 /**
- * Get a watcher card's per-key validation issue marker for `propKey`. Present (any severity) only
+ * Get a Balancing row's per-key validation issue marker for `propKey`. Present (any severity) only
  * when `validate_recipe_targets` flags that key, so it is gated on real validation output.
  */
-export function getWatcherCardIssue(page: Page, propKey: PropKey) {
-  return page.locator(`[data-testid="watcher-card-${propKey}-issue"]`);
+export function getBalancingRowIssue(page: Page, propKey: PropKey) {
+  return page.locator(`[data-testid="balancing-row-${propKey}-issue"]`);
 }
 
-/** Scope of `WatchersPanel`'s `KeyFilterSelect`, in its open settings; read its control and box */
-const WATCHERS_KEY_FILTER_SELECT = '[data-testid="panel-settings-panel"] #key-filter-select';
+/** Scope of `BalancingPanel`'s `KeyFilterSelect`, in its open settings; read its control and box */
+const BALANCING_KEY_FILTER_SELECT = '[data-testid="panel-settings-panel"] #key-filter-select';
 
-/** Open `WatchersPanel`'s settings, behind the gear in its header, where its selects sit */
-export async function openWatchersPanelSettings(page: Page) {
-  await page.locator('#watchers-panel [data-testid="panel-settings-button"]').click();
+/** Open `BalancingPanel`'s settings, behind the gear in its header, where its selects sit */
+export async function openBalancingPanelSettings(page: Page) {
+  await page.locator('#balancing-panel [data-testid="panel-settings-button"]').click();
 }
 
-/** Get `WatchersPanel`'s `KeyFilter` select input element, in its open settings */
-export function getWatchersPanelKeyFilterSelectInput(page: Page) {
-  return getSelectControl(page, WATCHERS_KEY_FILTER_SELECT);
+/** Get `BalancingPanel`'s `KeyFilter` select input element, in its open settings */
+export function getBalancingPanelKeyFilterSelectInput(page: Page) {
+  return getSelectControl(page, BALANCING_KEY_FILTER_SELECT);
 }
 
-/** Get `WatchersPanel`'s whole `KeyFilterSelect` — box, mark, and control — for screenshots. */
-export function getWatchersPanelKeyFilterSelectBox(page: Page) {
-  return getSelectBox(page, WATCHERS_KEY_FILTER_SELECT);
+/** Get `BalancingPanel`'s whole `KeyFilterSelect`: box, mark, and control, for screenshots. */
+export function getBalancingPanelKeyFilterSelectBox(page: Page) {
+  return getSelectBox(page, BALANCING_KEY_FILTER_SELECT);
 }
 
-/** Select `KeyFilter.Custom` in the watchers panel so the preset watcher selection is honored. */
-export async function selectWatchersKeyFilterCustom(page: Page) {
-  await openWatchersPanelSettings(page);
-  const control = getWatchersPanelKeyFilterSelectInput(page);
+/** Select `KeyFilter.Custom` in the Balancing panel so the preset key selection is honored. */
+export async function selectBalancingKeyFilterCustom(page: Page) {
+  await openBalancingPanelSettings(page);
+  const control = getBalancingPanelKeyFilterSelectInput(page);
   await selectOption(page, control, KeyFilter.Custom);
   await page.keyboard.press("Escape"); // close the settings, which cover the rows
 }
@@ -842,10 +842,10 @@ export async function getRecipeEditorQtyInputsSignature(page: Page): Promise<str
  *               selected via `KeyFilter.Custom`; does not include all keys as some resolve to the
  *               same underlying proxies and would clash if targeted simultaneously, a hard error.
  */
-export type WatcherTargetSet = "auto" | "worst";
+export type BalancingTargetSet = "auto" | "worst";
 
 /**
- * Set up the watchers panel for a balancing benchmark
+ * Set up the Balancing panel for a balancing benchmark
  *
  * Seed the target set (`"auto"` = the Auto heuristic, `"worst"` = worst-case set of balanceable
  * keys), paste `recipeId`, and fill targets from the current recipe (M button). Targets then equal
@@ -854,21 +854,21 @@ export type WatcherTargetSet = "auto" | "worst";
  *
  * **Note:** mutates panel selectors and leaves the page on the calculator with `recipeId` pasted.
  */
-export async function setupWatchersForBalancing(
+export async function setupBalancingPanel(
   page: Page,
   browserName: string,
-  targetSet: WatcherTargetSet,
+  targetSet: BalancingTargetSet,
   representativeKey: PropKey,
   recipeId: RecipeID = RecipeID.Main,
 ) {
-  if (targetSet === "worst") await presetWatcherSelection(page, getAllNativeBalancingKeys());
+  if (targetSet === "worst") await presetBalancingSelection(page, getAllNativeBalancingKeys());
 
   await goToPageAndPasteRecipes(page, browserName, [recipeId]);
 
-  if (targetSet === "worst") await selectWatchersKeyFilterCustom(page);
+  if (targetSet === "worst") await selectBalancingKeyFilterCustom(page);
 
-  await locateWatcherCardByKeyAndExpectVisible(page, representativeKey);
-  await getWatchersFillAllMainButton(page).click();
+  await locateBalancingRowByKeyAndExpectVisible(page, representativeKey);
+  await getBalancingFillAllMainButton(page).click();
 }
 
 /**

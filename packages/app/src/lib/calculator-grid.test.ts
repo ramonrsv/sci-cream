@@ -26,11 +26,11 @@ describe("formatLayoutItems", () => {
   });
 
   it("gives `h` only where it differs from the base height", () => {
-    const layout = [item("recipe", 0, 0, 4), item("watchers", 4, 0, 4, 7)];
+    const layout = [item("recipe", 0, 0, 4), item("balancing", 4, 0, 4, 7)];
     expect(formatLayoutItems(layout, "lg")).toBe(
       [
-        `update("recipe",   { x:  0, y:     0, w:   4 }),`,
-        `update("watchers", { x:  4, y:     0, w:   4, h: 7 }),`,
+        `update("recipe",    { x:  0, y:     0, w:   4 }),`,
+        `update("balancing", { x:  4, y:     0, w:   4, h: 7 }),`,
       ].join("\n"),
     );
   });

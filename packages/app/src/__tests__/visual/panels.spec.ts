@@ -25,7 +25,7 @@ import {
   getGroupBySelectInput,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
-  presetWatcherTargets,
+  presetBalancingTargets,
   showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
 import { selectOption } from "@/__tests__/e2e/select";
@@ -86,12 +86,12 @@ test.describe("Visual Regression: Panels, Empty State", () => {
     });
   });
 
-  test("empty watchers panel", async ({ page }) => {
+  test("empty balancing panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
-    const panel = await locatePanelAndExpectVisible(page, "#watchers-panel");
+    const panel = await locatePanelAndExpectVisible(page, "#balancing-panel");
 
     await panel.scrollIntoViewIfNeeded();
-    await expect(panel).toHaveScreenshot("watchers-panel-empty.png");
+    await expect(panel).toHaveScreenshot("balancing-panel-empty.png");
   });
 });
 
@@ -156,14 +156,14 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     });
   };
 
-  const testWatchersPanel = async (recipeIds: RecipeID[]) => {
-    test(makeRecipesTestName("WatchersPanel", recipeIds), async ({ page, browserName }) => {
+  const testBalancingPanel = async (recipeIds: RecipeID[]) => {
+    test(makeRecipesTestName("BalancingPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
-      const panel = await locatePanelAndExpectVisible(page, "#watchers-panel");
+      const panel = await locatePanelAndExpectVisible(page, "#balancing-panel");
 
       await panel.scrollIntoViewIfNeeded();
       await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("watchers-panel", recipeIds),
+        makeRecipesScreenshotFilename("balancing-panel", recipeIds),
       );
     });
   };
@@ -175,7 +175,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     testPropertiesPanel,
     testPropertiesChartPanel,
     testFpdGraphPanel,
-    testWatchersPanel,
+    testBalancingPanel,
   ]) {
     testFunc([RecipeID.Main]);
     testFunc([RecipeID.Main, RecipeID.RefA]);
@@ -508,7 +508,7 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
     test(
       makeRecipesTestName("PropertiesChartPanel targets", recipeIds),
       async ({ page, browserName }) => {
-        await presetWatcherTargets(page, CHART_TARGETS);
+        await presetBalancingTargets(page, CHART_TARGETS);
 
         await goToPageAndPasteRecipes(page, browserName, recipeIds);
         const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
@@ -524,7 +524,7 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
   testPropertiesChartPanelTargets([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
 
   test("PropertiesChartPanel targets, horizontal orientation", async ({ page, browserName }) => {
-    await presetWatcherTargets(page, CHART_TARGETS);
+    await presetBalancingTargets(page, CHART_TARGETS);
 
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
@@ -547,7 +547,7 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
   for (const [mode, suffix] of NORM_MODE_CASES) {
     test(`PropertiesChartPanel normalization (${suffix})`, async ({ page, browserName }) => {
       // Targets give TargetCentered an anchor (it falls back to FullSpread without one)
-      await presetWatcherTargets(page, CHART_TARGETS);
+      await presetBalancingTargets(page, CHART_TARGETS);
 
       await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
       const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");

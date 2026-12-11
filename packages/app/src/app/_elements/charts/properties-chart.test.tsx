@@ -16,7 +16,7 @@ import { PropertiesBarChart, PropertiesChartView } from "@/app/_elements/charts/
 import { computeMeterDomain, valueToMeterPct } from "@/app/_elements/range-meter";
 import { NormMode, NORM_MODE_SHORT_LABELS } from "@/app/_elements/selects/normalize-toggle-select";
 import { ColorMode } from "@/app/_elements/selects/color-toggle-select";
-import type { TargetsMap } from "@/app/_elements/watchers/watchers";
+import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { filterActiveSlots } from "@/lib/recipe/recipe";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
@@ -766,7 +766,7 @@ describe("PropertiesChartView", () => {
       expect(getMixProperty(mixProps, AbsPACPropKey)).toBe(0);
 
       // Neither draws a bar on an empty recipe: a NaN value is not drawable, and a zero value is
-      // treated as absent (`undefined`) — both normalize to NaN, matching WatcherCard's meter.
+      // treated as absent (`undefined`) — both normalize to NaN, matching BalancingRow's meter.
       expect(data.datasets[0].data[getPropIndex(data.labels, EmulsPerFatPropKey)]).toBeNaN();
       expect(data.datasets[0].data[getPropIndex(data.labels, AbsPACPropKey)]).toBeNaN();
     });

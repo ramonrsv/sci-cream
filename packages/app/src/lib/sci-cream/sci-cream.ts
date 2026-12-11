@@ -40,7 +40,7 @@ export function groupEnabledCompKeys(
 /**
  * Default set of property keys shown when the Custom key filter is first initialized.
  *
- * This is used by {@link PropertiesChartView} and {@link WatchersView} to determine which
+ * This is used by {@link PropertiesChartView} and {@link BalancingView} to determine which
  * properties to show by default when the user has not yet selected any custom properties.
  *
  * The set is sci-cream's "typical" balancing keys.
@@ -50,9 +50,9 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set(getTypicalBalan
 /**
  * Keys that are always considered active for the auto heuristic - shown for empty recipes
  *
- * These keys will be shown in the {@link PropertiesChartView} and {@link WatchersView} even if all
+ * These keys will be shown in the {@link PropertiesChartView} and {@link BalancingView} even if all
  * recipe slots are empty. This ensures that there are always some display elements visible in the
- * chart and watchers view, as opposed to a blank panel.
+ * chart and balancing view, as opposed to a blank panel.
  */
 export const UNCONDITIONAL_AUTO_PROPERTIES: Set<PropKey> = new Set([
   PropKey.TotalSolids,
@@ -69,7 +69,7 @@ export const UNCONDITIONAL_AUTO_PROPERTIES: Set<PropKey> = new Set([
  * {@link RatioKey}s are also considered active if the numerator and denominator keys are active.
  * Keys in {@link UNCONDITIONAL_AUTO_PROPERTIES} are always unconditionally considered active.
  *
- * See {@link PropertiesChartView} and {@link WatchersView} for current users of this function.
+ * See {@link PropertiesChartView} and {@link BalancingView} for current users of this function.
  */
 export function makeAutoHeuristicFunction(
   main: Recipe,

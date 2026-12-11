@@ -13,9 +13,9 @@ import {
   getGroupBySelectInput,
   getCompositionBreakdownPanelQtyToggleSelectInput,
   getCompositionBreakdownPanelQtyToggleSelectBox,
-  getWatchersPanelKeyFilterSelectInput,
-  getWatchersPanelKeyFilterSelectBox,
-  openWatchersPanelSettings,
+  getBalancingPanelKeyFilterSelectInput,
+  getBalancingPanelKeyFilterSelectBox,
+  openBalancingPanelSettings,
   showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
 import { getSelectControl, getOpenSelectMenu, selectOption } from "@/__tests__/e2e/select";
@@ -67,10 +67,10 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Select Auto", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    // The watchers panel's select, since the properties panel's offers no `Auto`
-    await openWatchersPanelSettings(page);
-    const selector = getWatchersPanelKeyFilterSelectInput(page);
-    const box = getWatchersPanelKeyFilterSelectBox(page);
+    // The Balancing panel's select, since the properties panel's offers no `Auto`
+    await openBalancingPanelSettings(page);
+    const selector = getBalancingPanelKeyFilterSelectInput(page);
+    const box = getBalancingPanelKeyFilterSelectBox(page);
     await expect(selector).toBeVisible();
 
     await selectOption(page, selector, KeyFilter.Auto);

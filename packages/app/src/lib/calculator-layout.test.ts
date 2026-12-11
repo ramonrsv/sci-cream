@@ -20,9 +20,9 @@ function item(i: string, overrides: Partial<LayoutItem> = {}): LayoutItem {
 /** Build a `ResponsiveLayouts` with three breakpoints and a fixed panel set */
 function makeDefaults(): ResponsiveLayouts {
   return {
-    lg: [item("recipe"), item("watchers", { x: 4 }), item("composition", { x: 8 })],
-    md: [item("recipe"), item("watchers", { x: 4 }), item("composition", { x: 8 })],
-    sm: [item("recipe"), item("watchers", { y: 4 }), item("composition", { y: 8 })],
+    lg: [item("recipe"), item("balancing", { x: 4 }), item("composition", { x: 8 })],
+    md: [item("recipe"), item("balancing", { x: 4 }), item("composition", { x: 8 })],
+    sm: [item("recipe"), item("balancing", { y: 4 }), item("composition", { y: 8 })],
   };
 }
 

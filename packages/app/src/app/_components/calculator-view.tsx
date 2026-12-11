@@ -15,7 +15,7 @@ import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-p
 import { PropertiesPanel } from "@/app/_components/properties-panel";
 import { PropertiesChartPanel } from "@/app/_components/properties-chart-panel";
 import { FpdGraphPanel } from "@/app/_components/fpd-graph-panel";
-import { WatchersPanel } from "@/app/_components/watchers-panel";
+import { BalancingPanel } from "@/app/_components/balancing-panel";
 import {
   makeBalancedRecipeUpdates,
   makeEmptyRecipeContext,
@@ -24,7 +24,7 @@ import {
 } from "@/lib/recipe/recipe";
 import { RecipeEditorPanel } from "@/app/_components/recipe-editor-panel";
 import { GridDebugBar, GridDebugLabel } from "@/app/_elements/grid-debug";
-import type { TargetsMap } from "@/app/_elements/watchers/watchers";
+import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { useSeededWasmResources } from "@/lib/resources/wasm";
 import { REACT_GRID_ROW_HEIGHT } from "@/lib/styles/sizes";
 import {
@@ -74,8 +74,8 @@ export function CalculatorView() {
   // Continuous-balance mode: session-only, off by default; a quantity edit or paste stops it.
   const autoBalanceState = useState(false);
 
-  // Balancing targets: persisted, edited by the watchers panel, read by the properties chart.
-  const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.watcherTargets, {});
+  // Balancing targets: persisted, edited by the Balancing panel, read by the properties chart.
+  const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.balancingTargets, {});
 
   // The profile the main recipe is graded against: persisted, its "auto"s read from the recipe.
   const profileSettingState = usePersistedState<ProfileSetting>(
@@ -104,7 +104,7 @@ export function CalculatorView() {
     onUserQuantityEdit: () => autoBalanceState[STATE_SET](false),
   };
 
-  const watchersPanelProps = {
+  const balancingPanelProps = {
     recipes,
     wasmBridge: wasmResources.wasmBridge,
     onApplyBalancedMain,
@@ -155,7 +155,7 @@ export function CalculatorView() {
     "composition": <CompositionBreakdownPanel recipes={recipes} />,
     "props-chart": <PropertiesChartPanel {...propertiesChartPanelProps} />,
     "fpd-graph":   <FpdGraphPanel recipes={recipes} />,
-    "watchers":    <WatchersPanel {...watchersPanelProps} />,
+    "balancing":   <BalancingPanel {...balancingPanelProps} />,
     "overview":    <PropertiesOverviewPanel {...overviewPanelProps} />,
   };
 

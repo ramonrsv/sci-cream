@@ -415,7 +415,7 @@ Each kind of file has a consistent home:
   `make-recipe-view`, `recipe-share-viewer`, `ingredient-share-viewer`, `signin-form`,
   `signup-form`), calculator panels, the `*-search` composites, and `detail-panel`.
 - **`src/app/_elements/`** — smaller reusable JSX widgets and helpers, grouped in `charts/`,
-  `tables/`, `selects/`, and `watchers/`, with cross-cutting misc (`popup`, `version-badge`,
+  `tables/`, `selects/`, and `balancing/`, with cross-cutting misc (`popup`, `version-badge`,
   `web-vitals`, `text`, …) at the top level.
 - **`src/app/_providers/`** — app-wide React context providers mounted in the root layout
   (`GroupByProvider`, `RetainedStateProvider`, `SessionResourcesProvider`); their context + hooks
@@ -442,12 +442,12 @@ context, and the exported symbol carries the role (`tables/recipe.tsx` exports `
 the category word by default; keep it only when it earns its place:
 
 1. **Base/eponymous module** — a directory's namesake or base abstraction: `selects/select.tsx`,
-   `watchers/watchers.tsx`, `sci-cream/sci-cream.ts`, `batch/batch.ts`, `recipe/recipe.ts`.
+   `balancing/balancing.tsx`, `sci-cream/sci-cream.ts`, `batch/batch.ts`, `recipe/recipe.ts`.
 2. **Inseparable from the kind** — the token names a control/wrapper whose kind is essential and a
    bare noun would underdescribe it: `selects/*-select`, `_providers/*-provider`, the `use-` hook
    prefix. (Contrast `tables/` / `charts/`, which display data named for its subject.)
-3. **Too generic alone** — dropping leaves a bare common word: a watcher's issues in `watchers/`
-   would be `watcher-issues.tsx`, not `issues.tsx`.
+3. **Too generic alone** — dropping leaves a bare common word: the balancing issues in
+   `balancing/` would be `balancing-issues.tsx`, not `issues.tsx`.
 
 Cross-directory bare-name repeats are fine (the path disambiguates), so avoiding them is not a reason
 to keep the word. Each file drops only its own directory's word: the batch-builder reducers are
@@ -456,7 +456,7 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 
 - **`app/_components/calculator-view.tsx`** — the calculator, which `calculator/page.tsx` renders
   at `/calculator`. A responsive drag-and-drop grid (`react-grid-layout`) of seven `*Panel`
-  composites: `RecipeEditorPanel`, `WatchersPanel`, `PropertiesPanel`, `CompositionBreakdownPanel`,
+  composites: `RecipeEditorPanel`, `BalancingPanel`, `PropertiesPanel`, `CompositionBreakdownPanel`,
   `PropertiesChartPanel`, `FpdGraphPanel`, `PropertiesOverviewPanel`.
 - **`app/_components/`** — major/composite components a page renders. The calculator's `*Panel`
   composites each add grid-layout chrome (drag handle, `grid-component` wrapper, slot filter)

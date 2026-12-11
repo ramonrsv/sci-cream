@@ -36,9 +36,8 @@ export interface TargetStatus {
  * The status of `value` against `target`, by how far off it is as a fraction of the target, in the
  * steps of {@link getTargetColor}, so Balancing grades as the app's target colors do: good within
  * one {@link TARGET_COLOR_STEP}, close within two, off within three, and far off past that. It's
- * met only when the two match as shown, rounded as composition values display, as the old
- * Watchers did. A target of zero is good only when met. Undefined when there's no target, or no
- * value to grade.
+ * met only when the two match as shown, rounded as composition values display. A target of zero
+ * is good only when met. Undefined when there's no target, or no value to grade.
  */
 export function targetStatus(
   value: number | undefined,
