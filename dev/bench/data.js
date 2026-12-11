@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796972911893,
+  "lastUpdate": 1797007024099,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -891721,6 +891721,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be"
         },
         "date": 1796972063487,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7a8ec9f1baf182822064de6a6e189a5fab7b4989",
+          "message": "Show ingredient category dots in recipe tables\n\nEach ingredient row in the recipe editor and the composition breakdown\nnow starts with a small dot in its category's hue. Rows with no\nresolved ingredient keep an invisible dot of the same size, so names\nstay aligned.\n\nThe read-only recipe table, in recipe search and shared recipes, marks\neach name too. Its rows hold names, not WASM ingredients, so\nRecipeTable takes an ingredientCategory lookup, which the views fill\nfrom their bridge with bridgeIngredientCategory.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T11:33:02-05:00",
+          "tree_id": "d26d1ce6efe51b55284d64bd05305e8e0494aba8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7a8ec9f1baf182822064de6a6e189a5fab7b4989"
+        },
+        "date": 1797006930935,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
