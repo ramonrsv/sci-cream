@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797027146149,
+  "lastUpdate": 1797027300318,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -702046,6 +702046,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 567.25,
             "range": "34.73",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0e0918d0f829e4dfe1f9c2bd37ced799bb92d633",
+          "message": "Replace Watchers with the Balancing panel\n\nGrade each target by its distance from the value, in the same 5%\nsteps as getTargetColor, now read from one TARGET_COLOR_STEP in\ncolors.ts. Each property is a row with its value, its target, a bar\nshowing how far off it is, the Off by figure and the reference\nbuttons. A row shows the check and \"Met\" only when the value matches\nthe target as displayed; within 5% it shows its Off by in green.\n\nMove the panel onto PanelHeader, with Properties and Off by behind\nthe gear. A banner of fixed height reads \"Balanced\" when every\ntarget is within 5%, else \"N of M within 5%\" with the other counts.\nA legend at the foot of the panel names the steps.\n\nCenter the column headers, set the value bolder than the target, and\nadd a clear button inside each target box, shown on hover or focus.\nIn Abs mode the Off by figures line up on the decimal point, with\n\"Met\" centered on them.\n\nDrop the color mode select and the range, target and refs toggles.\nMove the status ink and tint helpers into colors.ts as statusInkCss\nand statusTintCss, and use them in the Overview too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T16:37:50-05:00",
+          "tree_id": "3b2ee77751d2b5c544e91ee946e1622dc0a0b5fa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0e0918d0f829e4dfe1f9c2bd37ced799bb92d633"
+        },
+        "date": 1797027215324,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.88,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 38.75,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.38,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1927.38,
+            "range": "30.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 292.75,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 294.25,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 319.75,
+            "range": "6.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 15266.5,
+            "range": "51.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 73.57,
+            "range": "3.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 44.35,
+            "range": "21.01",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": -19.93,
+            "range": "78.07",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 768.25,
+            "range": "21.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 47.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.75,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 38.63,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 38.88,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 127.13,
+            "range": "5.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 67.63,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 45.54,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 36.77,
+            "range": "1.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 557.5,
+            "range": "19.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 618.63,
+            "range": "27.45",
             "unit": "ms"
           }
         ]
