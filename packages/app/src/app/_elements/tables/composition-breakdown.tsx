@@ -22,6 +22,7 @@ import {
   useQtyToggleState,
 } from "@/app/_elements/selects/qty-toggle-select";
 import { RecipeSelect, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
+import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
 import { useOrderKeys } from "@/lib/group-by";
 import { applyQtyToggleAndFormat, formatCompositionValue } from "@/lib/comp-value-format";
 import { groupEnabledCompKeys } from "@/lib/sci-cream/sci-cream";
@@ -156,8 +157,9 @@ export function CompositionBreakdown({
           {recipe.ingredientRows.slice(0, visibleRows).map((row) => (
             <tr key={row.index} className="h-6.25">
               <td className={`table-inner-cell ${ingPinCell} p-0`}>
-                <div className="w-48 truncate px-2" title={row.name}>
-                  {row.name}
+                <div className="flex w-48 items-center gap-1.5 px-2" title={row.name}>
+                  <CategoryDot category={row.ingredient && ingredientCategory(row.ingredient)} />
+                  <span className="truncate">{row.name}</span>
                 </div>
               </td>
               <td className={`table-inner-cell comp-val ${qtyPinCell} px-2`}>

@@ -26,6 +26,7 @@ import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
 
 import {
+  Category,
   TsCategory,
   Ingredient,
   into_ingredient_from_spec,
@@ -144,6 +145,33 @@ describe("RecipeTable", () => {
         expect(cells[0].textContent).toBe(light[idx][0]);
         expect(cells[1].textContent?.trim()).toBe(String(light[idx][1]));
       });
+    });
+  });
+
+  describe("Category dots", () => {
+    /** Gives one ingredient of the main recipe a category, as a lookup by name would. */
+    const categoryOf = (name: string) => (name === "Dextrose" ? Category.Sweetener : undefined);
+
+    it("marks each name with the category ingredientCategory gives, or an empty dot", () => {
+      const { container } = render(
+        <RecipeTable recipe={makeMockRecipe(RecipeID.Main)} ingredientCategory={categoryOf} />,
+      );
+      const light = getLightRecipe(RecipeID.Main);
+      container.querySelectorAll("tbody tr").forEach((row, idx) => {
+        const cell = row.querySelector("td")!;
+        const dot = cell.querySelector("span[aria-hidden]")!;
+        if (light[idx][0] === "Dextrose") {
+          expect(dot).toHaveAttribute("data-category", Category.Sweetener);
+        } else {
+          expect(dot).toHaveClass("invisible");
+        }
+        expect(cell.textContent).toBe(light[idx][0]);
+      });
+    });
+
+    it("renders no dots without ingredientCategory", () => {
+      const { container } = render(<RecipeTable recipe={makeMockRecipe(RecipeID.Main)} />);
+      expect(container.querySelectorAll("tbody span[aria-hidden]")).toHaveLength(0);
     });
   });
 
@@ -472,6 +500,24 @@ describe("RecipeEditor", () => {
       const updatedInput = getIngredientNameElement(container, 0);
       expect(updatedInput.value).toBe("2% Milk");
     });
+  });
+
+  it("should mark a resolved ingredient row with its category dot", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    /** The category dot before the name input at the given row index */
+    const dotAt = (index: number) =>
+      getIngredientNameElement(container, index).previousElementSibling as HTMLElement;
+
+    expect(dotAt(0)).toHaveClass("invisible");
+
+    await user.type(getIngredientNameElement(container, 0), "2% Milk");
+
+    await waitFor(() => {
+      expect(dotAt(0)).toHaveAttribute("data-category", Category.Dairy);
+    });
+    expect(dotAt(1)).toHaveClass("invisible");
   });
 
   it("should update quantity on input", async () => {

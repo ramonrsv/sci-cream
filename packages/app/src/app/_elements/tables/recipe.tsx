@@ -12,7 +12,7 @@ import {
   Trash,
 } from "lucide-react";
 
-import type { LightRecipe } from "@workspace/sci-cream";
+import type { Category, LightRecipe } from "@workspace/sci-cream";
 
 import {
   IngredientRow,
@@ -57,6 +57,7 @@ import type { SavedRecipeVersionJson } from "@/lib/data/recipes";
 import { displayVersionName, nextVersionName, validateVersionName } from "@/lib/recipe/version";
 import { RecipeSelect, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
 import { EntryLink } from "@/app/_elements/entry-link";
+import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
@@ -82,7 +83,8 @@ function parseEvaporationInput(e: ChangeEvent<HTMLInputElement>): number | undef
  * suitable for embedding in recipe-search results or save dialogs.
  *
  * An ingredient's name links where `ingredientHref` says, if it does; `linksInNewTab` opens the
- * links in a new tab, for a page that must stay put, such as an embed.
+ * links in a new tab, for a page that must stay put, such as an embed. With `ingredientCategory`,
+ * each name is marked with a {@link CategoryDot} of the category it gives.
  *
  * When water is evaporated, the header and Totals row gain a real Evap (g) column; ingredient rows
  * have no figure of their own, so they merge it into Ingredient via `colSpan`. The Total row also
@@ -94,11 +96,13 @@ export function RecipeTable({
   recipe,
   isValidIngredient,
   ingredientHref,
+  ingredientCategory: categoryOf,
   linksInNewTab = false,
 }: {
   recipe: Recipe;
   isValidIngredient?: (name: string) => boolean;
   ingredientHref?: (name: string) => string | undefined;
+  ingredientCategory?: (name: string) => Category | undefined;
   linksInNewTab?: boolean;
 }) {
   const mixTotal = recipe.mixTotal;
@@ -159,6 +163,12 @@ export function RecipeTable({
                 title={row.name}
                 className={`table-inner-cell max-w-0 truncate px-2 ${invalid ? "-outline-offset-2 outline-red-400 outline-solid" : ""}`}
               >
+                {categoryOf && (
+                  <CategoryDot
+                    category={categoryOf(row.name)}
+                    className="mr-1.5 inline-block align-middle"
+                  />
+                )}
                 {href === undefined ? (
                   row.name
                 ) : (
@@ -284,6 +294,10 @@ export function RecipeEditorTable({
             <tr key={row.index} className="group h-6.25">
               <td className="table-inner-cell max-w-0">
                 <div className="flex items-center">
+                  <CategoryDot
+                    category={row.ingredient && ingredientCategory(row.ingredient)}
+                    className="ml-2"
+                  />
                   <input
                     type="search"
                     value={row.name}
@@ -292,7 +306,7 @@ export function RecipeEditorTable({
                       row.name === "" || hasIngredient(row.name)
                         ? "focus:ring-blue-400"
                         : "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
-                    } min-w-0 flex-1 px-2`}
+                    } min-w-0 flex-1 px-1.5`}
                     placeholder=""
                     list="valid-ingredients"
                   />

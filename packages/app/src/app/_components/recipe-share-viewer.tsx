@@ -13,6 +13,7 @@ import {
 import { LoadAction } from "@/app/_components/detail-panel";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
+import { bridgeIngredientCategory } from "@/app/_elements/category-dot";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
@@ -230,6 +231,7 @@ export function ShareViewer({
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => bridge.has_ingredient(name)}
+        ingredientCategory={(name) => bridgeIngredientCategory(bridge, name)}
         userDefinedNames={userDefinedNames}
         persistKey={embed ? undefined : STORAGE_KEYS.recipeSharePropertiesView}
         linksInNewTab={embed}

@@ -10,6 +10,8 @@ import { builtInIngredientHref } from "@/lib/built-in-link";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import type { Recipe } from "@/lib/recipe/recipe";
 
+import type { Category } from "@workspace/sci-cream";
+
 /**
  * Read-only recipe comments rendered as markdown (GFM, with reference footnotes).
  * `linksInNewTab` opens a link to a page of the app in a new tab, as an embed's must.
@@ -39,6 +41,7 @@ export function RecipeComments({
 export function RecipeDetailBody({
   recipe,
   isValidIngredient,
+  ingredientCategory,
   userDefinedNames,
   persistKey,
   toolbarStart,
@@ -47,6 +50,7 @@ export function RecipeDetailBody({
 }: {
   recipe: Recipe;
   isValidIngredient: (name: string) => boolean;
+  ingredientCategory?: (name: string) => Category | undefined;
   userDefinedNames: ReadonlySet<string>;
   persistKey?: string;
   toolbarStart?: ReactNode;
@@ -68,6 +72,7 @@ export function RecipeDetailBody({
           <RecipeTable
             recipe={recipe}
             isValidIngredient={isValidIngredient}
+            ingredientCategory={ingredientCategory}
             ingredientHref={(name) => builtInIngredientHref(name, userDefinedNames)}
             linksInNewTab={linksInNewTab}
           />

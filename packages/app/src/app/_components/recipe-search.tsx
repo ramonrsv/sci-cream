@@ -31,6 +31,7 @@ import {
 import { Select, type SelectOption } from "@/app/_elements/selects/select";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
+import { bridgeIngredientCategory } from "@/app/_elements/category-dot";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { DETAIL_PANEL_ACTION_ICON_SIZE, LIST_ITEM_MARKER_ICON_SIZE } from "@/lib/styles/sizes";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
@@ -366,6 +367,7 @@ function RecipeDetailPanel({
       <RecipeDetailBody
         recipe={recipe}
         isValidIngredient={(name) => wasmResources.wasmBridge.has_ingredient(name)}
+        ingredientCategory={(name) => bridgeIngredientCategory(wasmResources.wasmBridge, name)}
         userDefinedNames={userDefinedNames}
         persistKey={STORAGE_KEYS.recipeSearchPropertiesView}
         toolbarStart={

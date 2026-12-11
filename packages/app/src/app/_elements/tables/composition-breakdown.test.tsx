@@ -8,6 +8,7 @@ import {
   CompositionBreakdownView,
   getCompKeys,
 } from "@/app/_elements/tables/composition-breakdown";
+import { ingredientCategory } from "@/app/_elements/category-dot";
 import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { getSelectedOptionLabel, getSelectOptionLabels } from "@/__tests__/unit/select";
@@ -755,5 +756,29 @@ describe("CompositionBreakdownView", () => {
 
       expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.Active);
     });
+  });
+});
+
+describe("CompositionBreakdown category dots", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it("should mark each ingredient row with its category, and leave empty rows unmarked", () => {
+    const recipe = makeMockRecipeContext([RecipeID.Main]).recipes[0];
+    const { container } = render(
+      <CompositionBreakdown recipe={recipe} compKeys={[]} qtyToggle={QtyToggle.Quantity} />,
+    );
+    const rows = container.querySelectorAll("#composition-breakdown-table tbody tr");
+
+    recipe.ingredientRows.slice(0, rows.length).forEach((row, idx) => {
+      const dot = rows[idx].querySelector("td span[aria-hidden]")!;
+      if (row.ingredient) {
+        expect(dot).toHaveAttribute("data-category", ingredientCategory(row.ingredient));
+      } else {
+        expect(dot).toHaveClass("invisible");
+      }
+    });
+    expect(recipe.ingredientRows.some((row) => row.ingredient)).toBe(true);
   });
 });
