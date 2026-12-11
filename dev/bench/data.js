@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796970912900,
+  "lastUpdate": 1796970918761,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -866478,6 +866478,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/pull/1/commits/82651b3915d6183f0674fa968ceeeb0a3917e947"
         },
         "date": 1796966531920,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e9d3c645fc4f2596074d78525af32edfb61fca",
+          "message": "Give the held-memory benches room to settle\n\nAfter a round trip through the routes, the heap takes four purges to\ndrop Blink's caches, then grows once by about 170 KB before it holds\nstill, so two readings first agree on the 7th purge. With 6 allowed,\nthe round-trip bench failed whenever the timing put it on the edge:\nin about a third of CI runs, and in every local run.\n\nAllow 10, and list the readings when the heap still doesn't settle,\nso a failure shows whether it was still falling, rising, or swinging.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:57:47-05:00",
+          "tree_id": "d0148298b38b2e61f5da31f08924a6aab44061ab",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e9d3c645fc4f2596074d78525af32edfb61fca"
+        },
+        "date": 1796970917657,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
