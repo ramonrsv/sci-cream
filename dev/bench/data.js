@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796963390606,
+  "lastUpdate": 1796963430374,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -743340,6 +743340,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 817563,
             "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4830c2816fa6909f8d2997054c7b28cded523dee",
+          "message": "Add display labels for profile facets\n\n`FacetAsStr`, in `display.rs`, gives each value of the facet enums\nits label, as `KeyAsStrings` does for keys, but one per value:\n`Style`, `IceCreamTier`, `FrozenYogurtTier`, `IceCreamBase`,\n`GelatoBase`, and `Flavor`. Two-word modifiers are hyphenated, as\nthey read before the style: \"Low-Fat\", \"Egg-Free\", \"Super-Premium\".\n\n`Facet`'s `Display` gives the labels too, so a profile issue reads\n\"The rules of Ice Cream, Custard\", not \"IceCream, Custard\". The\nprofile tree's test report keeps the variant names, so its reviewed\nsnapshots don't change.\n\n`wasm/display.rs` wraps each as `style_as_str` and the rest,\nreturning a `String`, since wasm_bindgen can't return a borrowed\nstr. `optimizations.ts` maps those once, by name, as `styleAsStr`\nand the rest, beside the keys' pre-built lookups.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T16:16:44-05:00",
+          "tree_id": "f84863e68b00d3d29902265c41774c8778a59ee6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4830c2816fa6909f8d2997054c7b28cded523dee"
+        },
+        "date": 1796963331313,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 59678,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 567276,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 46288,
+            "range": "±0.15%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1132057,
+            "range": "±0.37%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
