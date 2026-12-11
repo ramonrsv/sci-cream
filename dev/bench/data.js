@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797026354220,
+  "lastUpdate": 1797026433480,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -814526,6 +814526,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 17.46,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0e0918d0f829e4dfe1f9c2bd37ced799bb92d633",
+          "message": "Replace Watchers with the Balancing panel\n\nGrade each target by its distance from the value, in the same 5%\nsteps as getTargetColor, now read from one TARGET_COLOR_STEP in\ncolors.ts. Each property is a row with its value, its target, a bar\nshowing how far off it is, the Off by figure and the reference\nbuttons. A row shows the check and \"Met\" only when the value matches\nthe target as displayed; within 5% it shows its Off by in green.\n\nMove the panel onto PanelHeader, with Properties and Off by behind\nthe gear. A banner of fixed height reads \"Balanced\" when every\ntarget is within 5%, else \"N of M within 5%\" with the other counts.\nA legend at the foot of the panel names the steps.\n\nCenter the column headers, set the value bolder than the target, and\nadd a clear button inside each target box, shown on hover or focus.\nIn Abs mode the Off by figures line up on the decimal point, with\n\"Met\" centered on them.\n\nDrop the color mode select and the range, target and refs toggles.\nMove the status ink and tint helpers into colors.ts as statusInkCss\nand statusTintCss, and use them in the Overview too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018aLed4oVfmZ6FEStK4WwkD",
+          "timestamp": "2026-12-11T16:37:50-05:00",
+          "tree_id": "3b2ee77751d2b5c544e91ee946e1622dc0a0b5fa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0e0918d0f829e4dfe1f9c2bd37ced799bb92d633"
+        },
+        "date": 1797026329124,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 857.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1024.84,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 803.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 970.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 810.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 977.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 778.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 945.33,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 779.69,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 946.91,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1141.17,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 17.55,
             "unit": "KB"
           },
           {
