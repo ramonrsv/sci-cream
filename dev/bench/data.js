@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796966596865,
+  "lastUpdate": 1796966650848,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -696183,6 +696183,98 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 770.38,
             "range": "30.25",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "name": "ramonrsv",
+            "username": "ramonrsv"
+          },
+          "id": "82651b3915d6183f0674fa968ceeeb0a3917e947",
+          "message": "Add ingredient category hues and status inks",
+          "timestamp": "2026-11-05T03:04:08Z",
+          "url": "https://github.com/ramonrsv/sci-cream/pull/1/commits/82651b3915d6183f0674fa968ceeeb0a3917e947"
+        },
+        "date": 1796966567685,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 128.01,
+            "range": "30.48",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 710,
+            "range": "19.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 41,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 32.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 29.5,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 108.38,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 52.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.12,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.6,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 497.38,
+            "range": "12.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 554.63,
+            "range": "19.07",
             "unit": "ms"
           }
         ]
