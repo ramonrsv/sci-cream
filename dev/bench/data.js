@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796964538682,
+  "lastUpdate": 1796964575150,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -846619,6 +846619,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.04,
             "range": "0.29",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f15e8d62c9f16c7534c59ffc679f32dad76d82bb",
+          "message": "Grade against the profile's ideal bands\n\ngetRangeColor and resolveStatusColor take a PropRange: green within\nthe ideal band, or across the acceptable range where a key has none,\nyellow in the rest of the acceptable range, orange and red past it as\nbefore. This replaces the app's own band, the acceptable range less\n15% of its span at each end, which disagreed with the crate's.\n\nThe watcher meters and the chart's bands tint the acceptable range as\nit grades, green over the ideal band and yellow outside it, and the\nmeter's title gives both.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T22:49:10-05:00",
+          "tree_id": "6951cba396ba9ccfdcd67629a7dfbc2ecfa814af",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f15e8d62c9f16c7534c59ffc679f32dad76d82bb"
+        },
+        "date": 1796964481373,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 65.76,
+            "range": "9.07",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.25,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.19,
+            "range": "4.71",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 163.5,
+            "range": "15.55",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 163.5,
+            "range": "15.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 62.2,
+            "range": "9.04",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.35,
+            "range": "0.39",
             "unit": "ms"
           }
         ]
