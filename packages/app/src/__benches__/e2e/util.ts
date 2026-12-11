@@ -119,8 +119,11 @@ export async function getUsedJSHeapSize(page: Page, browser: string): Promise<nu
 /** How close two readings of {@link getCollectedHeapSize} are once its purges have settled. */
 const SETTLED_HEAP_DIFFERENCE = 16 * 1024;
 
-/** Purges {@link getCollectedHeapSize} makes before it gives up on its readings settling. */
-const MAX_HEAP_PURGES = 6;
+/**
+ * Purges {@link getCollectedHeapSize} makes before it gives up on its readings settling. A round
+ * trip through the routes takes up to seven: four to drop Blink's caches, then one it grows in.
+ */
+const MAX_HEAP_PURGES = 10;
 
 /**
  * The memory `page`'s renderer holds once collected, in bytes: V8's heap, for JavaScript, Blink's,
@@ -134,7 +137,7 @@ const MAX_HEAP_PURGES = 6;
 export async function getCollectedHeapSize(page: Page): Promise<number> {
   const cdp = await page.context().newCDPSession(page);
   try {
-    let last: number | undefined;
+    const sizes: number[] = [];
     for (let i = 0; i < MAX_HEAP_PURGES; i++) {
       await cdp.send("HeapProfiler.collectGarbage");
       await cdp.send("Memory.simulatePressureNotification", { level: "critical" });
@@ -142,10 +145,12 @@ export async function getCollectedHeapSize(page: Page): Promise<number> {
       await page.waitForTimeout(500);
       const heap = await cdp.send("Runtime.getHeapUsage");
       const size = heap.usedSize + heap.embedderHeapUsedSize + heap.backingStorageSize;
+      const last = sizes.at(-1);
       if (last !== undefined && Math.abs(size - last) < SETTLED_HEAP_DIFFERENCE) return size;
-      last = size;
+      sizes.push(size);
     }
-    throw new Error(`The heap didn't settle within ${MAX_HEAP_PURGES} purges`);
+    const readings = sizes.map((size) => (size / (1024 * 1024)).toFixed(2)).join(", ");
+    throw new Error(`The heap didn't settle within ${MAX_HEAP_PURGES} purges: ${readings} MB`);
   } finally {
     await cdp.detach();
   }
