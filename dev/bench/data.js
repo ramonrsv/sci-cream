@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796972238692,
+  "lastUpdate": 1796972287135,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -853588,6 +853588,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.11,
             "range": "0.29",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "noreply@anthropic.com",
+            "name": "Claude",
+            "username": "claude"
+          },
+          "committer": {
+            "email": "ramonesibello@gmail.com",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be",
+          "message": "Add ingredient category hues and status inks\n\nThe first step of the frontend redesign: color tokens only, nothing uses them yet.\n\n- `--color-ingredient-*`: one hue per ingredient `Category`, a light and a dark set, with\n  `IngredientColor` and `ingredientColor(category)` to read them. Exhaustive by type, so a new\n  category cannot ship without a hue.\n- `--color-status-*-ink`: text inks for the four status colors, each at least 4.5:1 on page and\n  surface in light and 5.5:1 in dark, with `StatusInk` and `statusInk(color)`.\n\nA unit test checks that every token is defined in both themes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T01:52:14-05:00",
+          "tree_id": "d710ba7d8c3b4cee9fcaf2e344900e24861864bf",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8cee0ce5401f238cdbbf8738f73aaaa33d6d6be"
+        },
+        "date": 1796972192664,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.2,
+            "range": "6.13",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.81,
+            "range": "1.40",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.74,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 161,
+            "range": "9.75",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 161,
+            "range": "9.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.64,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.55,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
