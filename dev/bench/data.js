@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797026643134,
+  "lastUpdate": 1797026660982,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -814719,6 +814719,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1141.17,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 17.55,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af774a1443758a55381ba50dea22b9b4e1cb75c4",
+          "message": "Rename Watchers to Balancing\n\nThe panel now balances targets rather than watching properties, so\nrename it throughout, with no change in behavior: files and folders,\ncomponents (BalancingView, BalancingPanel, BalancingRow), test ids\n(balancing-row-*, balancing-*), the e2e helpers, the visual specs and\ntheir snapshots, and the grid panel id.\n\nRename the localStorage keys too (balancing-targets,\nbalancing-priorities, balancing-total, balancing-panel-view), so saved\ntargets, panel settings and layouts start fresh once. The app is not\npublic yet, so there is nothing to migrate.\n\nLeave properties-chart.tsx to the Compare work beyond its import and\none link, and keep the old name in the changelog's history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T16:43:05-05:00",
+          "tree_id": "d67c4fc424b8d045e78217a9758bad138bfd3de0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af774a1443758a55381ba50dea22b9b4e1cb75c4"
+        },
+        "date": 1797026541154,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 857.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1024.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 803.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 970.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 810.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 977.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 778.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 945.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 779.7,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 946.91,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1141.18,
             "unit": "KB"
           },
           {
