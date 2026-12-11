@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796962125062,
+  "lastUpdate": 1796963017421,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -691867,6 +691867,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 644.63,
             "range": "29.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1bf495afee6a397f716b78cb165b9ce805213ed4",
+          "message": "Narrow PropKey kind checks to their key names\n\nisCompKey, isRatioKey, and isFpdKey now return type predicates, so a\nchecked key indexes its enum without a cast. The `as string` casts go\ntoo, PropKey being a union of names, and isPropKeyMixScope's doc no\nlonger describes its callers.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T15:35:34-05:00",
+          "tree_id": "d02dc82c660a2c0c55023bfc9f3ec44fe6476fe6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1bf495afee6a397f716b78cb165b9ce805213ed4"
+        },
+        "date": 1796962951932,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 111.8,
+            "range": "69.56",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 740.63,
+            "range": "19.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 40.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 41.38,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 33,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.5,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 109,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 50.75,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 37.53,
+            "range": "1.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.25,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 494.88,
+            "range": "24.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 525.75,
+            "range": "18.40",
             "unit": "ms"
           }
         ]
