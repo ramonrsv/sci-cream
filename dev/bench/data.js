@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797026775741,
+  "lastUpdate": 1797026793886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -857604,6 +857604,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.35,
             "range": "0.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af774a1443758a55381ba50dea22b9b4e1cb75c4",
+          "message": "Rename Watchers to Balancing\n\nThe panel now balances targets rather than watching properties, so\nrename it throughout, with no change in behavior: files and folders,\ncomponents (BalancingView, BalancingPanel, BalancingRow), test ids\n(balancing-row-*, balancing-*), the e2e helpers, the visual specs and\ntheir snapshots, and the grid panel id.\n\nRename the localStorage keys too (balancing-targets,\nbalancing-priorities, balancing-total, balancing-panel-view), so saved\ntargets, panel settings and layouts start fresh once. The app is not\npublic yet, so there is nothing to migrate.\n\nLeave properties-chart.tsx to the Compare work beyond its import and\none link, and keep the old name in the changelog's history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T16:43:05-05:00",
+          "tree_id": "d67c4fc424b8d045e78217a9758bad138bfd3de0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af774a1443758a55381ba50dea22b9b4e1cb75c4"
+        },
+        "date": 1797026709168,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.85,
+            "range": "4.72",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.44,
+            "range": "3.62",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.41,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 147.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 147.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.28,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.53,
+            "range": "0.22",
             "unit": "ms"
           }
         ]
