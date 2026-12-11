@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796965602811,
+  "lastUpdate": 1796965782767,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -694807,6 +694807,102 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 601.25,
             "range": "35.26",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c673aa729e0162443501a496623c64285fed3eb5",
+          "message": "Add the profile editor in an overview panel\n\nThe calculator gains the properties overview's panel, placed after\nevery other panel in each default layout, its body opening with\nProfileEditor: the style, with its tier beside it where the editor is\nwide enough, the base, and the flavor chips.\n\nThe base select leads with Auto and names the detected base beside it,\namber where a chosen base disagrees; in auto, the pressed flavor chips\nare the detected ones, and a chosen chip detection disagrees with is\ndashed. Changing the style resets the tier and base.\n\nThe issues composing the profile's ranges show as a chip in the\noverview's toolbar. The watchers' WatcherIssues becomes IssuesChip in\n_elements/, shared by both panels, with a label naming its issues;\nKeyIssue moves into watchers.tsx.\n\nprofile.ts adds detectProfile, what the recipe reads as for a style,\nmakeProfileSetting, and toggleFlavor. Adding a panel changes the\nstored layouts' fingerprint, so saved layouts reset to the defaults\nonce.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:12-05:00",
+          "tree_id": "fb3de36ca896af5d88ab9eca3ea43afae59d9a71",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c673aa729e0162443501a496623c64285fed3eb5"
+        },
+        "date": 1796965699187,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 111.43,
+            "range": "20.56",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 733.13,
+            "range": "25.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 46.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 44.25,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 32.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 117.13,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 60.5,
+            "range": "3.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 40.27,
+            "range": "1.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.7,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 524.75,
+            "range": "20.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 559.13,
+            "range": "15.24",
             "unit": "ms"
           }
         ]
