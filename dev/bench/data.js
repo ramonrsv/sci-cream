@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796965461276,
+  "lastUpdate": 1796965466764,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862968,6 +862968,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c673aa729e0162443501a496623c64285fed3eb5"
         },
         "date": 1796964942298,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dbb074a5c2c6f1dfaca8d5f93b36e91ca26ad304",
+          "message": "Detect a mix's profile from its MixProperties\n\nThe calculator read the main mix's composition through its getter,\nwhich copies the field into a new WASM object it then had to free,\nand resolved and detected the profile in four calls across the\nboundary.\n\ndetect_profile reads a mix of a style as its base and flavors, with no\ntier. Its WASM export takes MixProperties and reads the composition in\nplace, replacing the exports of detect_base and detect_flavors;\nresolveProfile takes each \"auto\" from the detected profile, so the\ncalculator detects once and frees nothing. A profile's absent tier is\nno longer serialized as null, matching the TS Profile type.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T23:25:19-05:00",
+          "tree_id": "3536176c1dc1c03cdcb50dcbf18771d250c2aca2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dbb074a5c2c6f1dfaca8d5f93b36e91ca26ad304"
+        },
+        "date": 1796965465790,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
