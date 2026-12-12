@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797046999839,
+  "lastUpdate": 1797047110658,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -755995,6 +755995,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.96%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2c5bcc6d9a8b5ee53df863c799b58ff744379084",
+          "message": "Balance at the batch size directly\n\nThe balancer reads only the rows' ingredients, not their amounts, when\nit is given a total, so scaling the rows to 100 g first and resizing\nthe result back to the batch size was extra work. Pass the rows as\nthey stand and the batch size as the total, and apply the result as\nit comes, rounded once.\n\nThe target checks have no total of their own and read evaporation\nagainst the rows' total, so they get the same share of evaporation\nat that total. Locked rows still go as fractions of the batch size,\nso they keep the grams they show. Results are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:27:36-05:00",
+          "tree_id": "cdc0237803544d63a27afc89fe7493708948a02b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2c5bcc6d9a8b5ee53df863c799b58ff744379084"
+        },
+        "date": 1797046966458,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46674,
+            "range": "±0.68%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 399410,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 36415,
+            "range": "±0.46%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 743595,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
