@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797038236752,
+  "lastUpdate": 1797038243698,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -817473,6 +817473,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 17.55,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "85f50151fc02ac19980c84ff5553f4d3fabdb156",
+          "message": "Move batch size into the editor toolbar\n\nReplace the editor's slot dropdown with a Recipe, Ref A and Ref B\ntoggle, and lay the toolbar out in three rows: the toggle with the\ncopy, paste, share and clear actions on the right; Batch (g) with a\nScale icon and Evap with de-evaporate, right-aligned; and the recipe\nname with save-as and save. Scale resizes the shown recipe without\nbalancing it.\n\nThe page now owns the batch size, stored under batch-size in place\nof the old Balancing total, so a saved total resets once.\n\nBalance now always solves at 100 g, then resizes the result to the\nbatch and rounds once. The crate works in fractions of the batch, so\nthis matches balancing at full size; a unit test checks that. Locked\nrows are passed as fractions of the batch. The M, A and B fill\nbuttons are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T19:05:13-05:00",
+          "tree_id": "194710f64c11d88b853498cc88622bdd227eff93",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/85f50151fc02ac19980c84ff5553f4d3fabdb156"
+        },
+        "date": 1797038146679,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 858.37,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1025.59,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 803.66,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 970.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 811.27,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 978.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 778.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 945.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 779.7,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 946.92,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1141.92,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 17.64,
             "unit": "KB"
           },
           {
