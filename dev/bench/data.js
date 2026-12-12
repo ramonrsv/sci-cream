@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797050610227,
+  "lastUpdate": 1797051630478,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -706492,6 +706492,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 771.13,
             "range": "20.21",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114",
+          "message": "Stop the e2e benches hanging on the slot toggle\n\nSince the editor's slot dropdown became a toggle, the memory and\nrecipe responsiveness benches time out on every attempt, leaving the\ne2e_benchmarks job running for hours. They click the slot toggle\nstraight after a bare page.goto, before the page settles, where the\nold dropdown helper skipped selecting the slot already shown.\n\nOpen the calculator with goToPageAndWaitFor for untimed setup, as the\nbalancing benches and e2e tests do, and click a slot only when it is\nnot already checked. Give the benches project a 30 s action timeout\nand the job a 45 minute limit, so a blocked click fails fast and says\nwhy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:33:04-05:00",
+          "tree_id": "f3b76446c52a0633459a4c4020bfaa5221b49eeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114"
+        },
+        "date": 1797051510452,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 55,
+            "range": "1.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 60.25,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 88.88,
+            "range": "9.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3214.75,
+            "range": "78.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 414.75,
+            "range": "4.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 429.5,
+            "range": "7.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 804.63,
+            "range": "5.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 41444.63,
+            "range": "1507.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 64.43,
+            "range": "1.67",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.27,
+            "range": "10.25",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 71.62,
+            "range": "80.46",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 900,
+            "range": "12.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 55.88,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 60,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 45.13,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 51.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 152.63,
+            "range": "10.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 109.88,
+            "range": "4.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 56.43,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 44.42,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 687.75,
+            "range": "16.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 757.13,
+            "range": "19.30",
             "unit": "ms"
           }
         ]
