@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797053256399,
+  "lastUpdate": 1797053413922,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -864437,6 +864437,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.21,
             "range": "0.26",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "248c48ecfe55634254e4ef686d9314b47d6ce4f6",
+          "message": "Require the page to own Balancing's state\n\nBalancingView and BalancingPanel took the targets and auto-balance\nstate as optional props, falling back to a persisted targets map of\ntheir own and no Auto toggle. The fallback only served tests, since\nthe calculator page always passes both.\n\nMake targetsState and autoBalanceState required, drop the fallback,\nand always show the Auto toggle when balancing is supported. The\ntests now wrap each component with the state the page would own.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:33:04-05:00",
+          "tree_id": "29d13fa3a7b8def4a50a689d79cb901df40225d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/248c48ecfe55634254e4ef686d9314b47d6ce4f6"
+        },
+        "date": 1797053293754,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.41,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 25.65,
+            "range": "7.71",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 25.63,
+            "range": "7.70",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 201.5,
+            "range": "11.12",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 201.5,
+            "range": "11.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.11,
+            "range": "7.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4,
+            "range": "0.30",
             "unit": "ms"
           }
         ]
