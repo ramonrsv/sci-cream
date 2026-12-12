@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797047123305,
+  "lastUpdate": 1797047153259,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -860733,6 +860733,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.71,
             "range": "0.34",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2c5bcc6d9a8b5ee53df863c799b58ff744379084",
+          "message": "Balance at the batch size directly\n\nThe balancer reads only the rows' ingredients, not their amounts, when\nit is given a total, so scaling the rows to 100 g first and resizing\nthe result back to the batch size was extra work. Pass the rows as\nthey stand and the batch size as the total, and apply the result as\nit comes, rounded once.\n\nThe target checks have no total of their own and read evaporation\nagainst the rows' total, so they get the same share of evaporation\nat that total. Locked rows still go as fractions of the batch size,\nso they keep the grams they show. Results are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:27:36-05:00",
+          "tree_id": "cdc0237803544d63a27afc89fe7493708948a02b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2c5bcc6d9a8b5ee53df863c799b58ff744379084"
+        },
+        "date": 1797047057558,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.28,
+            "range": "3.93",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.23,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.21,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.65,
+            "range": "3.82",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.14,
+            "range": "0.21",
             "unit": "ms"
           }
         ]
