@@ -1136,7 +1136,7 @@ describe("BalancingView Auto-balance", () => {
     expect(balanceSpy).not.toHaveBeenCalled();
   });
 
-  it("grays out and flags the Auto toggle as paused when auto is on and a target error stands", () => {
+  it("flags the Auto switch as paused, in yellow, when auto is on and a target error stands", () => {
     localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const errorBridge = {
@@ -1158,7 +1158,53 @@ describe("BalancingView Auto-balance", () => {
 
     const toggle = screen.getByTestId("balancing-auto-balance-toggle");
     expect(toggle).toHaveAttribute("data-paused", "true");
-    expect(toggle).toHaveClass("opacity-50");
+    expect(toggle).toHaveAccessibleName("Auto-balance (paused)");
+    expect(toggle).toHaveAttribute("data-state", "paused");
+    expect(screen.getByTestId("balancing-auto-balance-track")).toHaveAttribute(
+      "data-state",
+      "paused",
+    );
+  });
+
+  it("keeps the Balance label as Auto turns on, showing the state on the Auto half", () => {
+    const main = makeMockRecipe(RecipeID.Main);
+    const { rerender } = render(
+      <BalancingView
+        main={main}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+        autoBalanceState={[false, vi.fn()]}
+      />,
+    );
+    expect(screen.getByTestId("balancing-balance-button")).toHaveTextContent(/^Balance$/);
+    expect(screen.getByTestId("balancing-auto-balance-track")).toHaveAttribute("data-state", "off");
+    // Quiet grey while off, so that Balance stays the one filled button
+    const toggle = screen.getByTestId("balancing-auto-balance-toggle");
+    expect(toggle).toHaveAttribute("data-state", "off");
+    expect(toggle).toHaveClass("bg-page");
+    expect(toggle).not.toHaveClass("btn-primary");
+    // A repeat icon in place of the word, still named for screen readers and in its tooltip
+    expect(toggle).toHaveTextContent(/^$/);
+    expect(toggle).toContainElement(screen.getByTestId("balancing-auto-balance-icon"));
+    expect(toggle).toHaveAccessibleName("Auto-balance");
+    expect(toggle.title).toMatch(/^Auto-balance/);
+
+    rerender(
+      <BalancingView
+        main={main}
+        wasmBridge={WASM_BRIDGE}
+        onApplyBalancedMain={vi.fn()}
+        autoBalanceState={[true, vi.fn()]}
+      />,
+    );
+    expect(screen.getByTestId("balancing-balance-button")).toHaveTextContent(/^Balance$/);
+    expect(screen.getByTestId("balancing-auto-balance-toggle")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("balancing-auto-balance-track")).toHaveAttribute("data-state", "on");
+    expect(screen.getByTestId("balancing-auto-balance-toggle")).toHaveAttribute("data-state", "on");
+    expect(screen.getByTestId("balancing-auto-balance-toggle")).not.toHaveClass("bg-page");
   });
 
   it("does not flag the Auto toggle as paused when auto is off despite a target error", () => {

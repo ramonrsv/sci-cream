@@ -13,7 +13,7 @@ import {
 import {
   AlertCircle,
   AlertTriangle,
-  ArrowDown,
+  ArrowDownToLine,
   Check,
   ChevronDown,
   ChevronsUp,
@@ -37,6 +37,7 @@ import {
   useKeyFilterState,
 } from "@/app/_elements/selects/key-filter-select";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
+import { SLOT_MARK_CLASSES } from "@/app/_elements/selects/recipe-select";
 import { useOrderKeys } from "@/lib/group-by";
 import {
   applyQtyToggle,
@@ -723,10 +724,11 @@ function TargetLegend() {
  * Selection, targets (when not caller-owned), and priorities are persisted to `localStorage` on
  * every change; on mount, initial values are hydrated from storage when present (else default).
  *
- * The header's actions are an issues chip, fill-all-targets buttons for the current recipe and
- * each non-empty reference, a clear button, an Auto toggle (continuous balancing via
- * `autoBalanceState`), and a Balance button (runs the WASM balancer, then calls
- * `onApplyBalancedMain`). Balancing needs a `wasmBridge`, so bare renders stay read-only. Balance
+ * An issues chip follows the panel's name. The header's actions are a quiet fill group, filling
+ * every target from the current recipe or a non-empty reference or clearing them, and the one
+ * filled control, Balance (runs the WASM balancer, then calls `onApplyBalancedMain`), with an
+ * attached Auto switch for continuous balancing via `autoBalanceState`. Balancing needs a
+ * `wasmBridge`, so bare renders stay read-only. Balance
  * sizes the recipe to `batchSize`, set in the recipe editor, else keeps its current total.
  *
  * When a `wasmBridge` is present, targets are validated live via `validate_recipe_targets`: a
@@ -1070,85 +1072,65 @@ export function BalancingView({
     </div>
   );
 
+  const mainFillable = enabledProps.some((k) => isUsableNumber(getDisplayValue(k, main)));
+
   const actions = (balancingSupported || nonEmptyRefs.length > 0) && (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1 pr-1.5">
-      {/* Issues cluster */}
-      {(issues.length > 0 || balanceError !== undefined) && (
-        <IssuesChip label="Balancing issues" issues={issues} extraError={balanceError} />
-      )}
-      {/* Fill-targets cluster: fill targets from ref (A/B), from current (M), or clear */}
-      <div className="flex items-center">
-        <button
-          className="action-button flex items-center px-1"
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 pr-1.5">
+      <div
+        role="group"
+        aria-label="Fill targets from"
+        className="bg-page flex shrink-0 items-center rounded-lg p-0.5"
+      >
+        <span className="text-txt-sec flex items-center gap-1 pr-1 pl-1 text-xs" aria-hidden>
+          <ArrowDownToLine size={COMPONENT_ACTION_ICON_SIZE - 9} />
+          Fill
+        </span>
+        <FillButton
+          mark={0}
+          letter="M"
           onClick={() => onFillTargetsFrom(main)}
-          disabled={
-            enabledProps.length === 0 ||
-            !enabledProps.some((k) => isUsableNumber(getDisplayValue(k, main)))
-          }
+          disabled={enabledProps.length === 0 || !mainFillable}
           title="Fill targets for all watched properties from the current recipe"
-          data-testid="balancing-fill-all-main"
-        >
-          <ArrowDown size={COMPONENT_ACTION_ICON_SIZE - 8} />
-          <span className="pr-0.5 text-sm font-semibold">M</span>
-        </button>
+          testId="balancing-fill-all-main"
+        />
         {nonEmptyRefs.map((ref) => {
-          const letter = ref.id.replace(/^Ref\s*/, "").trim() || ref.id;
           const hasAnyFillable = enabledProps.some((k) => isUsableNumber(getDisplayValue(k, ref)));
           return (
-            <button
+            <FillButton
               key={ref.id}
-              className="action-button flex items-center px-1"
+              mark={refs.indexOf(ref) + 1}
+              letter={ref.id.replace(/^Ref\s*/, "").trim() || ref.id}
               onClick={() => onFillTargetsFrom(ref)}
               disabled={enabledProps.length === 0 || !hasAnyFillable}
               title={`Fill targets for all watched properties from ${ref.id}`}
-              data-testid={`balancing-fill-all-${ref.id}`}
-            >
-              <ArrowDown size={COMPONENT_ACTION_ICON_SIZE - 8} />
-              <span className="pr-0.5 text-sm font-semibold">{letter}</span>
-            </button>
+              testId={`balancing-fill-all-${ref.id}`}
+            />
           );
         })}
+        <span aria-hidden className="bg-brd mx-0.5 h-3.5 w-px" />
         <button
-          className="action-button flex items-center px-1"
+          type="button"
+          className={`${FILL_BUTTON_CLASSES} text-txt-sec px-1`}
           onClick={onClearAllTargets}
           disabled={Object.keys(targets).length === 0}
           title="Clear all target values"
+          aria-label="Clear all target values"
           data-testid="balancing-clear-targets"
         >
-          <Eraser size={COMPONENT_ACTION_ICON_SIZE - 5} />
+          <Eraser size={COMPONENT_ACTION_ICON_SIZE - 8} aria-hidden />
         </button>
       </div>
       {balancingSupported && (
-        <>
-          {/* Auto-balance toggle + Balance cluster */}
-          <div className="flex items-center gap-1">
-            {/* Auto-balance (continuous) toggle */}
-            <button
-              className={`flex items-center gap-0.5 px-1 py-0.5 ${
-                autoBalance ? "btn-primary" : "action-button"
-              } ${autoBalancePaused ? "opacity-50" : ""}`}
-              onClick={toggleAutoBalance}
-              aria-pressed={autoBalance}
-              title={autoBalanceTitle}
-              data-testid="balancing-auto-balance-toggle"
-              data-paused={autoBalancePaused}
-            >
-              <RefreshCw size={COMPONENT_ACTION_ICON_SIZE - 6} />
-            </button>
-            {/* Balance button */}
-            <button
-              className={`btn-primary px-2 py-0.5 ${
-                balanceError ? "issue-border-error border" : ""
-              } ${autoBalance ? "opacity-50" : ""}`}
-              onClick={onBalance}
-              disabled={balanceDisabled}
-              title={balanceTitle}
-              data-testid="balancing-balance-button"
-            >
-              Balance
-            </button>
-          </div>
-        </>
+        <BalanceButton
+          onBalance={onBalance}
+          disabled={balanceDisabled}
+          title={balanceTitle}
+          failed={balanceError !== undefined}
+          autoBalance={autoBalance}
+          autoBalancePaused={autoBalancePaused}
+          autoBalanceTitle={autoBalanceTitle}
+          onToggleAutoBalance={toggleAutoBalance}
+        />
       )}
     </div>
   );
@@ -1160,7 +1142,11 @@ export function BalancingView({
         toolbarPrefix={toolbarPrefix}
         settings={{ content: settings, changed: !auto || deltaToggle !== DeltaToggle.Relative }}
         trailing={actions}
-      />
+      >
+        {(issues.length > 0 || balanceError !== undefined) && (
+          <IssuesChip label="Balancing issues" issues={issues} extraError={balanceError} />
+        )}
+      </PanelHeader>
       <TargetsSummary statuses={statuses} />
       <div className="min-h-0 flex-1 overflow-auto">
         <BalancingRows
@@ -1178,6 +1164,142 @@ export function BalancingView({
         />
       </div>
       {enabledProps.length > 0 && <TargetLegend />}
+    </div>
+  );
+}
+
+/** Classes shared by the buttons in the Balancing header's fill group */
+const FILL_BUTTON_CLASSES =
+  "focus-visible:ring-foc flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 " +
+  "text-xs font-semibold whitespace-nowrap hover:bg-surface focus-visible:ring-2 " +
+  "focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40";
+
+/**
+ * A button in the Balancing header's fill group, filling every watched target from one recipe. It
+ * carries the recipe's slot mark from the editor's slot toggle, solid for the recipe and a ring or
+ * a dashed ring for the references, so the letter reads as the same recipe across the page.
+ */
+function FillButton({
+  mark,
+  letter,
+  onClick,
+  disabled,
+  title,
+  testId,
+}: {
+  /** The recipe's index among the slots, choosing its mark from {@link SLOT_MARK_CLASSES} */
+  mark: number;
+  letter: string;
+  onClick: () => void;
+  disabled: boolean;
+  title: string;
+  testId: string;
+}) {
+  return (
+    <button
+      type="button"
+      className={`${FILL_BUTTON_CLASSES} text-txt-prim`}
+      onClick={onClick}
+      disabled={disabled}
+      title={title}
+      aria-label={title}
+      data-testid={testId}
+    >
+      <span
+        aria-hidden
+        className={`box-border size-2 shrink-0 rounded-full ${SLOT_MARK_CLASSES[mark] ?? ""}`}
+      />
+      {letter}
+    </button>
+  );
+}
+
+/** Balance's Auto half: the shape and type of `.btn-primary`, with its color set by Auto's state */
+const AUTO_HALF_CLASSES =
+  "flex cursor-pointer items-center gap-1 rounded-xl rounded-l-none border border-transparent " +
+  "px-1.5 py-0.5 text-sm leading-tight font-semibold shadow-sm focus-visible:ring-2 " +
+  "focus-visible:ring-foc focus-visible:outline-none";
+
+/**
+ * The Balancing header's one filled control: Balance, with an attached Auto half for continuous
+ * balancing, a switch and repeat icon named "Auto-balance" for screen readers and its tooltip. The
+ * label stays "Balance", so toggling Auto never shifts the header; the Auto half shows the state:
+ * grey while off, green while on, and yellow while an error pauses it, its switch to match.
+ */
+function BalanceButton({
+  onBalance,
+  disabled,
+  title,
+  failed,
+  autoBalance,
+  autoBalancePaused,
+  autoBalanceTitle,
+  onToggleAutoBalance,
+}: {
+  onBalance: () => void;
+  disabled: boolean;
+  title: string;
+  /** Whether the last Balance failed, outlining the button as an error */
+  failed: boolean;
+  autoBalance: boolean;
+  autoBalancePaused: boolean;
+  autoBalanceTitle: string;
+  onToggleAutoBalance: () => void;
+}) {
+  // Auto's state colors its half: quiet grey, like the fill group, while off, so that Balance stays
+  // the one filled button; green while on, yellow while paused. The switch inside confirms it.
+  const state = autoBalancePaused ? "paused" : autoBalance ? "on" : "off";
+  const color = { off: undefined, on: Color.GraphGreen, paused: Color.GraphYellow }[state];
+
+  return (
+    <div className="flex shrink-0">
+      <button
+        type="button"
+        className={`btn-primary rounded-r-none px-2.5 py-0.5 ${failed ? "issue-border-error border" : ""} ${
+          autoBalance ? "opacity-50" : ""
+        }`}
+        onClick={onBalance}
+        disabled={disabled}
+        title={title}
+        data-testid="balancing-balance-button"
+      >
+        Balance
+      </button>
+      <button
+        type="button"
+        className={`${AUTO_HALF_CLASSES} ${color ? "" : "bg-page text-txt-sec hover:text-txt-prim"}`}
+        style={
+          color
+            ? { backgroundColor: statusTintCss(color, 18), color: statusInkCss(color) }
+            : undefined
+        }
+        onClick={onToggleAutoBalance}
+        aria-pressed={autoBalance}
+        aria-label={autoBalancePaused ? "Auto-balance (paused)" : "Auto-balance"}
+        title={autoBalanceTitle}
+        data-testid="balancing-auto-balance-toggle"
+        data-paused={autoBalancePaused}
+        data-state={state}
+      >
+        <span
+          aria-hidden
+          data-testid="balancing-auto-balance-track"
+          data-state={state}
+          className={`relative h-2.5 w-4.5 shrink-0 rounded-full ${color ? "" : "bg-txt-sec/40"}`}
+          style={color ? { backgroundColor: getCssColor(color) } : undefined}
+        >
+          <span
+            className={`absolute top-0.5 size-1.5 rounded-full bg-white transition-[left] ${
+              autoBalance ? "left-2.5" : "left-0.5"
+            }`}
+          />
+        </span>
+        <RefreshCw
+          size={COMPONENT_ACTION_ICON_SIZE - 6}
+          aria-hidden
+          data-testid="balancing-auto-balance-icon"
+        />
+      </button>
     </div>
   );
 }

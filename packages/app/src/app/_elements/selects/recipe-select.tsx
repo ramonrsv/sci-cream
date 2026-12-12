@@ -39,7 +39,7 @@ const RECIPE_SELECT_LABEL = "Recipe slot";
  * The mark beside each slot's name in {@link RecipeSlotToggle}: a dot for the recipe, a ring for
  * the first reference and a dashed ring for the second, as the Compare chart draws their ticks.
  */
-const SLOT_MARK_CLASSES = [
+export const SLOT_MARK_CLASSES = [
   "bg-current",
   "border-2 border-current",
   "border-2 border-dashed border-current",

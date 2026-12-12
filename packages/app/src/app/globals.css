@@ -522,6 +522,28 @@ body {
     @apply text-info;
   }
 
+  /* The tinted pill of an issues chip, by its worst severity */
+  .issue-chip-error {
+    @apply text-err bg-red-50 hover:bg-red-100;
+    @variant dark {
+      @apply bg-red-950 hover:bg-red-900;
+    }
+  }
+
+  .issue-chip-warning {
+    @apply text-warn bg-amber-50 hover:bg-amber-100;
+    @variant dark {
+      @apply bg-amber-950 hover:bg-amber-900;
+    }
+  }
+
+  .issue-chip-information {
+    @apply text-info bg-blue-50 hover:bg-blue-100;
+    @variant dark {
+      @apply bg-blue-950 hover:bg-blue-900;
+    }
+  }
+
   .issue-border-error {
     @apply border-err-brd;
   }

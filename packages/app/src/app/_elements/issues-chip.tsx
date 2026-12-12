@@ -25,9 +25,10 @@ function summarize(errorCount: number, warningCount: number, infoCount: number):
  * Toolbar chip summarizing a panel's issues, with a click-to-open detail popover.
  *
  * In a toolbar, always-present chrome, surfacing issues never shifts the panel's content. It shows
- * per-severity counts (red errors, amber warnings, blue notes); clicking it opens a capped,
- * scrollable list of messages rendered through a portal (`.popup`), so the detail overlays the
- * panel rather than displacing it. Errors are listed first (red), then warnings (amber), then
+ * per-severity counts (red errors, amber warnings, blue notes) on a pill tinted by the worst of
+ * them, followed by "issue" or "issues" when only one severity is present. Clicking it opens a
+ * capped, scrollable list of messages rendered through a portal (`.popup`), so the detail overlays
+ * the panel rather than displacing it. Errors are listed first (red), then warnings (amber), then
  * information notes (blue). The wording and severity come from the crate, so this is purely
  * presentational. `extraError`, a raw error string, is shown as an extra error line so all
  * problems share one place. `label` names the issues, such as "Balancing issues".
@@ -52,36 +53,48 @@ export function IssuesChip({
   const warningCount = warnings.length;
   const infoCount = infos.length;
 
-  const iconSize = COMPONENT_ACTION_ICON_SIZE - 5;
+  const iconSize = COMPONENT_ACTION_ICON_SIZE - 8;
+  const tint =
+    errorCount > 0
+      ? "issue-chip-error"
+      : warningCount > 0
+        ? "issue-chip-warning"
+        : "issue-chip-information";
+
+  // With one severity the chip reads as a phrase, "1 issue"; mixed, the counts stand alone.
+  const severities = [errorCount, warningCount, infoCount].filter((count) => count > 0).length;
+  const noun =
+    severities === 1 ? ((errorCount || warningCount || infoCount) === 1 ? "issue" : "issues") : "";
 
   return (
     <div className={`flex items-center ${className}`} data-testid="issues-chip">
       <Popover className="flex items-center">
         <PopoverButton
           type="button"
-          className="action-button flex items-center gap-1 px-1 py-0.5"
+          className={`focus-visible:ring-foc flex h-6 cursor-pointer items-center gap-1.5 rounded-full px-2 text-xs font-semibold whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none ${tint}`}
           aria-label={`${label}: ${summarize(errorCount, warningCount, infoCount)}`}
           title={summarize(errorCount, warningCount, infoCount)}
           data-testid="issues-chip-toggle"
         >
           {errorCount > 0 && (
-            <span className="issue-text-error flex items-center gap-0.5 font-semibold">
+            <span className="issue-text-error flex items-center gap-1">
               <AlertCircle size={iconSize} />
               {errorCount}
             </span>
           )}
           {warningCount > 0 && (
-            <span className="issue-text-warning flex items-center gap-0.5 font-semibold">
+            <span className="issue-text-warning flex items-center gap-1">
               <AlertTriangle size={iconSize} />
               {warningCount}
             </span>
           )}
           {infoCount > 0 && (
-            <span className="issue-text-information flex items-center gap-0.5 font-semibold">
+            <span className="issue-text-information flex items-center gap-1">
               <Info size={iconSize} />
               {infoCount}
             </span>
           )}
+          {noun && <span className="-ml-0.5">{noun}</span>}
         </PopoverButton>
 
         <PopupPanel
