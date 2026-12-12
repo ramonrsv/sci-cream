@@ -150,11 +150,11 @@ const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Custom] = [KeyFilter.Auto
 
 /**
  * The main recipe's overview. Its header holds `toolbarPrefix`, such as a panel's drag handle, its
- * name, a count of the properties at each status, a chip of the issues composing the profile's
- * ranges, where there are any, and a gear opening which properties to show: on auto those the
- * profile gives a range, in the profile's order. Under it, the profile the recipe is graded against
- * folds down to a summary. Then a row for each property, with its value, its status and a meter of
- * its range; a property picked without a range shows its value alone, ungraded.
+ * name, a gear opening which properties to show (on auto those the profile gives a range, in the
+ * profile's order), then the panel's status: a count of the properties at each status, and a chip
+ * of the issues composing the profile's ranges, if any. Under it, the profile the recipe is graded
+ * against folds down to a summary. Then a row per property, with its value, status and range
+ * meter; a property picked without a range shows its value alone, ungraded.
  *
  * `persistKey` roots where it remembers its property filter and whether its profile is folded.
  */
@@ -224,7 +224,6 @@ export function PropertiesOverviewView({
       <PanelHeader
         title="Overview"
         toolbarPrefix={toolbarPrefix}
-        trailing={issues.length > 0 && <IssuesChip label="Profile issues" issues={issues} />}
         settings={{ content: settings, changed: !auto }}
         fold={{
           label: "Profile",
@@ -234,6 +233,7 @@ export function PropertiesOverviewView({
         }}
       >
         {rows.length > 0 && <StatusCounts statuses={rows.map((row) => row.status)} />}
+        {issues.length > 0 && <IssuesChip label="Profile issues" issues={issues} />}
       </PanelHeader>
       {empty || rows.length === 0 ? (
         <p className="text-secondary px-3 py-2 text-sm" data-testid="overview-empty">

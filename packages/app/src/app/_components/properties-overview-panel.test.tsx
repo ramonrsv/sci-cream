@@ -92,10 +92,12 @@ describe("PropertiesOverviewPanel", () => {
       expect(container.querySelector('[data-testid="issues-chip"]')).not.toBeInTheDocument();
     });
 
-    it("should list the profile's issues, errors first, from a chip in the toolbar", () => {
+    it("should list the profile's issues, errors first, from a chip by the panel's name", () => {
       const { container } = render(
         <PropertiesOverviewPanel {...EMPTY_PROPS} issues={[WARNING, ERROR]} />,
       );
+      // Straight in the header line with the status, not in the actions at its right end
+      expect(container.querySelector('.toolbar > [data-testid="issues-chip"]')).toBeInTheDocument();
       const toggle = container.querySelector('.toolbar [data-testid="issues-chip-toggle"]')!;
       expect(toggle).toHaveAccessibleName("Profile issues: 1 error, 1 warning");
 

@@ -14,9 +14,9 @@ export interface PanelHeaderProps {
   title: string;
   /** Leads the header line, such as the panel's drag handle */
   toolbarPrefix?: ReactNode;
-  /** What the panel shows at a glance, after its name */
+  /** The panel's status at a glance, such as counts or an issues chip, after its name and gear */
   children?: ReactNode;
-  /** The panel's action buttons and chips, at the right end of the header line */
+  /** The panel's action buttons, at the right end of the header line */
   trailing?: ReactNode;
   /** The panel's set-once settings, in a dropdown behind a gear right after its name */
   settings?: {
