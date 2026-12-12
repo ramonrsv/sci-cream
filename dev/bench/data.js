@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797056084654,
+  "lastUpdate": 1797056154112,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -710329,6 +710329,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 547.38,
             "range": "21.58",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "196eb255244d8bc4086bdc46da7a0e2220ae72bd",
+          "message": "Fix Balancing's No target overflow and empty strip\n\nA row with no target wrote \"No target\" in the monospaced figure font,\nabout 76 px wide in a fixed 4rem Off by column, so it spilled out of\nthe column and could scroll the rows sideways even with room to spare.\nAnd with no targets the status strip disappeared, so setting the first\ntarget pushed every row down.\n\nWrite \"No target\" in the UI font, and let the Off by column grow to\nits widest entry, from a 4rem floor. Show a quiet \"No targets set\"\nstrip in the same box as the banner and the summary, so the rows keep\ntheir place in every state.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:32:53-05:00",
+          "tree_id": "1dc35344a2a11dfef03475ac27ed8828e8c872ee",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/196eb255244d8bc4086bdc46da7a0e2220ae72bd"
+        },
+        "date": 1797056064401,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 44.5,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 45.25,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 68,
+            "range": "7.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2774.88,
+            "range": "50.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 296.63,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 306.88,
+            "range": "2.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 564.5,
+            "range": "6.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27439.38,
+            "range": "162.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.75,
+            "range": "5.97",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 66.46,
+            "range": "104.88",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 71.34,
+            "range": "30.09",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 753.25,
+            "range": "19.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.5,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 41.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 34.63,
+            "range": "0.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 118.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 72.5,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.59,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.93,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 530.88,
+            "range": "12.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 604.13,
+            "range": "18.54",
             "unit": "ms"
           }
         ]
