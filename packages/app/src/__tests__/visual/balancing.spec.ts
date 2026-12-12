@@ -15,6 +15,8 @@ import { targetStatus } from "@/lib/sci-cream/balancing";
 import { Color } from "@/lib/styles/colors";
 import {
   clearFocusAndHover,
+  getBalancingAutoBalanceToggle,
+  getBalancingBalanceButton,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
   openBalancingPanelSettings,
@@ -298,6 +300,62 @@ test.describe("Visual Regression: BalancingView settings", () => {
     const settings = page.getByTestId("panel-settings-panel");
     await expect(settings).toBeVisible();
     await expect(settings).toHaveScreenshot("balancing-settings.png");
+  });
+});
+
+/** The states of the Auto half of the Balance split button, as its `data-state` names them */
+type AutoState = "off" | "on" | "paused";
+
+/**
+ * Go to the panel with {@link BALANCED_CASES}' targets and put Auto in `state`, then locate the
+ * Balance split button, both halves. Auto isn't kept between visits, so a click turns it on, which
+ * balances Main to its targets; paused then follows from an error, a negative target.
+ */
+async function goToBalanceButton(page: Page, browserName: string, state: AutoState) {
+  await goToBalancingWithTargets(page, browserName, BALANCED_CASES);
+
+  const balance = getBalancingBalanceButton(page);
+  const toggle = getBalancingAutoBalanceToggle(page);
+
+  // Using .dispatchEvent("click") instead of .click() to avoid hover state styling
+  if (state !== "off") {
+    await toggle.dispatchEvent("click");
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  }
+  if (state === "paused") {
+    const { propKey } = BALANCED_CASES[1];
+    const row = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
+    await row.getByTestId(`balancing-row-${propKey}-target`).fill("-2");
+  }
+
+  await clearFocusAndHover(page);
+  await expect(toggle).toHaveAttribute("data-state", state);
+  // A failed Balance would outline the button as an error, which isn't what these shots cover.
+  await expect(balance).not.toHaveClass(/issue-border-error/);
+  return balance.locator("..");
+}
+
+test.describe("Visual Regression: BalancingView Balance button", () => {
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    // Balance stays the one filled button; the Auto half is grey while off, tinted green while on
+    // and yellow while paused, with the switch inside to match.
+    for (const state of ["off", "on", "paused"] as const) {
+      test(`Auto ${state}${theme}`, async ({ page, browserName }) => {
+        if (dark) await page.emulateMedia({ colorScheme: "dark" });
+        const button = await goToBalanceButton(page, browserName, state);
+
+        await expect(button).toHaveScreenshot(`balancing-balance-button-auto-${state}${theme}.png`);
+      });
+    }
+  }
+
+  test("Auto off, hovered", async ({ page, browserName }) => {
+    const button = await goToBalanceButton(page, browserName, "off");
+
+    await getBalancingAutoBalanceToggle(page).hover();
+    await expect(button).toHaveScreenshot("balancing-balance-button-auto-off-hover.png");
   });
 });
 
