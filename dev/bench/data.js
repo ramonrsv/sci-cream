@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797055536053,
+  "lastUpdate": 1797055692186,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -709258,6 +709258,60 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 615.38,
             "range": "24.96",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6adbba2d69f50cb15d9a229535f5cbd3ef183697",
+          "message": "Refresh the Balancing panel's header actions\n\nThe header had six buttons of the same weight: M, A, B, the eraser,\nAuto and Balance. With Auto on, two filled buttons sat side by side,\nand a label change for Auto would have shifted the header.\n\nGroup the fill buttons and the eraser into one quiet pill, each letter\nwith its recipe's slot mark from the editor's toggle. Join Auto to\nBalance as a split button whose label stays \"Balance\" in every state.\nShow a repeat icon on the Auto half, named \"Auto-balance\" for screen\nreaders and in its tooltip. Draw that half in the fill group's quiet\ngrey while off, so Balance is the one filled button, and tint it green\nwhile on and yellow while an error pauses it, with the switch inside\nto match.\n\nMove the issues chip next to the panel's name, and restyle the shared\nIssuesChip as a pill tinted by its worst severity, reading \"1 issue\"\nwhen it holds one severity.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:01:41-05:00",
+          "tree_id": "e0bd3bf3bd861176ae621c6047569e66f7864670",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6adbba2d69f50cb15d9a229535f5cbd3ef183697"
+        },
+        "date": 1797055625993,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Recipe switch",
+            "value": 177.25,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.9,
+            "range": "0.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.22,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 469.63,
+            "range": "13.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 507.75,
+            "range": "15.59",
             "unit": "ms"
           }
         ]
