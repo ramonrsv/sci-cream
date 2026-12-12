@@ -1,10 +1,13 @@
 import "@testing-library/jest-dom/vitest";
 
+import { useState, type ComponentProps } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
-import { BalancingPanel } from "@/app/_components/balancing-panel";
+import { BalancingPanel as BalancingPanelBase } from "@/app/_components/balancing-panel";
+import { type TargetsMap } from "@/app/_elements/balancing/balancing";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 
 import { PropKey } from "@workspace/sci-cream";
 
@@ -15,6 +18,27 @@ import { WASM_BRIDGE } from "@/__tests__/util";
 const MSNF = PropKey.MSNF;
 const TOTAL_SOLIDS = PropKey.TotalSolids;
 const SERVING_TEMP = PropKey.ServingTemp;
+
+type BalancingPanelProps = ComponentProps<typeof BalancingPanelBase>;
+
+/**
+ * {@link BalancingPanelBase} with the state the calculator page owns for it, unless passed:
+ * the targets, persisted under their storage key, and auto-balance, off.
+ */
+function BalancingPanel(
+  props: Omit<BalancingPanelProps, "targetsState" | "autoBalanceState"> &
+    Partial<Pick<BalancingPanelProps, "targetsState" | "autoBalanceState">>,
+) {
+  const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.balancingTargets, {});
+  const autoBalanceState = useState(false);
+  return (
+    <BalancingPanelBase
+      targetsState={targetsState}
+      autoBalanceState={autoBalanceState}
+      {...props}
+    />
+  );
+}
 
 describe("BalancingPanel", () => {
   beforeEach(() => {

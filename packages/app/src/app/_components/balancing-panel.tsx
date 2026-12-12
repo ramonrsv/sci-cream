@@ -14,10 +14,10 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
  * Calculator-page panel wrapping {@link BalancingView}, the Balancing panel, with grid-layout
  * chrome and a drag handle.
  *
- * `wasmBridge` and `onApplyBalancedMain` are forwarded to enable the toolbar's Balance button;
- * both are optional so the panel can render in tests without wiring the recipe-update path.
- * `targetsState` (optional) threads the page-owned targets map so other panels can read it, and
- * `batchSize` the size set in the recipe editor, which Balance keeps.
+ * `wasmBridge` and `onApplyBalancedMain` enable the toolbar's Balance button, optional so tests
+ * can skip the recipe-update path. `targetsState` threads the page-owned targets map for other
+ * panels to read, `autoBalanceState` the page-owned auto-balance toggle, and `batchSize` the size
+ * set in the recipe editor, which Balance keeps.
  */
 export function BalancingPanel({
   recipes,
@@ -30,8 +30,8 @@ export function BalancingPanel({
   recipes: Recipe[];
   wasmBridge?: WasmBridge;
   onApplyBalancedMain?: (balanced: LightRecipe) => void;
-  autoBalanceState?: [boolean, Dispatch<SetStateAction<boolean>>];
-  targetsState?: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
+  autoBalanceState: [boolean, Dispatch<SetStateAction<boolean>>];
+  targetsState: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
   batchSize?: number;
 }) {
   return (

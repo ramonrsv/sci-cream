@@ -752,10 +752,10 @@ export function BalancingView({
   defaultSelected?: Set<PropKey>;
   wasmBridge?: WasmBridge;
   onApplyBalancedMain?: (balanced: LightRecipe) => void;
-  /** Continuous-balance toggle `[on, setOn]`, caller-owned; absent renders never auto-balance. */
-  autoBalanceState?: [boolean, Dispatch<SetStateAction<boolean>>];
-  /** Targets map `[targets, setTargets]`, caller-owned; absent uses local persisted state. */
-  targetsState?: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
+  /** Continuous-balance toggle `[on, setOn]`, owned by the page. */
+  autoBalanceState: [boolean, Dispatch<SetStateAction<boolean>>];
+  /** Targets map `[targets, setTargets]`, owned by the page so other panels can read it. */
+  targetsState: [TargetsMap, Dispatch<SetStateAction<TargetsMap>>];
   /** Grams the balanced recipe should total, from the recipe editor; absent keeps its total. */
   batchSize?: number;
   persistKey?: string;
@@ -775,14 +775,8 @@ export function BalancingView({
     supportedKeyFilters: [KeyFilter.Auto, KeyFilter.Custom],
   });
 
-  const [autoBalance, setAutoBalance] = autoBalanceState ?? [false, undefined];
-
-  // Targets can be caller-owned via `targetState`, else they are persisted locally as a fallback.
-  const localTargetsState = usePersistedState<TargetsMap>(
-    targetsState === undefined ? STORAGE_KEYS.balancingTargets : undefined,
-    {},
-  );
-  const [targets, setTargets] = targetsState ?? localTargetsState;
+  const [autoBalance, setAutoBalance] = autoBalanceState;
+  const [targets, setTargets] = targetsState;
 
   const [priorities, setPriorities] = usePersistedState<PrioritiesMap>(
     STORAGE_KEYS.balancingPriorities,
@@ -1033,8 +1027,8 @@ export function BalancingView({
           ? "Auto-balancing is on — the recipe is continuously re-balanced"
           : "Balance the recipe to meet current targets";
 
-  /** Toggle continuous-balance mode on/off (no-op when the caller supplied no state) */
-  const toggleAutoBalance = () => setAutoBalance?.((v) => !v);
+  /** Toggle continuous-balance mode on/off */
+  const toggleAutoBalance = () => setAutoBalance((v) => !v);
 
   // Auto is on but a validation error is stopping the effect — flag it so it isn't silent.
   const autoBalancePaused = autoBalance && hasErrors;
@@ -1129,20 +1123,18 @@ export function BalancingView({
           {/* Auto-balance toggle + Balance cluster */}
           <div className="flex items-center gap-1">
             {/* Auto-balance (continuous) toggle */}
-            {setAutoBalance !== undefined && (
-              <button
-                className={`flex items-center gap-0.5 px-1 py-0.5 ${
-                  autoBalance ? "btn-primary" : "action-button"
-                } ${autoBalancePaused ? "opacity-50" : ""}`}
-                onClick={toggleAutoBalance}
-                aria-pressed={autoBalance}
-                title={autoBalanceTitle}
-                data-testid="balancing-auto-balance-toggle"
-                data-paused={autoBalancePaused}
-              >
-                <RefreshCw size={COMPONENT_ACTION_ICON_SIZE - 6} />
-              </button>
-            )}
+            <button
+              className={`flex items-center gap-0.5 px-1 py-0.5 ${
+                autoBalance ? "btn-primary" : "action-button"
+              } ${autoBalancePaused ? "opacity-50" : ""}`}
+              onClick={toggleAutoBalance}
+              aria-pressed={autoBalance}
+              title={autoBalanceTitle}
+              data-testid="balancing-auto-balance-toggle"
+              data-paused={autoBalancePaused}
+            >
+              <RefreshCw size={COMPONENT_ACTION_ICON_SIZE - 6} />
+            </button>
             {/* Balance button */}
             <button
               className={`btn-primary px-2 py-0.5 ${

@@ -1,13 +1,18 @@
 import "@testing-library/jest-dom/vitest";
 
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState, type ComponentProps, type Dispatch, type SetStateAction } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 
 import userEvent from "@testing-library/user-event";
 
-import { BalancingRow, BalancingView, type TargetsMap } from "@/app/_elements/balancing/balancing";
+import {
+  BalancingRow,
+  BalancingView as BalancingViewBase,
+  type TargetsMap,
+} from "@/app/_elements/balancing/balancing";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { makeEmptyRecipe, makeLightRecipe } from "@/lib/recipe/recipe";
 import { Color } from "@/lib/styles/colors";
@@ -30,6 +35,23 @@ import { RecipeID } from "@/__tests__/assets";
 import { WASM_BRIDGE } from "@/__tests__/util";
 import { roundToCompositionValueFormat } from "@/lib/comp-value-format";
 import { DeltaToggle } from "../selects/delta-toggle-select";
+
+type BalancingViewProps = ComponentProps<typeof BalancingViewBase>;
+
+/**
+ * {@link BalancingViewBase} with the state the calculator page owns for it, unless passed:
+ * the targets, persisted under their storage key, and auto-balance, off.
+ */
+function BalancingView(
+  props: Omit<BalancingViewProps, "targetsState" | "autoBalanceState"> &
+    Partial<Pick<BalancingViewProps, "targetsState" | "autoBalanceState">>,
+) {
+  const targetsState = usePersistedState<TargetsMap>(STORAGE_KEYS.balancingTargets, {});
+  const autoBalanceState = useState(false);
+  return (
+    <BalancingViewBase targetsState={targetsState} autoBalanceState={autoBalanceState} {...props} />
+  );
+}
 
 const MSNF = PropKey.MSNF;
 const TOTAL_SOLIDS = PropKey.TotalSolids;
@@ -917,13 +939,7 @@ describe("BalancingView Auto-balance", () => {
     cleanup();
   });
 
-  it("does not render the Auto toggle without autoBalanceState", () => {
-    const main = makeMockRecipe(RecipeID.Main);
-    render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
-    expect(screen.queryByTestId("balancing-auto-balance-toggle")).not.toBeInTheDocument();
-  });
-
-  it("renders the Auto toggle when autoBalanceState is provided", () => {
+  it("renders the Auto toggle", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(
       <BalancingView
