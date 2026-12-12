@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797049241772,
+  "lastUpdate": 1797049251463,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -757423,6 +757423,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1026600,
             "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "76aaf3c98c9432df26e30e6b4003c0f5a2690104",
+          "message": "Keep locked rows when de-evaporating\n\nDe-evaporate reformulated every row with no locks, but applying the\nresult kept the locked rows at their old grams, so the total and the\ncomposition came out off.\n\nLet Recipe::deevaporate and Bridge::deevaporate_recipe take locked\nlines, as balancing does, and have the editor pass its locked rows as\nfractions of the final mass. Locked rows keep their grams and the\nrest reformulate around them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:39:58-05:00",
+          "tree_id": "a9112d2259aa484e483b9d8cdfe689654b0215ac",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/76aaf3c98c9432df26e30e6b4003c0f5a2690104"
+        },
+        "date": 1797049131030,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44418,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 441946,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32319,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 817771,
+            "range": "±0.30%",
             "unit": "ops/sec",
             "extra": "94 samples"
           }
