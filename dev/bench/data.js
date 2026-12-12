@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797047512847,
+  "lastUpdate": 1797047555389,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -756710,6 +756710,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.40%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "37cad3a1befdf8fd75c92a450891defeda5ab75d",
+          "message": "Let validation take the batch size\n\nvalidate_recipe_targets had no total_amount, so it read locks and\nevaporation against the rows' current total, while balance_recipe\nreads them at the batch size. The editor had to send a second,\nrescaled evaporation just for validation.\n\nGive Bridge::validate_recipe_targets an optional total_amount, in the\nsame place as balance_recipe's, defaulting to the rows' current\ntotal. The Balancing panel now passes the batch size to both, and\nrowsEvaporation goes away.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:47:29-05:00",
+          "tree_id": "5a29d6cbb2de22415d3bc2a5283e2ed4303f6b2c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/37cad3a1befdf8fd75c92a450891defeda5ab75d"
+        },
+        "date": 1797047460716,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69720,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 532535,
+            "range": "±1.47%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50092,
+            "range": "±1.19%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1026600,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
