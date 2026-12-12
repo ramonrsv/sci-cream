@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797054387767,
+  "lastUpdate": 1797054398595,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -759880,6 +759880,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1023331,
             "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6adbba2d69f50cb15d9a229535f5cbd3ef183697",
+          "message": "Refresh the Balancing panel's header actions\n\nThe header had six buttons of the same weight: M, A, B, the eraser,\nAuto and Balance. With Auto on, two filled buttons sat side by side,\nand a label change for Auto would have shifted the header.\n\nGroup the fill buttons and the eraser into one quiet pill, each letter\nwith its recipe's slot mark from the editor's toggle. Join Auto to\nBalance as a split button whose label stays \"Balance\" in every state.\nShow a repeat icon on the Auto half, named \"Auto-balance\" for screen\nreaders and in its tooltip. Draw that half in the fill group's quiet\ngrey while off, so Balance is the one filled button, and tint it green\nwhile on and yellow while an error pauses it, with the switch inside\nto match.\n\nMove the issues chip next to the panel's name, and restyle the shared\nIssuesChip as a pill tinted by its worst severity, reading \"1 issue\"\nwhen it holds one severity.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:01:41-05:00",
+          "tree_id": "e0bd3bf3bd861176ae621c6047569e66f7864670",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6adbba2d69f50cb15d9a229535f5cbd3ef183697"
+        },
+        "date": 1797054300913,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69306,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 498614,
+            "range": "±1.40%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54604,
+            "range": "±1.18%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1015855,
+            "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "95 samples"
           }
