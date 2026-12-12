@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797056154112,
+  "lastUpdate": 1797057007211,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -710485,6 +710485,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 604.13,
             "range": "18.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ee14b9d27065960e4ac94a356fd9e0493e2457a9",
+          "message": "Move the Overview's issues chip by its name\n\nThe Overview kept its profile issues chip at the right end of the\nheader, where actions go, while Balancing now shows its chip next to\nthe panel's name. Both are status, not actions.\n\nPut the chip right after the status counts, so the Overview's header\nreads drag handle, name, gear, counts, chip, as Balancing's does, and\nthe right end stays for actions. Say so in PanelHeader's props.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:41:08-05:00",
+          "tree_id": "0b68daf80f7d5317ce392721ad9352c99ffe1f90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ee14b9d27065960e4ac94a356fd9e0493e2457a9"
+        },
+        "date": 1797056888495,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 46.38,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 55.13,
+            "range": "7.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 81.25,
+            "range": "7.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3042.25,
+            "range": "57.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 366.38,
+            "range": "3.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 373.38,
+            "range": "6.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 697.25,
+            "range": "6.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 34133.63,
+            "range": "160.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 64.18,
+            "range": "0.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 52.21,
+            "range": "14.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 82.05,
+            "range": "138.44",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 851,
+            "range": "25.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 54.75,
+            "range": "2.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 47.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 145.5,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 104.75,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.04,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 39.54,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 616.88,
+            "range": "20.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 692.25,
+            "range": "14.28",
             "unit": "ms"
           }
         ]
