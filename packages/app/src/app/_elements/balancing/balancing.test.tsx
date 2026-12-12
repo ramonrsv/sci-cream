@@ -107,7 +107,10 @@ describe("BalancingRow", () => {
     const row = screen.getByTestId(`balancing-row-${MSNF}`);
     expect(row).toHaveTextContent(prop_key_as_med_str(MSNF));
     expect(screen.getByTestId(`balancing-row-${MSNF}-value`).textContent).not.toBe("");
-    expect(screen.getByTestId(`balancing-row-${MSNF}-target-delta`)).toHaveTextContent("No target");
+    const offBy = screen.getByTestId(`balancing-row-${MSNF}-target-delta`);
+    expect(offBy).toHaveTextContent("No target");
+    // Words, not a figure: the UI font, which fits the column, not the wider monospaced one
+    expect(offBy).not.toHaveClass("comp-val");
     expect(row).toHaveAttribute("data-status", "");
     expect(screen.queryByTestId(`balancing-row-${MSNF}-bar-fill`)).not.toBeInTheDocument();
   });
@@ -280,10 +283,11 @@ describe("BalancingView header and summary", () => {
     expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
   });
 
-  it("shows neither banner nor summary without a target, and the legend under the rows", () => {
+  it("shows a quiet no-targets strip without a target, and the legend under the rows", () => {
     render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
     expect(screen.queryByTestId("balancing-banner")).not.toBeInTheDocument();
     expect(screen.queryByTestId("balancing-summary")).not.toBeInTheDocument();
+    expect(screen.getByTestId("balancing-summary-empty")).toHaveTextContent("No targets set");
     const legend = screen.getByTestId("balancing-legend");
     expect(legend).toHaveTextContent("Met, as shown");
     expect(legend).toHaveTextContent("Good, within 5%");

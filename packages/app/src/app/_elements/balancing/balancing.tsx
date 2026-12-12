@@ -476,8 +476,14 @@ export function BalancingRow({
 
       <TargetBar status={status} lean={lean} testIdPrefix={testIdPrefix} />
 
+      {/* "No target" is words, not a figure, so it takes the UI font, narrower than the
+          monospaced figures, and stays inside the column. */}
       <span
-        className={`comp-val ${met ? "font-semibold" : ""} ${status ? "" : "text-secondary"}`}
+        className={
+          isUsableNumber(target)
+            ? `comp-val ${met ? "font-semibold" : ""} ${status ? "" : "text-secondary"}`
+            : "text-secondary text-center text-xs whitespace-nowrap"
+        }
         style={{ color: status ? statusInkCss(status.color) : undefined }}
         title={met ? "Target met" : "How far the value is off its target"}
         data-testid={`${testIdPrefix}-target-delta`}
@@ -569,7 +575,7 @@ export function BalancingRows({
     "3.5rem",
     "5rem",
     "minmax(4rem, 1.4fr)",
-    "4rem",
+    "minmax(4rem, max-content)",
     ...(refs.length > 0 ? ["auto"] : []),
     ...(removable ? ["1.25rem"] : []),
   ];
@@ -616,12 +622,23 @@ const TARGETS_SUMMARY_BOX =
 /**
  * Where the targets stand, under the panel's header: a green "Balanced" banner when every target
  * is good (within {@link TARGET_GOOD_PERCENT}), else a strip of a segment per target in its status
- * color, how many are good, and how the rest stand. Nothing without a target. Both are one line in
- * a box of the same height, so the rows below don't move as targets come and go from green.
+ * color, how many are good, and how the rest stand. Without a target, a quiet strip says none is
+ * set. All three are one line in a box of the same height, so the rows below never move as targets
+ * are set, cleared, or come and go from green.
  */
 function TargetsSummary({ statuses }: { statuses: readonly TargetStatus[] }) {
   const { total, good, rest } = summarizeTargets(statuses);
-  if (total === 0) return null;
+  if (total === 0) {
+    return (
+      <div
+        className={`${TARGETS_SUMMARY_BOX} border-transparent`}
+        data-testid="balancing-summary-empty"
+      >
+        <span className="bg-page h-2 min-w-8 flex-1 rounded-xs" aria-hidden />
+        <span className="text-secondary shrink-0">No targets set</span>
+      </div>
+    );
+  }
 
   if (good === total) {
     return (
