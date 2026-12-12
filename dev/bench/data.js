@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797050219293,
+  "lastUpdate": 1797050223959,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -877516,6 +877516,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/76aaf3c98c9432df26e30e6b4003c0f5a2690104"
         },
         "date": 1797049299110,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114",
+          "message": "Stop the e2e benches hanging on the slot toggle\n\nSince the editor's slot dropdown became a toggle, the memory and\nrecipe responsiveness benches time out on every attempt, leaving the\ne2e_benchmarks job running for hours. They click the slot toggle\nstraight after a bare page.goto, before the page settles, where the\nold dropdown helper skipped selecting the slot already shown.\n\nOpen the calculator with goToPageAndWaitFor for untimed setup, as the\nbalancing benches and e2e tests do, and click a slot only when it is\nnot already checked. Give the benches project a 30 s action timeout\nand the job a 45 minute limit, so a blocked click fails fast and says\nwhy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:33:04-05:00",
+          "tree_id": "f3b76446c52a0633459a4c4020bfaa5221b49eeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114"
+        },
+        "date": 1797050222996,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
