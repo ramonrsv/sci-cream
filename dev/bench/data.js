@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797054433038,
+  "lastUpdate": 1797054462429,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -865480,6 +865480,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4,
             "range": "0.30",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6adbba2d69f50cb15d9a229535f5cbd3ef183697",
+          "message": "Refresh the Balancing panel's header actions\n\nThe header had six buttons of the same weight: M, A, B, the eraser,\nAuto and Balance. With Auto on, two filled buttons sat side by side,\nand a label change for Auto would have shifted the header.\n\nGroup the fill buttons and the eraser into one quiet pill, each letter\nwith its recipe's slot mark from the editor's toggle. Join Auto to\nBalance as a split button whose label stays \"Balance\" in every state.\nShow a repeat icon on the Auto half, named \"Auto-balance\" for screen\nreaders and in its tooltip. Draw that half in the fill group's quiet\ngrey while off, so Balance is the one filled button, and tint it green\nwhile on and yellow while an error pauses it, with the switch inside\nto match.\n\nMove the issues chip next to the panel's name, and restyle the shared\nIssuesChip as a pill tinted by its worst severity, reading \"1 issue\"\nwhen it holds one severity.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:01:41-05:00",
+          "tree_id": "e0bd3bf3bd861176ae621c6047569e66f7864670",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6adbba2d69f50cb15d9a229535f5cbd3ef183697"
+        },
+        "date": 1797054374455,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.9,
+            "range": "4.88",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.84,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.8,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 156,
+            "range": "9.38",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 156,
+            "range": "9.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.88,
+            "range": "4.98",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.71,
+            "range": "0.38",
             "unit": "ms"
           }
         ]
