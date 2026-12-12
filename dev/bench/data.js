@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797054398595,
+  "lastUpdate": 1797054427825,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -822639,6 +822639,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 17.64,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6adbba2d69f50cb15d9a229535f5cbd3ef183697",
+          "message": "Refresh the Balancing panel's header actions\n\nThe header had six buttons of the same weight: M, A, B, the eraser,\nAuto and Balance. With Auto on, two filled buttons sat side by side,\nand a label change for Auto would have shifted the header.\n\nGroup the fill buttons and the eraser into one quiet pill, each letter\nwith its recipe's slot mark from the editor's toggle. Join Auto to\nBalance as a split button whose label stays \"Balance\" in every state.\nShow a repeat icon on the Auto half, named \"Auto-balance\" for screen\nreaders and in its tooltip. Draw that half in the fill group's quiet\ngrey while off, so Balance is the one filled button, and tint it green\nwhile on and yellow while an error pauses it, with the switch inside\nto match.\n\nMove the issues chip next to the panel's name, and restyle the shared\nIssuesChip as a pill tinted by its worst severity, reading \"1 issue\"\nwhen it holds one severity.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:01:41-05:00",
+          "tree_id": "e0bd3bf3bd861176ae621c6047569e66f7864670",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6adbba2d69f50cb15d9a229535f5cbd3ef183697"
+        },
+        "date": 1797054305146,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 859.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1026.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 804.31,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 971.52,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 811.95,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 979.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 778.82,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 946.03,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 780.39,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 947.6,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1143.18,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.05,
             "unit": "KB"
           },
           {
