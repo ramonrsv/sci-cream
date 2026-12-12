@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797055785956,
+  "lastUpdate": 1797055822121,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -868101,6 +868101,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.21,
             "range": "0.45",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ee14b9d27065960e4ac94a356fd9e0493e2457a9",
+          "message": "Move the Overview's issues chip by its name\n\nThe Overview kept its profile issues chip at the right end of the\nheader, where actions go, while Balancing now shows its chip next to\nthe panel's name. Both are status, not actions.\n\nPut the chip right after the status counts, so the Overview's header\nreads drag handle, name, gear, counts, chip, as Balancing's does, and\nthe right end stays for actions. Say so in PanelHeader's props.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:41:08-05:00",
+          "tree_id": "0b68daf80f7d5317ce392721ad9352c99ffe1f90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ee14b9d27065960e4ac94a356fd9e0493e2457a9"
+        },
+        "date": 1797055698927,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 71.21,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.04,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 191.5,
+            "range": "9.26",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 191.5,
+            "range": "9.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 66.91,
+            "range": "1.78",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.51,
+            "range": "0.31",
             "unit": "ms"
           }
         ]
