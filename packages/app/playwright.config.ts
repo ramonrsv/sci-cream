@@ -45,6 +45,8 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         // Else `performance.memory` is rounded and seldom updated, so it misses allocations
         launchOptions: { args: ["--enable-precise-memory-info"] },
+        // Else a blocked click retries silently until the long bench timeouts, retries included
+        actionTimeout: 30 * 1000,
       },
       fullyParallel: false /* Disable parallel tests for benchmarks */,
       workers: 1 /* Single worker to avoid interference */,

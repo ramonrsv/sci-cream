@@ -11,6 +11,7 @@ import {
   clearRecipeAndWaitForUpdate,
   doRoundTrip,
   showSidebarItems,
+  goToPageAndWaitFor,
   PASTE_CHECK_DEFAULT_ING_IDX,
 } from "@/__tests__/e2e/util";
 
@@ -117,8 +118,7 @@ test("should measure peak memory usage during typical operations", async ({
   test.setTimeout(8 * 60 * 1000);
 
   await doBenchmarkMemoryMeasurements("Peak memory usage during typical ops", async () => {
-    await page.goto("/calculator");
-    await page.waitForLoadState("networkidle");
+    await goToPageAndWaitFor(page, "/calculator");
 
     let maxUsage = 0;
 
@@ -140,8 +140,7 @@ test("should measure the memory each loop of typical operations leaves held", as
 }) => {
   test.setTimeout(8 * 60 * 1000);
 
-  await page.goto("/calculator");
-  await page.waitForLoadState("networkidle");
+  await goToPageAndWaitFor(page, "/calculator");
   for (let i = 0; i < COUNT_LEAK_WARMUP_LOOPS; i++) {
     await doTypicalOperations(page, browserName);
   }
@@ -165,8 +164,7 @@ test("should measure the memory each round trip through the routes leaves held",
 }) => {
   test.setTimeout(8 * 60 * 1000);
 
-  await page.goto("/calculator");
-  await page.waitForLoadState("networkidle");
+  await goToPageAndWaitFor(page, "/calculator");
   await showSidebarItems(page);
   for (let i = 0; i < COUNT_ROUND_TRIP_WARMUP; i++) {
     await doRoundTrip(page);

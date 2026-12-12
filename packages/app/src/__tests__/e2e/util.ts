@@ -101,10 +101,13 @@ export async function getRecipeEditorSelectedSlot(page: Page) {
   )?.trim();
 }
 
-/** Show the slot labelled `label` in `RecipeEditorPanel`, and wait until it is checked */
+/**
+ * Show the slot labelled `label` in `RecipeEditorPanel`, and wait until it is checked. A slot
+ * already checked takes no click, so a page still settling after load needs no pointer input.
+ */
 export async function selectRecipeEditorSlot(page: Page, label: string) {
   const button = getRecipeEditorSlotButton(page, label);
-  await button.click();
+  if ((await button.getAttribute("aria-checked")) !== "true") await button.click();
   await expect(button).toHaveAttribute("aria-checked", "true");
 }
 

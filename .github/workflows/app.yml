@@ -267,6 +267,8 @@ jobs:
 
   e2e_benchmarks:
     runs-on: ubuntu-latest
+    # Twice a healthy run: a hung bench would otherwise hold the runner for hours
+    timeout-minutes: 45
     permissions:
       contents: write
     services:
