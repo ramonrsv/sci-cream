@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797055036684,
+  "lastUpdate": 1797055042068,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -760597,6 +760597,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c1966d62e5415662229add3f8d7388db01175924",
+          "message": "Add visual tests for Balance's Auto states\n\nNo visual test showed the Balance split button with Auto on or\npaused, so a change to its Auto half could pass unseen.\n\nShoot the split button with Auto off, on and paused, in light and\ndark, and with its Auto half hovered while off. Auto is turned on by\na click, and paused by a negative target, an error.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:03:23-05:00",
+          "tree_id": "5399de5fae231b9315dfe174f06f9ef6fe61a98a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c1966d62e5415662229add3f8d7388db01175924"
+        },
+        "date": 1797054914450,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 51222,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 456356,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 39547,
+            "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 926545,
+            "range": "±0.46%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
