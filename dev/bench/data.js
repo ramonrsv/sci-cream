@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797055121024,
+  "lastUpdate": 1797055279522,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -904890,6 +904890,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c1966d62e5415662229add3f8d7388db01175924"
         },
         "date": 1797054896410,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.65,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 409.05,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2116.17,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 659.5,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 791.66,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2662.82,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "196eb255244d8bc4086bdc46da7a0e2220ae72bd",
+          "message": "Fix Balancing's No target overflow and empty strip\n\nA row with no target wrote \"No target\" in the monospaced figure font,\nabout 76 px wide in a fixed 4rem Off by column, so it spilled out of\nthe column and could scroll the rows sideways even with room to spare.\nAnd with no targets the status strip disappeared, so setting the first\ntarget pushed every row down.\n\nWrite \"No target\" in the UI font, and let the Off by column grow to\nits widest entry, from a 4rem floor. Show a quiet \"No targets set\"\nstrip in the same box as the banner and the summary, so the rows keep\ntheir place in every state.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:32:53-05:00",
+          "tree_id": "1dc35344a2a11dfef03475ac27ed8828e8c872ee",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/196eb255244d8bc4086bdc46da7a0e2220ae72bd"
+        },
+        "date": 1797055208119,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
