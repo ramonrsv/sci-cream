@@ -149,17 +149,23 @@ impl Bridge {
 
     /// Forwards to [`Recipe::deevaporate`](RustRecipe::deevaporate), creating a
     /// [`Recipe`](RustRecipe) from `recipe` with the given `evaporation` (grams) and returning the
-    /// de-evaporated recipe as an [`OwnedLightRecipe`] (which carries no evaporation).
+    /// de-evaporated recipe as an [`OwnedLightRecipe`] (which carries no evaporation). `locked` is
+    /// a list of `(lineIdx, Lock)` pairs held fixed in the de-evaporated recipe; empty locks none.
     ///
     /// # Errors
     ///
     /// Returns an [`Error::IngredientNotFound`] if any ingredient name in `recipe` is not in the
     /// DB, and forwards any errors from [`Recipe::deevaporate`](RustRecipe::deevaporate) (including
     /// [`Error::InvalidEvaporation`] when `evaporation <= 0`).
-    pub fn deevaporate_recipe(&self, recipe: &LightRecipe, evaporation: f64) -> Result<OwnedLightRecipe> {
+    pub fn deevaporate_recipe(
+        &self,
+        recipe: &LightRecipe,
+        evaporation: f64,
+        locked: &[(usize, Lock)],
+    ) -> Result<OwnedLightRecipe> {
         RustRecipe::from_light_recipe(None, recipe, &self.db)?
             .with_evaporation(evaporation)
-            .deevaporate()
+            .deevaporate(locked)
             .map(Into::into)
     }
 
@@ -372,15 +378,26 @@ impl Bridge {
 
     /// WASM compatible wrapper for [`Bridge::deevaporate_recipe`]
     ///
+    /// `locked` is an optional array of `[lineIndex, Lock]` pairs held fixed while de-evaporating.
+    ///
     /// # Errors
     ///
-    /// Returns a `serde::Error` if the `JsValue` input cannot be deserialized into an
-    /// [`OwnedLightRecipe`], and forwards any errors from [`Bridge::deevaporate_recipe`].
+    /// Returns a `serde::Error` if the `JsValue` inputs cannot be deserialized into an
+    /// [`OwnedLightRecipe`] or a `[usize, Lock][]` locks list, and forwards any errors from
+    /// [`Bridge::deevaporate_recipe`].
     #[wasm_bindgen(js_name = "deevaporate_recipe")]
-    pub fn deevaporate_recipe_wasm(&self, recipe: Box<[JsValue]>, evaporation: f64) -> JsResult<Box<[JsValue]>> {
+    pub fn deevaporate_recipe_wasm(
+        &self,
+        recipe: Box<[JsValue]>,
+        evaporation: f64,
+        locked: Option<Box<[JsValue]>>,
+    ) -> JsResult<Box<[JsValue]>> {
         let light_recipe = light_recipe_from_jsvalue(JsValue::from(recipe))?;
+        let locked = locked
+            .map(|l| balancing_locks_from_jsvalue(JsValue::from(l)))
+            .transpose()?;
 
-        self.deevaporate_recipe(&light_recipe, evaporation)
+        self.deevaporate_recipe(&light_recipe, evaporation, locked.as_deref().unwrap_or(&[]))
             .map_err(Into::<JsValue>::into)?
             .into_iter()
             .map(|line| to_js(&line))
@@ -743,7 +760,7 @@ pub(crate) mod tests {
         let recipe = light_recipe_to_owned(CHOCOLATE_PRE_EVAPORATION);
 
         let post_evap = bridge.calculate_recipe_composition(&recipe, Some(150.0)).unwrap();
-        let deevaporated = bridge.deevaporate_recipe(&recipe, 150.0).unwrap();
+        let deevaporated = bridge.deevaporate_recipe(&recipe, 150.0, &[]).unwrap();
 
         let deevap_total: f64 = deevaporated.iter().map(|(_, g)| *g).sum();
         assert_eq_flt!(deevap_total, 939.0);
@@ -755,10 +772,26 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn bridge_deevaporate_recipe_holds_locked_lines() {
+        let bridge = Bridge::new(make_seeded_db());
+        let recipe = light_recipe_to_owned(CHOCOLATE_PRE_EVAPORATION);
+        let locked_grams = recipe[0].1 / 2.0;
+
+        let deevaporated = bridge
+            .deevaporate_recipe(&recipe, 150.0, &[(0, Lock::Amount(locked_grams))])
+            .unwrap();
+
+        // The locked line is exact; the total, now a best fit, holds to the solver's tolerance.
+        assert_eq_flt!(deevaporated[0].1, locked_grams);
+        let deevap_total: f64 = deevaporated.iter().map(|(_, g)| *g).sum();
+        assert_eq_flt!(deevap_total, 939.0, epsilon = 1e-2);
+    }
+
+    #[test]
     fn bridge_deevaporate_recipe_without_evaporation_errors() {
         let bridge = Bridge::new(make_seeded_db());
         let recipe = light_recipe_to_owned(CHOCOLATE_PRE_EVAPORATION);
-        let result = bridge.deevaporate_recipe(&recipe, 0.0);
+        let result = bridge.deevaporate_recipe(&recipe, 0.0, &[]);
         assert!(matches!(result, Err(crate::error::Error::InvalidEvaporation(_))));
     }
 

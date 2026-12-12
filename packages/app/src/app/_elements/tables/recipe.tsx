@@ -37,6 +37,7 @@ import {
   isRecipeRenamed,
   isRowFilled,
   lastFilledRowIndex,
+  makeBalanceLocks,
   makeBalancedRecipeUpdates,
   makeLightRecipe,
   makeLightRecipeAllRows,
@@ -506,7 +507,10 @@ export function RecipeEditor({
     updateRecipe(currentRecipeIdx, updates);
   };
 
-  /** De-evaporate: re-balance the ingredients to the post-evaporation mix properties. */
+  /**
+   * De-evaporate: re-balance the ingredients to the post-evaporation mix properties. Locked rows
+   * keep their grams, as fractions of the final mass, while the rest reformulate around them.
+   */
   const deevaporateCurrentRecipe = () => {
     const recipe = currentRecipe;
 
@@ -517,9 +521,11 @@ export function RecipeEditor({
 
     try {
       const light = makeLightRecipe(recipe, wasmResources.hasIngredient);
+      const finalMass = light.reduce((sum, [, grams]) => sum + grams, 0) - recipe.evaporation!;
       const deevaporated = wasmResources.wasmBridge.deevaporate_recipe(
         light,
         recipe.evaporation,
+        makeBalanceLocks(recipe, wasmResources.hasIngredient, finalMass),
       ) as LightRecipe;
 
       const updates = makeBalancedRecipeUpdates(recipe, deevaporated, wasmResources.hasIngredient);

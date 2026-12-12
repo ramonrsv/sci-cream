@@ -327,7 +327,7 @@ pub(crate) mod tests {
     fn embedded_chocolate_deevaporates_to_hand_balanced_yield() {
         use strum::IntoEnumIterator;
 
-        let deevaporated = embedded_chocolate_recipe().deevaporate().unwrap();
+        let deevaporated = embedded_chocolate_recipe().deevaporate(&[]).unwrap();
         let fixture = crate::recipe::Recipe::from_const_recipe(None, CHOCOLATE_POST_EVAPORATION, &EMBEDDED_DB).unwrap();
 
         assert_eq!(deevaporated.evaporation, 0.0);

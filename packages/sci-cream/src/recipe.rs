@@ -368,11 +368,16 @@ impl Recipe {
     /// overdetermined (all native balancing keys are targeted), but non-negative least squares
     /// recovers the exact reformulation when one exists and the best non-negative fit otherwise.
     ///
+    /// `locked` pins chosen lines by index, as in [`balance`](Self::balance), resolved against the
+    /// final mass `T - E`: a [`Lock::Amount`] keeps the line at those grams in the de-evaporated
+    /// recipe while the rest reformulate around it. An empty slice locks nothing.
+    ///
     /// # Errors
     ///
     /// Returns [`Error::InvalidEvaporation`] if the recipe has no evaporation (`==0`), and forwards
-    /// any error from [`calculate_composition`](Self::calculate_composition) or the balance.
-    pub fn deevaporate(self) -> Result<Self> {
+    /// any error from [`calculate_composition`](Self::calculate_composition) or the balance,
+    /// including [`Error::InvalidBalancingTargets`] for a bad lock or locks exceeding the mix.
+    pub fn deevaporate(self, locked: &[(usize, Lock)]) -> Result<Self> {
         if self.evaporation <= 0.0 {
             return Err(Error::InvalidEvaporation(format!(
                 "cannot de-evaporate a recipe with no evaporation (evaporation = {})",
@@ -403,7 +408,7 @@ impl Recipe {
             lines: self.lines,
             evaporation: 0.0,
         }
-        .balance(&targets, Some(post_evap_total), &[])
+        .balance(&targets, Some(post_evap_total), locked)
     }
 }
 
@@ -763,7 +768,7 @@ mod tests {
         .with_evaporation(100.0);
 
         let post = recipe.calculate_composition().unwrap();
-        let deevaporated = recipe.deevaporate().unwrap();
+        let deevaporated = recipe.deevaporate(&[]).unwrap();
 
         assert_eq_flt!(deevaporated.evaporation, 0.0);
         let total: f64 = deevaporated.line_total();
@@ -776,9 +781,29 @@ mod tests {
     }
 
     #[test]
+    fn recipe_deevaporate_lock_amount_holds_grams() {
+        // Whole Milk locked below its exact reformulation: it keeps its grams, and the other lines
+        // take up the rest. The fit is no longer exact, so the total holds to solver tolerance.
+        let recipe = Recipe::from_const_recipe(
+            None,
+            &[("Whole Milk", 200.0), ("Sucrose", 50.0), ("Water", 100.0)],
+            &EMBEDDED_DB,
+        )
+        .unwrap()
+        .with_evaporation(100.0);
+
+        let deevaporated = recipe.deevaporate(&[(0, Lock::Amount(150.0))]).unwrap();
+
+        assert_eq_flt!(deevaporated.evaporation, 0.0);
+        assert_eq_flt!(deevaporated.lines[0].amount, 150.0);
+        let total: f64 = deevaporated.line_total();
+        assert_eq_flt!(total, 250.0, epsilon = 1e-3);
+    }
+
+    #[test]
     fn recipe_deevaporate_without_evaporation_is_error() {
         let recipe = Recipe::from_light_recipe(None, &MAIN_RECIPE_LIGHT, &EMBEDDED_DB).unwrap();
-        assert!(matches!(recipe.deevaporate(), Err(Error::InvalidEvaporation(_))));
+        assert!(matches!(recipe.deevaporate(&[]), Err(Error::InvalidEvaporation(_))));
     }
 
     #[test]

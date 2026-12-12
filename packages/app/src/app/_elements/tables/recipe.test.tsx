@@ -1521,6 +1521,29 @@ describe("RecipeEditor", () => {
         expect(recipeContext.recipes[0].evaporation).toBe(0);
       });
     });
+
+    it("keeps a locked row's grams when de-evaporating", async () => {
+      const user = userEvent.setup();
+      populateMainRecipe();
+      recipeContext.recipes[0].ingredientRows[0].quantity = 950;
+      recipeContext.recipes[0].ingredientRows[0].locked = true;
+      const sugar = recipeContext.recipes[0].ingredientRows[1];
+      sugar.name = "Sucrose";
+      sugar.ingredient = stubIngredient("Sucrose");
+      sugar.quantity = 150;
+      recipeContext.recipes[0].mixTotal = 1100;
+      recipeContext.recipes[0].evaporation = 100;
+      render(<RecipeEditorWithSpy />);
+
+      await user.click(screen.getByTitle(/Reformulate as an equivalent recipe/));
+      await waitFor(() => {
+        expect(recipeContext.recipes[0].evaporation).toBe(0);
+      });
+      // The locked milk stays at 950 g and the sugar takes the rest of the 1000 g final mass.
+      const [milk, sucrose] = recipeContext.recipes[0].ingredientRows;
+      expect(milk.quantity).toBe(950);
+      expect(milk.quantity! + sucrose.quantity!).toBeCloseTo(1000, -1);
+    });
   });
 
   describe("Version badge", () => {

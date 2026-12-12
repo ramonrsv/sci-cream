@@ -464,6 +464,18 @@ test("Bridge.deevaporate_recipe clears evaporation and reproduces the mix", () =
   expect(amountOf("Skimmed Milk Powder")).toBeGreaterThan(46);
 });
 
+test("Bridge.deevaporate_recipe holds locked lines at their grams", () => {
+  const bridge = new Bridge(make_seeded_db());
+  const lockedGrams = chocolatePreEvaporation[0][1] / 2;
+
+  const deevaporated = bridge.deevaporate_recipe(chocolatePreEvaporation, 150, [
+    [0, { Amount: lockedGrams }],
+  ]) as LightRecipe;
+
+  expect(deevaporated[0][1]).toBeCloseTo(lockedGrams, 9);
+  expect(deevaporated.reduce((sum, line) => sum + line[1], 0)).toBeCloseTo(939, 1);
+});
+
 test("Bridge.deevaporate_recipe throws without evaporation", () => {
   const bridge = new Bridge(make_seeded_db());
   expect(() => bridge.deevaporate_recipe(chocolatePreEvaporation, 0)).toThrow();

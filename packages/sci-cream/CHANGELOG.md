@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `Bridge::validate_recipe_targets` takes an optional `total_amount`, as `balance_recipe` does.
+- `Recipe::deevaporate` and `Bridge::deevaporate_recipe` take locked lines, as balancing does.
 
 ## [0.0.9] - 2026-11-27
 
