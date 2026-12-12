@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797047576026,
+  "lastUpdate": 1797047580663,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -875736,6 +875736,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/2c5bcc6d9a8b5ee53df863c799b58ff744379084"
         },
         "date": 1797047122258,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "37cad3a1befdf8fd75c92a450891defeda5ab75d",
+          "message": "Let validation take the batch size\n\nvalidate_recipe_targets had no total_amount, so it read locks and\nevaporation against the rows' current total, while balance_recipe\nreads them at the batch size. The editor had to send a second,\nrescaled evaporation just for validation.\n\nGive Bridge::validate_recipe_targets an optional total_amount, in the\nsame place as balance_recipe's, defaulting to the rows' current\ntotal. The Balancing panel now passes the batch size to both, and\nrowsEvaporation goes away.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:47:29-05:00",
+          "tree_id": "5a29d6cbb2de22415d3bc2a5283e2ed4303f6b2c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/37cad3a1befdf8fd75c92a450891defeda5ab75d"
+        },
+        "date": 1797047579788,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
