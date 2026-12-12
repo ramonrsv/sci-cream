@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797055692186,
+  "lastUpdate": 1797055761929,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -761883,6 +761883,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.38%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ee14b9d27065960e4ac94a356fd9e0493e2457a9",
+          "message": "Move the Overview's issues chip by its name\n\nThe Overview kept its profile issues chip at the right end of the\nheader, where actions go, while Balancing now shows its chip next to\nthe panel's name. Both are status, not actions.\n\nPut the chip right after the status counts, so the Overview's header\nreads drag handle, name, gear, counts, chip, as Balancing's does, and\nthe right end stays for actions. Say so in PanelHeader's props.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-12T00:41:08-05:00",
+          "tree_id": "0b68daf80f7d5317ce392721ad9352c99ffe1f90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ee14b9d27065960e4ac94a356fd9e0493e2457a9"
+        },
+        "date": 1797055675440,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 64399,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 595355,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51863,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1204786,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
