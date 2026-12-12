@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797038248183,
+  "lastUpdate": 1797038255689,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -897576,6 +897576,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/4e2b73add83145c3b53682be91548e0c11a805a7"
         },
         "date": 1797027928150,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "85f50151fc02ac19980c84ff5553f4d3fabdb156",
+          "message": "Move batch size into the editor toolbar\n\nReplace the editor's slot dropdown with a Recipe, Ref A and Ref B\ntoggle, and lay the toolbar out in three rows: the toggle with the\ncopy, paste, share and clear actions on the right; Batch (g) with a\nScale icon and Evap with de-evaporate, right-aligned; and the recipe\nname with save-as and save. Scale resizes the shown recipe without\nbalancing it.\n\nThe page now owns the batch size, stored under batch-size in place\nof the old Balancing total, so a saved total resets once.\n\nBalance now always solves at 100 g, then resizes the result to the\nbatch and rounds once. The crate works in fractions of the batch, so\nthis matches balancing at full size; a unit test checks that. Locked\nrows are passed as fractions of the batch. The M, A and B fill\nbuttons are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T19:05:13-05:00",
+          "tree_id": "194710f64c11d88b853498cc88622bdd227eff93",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/85f50151fc02ac19980c84ff5553f4d3fabdb156"
+        },
+        "date": 1797038131574,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
