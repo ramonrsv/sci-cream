@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797051630478,
+  "lastUpdate": 1797053234870,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -902457,6 +902457,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114"
         },
         "date": 1797050087478,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.65,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 409.05,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2116.17,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 659.5,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 791.66,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2662.82,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "248c48ecfe55634254e4ef686d9314b47d6ce4f6",
+          "message": "Require the page to own Balancing's state\n\nBalancingView and BalancingPanel took the targets and auto-balance\nstate as optional props, falling back to a persisted targets map of\ntheir own and no Auto toggle. The fallback only served tests, since\nthe calculator page always passes both.\n\nMake targetsState and autoBalanceState required, drop the fallback,\nand always show the Auto toggle when balancing is supported. The\ntests now wrap each component with the state the page would own.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:33:04-05:00",
+          "tree_id": "29d13fa3a7b8def4a50a689d79cb901df40225d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/248c48ecfe55634254e4ef686d9314b47d6ce4f6"
+        },
+        "date": 1797053129961,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
