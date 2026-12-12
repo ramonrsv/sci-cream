@@ -9,7 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { BalancingRow, BalancingView, type TargetsMap } from "@/app/_elements/balancing/balancing";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
-import { BALANCE_BATCH_SIZE, makeEmptyRecipe } from "@/lib/recipe/recipe";
+import { makeEmptyRecipe, makeLightRecipe } from "@/lib/recipe/recipe";
 import { Color } from "@/lib/styles/colors";
 
 import {
@@ -847,8 +847,8 @@ describe("BalancingView Batch size", () => {
     cleanup();
   });
 
-  /** The light recipe the spy bridge returns, as if balanced at 100 g */
-  const BALANCED_AT_100: LightRecipe = [
+  /** The light recipe the spy bridge returns, as if balanced */
+  const BALANCED: LightRecipe = [
     ["Whole Milk", 60],
     ["Sucrose", 40],
   ];
@@ -858,7 +858,7 @@ describe("BalancingView Batch size", () => {
     localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 10 }));
     const balanceSpy = vi.fn<
       (recipe: LightRecipe, targets: BalanceTargets, total: number | undefined) => LightRecipe
-    >(() => BALANCED_AT_100);
+    >(() => BALANCED);
     const spyBridge = {
       has_ingredient: () => true,
       balance_recipe: balanceSpy,
@@ -879,33 +879,25 @@ describe("BalancingView Batch size", () => {
     return { balanceSpy, onApply, main };
   }
 
-  /** `BALANCED_AT_100` resized to a `size` grams batch */
-  const resizedTo = (size: number) =>
-    BALANCED_AT_100.map(([name, grams]) => [name, grams * (size / BALANCE_BATCH_SIZE)]);
-
   it("has no total input of its own, as the batch size is set in the recipe editor", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
     expect(screen.queryByTestId("balancing-total-input")).not.toBeInTheDocument();
   });
 
-  it("balances the recipe scaled to 100 g", () => {
-    const { balanceSpy } = balanceWithBatchSize(1500);
+  it("balances the rows as they stand to the batch size, and applies the result as it is", () => {
+    const { balanceSpy, onApply, main } = balanceWithBatchSize(1500);
     expect(balanceSpy).toHaveBeenCalledTimes(1);
     const [rows, , total] = balanceSpy.mock.calls[0];
-    expect(total).toBe(BALANCE_BATCH_SIZE);
-    expect(rows.reduce((sum, [, grams]) => sum + grams, 0)).toBeCloseTo(BALANCE_BATCH_SIZE, 9);
+    expect(rows).toEqual(makeLightRecipe(main, () => true));
+    expect(total).toBe(1500);
+    expect(onApply).toHaveBeenCalledWith(BALANCED);
   });
 
-  it("resizes the result to the batch size when one is set", () => {
-    const { onApply } = balanceWithBatchSize(1500);
-    expect(onApply).toHaveBeenCalledWith(resizedTo(1500));
-  });
-
-  it("resizes the result to the recipe's current total without a batch size", () => {
-    const { onApply, main } = balanceWithBatchSize(undefined);
+  it("balances to the recipe's current total without a batch size", () => {
+    const { balanceSpy, main } = balanceWithBatchSize(undefined);
     const rowsTotal = main.ingredientRows.reduce((sum, row) => sum + (row.quantity ?? 0), 0);
-    expect(onApply).toHaveBeenCalledWith(resizedTo(rowsTotal));
+    expect(balanceSpy.mock.calls[0][2]).toBe(rowsTotal);
   });
 });
 

@@ -28,8 +28,6 @@ import {
   RecipeSummary,
   isRecipeEmpty,
   makeBalanceInputs,
-  scaleLightRecipe,
-  BALANCE_BATCH_SIZE,
   makeLightRecipe,
 } from "@/lib/recipe/recipe";
 import {
@@ -878,7 +876,7 @@ export function BalancingView({
   const enabledProps = getEnabledProps();
   const balanceTargets = targetsToBalanceArgs(targets, priorities, new Set(enabledProps));
 
-  // The recipe at the size Balance runs at, its locked rows held as fractions of the batch size.
+  // The recipe's rows, the batch size Balance makes, and its locked rows as fractions of that size.
   const balanceInputs = wasmBridge
     ? makeBalanceInputs(main, (n) => wasmBridge.has_ingredient(n), batchSize)
     : undefined;
@@ -909,7 +907,7 @@ export function BalancingView({
         balanceTargets,
         TARGET_FEASIBILITY_REL_TOL,
         balanceInputs.locks,
-        balanceInputs.evaporation,
+        balanceInputs.rowsEvaporation,
       ) as BalancingReport;
     } catch (err) {
       console.error("validate failed:", err);
@@ -956,8 +954,8 @@ export function BalancingView({
    * Balance the main recipe to the current targets, passing the result to `onApplyBalancedMain`.
    * NNLS failures (infeasible targets) surface as an inline error on the Balance button.
    *
-   * The balancer runs at {@link BALANCE_BATCH_SIZE} grams, as the targets are checked; its result
-   * is resized to the batch size, else the recipe's current total, and rounded once on applying.
+   * The balancer makes the batch size, else the recipe's current total, directly, so its result is
+   * applied as it is, and rounded once on applying.
    */
   const onBalance = () => {
     // The 'Balance' button should not be enabled if any of these conditions aren't met
@@ -970,13 +968,13 @@ export function BalancingView({
       const balanced = wasmBridge.balance_recipe(
         balanceInputs.lightRecipe,
         balanceTargets,
-        BALANCE_BATCH_SIZE,
+        balanceInputs.batchSize,
         balanceInputs.locks,
         balanceInputs.evaporation,
       ) as LightRecipe;
 
       setBalanceFailure(undefined);
-      onApplyBalancedMain(scaleLightRecipe(balanced, balanceInputs.batchSize / BALANCE_BATCH_SIZE));
+      onApplyBalancedMain(balanced);
     } catch (err) {
       console.error("balance failed:", err);
       setBalanceFailure({ message: String(err), main, targetsKey: balanceTargetsKey });

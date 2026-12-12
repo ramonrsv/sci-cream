@@ -311,7 +311,7 @@ export function makeLightRecipeAllRows(recipe: Recipe): LightRecipe {
  * filter (line identity is positional). A locked zero-amount row pins the ingredient out at 0 g.
  *
  * Each fraction is the row's grams over `batchSize`, the balanced recipe's final size, so a locked
- * flavouring keeps its taste-chosen grams at the batch size, whatever size Balance runs at.
+ * row keeps the grams it shows, even when the recipe isn't at the batch size yet.
  */
 export function makeBalanceLocks(
   recipe: Recipe,
@@ -331,22 +331,24 @@ export function makeBalanceLocks(
 }
 
 /**
- * Grams that Balance and its target checks run a recipe at. The balancer and the checks work in
- * fractions of the batch, so the size changes nothing in the result, which Balance then resizes to
- * the batch size, as Scale does, and rounds once when it is applied.
+ * Inputs to `Bridge.balance_recipe` and `validate_recipe_targets`. The balancer makes `batchSize`
+ * grams directly and reads only the rows' ingredients, not their amounts, so the rows go as they
+ * stand and the result needs no resizing, only the one rounding when it is applied.
  */
-export const BALANCE_BATCH_SIZE = 100;
-
-/** Inputs to `Bridge.balance_recipe` and `validate_recipe_targets` at {@link BALANCE_BATCH_SIZE} */
 export interface BalanceInputs {
-  /** The balanceable rows, scaled to total {@link BALANCE_BATCH_SIZE} grams */
+  /** The balanceable rows, as they stand */
   lightRecipe: LightRecipe;
   /** The locked rows, as fractions of `batchSize`; see {@link makeBalanceLocks} */
   locks: BalanceLocks;
-  /** The evaporation's grams at `batchSize`, scaled to {@link BALANCE_BATCH_SIZE} with the rest */
-  evaporation: number | undefined;
-  /** Grams the balanced recipe is resized to: the batch size, else the rows' current total */
+  /** Grams the balanced recipe totals: the batch size, else the rows' current total */
   batchSize: number;
+  /** The evaporation's grams at `batchSize`, for `balance_recipe` */
+  evaporation: number | undefined;
+  /**
+   * The same share of evaporation in grams at the rows' current total, for
+   * `validate_recipe_targets`, which has no batch size and reads evaporation against that total
+   */
+  rowsEvaporation: number | undefined;
 }
 
 /**
@@ -366,16 +368,12 @@ export function makeBalanceInputs(
   const size = batchSize !== undefined && batchSize > 0 ? batchSize : rowsTotal;
   const evaporation = recipe.evaporation;
   return {
-    lightRecipe: scaleLightRecipe(rows, BALANCE_BATCH_SIZE / rowsTotal),
+    lightRecipe: rows,
     locks: makeBalanceLocks(recipe, hasIngredient, size),
-    evaporation: evaporation ? (evaporation * BALANCE_BATCH_SIZE) / size : evaporation,
     batchSize: size,
+    evaporation,
+    rowsEvaporation: evaporation ? (evaporation * rowsTotal) / size : evaporation,
   };
-}
-
-/** Multiply every quantity in a light recipe by `factor`, unrounded */
-export function scaleLightRecipe(lightRecipe: LightRecipe, factor: number): LightRecipe {
-  return lightRecipe.map(([name, quantity]) => [name, quantity * factor] as LightRecipeLine);
 }
 
 /**
@@ -694,7 +692,7 @@ export function makeResizedRecipeUpdates(
  * {@link makeLightRecipe}) and rounding each to the recipe input's step precision.
  *
  * Independent per-row rounding can leave the summed total slightly off the batch size; an
- * acceptable difference. Balance resizes its result to the batch size before this rounds it, once.
+ * acceptable difference. Balance returns its result at the batch size, and this rounds it, once.
  *
  * Locked rows keep their current quantity verbatim (the balancer returns them fixed), so
  * re-rounding can't nudge them and a re-balance stays a fixed point.
