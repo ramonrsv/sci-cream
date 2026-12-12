@@ -148,6 +148,7 @@ test("Each target case grades Main as it says, and raises no target issues", () 
       getLightRecipe(RecipeID.Main),
       targets as never,
       TARGET_FEASIBILITY_REL_TOL,
+      undefined,
       [],
       undefined,
     ) as { issues: unknown[] };

@@ -906,8 +906,9 @@ export function BalancingView({
         balanceInputs.lightRecipe,
         balanceTargets,
         TARGET_FEASIBILITY_REL_TOL,
+        balanceInputs.batchSize,
         balanceInputs.locks,
-        balanceInputs.rowsEvaporation,
+        balanceInputs.evaporation,
       ) as BalancingReport;
     } catch (err) {
       console.error("validate failed:", err);

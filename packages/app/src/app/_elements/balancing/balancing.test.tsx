@@ -859,10 +859,11 @@ describe("BalancingView Batch size", () => {
     const balanceSpy = vi.fn<
       (recipe: LightRecipe, targets: BalanceTargets, total: number | undefined) => LightRecipe
     >(() => BALANCED);
+    const validateSpy = vi.fn<(...args: unknown[]) => { issues: [] }>(() => ({ issues: [] }));
     const spyBridge = {
       has_ingredient: () => true,
       balance_recipe: balanceSpy,
-      validate_recipe_targets: () => ({ issues: [] }),
+      validate_recipe_targets: validateSpy,
     } as unknown as WasmBridge;
     const onApply = vi.fn<(balanced: LightRecipe) => void>();
     const main = makeMockRecipe(RecipeID.Main);
@@ -876,7 +877,7 @@ describe("BalancingView Batch size", () => {
       />,
     );
     fireEvent.click(screen.getByTestId("balancing-balance-button"));
-    return { balanceSpy, onApply, main };
+    return { balanceSpy, validateSpy, onApply, main };
   }
 
   it("has no total input of its own, as the batch size is set in the recipe editor", () => {
@@ -892,6 +893,11 @@ describe("BalancingView Batch size", () => {
     expect(rows).toEqual(makeLightRecipe(main, () => true));
     expect(total).toBe(1500);
     expect(onApply).toHaveBeenCalledWith(BALANCED);
+  });
+
+  it("validates the targets at the batch size, as Balance runs", () => {
+    const { validateSpy } = balanceWithBatchSize(1500);
+    expect(validateSpy.mock.calls.at(-1)?.[3]).toBe(1500);
   });
 
   it("balances to the recipe's current total without a batch size", () => {

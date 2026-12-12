@@ -377,6 +377,34 @@ test("Bridge.validate_recipe_targets tolerates a display-rounded target on a pin
   expect(hasRatioIssue(tolerant)).toBe(false);
 });
 
+test("Bridge.validate_recipe_targets resolves locks against total_amount", () => {
+  const bridge = new Bridge(make_seeded_db());
+  const targets: BalanceTargets = [[PropKey.MilkFat, 14]];
+  const total = lightRecipe.reduce((sum, [, amount]) => sum + amount, 0);
+  // A lock for more grams than the rows hold now only fits once the recipe is sized up.
+  const locked: BalanceLocks = [[0, { Amount: total * 1.5 }]];
+  const exceeds = (report: BalancingReport) =>
+    report.issues.some((i) => i.message.includes("exceeding the whole"));
+
+  const atRows = bridge.validate_recipe_targets(
+    lightRecipe,
+    targets,
+    undefined,
+    undefined,
+    locked,
+  ) as BalancingReport;
+  const atDouble = bridge.validate_recipe_targets(
+    lightRecipe,
+    targets,
+    undefined,
+    total * 2,
+    locked,
+  ) as BalancingReport;
+
+  expect(exceeds(atRows)).toBe(true);
+  expect(exceeds(atDouble)).toBe(false);
+});
+
 test("Bridge.validate_recipe_targets throws on unknown ingredient", () => {
   const bridge = new Bridge(make_seeded_db());
   const badRecipe: LightRecipe = [["Nonexistent Ingredient", 100]];

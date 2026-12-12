@@ -342,13 +342,8 @@ export interface BalanceInputs {
   locks: BalanceLocks;
   /** Grams the balanced recipe totals: the batch size, else the rows' current total */
   batchSize: number;
-  /** The evaporation's grams at `batchSize`, for `balance_recipe` */
+  /** The evaporation's grams at `batchSize` */
   evaporation: number | undefined;
-  /**
-   * The same share of evaporation in grams at the rows' current total, for
-   * `validate_recipe_targets`, which has no batch size and reads evaporation against that total
-   */
-  rowsEvaporation: number | undefined;
 }
 
 /**
@@ -366,13 +361,11 @@ export function makeBalanceInputs(
   if (!(rowsTotal > 0)) return undefined;
 
   const size = batchSize !== undefined && batchSize > 0 ? batchSize : rowsTotal;
-  const evaporation = recipe.evaporation;
   return {
     lightRecipe: rows,
     locks: makeBalanceLocks(recipe, hasIngredient, size),
     batchSize: size,
-    evaporation,
-    rowsEvaporation: evaporation ? (evaporation * rowsTotal) / size : evaporation,
+    evaporation: recipe.evaporation,
   };
 }
 

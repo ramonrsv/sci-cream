@@ -525,14 +525,11 @@ describe("Recipe Helper Functions", () => {
       ]);
     });
 
-    it("gives the evaporation at the batch size, and its share at the rows' total", () => {
+    it("gives the evaporation's grams at the batch size", () => {
       recipe.evaporation = 60;
-      const inputs = makeBalanceInputs(recipe, hasIngredient, 1200)!;
-      expect(inputs.evaporation).toBe(60);
-      expect(inputs.rowsEvaporation).toBe(10);
+      expect(makeBalanceInputs(recipe, hasIngredient, 1200)!.evaporation).toBe(60);
       recipe.evaporation = undefined;
       expect(makeBalanceInputs(recipe, hasIngredient, 1200)!.evaporation).toBeUndefined();
-      expect(makeBalanceInputs(recipe, hasIngredient, 1200)!.rowsEvaporation).toBeUndefined();
     });
 
     it("returns undefined when the balanceable rows total nothing", () => {

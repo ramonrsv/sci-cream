@@ -166,10 +166,12 @@ impl Bridge {
     /// Validates balancing targets against the compositions derived from `recipe`.
     ///
     /// Extracts compositions from the resolved recipe lines, then forwards to
-    /// [`validate_balancing_targets`]. `locked` is a list of `(lineIdx, Lock)` pairs marking the
-    /// lines held fixed (a [`Lock::Amount`] resolves against the recipe's current total); empty is
-    /// unlocked. `evaporation` is the grams of water evaporated during preparation (`None` or `0.0`
-    /// for none). Never errors on validation — issues are reported in the [`BalancingReport`].
+    /// [`validate_balancing_targets`]. `total_amount` is the total mass, in grams, the recipe would
+    /// be balanced at, as in [`Bridge::balance_recipe`]; if `None`, the recipe's current total is
+    /// used. `locked` is a list of `(lineIdx, Lock)` pairs marking the lines held fixed (a
+    /// [`Lock::Amount`] resolves against that total); empty is unlocked. `evaporation` is the grams
+    /// of water evaporated during preparation at that total (`None` or `0.0` for none). Never
+    /// errors on validation — issues are reported in the [`BalancingReport`].
     ///
     /// # Errors
     ///
@@ -181,11 +183,12 @@ impl Bridge {
         recipe: &LightRecipe,
         targets: &[(BalanceKey, f64, Option<Priority>)],
         rel_tol: Option<f64>,
+        total_amount: Option<f64>,
         locked: &[(usize, Lock)],
         evaporation: Option<f64>,
     ) -> Result<BalancingReport> {
         let rust_recipe = RustRecipe::from_light_recipe(None, recipe, &self.db)?;
-        let total: f64 = rust_recipe.line_total();
+        let total: f64 = total_amount.unwrap_or_else(|| rust_recipe.line_total());
         let lock_fractions = resolve_line_locks(rust_recipe.lines.len(), total, locked)?;
         let comps: Vec<(RustComposition, Option<f64>)> = rust_recipe
             .lines
@@ -391,7 +394,9 @@ impl Bridge {
     /// its `severity`, the affected `keys`, and a human-readable `message`. This keeps the TS side
     /// from mirroring the [`BalancingIssue`] variants (see [`IssueView`]).
     ///
-    /// `locked` is an optional array of `[lineIndex, Lock]` pairs marking the lines held fixed.
+    /// `total_amount` is the total, in grams, the recipe would be balanced at (`undefined` for its
+    /// current total). `locked` is an optional array of `[lineIndex, Lock]` pairs marking the lines
+    /// held fixed.
     ///
     /// # Errors
     ///
@@ -404,6 +409,7 @@ impl Bridge {
         recipe: Box<[JsValue]>,
         targets: Box<[JsValue]>,
         rel_tol: Option<f64>,
+        total_amount: Option<f64>,
         locked: Option<Box<[JsValue]>>,
         evaporation: Option<f64>,
     ) -> JsResult<JsValue> {
@@ -413,8 +419,15 @@ impl Bridge {
             .map(|l| balancing_locks_from_jsvalue(JsValue::from(l)))
             .transpose()?;
 
-        self.validate_recipe_targets(&light_recipe, &targets, rel_tol, locked.as_deref().unwrap_or(&[]), evaporation)
-            .map(|report| to_js(&BalancingReportView::from(&report)))?
+        self.validate_recipe_targets(
+            &light_recipe,
+            &targets,
+            rel_tol,
+            total_amount,
+            locked.as_deref().unwrap_or(&[]),
+            evaporation,
+        )
+        .map(|report| to_js(&BalancingReportView::from(&report)))?
     }
 
     /// WASM compatible wrapper for [`Bridge::clear`]
@@ -868,7 +881,7 @@ pub(crate) mod tests {
             (CompKey::TotalSugars.into(), 17.0),
         ];
         let report = bridge
-            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, &[], None)
+            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, None, &[], None)
             .unwrap();
         assert_true!(report.is_empty());
     }
@@ -879,7 +892,7 @@ pub(crate) mod tests {
         let recipe = light_recipe_to_owned(LIGHT_RECIPE);
         let targets = [(CompKey::MilkFat.into(), -5.0)];
         let report = bridge
-            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, &[], None)
+            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, None, &[], None)
             .unwrap();
         assert_true!(report.has_errors());
         assert_eq!(report.issues.len(), 1);
@@ -898,7 +911,7 @@ pub(crate) mod tests {
         let recipe = light_recipe_to_owned(LIGHT_RECIPE);
         let targets = [(CompKey::MilkFat.into(), 10.0), (CompKey::MilkFat.into(), 12.0)];
         let report = bridge
-            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, &[], None)
+            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, None, &[], None)
             .unwrap();
         assert_true!(report.has_errors());
         assert!(matches!(report.errors().next().unwrap(), BalancingIssue::DuplicateTarget { .. }));
@@ -913,7 +926,7 @@ pub(crate) mod tests {
             (FpdKey::HardnessAt14C.into(), 72.0),
         ];
         let report = bridge
-            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, &[], None)
+            .validate_recipe_targets(&recipe, &unprioritized(&targets), None, None, &[], None)
             .unwrap();
         assert_true!(report.has_errors());
         assert!(matches!(
@@ -921,6 +934,31 @@ pub(crate) mod tests {
             BalancingIssue::ProxyTargetClash { keys, proxy: BalanceKey::Ratio(RatioKey::AbsNetPAC) }
                 if *keys == vec![BalanceKey::from(FpdKey::ServingTemp), BalanceKey::from(FpdKey::HardnessAt14C)]
         ));
+    }
+
+    #[test]
+    fn bridge_validate_recipe_targets_resolves_locks_at_total_amount() {
+        // A lock for more grams than the rows hold now only fits once the recipe is sized up.
+        let bridge = Bridge::new(make_seeded_db());
+        let recipe = light_recipe_to_owned(LIGHT_RECIPE);
+        let total: f64 = recipe.iter().map(|(_, amount)| amount).sum();
+        let targets = unprioritized(&[(CompKey::MilkFat.into(), 14.0)]);
+        let locked = [(0, Lock::Amount(total * 1.5))];
+        let exceeds = |report: &BalancingReport| {
+            report
+                .errors()
+                .any(|issue| matches!(issue, BalancingIssue::LockedFractionsExceedMix { .. }))
+        };
+
+        let at_rows = bridge
+            .validate_recipe_targets(&recipe, &targets, None, None, &locked, None)
+            .unwrap();
+        assert_true!(exceeds(&at_rows));
+
+        let at_double = bridge
+            .validate_recipe_targets(&recipe, &targets, None, Some(total * 2.0), &locked, None)
+            .unwrap();
+        assert_false!(exceeds(&at_double));
     }
 
     #[test]
@@ -948,6 +986,7 @@ pub(crate) mod tests {
         let result = bridge.validate_recipe_targets(
             &[("Nonexistent Ingredient".to_string(), 100.0)],
             &unprioritized(&[(CompKey::MilkFat.into(), 10.0)]),
+            None,
             None,
             &[],
             None,
