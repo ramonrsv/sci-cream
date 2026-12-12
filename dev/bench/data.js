@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797038602493,
+  "lastUpdate": 1797046999839,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -898381,6 +898381,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/85f50151fc02ac19980c84ff5553f4d3fabdb156"
         },
         "date": 1797038131574,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.5,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 408.81,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2115.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 658.75,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 111.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 790.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2660.41,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2c5bcc6d9a8b5ee53df863c799b58ff744379084",
+          "message": "Balance at the batch size directly\n\nThe balancer reads only the rows' ingredients, not their amounts, when\nit is given a total, so scaling the rows to 100 g first and resizing\nthe result back to the batch size was extra work. Pass the rows as\nthey stand and the batch size as the total, and apply the result as\nit comes, rounded once.\n\nThe target checks have no total of their own and read evaporation\nagainst the rows' total, so they get the same share of evaporation\nat that total. Locked rows still go as fractions of the batch size,\nso they keep the grams they show. Results are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:27:36-05:00",
+          "tree_id": "cdc0237803544d63a27afc89fe7493708948a02b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2c5bcc6d9a8b5ee53df863c799b58ff744379084"
+        },
+        "date": 1797046927688,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
