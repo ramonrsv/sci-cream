@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797049300320,
+  "lastUpdate": 1797049369228,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862507,6 +862507,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.56,
             "range": "0.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "76aaf3c98c9432df26e30e6b4003c0f5a2690104",
+          "message": "Keep locked rows when de-evaporating\n\nDe-evaporate reformulated every row with no locks, but applying the\nresult kept the locked rows at their old grams, so the total and the\ncomposition came out off.\n\nLet Recipe::deevaporate and Bridge::deevaporate_recipe take locked\nlines, as balancing does, and have the editor pass its locked rows as\nfractions of the final mass. Locked rows keep their grams and the\nrest reformulate around them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T22:39:58-05:00",
+          "tree_id": "a9112d2259aa484e483b9d8cdfe689654b0215ac",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/76aaf3c98c9432df26e30e6b4003c0f5a2690104"
+        },
+        "date": 1797049273227,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.47,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.96,
+            "range": "1.47",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.92,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 166,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 166,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.65,
+            "range": "5.90",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.46,
+            "range": "0.55",
             "unit": "ms"
           }
         ]
