@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797047580663,
+  "lastUpdate": 1797047708471,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -861620,6 +861620,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.14,
             "range": "0.21",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "37cad3a1befdf8fd75c92a450891defeda5ab75d",
+          "message": "Let validation take the batch size\n\nvalidate_recipe_targets had no total_amount, so it read locks and\nevaporation against the rows' current total, while balance_recipe\nreads them at the batch size. The editor had to send a second,\nrescaled evaporation just for validation.\n\nGive Bridge::validate_recipe_targets an optional total_amount, in the\nsame place as balance_recipe's, defaulting to the rows' current\ntotal. The Balancing panel now passes the batch size to both, and\nrowsEvaporation goes away.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T20:47:29-05:00",
+          "tree_id": "5a29d6cbb2de22415d3bc2a5283e2ed4303f6b2c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/37cad3a1befdf8fd75c92a450891defeda5ab75d"
+        },
+        "date": 1797047588219,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.99,
+            "range": "4.52",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.1,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.04,
+            "range": "5.27",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 198,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 198,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.42,
+            "range": "4.56",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.31",
             "unit": "ms"
           }
         ]
