@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797050281752,
+  "lastUpdate": 1797050341199,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -863394,6 +863394,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.46,
             "range": "0.55",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114",
+          "message": "Stop the e2e benches hanging on the slot toggle\n\nSince the editor's slot dropdown became a toggle, the memory and\nrecipe responsiveness benches time out on every attempt, leaving the\ne2e_benchmarks job running for hours. They click the slot toggle\nstraight after a bare page.goto, before the page settles, where the\nold dropdown helper skipped selecting the slot already shown.\n\nOpen the calculator with goToPageAndWaitFor for untimed setup, as the\nbalancing benches and e2e tests do, and click a slot only when it is\nnot already checked. Give the benches project a 30 s action timeout\nand the job a 45 minute limit, so a blocked click fails fast and says\nwhy.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-11T23:33:04-05:00",
+          "tree_id": "f3b76446c52a0633459a4c4020bfaa5221b49eeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe3c2c5ac2c57ff7d6b90d9f02e660d3c7270114"
+        },
+        "date": 1797050245360,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.44,
+            "range": "4.51",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.9,
+            "range": "0.81",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.85,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.68,
+            "range": "4.49",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.21,
+            "range": "0.26",
             "unit": "ms"
           }
         ]
