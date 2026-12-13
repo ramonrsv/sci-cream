@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797149130543,
+  "lastUpdate": 1797149453785,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -711967,6 +711967,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 692.25,
             "range": "14.28",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "eaf3a31bc2565d260cd64d255adf2bae5143f3f8",
+          "message": "Move the tables onto the panel header\n\nProperties, Composition and Breakdown now open with the shared\nPanelHeader: drag handle, name, settings gear, a quiet caption at\nthe right end naming what the figures are, then any actions. The\nheader line pads its right end, so every panel's last control sits\nthe same distance from the edge; Balancing drops its own padding.\n\nThe header line keeps a toolbar select's height, so the tables\ndon't move up now that their selects sit behind the gear. A\nToolbarSpacer collapsed to no width holds that height, and it gains\na className prop and a test id for it.\n\n- Properties: the filter, units and, with references, the Delta\n  select move into the gear. The caption reads, for example,\n  \"% of mix, % change vs each reference\".\n- Composition: the filter moves into the gear.\n- Breakdown: the recipe select, filter and units move into the\n  gear, the recipe select first. While a reference is shown, the\n  caption leads with its name, such as \"Ref A, grams in the mix\",\n  and the gear is marked changed.\n- Units captions come from one QTY_TOGGLE_CAPTIONS record.\n- The unit select helpers open a panel's gear when the select sits\n  behind it. E2e gains openPanelSettings and setter helpers, and\n  visual tests cover the new headers and settings dropdowns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T01:51:14-05:00",
+          "tree_id": "a0df9836ee7acbb23c64ee573b7834bb761fcf1a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/eaf3a31bc2565d260cd64d255adf2bae5143f3f8"
+        },
+        "date": 1797149382505,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39.5,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.88,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 55.13,
+            "range": "2.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2289.25,
+            "range": "38.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 250.63,
+            "range": "5.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 252.5,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 478.88,
+            "range": "10.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 23724.13,
+            "range": "128.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.33,
+            "range": "3.50",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 51.33,
+            "range": "35.93",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 95.37,
+            "range": "70.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 754.75,
+            "range": "38.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 42.88,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 32.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.75,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 118.5,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.25,
+            "range": "7.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.52,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.84,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 759.25,
+            "range": "33.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 790.75,
+            "range": "17.98",
             "unit": "ms"
           }
         ]
