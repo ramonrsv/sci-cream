@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797152996502,
+  "lastUpdate": 1797153001804,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -888186,6 +888186,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/438cbe83d6499241aa4a30868bfe123ff15b08ed"
         },
         "date": 1797150418585,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "29f26c59cf1c6fe8480cb79859e3aafbd63c7f8d",
+          "message": "Move the Freezing curve onto the panel header\n\nThe FPD graph's panel now leads with the shared PanelHeader, named\n\"Freezing Curves\" as in the mockup, with the drag handle in front.\nThe graph has no settings, so the header has no gear.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T04:03:58-05:00",
+          "tree_id": "746e42ab91e7cc875d4595bec61d51df482c2250",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/29f26c59cf1c6fe8480cb79859e3aafbd63c7f8d"
+        },
+        "date": 1797153000635,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
