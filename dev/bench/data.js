@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797154420133,
+  "lastUpdate": 1797155362287,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -767619,6 +767619,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.99%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "26841e72e3ccda014ceae941644e7dc3845ca4f1",
+          "message": "Move the chart legends to the panel foot\n\nThe Compare chart and the Freezing Curves now name their series in a\nstrip at the foot of the panel, like Overview and Balancing, instead\nof on the canvas. The shared ChartLegend draws a dot or a line swatch\nper series, wraps when space runs out and cuts long names short.\n\nCompare lists the recipe, then each reference and the target. The\nFreezing Curves list their two line styles, then each recipe by its\ncolor, which no legend showed before. The home page figure keeps its\ncanvas legend.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T04:33:36-05:00",
+          "tree_id": "718d83247753d226de6da6f2b4360e6059a538d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/26841e72e3ccda014ceae941644e7dc3845ca4f1"
+        },
+        "date": 1797155274876,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65521,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 605555,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52239,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1236013,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
