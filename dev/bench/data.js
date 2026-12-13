@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797149453785,
+  "lastUpdate": 1797149825612,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -871334,6 +871334,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.6,
             "range": "0.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e0fb398477b7847cd2e0fbbea2c3ce0954a15b95",
+          "message": "Accept failed screenshots without a rerun\n\ntest:visual:accept copies each -actual.png that a failed visual or\nguide run left in test-results over its baseline. The baseline is the\nfile with the same bytes as the -expected.png and a name that starts\nwith the screenshot's; one that changed since the run, or that matches\nmore than one file, is skipped and reported.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T02:24:11-05:00",
+          "tree_id": "492d341bec70ecfa46efa66e98b092d71b819810",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e0fb398477b7847cd2e0fbbea2c3ce0954a15b95"
+        },
+        "date": 1797149756795,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 49.28,
+            "range": "4.55",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.1,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.09,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126.5,
+            "range": "9.79",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126.5,
+            "range": "9.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 46.46,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.14,
+            "range": "0.35",
             "unit": "ms"
           }
         ]
