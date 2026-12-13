@@ -26,6 +26,7 @@ import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { applyQtyToggleAndFormat, computeDeltaAndFormat } from "@/lib/comp-value-format";
 
 import {
+  Category,
   PropKey,
   getPropKeys,
   getMixProperty,
@@ -125,6 +126,41 @@ describe("PropertiesTable", () => {
         />,
       );
       expect(container.querySelectorAll("tbody tr")).toHaveLength(SAMPLE_PROP_KEYS.length);
+    });
+
+    it("should lead grouped rows with a bar in the category each source comes from", () => {
+      const propKeys = [PropKey.TotalSolids, PropKey.MilkSolids, PropKey.MilkFat];
+      const { container } = render(
+        <PropertiesTable
+          recipes={[]}
+          propKeys={propKeys}
+          qtyToggle={QtyToggle.Percentage}
+          rowMeta={[
+            { depth: 0, isRollup: true },
+            { depth: 1, isRollup: true },
+            { depth: 2, isRollup: false },
+          ]}
+        />,
+      );
+      const rows = container.querySelectorAll("tbody tr");
+      const barOf = (row: Element) => row.querySelector("td span[aria-hidden]");
+
+      expect(barOf(rows[1])).toHaveAttribute("data-category", Category.Dairy);
+      for (const row of [rows[0], rows[2]]) {
+        expect(barOf(row)).toHaveClass("invisible");
+        expect(barOf(row)).not.toHaveAttribute("data-category");
+      }
+    });
+
+    it("should leave flat rows without category bars", () => {
+      const { container } = render(
+        <PropertiesTable
+          recipes={[]}
+          propKeys={[PropKey.MilkSolids]}
+          qtyToggle={QtyToggle.Percentage}
+        />,
+      );
+      expect(container.querySelector("tbody span[aria-hidden]")).toBeNull();
     });
 
     it("should display the prop_key_as_med_str label for each propKey", () => {

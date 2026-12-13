@@ -1,4 +1,4 @@
-import { Bridge, Category, Ingredient, TsCategory } from "@workspace/sci-cream";
+import { Bridge, Category, Ingredient, PropKey, TsCategory } from "@workspace/sci-cream";
 
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
@@ -33,6 +33,46 @@ export function CategoryDot({ category, className }: { category?: Category; clas
   return (
     <span
       className={`rounded-full ${base}`}
+      style={{ backgroundColor: getCssColor(ingredientColor(category)) }}
+      title={category}
+      data-category={category}
+      aria-hidden
+    />
+  );
+}
+
+/** Property rows that total one source's contribution, by the category its ingredients come from */
+const PROP_KEY_CATEGORIES: Partial<Record<PropKey, Category>> = {
+  [PropKey.MilkSolids]: Category.Dairy,
+  [PropKey.EggSolids]: Category.Egg,
+  [PropKey.CocoaSolids]: Category.Chocolate,
+  [PropKey.NutSolids]: Category.Nut,
+  [PropKey.TotalSweeteners]: Category.Sweetener,
+  [PropKey.TotalStabilizers]: Category.Stabilizer,
+  [PropKey.TotalEmulsifiers]: Category.Emulsifier,
+  [PropKey.Alcohol]: Category.Alcohol,
+};
+
+/**
+ * The ingredient category a property totals the contribution of, such as Dairy for milk solids,
+ * or `undefined` for a property no one category stands behind, such as total solids.
+ */
+export function propKeyCategory(propKey: PropKey): Category | undefined {
+  return PROP_KEY_CATEGORIES[propKey];
+}
+
+/**
+ * Short upright bar in a category's hue, shown before a property group's name in the properties
+ * table. With no category it is an invisible placeholder of the same size, so names stay aligned.
+ */
+export function CategoryBar({ category }: { category?: Category }) {
+  const base = "h-3.5 w-0.75 shrink-0 rounded-sm";
+  if (category === undefined) {
+    return <span className={`invisible ${base}`} aria-hidden />;
+  }
+  return (
+    <span
+      className={base}
       style={{ backgroundColor: getCssColor(ingredientColor(category)) }}
       title={category}
       data-category={category}

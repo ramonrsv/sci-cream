@@ -3,12 +3,14 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
 
-import { Category, Composition, Ingredient, TsCategory } from "@workspace/sci-cream";
+import { Category, Composition, Ingredient, PropKey, TsCategory } from "@workspace/sci-cream";
 
 import {
+  CategoryBar,
   CategoryDot,
   bridgeIngredientCategory,
   ingredientCategory,
+  propKeyCategory,
 } from "@/app/_elements/category-dot";
 import { makeWasmResourcesFromEmbeddedData } from "@/lib/resources/wasm";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
@@ -53,5 +55,43 @@ describe("CategoryDot", () => {
 
     expect(dot).toHaveClass("invisible");
     expect(dot).not.toHaveAttribute("data-category");
+  });
+});
+
+describe("propKeyCategory", () => {
+  it("names the category behind each source's total", () => {
+    expect(propKeyCategory(PropKey.MilkSolids)).toBe(Category.Dairy);
+    expect(propKeyCategory(PropKey.EggSolids)).toBe(Category.Egg);
+    expect(propKeyCategory(PropKey.CocoaSolids)).toBe(Category.Chocolate);
+    expect(propKeyCategory(PropKey.NutSolids)).toBe(Category.Nut);
+    expect(propKeyCategory(PropKey.TotalSweeteners)).toBe(Category.Sweetener);
+    expect(propKeyCategory(PropKey.TotalStabilizers)).toBe(Category.Stabilizer);
+    expect(propKeyCategory(PropKey.TotalEmulsifiers)).toBe(Category.Emulsifier);
+    expect(propKeyCategory(PropKey.Alcohol)).toBe(Category.Alcohol);
+  });
+
+  it("returns undefined for a property no one category stands behind", () => {
+    expect(propKeyCategory(PropKey.TotalSolids)).toBeUndefined();
+    expect(propKeyCategory(PropKey.MilkFat)).toBeUndefined();
+    expect(propKeyCategory(PropKey.FPD)).toBeUndefined();
+  });
+});
+
+describe("CategoryBar", () => {
+  it("fills the bar with the category's hue", () => {
+    const { container } = render(<CategoryBar category={Category.Dairy} />);
+    const bar = container.firstElementChild as HTMLElement;
+
+    expect(bar).toHaveAttribute("data-category", Category.Dairy);
+    expect(bar).toHaveAttribute("title", Category.Dairy);
+    expect(bar.style.backgroundColor).toBe(getCssColor(ingredientColor(Category.Dairy)));
+  });
+
+  it("renders an invisible placeholder with no category", () => {
+    const { container } = render(<CategoryBar />);
+    const bar = container.firstElementChild as HTMLElement;
+
+    expect(bar).toHaveClass("invisible");
+    expect(bar).not.toHaveAttribute("data-category");
   });
 });

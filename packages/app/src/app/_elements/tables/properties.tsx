@@ -2,6 +2,7 @@
 
 import { Fragment, ReactNode } from "react";
 
+import { CategoryBar, propKeyCategory } from "@/app/_elements/category-dot";
 import { PanelHeader } from "@/app/_elements/panel-header";
 
 import { RecipeSummary, effectiveMixTotal, isRecipeEmpty } from "@/lib/recipe/recipe";
@@ -70,6 +71,9 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
  *
  * When `deltaToggle` is not `Off`, the first recipe (`recipes[0]`) is the baseline: every later
  * (reference) recipe gains an adjacent delta column showing `main - ref`, as absolute or relative.
+ *
+ * Grouped, a row that totals one source, such as milk solids, leads with a bar in the hue of the
+ * ingredient category it comes from, and every other row keeps the bar's room so names line up.
  */
 export function PropertiesTable({
   recipes,
@@ -155,7 +159,14 @@ export function PropertiesTable({
           return (
             <tr key={`${String(propKey)}-${i}`} className="h-6.25">
               <td className={className} style={style}>
-                {prop_key_as_med_str(propKey)}
+                {rowMeta === undefined ? (
+                  prop_key_as_med_str(propKey)
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <CategoryBar category={propKeyCategory(propKey)} />
+                    {prop_key_as_med_str(propKey)}
+                  </div>
+                )}
               </td>
               {recipes.map((recipe, i) => (
                 <Fragment key={recipe.id}>
