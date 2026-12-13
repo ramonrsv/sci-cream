@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797148914425,
+  "lastUpdate": 1797148962155,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -870437,6 +870437,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.81,
             "range": "0.55",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "37527373422f8f8cfd71697c835fec380baf1f24",
+          "message": "Mark property groups with category bars\n\nIn the grouped properties table, a row that totals one source, such\nas milk, egg, cocoa or nut solids, sweeteners, stabilizers,\nemulsifiers or alcohol, leads with a short bar in its ingredient\ncategory's color, as in the mockup. Every other row keeps the bar's\nroom, so names line up at each depth. Flat tables show no bars.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T02:19:06-05:00",
+          "tree_id": "08daed565928f22b7ef706e7b112e3668fd51a61",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/37527373422f8f8cfd71697c835fec380baf1f24"
+        },
+        "date": 1797148853872,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 66.84,
+            "range": "1.97",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.83,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.79,
+            "range": "1.02",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 174.5,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 174.5,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 62.89,
+            "range": "1.84",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.6,
+            "range": "0.50",
             "unit": "ms"
           }
         ]
