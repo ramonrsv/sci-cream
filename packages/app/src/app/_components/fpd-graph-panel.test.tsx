@@ -4,7 +4,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 
 import { FpdGraphPanel } from "@/app/_components/fpd-graph-panel";
 
@@ -72,6 +72,16 @@ describe("FpdGraphPanel", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       const { container } = render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
       expect(container.querySelector(".drag-handle")).toBeInTheDocument();
+    });
+
+    it("should name the panel Freezing Curves in the shared header, with no gear", () => {
+      const recipeCtx = makeMockRecipeContext([]);
+      const { container } = render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      const header = container.querySelector('[data-testid="panel-header"]');
+      expect(header).toBeInTheDocument();
+      expect(header).toContainElement(container.querySelector(".drag-handle") as HTMLElement);
+      expect(screen.getByTestId("panel-title")).toHaveTextContent("Freezing Curves");
+      expect(screen.queryByTestId("panel-settings-button")).not.toBeInTheDocument();
     });
   });
 
