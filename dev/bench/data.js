@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797057007211,
+  "lastUpdate": 1797148431700,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -763264,6 +763264,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.18%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "eaf3a31bc2565d260cd64d255adf2bae5143f3f8",
+          "message": "Move the tables onto the panel header\n\nProperties, Composition and Breakdown now open with the shared\nPanelHeader: drag handle, name, settings gear, a quiet caption at\nthe right end naming what the figures are, then any actions. The\nheader line pads its right end, so every panel's last control sits\nthe same distance from the edge; Balancing drops its own padding.\n\nThe header line keeps a toolbar select's height, so the tables\ndon't move up now that their selects sit behind the gear. A\nToolbarSpacer collapsed to no width holds that height, and it gains\na className prop and a test id for it.\n\n- Properties: the filter, units and, with references, the Delta\n  select move into the gear. The caption reads, for example,\n  \"% of mix, % change vs each reference\".\n- Composition: the filter moves into the gear.\n- Breakdown: the recipe select, filter and units move into the\n  gear, the recipe select first. While a reference is shown, the\n  caption leads with its name, such as \"Ref A, grams in the mix\",\n  and the gear is marked changed.\n- Units captions come from one QTY_TOGGLE_CAPTIONS record.\n- The unit select helpers open a panel's gear when the select sits\n  behind it. E2e gains openPanelSettings and setter helpers, and\n  visual tests cover the new headers and settings dropdowns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T01:51:14-05:00",
+          "tree_id": "a0df9836ee7acbb23c64ee573b7834bb761fcf1a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/eaf3a31bc2565d260cd64d255adf2bae5143f3f8"
+        },
+        "date": 1797148360129,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 89484,
+            "range": "±9.32%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 683260,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54825,
+            "range": "±2.40%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1473686,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
