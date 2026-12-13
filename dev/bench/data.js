@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797155389709,
+  "lastUpdate": 1797155429140,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -874765,6 +874765,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.58,
             "range": "0.39",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "26841e72e3ccda014ceae941644e7dc3845ca4f1",
+          "message": "Move the chart legends to the panel foot\n\nThe Compare chart and the Freezing Curves now name their series in a\nstrip at the foot of the panel, like Overview and Balancing, instead\nof on the canvas. The shared ChartLegend draws a dot or a line swatch\nper series, wraps when space runs out and cuts long names short.\n\nCompare lists the recipe, then each reference and the target. The\nFreezing Curves list their two line styles, then each recipe by its\ncolor, which no legend showed before. The home page figure keeps its\ncanvas legend.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T04:33:36-05:00",
+          "tree_id": "718d83247753d226de6da6f2b4360e6059a538d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/26841e72e3ccda014ceae941644e7dc3845ca4f1"
+        },
+        "date": 1797155354973,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 52.54,
+            "range": "4.63",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.82,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.79,
+            "range": "1.91",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 142,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 142,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.03,
+            "range": "4.58",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.4,
+            "range": "0.43",
             "unit": "ms"
           }
         ]
