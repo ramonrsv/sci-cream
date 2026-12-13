@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797148767596,
+  "lastUpdate": 1797148794049,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -763316,6 +763316,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.64%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "37527373422f8f8cfd71697c835fec380baf1f24",
+          "message": "Mark property groups with category bars\n\nIn the grouped properties table, a row that totals one source, such\nas milk, egg, cocoa or nut solids, sweeteners, stabilizers,\nemulsifiers or alcohol, leads with a short bar in its ingredient\ncategory's color, as in the mockup. Every other row keeps the bar's\nroom, so names line up at each depth. Flat tables show no bars.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T02:19:06-05:00",
+          "tree_id": "08daed565928f22b7ef706e7b112e3668fd51a61",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/37527373422f8f8cfd71697c835fec380baf1f24"
+        },
+        "date": 1797148695734,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69244,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 540208,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 55423,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1030608,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
