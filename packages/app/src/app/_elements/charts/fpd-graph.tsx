@@ -17,6 +17,7 @@ import {
 } from "chart.js";
 
 import { RecipeSummary } from "@/lib/recipe/recipe";
+import { ChartLegend, type LegendEntry } from "@/app/_elements/charts/chart-legend";
 import { useThemeRepaint } from "@/lib/theme";
 import {
   TOOLTIP_CORNER_RADIUS,
@@ -77,9 +78,21 @@ const Y_AXIS_MAX = 0;
  * or more reference recipes. The main recipe is drawn with a wider, filled blue line and the
  * reference recipes with thinner gray lines, with a highlight marker at the ideal serving point.
  *
+ * The legend names the two line styles. With `legend` "canvas", the default, Chart.js draws it in
+ * the plot's corner. With "strip" it is a {@link ChartLegend} under the plot, which also names
+ * each recipe by its color; the panel uses that, with the plot padded inside it.
+ *
  * Consumer is responsible for sizing the chart via a parent container.
  */
-export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: RecipeSummary[] }) {
+export function FpdGraph({
+  main,
+  refs = [],
+  legend = "canvas",
+}: {
+  main: RecipeSummary;
+  refs?: RecipeSummary[];
+  legend?: "canvas" | "strip";
+}) {
   // Re-render on theme-class changes so the canvas re-reads the cascaded colors and repaints.
   useThemeRepaint();
 
@@ -103,6 +116,15 @@ export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: Reci
   ];
 
   /**
+   * A recipe's line color: references use a muted gray, alpha flattened onto the surface so a
+   * ref's coincident Hardness/Frozen-Water lines don't composite into a false dashed look.
+   */
+  const recipeColorOf = (isMain: boolean) =>
+    isMain
+      ? getColor(Color.GraphBlue)
+      : flattenAlphaOnto(getColor(Color.GraphGray), surfaceColor, REFERENCE_TICK_ALPHA);
+
+  /**
    * Per-dataset metadata in `graphData.datasets` order (two lines per recipe), indexed by
    * `datasetIndex` so the tooltip titles the popup with the recipe name, like `PropertiesBarChart`.
    */
@@ -118,11 +140,7 @@ export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: Reci
   const graphData = {
     labels: Array.from({ length: 101 }, (_, i) => i),
     datasets: recipes.flatMap(({ recipe, isMain }) => {
-      // References use an opaque muted gray: the alpha is flattened onto the surface so a ref's
-      // coincident Hardness/Frozen-Water lines don't composite into a false dashed look.
-      const recipeColor = isMain
-        ? getColor(Color.GraphBlue)
-        : flattenAlphaOnto(getColor(Color.GraphGray), surfaceColor, REFERENCE_TICK_ALPHA);
+      const recipeColor = recipeColorOf(isMain);
 
       const curves = recipe.mixProperties.fpd!.curves!;
       const borderWidth = isMain ? MAIN_LINE_WIDTH : REF_LINE_WIDTH;
@@ -188,7 +206,7 @@ export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: Reci
     color: legendColor,
     plugins: {
       legend: {
-        display: true,
+        display: legend === "canvas",
         position: "chartArea" as const,
         align: "end" as const,
         // Fixed Hardness/Frozen-Water swatches, not per-recipe — disable click-to-toggle.
@@ -264,5 +282,24 @@ export function FpdGraph({ main, refs = [] }: { main: RecipeSummary; refs?: Reci
     },
   };
 
-  return <Line data={graphData} options={options} datasetIdKey="id" />;
+  const chart = <Line data={graphData} options={options} datasetIdKey="id" />;
+  if (legend === "canvas") return chart;
+
+  /** The strip's entries: the two line styles, then each recipe by its color */
+  const legendEntries: LegendEntry[] = [
+    { label: "Hardness", color: legendColor, swatch: "line" },
+    { label: "Frozen Water", color: legendColor, swatch: "line", dash: FROZEN_WATER_DASH },
+    ...recipes.map(({ recipe, isMain }) => ({
+      label: recipe.name || recipe.id,
+      color: recipeColorOf(isMain),
+      swatch: "dot" as const,
+    })),
+  ];
+
+  return (
+    <div className="flex h-full w-full flex-col">
+      <div className="relative min-h-0 flex-1 px-2 pb-2">{chart}</div>
+      <ChartLegend entries={legendEntries} testId="fpd-graph-legend" />
+    </div>
+  );
 }

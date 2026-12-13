@@ -30,13 +30,14 @@ interface LineDataset {
 
 interface CapturedLineProps {
   data: { labels: number[]; datasets: LineDataset[] };
+  options: { plugins: { legend: { display: boolean } } };
 }
 
 let capturedLineProps: CapturedLineProps | null = null;
 
 vi.mock("react-chartjs-2", () => ({
-  Line: ({ data }: CapturedLineProps) => {
-    capturedLineProps = { data };
+  Line: ({ data, options }: CapturedLineProps) => {
+    capturedLineProps = { data, options };
     return <div data-testid="line-chart">Mocked Line Chart</div>;
   },
 }));
@@ -82,6 +83,25 @@ describe("FpdGraphPanel", () => {
       expect(header).toContainElement(container.querySelector(".drag-handle") as HTMLElement);
       expect(screen.getByTestId("panel-title")).toHaveTextContent("Freezing Curves");
       expect(screen.queryByTestId("panel-settings-button")).not.toBeInTheDocument();
+    });
+
+    it("should show the legend as a strip at the foot, not on the canvas", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      expect(capturedLineProps!.options.plugins.legend.display).toBe(false);
+
+      // The two line styles, then each shown recipe by its color
+      const entries = Array.from(screen.getByTestId("fpd-graph-legend").children);
+      expect(entries.map((entry) => entry.textContent).slice(0, 2)).toEqual([
+        "Hardness",
+        "Frozen Water",
+      ]);
+      expect(entries.map((entry) => entry.getAttribute("data-swatch"))).toEqual([
+        "line",
+        "line",
+        "dot",
+        "dot",
+      ]);
     });
   });
 

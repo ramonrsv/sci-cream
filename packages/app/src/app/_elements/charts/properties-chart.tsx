@@ -9,10 +9,8 @@ import {
   BarElement,
   Title,
   Tooltip,
-  Legend,
   type ChartType,
   type ChartOptions,
-  type LegendItem,
   type Plugin,
   type ScriptableContext,
   type TooltipItem,
@@ -22,6 +20,7 @@ import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { useThemeRepaint } from "@/lib/theme";
 import { PanelHeader } from "@/app/_elements/panel-header";
+import { ChartLegend, type LegendEntry } from "@/app/_elements/charts/chart-legend";
 import {
   KeyFilter,
   KeyFilterSelect,
@@ -86,7 +85,7 @@ import {
   type PropRange,
 } from "@workspace/sci-cream";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip);
 
 /**
  * A band marking the acceptable range of the property at `index`, in chart (modified) units, its
@@ -332,6 +331,8 @@ const rangeMeterPlugin: Plugin<"bar", RangeMeterOptions> = {
  * ride along as tick markers across the bars — targets in blue to match {@link RangeMeter}'s
  * target tick. Bar heights compare only within a property, so the value axis is left unlabeled.
  *
+ * Under the plot, a {@link ChartLegend} strip names the main recipe and each tick-marker series.
+ *
  * Consumer is responsible for sizing the chart via a parent container.
  */
 export function PropertiesBarChart({
@@ -564,24 +565,14 @@ export function PropertiesBarChart({
     ],
   };
 
-  /** Legend entries: a filled chip for the main recipe and a line swatch per tick-marker series. */
-  const legendLabels: LegendItem[] = [
-    {
-      text: main.name || main.id,
-      fillStyle: mainColor,
-      strokeStyle: mainColor,
-      lineWidth: 0,
-      fontColor: legendColor,
-      hidden: false,
-    },
+  /** Legend entries: a dot for the main recipe and a line per tick-marker series. */
+  const legendEntries: LegendEntry[] = [
+    { label: main.name || main.id, color: mainColor, swatch: "dot" },
     ...tickMarkers.map((marker) => ({
-      text: marker.label,
-      fillStyle: "rgba(0, 0, 0, 0)",
-      strokeStyle: marker.color,
-      lineWidth: 2,
-      lineDash: marker.dash,
-      fontColor: legendColor,
-      hidden: false,
+      label: marker.label,
+      color: marker.color,
+      swatch: "line" as const,
+      dash: marker.dash,
     })),
   ];
 
@@ -617,13 +608,8 @@ export function PropertiesBarChart({
     animation: prefersReducedMotion() ? false : undefined,
     plugins: {
       rangeMeter: { bands, bandColor, bandOuterColor, tickMarkers, horizontal },
-      legend: {
-        display: tickMarkers.length > 0,
-        position: "top",
-        align: "start",
-        onClick: () => undefined,
-        labels: { color: legendColor, generateLabels: () => legendLabels },
-      },
+      // The legend is a strip under the plot (see below), not drawn on the canvas.
+      legend: { display: false },
       tooltip: {
         backgroundColor: surfaceColor,
         borderColor: gridColor,
@@ -675,8 +661,13 @@ export function PropertiesBarChart({
   };
 
   return (
-    <div ref={containerRef} className="relative h-full w-full">
-      <Bar data={chartData} options={options} plugins={[rangeMeterPlugin]} datasetIdKey="id" />
+    <div className="flex h-full w-full flex-col">
+      <div className="min-h-0 flex-1 px-2 pb-2">
+        <div ref={containerRef} className="relative h-full w-full">
+          <Bar data={chartData} options={options} plugins={[rangeMeterPlugin]} datasetIdKey="id" />
+        </div>
+      </div>
+      <ChartLegend entries={legendEntries} testId="properties-chart-legend" />
     </div>
   );
 }
@@ -792,7 +783,7 @@ export function PropertiesChartView({
         toolbarPrefix={toolbarPrefix}
         settings={{ content: settings, changed: settingsChanged }}
       />
-      <div className="min-h-0 flex-1 px-2 pb-2">
+      <div className="min-h-0 flex-1">
         <PropertiesBarChart
           main={main}
           refs={refs}

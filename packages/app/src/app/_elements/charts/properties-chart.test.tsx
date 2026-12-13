@@ -408,9 +408,12 @@ describe("PropertiesBarChart", () => {
       expect(capturedBarProps!.options.plugins.rangeMeter.tickMarkers).toHaveLength(0);
     });
 
-    it("should display the legend when targets are present without references", () => {
+    it("should list the target in the legend strip when there are no references", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
-      expect(capturedBarProps!.options.plugins.legend.display).toBe(true);
+      const entries = screen.getByTestId("properties-chart-legend").children;
+      expect(entries).toHaveLength(2);
+      expect(entries[1]).toHaveTextContent("Target");
+      expect(entries[1]).toHaveAttribute("data-swatch", "line");
     });
   });
 
@@ -540,9 +543,22 @@ describe("PropertiesBarChart", () => {
       expect(capturedBarProps!.options.maintainAspectRatio).toBe(false);
     });
 
-    it("should hide the legend when only the main recipe is shown", () => {
+    it("should draw no legend on the canvas, and name only the main recipe in the strip", () => {
       renderFromContext([]);
       expect(capturedBarProps!.options.plugins.legend.display).toBe(false);
+      const entries = screen.getByTestId("properties-chart-legend").children;
+      expect(entries).toHaveLength(1);
+      expect(entries[0]).toHaveAttribute("data-swatch", "dot");
+    });
+
+    it("should list each reference as a line in the legend strip, after the main recipe", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+      const entries = screen.getByTestId("properties-chart-legend").children;
+      expect(Array.from(entries).map((entry) => entry.getAttribute("data-swatch"))).toEqual([
+        "dot",
+        "line",
+        "line",
+      ]);
     });
 
     it("should span the fixed normalized 0–100 value axis with hidden, unlabeled ticks", () => {
