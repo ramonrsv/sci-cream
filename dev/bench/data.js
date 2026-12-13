@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797150419429,
+  "lastUpdate": 1797150447675,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -765721,6 +765721,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.67%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "438cbe83d6499241aa4a30868bfe123ff15b08ed",
+          "message": "Move the Compare chart onto the panel header\n\nThe properties chart now sits under the shared PanelHeader, named\n\"Compare\" as in the mockup, with the drag handle in front. Its\nProperties, Scale and Colors selects move behind the header's gear,\nwhich marks itself changed when any is off its default. The legend\nstays inside the chart for now.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T03:01:51-05:00",
+          "tree_id": "efeef3b680346aab1c14b0225990dc0e12d3f509",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/438cbe83d6499241aa4a30868bfe123ff15b08ed"
+        },
+        "date": 1797150323412,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45133,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 432143,
+            "range": "±2.91%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32163,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 812347,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
