@@ -273,9 +273,9 @@ export async function setCompositionBreakdownPanelQtyToggle(page: Page, label: s
   await setPanelSetting(page, "#composition-breakdown-panel", "#qty-toggle-select", label);
 }
 
-/** Get `PropertiesChartPanel`'s `NormMode` select input element, in `NormModeSelect` */
-export function getPropertiesChartPanelNormModeSelectInput(page: Page) {
-  return getSelectControl(page, "#properties-chart-panel #normalize-toggle-select");
+/** Choose `PropertiesChartPanel`'s meter scale by its short label, through its settings */
+export async function setPropertiesChartPanelNormMode(page: Page, label: string) {
+  await setPanelSetting(page, "#properties-chart-panel", "#normalize-toggle-select", label);
 }
 
 /** Get `PropertiesPanel`'s value cell element for the given property key and recipe index */

@@ -21,6 +21,7 @@ import {
 import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { useThemeRepaint } from "@/lib/theme";
+import { PanelHeader } from "@/app/_elements/panel-header";
 import {
   KeyFilter,
   KeyFilterSelect,
@@ -681,13 +682,13 @@ export function PropertiesBarChart({
 }
 
 /**
- * Properties bar chart with an attached toolbar (KeyFilter + NormMode) that owns its own state.
+ * Properties bar chart under a {@link PanelHeader}, named "Compare", that owns its own state: the
+ * properties shown, the meter scale and the colors sit behind the header's gear.
  *
  * `targets` (optional, read-only) is forwarded to the bare chart to draw the balancing targets
  * as tick markers; the calculator page owns the map and threads it from Balancing.
  *
- * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by the
- * panel wrapper to inject a drag handle without breaking the toolbar layout.
+ * `toolbarPrefix` leads the header line; the panel wrapper passes its drag handle there.
  */
 export function PropertiesChartView({
   main,
@@ -755,29 +756,42 @@ export function PropertiesChartView({
     );
   };
 
+  /** Whether any setting behind the gear differs from its default, the first it supports */
+  const settingsChanged =
+    propsFilterState[STATE_VAL] !== supportedKeyFilters[0] ||
+    normMode !== supportedNormModes[0] ||
+    colorMode !== supportedColorModes[0];
+
+  const settings = (
+    <div className="grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-1.5">
+      <span className="text-secondary">Properties</span>
+      <KeyFilterSelect
+        supportedKeyFilters={supportedKeyFilters}
+        keyFilterState={propsFilterState}
+        selectedKeysState={selectedPropsState}
+        getKeys={getMixScopePropKeys}
+        defaultSelected={defaultSelected}
+        autoHeuristic={autoHeuristic}
+        key_as_med_str={prop_key_as_med_str}
+        orderKeys={orderKeys}
+      />
+      <span className="text-secondary">Scale</span>
+      <NormModeSelect supportedModes={supportedNormModes} normModeState={[normMode, setNormMode]} />
+      <span className="text-secondary">Colors</span>
+      <ColorModeSelect
+        supportedModes={supportedColorModes}
+        colorModeState={[colorMode, setColorMode]}
+      />
+    </div>
+  );
+
   return (
-    <div className="flex h-full flex-col">
-      <div className="toolbar">
-        {toolbarPrefix}
-        <KeyFilterSelect
-          supportedKeyFilters={supportedKeyFilters}
-          keyFilterState={propsFilterState}
-          selectedKeysState={selectedPropsState}
-          getKeys={getMixScopePropKeys}
-          defaultSelected={defaultSelected}
-          autoHeuristic={autoHeuristic}
-          key_as_med_str={prop_key_as_med_str}
-          orderKeys={orderKeys}
-        />
-        <NormModeSelect
-          supportedModes={supportedNormModes}
-          normModeState={[normMode, setNormMode]}
-        />
-        <ColorModeSelect
-          supportedModes={supportedColorModes}
-          colorModeState={[colorMode, setColorMode]}
-        />
-      </div>
+    <div id="properties-chart-view" className="flex h-full flex-col">
+      <PanelHeader
+        title="Compare"
+        toolbarPrefix={toolbarPrefix}
+        settings={{ content: settings, changed: settingsChanged }}
+      />
       <div className="min-h-0 flex-1 px-2 pb-2">
         <PropertiesBarChart
           main={main}

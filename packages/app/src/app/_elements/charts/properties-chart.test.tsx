@@ -25,7 +25,7 @@ import {
   formatCompositionValue,
   roundToCompositionValueFormat,
 } from "@/lib/comp-value-format";
-import { getSelectedOptionLabel } from "@/__tests__/unit/select";
+import { getSelectedOptionLabel, openPanelSettings } from "@/__tests__/unit/select";
 import { UNCONDITIONAL_AUTO_PROPERTIES } from "@/lib/sci-cream/sci-cream";
 
 import {
@@ -679,10 +679,32 @@ describe("PropertiesChartView", () => {
     };
   }
 
-  describe("Toolbar Rendering", () => {
-    it("should render KeyFilterSelect", () => {
+  describe("Header Rendering", () => {
+    it("should name the panel Compare in its header", () => {
+      renderViewFromContext([RecipeID.Main]);
+      expect(screen.getByTestId("panel-title")).toHaveTextContent("Compare");
+    });
+
+    it("should keep the properties, scale and colors in the gear, not the header", () => {
       const { container } = renderViewFromContext([RecipeID.Main]);
-      expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+      for (const id of ["#key-filter-select", "#normalize-toggle-select", "#color-toggle-select"]) {
+        expect(container.querySelector(id)).not.toBeInTheDocument();
+      }
+
+      const settings = openPanelSettings(container)!;
+      expect(settings).toHaveTextContent("Properties");
+      expect(settings).toHaveTextContent("Scale");
+      expect(settings).toHaveTextContent("Colors");
+      for (const id of ["#key-filter-select", "#normalize-toggle-select", "#color-toggle-select"]) {
+        expect(settings.querySelector(id)).toBeInTheDocument();
+      }
+    });
+
+    it("should mark the gear changed only once a setting moves off its default", async () => {
+      const { container } = renderViewFromContext([RecipeID.Main]);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+      await setNormModeSelect(container, NormMode.FillRange);
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
     it("should render the underlying bar chart", () => {
@@ -692,7 +714,6 @@ describe("PropertiesChartView", () => {
 
     it("should render NormModeSelect defaulting to Full Spread", () => {
       const { container } = renderViewFromContext([RecipeID.Main]);
-      expect(container.querySelector("#normalize-toggle-select")).toBeInTheDocument();
       expect(getSelectedOptionLabel(container, "#normalize-toggle-select")).toBe(
         NORM_MODE_SHORT_LABELS[NormMode.FullSpread],
       );

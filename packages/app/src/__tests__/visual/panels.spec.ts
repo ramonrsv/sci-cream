@@ -24,7 +24,7 @@ import {
   setCompositionBreakdownPanelRecipe,
   openPropertiesPanelSettings,
   openCompositionBreakdownPanelSettings,
-  getPropertiesChartPanelNormModeSelectInput,
+  setPropertiesChartPanelNormMode,
   getGroupBySelectInput,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
@@ -614,11 +614,7 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
       await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
       const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-      await selectOption(
-        page,
-        getPropertiesChartPanelNormModeSelectInput(page),
-        NORM_MODE_SHORT_LABELS[mode],
-      );
+      await setPropertiesChartPanelNormMode(page, NORM_MODE_SHORT_LABELS[mode]);
       // Let the canvas redraw at the new normalization before capturing.
       await page.waitForTimeout(300);
 

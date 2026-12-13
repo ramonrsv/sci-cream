@@ -12,7 +12,7 @@ import {
   DeltaToggle,
   DELTA_TOGGLE_SHORT_LABELS,
 } from "@/app/_elements/selects/delta-toggle-select";
-import { selectOption } from "@/__tests__/unit/select";
+import { openPanelSettings, selectOption } from "@/__tests__/unit/select";
 import { getComposedRanges } from "@/lib/sci-cream/profile";
 
 import {
@@ -141,16 +141,27 @@ export async function getClearRecipeButton(container: HTMLElement) {
   return button;
 }
 
+/**
+ * The custom-keys settings button, in `container` or, for a select behind a panel header's gear,
+ * in its settings popup, which renders in a portal outside `container`.
+ */
+function findCustomKeysButton(container: HTMLElement) {
+  const selector = "#customize-keys-button";
+  return (
+    container.querySelector<HTMLButtonElement>(selector) ??
+    openPanelSettings(container)?.querySelector<HTMLButtonElement>(selector) ??
+    null
+  );
+}
+
 /** Waits for the custom-keys settings button to appear */
 export async function waitForCustomKeysButton(container: HTMLElement) {
-  await waitFor(() =>
-    expect(container.querySelector("#customize-keys-button")).toBeInTheDocument(),
-  );
+  await waitFor(() => expect(findCustomKeysButton(container)).toBeInTheDocument());
 }
 
 /** Opens the custom-keys popup by clicking the settings button. */
 export async function openCustomKeyFilters(container: HTMLElement) {
-  const customKeysBtn = container.querySelector("#customize-keys-button") as HTMLButtonElement;
+  const customKeysBtn = findCustomKeysButton(container) as HTMLButtonElement;
   fireEvent.click(customKeysBtn);
   await waitFor(() => expect(screen.getByText("All Properties")).toBeInTheDocument());
 }
