@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797151353202,
+  "lastUpdate": 1797152819287,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -912579,6 +912579,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/438cbe83d6499241aa4a30868bfe123ff15b08ed"
         },
         "date": 1797150289781,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.65,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 409.05,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2116.17,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 659.5,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 791.66,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2662.82,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "29f26c59cf1c6fe8480cb79859e3aafbd63c7f8d",
+          "message": "Move the Freezing curve onto the panel header\n\nThe FPD graph's panel now leads with the shared PanelHeader, named\n\"Freezing Curves\" as in the mockup, with the drag handle in front.\nThe graph has no settings, so the header has no gear.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T04:03:58-05:00",
+          "tree_id": "746e42ab91e7cc875d4595bec61d51df482c2250",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/29f26c59cf1c6fe8480cb79859e3aafbd63c7f8d"
+        },
+        "date": 1797152750086,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
