@@ -24,11 +24,28 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
 test.describe("Visual Regression: Ingredient Share Viewer", () => {
   test("built-in ingredient page", async ({ page }) => {
     await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
-    await expect(page.locator("#key-filter-select")).toBeVisible();
+    await expect(page.getByTestId("panel-title")).toHaveText("Composition");
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect(page.getByTestId("ingredient-share-viewer")).toHaveScreenshot(
       "ingredient-page.png",
     );
   });
+
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    test(`composition header and its settings${theme}`, async ({ page }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
+
+      const header = page.getByTestId("panel-header");
+      await expect(header).toHaveScreenshot(`ingredient-page-composition-header${theme}.png`);
+
+      await header.getByTestId("panel-settings-button").click();
+      const settings = page.getByTestId("panel-settings-panel");
+      await expect(settings).toBeVisible();
+      await expect(settings).toHaveScreenshot(`ingredient-page-composition-settings${theme}.png`);
+    });
+  }
 });

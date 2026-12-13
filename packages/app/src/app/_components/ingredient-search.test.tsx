@@ -254,8 +254,8 @@ describe("IngredientSearch", () => {
       const { container } = render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /1% Milk/ }));
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
-      // CompositionView contains the KeyFilterSelect
-      expect(detailPanel.querySelector("#key-filter-select")).toBeInTheDocument();
+      // CompositionView heads its table with a panel header named Composition
+      expect(within(detailPanel).getByTestId("panel-title")).toHaveTextContent("Composition");
     });
   });
 
@@ -549,7 +549,7 @@ describe("IngredientSearch", () => {
 
       // Composition table re-rendered, proving the read hit a live object.
       const detailPanel = document.querySelector(".search-detail-panel") as HTMLElement;
-      expect(detailPanel.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(within(detailPanel).getByTestId("panel-title")).toHaveTextContent("Composition");
     });
   });
 });

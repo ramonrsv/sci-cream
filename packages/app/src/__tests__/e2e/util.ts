@@ -126,15 +126,67 @@ export function getEvaporationInput(page: Page) {
   return page.locator('[data-testid="recipe-evaporation-grams"]');
 }
 
-/** Get `PropertiesPanel`'s `QtyToggle` select input element, in `QtyToggleSelect` */
-export function getPropertiesPanelQtyToggleSelectInput(page: Page) {
-  return getSelectControl(page, "#properties-panel #qty-toggle-select");
+/** Scope of the open settings dropdown behind a panel header's gear; one is open at a time */
+const OPEN_PANEL_SETTINGS = '[data-testid="panel-settings-panel"]';
+
+/** Open the settings of the panel `panelSelector`, behind the gear in its header, if closed */
+export async function openPanelSettings(page: Page, panelSelector: string) {
+  const gear = page.locator(`${panelSelector} [data-testid="panel-settings-button"]`);
+  if ((await gear.getAttribute("aria-expanded")) !== "true") await gear.click();
+  await expect(page.locator(OPEN_PANEL_SETTINGS)).toBeVisible();
 }
 
-/** Scope of `PropertiesPanel`'s `KeyFilterSelect`; its control and box are read from it. */
-const PROPERTIES_KEY_FILTER_SELECT = "#properties-panel #key-filter-select";
+/** The `KeyFilterSelect`'s custom keys list, open beside the settings that hold its select */
+export function getKeyFilterCustomPopup(page: Page) {
+  return page.getByTestId("key-filter-close").locator("..");
+}
 
-/** Get `PropertiesPanel`'s `KeyFilter` select input element, in `KeyFilterSelect` */
+/**
+ * Run `action`, then restore the app content's scroll: clicking a gear scrolls it into view, unlike
+ * a select's `selectOption`, and a setter shouldn't move what a later screenshot shows.
+ */
+async function keepingScroll(page: Page, action: () => Promise<void>) {
+  const scroller = page.locator(`#${APP_CONTENT_ID}`);
+  const [left, top] = await scroller.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+  await action();
+  await scroller.evaluate((el, [x, y]) => el.scrollTo(x, y), [left, top]);
+}
+
+/**
+ * Choose `option` in the select `selectSelector` of the panel `panelSelector`'s settings, opening
+ * them first and closing them after, leaving nothing over the panel and the page's scroll as is.
+ */
+async function setPanelSetting(
+  page: Page,
+  panelSelector: string,
+  selectSelector: string,
+  option: string,
+) {
+  await keepingScroll(page, async () => {
+    await openPanelSettings(page, panelSelector);
+    await selectOption(
+      page,
+      getSelectControl(page, `${OPEN_PANEL_SETTINGS} ${selectSelector}`),
+      option,
+    );
+    await closePanelSettings(page);
+  });
+}
+
+/** Open `PropertiesPanel`'s settings, behind the gear in its header, where its selects sit */
+export async function openPropertiesPanelSettings(page: Page) {
+  await openPanelSettings(page, "#properties-panel");
+}
+
+/** Get `PropertiesPanel`'s `QtyToggle` select input element, in its open settings */
+export function getPropertiesPanelQtyToggleSelectInput(page: Page) {
+  return getSelectControl(page, `${OPEN_PANEL_SETTINGS} #qty-toggle-select`);
+}
+
+/** Scope of `PropertiesPanel`'s `KeyFilterSelect`, in its open settings; control and box. */
+const PROPERTIES_KEY_FILTER_SELECT = `${OPEN_PANEL_SETTINGS} #key-filter-select`;
+
+/** Get `PropertiesPanel`'s `KeyFilter` select input element, in its open settings */
 export function getPropertiesPanelKeyFilterSelectInput(page: Page) {
   return getSelectControl(page, PROPERTIES_KEY_FILTER_SELECT);
 }
@@ -144,9 +196,25 @@ export function getPropertiesPanelKeyFilterSelectBox(page: Page) {
   return getSelectBox(page, PROPERTIES_KEY_FILTER_SELECT);
 }
 
-/** Get `PropertiesPanel`'s `DeltaToggle` select input element, in `DeltaToggleSelect` */
-export function getPropertiesPanelDeltaToggleSelectInput(page: Page) {
-  return getSelectControl(page, "#properties-panel #delta-toggle-select");
+/**
+ * Scope of the properties view, in `PropertiesPanel` on the calculator or on a recipe's page; the
+ * setters below work on either.
+ */
+const PROPERTIES_VIEW = "#properties-view";
+
+/** Choose the properties view's properties filter, through its settings */
+export async function setPropertiesPanelKeyFilter(page: Page, keyFilter: KeyFilter) {
+  await setPanelSetting(page, PROPERTIES_VIEW, "#key-filter-select", keyFilter);
+}
+
+/** Choose the properties view's units by their short label, through its settings */
+export async function setPropertiesPanelQtyToggle(page: Page, label: string) {
+  await setPanelSetting(page, PROPERTIES_VIEW, "#qty-toggle-select", label);
+}
+
+/** Choose how the properties view compares references, by short label, through its settings */
+export async function setPropertiesPanelDeltaToggle(page: Page, label: string) {
+  await setPanelSetting(page, PROPERTIES_VIEW, "#delta-toggle-select", label);
 }
 
 /** Get the global `GroupBy` listbox control in the navbar `GroupBySelect`. */
@@ -154,15 +222,20 @@ export function getGroupBySelectInput(page: Page) {
   return getSelectControl(page, "#group-by-select");
 }
 
-/** Get `CompositionBreakdownPanel`'s recipe selector element, in `RecipeSelect` */
+/** Get `CompositionBreakdownPanel`'s recipe selector element, in its open settings */
 export function getCompositionBreakdownPanelRecipeSelector(page: Page) {
-  return getSelectControl(page, "#composition-breakdown-panel #recipe-selection");
+  return getSelectControl(page, `${OPEN_PANEL_SETTINGS} #recipe-selection`);
 }
 
-/** Scope of `CompositionBreakdownPanel`'s `QtyToggleSelect`; control and box come from it. */
-const BREAKDOWN_QTY_TOGGLE_SELECT = "#composition-breakdown-panel #qty-toggle-select";
+/** Open `CompositionBreakdownPanel`'s settings, behind the gear in its header */
+export async function openCompositionBreakdownPanelSettings(page: Page) {
+  await openPanelSettings(page, "#composition-breakdown-panel");
+}
 
-/** Get `CompositionBreakdownPanel`'s `QtyToggle` select input element, in `QtyToggleSelect` */
+/** Scope of `CompositionBreakdownPanel`'s `QtyToggleSelect`, in its open settings. */
+const BREAKDOWN_QTY_TOGGLE_SELECT = `${OPEN_PANEL_SETTINGS} #qty-toggle-select`;
+
+/** Get `CompositionBreakdownPanel`'s `QtyToggle` select input element, in its open settings */
 export function getCompositionBreakdownPanelQtyToggleSelectInput(page: Page) {
   return getSelectControl(page, BREAKDOWN_QTY_TOGGLE_SELECT);
 }
@@ -172,9 +245,32 @@ export function getCompositionBreakdownPanelQtyToggleSelectBox(page: Page) {
   return getSelectBox(page, BREAKDOWN_QTY_TOGGLE_SELECT);
 }
 
-/** Get `CompositionBreakdownPanel`'s `KeyFilter` select input element, in `KeyFilterSelect` */
+/** Get `CompositionBreakdownPanel`'s `KeyFilter` select input element, in its open settings */
 export function getCompositionBreakdownPanelKeyFilterSelectInput(page: Page) {
-  return getSelectControl(page, "#composition-breakdown-panel #key-filter-select");
+  return getSelectControl(page, `${OPEN_PANEL_SETTINGS} #key-filter-select`);
+}
+
+/** Choose `CompositionBreakdownPanel`'s properties filter, through its settings */
+export async function setCompositionBreakdownPanelKeyFilter(page: Page, keyFilter: KeyFilter) {
+  await setPanelSetting(page, "#composition-breakdown-panel", "#key-filter-select", keyFilter);
+}
+
+/** Show the recipe labelled `label` in `CompositionBreakdownPanel`, through its settings */
+export async function setCompositionBreakdownPanelRecipe(page: Page, label: string) {
+  await keepingScroll(page, async () => {
+    await openCompositionBreakdownPanelSettings(page);
+    const select = getCompositionBreakdownPanelRecipeSelector(page);
+    // The recipe select is not rendered if it was previously set to Main and only the main recipe
+    // is non-empty. In that case, it's already in the correct state, so we skip selecting the
+    // recipe when the select is absent.
+    if (await select.isVisible()) await selectOption(page, select, label);
+    await closePanelSettings(page);
+  });
+}
+
+/** Choose `CompositionBreakdownPanel`'s units by their short label, through its settings */
+export async function setCompositionBreakdownPanelQtyToggle(page: Page, label: string) {
+  await setPanelSetting(page, "#composition-breakdown-panel", "#qty-toggle-select", label);
 }
 
 /** Get `PropertiesChartPanel`'s `NormMode` select input element, in `NormModeSelect` */
@@ -341,18 +437,9 @@ export async function getRecipeUpdateCheckElements(
 
 /** Helper function to set up components for recipe update checks */
 export async function configureComponentsForRecipeUpdateCheck(page: Page, recipeId: RecipeID) {
-  const compRecipeSelect = getCompositionBreakdownPanelRecipeSelector(page);
-  const compKeyFilterSelect = getCompositionBreakdownPanelKeyFilterSelectInput(page);
-
   await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
-  await selectOption(page, compKeyFilterSelect, KeyFilter.All);
-
-  // `CompBreakdownPanel`'s recipe-select is not rendered if it was previously set to Main and only
-  // the main recipe is non-empty. In that case, it's already in the correct state, so we skip
-  // selecting the recipe when its trigger is absent.
-  if (await compRecipeSelect.isVisible()) {
-    await selectOption(page, compRecipeSelect, recipeIdToOption(recipeId));
-  }
+  await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
+  await setCompositionBreakdownPanelRecipe(page, recipeIdToOption(recipeId));
 }
 
 /** Expected values for a recipe update after paste or quantity change */
@@ -841,11 +928,11 @@ export function getBalancingRowIssue(page: Page, propKey: PropKey) {
 }
 
 /** Scope of `BalancingPanel`'s `KeyFilterSelect`, in its open settings; read its control and box */
-const BALANCING_KEY_FILTER_SELECT = '[data-testid="panel-settings-panel"] #key-filter-select';
+const BALANCING_KEY_FILTER_SELECT = `${OPEN_PANEL_SETTINGS} #key-filter-select`;
 
 /** Open `BalancingPanel`'s settings, behind the gear in its header, where its selects sit */
 export async function openBalancingPanelSettings(page: Page) {
-  await page.locator('#balancing-panel [data-testid="panel-settings-button"]').click();
+  await openPanelSettings(page, "#balancing-panel");
 }
 
 /** Get `BalancingPanel`'s `KeyFilter` select input element, in its open settings */

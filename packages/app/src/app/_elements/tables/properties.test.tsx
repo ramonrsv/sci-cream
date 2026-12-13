@@ -6,6 +6,7 @@ import { render, screen, cleanup, within, act } from "@testing-library/react";
 import {
   getSelectedOptionLabel,
   getSelectOptionLabels,
+  openPanelSettings,
   selectOption,
 } from "@/__tests__/unit/select";
 
@@ -13,6 +14,7 @@ import {
   PropertiesTable,
   PropertiesView,
   DEFAULT_SELECTED_PROPERTIES,
+  propertiesCaption,
 } from "@/app/_elements/tables/properties";
 import { RecipeSummary, filterActiveSlots } from "@/lib/recipe/recipe";
 import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
@@ -326,15 +328,41 @@ describe("PropertiesView", () => {
     cleanup();
   });
 
-  describe("Toolbar Rendering", () => {
-    it("should render QtyToggleSelect", () => {
-      const { container } = render(<PropertiesView recipes={[]} />);
-      expect(container.querySelector("#qty-toggle-select")).toBeInTheDocument();
+  describe("Header Rendering", () => {
+    it("should render a header named Properties, captioned with the default units", () => {
+      render(<PropertiesView recipes={[]} />);
+      expect(screen.getByTestId("panel-title")).toHaveTextContent("Properties");
+      expect(screen.getByTestId("panel-caption")).toHaveTextContent("% of mix");
     });
 
-    it("should render KeyFilterSelect", () => {
+    it("should keep the properties filter and units in the gear, not the header", () => {
       const { container } = render(<PropertiesView recipes={[]} />);
-      expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(container.querySelector("#key-filter-select")).not.toBeInTheDocument();
+      expect(container.querySelector("#qty-toggle-select")).not.toBeInTheDocument();
+
+      const settings = openPanelSettings(container)!;
+      expect(settings).toHaveTextContent("Properties");
+      expect(settings).toHaveTextContent("Units");
+      expect(settings.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(settings.querySelector("#qty-toggle-select")).toBeInTheDocument();
+    });
+
+    it("should mark the gear changed only once a setting moves off its default", async () => {
+      const { container } = render(<PropertiesView recipes={[]} />);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+      await setQtyToggle(container, QtyToggle.Quantity);
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
+    });
+
+    it("should caption the units and how references compare", async () => {
+      const recipes = filterActiveSlots(
+        makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
+      );
+      const { container } = render(<PropertiesView recipes={recipes} />);
+      await setDeltaToggle(container, DeltaToggle.Relative);
+      expect(screen.getByTestId("panel-caption")).toHaveTextContent(
+        "% of mix, % change vs each reference",
+      );
     });
 
     it("should render the underlying table", () => {
@@ -342,7 +370,7 @@ describe("PropertiesView", () => {
       expect(container.querySelector("table")).toBeInTheDocument();
     });
 
-    it("should render the toolbarPrefix inside the toolbar row", () => {
+    it("should render the toolbarPrefix at the start of the header", () => {
       const { container } = render(
         <PropertiesView recipes={[]} toolbarPrefix={<span data-testid="prefix" />} />,
       );
@@ -421,7 +449,8 @@ describe("PropertiesView", () => {
     it("should not render the delta select with a single recipe", () => {
       const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
       const { container } = render(<PropertiesView recipes={recipes} />);
-      expect(container.querySelector("#delta-toggle-select")).not.toBeInTheDocument();
+      expect(openPanelSettings(container)).not.toHaveTextContent("Delta");
+      expect(document.querySelector("#delta-toggle-select")).not.toBeInTheDocument();
     });
 
     it("should render the delta select when a reference recipe is present", () => {
@@ -429,7 +458,8 @@ describe("PropertiesView", () => {
         makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
       );
       const { container } = render(<PropertiesView recipes={recipes} />);
-      expect(container.querySelector("#delta-toggle-select")).toBeInTheDocument();
+      expect(openPanelSettings(container)).toHaveTextContent("Delta");
+      expect(document.querySelector("#delta-toggle-select")).toBeInTheDocument();
     });
 
     it("should default to DeltaToggle.Off", () => {
@@ -572,8 +602,7 @@ describe("PropertiesView", () => {
       await act(async () => {});
 
       expect(localStorage.getItem(QTY_KEY)).toBe(JSON.stringify(QtyToggle.Quantity));
-      const select = container.querySelector("#qty-toggle-select select") as HTMLSelectElement;
-      expect(select.options[select.selectedIndex].textContent).toBe(
+      expect(getSelectedOptionLabel(container, "#qty-toggle-select")).toBe(
         QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity],
       );
     });
@@ -595,5 +624,21 @@ describe("PropertiesView", () => {
       expect(localStorage.getItem("view-b:qty")).toBeNull();
       expect(localStorage.getItem("view-a:qty")).toBe(JSON.stringify(QtyToggle.Quantity));
     });
+  });
+});
+
+describe("propertiesCaption", () => {
+  it("names the units alone with references off", () => {
+    expect(propertiesCaption(QtyToggle.Percentage, DeltaToggle.Off)).toBe("% of mix");
+    expect(propertiesCaption(QtyToggle.Quantity, DeltaToggle.Off)).toBe("grams in the mix");
+  });
+
+  it("adds how each reference compares", () => {
+    expect(propertiesCaption(QtyToggle.Quantity, DeltaToggle.Absolute)).toBe(
+      "grams in the mix, absolute difference vs each reference",
+    );
+    expect(propertiesCaption(QtyToggle.Percentage, DeltaToggle.Relative)).toBe(
+      "% of mix, % change vs each reference",
+    );
   });
 });

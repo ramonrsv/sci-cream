@@ -184,7 +184,7 @@ test.describe("Pages of built-in ingredients", () => {
     const viewer = page.getByTestId("ingredient-share-viewer");
     await expect(viewer.getByRole("heading", { name: INGREDIENT })).toBeVisible();
     await expect(viewer.getByText("Chocolate", { exact: true })).toBeVisible();
-    await expect(viewer.locator("#key-filter-select")).toBeVisible();
+    await expect(viewer.getByTestId("panel-title")).toHaveText("Composition");
     await expect(viewer.getByText("About Chocolates")).toBeVisible();
     await expect(page.locator('#sidebar a[href="/ingredients"]')).toHaveClass(
       /sidebar-item-active/,

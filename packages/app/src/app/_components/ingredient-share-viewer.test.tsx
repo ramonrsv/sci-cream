@@ -44,7 +44,7 @@ describe("IngredientShareViewer", () => {
     const { container } = render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
 
     expect(container).toHaveTextContent("cocoa_butter");
-    expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+    expect(screen.getByTestId("panel-title")).toHaveTextContent("Composition");
     expect(screen.getByText(/a typical grade used in commercial products/)).toBeVisible();
   });
 
@@ -66,11 +66,11 @@ describe("IngredientShareViewer", () => {
   });
 
   it("shows an alias with its target's category, and its composition", () => {
-    const { container } = render(<IngredientShareViewer builtIn={builtIn("Whole Milk")} />);
+    render(<IngredientShareViewer builtIn={builtIn("Whole Milk")} />);
 
     const header = screen.getByRole("heading", { name: "Whole Milk" }).parentElement!;
     expect(within(header).getByText("Alias")).toBeVisible();
     expect(within(header).getByText("Dairy")).toBeVisible();
-    expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+    expect(screen.getByTestId("panel-title")).toHaveTextContent("Composition");
   });
 });

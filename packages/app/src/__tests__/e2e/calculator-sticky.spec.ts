@@ -6,12 +6,11 @@ import {
   DELTA_TOGGLE_SHORT_LABELS,
 } from "@/app/_elements/selects/delta-toggle-select";
 import { RecipeID } from "@/__tests__/assets";
-import { selectOption } from "@/__tests__/e2e/select";
 import {
   fillRecipeAndWaitForUpdate,
-  getCompositionBreakdownPanelKeyFilterSelectInput,
-  getPropertiesPanelKeyFilterSelectInput,
-  getPropertiesPanelDeltaToggleSelectInput,
+  setCompositionBreakdownPanelKeyFilter,
+  setPropertiesPanelKeyFilter,
+  setPropertiesPanelDeltaToggle,
   goToPageAndWaitFor,
 } from "@/__tests__/e2e/util";
 
@@ -66,7 +65,7 @@ test.describe("Calculator sticky tables", () => {
 
   test("properties header stays frozen while the pane scrolls vertically", async ({ page }) => {
     // Show every property so the list overflows the pane's height and can scroll.
-    await selectOption(page, getPropertiesPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setPropertiesPanelKeyFilter(page, KeyFilter.All);
 
     const pane = page.getByTestId("properties-table-pane");
     const header = pane.locator("thead.table-sticky-head");
@@ -97,11 +96,7 @@ test.describe("Calculator sticky tables", () => {
     // (a single recipe's `w-full` Property column absorbs all slack and never scrolls sideways).
     await fillRecipeAndWaitForUpdate(page, RecipeID.RefA);
     await fillRecipeAndWaitForUpdate(page, RecipeID.RefB);
-    await selectOption(
-      page,
-      getPropertiesPanelDeltaToggleSelectInput(page),
-      DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative],
-    );
+    await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative]);
 
     const pane = page.getByTestId("properties-table-pane");
     const propHead = pane.locator("thead th.table-pin-head"); // pinned "Property" column
@@ -133,7 +128,7 @@ test.describe("Calculator sticky tables", () => {
     page,
   }) => {
     // Show every composition column so the matrix overflows the container's width.
-    await selectOption(page, getCompositionBreakdownPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
 
     const container = page.locator("#composition-breakdown-table");
     const pinnedHeads = container.locator("thead th.table-pin-head");
@@ -165,7 +160,7 @@ test.describe("Calculator sticky tables", () => {
   test("breakdown freezes the header and totals row together on vertical scroll", async ({
     page,
   }) => {
-    await selectOption(page, getCompositionBreakdownPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
 
     const container = page.locator("#composition-breakdown-table");
     const header = container.locator("thead tr").nth(0);

@@ -1092,7 +1092,7 @@ export function BalancingView({
   const mainFillable = enabledProps.some((k) => isUsableNumber(getDisplayValue(k, main)));
 
   const actions = (balancingSupported || nonEmptyRefs.length > 0) && (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5 pr-1.5">
+    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
       <div
         role="group"
         aria-label="Fill targets from"

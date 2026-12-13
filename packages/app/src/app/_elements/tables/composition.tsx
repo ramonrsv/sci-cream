@@ -2,6 +2,8 @@
 
 import { ReactNode } from "react";
 
+import { PanelHeader } from "@/app/_elements/panel-header";
+
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import {
   KeyFilter,
@@ -87,11 +89,11 @@ export function CompositionTable({
 }
 
 /**
- * Composition table with an attached toolbar (KeyFilter) that owns its own toolbar state. Renders
- * a single ingredient's composition values; suitable for ingredient-search detail panels.
+ * Composition table under a {@link PanelHeader} named "Composition", owning which values show
+ * (`Active` by default) behind the header's gear. Renders a single ingredient's composition values;
+ * suitable for ingredient-search detail panels.
  *
- * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by panel
- * wrappers to inject a drag handle without breaking the toolbar layout.
+ * `toolbarPrefix` leads the header line, for a panel wrapper's drag handle.
  */
 export function CompositionView({
   composition,
@@ -137,20 +139,28 @@ export function CompositionView({
   const compKeys = orderedComps ? orderedComps.map((row) => row.key) : enabledComps;
   const rowMeta = orderedComps?.map((row) => ({ depth: row.depth, isRollup: row.isRollup }));
 
+  const settings = (
+    <div className="flex items-center gap-2">
+      <span className="text-secondary">Properties</span>
+      <KeyFilterSelect
+        supportedKeyFilters={supportedKeyFilters}
+        keyFilterState={compsFilterState}
+        selectedKeysState={selectedCompsState}
+        getKeys={getCompKeys}
+        defaultSelected={defaultSelected}
+        key_as_med_str={comp_key_as_med_str}
+        orderKeys={orderKeys}
+      />
+    </div>
+  );
+
   return (
     <div className="flex h-full flex-col">
-      <div className="toolbar">
-        {toolbarPrefix}
-        <KeyFilterSelect
-          supportedKeyFilters={supportedKeyFilters}
-          keyFilterState={compsFilterState}
-          selectedKeysState={selectedCompsState}
-          getKeys={getCompKeys}
-          defaultSelected={defaultSelected}
-          key_as_med_str={comp_key_as_med_str}
-          orderKeys={orderKeys}
-        />
-      </div>
+      <PanelHeader
+        title="Composition"
+        toolbarPrefix={toolbarPrefix}
+        settings={{ content: settings, changed: compsFilterState[STATE_VAL] !== KeyFilter.Active }}
+      />
       <div className="min-h-0 flex-1 overflow-y-auto whitespace-nowrap">
         <CompositionTable composition={composition} compKeys={compKeys} rowMeta={rowMeta} />
       </div>

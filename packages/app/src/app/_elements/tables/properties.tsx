@@ -2,6 +2,8 @@
 
 import { Fragment, ReactNode } from "react";
 
+import { PanelHeader } from "@/app/_elements/panel-header";
+
 import { RecipeSummary, effectiveMixTotal, isRecipeEmpty } from "@/lib/recipe/recipe";
 import {
   KeyFilter,
@@ -12,6 +14,7 @@ import {
 import {
   QtyToggle,
   QtyToggleSelect,
+  QTY_TOGGLE_CAPTIONS,
   useQtyToggleState,
 } from "@/app/_elements/selects/qty-toggle-select";
 import {
@@ -175,13 +178,26 @@ export function PropertiesTable({
 }
 
 /**
- * Properties table with an attached toolbar (QtyToggle + KeyFilter) that owns its own toolbar
- * state. Renders all provided recipes as columns; the caller is responsible for slot filtering.
+ * What the properties table's figures are, as its header's caption says: the units, then what the
+ * reference columns show, if any, such as "% of mix, % change vs each reference".
+ */
+export function propertiesCaption(qtyToggle: QtyToggle, deltaToggle: DeltaToggle): string {
+  const units = QTY_TOGGLE_CAPTIONS[qtyToggle];
+  const refs = {
+    [DeltaToggle.Off]: undefined,
+    [DeltaToggle.Absolute]: "absolute difference vs each reference",
+    [DeltaToggle.Relative]: "% change vs each reference",
+  }[deltaToggle];
+  return refs ? `${units}, ${refs}` : units;
+}
+
+/**
+ * Properties table under a {@link PanelHeader} named "Properties", owning its settings: which
+ * properties show (`Active` by default), the units, and, with references, their delta columns.
+ * They sit behind the header's gear, and a caption at its right end says what the figures are.
+ * Renders all provided recipes as columns; the caller is responsible for slot filtering.
  *
- * Shows every non-empty property by default (`Active`).
- *
- * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by the panel
- * wrapper to inject a drag handle without breaking the toolbar layout.
+ * `toolbarPrefix` leads the header line; the panel wrapper passes its drag handle there.
  */
 export function PropertiesView({
   recipes,
@@ -248,30 +264,50 @@ export function PropertiesView({
   const propKeys = orderedProps ? orderedProps.map((row) => row.key) : enabledProps;
   const rowMeta = orderedProps?.map((row) => ({ depth: row.depth, isRollup: row.isRollup }));
 
-  return (
-    <div id="properties-view" className="flex h-full flex-col">
-      <div className="toolbar">
-        {toolbarPrefix}
-        <KeyFilterSelect
-          supportedKeyFilters={supportedKeyFilters}
-          keyFilterState={propsFilterState}
-          selectedKeysState={selectedPropsState}
-          getKeys={getMixScopePropKeys}
-          defaultSelected={defaultSelected}
-          key_as_med_str={prop_key_as_med_str}
-          orderKeys={orderKeys}
-        />
-        <QtyToggleSelect
-          supportedQtyToggles={supportedQtyToggles}
-          qtyToggleState={[qtyToggle, setQtyToggle]}
-        />
-        {recipes.length > 1 && (
+  const hasRefs = recipes.length > 1;
+  const shownDelta = hasRefs ? deltaToggle : DeltaToggle.Off;
+  const settingsChanged =
+    propsFilterState[STATE_VAL] !== KeyFilter.Active ||
+    qtyToggle !== QtyToggle.Percentage ||
+    shownDelta !== DeltaToggle.Off;
+
+  const settings = (
+    <div className="grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-1.5">
+      <span className="text-secondary">Properties</span>
+      <KeyFilterSelect
+        supportedKeyFilters={supportedKeyFilters}
+        keyFilterState={propsFilterState}
+        selectedKeysState={selectedPropsState}
+        getKeys={getMixScopePropKeys}
+        defaultSelected={defaultSelected}
+        key_as_med_str={prop_key_as_med_str}
+        orderKeys={orderKeys}
+      />
+      <span className="text-secondary">Units</span>
+      <QtyToggleSelect
+        supportedQtyToggles={supportedQtyToggles}
+        qtyToggleState={[qtyToggle, setQtyToggle]}
+      />
+      {hasRefs && (
+        <>
+          <span className="text-secondary">Delta</span>
           <DeltaToggleSelect
             supportedDeltaToggles={supportedDeltaToggles}
             deltaToggleState={[deltaToggle, setDeltaToggle]}
           />
-        )}
-      </div>
+        </>
+      )}
+    </div>
+  );
+
+  return (
+    <div id="properties-view" className="flex h-full flex-col">
+      <PanelHeader
+        title="Properties"
+        toolbarPrefix={toolbarPrefix}
+        settings={{ content: settings, changed: settingsChanged }}
+        caption={propertiesCaption(qtyToggle, shownDelta)}
+      />
       <div
         data-testid="properties-table-pane"
         className="min-h-0 flex-1 overflow-auto whitespace-nowrap"
@@ -280,7 +316,7 @@ export function PropertiesView({
           recipes={recipes}
           propKeys={propKeys}
           qtyToggle={qtyToggle}
-          deltaToggle={deltaToggle}
+          deltaToggle={shownDelta}
           rowMeta={rowMeta}
         />
       </div>

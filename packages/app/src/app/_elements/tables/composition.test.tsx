@@ -3,7 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
-import { getSelectedOptionLabel, selectOption } from "@/__tests__/unit/select";
+import { getSelectedOptionLabel, openPanelSettings, selectOption } from "@/__tests__/unit/select";
 
 import { CompositionTable, CompositionView } from "@/app/_elements/tables/composition";
 import { getCompKeys } from "@/app/_elements/tables/composition-breakdown";
@@ -123,15 +123,29 @@ describe("CompositionView", () => {
     cleanup();
   });
 
-  describe("Toolbar Rendering", () => {
-    it("should render KeyFilterSelect", () => {
+  describe("Header Rendering", () => {
+    it("should render a header named Composition, with no caption", () => {
+      render(<CompositionView composition={new Composition()} />);
+      expect(screen.getByTestId("panel-title")).toHaveTextContent("Composition");
+      expect(screen.queryByTestId("panel-caption")).not.toBeInTheDocument();
+    });
+
+    it("should keep KeyFilterSelect in the gear, not the header", () => {
       const { container } = render(<CompositionView composition={new Composition()} />);
-      expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(container.querySelector("#key-filter-select")).not.toBeInTheDocument();
+      expect(openPanelSettings(container)!.querySelector("#key-filter-select")).toBeInTheDocument();
     });
 
     it("should NOT render QtyToggleSelect (single ingredient has no recipe context)", () => {
       const { container } = render(<CompositionView composition={new Composition()} />);
-      expect(container.querySelector("#qty-toggle-select")).not.toBeInTheDocument();
+      expect(openPanelSettings(container)!.querySelector("#qty-toggle-select")).toBeNull();
+    });
+
+    it("should mark the gear changed once the filter moves off Active", async () => {
+      const { container } = render(<CompositionView composition={new Composition()} />);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+      await selectOption(container, "#key-filter-select", KeyFilter.All);
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
     it("should render the underlying table", () => {
@@ -139,7 +153,7 @@ describe("CompositionView", () => {
       expect(container.querySelector("table")).toBeInTheDocument();
     });
 
-    it("should render the toolbarPrefix inside the toolbar row", () => {
+    it("should render the toolbarPrefix at the start of the header", () => {
       const { container } = render(
         <CompositionView
           composition={new Composition()}

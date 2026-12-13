@@ -18,9 +18,12 @@ import {
   getIngredientNameInputAtIdx,
   getIngredientQtyInputAtIdx,
   getEvaporationInput,
-  getPropertiesPanelKeyFilterSelectInput,
-  getPropertiesPanelDeltaToggleSelectInput,
-  getCompositionBreakdownPanelKeyFilterSelectInput,
+  setPropertiesPanelKeyFilter,
+  setPropertiesPanelDeltaToggle,
+  setCompositionBreakdownPanelKeyFilter,
+  setCompositionBreakdownPanelRecipe,
+  openPropertiesPanelSettings,
+  openCompositionBreakdownPanelSettings,
   getPropertiesChartPanelNormModeSelectInput,
   getGroupBySelectInput,
   goToPageAndWaitFor,
@@ -195,7 +198,7 @@ test.describe("Visual Regression: Panels, Properties Group-by Modes", () => {
 
       await showHeaderActionButtons(page);
 
-      await selectOption(page, getPropertiesPanelKeyFilterSelectInput(page), keyFilter);
+      await setPropertiesPanelKeyFilter(page, keyFilter);
       await selectOption(page, getGroupBySelectInput(page), GROUP_BY_LABELS[mode]);
 
       // captureFullContent crops to the pane's box, which overflows if it spills below the fold.
@@ -226,11 +229,7 @@ test.describe("Visual Regression: Panels, Properties Delta Modes", () => {
       ]);
       const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
 
-      await selectOption(
-        page,
-        getPropertiesPanelDeltaToggleSelectInput(page),
-        DELTA_TOGGLE_SHORT_LABELS[deltaToggle],
-      );
+      await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[deltaToggle]);
 
       await panel.locator("div").nth(1).scrollIntoViewIfNeeded();
       await expect(panel).toHaveScreenshot(`properties-panel-delta-${filenameSuffix}.png`);
@@ -239,6 +238,73 @@ test.describe("Visual Regression: Panels, Properties Delta Modes", () => {
 
   testDeltaMode(DeltaToggle.Absolute, "absolute");
   testDeltaMode(DeltaToggle.Relative, "relative");
+});
+
+test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    test(`Properties header, comparing references${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
+      const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
+      await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative]);
+
+      const header = panel.getByTestId("panel-header");
+      await expect(header).toHaveScreenshot(`properties-panel-header${theme}.png`);
+    });
+
+    test(`Properties settings dropdown${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
+      await locatePanelAndExpectVisible(page, "#properties-panel");
+
+      await openPropertiesPanelSettings(page);
+      const settings = page.getByTestId("panel-settings-panel");
+      await expect(settings).toHaveScreenshot(`properties-panel-settings${theme}.png`);
+    });
+
+    test(`Breakdown header${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+      const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
+
+      const header = panel.getByTestId("panel-header");
+      await expect(header).toHaveScreenshot(`composition-breakdown-panel-header${theme}.png`);
+    });
+
+    test(`Breakdown settings dropdown${theme}`, async ({ page, browserName }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
+      await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
+
+      await openCompositionBreakdownPanelSettings(page);
+      const settings = page.getByTestId("panel-settings-panel");
+      await expect(settings.locator("#recipe-selection")).toBeVisible();
+      await expect(settings).toHaveScreenshot(`composition-breakdown-panel-settings${theme}.png`);
+    });
+  }
+
+  test("Properties header, gear marked changed", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+    const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
+    await setPropertiesPanelKeyFilter(page, KeyFilter.All);
+
+    const header = panel.getByTestId("panel-header");
+    await expect(header.getByTestId("panel-settings-changed")).toBeVisible();
+    await expect(header).toHaveScreenshot("properties-panel-header-changed.png");
+  });
+
+  test("Breakdown header, another recipe shown", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
+    const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
+
+    await setCompositionBreakdownPanelRecipe(page, "Ref A");
+
+    const header = panel.getByTestId("panel-header");
+    await expect(header.getByTestId("panel-caption")).toHaveText("Ref A, grams in the mix");
+    await expect(header).toHaveScreenshot("composition-breakdown-panel-header-ref-a.png");
+  });
 });
 
 test.describe("Visual Regression: Panels, Interactive States", () => {
@@ -396,7 +462,7 @@ test.describe("Visual Regression: Panels, Table Scroll States", () => {
 
   test("properties table - vertical scroll freezes header", async ({ page, browserName }) => {
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectOption(page, getPropertiesPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setPropertiesPanelKeyFilter(page, KeyFilter.All);
 
     await captureScrollState(
       page,
@@ -413,11 +479,7 @@ test.describe("Visual Regression: Panels, Table Scroll States", () => {
   }) => {
     // Multiple recipes plus a delta column give the table enough columns to overflow horizontally
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-    await selectOption(
-      page,
-      getPropertiesPanelDeltaToggleSelectInput(page),
-      DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative],
-    );
+    await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative]);
 
     await captureScrollState(
       page,
@@ -433,7 +495,7 @@ test.describe("Visual Regression: Panels, Table Scroll States", () => {
     browserName,
   }) => {
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectOption(page, getCompositionBreakdownPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
 
     await captureScrollState(
       page,
@@ -449,7 +511,7 @@ test.describe("Visual Regression: Panels, Table Scroll States", () => {
     browserName,
   }) => {
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
-    await selectOption(page, getCompositionBreakdownPanelKeyFilterSelectInput(page), KeyFilter.All);
+    await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
 
     await captureScrollState(
       page,

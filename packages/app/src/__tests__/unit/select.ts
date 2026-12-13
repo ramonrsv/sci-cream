@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 // ---------------------------------------------------------------------------
@@ -11,7 +11,8 @@ import userEvent from "@testing-library/user-event";
 //
 // Two ways to locate a select: by a wrapping `id` (the calculator panels), or by the control's
 // accessible label (ad-hoc selects like the recipe-search version/slot pickers) — the `*ByLabel`
-// variants.
+// variants. A wrapped select that sits behind a panel header's gear is found there: the helpers
+// open the gear's settings popup when the select isn't in the container itself.
 // ---------------------------------------------------------------------------
 
 /** True when `control` is a native `<select>` rather than a Headless UI listbox trigger button. */
@@ -20,15 +21,31 @@ function isNativeSelect(control: HTMLElement): control is HTMLSelectElement {
 }
 
 /**
- * The control element of the select inside `wrapperSelector` (used for presence checks).
+ * The settings popup of the panel header in `container`, opened with its gear when closed, or
+ * `null` without a gear. The popup renders in a portal, so it lies outside `container`.
+ */
+export function openPanelSettings(container: HTMLElement): HTMLElement | null {
+  const gear = container.querySelector<HTMLElement>('[data-testid="panel-settings-button"]');
+  if (!gear) return null;
+  if (gear.getAttribute("aria-expanded") !== "true") fireEvent.click(gear);
+  const id = gear.getAttribute("aria-controls");
+  return (
+    (id && document.getElementById(id)) ||
+    document.querySelector<HTMLElement>('[data-testid="panel-settings-panel"]')
+  );
+}
+
+/**
+ * The control element of the select inside `wrapperSelector` (used for presence checks), looked
+ * for in `container` and then, if it isn't there, in its panel header's settings popup.
  *
  * Matches either a native `<select>` or a Headless UI listbox trigger (`aria-haspopup="listbox"`),
  * which also distinguishes it from sibling buttons like KeyFilter's "customize" button.
  */
 export function getSelectControl(container: HTMLElement, wrapperSelector: string): HTMLElement {
-  const control = container.querySelector(
-    `${wrapperSelector} select, ${wrapperSelector} [aria-haspopup="listbox"]`,
-  );
+  const selector = `${wrapperSelector} select, ${wrapperSelector} [aria-haspopup="listbox"]`;
+  const control =
+    container.querySelector(selector) ?? openPanelSettings(container)?.querySelector(selector);
   expect(control).toBeInTheDocument();
   return control as HTMLElement;
 }

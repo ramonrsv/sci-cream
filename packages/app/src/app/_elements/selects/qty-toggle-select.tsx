@@ -25,6 +25,13 @@ export const QTY_TOGGLE_SHORT_LABELS: Record<QtyToggle, string> = {
   [QtyToggle.Percentage]: "Qty (%)",
 };
 
+/** What figures in each `QtyToggle` are, for a panel header's caption, such as "% of mix". */
+export const QTY_TOGGLE_CAPTIONS: Record<QtyToggle, string> = {
+  [QtyToggle.Composition]: "g per 100 g of each ingredient",
+  [QtyToggle.Quantity]: "grams in the mix",
+  [QtyToggle.Percentage]: "% of mix",
+};
+
 /**
  * Persisted `[value, setter, supportedQtyToggles]` tuple for a {@link QtyToggle} selection.
  *

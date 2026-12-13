@@ -16,6 +16,9 @@ import {
   getGroupBySelectInput,
   getCompositionBreakdownPanelQtyToggleSelectInput,
   getCompositionBreakdownPanelQtyToggleSelectBox,
+  getKeyFilterCustomPopup,
+  openCompositionBreakdownPanelSettings,
+  openPropertiesPanelSettings,
   getBalancingPanelKeyFilterSelectInput,
   getBalancingPanelKeyFilterSelectBox,
   openBalancingPanelSettings,
@@ -32,6 +35,7 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
   test("Select Comp, Qty(g), Qty(%)", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openCompositionBreakdownPanelSettings(page);
     const selector = getCompositionBreakdownPanelQtyToggleSelectInput(page);
     const box = getCompositionBreakdownPanelQtyToggleSelectBox(page);
     await expect(selector).toBeVisible();
@@ -49,6 +53,7 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
   test("Clicked, hovered", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openCompositionBreakdownPanelSettings(page);
     const selector = getCompositionBreakdownPanelQtyToggleSelectInput(page);
     const box = getCompositionBreakdownPanelQtyToggleSelectBox(page);
     await expect(selector).toBeVisible();
@@ -56,7 +61,8 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
     await selector.click();
     await expect(box).toHaveScreenshot("qty-toggle-select-clicked.png");
 
-    await page.keyboard.press("Escape");
+    // Blur, not Escape: the select sits in the panel's settings, which Escape would close too
+    await selector.blur();
     await selector.hover();
     await expect(box).toHaveScreenshot("qty-toggle-select-hovered.png");
   });
@@ -83,6 +89,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Select Active, All, Custom", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     const box = getPropertiesPanelKeyFilterSelectBox(page);
     await expect(selector).toBeVisible();
@@ -100,6 +107,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Clicked, hovered", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     const box = getPropertiesPanelKeyFilterSelectBox(page);
     await expect(selector).toBeVisible();
@@ -107,7 +115,8 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await selector.click();
     await expect(box).toHaveScreenshot("key-filter-select-clicked.png");
 
-    await page.keyboard.press("Escape");
+    // Blur, not Escape: the select sits in the panel's settings, which Escape would close too
+    await selector.blur();
     await selector.hover();
     await expect(box).toHaveScreenshot("key-filter-select-hovered.png");
   });
@@ -115,12 +124,13 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Custom popup open", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     await expect(selector).toBeVisible();
     await selectOption(page, selector, KeyFilter.Custom);
 
-    await page.locator("#properties-panel #customize-keys-button").click();
-    const popup = page.locator(".popup").first();
+    await page.locator('[data-testid="panel-settings-panel"] #customize-keys-button').click();
+    const popup = getKeyFilterCustomPopup(page);
     await expect(popup).toBeVisible();
     await expect(popup).toHaveScreenshot("key-filter-select-custom-popup.png");
 
@@ -132,12 +142,13 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
   test("Custom popup full content", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
+    await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     await expect(selector).toBeVisible();
     await selectOption(page, selector, KeyFilter.Custom);
 
-    await page.locator("#properties-panel #customize-keys-button").click();
-    const popup = page.locator(".popup").first();
+    await page.locator('[data-testid="panel-settings-panel"] #customize-keys-button').click();
+    const popup = getKeyFilterCustomPopup(page);
     await expect(popup).toBeVisible();
 
     await expandToFullHeight(page, popup);
@@ -148,6 +159,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await goToPageAndWaitFor(page, "/calculator");
     await showHeaderActionButtons(page);
 
+    await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
     await expect(selector).toBeVisible();
     await selectOption(page, selector, KeyFilter.Custom);
@@ -161,8 +173,10 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     for (const [mode, suffix] of modes) {
       await selectOption(page, getGroupBySelectInput(page), GROUP_BY_LABELS[mode]);
 
-      await page.locator("#properties-panel #customize-keys-button").click();
-      const popup = page.locator(".popup").first();
+      // Choosing the grouping closes the settings, so open them again for the custom keys
+      await openPropertiesPanelSettings(page);
+      await page.locator('[data-testid="panel-settings-panel"] #customize-keys-button').click();
+      const popup = getKeyFilterCustomPopup(page);
       await expect(popup).toBeVisible();
 
       await expandToFullHeight(page, popup);

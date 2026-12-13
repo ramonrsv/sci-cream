@@ -20,8 +20,8 @@ describe("PanelHeader", () => {
     const line = screen.getByTestId("panel-header").firstElementChild!;
     expect(line).toHaveClass("toolbar");
     expect(
-      Array.from(line.children, (child) => child.getAttribute("data-testid")).slice(0, 3),
-    ).toEqual(["handle", "panel-title", "status"]);
+      Array.from(line.children, (child) => child.getAttribute("data-testid")).slice(0, 4),
+    ).toEqual(["toolbar-spacer", "handle", "panel-title", "status"]);
     expect(screen.getByRole("heading", { name: "Compare" })).toBeInTheDocument();
     expect(screen.queryByTestId("panel-settings-button")).not.toBeInTheDocument();
     expect(screen.queryByTestId("panel-fold")).not.toBeInTheDocument();
@@ -49,6 +49,15 @@ describe("PanelHeader", () => {
     expect(screen.queryByTestId("content")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("panel-settings-button"));
     expect(screen.getByTestId("content")).toBeInTheDocument();
+  });
+
+  it("holds its line at a toolbar select's height with a hidden, unreachable select", () => {
+    render(<PanelHeader title="Compare" />);
+    const spacer = screen.getByTestId("toolbar-spacer");
+    expect(spacer).toHaveAttribute("aria-hidden", "true");
+    expect(spacer).toHaveClass("invisible", "w-0", "overflow-hidden");
+    expect(spacer.querySelector("select")).toHaveClass("my-1");
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
   });
 
   it("marks the gear when a setting differs from its default", () => {

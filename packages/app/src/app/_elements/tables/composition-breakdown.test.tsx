@@ -9,9 +9,17 @@ import {
   getCompKeys,
 } from "@/app/_elements/tables/composition-breakdown";
 import { ingredientCategory } from "@/app/_elements/category-dot";
-import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
+import {
+  QtyToggle,
+  QTY_TOGGLE_CAPTIONS,
+  QTY_TOGGLE_SHORT_LABELS,
+} from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
-import { getSelectedOptionLabel, getSelectOptionLabels } from "@/__tests__/unit/select";
+import {
+  getSelectedOptionLabel,
+  getSelectOptionLabels,
+  openPanelSettings,
+} from "@/__tests__/unit/select";
 import { applyQtyToggleAndFormat } from "@/lib/comp-value-format";
 import { RECIPE_TOTAL_ROWS, TABLE_BODY_ROW_H_PX, TABLE_COL_HEADER_H_PX } from "@/lib/styles/sizes";
 
@@ -411,17 +419,37 @@ describe("CompositionBreakdownView", () => {
     cleanup();
   });
 
-  describe("Toolbar Rendering", () => {
-    it("should render QtyToggleSelect", () => {
+  describe("Header Rendering", () => {
+    it("should render a header named Breakdown, captioned with the default units", () => {
       const recipeCtx = makeMockRecipeContext([]);
-      const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      expect(container.querySelector("#qty-toggle-select")).toBeInTheDocument();
+      render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
+      expect(screen.getByTestId("panel-title")).toHaveTextContent("Breakdown");
+      expect(screen.getByTestId("panel-caption")).toHaveTextContent("grams in the mix");
     });
 
-    it("should render KeyFilterSelect", () => {
+    it("should keep the properties filter and units in the gear, not the header", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      expect(container.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(container.querySelector("#key-filter-select")).not.toBeInTheDocument();
+      expect(container.querySelector("#qty-toggle-select")).not.toBeInTheDocument();
+
+      const settings = openPanelSettings(container)!;
+      expect(settings).toHaveTextContent("Properties");
+      expect(settings).toHaveTextContent("Units");
+      expect(settings.querySelector("#key-filter-select")).toBeInTheDocument();
+      expect(settings.querySelector("#qty-toggle-select")).toBeInTheDocument();
+    });
+
+    it("should caption each units choice and mark the gear changed off the default", async () => {
+      const recipeCtx = makeMockRecipeContext([]);
+      const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+
+      for (const toggle of [QtyToggle.Composition, QtyToggle.Percentage]) {
+        await setQtyToggle(container, toggle);
+        expect(screen.getByTestId("panel-caption")).toHaveTextContent(QTY_TOGGLE_CAPTIONS[toggle]);
+        expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
+      }
     });
 
     it("should render the underlying breakdown table", () => {
@@ -432,7 +460,7 @@ describe("CompositionBreakdownView", () => {
       expect(within(table).getByText("Ingredient")).toBeInTheDocument();
     });
 
-    it("should render the toolbarPrefix inside the toolbar row", () => {
+    it("should render the toolbarPrefix at the start of the header", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(
         <CompositionBreakdownView
@@ -551,16 +579,34 @@ describe("CompositionBreakdownView", () => {
   });
 
   describe("Recipe Selection", () => {
+    /** The `RecipeSelect` in the view's settings, opened with the gear, or `null` without one */
+    const recipeSelectIn = (container: HTMLElement) =>
+      openPanelSettings(container)!.querySelector("#recipe-selection");
+
     it("should not show RecipeSelect when only the main recipe is visible", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      expect(container.querySelector("#recipe-selection")).not.toBeInTheDocument();
+      expect(recipeSelectIn(container)).not.toBeInTheDocument();
     });
 
-    it("should show RecipeSelect when a non-empty reference recipe is present", () => {
+    it("should show RecipeSelect first in the settings when a reference is present", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.RefA]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      expect(container.querySelector("#recipe-selection")).toBeInTheDocument();
+      expect(container.querySelector("#recipe-selection")).not.toBeInTheDocument();
+
+      const settings = openPanelSettings(container)!;
+      expect(settings.firstElementChild!.firstElementChild).toHaveTextContent("Recipe");
+      expect(settings.querySelector("#recipe-selection")).toBeInTheDocument();
+    });
+
+    it("should caption the reference shown and mark the gear changed", async () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.RefA]);
+      const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+
+      await setRecipeSelect(container, RecipeID.RefA);
+      expect(screen.getByTestId("panel-caption")).toHaveTextContent("Ref A, grams in the mix");
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
     it("should list non-empty recipe names in RecipeSelect", async () => {
@@ -606,7 +652,7 @@ describe("CompositionBreakdownView", () => {
       const clearedCtx = makeMockRecipeContext([]);
       act(() => rerender(<CompositionBreakdownView recipes={clearedCtx.recipes} />));
 
-      expect(container.querySelector("#recipe-selection")).toBeInTheDocument();
+      expect(recipeSelectIn(container)).toBeInTheDocument();
     });
 
     it("should hide RecipeSelect after switching to main recipe when the reference is empty", async () => {
@@ -622,7 +668,7 @@ describe("CompositionBreakdownView", () => {
 
       await setRecipeSelect(container, RecipeID.Main);
 
-      expect(container.querySelector("#recipe-selection")).not.toBeInTheDocument();
+      expect(recipeSelectIn(container)).not.toBeInTheDocument();
     });
   });
 

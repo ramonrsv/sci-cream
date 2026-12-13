@@ -10,11 +10,12 @@ import {
   getIngredientNameInputAtIdx,
   getIngredientQtyInputAtIdx,
   getRecipeEditorSlotButton,
-  getPropertiesPanelQtyToggleSelectInput,
+  setPropertiesPanelQtyToggle,
   getPropertiesPanelValueElement,
   getCompositionBreakdownPanelRecipeSelector,
-  getCompositionBreakdownPanelQtyToggleSelectInput,
-  getCompositionBreakdownPanelKeyFilterSelectInput,
+  openCompositionBreakdownPanelSettings,
+  setCompositionBreakdownPanelQtyToggle,
+  setCompositionBreakdownPanelKeyFilter,
   getCompositionBreakdownTableValueElement,
   pasteToClipboard,
   getPasteButton,
@@ -85,8 +86,10 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     await doBenchmarkTimeMeasurements("Ingredient name input to composition", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
-      const compGridQtyToggle = getCompositionBreakdownPanelQtyToggleSelectInput(page);
-      await selectOption(page, compGridQtyToggle, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Composition]);
+      await setCompositionBreakdownPanelQtyToggle(
+        page,
+        QTY_TOGGLE_SHORT_LABELS[QtyToggle.Composition],
+      );
 
       const ingNameInput = getIngredientNameInputAtIdx(page, 0);
       const milkFatStr = comp_key_as_med_str(CompKey.MilkFat);
@@ -121,8 +124,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     await doBenchmarkTimeMeasurements("Ingredient quantity input to mix property", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
-      const propsGridQtyToggle = getPropertiesPanelQtyToggleSelectInput(page);
-      await selectOption(page, propsGridQtyToggle, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);
+      await setPropertiesPanelQtyToggle(page, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);
 
       const ingNameInput = getIngredientNameInputAtIdx(page, 0);
       await ingNameInput.fill("2% Milk");
@@ -144,8 +146,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     await doBenchmarkTimeMeasurements("Recipe paste", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
-      const compGridKeyFilterSelect = getCompositionBreakdownPanelKeyFilterSelectInput(page);
-      await selectOption(page, compGridKeyFilterSelect, KeyFilter.All);
+      await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
 
       const elements = await getRecipeUpdateCheckElements(page, RecipeID.Main);
       const expected = getExpectedRecipeUpdateValues(getLightRecipe(RecipeID.Main));
@@ -174,6 +175,9 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
       const elements = await getRecipeUpdateCheckElements(page, RecipeID.Main);
       const expected = getExpectedRecipeUpdateValues(getLightRecipe(RecipeID.Main));
+
+      // Untimed: open the settings with the breakdown's recipe select; the slot click closes them
+      await openCompositionBreakdownPanelSettings(page);
 
       return timeExecution(async () => {
         await selectOption(page, compGridRecipeSelect, RecipeID.Main);

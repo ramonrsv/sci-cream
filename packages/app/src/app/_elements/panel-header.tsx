@@ -5,6 +5,7 @@ import { Settings } from "lucide-react";
 
 import { Foldable } from "@/app/_elements/foldable";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
+import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { Color, getCssColor } from "@/lib/styles/colors";
 import { COMPONENT_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 
@@ -14,8 +15,13 @@ export interface PanelHeaderProps {
   title: string;
   /** Leads the header line, such as the panel's drag handle */
   toolbarPrefix?: ReactNode;
-  /** The panel's status at a glance, such as counts or an issues chip, after its name and gear */
+  /** Status at a glance or a selector, such as status counts, after name and gear */
   children?: ReactNode;
+  /**
+   * A quiet line naming what the figures are, such as "% of mix", right before the actions, showing
+   * the gear's settings without opening it; it truncates rather than wrap to a line of its own.
+   */
+  caption?: string;
   /** The panel's action buttons, at the right end of the header line */
   trailing?: ReactNode;
   /** The panel's set-once settings, in a dropdown behind a gear right after its name */
@@ -43,19 +49,33 @@ export function PanelHeader({
   title,
   toolbarPrefix,
   children,
+  caption,
   trailing,
   settings,
   fold,
 }: PanelHeaderProps) {
   return (
     <div className="shrink-0" data-testid="panel-header">
-      <div className="toolbar">
+      <div className="toolbar pr-1.5">
+        {/* The tables' toolbars were a select's height before their selects moved behind the gear;
+            this keeps the line that height, so a line of only a name and a gear doesn't lift the
+            table under it. The negative margin takes back the gap the toolbar puts after it. */}
+        <ToolbarSpacer className="-mr-1.5 w-0 overflow-hidden" />
         {toolbarPrefix}
         <h2 className="pr-1 text-sm font-semibold" data-testid="panel-title">
           {title}
         </h2>
         {settings && <SettingsMenu {...settings} />}
         {children}
+        {caption !== undefined && (
+          <span
+            className="text-txt-sec min-w-0 flex-1 basis-0 truncate text-right text-xs"
+            title={caption}
+            data-testid="panel-caption"
+          >
+            {caption}
+          </span>
+        )}
         {trailing && <div className="ml-auto flex items-center gap-1">{trailing}</div>}
       </div>
       {fold && (

@@ -19,9 +19,11 @@ import {
 import {
   QtyToggle,
   QtyToggleSelect,
+  QTY_TOGGLE_CAPTIONS,
   useQtyToggleState,
 } from "@/app/_elements/selects/qty-toggle-select";
 import { RecipeSelect, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
+import { PanelHeader } from "@/app/_elements/panel-header";
 import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
 import { useOrderKeys } from "@/lib/group-by";
 import { applyQtyToggleAndFormat, formatCompositionValue } from "@/lib/comp-value-format";
@@ -187,14 +189,16 @@ export function CompositionBreakdown({
 }
 
 /**
- * Composition breakdown with an attached toolbar (RecipeSelect, QtyToggle, KeyFilter) that owns
- * its own toolbar state and the currently displayed recipe slot.
+ * Composition breakdown under a {@link PanelHeader} named "Breakdown", owning its settings, which
+ * recipe shows, which values show (`Active` by default) and the units, behind the header's gear,
+ * with a caption at the header's right end saying what the figures are. While a reference is
+ * shown, the caption leads with its name and the gear is marked changed.
  *
- * `RecipeSelect` is only rendered when there are at least two enabled recipes, or when the user
- * has switched away from the main recipe; recipe-search with a single recipe sees no select.
+ * The {@link RecipeSelect} comes first in the settings, and only when there are at least two
+ * enabled recipes, or when the user has switched away from the main recipe; recipe-search with
+ * a single recipe sees no select.
  *
- * `toolbarPrefix` is rendered inside the toolbar's flex row before the controls; used by the
- * panel wrapper to inject a drag handle without breaking the toolbar layout.
+ * `toolbarPrefix` leads the header line; the panel wrapper passes its drag handle there.
  */
 export function CompositionBreakdownView({
   recipes: allRecipes,
@@ -248,32 +252,57 @@ export function CompositionBreakdownView({
   );
 
   const recipe = allRecipes[currentRecipeIdx];
+  const showRecipeSelect = enabledRecipes.length > 1 || currentRecipeIdx !== 0;
 
-  return (
-    <div className="flex h-full flex-col">
-      <div className="toolbar">
-        {toolbarPrefix}
-        {(enabledRecipes.length > 1 || currentRecipeIdx !== 0) && (
+  const settings = (
+    <div className="grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-1.5">
+      {showRecipeSelect && (
+        <>
+          <span className="text-secondary">Recipe</span>
           <RecipeSelect
             allRecipes={allRecipes}
             enabledRecipeIndices={getRecipeIndices(enabledRecipes)}
             currentRecipeIdxState={[currentRecipeIdx, setCurrentRecipeIdx]}
           />
-        )}
-        <KeyFilterSelect
-          supportedKeyFilters={supportedKeyFilters}
-          keyFilterState={compsFilterState}
-          selectedKeysState={selectedCompsState}
-          getKeys={getCompKeys}
-          defaultSelected={defaultSelected}
-          key_as_med_str={comp_key_as_med_str}
-          orderKeys={orderKeys}
-        />
-        <QtyToggleSelect
-          supportedQtyToggles={supportedQtyToggles}
-          qtyToggleState={[qtyToggle, setQtyToggle]}
-        />
-      </div>
+        </>
+      )}
+      <span className="text-secondary">Properties</span>
+      <KeyFilterSelect
+        supportedKeyFilters={supportedKeyFilters}
+        keyFilterState={compsFilterState}
+        selectedKeysState={selectedCompsState}
+        getKeys={getCompKeys}
+        defaultSelected={defaultSelected}
+        key_as_med_str={comp_key_as_med_str}
+        orderKeys={orderKeys}
+      />
+      <span className="text-secondary">Units</span>
+      <QtyToggleSelect
+        supportedQtyToggles={supportedQtyToggles}
+        qtyToggleState={[qtyToggle, setQtyToggle]}
+      />
+    </div>
+  );
+
+  const settingsChanged =
+    currentRecipeIdx !== 0 ||
+    compsFilterState[STATE_VAL] !== KeyFilter.Active ||
+    qtyToggle !== QtyToggle.Quantity;
+
+  // While a reference is shown, the caption names it, since its select sits behind the gear
+  const caption =
+    currentRecipeIdx === 0
+      ? QTY_TOGGLE_CAPTIONS[qtyToggle]
+      : `${recipe.id}, ${QTY_TOGGLE_CAPTIONS[qtyToggle]}`;
+
+  return (
+    <div className="flex h-full flex-col">
+      <PanelHeader
+        title="Breakdown"
+        toolbarPrefix={toolbarPrefix}
+        settings={{ content: settings, changed: settingsChanged }}
+        caption={caption}
+      />
       <CompositionBreakdown recipe={recipe} compKeys={getEnabledComps()} qtyToggle={qtyToggle} />
     </div>
   );
