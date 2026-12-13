@@ -24,6 +24,7 @@
   "prettier.printWidth": 100,
   "rewrap.wrappingColumn": 100,
   "cSpell.words": [
+    "actuals",
     "ADPI",
     "Affectability",
     "affectable",

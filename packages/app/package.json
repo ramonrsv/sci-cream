@@ -17,6 +17,7 @@
     "test:e2e:ui": "pnpm test:e2e --ui",
     "test:visual": "playwright test --project visual",
     "test:visual:update": "pnpm test:visual --update-snapshots",
+    "test:visual:accept": "pnpm tsx ./scripts/accept-screenshots.ts",
     "test:guide": "playwright test --project guide",
     "test:guide:update": "pnpm test:guide --update-snapshots",
     "lint": "eslint ./src ./scripts --max-warnings=0",
