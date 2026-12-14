@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797261814451,
+  "lastUpdate": 1797261839246,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -883109,6 +883109,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.34,
             "range": "0.37",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3f43286d7587c9607496078773040dbfc569a022",
+          "message": "Give WebKit e2e tests a 60 s timeout\n\nOn CI, mobile-safari runs the recipe-fill tests in 22-29 s against the\n30 s default, so a slower runner times them out on every retry. Desktop\nWebKit runs them at 14-25 s. Give both WebKit projects 60 s.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T10:18:09-05:00",
+          "tree_id": "97465909552bb42d6dd103f7121f3a190851ec02",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3f43286d7587c9607496078773040dbfc569a022"
+        },
+        "date": 1797261740626,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 69.51,
+            "range": "8.47",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.5,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.48,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 174.5,
+            "range": "9.37",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 174.5,
+            "range": "9.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 65.31,
+            "range": "8.16",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.68,
+            "range": "0.89",
             "unit": "ms"
           }
         ]
