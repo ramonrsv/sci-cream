@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import { RecipeTable } from "@/app/_elements/tables/recipe";
+import { CategoryMix } from "@/app/_elements/category-mix";
 import { RecipePropertiesView } from "@/app/_elements/recipe-properties";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { Markdown } from "@/app/_elements/markdown";
@@ -36,8 +37,8 @@ export function RecipeComments({
  * calculation; in a new tab with `linksInNewTab`, as for {@link RecipeComments}. A built-in's
  * `profile`, its own, grades its properties.
  *
- * `toolbarStart` overlays an always-present invisible spacer in the table's toolbar band,
- * height-matched to the properties' header line so the two tables line up. `comments` renders
+ * Above the table, with `ingredientCategory`, a {@link CategoryMix} shows the mix by category,
+ * and under it `toolbarStart`, such as a version select, fills a toolbar band. `comments` renders
  * beneath the body — {@link RecipeComments} for read-only text, or the caller's editable widget.
  */
 export function RecipeDetailBody({
@@ -65,14 +66,16 @@ export function RecipeDetailBody({
     <>
       <div className="@container flex flex-wrap items-start gap-6">
         <div className="min-w-50 flex-1 basis-65">
-          {/* At narrow widths the band collapses when there's nothing to show, to save vertical
-              space; when there's toolbarStart it stays at every width, overlaid on the spacer. */}
-          <div className={`relative ${toolbarStart ? "" : "hidden @[484px]:block"}`}>
-            <div className="toolbar">
-              <ToolbarSpacer />
+          {ingredientCategory && <CategoryMix recipe={recipe} categoryOf={ingredientCategory} />}
+          {/* The toolbar acts on the table, so it sits right above it, under the mix bar */}
+          {toolbarStart && (
+            <div className="relative" data-testid="recipe-toolbar">
+              <div className="toolbar">
+                <ToolbarSpacer />
+              </div>
+              <div className="toolbar absolute inset-0">{toolbarStart}</div>
             </div>
-            {toolbarStart && <div className="toolbar absolute inset-0">{toolbarStart}</div>}
-          </div>
+          )}
           <RecipeTable
             recipe={recipe}
             isValidIngredient={isValidIngredient}

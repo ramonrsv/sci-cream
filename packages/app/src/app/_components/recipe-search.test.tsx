@@ -702,6 +702,16 @@ describe("RecipeSearch", () => {
       expect(screen.getByLabelText("Recipe version")).toBeInTheDocument();
     });
 
+    it("puts the version toolbar under the mix bar, right above the table", () => {
+      render(<RecipeSearch savedRecipes={[multiVersionEntry]} />);
+      fireEvent.click(screen.getByRole("button", { name: /Iterated Recipe/ }));
+      const mix = screen.getByTestId("category-mix");
+      const toolbar = screen.getByTestId("recipe-toolbar");
+      expect(toolbar).toContainElement(screen.getByLabelText("Recipe version"));
+      expect(mix.nextElementSibling).toBe(toolbar);
+      expect(toolbar.nextElementSibling?.tagName).toBe("TABLE");
+    });
+
     it("does not show the version selector for a single-version entry", () => {
       const single: SavedRecipeJson = {
         id: 1,
