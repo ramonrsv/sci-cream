@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import { allRecipeEntries, allSpecEntries, isSpecEntryAlias } from "@workspace/sci-cream";
 
-import { getEmbeddedDataSummary } from "./embedded-data";
+import { getEmbeddedDataSummary, LEADING_RECIPE_AUTHORS } from "./embedded-data";
 
 describe("getEmbeddedDataSummary", () => {
   it("counts the recipes and ingredients that the Recipes and Ingredients pages list", () => {
@@ -18,9 +18,18 @@ describe("getEmbeddedDataSummary", () => {
     expect(summary.nonAliasIngredientCount).toBe(summary.ingredientCount - aliases);
   });
 
-  it("names every recipe author once, alphabetically", () => {
+  it("names every recipe author once, the leading ones first, then alphabetically", () => {
     const { recipeAuthors } = getEmbeddedDataSummary();
     const authors = new Set(allRecipeEntries.map(({ author }) => author).filter(Boolean));
-    expect(recipeAuthors).toEqual([...authors].sort((a, b) => a!.localeCompare(b!)));
+    const rest = [...authors].filter((author) => !LEADING_RECIPE_AUTHORS.includes(author!));
+    expect(recipeAuthors).toEqual([
+      ...LEADING_RECIPE_AUTHORS,
+      ...rest.sort((a, b) => a!.localeCompare(b!)),
+    ]);
+  });
+
+  it("leads only with authors of built-in recipes", () => {
+    const authors = new Set(allRecipeEntries.map(({ author }) => author));
+    for (const author of LEADING_RECIPE_AUTHORS) expect(authors).toContain(author);
   });
 });
