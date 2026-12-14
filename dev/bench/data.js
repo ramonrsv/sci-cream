@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797270625229,
+  "lastUpdate": 1797274241726,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -777200,6 +777200,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.65%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd887e4f23554fdd5dead4a04d0c6c6638a30db8",
+          "message": "Rearrange the default layouts for the Overview\n\nThe redesigned Overview panel moves up beside the recipe editor in\nevery default layout, where it sat last, below every other panel. The\nrest are rearranged around it at each breakpoint.\n\nThe ?grid-debug overlay's copied layout lines gain the four-space\nindent makeDefaultLayouts declares them with, so they paste in place.\n\nThe panel keys are unchanged, so the stored layouts' fingerprint is\ntoo: saved layouts keep their arrangement; only those without one, or\nreset, take the new defaults.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T13:31:38-05:00",
+          "tree_id": "0072ad3ee01a26c3c3a0661480ac4ce9fdf24da2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd887e4f23554fdd5dead4a04d0c6c6638a30db8"
+        },
+        "date": 1797274165990,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 83988,
+            "range": "±1.46%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 635581,
+            "range": "±1.55%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 68584,
+            "range": "±0.52%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1407285,
+            "range": "±2.09%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
