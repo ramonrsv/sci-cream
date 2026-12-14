@@ -6,6 +6,7 @@ import { detectProfile, type ComposedRanges, type Profile } from "@workspace/sci
 
 import { PropertiesOverviewView } from "@/app/_elements/properties-overview";
 import { type OverviewProfile } from "@/app/_elements/profile-editor";
+import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
 import { PropertiesView } from "@/app/_elements/tables/properties";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import type { RecipeSummary } from "@/lib/recipe/recipe";
@@ -45,33 +46,18 @@ function ShownAsToggle({
   onChange: (value: PropertiesShownAs) => void;
 }) {
   return (
-    <div
-      role="radiogroup"
-      aria-label="Show properties as"
-      className="bg-page flex shrink-0 rounded-lg p-0.5"
-      data-testid="properties-shown-as"
-    >
-      {Object.values(PropertiesShownAs).map((shownAs) => {
-        const checked = shownAs === value;
-        return (
-          <button
-            key={shownAs}
-            type="button"
-            role="radio"
-            aria-checked={checked}
-            onClick={() => onChange(shownAs)}
-            className={
-              "focus-visible:ring-foc cursor-pointer rounded-md px-1.5 py-0.5 text-xs font-medium " +
-              "whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none " +
-              (checked ? "bg-surface text-txt-prim shadow-sm" : "text-txt-sec hover:text-txt-prim")
-            }
-            data-testid={`properties-shown-as-${shownAs}`}
-          >
-            {SHOWN_AS_LABELS[shownAs]}
-          </button>
-        );
-      })}
-    </div>
+    <SegmentedToggle
+      ariaLabel="Show properties as"
+      size="xs"
+      value={value}
+      onChange={onChange}
+      options={Object.values(PropertiesShownAs).map((shownAs) => ({
+        value: shownAs,
+        label: SHOWN_AS_LABELS[shownAs],
+        testId: `properties-shown-as-${shownAs}`,
+      }))}
+      testId="properties-shown-as"
+    />
   );
 }
 

@@ -7,6 +7,7 @@ import { leafKey } from "@/lib/storage-keys";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { SELECT_ICON_SIZE } from "@/lib/styles/sizes";
 
+import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
 import { Select, type SelectOption } from "@/app/_elements/selects/select";
 
 /**
@@ -45,10 +46,18 @@ export const SLOT_MARK_CLASSES = [
   "border-2 border-dashed border-current",
 ];
 
-/** Classes shared by every {@link RecipeSlotToggle} button, checked or not */
-const SLOT_BUTTON_CLASSES =
-  "focus-visible:ring-foc flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 " +
-  "text-sm font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none";
+/**
+ * A recipe slot's mark, from {@link SLOT_MARK_CLASSES}: the dot or ring drawn beside its name.
+ * Decorative, so hidden from readers; the slot's name beside it says which it is.
+ */
+export function SlotMark({ idx }: { idx: number }) {
+  return (
+    <span
+      aria-hidden
+      className={`box-border size-2 shrink-0 rounded-full ${SLOT_MARK_CLASSES[idx] ?? ""}`}
+    />
+  );
+}
 
 /**
  * Segmented toggle for the recipe editor's slot: a button per recipe (Recipe, Ref A, Ref B), the
@@ -64,35 +73,19 @@ export function RecipeSlotToggle({
   const [currentRecipeIdx, setCurrentRecipeIdx] = currentRecipeIdxState;
 
   return (
-    <div
+    <SegmentedToggle
       id="recipe-slot-toggle"
-      role="radiogroup"
-      aria-label={RECIPE_SELECT_LABEL}
-      className="bg-page my-1 flex shrink-0 rounded-lg p-0.5"
-    >
-      {allRecipes.map((recipe, idx) => {
-        const checked = idx === currentRecipeIdx;
-        return (
-          <button
-            key={recipe.id}
-            type="button"
-            role="radio"
-            aria-checked={checked}
-            onClick={() => setCurrentRecipeIdx(idx)}
-            className={`${SLOT_BUTTON_CLASSES} ${
-              checked ? "bg-surface text-txt-prim shadow-sm" : "text-txt-sec hover:text-txt-prim"
-            }`}
-            data-testid={`recipe-slot-${idx}`}
-          >
-            <span
-              aria-hidden
-              className={`box-border size-2 shrink-0 rounded-full ${SLOT_MARK_CLASSES[idx] ?? ""}`}
-            />
-            {recipe.id}
-          </button>
-        );
-      })}
-    </div>
+      ariaLabel={RECIPE_SELECT_LABEL}
+      value={currentRecipeIdx}
+      onChange={setCurrentRecipeIdx}
+      options={allRecipes.map((recipe, idx) => ({
+        value: idx,
+        label: recipe.id,
+        mark: <SlotMark idx={idx} />,
+        testId: `recipe-slot-${idx}`,
+      }))}
+      className="my-1"
+    />
   );
 }
 
