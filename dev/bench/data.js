@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797278708673,
+  "lastUpdate": 1797279629897,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -928483,6 +928483,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/81d828880eba6e97dc5fd1b642268b0001aab4c5"
         },
         "date": 1797277130548,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.12,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.7,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2707.9,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e3c46e09663d78fae1cc5df8bdabfae6b0b674",
+          "message": "Take screenshot assertions softly\n\nThe visual and guide tests take each screenshot with expect.soft, so a\ntest that fails one still takes the rest. A single failing run leaves\nevery changed screenshot in test-results/, for test:visual:accept to\ntake in one pass, rather than one per test per run. Setup assertions\nstay hard, so a broken setup still stops a test before its captures.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:25:38-05:00",
+          "tree_id": "3b6c9ae2874cbcaa2cc4de3333d5660df5613031",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e3c46e09663d78fae1cc5df8bdabfae6b0b674"
+        },
+        "date": 1797279537085,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
