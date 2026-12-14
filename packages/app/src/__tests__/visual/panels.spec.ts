@@ -713,12 +713,12 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     });
   }
 
-  test("Overview header, all four status counts", async ({ page, browserName }) => {
+  test("Overview counts row, all four statuses", async ({ page, browserName }) => {
     await presetCalculatorProfile(page, OVERVIEW_PROFILES.iceCreamLight);
     const panel = await goToOverviewWithMain(page, browserName);
 
-    const header = panel.getByTestId("panel-header");
-    await expect(header).toHaveScreenshot("properties-overview-header-statuses.png");
+    const counts = panel.getByTestId("overview-counts");
+    await expect(counts).toHaveScreenshot("properties-overview-counts-statuses.png");
   });
 
   test("Overview all rows, scrolled through", async ({ page, browserName }) => {

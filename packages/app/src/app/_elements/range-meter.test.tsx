@@ -189,11 +189,11 @@ describe("RangeMeter", () => {
   const range: MeterRange = { min: 0, max: 10 };
   const pct = (v: number) => parseFloat(valueToMeterPct(v, range).toString());
 
-  it("draws a heavier track only when asked", () => {
-    const { container } = render(<RangeMeter range={range} thick valueColor="red" />);
-    expect(container.querySelector(".range-meter")).toHaveClass("range-meter-thick");
-    const { container: thin } = render(<RangeMeter range={range} valueColor="red" />);
-    expect(thin.querySelector(".range-meter")).not.toHaveClass("range-meter-thick");
+  it("draws the flat look only when asked", () => {
+    const { container } = render(<RangeMeter range={range} flat valueColor="red" />);
+    expect(container.querySelector(".range-meter")).toHaveClass("range-meter-flat");
+    const { container: plain } = render(<RangeMeter range={range} valueColor="red" />);
+    expect(plain.querySelector(".range-meter")).not.toHaveClass("range-meter-flat");
   });
 
   it("pads the band by a chosen overshoot", () => {

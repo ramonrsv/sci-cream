@@ -198,11 +198,18 @@ export function statusInkCss(color: Color): string | undefined {
   return color === Color.GraphGray ? undefined : getCssColor(statusInk(color));
 }
 
-/** A soft fill of a status `Color` as CSS, `percent` strong, or undefined for gray, ungraded */
-export function statusTintCss(color: Color, percent: number = 16): string | undefined {
+/**
+ * A soft fill of a status `Color` as CSS, `percent` strong over `base`, transparent by default, or
+ * undefined for gray, ungraded, to keep the element's own background.
+ */
+export function statusTintCss(
+  color: Color,
+  percent: number = 16,
+  base: string = "transparent",
+): string | undefined {
   return color === Color.GraphGray
     ? undefined
-    : `color-mix(in oklab, ${getCssColor(color)} ${String(percent)}%, transparent)`;
+    : `color-mix(in oklab, ${getCssColor(color)} ${String(percent)}%, ${base})`;
 }
 
 /** Any color token readable by {@link getColor} / {@link getCssColor}. */

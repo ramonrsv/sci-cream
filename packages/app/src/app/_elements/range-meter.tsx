@@ -130,8 +130,8 @@ function bandPct(value: number, range: MeterRange): number {
  *
  * `range` must be non-degenerate (`max > min`), and `ideal` within it. Reference and target ticks
  * are drawn only for usable numbers; the caller supplies the already-filtered `refs`. `padFrac` is
- * the overshoot past each edge of `range`, as a fraction of its width; `thick` draws a heavier
- * track and marker.
+ * the overshoot past each edge of `range`, as a fraction of its width; `flat` draws the flat
+ * look, with an upright bar for the value.
  */
 export function RangeMeter({
   range,
@@ -141,7 +141,7 @@ export function RangeMeter({
   refs = [],
   target,
   padFrac = DEFAULT_PAD_FRAC,
-  thick = false,
+  flat = false,
   testIdPrefix,
 }: {
   range: MeterRange;
@@ -151,13 +151,13 @@ export function RangeMeter({
   refs?: { key: string; value: number }[];
   target?: number;
   padFrac?: number;
-  thick?: boolean;
+  flat?: boolean;
   testIdPrefix?: string;
 }) {
   const pct = (v: number) => valueToMeterPct(v, range, padFrac);
   return (
     <div
-      className={thick ? "range-meter range-meter-thick" : "range-meter"}
+      className={flat ? "range-meter range-meter-flat" : "range-meter"}
       data-testid={testIdPrefix ? `${testIdPrefix}-meter` : undefined}
     >
       <div

@@ -162,17 +162,43 @@ describe("PropertiesOverviewPanel", () => {
       expect(meter.nextElementSibling).toContainElement(low);
     });
 
-    it("should set each value beside its meter, under the property's name", () => {
+    it("should lay the properties out as tiles, each value beside its meter", () => {
       const { container } = renderMain();
-      const row = container.querySelector(`[data-testid="overview-row-${PropKey.MSNF}"]`)!;
-      const value = row.querySelector(`[data-testid="overview-value-${PropKey.MSNF}"]`)!;
-      const meter = row.querySelector(`[data-testid="overview-${PropKey.MSNF}-meter"]`)!;
-      // A two-column grid: the name and status span the first line, then the value sits in the
-      // first column with the meter in the second.
-      expect(row).toHaveClass("grid", "grid-cols-[5.5rem_minmax(0,1fr)]");
-      expect(row.firstElementChild).toHaveClass("col-span-2");
-      expect(value.parentElement).toBe(row);
+      const rows = screen.getByTestId("overview-rows");
+      expect(rows).toHaveClass("grid", "grid-cols-[repeat(auto-fill,minmax(145px,1fr))]");
+      // The scrollbar's gutter is kept, so the columns don't change with whether the tiles scroll
+      expect(rows).toHaveClass("scrollbar-gutter-stable");
+      const tile = container.querySelector(`[data-testid="overview-row-${PropKey.MSNF}"]`)!;
+      expect(tile.parentElement).toBe(rows);
+      const value = tile.querySelector(`[data-testid="overview-value-${PropKey.MSNF}"]`)!;
+      const meter = tile.querySelector(`[data-testid="overview-${PropKey.MSNF}-meter"]`)!;
+      // The name and status on the first line, then the value in its column with the meter
+      expect(tile.firstElementChild).toContainElement(
+        screen.getByTestId(`overview-status-${PropKey.MSNF}`),
+      );
+      expect(value.parentElement).toBe(tile.lastElementChild);
       expect(value.nextElementSibling).toContainElement(meter as HTMLElement);
+    });
+
+    it("should tint a tile and its value off the ideal, and leave a green one plain", () => {
+      const { container } = renderMain();
+      const tiles = Array.from(
+        container.querySelectorAll<HTMLElement>('[data-testid^="overview-row-"]'),
+      );
+      const off = tiles.filter((t) => t.dataset.status !== Color.GraphGreen);
+      const green = tiles.filter((t) => t.dataset.status === Color.GraphGreen);
+      expect(off.length).toBeGreaterThan(0);
+      expect(green.length).toBeGreaterThan(0);
+      for (const tile of off) {
+        expect(tile.style.backgroundColor).toMatch(/color-mix\(.*var\(--color-page\)\)/);
+        const value = tile.querySelector<HTMLElement>('[data-testid^="overview-value-"]')!;
+        expect(value.style.color).not.toBe("");
+      }
+      for (const tile of green) {
+        expect(tile.style.backgroundColor).toBe("");
+        const value = tile.querySelector<HTMLElement>('[data-testid^="overview-value-"]')!;
+        expect(value.style.color).toBe("");
+      }
     });
 
     it("should name the panel in its header, after the drag handle", () => {
@@ -180,7 +206,6 @@ describe("PropertiesOverviewPanel", () => {
       const header = screen.getByTestId("panel-header");
       expect(screen.getByTestId("panel-title")).toHaveTextContent("Overview");
       expect(header.querySelector(".toolbar > .drag-handle")).toBeInTheDocument();
-      expect(header.querySelector('[data-testid="overview-counts"]')).toBeInTheDocument();
       expect(container.querySelector(".toolbar")).toBe(header.firstElementChild);
     });
 
@@ -257,37 +282,80 @@ describe("PropertiesOverviewPanel", () => {
       expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
-    it("should count the rows at each status in the toolbar", () => {
+    it("should count the rows at each status in a row of their own, under the header", () => {
       const { container } = renderMain();
       const rows = Array.from(container.querySelectorAll('[data-testid^="overview-row-"]'));
       const greens = rows.filter((row) => row.getAttribute("data-status") === Color.GraphGreen);
-      const counts = container.querySelector('.toolbar [data-testid="overview-counts"]')!;
+      const counts = screen.getByTestId("overview-counts");
+      expect(screen.getByTestId("panel-header").contains(counts)).toBe(false);
+      // Under the header and the scoopability band
+      const band = screen.getByTestId("overview-scoop-band");
+      expect(screen.getByTestId("panel-header").nextElementSibling).toBe(band);
+      expect(band.nextElementSibling).toBe(counts);
+      expect(counts).toHaveAttribute("role", "status");
       const green = counts.querySelector<HTMLElement>(`[data-status="${Color.GraphGreen}"]`)!;
-      // Only the count shows, on a fill of its color; the legend at the foot names the status.
-      expect(green).toHaveTextContent(new RegExp(`^${String(greens.length)}$`));
-      expect(green).toHaveAttribute("aria-label", `${String(greens.length)} good`);
-      expect(green).toHaveClass("rounded-full");
+      // The count and its short word, on a fill of its color; the full meaning in its tooltip.
+      expect(green).toHaveTextContent(new RegExp(`^${String(greens.length)}good$`));
+      const meaning = `${String(greens.length)} in the ideal band, or in range where there is none`;
+      expect(green).toHaveAttribute("aria-label", meaning);
+      expect(green).toHaveAttribute("title", meaning);
+      expect(green).toHaveClass("rounded-full", "whitespace-nowrap");
       expect(green.style.backgroundColor).toMatch(/color-mix/);
     });
 
-    it("should name the four statuses in a legend at the foot of the panel", () => {
+    it("should explain the meters in a legend at the foot of the panel", () => {
+      expect([...ICE_CREAM_RANGES.values()].some((range) => range.ideal)).toBe(true);
       const { container } = renderMain();
       const legend = screen.getByTestId("overview-legend");
-      expect(legend.textContent).toBe("GoodAcceptableJust out of rangeOut of range");
+      expect(legend.textContent).toBe("AcceptableIdealRecipe, in its status color");
       expect(container.querySelector("#properties-overview-view")!.lastElementChild).toBe(legend);
       expect(screen.getByTestId("overview-rows").contains(legend)).toBe(false);
     });
 
-    it("should set each status word on a soft fill of its status color", () => {
-      renderMain();
-      const word = screen.getByTestId(`overview-status-${PropKey.MSNF}`);
-      expect(word).toHaveClass("rounded-full");
-      expect(word.style.backgroundColor).toMatch(/color-mix/);
+    it("should leave the ideal band out of the legend when no range shown has one", () => {
+      const ranges = new Map(
+        [...ICE_CREAM_RANGES].map(([key, range]) => [key, { ...range, ideal: null }]),
+      );
+      render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
+      expect(screen.getByTestId("overview-legend").textContent).toBe(
+        "AcceptableRecipe, in its status color",
+      );
+      expect(screen.queryByTestId("overview-legend-ideal")).not.toBeInTheDocument();
     });
 
-    it("should draw the meters thick", () => {
+    it("should give each status a short word, in full in the tile's tooltip", () => {
+      const { container } = renderMain();
+      for (const [key, range] of ICE_CREAM_RANGES) {
+        const raw = getMixProperty(main.mixProperties, key);
+        const status = rangeStatus(Number(formatCompositionValue(raw).trim()), range);
+        const tile = container.querySelector(`[data-testid="overview-row-${key}"]`)!;
+        expect(screen.getByTestId(`overview-status-${key}`)).toHaveTextContent(status.short);
+        expect(tile).toHaveAttribute("title", `${prop_key_as_med_str(key)}: ${status.word}`);
+      }
+    });
+
+    it("should show how the recipe scoops against the Serving Temp range, above the counts", () => {
+      expect(ICE_CREAM_RANGES.has(PropKey.ServingTemp)).toBe(true);
       renderMain();
-      expect(screen.getByTestId(`overview-${PropKey.MSNF}-meter`)).toHaveClass("range-meter-thick");
+      const band = screen.getByTestId("overview-scoop-band");
+      expect(band.nextElementSibling).toBe(screen.getByTestId("overview-counts"));
+      const temp = getMixProperty(main.mixProperties, PropKey.ServingTemp);
+      expect(screen.getByTestId("overview-scoop-temp")).toHaveTextContent(temp.toFixed(1));
+    });
+
+    it("should leave the band out without a Serving Temp range, or a recipe", () => {
+      const ranges = new Map(ICE_CREAM_RANGES);
+      ranges.delete(PropKey.ServingTemp);
+      render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
+      expect(screen.queryByTestId("overview-scoop-band")).not.toBeInTheDocument();
+      cleanup();
+      render(<PropertiesOverviewPanel {...EMPTY_PROPS} issues={[]} />);
+      expect(screen.queryByTestId("overview-scoop-band")).not.toBeInTheDocument();
+    });
+
+    it("should draw the meters flat", () => {
+      renderMain();
+      expect(screen.getByTestId(`overview-${PropKey.MSNF}-meter`)).toHaveClass("range-meter-flat");
     });
   });
 });

@@ -59,7 +59,7 @@ export function placeMeterLabels(
 }
 
 /**
- * A thick {@link RangeMeter} with a short overshoot and each range value printed under its edge:
+ * A flat {@link RangeMeter} with a short overshoot and each range value printed under its edge:
  * the acceptable edges, and the ideal edges, smaller and quieter, where they fit.
  */
 export function LabelledRangeMeter({
@@ -87,7 +87,7 @@ export function LabelledRangeMeter({
         value={value}
         valueColor={valueColor}
         padFrac={LABELLED_PAD_FRAC}
-        thick
+        flat
         testIdPrefix={testIdPrefix}
       />
       <div className="relative mt-1 h-3">

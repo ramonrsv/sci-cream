@@ -469,13 +469,25 @@ body {
     @apply absolute top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full;
   }
 
-  /* A heavier meter, for a panel that gives each meter a row of its own (the Overview). */
-  .range-meter-thick {
-    @apply h-2;
+  /* A flat meter, for a panel that gives each meter room of its own (the Overview): square-ish
+     ends, stronger band tints, and an upright bar for the value in place of the round marker. */
+  .range-meter-flat {
+    @apply rounded-xs;
   }
 
-  .range-meter-thick .range-meter-marker {
-    @apply size-3.5 ring-2;
+  /* The flat meter's band tints, shared with its legend's swatches */
+  .range-meter-flat .range-meter-band,
+  .range-meter-legend {
+    --band-ideal: color-mix(in oklab, var(--color-graph-green) 42%, transparent);
+    --band-outer: color-mix(in oklab, var(--color-graph-yellow) 32%, transparent);
+  }
+
+  .range-meter-flat .range-meter-band {
+    @apply rounded-xs;
+  }
+
+  .range-meter-flat .range-meter-marker {
+    @apply h-4.5 w-1 rounded-xs ring-2;
   }
 
   /* Navigation Shell */
