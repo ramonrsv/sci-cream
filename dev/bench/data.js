@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797230185234,
+  "lastUpdate": 1797230189966,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -893494,6 +893494,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e555f4e159162e91c67d5fcec7da61eb43ffa000"
         },
         "date": 1797228921159,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4d0766bd0068a09a49f8705cd81d0e8bfce3d645",
+          "message": "Give the built-in recipes their profiles\n\nEach recipe in data/recipes now carries the profile its source gives\nit: style and base, with no tier, and its flavors. RecipeEntry and the\nTS RecipeEntryJson read it, and the profile tests build their\nreference recipes from the embedded data instead of a hand-kept list.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T00:06:54-05:00",
+          "tree_id": "e2a2141965d10aa1db8e02d65cb489df076f2a70",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4d0766bd0068a09a49f8705cd81d0e8bfce3d645"
+        },
+        "date": 1797230189044,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
