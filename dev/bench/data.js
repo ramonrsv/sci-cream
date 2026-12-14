@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797232003975,
+  "lastUpdate": 1797232555660,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -720313,6 +720313,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1063.88,
             "range": "42.07",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "42282dbd66b105049c5753b6cc236067c3e467ed",
+          "message": "Edit MarkdownField as rich text with a toolbar\n\nMarkdownField switched between a Write tab, a raw textarea, and a\nPreview tab, so formatting a comment meant writing markdown by hand.\n\nEdit it as rich text in a Milkdown editor by default, with a toolbar\nfor bold, italic, inline code, links, lists and quotes. Ctrl/Cmd+K\nopens a link popup. The toolbar's last button switches to the\nmarkdown source, a textarea, and the choice persists per field under\na :mode key; old :tab keys are left unread. The value stays markdown,\nlightly normalized on edit, and a new value from outside, such as a\nloaded batch's notes, reloads the editor.\n\nLoad the editor with next/dynamic and no SSR, keeping ProseMirror out\nof the shared chunk. Rename the field's textareaClassName and\ntextareaTestId props to boxClassName and testId. Port the tests: jsdom\nones type through the source textarea, and the visual spec reads the\neditor's text instead of a value.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T01:12:03-05:00",
+          "tree_id": "758214b2eba1db01487b560b29fc749063798c64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/42282dbd66b105049c5753b6cc236067c3e467ed"
+        },
+        "date": 1797232480921,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 41.38,
+            "range": "4.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 50.5,
+            "range": "4.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 73.13,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2706.88,
+            "range": "79.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 259.75,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 278.75,
+            "range": "5.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 521.13,
+            "range": "7.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24795.63,
+            "range": "150.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 71.97,
+            "range": "3.07",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 181.52,
+            "range": "140.89",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 29.32,
+            "range": "33.81",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 755,
+            "range": "32.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 41.5,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43.63,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 33.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 37.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 117.5,
+            "range": "3.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 108.38,
+            "range": "10.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.9,
+            "range": "1.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.4,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 830.13,
+            "range": "27.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 864.25,
+            "range": "24.92",
             "unit": "ms"
           }
         ]
