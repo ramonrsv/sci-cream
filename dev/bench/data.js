@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797228616244,
+  "lastUpdate": 1797228667121,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -876695,6 +876695,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.77,
             "range": "0.48",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7ff9ff2c28c2ea88fab314c89caa4a22741b7216",
+          "message": "End page panel frames at their last row\n\nThe Properties and Composition frames on the recipe and ingredient\npages had a fixed height, so short tables left empty space below\ntheir last row. They now end at their last row and stop at 596px,\nwhere long tables scroll inside the frame as before.\n\nThe fixed height kept the comments below from moving when switching\nentries. They now move only for entries shorter than the cap.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T21:32:51-05:00",
+          "tree_id": "24f130a51a8fbb9626fdb3570670f8d38d17991d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7ff9ff2c28c2ea88fab314c89caa4a22741b7216"
+        },
+        "date": 1797228578297,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.52,
+            "range": "4.58",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.41,
+            "range": "3.35",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.39,
+            "range": "3.36",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.14,
+            "range": "4.60",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.74,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
