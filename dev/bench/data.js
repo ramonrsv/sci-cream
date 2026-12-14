@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797280041585,
+  "lastUpdate": 1797281016882,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -726046,6 +726046,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1172.38,
             "range": "51.12",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e3c46e09663d78fae1cc5df8bdabfae6b0b674",
+          "message": "Take screenshot assertions softly\n\nThe visual and guide tests take each screenshot with expect.soft, so a\ntest that fails one still takes the rest. A single failing run leaves\nevery changed screenshot in test-results/, for test:visual:accept to\ntake in one pass, rather than one per test per run. Setup assertions\nstay hard, so a broken setup still stops a test before its captures.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:25:38-05:00",
+          "tree_id": "3b6c9ae2874cbcaa2cc4de3333d5660df5613031",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e3c46e09663d78fae1cc5df8bdabfae6b0b674"
+        },
+        "date": 1797280886350,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 63,
+            "range": "6.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 60.13,
+            "range": "4.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 83.38,
+            "range": "3.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3383.63,
+            "range": "41.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 377,
+            "range": "7.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 386.38,
+            "range": "4.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 729.38,
+            "range": "7.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35516.75,
+            "range": "137.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.97,
+            "range": "3.04",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 71.82,
+            "range": "111.51",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 135.61,
+            "range": "78.31",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 914.88,
+            "range": "15.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 60.13,
+            "range": "3.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 55.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.63,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 54.63,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 157.5,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 124.63,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 57.63,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 45.39,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 926.63,
+            "range": "20.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1030.75,
+            "range": "39.41",
             "unit": "ms"
           }
         ]
