@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797233474723,
+  "lastUpdate": 1797233480942,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -773716,6 +773716,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.44%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b07c310042115df0cce96281e6b435b2a5bee7ef",
+          "message": "Show the mix by category on recipe pages\n\nA thin bar above a recipe page's ingredient table splits the mix by\ningredient category, sized by each one's grams, with a legend naming\neach and its percent. Shares under 1% draw as a sliver and keep their\npercent in the bar's label only. The toolbar band above the table now\nshows only when it holds something, such as the version select.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T02:12:28-05:00",
+          "tree_id": "3eec6a5be31b51478fb3d254ac135b309ccd7386",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b07c310042115df0cce96281e6b435b2a5bee7ef"
+        },
+        "date": 1797233350576,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46609,
+            "range": "±0.52%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 438891,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 34898,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 816801,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
