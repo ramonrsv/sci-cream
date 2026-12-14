@@ -9,6 +9,7 @@ import introsJson from "../../data/recipes/generated/full/intros.json";
 
 import { type DataFileIntro } from "./data.ingredients";
 import { LightRecipe } from "./light-recipe";
+import { type Profile } from "./ranges";
 
 export type RecipeEntryJson = {
   name: string;
@@ -16,6 +17,8 @@ export type RecipeEntryJson = {
   recipe: LightRecipe;
   /** Grams of water evaporated during preparation, if any (mirrors `RecipeEntry::evaporation`). */
   evaporation?: number;
+  /** The recipe's profile, as its source describes it (mirrors `RecipeEntry::profile`). */
+  profile?: Profile;
   [key: string]: unknown;
 };
 
@@ -30,7 +33,11 @@ type InferredRecipeEntryJson = (typeof underbellyJson)[number];
 function flattenLists(jsonLists: InferredRecipeEntryJson[][]): RecipeEntryJson[] {
   return jsonLists
     .reduce((acc, list) => acc.concat(list), [])
-    .map(({ recipe, ...rest }) => ({ ...rest, recipe: recipe as LightRecipe }));
+    .map(({ recipe, profile, ...rest }) => ({
+      ...rest,
+      recipe: recipe as LightRecipe,
+      ...(profile && { profile: profile as Profile }),
+    }));
 }
 
 /** Each recipe JSON file's entries, by the file's name, as `intros.json` keys it. */

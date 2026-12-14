@@ -72,6 +72,27 @@ test("Ice Cream Science chocolate entry carries 150 g evaporation", () => {
   expect(preEvapTotal).toBe(1089);
 });
 
+test("Every built-in recipe carries an untiered profile with a style", () => {
+  for (const entry of allRecipeEntries) {
+    expect(entry.profile?.style, recipeEntryId(entry)).toBeDefined();
+    expect(
+      entry.profile && "tier" in entry.profile ? entry.profile.tier : undefined,
+    ).toBeUndefined();
+    expect(Array.isArray(entry.profile?.flavors), recipeEntryId(entry)).toBe(true);
+  }
+});
+
+test("Ice Cream Science chocolate entry is a chocolate custard", () => {
+  const chocolate = allRecipeEntries.find(
+    (entry) => recipeEntryId(entry) === "Ice Cream Science: Chocolate Ice Cream",
+  );
+  expect(chocolate?.profile).toEqual({
+    style: "IceCream",
+    base: "Custard",
+    flavors: ["Chocolate"],
+  });
+});
+
 // --- WASM API ---
 
 test("get_all_recipe_entry_ids", () => {
@@ -89,6 +110,14 @@ test("get_all_recipe_entries", () => {
   const entryNames = entries.map((e) => e.name);
   const expectedNames = allRecipeEntries.map((e) => e.name);
   expect(entryNames.sort()).toEqual(expectedNames.sort());
+});
+
+test("get_all_recipe_entries profiles match the TS entries", () => {
+  const entries = get_all_recipe_entries() as RecipeEntryJson[];
+  const profiles = new Map(entries.map((e) => [recipeEntryId(e), e.profile]));
+  for (const entry of allRecipeEntries) {
+    expect(profiles.get(recipeEntryId(entry)), recipeEntryId(entry)).toEqual(entry.profile);
+  }
 });
 
 test("get_all_recipe_entries recipe rows are [string, number] pairs", () => {

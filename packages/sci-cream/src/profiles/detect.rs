@@ -147,90 +147,55 @@ pub(crate) mod tests {
 
     use crate::tests::assets::reference_recipe_properties;
 
+    use std::sync::LazyLock;
+
     use super::*;
     use crate::{
         composition::{EggSolids, Fats, SimpleSolids, Solids},
-        data::get_all_recipe_entry_ids,
+        data::{RecipeEntry, get_all_recipe_entries, get_all_recipe_entry_ids},
         profiles::{
-            Flavor::{Alcohol, Chocolate, Nut},
+            Flavor::Nut,
             Profile,
             Style::{FrozenYogurt, Gelato, IceCream, Sherbet, Sorbet},
             StyleProfile,
         },
     };
 
-    /// An embedded reference recipe, with the style, base, and flavors its source describes
+    /// An embedded reference recipe, with the profile its data entry gives it
     pub(crate) struct ReferenceRecipe {
-        pub author: &'static str,
-        pub name: &'static str,
+        pub author: String,
+        pub name: String,
         /// The style and base, with no tier, as no source places one in a tier
         pub style: StyleProfile,
-        pub flavors: &'static [Flavor],
+        pub flavors: Vec<Flavor>,
     }
 
     impl ReferenceRecipe {
-        const fn new(
-            author: &'static str,
-            name: &'static str,
-            style: StyleProfile,
-            flavors: &'static [Flavor],
-        ) -> Self {
-            Self {
-                author,
-                name,
-                style,
-                flavors,
-            }
-        }
-
         /// The recipe's profile
         pub(crate) fn profile(&self) -> Profile {
-            Profile::new(self.style).with_flavors(self.flavors)
+            Profile::new(self.style).with_flavors(&self.flavors)
         }
     }
 
-    const fn ice_cream(base: IceCreamBase) -> StyleProfile {
-        StyleProfile::IceCream { tier: None, base }
-    }
-
-    const EGG_FREE: StyleProfile = ice_cream(IceCreamBase::EggFree);
-    const NORMAL: StyleProfile = ice_cream(IceCreamBase::Normal);
-    const CUSTARD: StyleProfile = ice_cream(IceCreamBase::Custard);
-    const WHITE: StyleProfile = StyleProfile::Gelato {
-        base: GelatoBase::White,
-    };
-    const YELLOW: StyleProfile = StyleProfile::Gelato {
-        base: GelatoBase::Yellow,
-    };
-
-    /// Every embedded reference recipe, as its source describes it: a gelato where it says so,
-    /// yellow where it takes yolk; a custard where it calls the recipe one or builds it on yolks;
-    /// egg-free where an ice cream takes no egg; and its flavors by name
-    pub(crate) const REFERENCE_RECIPES: &[ReferenceRecipe] = &[
-        ReferenceRecipe::new("Corvitto", "White Cream, -11°C", WHITE, &[]),
-        ReferenceRecipe::new("Corvitto", "White Cream, -18°C", WHITE, &[]),
-        ReferenceRecipe::new("Corvitto", "Egg Yolk Cream, -11°C", YELLOW, &[]),
-        ReferenceRecipe::new("Corvitto", "Egg Yolk Cream, -18°C", YELLOW, &[]),
-        ReferenceRecipe::new("Dana Cree", "Blank Slate Custard Ice Cream", CUSTARD, &[]),
-        ReferenceRecipe::new("Dana Cree", "Vanilla Ice Cream", CUSTARD, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Chocolate Ice Cream", CUSTARD, &[Chocolate]),
-        ReferenceRecipe::new("Ice Cream Science", "Sweet Cream Ice Cream", CUSTARD, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Pistachio Ice Cream", CUSTARD, &[Nut]),
-        ReferenceRecipe::new("Ice Cream Science", "Roasted Hazelnut Ice Cream", CUSTARD, &[Nut]),
-        ReferenceRecipe::new("Ice Cream Science", "Roasted Almond Ice Cream", CUSTARD, &[Nut]),
-        ReferenceRecipe::new("Ice Cream Science", "Vanilla Bean Ice Cream", CUSTARD, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Vanilla Bean Gelato", YELLOW, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Egg-free Vanilla Bean Ice Cream", EGG_FREE, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Ninja Creami NC301 Easy No-Cook Tres Leches (US)", EGG_FREE, &[]),
-        ReferenceRecipe::new("Ice Cream Science", "Ninja Creami NC301 Easy No-Cook Tres Leches (UK)", EGG_FREE, &[]),
-        ReferenceRecipe::new("Underbelly", "Standard Base", NORMAL, &[]),
-        ReferenceRecipe::new("Underbelly", "French Variation", CUSTARD, &[]),
-        ReferenceRecipe::new("Underbelly", "Light Variation", EGG_FREE, &[]),
-        ReferenceRecipe::new("Underbelly", "\"Double Origin\" Chocolate Ice Cream", EGG_FREE, &[Chocolate]),
-        ReferenceRecipe::new("Underbelly", "Single Origin Cocoa Ice Cream", EGG_FREE, &[Chocolate]),
-        ReferenceRecipe::new("Underbelly", "Grand Marnier Ice Cream", NORMAL, &[Alcohol]),
-        ReferenceRecipe::new("Underbelly", "Bourbon Smash Ice Cream", NORMAL, &[Alcohol]),
-    ];
+    /// Every embedded recipe, with its profile, sorted by ID: each has one (see
+    /// [`RecipeEntry::profile`](crate::data::RecipeEntry::profile))
+    pub(crate) static REFERENCE_RECIPES: LazyLock<Vec<ReferenceRecipe>> = LazyLock::new(|| {
+        let mut entries = get_all_recipe_entries();
+        entries.sort_by_key(RecipeEntry::gen_id);
+        entries
+            .into_iter()
+            .map(|entry| {
+                let id = entry.gen_id();
+                let profile = entry.profile.unwrap_or_else(|| panic!("recipe '{id}' has no profile"));
+                ReferenceRecipe {
+                    author: entry.author.unwrap_or_else(|| panic!("recipe '{id}' has no author")),
+                    name: entry.name,
+                    style: profile.style,
+                    flavors: profile.flavors,
+                }
+            })
+            .collect()
+    });
 
     fn yolk_solids(amount: f64) -> Composition {
         Composition::new().solids(Solids::new().egg(EggSolids::new().yolk(SimpleSolids::new().others(amount))))
@@ -310,24 +275,26 @@ pub(crate) mod tests {
     }
 
     #[test]
-    fn reference_recipes_cover_the_embedded_recipes() {
+    fn reference_recipes_cover_the_embedded_recipes_with_untiered_profiles() {
         let mut ids = get_all_recipe_entry_ids();
-        let mut references: Vec<_> = REFERENCE_RECIPES
+        ids.sort();
+        let references: Vec<_> = REFERENCE_RECIPES
             .iter()
             .map(|recipe| format!("{}: {}", recipe.author, recipe.name))
             .collect();
-        ids.sort();
-        references.sort();
         assert_eq!(references, ids);
+        for recipe in REFERENCE_RECIPES.iter() {
+            assert_eq!(recipe.style.tier(), None, "{}: {}", recipe.author, recipe.name);
+        }
     }
 
     #[test]
     fn reference_recipes_get_the_base_and_flavors_their_sources_describe() {
-        for recipe in REFERENCE_RECIPES {
-            let composition = reference_recipe_properties(recipe.author, recipe.name).composition;
+        for recipe in REFERENCE_RECIPES.iter() {
+            let composition = reference_recipe_properties(&recipe.author, &recipe.name).composition;
             assert_eq!(
                 (detect_base(recipe.style.into(), &composition), detect_flavors(&composition)),
-                (recipe.style.base(), recipe.flavors.to_vec()),
+                (recipe.style.base(), recipe.flavors.clone()),
                 "{}: {}",
                 recipe.author,
                 recipe.name
@@ -337,8 +304,8 @@ pub(crate) mod tests {
 
     #[test]
     fn reference_recipes_get_the_profiles_their_sources_describe() {
-        for recipe in REFERENCE_RECIPES {
-            let composition = reference_recipe_properties(recipe.author, recipe.name).composition;
+        for recipe in REFERENCE_RECIPES.iter() {
+            let composition = reference_recipe_properties(&recipe.author, &recipe.name).composition;
             assert_eq!(
                 detect_profile(recipe.style.into(), &composition),
                 recipe.profile(),

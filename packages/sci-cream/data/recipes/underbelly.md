@@ -11,6 +11,7 @@ are discussed inline for any affected recipes.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "Normal", "flavors": [] },
   "recipe": [
     ["Whole Milk", 360],
     ["Heavy Cream", 360],
@@ -48,6 +49,7 @@ easier to work with.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": [] },
   "recipe": [
     ["Whole Milk", 360],
     ["Heavy Cream", 360],
@@ -85,6 +87,7 @@ easier to work with.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": [] },
   "recipe": [
     ["Whole Milk", 480],
     ["Heavy Cream", 240],
@@ -124,6 +127,7 @@ easier to work with.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": ["Chocolate"] },
   "recipe": [
     ["Whole Milk", 470],
     ["Heavy Cream", 240],
@@ -157,6 +161,7 @@ stated 'Analysis' - except POD and PAC.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": ["Chocolate"] },
   "recipe": [
     ["Whole Milk", 395],
     ["Heavy Cream", 310],
@@ -188,6 +193,7 @@ blend. The resulting composition agrees with the stated 'Analysis'.
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "Normal", "flavors": ["Alcohol"] },
   "recipe": [
     ["Whole Milk", 360],
     ["Heavy Cream", 360],
@@ -215,6 +221,7 @@ The recipe specifies 'Chestnut Honey'. The stabilizers are a unique 5:2:1 blend,
 ```json
 {
   "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "Normal", "flavors": ["Alcohol"] },
   "recipe": [
     ["Whole Milk", 340],
     ["Heavy Cream", 360],

@@ -7,7 +7,7 @@ use std::{collections::HashMap, sync::LazyLock};
 
 use serde::{Deserialize, Serialize};
 
-use crate::recipe::OwnedLightRecipe;
+use crate::{profiles::Profile, recipe::OwnedLightRecipe};
 
 #[cfg(doc)]
 use crate::recipe::Recipe;
@@ -31,6 +31,9 @@ pub struct RecipeEntry {
     pub name: String,
     /// Optional author of the recipe, e.g. "Underbelly"
     pub author: Option<String>,
+    /// The recipe's profile as its source describes it; every built-in recipe has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub profile: Option<Profile>,
     /// The recipe data itself, as an [`OwnedLightRecipe`]
     pub recipe: OwnedLightRecipe,
     /// Grams of water evaporated during preparation, if any (see [`Recipe::evaporation`]).
@@ -126,6 +129,7 @@ pub(crate) mod tests {
     };
 
     use super::*;
+    use crate::profiles::{Flavor, GelatoBase, IceCreamBase, StyleProfile};
 
     static UB_STANDARD_BASE: LazyLock<RecipeEntry> = LazyLock::new(|| RecipeEntry {
         name: "Standard Base".into(),
@@ -144,6 +148,10 @@ pub(crate) mod tests {
             ("Salt".into(), 0.7),
         ],
         evaporation: None,
+        profile: Some(Profile::new(StyleProfile::IceCream {
+            tier: None,
+            base: IceCreamBase::Normal,
+        })),
     });
 
     fn find_entry(name: &str, author: Option<&str>) -> Option<RecipeEntry> {
@@ -181,6 +189,7 @@ pub(crate) mod tests {
             author: Some("Underbelly".into()),
             recipe: vec![],
             evaporation: None,
+            profile: None,
         };
         assert_eq!(entry.gen_id(), "Underbelly: Standard Base");
     }
@@ -192,6 +201,7 @@ pub(crate) mod tests {
             author: None,
             recipe: vec![],
             evaporation: None,
+            profile: None,
         };
         assert_eq!(entry.gen_id(), "Standard Base");
     }
@@ -223,6 +233,32 @@ pub(crate) mod tests {
         let entry = result.get("Test Recipe").unwrap();
         assert_eq!(entry.name, "Test Recipe");
         assert_eq!(entry.author, None);
+    }
+
+    #[test]
+    fn parse_valid_json_with_profile() {
+        let json = r#"[{"name":"Test Recipe","profile":{"style":"Gelato","base":"Yellow","flavors":["Nut"]},
+            "recipe":[["Whole Milk",100.0]]}]"#;
+
+        let result = parse_recipe_entries_from_json_string(json).unwrap();
+        let entry = result.get("Test Recipe").unwrap();
+        assert_eq!(
+            entry.profile,
+            Some(
+                Profile::new(StyleProfile::Gelato {
+                    base: GelatoBase::Yellow
+                })
+                .with_flavors(&[Flavor::Nut])
+            )
+        );
+    }
+
+    #[test]
+    fn parse_valid_json_without_profile() {
+        let json = r#"[{"name":"Test Recipe","recipe":[["Whole Milk",100.0]]}]"#;
+
+        let result = parse_recipe_entries_from_json_string(json).unwrap();
+        assert_eq!(result.get("Test Recipe").unwrap().profile, None);
     }
 
     #[test]

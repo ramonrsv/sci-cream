@@ -49,6 +49,7 @@ method, respectively.
 ```json
 {
   "author": "Corvitto",
+  "profile": { "style": "Gelato", "base": "White", "flavors": [] },
   "recipe": [
     ["Full Fat Milk", 609],
     ["35% Cream", 166],
@@ -72,6 +73,7 @@ Stabilizers](crate::docs::ingredients#commercial-stabilizers) (Corvitto, 2005, p
 ```json
 {
   "author": "Corvitto",
+  "profile": { "style": "Gelato", "base": "White", "flavors": [] },
   "recipe": [
     ["Full Fat Milk", 567],
     ["35% Cream", 172],
@@ -95,6 +97,7 @@ Stabilizers](crate::docs::ingredients#commercial-stabilizers) (Corvitto, 2005, p
 ```json
 {
   "author": "Corvitto",
+  "profile": { "style": "Gelato", "base": "Yellow", "flavors": [] },
   "recipe": [
     ["Full Fat Milk", 592],
     ["35% Cream", 83],
@@ -114,6 +117,7 @@ Stabilizers](crate::docs::ingredients#commercial-stabilizers) (Corvitto, 2005, p
 ```json
 {
   "author": "Corvitto",
+  "profile": { "style": "Gelato", "base": "Yellow", "flavors": [] },
   "recipe": [
     ["Full Fat Milk", 547],
     ["35% Cream", 86],

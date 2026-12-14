@@ -84,6 +84,7 @@ Appendix C.1-3, p. 321-323)[^15], (Goff & Hartel, 2013, Table 3.4, p. 67)[^2].
 ```json
 {
   "author": "Dana Cree",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": [] },
   "recipe": [
     ["40% Cream", 300],
     ["4% Milk", 400],
@@ -102,6 +103,7 @@ Appendix C.1-3, p. 321-323)[^15], (Goff & Hartel, 2013, Table 3.4, p. 67)[^2].
 ```json
 {
   "author": "Dana Cree",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": [] },
   "recipe": [
     ["40% Cream", 300],
     ["4% Milk", 400],

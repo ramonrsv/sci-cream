@@ -1035,14 +1035,14 @@ mod tests {
 
         let mut misses = Vec::new();
         let mut details = Vec::new();
-        for recipe in REFERENCE_RECIPES {
-            let properties = reference_recipe_properties(recipe.author, recipe.name);
+        for recipe in REFERENCE_RECIPES.iter() {
+            let properties = reference_recipe_properties(&recipe.author, &recipe.name);
             for composed in &compose_ranges(&recipe.profile()).unwrap().ranges {
                 let value = properties.get(composed.key);
                 let acceptable = &composed.range.acceptable;
                 if !acceptable.contains(&value) {
                     let (min, max) = (acceptable.start(), acceptable.end());
-                    misses.push(label(recipe.author, recipe.name, composed.key));
+                    misses.push(label(&recipe.author, &recipe.name, composed.key));
                     details.push(format!("{}: {value:.2} not in [{min:.2}, {max:.2}]", misses.last().unwrap()));
                 }
             }

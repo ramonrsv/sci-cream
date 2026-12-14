@@ -11,6 +11,7 @@ are discussed inline for any affected recipes.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": ["Chocolate"] },
   "recipe": [
     ["Double Cream", 417],
     ["Skim Milk", 319],
@@ -42,6 +43,7 @@ the cocoa powder; 17% fat is a common mid-range value.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": [] },
   "recipe": [
     ["36% Cream", 474],
     ["2% Milk", 413],
@@ -65,6 +67,7 @@ evaporated, for a final yield of ~750g.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": ["Nut"] },
   "recipe": [
     ["Double Cream", 417],
     ["Skim Milk", 319],
@@ -89,6 +92,7 @@ out to 150g of water evaporated.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": ["Nut"] },
   "recipe": [
     ["Double Cream", 417],
     ["Skim Milk", 319],
@@ -113,6 +117,7 @@ out to 150g of water evaporated.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": ["Nut"] },
   "recipe": [
     ["Double Cream", 417],
     ["Skim Milk", 319],
@@ -137,6 +142,7 @@ to 150g of water evaporated.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "Custard", "flavors": [] },
   "recipe": [
     ["Double Cream", 370],
     ["Whole Milk", 418],
@@ -163,6 +169,7 @@ pod.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "Gelato", "base": "Yellow", "flavors": [] },
   "recipe": [
     ["Double Cream", 96],
     ["Whole Milk", 647],
@@ -189,6 +196,7 @@ pod.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": [] },
   "recipe": [
     ["Double Cream", 288],
     ["Whole Milk", 543],
@@ -215,6 +223,7 @@ pod.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": [] },
   "recipe": [
     ["Horizon Organic Heavy Whipping Cream", 183],
     ["Organic Valley Organic Whole Milk", 179],
@@ -242,6 +251,7 @@ how it would perform in a standard ice cream maker.
 ```json
 {
   "author": "Ice Cream Science",
+  "profile": { "style": "IceCream", "base": "EggFree", "flavors": [] },
   "recipe": [
     ["Tesco British Double Cream", 125],
     ["Tesco British Whole Milk", 188],
