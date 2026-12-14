@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797279678635,
+  "lastUpdate": 1797279683743,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -903194,6 +903194,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/81d828880eba6e97dc5fd1b642268b0001aab4c5"
         },
         "date": 1797277277061,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "62e3c46e09663d78fae1cc5df8bdabfae6b0b674",
+          "message": "Take screenshot assertions softly\n\nThe visual and guide tests take each screenshot with expect.soft, so a\ntest that fails one still takes the rest. A single failing run leaves\nevery changed screenshot in test-results/, for test:visual:accept to\ntake in one pass, rather than one per test per run. Setup assertions\nstay hard, so a broken setup still stops a test before its captures.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:25:38-05:00",
+          "tree_id": "3b6c9ae2874cbcaa2cc4de3333d5660df5613031",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/62e3c46e09663d78fae1cc5df8bdabfae6b0b674"
+        },
+        "date": 1797279682713,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
