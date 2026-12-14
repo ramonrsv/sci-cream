@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797232555660,
+  "lastUpdate": 1797233474723,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -921667,6 +921667,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/42282dbd66b105049c5753b6cc236067c3e467ed"
         },
         "date": 1797231521507,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.12,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.7,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2707.9,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b07c310042115df0cce96281e6b435b2a5bee7ef",
+          "message": "Show the mix by category on recipe pages\n\nA thin bar above a recipe page's ingredient table splits the mix by\ningredient category, sized by each one's grams, with a legend naming\neach and its percent. Shares under 1% draw as a sliver and keep their\npercent in the bar's label only. The toolbar band above the table now\nshows only when it holds something, such as the version select.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T02:12:28-05:00",
+          "tree_id": "3eec6a5be31b51478fb3d254ac135b309ccd7386",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b07c310042115df0cce96281e6b435b2a5bee7ef"
+        },
+        "date": 1797233321777,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
