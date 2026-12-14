@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797289927441,
+  "lastUpdate": 1797290010112,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -893539,6 +893539,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.28,
             "range": "0.26",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "db644adfe4c1f46cca252568989224350fa7e448",
+          "message": "Wrap detail panel actions below the title\n\nWith the Load into group, a search detail panel's actions grew too\nwide for a narrow panel, and as they could neither shrink nor wrap\nthey overflowed onto the title, which was squeezed to a word a line.\nThe header now wraps its actions below the title when both don't\nfit, flush right as a PanelHeader's trailing actions do, and the\nactions wrap among themselves in the narrowest panels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:31:21-05:00",
+          "tree_id": "88c88d12773aa2f70e58188d4aa2d4d43d3a8a27",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/db644adfe4c1f46cca252568989224350fa7e448"
+        },
+        "date": 1797289879383,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 90.09,
+            "range": "12.56",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.07,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.04,
+            "range": "5.30",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 224.5,
+            "range": "19.74",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 224.5,
+            "range": "19.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 80.42,
+            "range": "10.11",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.66,
+            "range": "0.50",
             "unit": "ms"
           }
         ]
