@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797288745270,
+  "lastUpdate": 1797288765632,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -782426,6 +782426,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.78%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "969b0844e1ff73dd881b37ae153121718a7db4e9",
+          "message": "Load recipes with one button per slot\n\nLoadAction was a slot dropdown beside a Load button, with the chosen\nslot remembered in storage. It is now an ActionGroup with one button\nper slot, \"Load into ● Recipe ○ A ◌ B\", that loads straight into that\nslot, so nothing is remembered any more and its storage keys go.\n\nActionGroup gains a raised surface for trays that sit on the page\nbackground, as on the recipe page, the share page and the search\npanel; the sunken tray stays the default for panels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:11:20-05:00",
+          "tree_id": "0cc6246abf123808fd5b08cc60f147386356f215",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/969b0844e1ff73dd881b37ae153121718a7db4e9"
+        },
+        "date": 1797288662680,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65180,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 516873,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50922,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1022593,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
