@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797274654738,
+  "lastUpdate": 1797275484590,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -724408,6 +724408,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 875.75,
             "range": "32.21",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd887e4f23554fdd5dead4a04d0c6c6638a30db8",
+          "message": "Rearrange the default layouts for the Overview\n\nThe redesigned Overview panel moves up beside the recipe editor in\nevery default layout, where it sat last, below every other panel. The\nrest are rearranged around it at each breakpoint.\n\nThe ?grid-debug overlay's copied layout lines gain the four-space\nindent makeDefaultLayouts declares them with, so they paste in place.\n\nThe panel keys are unchanged, so the stored layouts' fingerprint is\ntoo: saved layouts keep their arrangement; only those without one, or\nreset, take the new defaults.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T13:31:38-05:00",
+          "tree_id": "0072ad3ee01a26c3c3a0661480ac4ce9fdf24da2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd887e4f23554fdd5dead4a04d0c6c6638a30db8"
+        },
+        "date": 1797275381147,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 48.88,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 48.75,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2826.75,
+            "range": "35.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 335.75,
+            "range": "6.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 356.13,
+            "range": "2.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 667,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 32277.88,
+            "range": "83.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.78,
+            "range": "2.67",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.99,
+            "range": "45.43",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 1.52,
+            "range": "79.25",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 840.63,
+            "range": "18.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 49.25,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 48,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 45.75,
+            "range": "2.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 137.38,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 113,
+            "range": "9.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.84,
+            "range": "0.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 38.78,
+            "range": "0.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 879.13,
+            "range": "20.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 919.38,
+            "range": "35.56",
             "unit": "ms"
           }
         ]
