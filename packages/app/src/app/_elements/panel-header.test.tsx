@@ -27,6 +27,14 @@ describe("PanelHeader", () => {
     expect(screen.queryByTestId("panel-fold")).not.toBeInTheDocument();
   });
 
+  it("insets its line's start only when no drag handle leads it", () => {
+    render(<PanelHeader title="Properties" />);
+    expect(screen.getByTestId("panel-header").firstElementChild).toHaveClass("pl-3");
+    cleanup();
+    render(<PanelHeader title="Properties" toolbarPrefix={<span data-testid="handle" />} />);
+    expect(screen.getByTestId("panel-header").firstElementChild).not.toHaveClass("pl-3");
+  });
+
   it("opens its settings from a gear right after the name, before the status and actions", () => {
     render(
       <PanelHeader

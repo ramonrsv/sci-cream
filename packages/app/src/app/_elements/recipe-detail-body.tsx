@@ -81,7 +81,11 @@ export function RecipeDetailBody({
           className="max-w-65 min-w-50 flex-1 basis-35"
           style={{ height: `${STD_COMPONENT_H_PX}px` }}
         >
-          <PropertiesView recipes={[recipe]} persistKey={persistKey} />
+          {/* Framed as a panel, unlike the recipe table beside it, so it reads as a view of the
+              recipe rather than more of the table; it has no drag handle, so its name is inset. */}
+          <div className="data-card h-full" data-testid="recipe-properties-frame">
+            <PropertiesView recipes={[recipe]} persistKey={persistKey} />
+          </div>
         </div>
       </div>
       {comments}

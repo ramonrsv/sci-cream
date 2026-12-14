@@ -133,7 +133,10 @@ export function IngredientDetailBody({
         style={{ height: `${STD_COMPONENT_H_PX}px` }}
       >
         {ingredient ? (
-          <CompositionView composition={ingredient.composition} persistKey={persistKey} />
+          // Framed as a panel, as on a recipe page, apart from the spec beside it.
+          <div className="data-card h-full" data-testid="ingredient-composition-frame">
+            <CompositionView composition={ingredient.composition} persistKey={persistKey} />
+          </div>
         ) : (
           <p className="text-secondary text-sm">No composition available.</p>
         )}

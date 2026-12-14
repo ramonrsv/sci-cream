@@ -13,7 +13,10 @@ import { COMPONENT_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 export interface PanelHeaderProps {
   /** The panel's name, such as "Overview" */
   title: string;
-  /** Leads the header line, such as the panel's drag handle */
+  /**
+   * Leads the header line, such as the panel's drag handle; with none, the line's start is inset
+   * instead, so the name doesn't sit flush to the panel's edge, as on a recipe page.
+   */
   toolbarPrefix?: ReactNode;
   /** Status at a glance or a selector, such as status counts, after name and gear */
   children?: ReactNode;
@@ -56,7 +59,7 @@ export function PanelHeader({
 }: PanelHeaderProps) {
   return (
     <div className="shrink-0" data-testid="panel-header">
-      <div className="toolbar pr-1.5">
+      <div className={`toolbar pr-1.5 ${toolbarPrefix ? "" : "pl-3"}`}>
         {/* The tables' toolbars were a select's height before their selects moved behind the gear;
             this keeps the line that height, so a line of only a name and a gear doesn't lift the
             table under it. The negative margin takes back the gap the toolbar puts after it. */}
