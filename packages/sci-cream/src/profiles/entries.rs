@@ -81,8 +81,24 @@ pub const OTHER_FATS: RangeRule = set(Comp(OtherFats), acceptable(0.0..=0.5));
 #[doc = include_str!("../../docs/references/index/20.md")]
 pub const LACTOSE: RangeRule = set(Comp(Lactose), acceptable(0.0..=16.0 * STD_LACTOSE_IN_MSNF).with_ideal(0.0..=6.0));
 
-/// Every style's serving temperature, -18°C to -10°C: Sci-Cream's provisional range, until a
-/// serving facet replaces it
+/// Ice cream's, gelato's, frozen yogurt's, and sherbet's serving temperature, -18°C to -10°C
+///
+/// - Down to -18°C: Corvitto's restaurant freezers, at -18 to -20°C, for which he balances each
+///   recipe a second time (Corvitto, 2005, p. 33)[^3], and Clarke's typical serving temperature
+///   (Clarke, 2004, p. 77)[^4].
+/// - Up to -10°C: Reid & Arbuckle's judges preferred vanilla ice cream at -10°C, and found every
+///   ice cream too warm at -7.8°C (Reid & Arbuckle, 1938, p. 32)[^161]. Corvitto's display cabinet
+///   runs at -10 to -11°C at the tray's surface (Corvitto, 2005, p. 51)[^3], and Goff & Hartel's
+///   serving freezer for gelato at -10 to -12°C (Goff & Hartel, 2025, p. 424)[^20].
+/// - Between them: Reid & Arbuckle's most desirable serving temperature, -12.2°C, for ice creams
+///   and sherbets alike (Reid & Arbuckle, 1938, pp. 32-33)[^161]; Underbelly's standard serving
+///   temperature, -12 to -14°C (Raphaelson, 2016, May)[^7]; and ice cream's usual dipping cabinet,
+///   -13 to -16°C, where sherbet should be as firm as ice cream (Goff & Hartel, 2025, p. 428)[^20].
+#[doc = include_str!("../../docs/references/index/3.md")]
+#[doc = include_str!("../../docs/references/index/4.md")]
+#[doc = include_str!("../../docs/references/index/7.md")]
+#[doc = include_str!("../../docs/references/index/20.md")]
+#[doc = include_str!("../../docs/references/index/161.md")]
 pub const SERVING_TEMP: RangeRule = set(Fpd(ServingTemp), acceptable(-18.0..=-10.0));
 
 /// Ice cream's, gelato's, and frozen yogurt's stabilizers per water, 0-0.55%, typically 0.24-0.34%
@@ -139,7 +155,8 @@ pub const EGG_FREE: RangeRule = set(Comp(EggSolids), acceptable(0.0..=EGG_FREE_E
 ///   of sweeteners by weight (Goff & Hartel, 2025, Table 1.6, p. 13)[^20], which sweeten less than
 ///   sucrose where corn syrup solids join it.
 /// - Salt up to 0.2%: Underbelly's ceiling (Raphaelson, 2016, May)[^7].
-/// - Shared with other styles: [`DAIRY_STABILIZERS`], [`DAIRY_EMULSIFIERS`], and [`LACTOSE`].
+/// - Shared with other styles: [`DAIRY_STABILIZERS`], [`DAIRY_EMULSIFIERS`], [`LACTOSE`], and
+///   [`SERVING_TEMP`].
 #[doc = include_str!("../../docs/references/index/3.md")]
 #[doc = include_str!("../../docs/references/index/6.md")]
 #[doc = include_str!("../../docs/references/index/7.md")]
@@ -170,7 +187,8 @@ pub const STYLE_ICE_CREAM: &[RangeRule] = &[
 /// - Total solids 32-42%: Corvitto's creams, about 36% (Corvitto, 2005, p. 32)[^3], run 33-42%
 ///   across his white and fruit creams for -11°C and -18°C (Corvitto, 2005, pp. 150-231)[^3].
 /// - POD 17-22%, Corvitto's sweetness, 18% for reference (Corvitto, 2005, p. 148)[^3].
-/// - Shared with other styles: [`DAIRY_STABILIZERS`], [`DAIRY_EMULSIFIERS`], and [`LACTOSE`].
+/// - Shared with other styles: [`DAIRY_STABILIZERS`], [`DAIRY_EMULSIFIERS`], [`LACTOSE`], and
+///   [`SERVING_TEMP`].
 #[doc = include_str!("../../docs/references/index/3.md")]
 #[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/157.md")]
@@ -194,7 +212,7 @@ pub const STYLE_GELATO: &[RangeRule] = &[
 /// - Total solids 28-36% (Goff & Hartel, 2025, Table 1.6, p. 13)[^20].
 /// - POD 15-25%: Goff & Hartel's 15-17% of sweeteners (Goff & Hartel, 2025, Table 1.6, p.
 ///   13)[^20] to Cree's ideal 23-25% of sugar (Cree, 2017, p. 545)[^6].
-/// - Shared with other styles: [`DAIRY_STABILIZERS`] and [`LACTOSE`].
+/// - Shared with other styles: [`DAIRY_STABILIZERS`], [`LACTOSE`], and [`SERVING_TEMP`].
 #[doc = include_str!("../../docs/references/index/6.md")]
 #[doc = include_str!("../../docs/references/index/20.md")]
 pub const STYLE_FROZEN_YOGURT: &[RangeRule] = &[
@@ -215,7 +233,7 @@ pub const STYLE_FROZEN_YOGURT: &[RangeRule] = &[
 /// - MSNF 1-3% (Goff & Hartel, 2025, Table 1.6, p. 13)[^20].
 /// - Total solids 28-34% (Goff & Hartel, 2025, Table 1.6, p. 13)[^20].
 /// - POD 20-27%, ideally 23-25%: Cree's added sugar, by weight (Cree, 2017, p. 545)[^6].
-/// - Shared with other styles: [`ICE_STABILIZERS`] and [`LACTOSE`].
+/// - Shared with other styles: [`ICE_STABILIZERS`], [`LACTOSE`], and [`SERVING_TEMP`].
 #[doc = include_str!("../../docs/references/index/6.md")]
 #[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/52.md")]
@@ -242,10 +260,17 @@ pub const STYLE_SHERBET: &[RangeRule] = &[
 /// - POD 20-28%: Corvitto sweetens fruit, tea, and herb sorbets to 23% (Corvitto, 2005, pp.
 ///   196-211, 316-323)[^3]; Goff & Hartel's 28-32% of sugar, by weight, sweetens less where
 ///   dextrose or glucose syrup joins the sucrose.
+/// - Serving temperature -14°C to -10°C: Goff & Hartel serve sorbets at about -10°C, apart from
+///   ice cream (Goff & Hartel, 2025, pp. 432-433)[^20], and Underbelly at -12 to -14°C
+///   (Raphaelson, 2019, July)[^35]. Corvitto balances sorbets for -18°C freezers too (Corvitto,
+///   2005, pp. 196-211)[^3], but sorbet, freezing harder than ice cream, is softened before serving
+///   (Lebovitz, 2018, p. 211)[^160].
 /// - Shared with other styles: [`ICE_STABILIZERS`] and [`LACTOSE`].
 #[doc = include_str!("../../docs/references/index/3.md")]
 #[doc = include_str!("../../docs/references/index/20.md")]
+#[doc = include_str!("../../docs/references/index/35.md")]
 #[doc = include_str!("../../docs/references/index/52.md")]
+#[doc = include_str!("../../docs/references/index/160.md")]
 pub const STYLE_SORBET: &[RangeRule] = &[
     set(Comp(MilkFat), acceptable(0.0..=0.5)),
     set(Comp(MSNF), acceptable(0.0..=0.5)),
@@ -254,7 +279,7 @@ pub const STYLE_SORBET: &[RangeRule] = &[
     set(Comp(POD), acceptable(20.0..=28.0)),
     ICE_STABILIZERS,
     LACTOSE,
-    SERVING_TEMP,
+    set(Fpd(ServingTemp), acceptable(-14.0..=-10.0)),
 ];
 
 // -------------------------------------------------------------------------------------------------
@@ -973,7 +998,9 @@ mod tests {
         insta::assert_snapshot!(report.join("\n"));
     }
 
-    const PROVISIONAL_SERVING: &str = "The provisional serving range, one for every style and flavor";
+    const CORVITTO_COLD: &str = "Corvitto's -18°C, about -20°C by the Goff & Hartel method";
+    const PAST_THE_FLOOR: &str = "Under half a degree colder than the floor, -18°C";
+    const COCOA_HARD: &str = "Hardened by its cocoa butter, or its hardness factor overstates it";
     const RICH: &str = "Ice Cream Science writes rich, past the other sources and commercial tables";
 
     /// A recipe's keys outside its profile's ranges, each with its reason
@@ -984,8 +1011,8 @@ mod tests {
     /// Each is a finding, not a bound to loosen: a new miss fails until it's understood and listed,
     /// and a listed one fails once it no longer misses.
     const KNOWN_MISSES: &[(&str, &str, Misses)] = &[
-        ("Corvitto", "White Cream, -18°C", &[(Fpd(ServingTemp), PROVISIONAL_SERVING)]),
-        ("Corvitto", "Egg Yolk Cream, -18°C", &[(Fpd(ServingTemp), PROVISIONAL_SERVING)]),
+        ("Corvitto", "White Cream, -18°C", &[(Fpd(ServingTemp), CORVITTO_COLD)]),
+        ("Corvitto", "Egg Yolk Cream, -18°C", &[(Fpd(ServingTemp), CORVITTO_COLD)]),
         (
             "Ice Cream Science",
             "Chocolate Ice Cream",
@@ -1014,7 +1041,7 @@ mod tests {
             &[
                 (Comp(MilkFat), RICH),
                 (Comp(TotalSolids), RICH),
-                (Fpd(ServingTemp), PROVISIONAL_SERVING),
+                (Fpd(ServingTemp), PAST_THE_FLOOR),
             ],
         ),
         ("Ice Cream Science", "Vanilla Bean Gelato", &[(Comp(MSNF), RICH), (Comp(TotalSolids), RICH)]),
@@ -1024,9 +1051,9 @@ mod tests {
             "Ninja Creami NC301 Easy No-Cook Tres Leches (UK)",
             &[(Comp(TotalSolids), RICH)],
         ),
-        ("Underbelly", "\"Double Origin\" Chocolate Ice Cream", &[(Fpd(ServingTemp), PROVISIONAL_SERVING)]),
-        ("Underbelly", "Single Origin Cocoa Ice Cream", &[(Fpd(ServingTemp), PROVISIONAL_SERVING)]),
-        ("Underbelly", "Bourbon Smash Ice Cream", &[(Fpd(ServingTemp), PROVISIONAL_SERVING)]),
+        ("Underbelly", "\"Double Origin\" Chocolate Ice Cream", &[(Fpd(ServingTemp), COCOA_HARD)]),
+        ("Underbelly", "Single Origin Cocoa Ice Cream", &[(Fpd(ServingTemp), COCOA_HARD)]),
+        ("Underbelly", "Bourbon Smash Ice Cream", &[(Fpd(ServingTemp), PAST_THE_FLOOR)]),
     ];
 
     #[test]

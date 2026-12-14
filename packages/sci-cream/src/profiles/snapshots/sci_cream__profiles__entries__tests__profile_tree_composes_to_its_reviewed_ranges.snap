@@ -1299,7 +1299,7 @@ Key                             Acceptable       Ideal            Facets
   POD                               20 - 28                       Sorbet
   StabilizersPerWater                0 - 0.8       0.55 - 0.78    Sorbet
   Lactose                            0 - 8.72         0 - 6       Sorbet
-  ServingTemp                      -18 - -10                      Sorbet
+  ServingTemp                      -14 - -10                      Sorbet
   == Sorbet, Chocolate
     TotalSolids                     31 - 41                       Sorbet, Chocolate
     POD                             21 - 35                       Sorbet, Chocolate

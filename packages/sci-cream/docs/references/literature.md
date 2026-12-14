@@ -321,3 +321,5 @@
 [^159]: Rorer, S. T. (1913). [_Ice Creams, Water Ices, Frozen Puddings Together with Refreshments for All Social Affairs_](https://www.gutenberg.org/ebooks/8501). Arnold and Company.
 
 [^160]: Lebovitz, D. (2018). _The Perfect Scoop_ (Rev. ed.). Ten Speed Press.
+
+[^161]: Reid, W. H. E., & Arbuckle, W. S. (1938, January). [_The Effect of Serving Temperature Upon Consumer Acceptance of Ice Creams and Sherbets_](https://mospace.umsystem.edu/xmlui/handle/10355/53079) (Research Bulletin 272). University of Missouri Agricultural Experiment Station.
