@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797288785862,
+  "lastUpdate": 1797288791011,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -907482,6 +907482,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a1ecc8b241db03eff408e3c42c7d625989b890c6"
         },
         "date": 1797286845426,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "969b0844e1ff73dd881b37ae153121718a7db4e9",
+          "message": "Load recipes with one button per slot\n\nLoadAction was a slot dropdown beside a Load button, with the chosen\nslot remembered in storage. It is now an ActionGroup with one button\nper slot, \"Load into ● Recipe ○ A ◌ B\", that loads straight into that\nslot, so nothing is remembered any more and its storage keys go.\n\nActionGroup gains a raised surface for trays that sit on the page\nbackground, as on the recipe page, the share page and the search\npanel; the sunken tray stays the default for panels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:11:20-05:00",
+          "tree_id": "0cc6246abf123808fd5b08cc60f147386356f215",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/969b0844e1ff73dd881b37ae153121718a7db4e9"
+        },
+        "date": 1797288789782,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
