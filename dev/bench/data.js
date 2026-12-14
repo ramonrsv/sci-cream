@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797274352112,
+  "lastUpdate": 1797274453908,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -886238,6 +886238,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.76,
             "range": "0.70",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd887e4f23554fdd5dead4a04d0c6c6638a30db8",
+          "message": "Rearrange the default layouts for the Overview\n\nThe redesigned Overview panel moves up beside the recipe editor in\nevery default layout, where it sat last, below every other panel. The\nrest are rearranged around it at each breakpoint.\n\nThe ?grid-debug overlay's copied layout lines gain the four-space\nindent makeDefaultLayouts declares them with, so they paste in place.\n\nThe panel keys are unchanged, so the stored layouts' fingerprint is\ntoo: saved layouts keep their arrangement; only those without one, or\nreset, take the new defaults.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T13:31:38-05:00",
+          "tree_id": "0072ad3ee01a26c3c3a0661480ac4ce9fdf24da2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd887e4f23554fdd5dead4a04d0c6c6638a30db8"
+        },
+        "date": 1797274321377,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.6,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.01,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18,
+            "range": "0.55",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 195.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 195.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.94,
+            "range": "3.58",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.03,
+            "range": "0.38",
             "unit": "ms"
           }
         ]
