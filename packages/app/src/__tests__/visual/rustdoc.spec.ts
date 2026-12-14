@@ -35,7 +35,7 @@ async function goToDocs(page: Page, url: string) {
 
 /** Shoot the viewport, the crate's version masked, as it changes with every release. */
 async function shoot(page: Page, name: string) {
-  await expect(page).toHaveScreenshot(name, { mask: [docs(page).locator(".version")] });
+  await expect.soft(page).toHaveScreenshot(name, { mask: [docs(page).locator(".version")] });
 }
 
 test.describe("Visual Regression: API docs", () => {

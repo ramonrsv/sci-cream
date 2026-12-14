@@ -21,23 +21,23 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await goToIngredientsPage(page);
 
     await expect(page.locator(".search-empty")).toBeVisible();
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-empty.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-empty.png");
   });
 
   test("ingredient selected", async ({ page }) => {
     await goToIngredientsPage(page);
     await selectIngredientByName(page, "Sucrose");
 
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-selected.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-selected.png");
 
     await expect(page.locator(".search-list-item-active")).toBeVisible();
-    await expect(page.locator(".search-list-item-active")).toHaveScreenshot(
-      "ingredient-search-active-list-item.png",
-    );
+    await expect
+      .soft(page.locator(".search-list-item-active"))
+      .toHaveScreenshot("ingredient-search-active-list-item.png");
   });
 
   test("ingredient selected - detail panel with JSON spec and composition", async ({ page }) => {
@@ -82,7 +82,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     );
 
     // Just the equation's item, so edits elsewhere in the notes leave the snapshot alone
-    await expect(equation).toHaveScreenshot("ingredient-search-notes-code-group.png");
+    await expect.soft(equation).toHaveScreenshot("ingredient-search-notes-code-group.png");
   });
 
   test("alias selected - 'Alias' badge in detail header", async ({ page }) => {
@@ -97,7 +97,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     // The literal "alias for X" prose was removed in favour of the badge
     await expect(detailPanel.getByText(/alias for/i)).toHaveCount(0);
 
-    await expect(detailPanel).toHaveScreenshot("ingredient-search-detail-panel-alias.png");
+    await expect.soft(detailPanel).toHaveScreenshot("ingredient-search-detail-panel-alias.png");
   });
 
   test("saved selected - shows 'saved' source badge", async ({ page }) => {
@@ -110,7 +110,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     const detailPanel = page.locator(".search-detail-panel");
     await expect(detailPanel.getByText("saved")).toBeVisible();
 
-    await expect(detailPanel).toHaveScreenshot("ingredient-search-detail-panel-saved.png");
+    await expect.soft(detailPanel).toHaveScreenshot("ingredient-search-detail-panel-saved.png");
   });
 
   test("search query - filtered list", async ({ page }) => {
@@ -119,9 +119,9 @@ test.describe("Visual Regression: Ingredient Search", () => {
 
     await page.locator('input[type="search"]').fill("Sucrose");
 
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-query-some-results.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-query-some-results.png");
   });
 
   test("search query - no results", async ({ page }) => {
@@ -130,9 +130,9 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await page.locator('input[type="search"]').fill("zzz-no-match");
 
     await expect(page.getByText("No ingredients found.")).toBeVisible();
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-query-no-results.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-query-no-results.png");
   });
 
   test("source filter - built-in only (user logged in)", async ({ page }) => {
@@ -141,9 +141,9 @@ test.describe("Visual Regression: Ingredient Search", () => {
 
     await page.getByRole("button", { name: "Built-in" }).click();
 
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-source-builtin.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-source-builtin.png");
   });
 
   test("source filter - saved only (user logged in)", async ({ page }) => {
@@ -154,9 +154,9 @@ test.describe("Visual Regression: Ingredient Search", () => {
     // TEST_USER_B is seeded with the user-defined Fructose spec
     await expect(page.getByText("Fructose (User-Defined)")).toBeVisible();
 
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-source-saved.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-source-saved.png");
   });
 
   test("source filter - saved only (empty, user not logged in)", async ({ page }) => {
@@ -165,8 +165,8 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await page.getByRole("button", { name: "Saved" }).click();
 
     await expect(page.getByText("No ingredients found.")).toBeVisible();
-    await expect(page.locator("#ingredient-search")).toHaveScreenshot(
-      "ingredient-search-source-saved-empty.png",
-    );
+    await expect
+      .soft(page.locator("#ingredient-search"))
+      .toHaveScreenshot("ingredient-search-source-saved-empty.png");
   });
 });

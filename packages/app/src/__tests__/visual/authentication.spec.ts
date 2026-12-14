@@ -19,7 +19,7 @@ test.describe("Visual Regression: Authentication Pages", () => {
     const signin = page.locator("#signin");
     await expect(signin).toBeVisible();
 
-    await expect(signin).toHaveScreenshot("signin.png");
+    await expect.soft(signin).toHaveScreenshot("signin.png");
   });
 
   test("signup page", async ({ page }) => {
@@ -28,7 +28,7 @@ test.describe("Visual Regression: Authentication Pages", () => {
     const signup = page.locator("#signup");
     await expect(signup).toBeVisible();
 
-    await expect(signup).toHaveScreenshot("signup.png");
+    await expect.soft(signup).toHaveScreenshot("signup.png");
   });
 
   test("credentials signin error", async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe("Visual Regression: Authentication Pages", () => {
     await passwordInput.fill("invalidpassword");
     await submitButton.click();
 
-    await expect(signin).toHaveScreenshot("signin-credentials-error.png");
+    await expect.soft(signin).toHaveScreenshot("signin-credentials-error.png");
   });
 
   test("signup error, password mismatch", async ({ page }) => {
@@ -75,7 +75,7 @@ test.describe("Visual Regression: Authentication Pages", () => {
     await confirmPasswordInput.fill("mismatchedpassword");
     await submitButton.click();
 
-    await expect(signup).toHaveScreenshot("signup-error-password-mismatch.png");
+    await expect.soft(signup).toHaveScreenshot("signup-error-password-mismatch.png");
   });
 
   test("signup error, existing email", async ({ page }) => {
@@ -96,6 +96,6 @@ test.describe("Visual Regression: Authentication Pages", () => {
     await confirmPasswordInput.fill("password123");
     await submitButton.click();
 
-    await expect(signup).toHaveScreenshot("signup-error-existing-email.png");
+    await expect.soft(signup).toHaveScreenshot("signup-error-existing-email.png");
   });
 });

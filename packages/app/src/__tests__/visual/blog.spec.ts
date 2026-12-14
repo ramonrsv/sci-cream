@@ -14,7 +14,7 @@ test.describe("Visual Regression: Blog Posts", () => {
   test("blog post", async ({ page }) => {
     await goToPageAndWaitFor(page, "/blog/2026-04-27-welcome");
     await waitForCommentThread(page);
-    await expect(page).toHaveScreenshot("blog-post.png");
+    await expect.soft(page).toHaveScreenshot("blog-post.png");
   });
 
   test.describe("mobile", () => {
@@ -25,7 +25,7 @@ test.describe("Visual Regression: Blog Posts", () => {
 
       await goToPageAndWaitFor(page, "/blog/2026-04-27-welcome");
       await waitForCommentThread(page);
-      await expect(page).toHaveScreenshot("blog-post-mobile.png");
+      await expect.soft(page).toHaveScreenshot("blog-post-mobile.png");
     });
   });
 
@@ -37,9 +37,11 @@ test.describe("Visual Regression: Blog Posts", () => {
       await waitForCommentThread(page);
 
       const thread = page.locator(".comments");
-      await expect(thread).toHaveScreenshot(`blog-comments${dark ? "-dark" : ""}.png`, {
-        mask: commentMetaMask(page),
-      });
+      await expect
+        .soft(thread)
+        .toHaveScreenshot(`blog-comments${dark ? "-dark" : ""}.png`, {
+          mask: commentMetaMask(page),
+        });
     });
   }
 });

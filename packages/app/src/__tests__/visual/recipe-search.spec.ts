@@ -22,19 +22,21 @@ test.describe("Visual Regression: Recipe Search", () => {
     await goToRecipesPage(page);
 
     await expect(page.locator(".search-empty")).toBeVisible();
-    await expect(page.locator("#recipe-search")).toHaveScreenshot("recipe-search-empty.png");
+    await expect.soft(page.locator("#recipe-search")).toHaveScreenshot("recipe-search-empty.png");
   });
 
   test("recipe selected", async ({ page }) => {
     await goToRecipesPage(page);
     await selectRecipeByName(page, "Standard Base");
 
-    await expect(page.locator("#recipe-search")).toHaveScreenshot("recipe-search-selected.png");
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-selected.png");
 
     await expect(page.locator(".search-list-item-active")).toBeVisible();
-    await expect(page.locator(".search-list-item-active")).toHaveScreenshot(
-      "recipe-search-active-list-item.png",
-    );
+    await expect
+      .soft(page.locator(".search-list-item-active"))
+      .toHaveScreenshot("recipe-search-active-list-item.png");
   });
 
   test("recipe selected - detail panel with table and mix properties", async ({ page }) => {
@@ -58,9 +60,9 @@ test.describe("Visual Regression: Recipe Search", () => {
 
     await page.locator('input[type="search"]').fill("Standard Base");
 
-    await expect(page.locator("#recipe-search")).toHaveScreenshot(
-      "recipe-search-query-some-results.png",
-    );
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-query-some-results.png");
   });
 
   test("search query - no results", async ({ page }) => {
@@ -69,9 +71,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await page.locator('input[type="search"]').fill("zzz-no-match");
 
     await expect(page.getByText("No recipes found.")).toBeVisible();
-    await expect(page.locator("#recipe-search")).toHaveScreenshot(
-      "recipe-search-query-no-results.png",
-    );
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-query-no-results.png");
   });
 
   test("source filter - built-in only (user logged in)", async ({ page }) => {
@@ -80,9 +82,9 @@ test.describe("Visual Regression: Recipe Search", () => {
 
     await page.getByRole("button", { name: "Built-in" }).click();
 
-    await expect(page.locator("#recipe-search")).toHaveScreenshot(
-      "recipe-search-source-builtin.png",
-    );
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-source-builtin.png");
   });
 
   test("source filter - saved only (user logged in)", async ({ page }) => {
@@ -90,7 +92,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await goToRecipesPage(page);
 
     await page.getByRole("button", { name: "Saved" }).click();
-    await expect(page.locator("#recipe-search")).toHaveScreenshot("recipe-search-source-saved.png");
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-source-saved.png");
   });
 
   test("source filter - saved only (empty, user not logged in)", async ({ page }) => {
@@ -99,9 +103,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await page.getByRole("button", { name: "Saved" }).click();
 
     await expect(page.getByText("No recipes found.")).toBeVisible();
-    await expect(page.locator("#recipe-search")).toHaveScreenshot(
-      "recipe-search-source-saved-empty.png",
-    );
+    await expect
+      .soft(page.locator("#recipe-search"))
+      .toHaveScreenshot("recipe-search-source-saved-empty.png");
   });
 
   test("saved recipe with invalid ingredient - cell highlighted red", async ({ page }) => {
@@ -110,9 +114,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await selectRecipeByName(page, "Recipe with Invalid Ingredients");
 
     await expect(page.locator(".search-detail-panel")).toBeVisible();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-invalid-ingredient.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-invalid-ingredient.png");
   });
 
   test("built-in recipe with evaporation - table shows post-evaporation yield", async ({
@@ -128,9 +132,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     );
 
     await expect(page.locator(".search-detail-panel")).toBeVisible();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-evaporation-yield.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-evaporation-yield.png");
   });
 
   test("built-in recipe's long file intro, opened - arrow turns, page doesn't scroll", async ({
@@ -156,7 +160,7 @@ test.describe("Visual Regression: Recipe Search", () => {
     await page.addStyleTag({
       content: ".search-detail-panel details .prose > :not(:first-child) { display: none; }",
     });
-    await expect(intro).toHaveScreenshot("recipe-search-file-intro-open.png");
+    await expect.soft(intro).toHaveScreenshot("recipe-search-file-intro-open.png");
   });
 
   test("saved recipe with long ingredient name - table truncates, layout intact", async ({
@@ -167,9 +171,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await selectRecipeByName(page, "Recipe with Long Ingredient Name");
 
     await expect(page.locator(".search-detail-panel")).toBeVisible();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-long-ingredient-name.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-long-ingredient-name.png");
   });
 
   test("saved recipe - editable comments pre-filled from seed", async ({ page }) => {
@@ -186,9 +190,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(page.getByRole("button", { name: "Save comments" })).toBeAttached();
 
     await comments.scrollIntoViewIfNeeded();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-saved-comments-prefilled.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-saved-comments-prefilled.png");
   });
 
   test("saved recipe - editable comments empty (placeholder visible)", async ({ page }) => {
@@ -203,9 +207,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(page.getByRole("button", { name: "Save comments" })).toBeAttached();
 
     await comments.scrollIntoViewIfNeeded();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-saved-comments-empty.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-saved-comments-empty.png");
   });
 
   test("saved recipe - typed comments shown in the editor (dirty state)", async ({ page }) => {
@@ -219,9 +223,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(comments).toHaveText("Try with 70% cocoa.");
 
     await comments.scrollIntoViewIfNeeded();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-saved-comments-edited.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-saved-comments-edited.png");
   });
 
   test("saved recipe with excess evaporation - readout flagged, panel intact", async ({ page }) => {
@@ -236,9 +240,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(readout).toHaveClass(/outline-red-400/);
 
     await expect(page.locator(".search-detail-panel")).toBeVisible();
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-excess-evaporation.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-excess-evaporation.png");
   });
 
   test("saved recipe with multiple versions - version selector in toolbar band", async ({
@@ -253,9 +257,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     const versionSelect = page.getByLabel("Recipe version");
     await expect(versionSelect).toBeVisible();
 
-    await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
-      "recipe-search-multiple-versions.png",
-    );
+    await expect
+      .soft(page.locator(".search-detail-panel"))
+      .toHaveScreenshot("recipe-search-multiple-versions.png");
   });
 
   test("saved recipe - version details popup pre-filled from the selected version", async ({
@@ -273,6 +277,6 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(popup.getByLabel("Version label")).toHaveValue("sweeter tweak");
     await expect(popup.getByRole("button", { name: "Save details" })).toBeVisible();
 
-    await expect(popup).toHaveScreenshot("recipe-search-version-details-popup.png");
+    await expect.soft(popup).toHaveScreenshot("recipe-search-version-details-popup.png");
   });
 });

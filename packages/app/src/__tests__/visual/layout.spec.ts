@@ -58,7 +58,7 @@ async function takeViewportAndFullContentScreenshots(
 
   // Unconditional: it resolves to nothing without a thread, and covers any page that grows one.
   const mask = [...commentMetaMask(page), ...(extraMask?.(page) ?? [])];
-  await expect(page).toHaveScreenshot(`${screenshot}.png`, { mask });
+  await expect.soft(page).toHaveScreenshot(`${screenshot}.png`, { mask });
 
   // Skip the all-content snapshot if the scroll container has no overflow — e.g. layouts that
   // fix the page to the viewport and rely on internal scrollers (`EntitySearch` at `md+`). The
@@ -73,7 +73,7 @@ async function takeViewportAndFullContentScreenshots(
     await setViewportHeightForAllAppContentScreenshot(page);
     await waitForLayoutStability();
 
-    await expect(page).toHaveScreenshot(`${screenshot}-all-content.png`, { mask });
+    await expect.soft(page).toHaveScreenshot(`${screenshot}-all-content.png`, { mask });
   }
 }
 

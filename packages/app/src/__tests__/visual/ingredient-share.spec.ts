@@ -15,9 +15,9 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
 
     // The link carries the origin, which varies by run; mask it so the snapshot pins the dialog's
     // chrome and layout rather than its URL.
-    await expect(dialog).toHaveScreenshot("ingredient-share-dialog.png", {
-      mask: [page.getByTestId("share-link")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("ingredient-share-dialog.png", { mask: [page.getByTestId("share-link")] });
   });
 });
 
@@ -27,9 +27,9 @@ test.describe("Visual Regression: Ingredient Share Viewer", () => {
     await expect(page.getByTestId("panel-title")).toHaveText("Composition");
 
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("ingredient-share-viewer")).toHaveScreenshot(
-      "ingredient-page.png",
-    );
+    await expect
+      .soft(page.getByTestId("ingredient-share-viewer"))
+      .toHaveScreenshot("ingredient-page.png");
   });
 
   for (const dark of [false, true]) {
@@ -40,12 +40,14 @@ test.describe("Visual Regression: Ingredient Share Viewer", () => {
       await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
 
       const header = page.getByTestId("panel-header");
-      await expect(header).toHaveScreenshot(`ingredient-page-composition-header${theme}.png`);
+      await expect.soft(header).toHaveScreenshot(`ingredient-page-composition-header${theme}.png`);
 
       await header.getByTestId("panel-settings-button").click();
       const settings = page.getByTestId("panel-settings-panel");
       await expect(settings).toBeVisible();
-      await expect(settings).toHaveScreenshot(`ingredient-page-composition-settings${theme}.png`);
+      await expect
+        .soft(settings)
+        .toHaveScreenshot(`ingredient-page-composition-settings${theme}.png`);
     });
   }
 });

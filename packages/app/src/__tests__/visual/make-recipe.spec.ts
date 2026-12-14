@@ -217,13 +217,13 @@ async function shootPage(page: Page, name: string) {
   // Park the cursor off the checklist, or it hover-tints whichever cell sits beneath it.
   await parkCursor(page);
   await setViewportHeightForAllAppContentScreenshot(page);
-  await expect(page.getByTestId("make-recipe-view")).toHaveScreenshot(name);
+  await expect.soft(page.getByTestId("make-recipe-view")).toHaveScreenshot(name);
 }
 
 /** Screenshot just the batch editor (the detail panel), as it sits in a real viewport. */
 async function shootEditor(page: Page, name: string) {
   await parkCursor(page);
-  await expect(page.getByTestId("batch-editor")).toHaveScreenshot(name);
+  await expect.soft(page.getByTestId("batch-editor")).toHaveScreenshot(name);
 }
 
 /** Width the checklist scrolls over. `scrollWidth` floors at `clientWidth`, so a fit reads 0. */
@@ -268,7 +268,7 @@ async function shootScrolledToLastColumn(page: Page, name: string) {
     el.scrollTo({ left: el.scrollWidth, behavior: "instant" as ScrollBehavior });
   });
   await parkCursor(page);
-  await expect(scroller).toHaveScreenshot(name);
+  await expect.soft(scroller).toHaveScreenshot(name);
 }
 
 test.describe("Visual Regression: Make Recipe", () => {
@@ -532,7 +532,9 @@ test.describe("Visual Regression: Make Recipe", () => {
   test("make recipe - invalid link error", async ({ page }) => {
     await goToPageAndWaitFor(page, "/make-recipe#not-a-real-payload");
     await expect(page.getByTestId("make-recipe-error")).toBeVisible();
-    await expect(page.getByTestId("make-recipe-error")).toHaveScreenshot("make-recipe-error.png");
+    await expect
+      .soft(page.getByTestId("make-recipe-error"))
+      .toHaveScreenshot("make-recipe-error.png");
   });
 });
 
@@ -605,9 +607,9 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
     await expect(page.getByTestId("batch-share-link")).toHaveValue(/\/make-recipe#.+/);
 
     // Mask the link: its origin and payload vary by run.
-    await expect(dialog).toHaveScreenshot("batch-share-dialog.png", {
-      mask: [page.getByTestId("batch-share-link")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("batch-share-dialog.png", { mask: [page.getByTestId("batch-share-link")] });
   });
 
   test("batch share dialog - dark", async ({ page }) => {
@@ -619,9 +621,11 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
     await expect(dialog).toBeVisible();
     await expect(page.getByTestId("batch-share-link")).toHaveValue(/\/make-recipe#.+/);
 
-    await expect(dialog).toHaveScreenshot("batch-share-dialog-dark.png", {
-      mask: [page.getByTestId("batch-share-link")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("batch-share-dialog-dark.png", {
+        mask: [page.getByTestId("batch-share-link")],
+      });
   });
 
   test("batch share dialog - a link long enough to warn", async ({ page }) => {
@@ -638,8 +642,10 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
 
     // The warning prints the link's own length, so these pixels depend on the port's digit count —
     // four for both 3000 (the local default) and 3002 (CI).
-    await expect(dialog).toHaveScreenshot("batch-share-dialog-long-link.png", {
-      mask: [page.getByTestId("batch-share-link")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("batch-share-dialog-long-link.png", {
+        mask: [page.getByTestId("batch-share-link")],
+      });
   });
 });

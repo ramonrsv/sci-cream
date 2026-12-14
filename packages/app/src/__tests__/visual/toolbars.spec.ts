@@ -35,9 +35,9 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         await goToPageAndWaitFor(page, "/calculator");
 
         const toolbar = page.locator("#recipe-editor-panel .toolbar");
-        await expect(toolbar).toHaveScreenshot(
-          `toolbar-calculator-recipe-editor-${screenshot}.png`,
-        );
+        await expect
+          .soft(toolbar)
+          .toHaveScreenshot(`toolbar-calculator-recipe-editor-${screenshot}.png`);
       });
 
       test("toolbar overflow - calculator - properties view", async ({ page, browserName }) => {
@@ -50,9 +50,9 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Absolute]);
 
         const toolbar = page.locator("#properties-panel .toolbar");
-        await expect(toolbar).toHaveScreenshot(
-          `toolbar-calculator-properties-view-${screenshot}.png`,
-        );
+        await expect
+          .soft(toolbar)
+          .toHaveScreenshot(`toolbar-calculator-properties-view-${screenshot}.png`);
       });
 
       test("toolbar overflow - recipes - properties view", async ({ page }) => {
@@ -65,7 +65,9 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         await setPropertiesPanelQtyToggle(page, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);
 
         const toolbar = page.locator("#properties-view .toolbar");
-        await expect(toolbar).toHaveScreenshot(`toolbar-recipes-properties-view-${screenshot}.png`);
+        await expect
+          .soft(toolbar)
+          .toHaveScreenshot(`toolbar-recipes-properties-view-${screenshot}.png`);
       });
 
       test("toolbar overflow - calculator - composition breakdown view", async ({
@@ -83,9 +85,9 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         );
 
         const toolbar = page.locator("#composition-breakdown-panel .toolbar");
-        await expect(toolbar).toHaveScreenshot(
-          `toolbar-calculator-composition-breakdown-view-${screenshot}.png`,
-        );
+        await expect
+          .soft(toolbar)
+          .toHaveScreenshot(`toolbar-calculator-composition-breakdown-view-${screenshot}.png`);
       });
 
       test("toolbar overflow - calculator - balancing view", async ({ page, browserName }) => {
@@ -115,9 +117,9 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         await input.fill("2");
 
         const toolbar = page.locator("#balancing-panel .toolbar");
-        await expect(toolbar).toHaveScreenshot(
-          `toolbar-calculator-balancing-view-${screenshot}.png`,
-        );
+        await expect
+          .soft(toolbar)
+          .toHaveScreenshot(`toolbar-calculator-balancing-view-${screenshot}.png`);
       });
     });
   }

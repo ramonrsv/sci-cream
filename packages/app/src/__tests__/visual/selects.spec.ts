@@ -41,13 +41,13 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
     await expect(selector).toBeVisible();
 
     await selectOption(page, selector, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Composition]);
-    await expect(box).toHaveScreenshot("qty-toggle-select-comp.png");
+    await expect.soft(box).toHaveScreenshot("qty-toggle-select-comp.png");
 
     await selectOption(page, selector, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);
-    await expect(box).toHaveScreenshot("qty-toggle-select-qty.png");
+    await expect.soft(box).toHaveScreenshot("qty-toggle-select-qty.png");
 
     await selectOption(page, selector, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Percentage]);
-    await expect(box).toHaveScreenshot("qty-toggle-select-percentage.png");
+    await expect.soft(box).toHaveScreenshot("qty-toggle-select-percentage.png");
   });
 
   test("Clicked, hovered", async ({ page }) => {
@@ -59,12 +59,12 @@ test.describe("Visual Regression: QtyToggleSelect", () => {
     await expect(selector).toBeVisible();
 
     await selector.click();
-    await expect(box).toHaveScreenshot("qty-toggle-select-clicked.png");
+    await expect.soft(box).toHaveScreenshot("qty-toggle-select-clicked.png");
 
     // Blur, not Escape: the select sits in the panel's settings, which Escape would close too
     await selector.blur();
     await selector.hover();
-    await expect(box).toHaveScreenshot("qty-toggle-select-hovered.png");
+    await expect.soft(box).toHaveScreenshot("qty-toggle-select-hovered.png");
   });
 });
 
@@ -83,7 +83,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await expect(selector).toBeVisible();
 
     await selectOption(page, selector, KeyFilter.Auto);
-    await expect(box).toHaveScreenshot("key-filter-select-auto.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-auto.png");
   });
 
   test("Select Active, All, Custom", async ({ page }) => {
@@ -95,13 +95,13 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await expect(selector).toBeVisible();
 
     await selectOption(page, selector, KeyFilter.Active);
-    await expect(box).toHaveScreenshot("key-filter-select-active.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-active.png");
 
     await selectOption(page, selector, KeyFilter.All);
-    await expect(box).toHaveScreenshot("key-filter-select-all.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-all.png");
 
     await selectOption(page, selector, KeyFilter.Custom);
-    await expect(box).toHaveScreenshot("key-filter-select-custom.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-custom.png");
   });
 
   test("Clicked, hovered", async ({ page }) => {
@@ -113,12 +113,12 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await expect(selector).toBeVisible();
 
     await selector.click();
-    await expect(box).toHaveScreenshot("key-filter-select-clicked.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-clicked.png");
 
     // Blur, not Escape: the select sits in the panel's settings, which Escape would close too
     await selector.blur();
     await selector.hover();
-    await expect(box).toHaveScreenshot("key-filter-select-hovered.png");
+    await expect.soft(box).toHaveScreenshot("key-filter-select-hovered.png");
   });
 
   test("Custom popup open", async ({ page }) => {
@@ -132,11 +132,11 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await page.locator('[data-testid="panel-settings-panel"] #customize-keys-button').click();
     const popup = getKeyFilterCustomPopup(page);
     await expect(popup).toBeVisible();
-    await expect(popup).toHaveScreenshot("key-filter-select-custom-popup.png");
+    await expect.soft(popup).toHaveScreenshot("key-filter-select-custom-popup.png");
 
     await popup.evaluate((el) => (el.scrollTop = el.scrollHeight / 2));
     await page.waitForTimeout(200);
-    await expect(popup).toHaveScreenshot("key-filter-select-custom-popup-scrolled.png");
+    await expect.soft(popup).toHaveScreenshot("key-filter-select-custom-popup-scrolled.png");
   });
 
   test("Custom popup full content", async ({ page }) => {
@@ -152,7 +152,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     await expect(popup).toBeVisible();
 
     await expandToFullHeight(page, popup);
-    await expect(popup).toHaveScreenshot("key-filter-select-custom-popup-full.png");
+    await expect.soft(popup).toHaveScreenshot("key-filter-select-custom-popup-full.png");
   });
 
   test("Custom popup grouped by hierarchy", async ({ page }) => {
@@ -180,7 +180,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
       await expect(popup).toBeVisible();
 
       await expandToFullHeight(page, popup);
-      await expect(popup).toHaveScreenshot(`key-filter-select-custom-popup-${suffix}.png`);
+      await expect.soft(popup).toHaveScreenshot(`key-filter-select-custom-popup-${suffix}.png`);
 
       // Close before switching modes so the next iteration re-opens the popup fresh.
       await page.keyboard.press("Escape");
@@ -201,13 +201,13 @@ test.describe("Visual Regression: GroupBySelect", () => {
     await expect(selector).toBeVisible();
 
     await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.Ungrouped]);
-    await expect(selector).toHaveScreenshot("group-by-select-ungrouped.png");
+    await expect.soft(selector).toHaveScreenshot("group-by-select-ungrouped.png");
 
     await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.GroupedOnce]);
-    await expect(selector).toHaveScreenshot("group-by-select-grouped-once.png");
+    await expect.soft(selector).toHaveScreenshot("group-by-select-grouped-once.png");
 
     await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.GroupedRepeat]);
-    await expect(selector).toHaveScreenshot("group-by-select-grouped-repeat.png");
+    await expect.soft(selector).toHaveScreenshot("group-by-select-grouped-repeat.png");
   });
 
   test("Popup open", async ({ page }) => {
@@ -219,7 +219,7 @@ test.describe("Visual Regression: GroupBySelect", () => {
 
     const menu = getOpenSelectMenu(page);
     await expect(menu).toBeVisible();
-    await expect(menu).toHaveScreenshot("group-by-select-popup.png");
+    await expect.soft(menu).toHaveScreenshot("group-by-select-popup.png");
   });
 
   test("Clicked, hovered", async ({ page }) => {
@@ -230,11 +230,11 @@ test.describe("Visual Regression: GroupBySelect", () => {
     await expect(selector).toBeVisible();
 
     await selector.click();
-    await expect(selector).toHaveScreenshot("group-by-select-clicked.png");
+    await expect.soft(selector).toHaveScreenshot("group-by-select-clicked.png");
 
     await page.keyboard.press("Escape");
     await selector.hover();
-    await expect(selector).toHaveScreenshot("group-by-select-hovered.png");
+    await expect.soft(selector).toHaveScreenshot("group-by-select-hovered.png");
   });
 });
 
@@ -251,15 +251,15 @@ test.describe("Visual Regression: RecipeSlotToggle", () => {
 
     await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.Main));
     await clearFocusAndHover(page);
-    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-main.png");
+    await expect.soft(toggle).toHaveScreenshot("recipe-slot-toggle-main.png");
 
     await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.RefA));
     await clearFocusAndHover(page);
-    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-ref-a.png");
+    await expect.soft(toggle).toHaveScreenshot("recipe-slot-toggle-ref-a.png");
 
     await selectRecipeEditorSlot(page, recipeIdToOption(RecipeID.RefB));
     await clearFocusAndHover(page);
-    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-ref-b.png");
+    await expect.soft(toggle).toHaveScreenshot("recipe-slot-toggle-ref-b.png");
   });
 
   test("Hovered, focused", async ({ page }) => {
@@ -269,12 +269,12 @@ test.describe("Visual Regression: RecipeSlotToggle", () => {
     await expect(toggle).toBeVisible();
 
     await getRecipeEditorSlotButton(page, recipeIdToOption(RecipeID.RefA)).hover();
-    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-hovered.png");
+    await expect.soft(toggle).toHaveScreenshot("recipe-slot-toggle-hovered.png");
 
     // Focus without a click, so the button shows its focus-visible ring
     await parkCursor(page);
     await getRecipeEditorSlotButton(page, recipeIdToOption(RecipeID.Main)).focus();
-    await expect(toggle).toHaveScreenshot("recipe-slot-toggle-focused.png");
+    await expect.soft(toggle).toHaveScreenshot("recipe-slot-toggle-focused.png");
   });
 });
 
@@ -290,13 +290,13 @@ test.describe("Visual Regression: ThemeSelect", () => {
     const selector = getSelectControl(page, "#theme-select");
 
     await selectOption(page, selector, "Light");
-    await expect(selector).toHaveScreenshot("theme-select-light.png");
+    await expect.soft(selector).toHaveScreenshot("theme-select-light.png");
 
     await selectOption(page, selector, "Dark");
-    await expect(selector).toHaveScreenshot("theme-select-dark.png");
+    await expect.soft(selector).toHaveScreenshot("theme-select-dark.png");
 
     await selectOption(page, selector, "System");
-    await expect(selector).toHaveScreenshot("theme-select-system.png");
+    await expect.soft(selector).toHaveScreenshot("theme-select-system.png");
   });
 
   test("Popup open", async ({ page }) => {
@@ -308,7 +308,7 @@ test.describe("Visual Regression: ThemeSelect", () => {
 
     const menu = getOpenSelectMenu(page);
     await expect(menu).toBeVisible();
-    await expect(menu).toHaveScreenshot("theme-select-popup.png");
+    await expect.soft(menu).toHaveScreenshot("theme-select-popup.png");
   });
 
   test("Clicked, hovered", async ({ page }) => {
@@ -318,10 +318,10 @@ test.describe("Visual Regression: ThemeSelect", () => {
     const selector = getSelectControl(page, "#theme-select");
 
     await selector.click();
-    await expect(selector).toHaveScreenshot("theme-select-clicked.png");
+    await expect.soft(selector).toHaveScreenshot("theme-select-clicked.png");
 
     await page.keyboard.press("Escape");
     await selector.hover();
-    await expect(selector).toHaveScreenshot("theme-select-hovered.png");
+    await expect.soft(selector).toHaveScreenshot("theme-select-hovered.png");
   });
 });

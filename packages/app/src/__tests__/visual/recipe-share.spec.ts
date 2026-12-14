@@ -35,7 +35,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     // Fit all content in the viewport: the FPD canvas only rasterizes while on-screen, so an
     // element screenshot of the taller-than-viewport viewer would capture it blank otherwise.
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-light.png");
+    await expect.soft(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-light.png");
   });
 
   test("share viewer - dark", async ({ page }) => {
@@ -44,7 +44,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-dark.png");
+    await expect.soft(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-dark.png");
   });
 
   test("share viewer - with comments", async ({ page }) => {
@@ -55,7 +55,9 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-comments.png");
+    await expect
+      .soft(page.getByTestId("share-viewer"))
+      .toHaveScreenshot("share-viewer-comments.png");
   });
 
   test("share viewer - unresolved ingredient state", async ({ page }) => {
@@ -66,7 +68,9 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await goToShareLink(page, "Partly Unknown", rows);
     await expect(page.getByTestId("share-unresolved-warning")).toBeVisible();
 
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-unresolved.png");
+    await expect
+      .soft(page.getByTestId("share-viewer"))
+      .toHaveScreenshot("share-viewer-unresolved.png");
   });
 
   test("share embed - compact layout", async ({ page }) => {
@@ -75,7 +79,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await goToShareLink(page, "Embedded Main", getLightRecipe(RecipeID.Main), { embed: true });
     await expect(page.getByTestId("overview-rows")).toBeVisible();
 
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed.png");
+    await expect.soft(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed.png");
   });
 
   test("share embed - built-in recipe", async ({ page }) => {
@@ -85,7 +89,9 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect(page.getByTestId("share-viewer")).toBeVisible();
     await expect(page.getByTestId("overview-rows")).toBeVisible();
 
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed-built-in.png");
+    await expect
+      .soft(page.getByTestId("share-viewer"))
+      .toHaveScreenshot("share-embed-built-in.png");
   });
 
   test("built-in recipe page", async ({ page }) => {
@@ -93,7 +99,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("share-viewer")).toHaveScreenshot("recipe-page.png");
+    await expect.soft(page.getByTestId("share-viewer")).toHaveScreenshot("recipe-page.png");
   });
 });
 
@@ -103,7 +109,7 @@ test.describe("Visual Regression: Recipe Author Page", () => {
     await expect(page.getByRole("heading", { name: "Recipes by Underbelly" })).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
-    await expect(page.getByTestId("author-page")).toHaveScreenshot("recipe-author-page.png");
+    await expect.soft(page.getByTestId("author-page")).toHaveScreenshot("recipe-author-page.png");
   });
 });
 
@@ -120,9 +126,11 @@ test.describe("Visual Regression: Share Dialog", () => {
 
     // The link and embed fields carry the origin + payload, which vary by run; mask them so the
     // snapshot pins the dialog's chrome and layout rather than its (dynamic) URL contents.
-    await expect(dialog).toHaveScreenshot("share-dialog.png", {
-      mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("share-dialog.png", {
+        mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
+      });
   });
 
   test("share dialog - with custom ingredients", async ({ page }) => {
@@ -138,9 +146,11 @@ test.describe("Visual Regression: Share Dialog", () => {
     await expect(page.getByTestId("share-spec-consent")).toBeVisible();
     await expect(page.getByTestId("share-link")).toHaveValue(/\/share#.+/);
 
-    await expect(dialog).toHaveScreenshot("share-dialog-custom-ingredients.png", {
-      mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("share-dialog-custom-ingredients.png", {
+        mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
+      });
   });
 
   test("share dialog - built-in recipe, by name", async ({ page }) => {
@@ -158,8 +168,10 @@ test.describe("Visual Regression: Share Dialog", () => {
       /\/recipes\/underbelly\/standard-base$/,
     );
 
-    await expect(dialog).toHaveScreenshot("share-dialog-built-in.png", {
-      mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
-    });
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("share-dialog-built-in.png", {
+        mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
+      });
   });
 });

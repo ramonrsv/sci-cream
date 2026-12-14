@@ -25,9 +25,9 @@ test.describe("Visual Regression: Home", () => {
       await goToPageAndWaitFor(page, HOME);
       // The app shell is `h-screen`, so `fullPage` would capture only the first screen
       await setViewportHeightForAllAppContentScreenshot(page);
-      await expect(page).toHaveScreenshot(`home${dark ? "-dark" : ""}.png`, {
-        mask: releaseListMask(page),
-      });
+      await expect
+        .soft(page)
+        .toHaveScreenshot(`home${dark ? "-dark" : ""}.png`, { mask: releaseListMask(page) });
     });
   }
 
@@ -38,7 +38,7 @@ test.describe("Visual Regression: Home", () => {
       await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
       await goToPageAndWaitFor(page, HOME);
       await setViewportHeightForAllAppContentScreenshot(page);
-      await expect(page).toHaveScreenshot("home-mobile.png", { mask: releaseListMask(page) });
+      await expect.soft(page).toHaveScreenshot("home-mobile.png", { mask: releaseListMask(page) });
     });
   });
 });

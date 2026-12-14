@@ -177,12 +177,14 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
   await drawCallouts(page, callouts, scale);
 
   const file = `${shot.name.at(-1)}.${theme}.png`;
-  await expect(page).toHaveScreenshot([...shot.name.slice(0, -1), file], {
-    clip,
-    scale: "device",
-    animations: "disabled",
-    caret: "hide",
-  });
+  await expect
+    .soft(page)
+    .toHaveScreenshot([...shot.name.slice(0, -1), file], {
+      clip,
+      scale: "device",
+      animations: "disabled",
+      caret: "hide",
+    });
 }
 
 /** The box `locator` occupies, which must be rendered and non-empty. */

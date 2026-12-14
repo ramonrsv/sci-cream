@@ -70,9 +70,11 @@ async function shootDocsPage(page: Page, doc: DocsPageCase, dark: boolean) {
   await goToPageAndWaitFor(page, doc.url);
   if (!doc.index) await waitForCommentThread(page);
   await setViewportHeightForAllAppContentScreenshot(page);
-  await expect(page).toHaveScreenshot(`${doc.screenshot}${dark ? "-dark" : ""}.png`, {
-    mask: [page.locator(".badges"), ...commentMetaMask(page)],
-  });
+  await expect
+    .soft(page)
+    .toHaveScreenshot(`${doc.screenshot}${dark ? "-dark" : ""}.png`, {
+      mask: [page.locator(".badges"), ...commentMetaMask(page)],
+    });
 }
 
 test.describe("Visual Regression: Documentation", () => {
@@ -107,7 +109,7 @@ test.describe("Visual Regression: Documentation", () => {
     test("contents collapsed", async ({ page }) => {
       await goToMobileDoc(page, MOBILE_DOC);
 
-      await expect(page).toHaveScreenshot("docs-contents-collapsed-mobile.png");
+      await expect.soft(page).toHaveScreenshot("docs-contents-collapsed-mobile.png");
     });
 
     test("contents expanded", async ({ page }) => {
@@ -115,13 +117,13 @@ test.describe("Visual Regression: Documentation", () => {
       await page.getByRole("button", { name: "Contents" }).click();
       await parkCursor(page);
 
-      await expect(page).toHaveScreenshot("docs-contents-expanded-mobile.png");
+      await expect.soft(page).toHaveScreenshot("docs-contents-expanded-mobile.png");
     });
 
     test("docs index", async ({ page }) => {
       await goToMobileDoc(page, DOCS_INDEX);
 
-      await expect(page).toHaveScreenshot("docs-index-mobile.png");
+      await expect.soft(page).toHaveScreenshot("docs-index-mobile.png");
     });
   });
 });

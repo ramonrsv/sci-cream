@@ -54,43 +54,47 @@ test.describe("Visual Regression: Panels, Empty State", () => {
   test("initial page load - empty recipe panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
-    await expect(panel).toHaveScreenshot("recipe-editor-panel-empty.png");
+    await expect.soft(panel).toHaveScreenshot("recipe-editor-panel-empty.png");
   });
 
   test("empty properties panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
-    await expect(panel).toHaveScreenshot("properties-panel-empty.png");
+    await expect.soft(panel).toHaveScreenshot("properties-panel-empty.png");
   });
 
   test("empty overview panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#properties-overview-panel");
-    await expect(panel).toHaveScreenshot("properties-overview-panel-empty.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-empty.png");
   });
 
   test("empty composition panel", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
-    await expect(panel).toHaveScreenshot("composition-breakdown-panel-empty.png");
+    await expect.soft(panel).toHaveScreenshot("composition-breakdown-panel-empty.png");
   });
 
   test("empty properties chart", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-    await expect(panel).toHaveScreenshot("properties-chart-panel-empty.png", {
-      maxDiffPixels: EMPTY_CHART_MAX_DIFF_PIXELS,
-    });
+    await expect
+      .soft(panel)
+      .toHaveScreenshot("properties-chart-panel-empty.png", {
+        maxDiffPixels: EMPTY_CHART_MAX_DIFF_PIXELS,
+      });
   });
 
   test("empty FPD graph", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
     const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
 
-    await expect(panel).toHaveScreenshot("fpd-graph-panel-empty.png", {
-      maxDiffPixels: EMPTY_CHART_MAX_DIFF_PIXELS,
-    });
+    await expect
+      .soft(panel)
+      .toHaveScreenshot("fpd-graph-panel-empty.png", {
+        maxDiffPixels: EMPTY_CHART_MAX_DIFF_PIXELS,
+      });
   });
 
   test("empty balancing panel", async ({ page }) => {
@@ -98,7 +102,7 @@ test.describe("Visual Regression: Panels, Empty State", () => {
     const panel = await locatePanelAndExpectVisible(page, "#balancing-panel");
 
     await panel.scrollIntoViewIfNeeded();
-    await expect(panel).toHaveScreenshot("balancing-panel-empty.png");
+    await expect.soft(panel).toHaveScreenshot("balancing-panel-empty.png");
   });
 });
 
@@ -108,9 +112,9 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
 
-      await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("recipe-editor-panel", recipeIds),
-      );
+      await expect
+        .soft(panel)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("recipe-editor-panel", recipeIds));
     });
   };
 
@@ -120,9 +124,9 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
       const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
 
       await panel.locator("div").nth(1).scrollIntoViewIfNeeded();
-      await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("properties-panel", recipeIds),
-      );
+      await expect
+        .soft(panel)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("properties-panel", recipeIds));
     });
   };
 
@@ -134,9 +138,11 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
         const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
 
         await panel.locator("div").nth(1).scrollIntoViewIfNeeded();
-        await expect(panel).toHaveScreenshot(
-          makeRecipesScreenshotFilename("composition-breakdown-panel", recipeIds),
-        );
+        await expect
+          .soft(panel)
+          .toHaveScreenshot(
+            makeRecipesScreenshotFilename("composition-breakdown-panel", recipeIds),
+          );
       },
     );
   };
@@ -146,9 +152,9 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-      await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("properties-chart-panel", recipeIds),
-      );
+      await expect
+        .soft(panel)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("properties-chart-panel", recipeIds));
     });
   };
 
@@ -157,9 +163,9 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
 
-      await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("fpd-graph-panel", recipeIds),
-      );
+      await expect
+        .soft(panel)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("fpd-graph-panel", recipeIds));
     });
   };
 
@@ -169,9 +175,9 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
       const panel = await locatePanelAndExpectVisible(page, "#balancing-panel");
 
       await panel.scrollIntoViewIfNeeded();
-      await expect(panel).toHaveScreenshot(
-        makeRecipesScreenshotFilename("balancing-panel", recipeIds),
-      );
+      await expect
+        .soft(panel)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("balancing-panel", recipeIds));
     });
   };
 
@@ -236,7 +242,7 @@ test.describe("Visual Regression: Panels, Properties Delta Modes", () => {
       await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[deltaToggle]);
 
       await panel.locator("div").nth(1).scrollIntoViewIfNeeded();
-      await expect(panel).toHaveScreenshot(`properties-panel-delta-${filenameSuffix}.png`);
+      await expect.soft(panel).toHaveScreenshot(`properties-panel-delta-${filenameSuffix}.png`);
     });
   };
 
@@ -255,7 +261,7 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
       await setPropertiesPanelDeltaToggle(page, DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative]);
 
       const header = panel.getByTestId("panel-header");
-      await expect(header).toHaveScreenshot(`properties-panel-header${theme}.png`);
+      await expect.soft(header).toHaveScreenshot(`properties-panel-header${theme}.png`);
     });
 
     test(`Properties settings dropdown${theme}`, async ({ page, browserName }) => {
@@ -265,7 +271,7 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
 
       await openPropertiesPanelSettings(page);
       const settings = page.getByTestId("panel-settings-panel");
-      await expect(settings).toHaveScreenshot(`properties-panel-settings${theme}.png`);
+      await expect.soft(settings).toHaveScreenshot(`properties-panel-settings${theme}.png`);
     });
 
     test(`Breakdown header${theme}`, async ({ page, browserName }) => {
@@ -274,7 +280,7 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
       const panel = await locatePanelAndExpectVisible(page, "#composition-breakdown-panel");
 
       const header = panel.getByTestId("panel-header");
-      await expect(header).toHaveScreenshot(`composition-breakdown-panel-header${theme}.png`);
+      await expect.soft(header).toHaveScreenshot(`composition-breakdown-panel-header${theme}.png`);
     });
 
     test(`Breakdown settings dropdown${theme}`, async ({ page, browserName }) => {
@@ -285,7 +291,9 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
       await openCompositionBreakdownPanelSettings(page);
       const settings = page.getByTestId("panel-settings-panel");
       await expect(settings.locator("#recipe-selection")).toBeVisible();
-      await expect(settings).toHaveScreenshot(`composition-breakdown-panel-settings${theme}.png`);
+      await expect
+        .soft(settings)
+        .toHaveScreenshot(`composition-breakdown-panel-settings${theme}.png`);
     });
   }
 
@@ -296,7 +304,7 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
 
     const header = panel.getByTestId("panel-header");
     await expect(header.getByTestId("panel-settings-changed")).toBeVisible();
-    await expect(header).toHaveScreenshot("properties-panel-header-changed.png");
+    await expect.soft(header).toHaveScreenshot("properties-panel-header-changed.png");
   });
 
   test("Breakdown header, another recipe shown", async ({ page, browserName }) => {
@@ -307,7 +315,7 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
 
     const header = panel.getByTestId("panel-header");
     await expect(header.getByTestId("panel-caption")).toHaveText("Ref A, grams in the mix");
-    await expect(header).toHaveScreenshot("composition-breakdown-panel-header-ref-a.png");
+    await expect.soft(header).toHaveScreenshot("composition-breakdown-panel-header-ref-a.png");
   });
 });
 
@@ -320,7 +328,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await nameInput.fill("Whole Milk");
     await expect(nameInput).toHaveValue("Whole Milk");
 
-    await expect(nameInput).toHaveScreenshot("ingredient-input-valid-focused.png");
+    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-valid-focused.png");
   });
 
   test("invalid ingredient input focused", async ({ page }) => {
@@ -331,7 +339,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await nameInput.fill("Invalid Ingredient");
     await expect(nameInput).toHaveValue("Invalid Ingredient");
 
-    await expect(nameInput).toHaveScreenshot("ingredient-input-invalid-focused.png");
+    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-invalid-focused.png");
   });
 
   test("invalid ingredient input unfocused", async ({ page }) => {
@@ -343,7 +351,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await page.click("body");
     await expect(nameInput).toHaveValue("Invalid Ingredient");
 
-    await expect(nameInput).toHaveScreenshot("ingredient-input-invalid-unfocused.png");
+    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-invalid-unfocused.png");
   });
 
   test("valid evaporation input focused", async ({ page, browserName }) => {
@@ -354,7 +362,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await evapInput.fill("50");
     await expect(evapInput).toHaveValue("50");
 
-    await expect(evapInput).toHaveScreenshot("evaporation-input-valid-focused.png");
+    await expect.soft(evapInput).toHaveScreenshot("evaporation-input-valid-focused.png");
   });
 
   test("invalid evaporation input focused", async ({ page, browserName }) => {
@@ -366,7 +374,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await evapInput.fill("999");
     await expect(evapInput).toHaveAttribute("aria-invalid", "true");
 
-    await expect(evapInput).toHaveScreenshot("evaporation-input-invalid-focused.png");
+    await expect.soft(evapInput).toHaveScreenshot("evaporation-input-invalid-focused.png");
   });
 
   test("invalid evaporation input unfocused", async ({ page, browserName }) => {
@@ -378,7 +386,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await page.click("body");
     await expect(evapInput).toHaveAttribute("aria-invalid", "true");
 
-    await expect(evapInput).toHaveScreenshot("evaporation-input-invalid-unfocused.png");
+    await expect.soft(evapInput).toHaveScreenshot("evaporation-input-invalid-unfocused.png");
   });
 
   test("valid quantity input focused", async ({ page }) => {
@@ -392,7 +400,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await qtyInput.fill("100");
     await expect(qtyInput).toHaveValue("100");
 
-    await expect(qtyInput).toHaveScreenshot("quantity-input-valid-focused.png");
+    await expect.soft(qtyInput).toHaveScreenshot("quantity-input-valid-focused.png");
   });
 
   test("orphan quantity input focused", async ({ page }) => {
@@ -404,7 +412,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await qtyInput.fill("100");
     await expect(qtyInput).toHaveValue("100");
 
-    await expect(qtyInput).toHaveScreenshot("quantity-input-orphan-focused.png");
+    await expect.soft(qtyInput).toHaveScreenshot("quantity-input-orphan-focused.png");
   });
 
   test("orphan quantity input unfocused", async ({ page }) => {
@@ -416,7 +424,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await page.click("body");
     await expect(qtyInput).toHaveValue("100");
 
-    await expect(qtyInput).toHaveScreenshot("quantity-input-orphan-unfocused.png");
+    await expect.soft(qtyInput).toHaveScreenshot("quantity-input-orphan-unfocused.png");
   });
 });
 
@@ -448,7 +456,7 @@ async function captureScrollState(
     el.scrollTop = o.top;
   }, offset);
   await page.waitForTimeout(200);
-  await expect(container).toHaveScreenshot(snapshot);
+  await expect.soft(container).toHaveScreenshot(snapshot);
 }
 
 test.describe("Visual Regression: Panels, Table Scroll States", () => {
@@ -583,9 +591,11 @@ test.describe("Visual Regression: Panels, Properties Chart Orientation", () => {
         await goToPageAndPasteRecipes(page, browserName, recipeIds);
         const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-        await expect(panel).toHaveScreenshot(
-          makeRecipesScreenshotFilename(`properties-chart-panel-${orientation}`, recipeIds),
-        );
+        await expect
+          .soft(panel)
+          .toHaveScreenshot(
+            makeRecipesScreenshotFilename(`properties-chart-panel-${orientation}`, recipeIds),
+          );
       },
     );
   };
@@ -613,9 +623,11 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
         await goToPageAndPasteRecipes(page, browserName, recipeIds);
         const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-        await expect(panel).toHaveScreenshot(
-          makeRecipesScreenshotFilename("properties-chart-panel-targets", recipeIds),
-        );
+        await expect
+          .soft(panel)
+          .toHaveScreenshot(
+            makeRecipesScreenshotFilename("properties-chart-panel-targets", recipeIds),
+          );
       },
     );
   };
@@ -630,7 +642,7 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-    await expect(panel).toHaveScreenshot("properties-chart-panel-targets-horizontal.png");
+    await expect.soft(panel).toHaveScreenshot("properties-chart-panel-targets-horizontal.png");
   });
 });
 
@@ -655,7 +667,7 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
       // Let the canvas redraw at the new normalization before capturing.
       await page.waitForTimeout(300);
 
-      await expect(panel).toHaveScreenshot(`properties-chart-panel-norm-${suffix}.png`);
+      await expect.soft(panel).toHaveScreenshot(`properties-chart-panel-norm-${suffix}.png`);
     });
   }
 });
@@ -728,7 +740,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
       const panel = await goToOverviewWithMain(page, browserName);
 
       await expect(panel.getByTestId("overview-rows")).toBeVisible();
-      await expect(panel).toHaveScreenshot(`properties-overview-panel-main${theme}.png`);
+      await expect.soft(panel).toHaveScreenshot(`properties-overview-panel-main${theme}.png`);
     });
 
     test(`Overview all four statuses${theme}`, async ({ page, browserName }) => {
@@ -737,7 +749,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
       const panel = await goToOverviewWithMain(page, browserName);
 
       await expect(panel.getByTestId("overview-counts").locator("[data-status]")).toHaveCount(4);
-      await expect(panel).toHaveScreenshot(`properties-overview-panel-statuses${theme}.png`);
+      await expect.soft(panel).toHaveScreenshot(`properties-overview-panel-statuses${theme}.png`);
     });
 
     test(`Overview custom properties, some unranged${theme}`, async ({ page, browserName }) => {
@@ -746,7 +758,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
       const panel = await goToOverviewWithMain(page, browserName);
 
       await expect(panel.getByTestId("panel-settings-changed")).toBeVisible();
-      await expect(panel).toHaveScreenshot(`properties-overview-panel-custom${theme}.png`);
+      await expect.soft(panel).toHaveScreenshot(`properties-overview-panel-custom${theme}.png`);
     });
   }
 
@@ -755,7 +767,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     const panel = await goToOverviewWithMain(page, browserName);
 
     const counts = panel.getByTestId("overview-counts");
-    await expect(counts).toHaveScreenshot("properties-overview-counts-statuses.png");
+    await expect.soft(counts).toHaveScreenshot("properties-overview-counts-statuses.png");
   });
 
   test("Overview all rows, scrolled through", async ({ page, browserName }) => {
@@ -771,14 +783,14 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     await presetCalculatorProfile(page, OVERVIEW_PROFILES.frozenYogurt);
     const panel = await goToOverviewWithMain(page, browserName);
 
-    await expect(panel).toHaveScreenshot("properties-overview-panel-frozen-yogurt.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-frozen-yogurt.png");
   });
 
   test("Overview profile issues chip", async ({ page, browserName }) => {
     await presetCalculatorProfile(page, OVERVIEW_PROFILES.sherbetAlcohol);
     const panel = await goToOverviewWithMain(page, browserName);
 
-    await expect(panel).toHaveScreenshot("properties-overview-panel-issues.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-issues.png");
   });
 
   test("Overview profile folded", async ({ page, browserName }) => {
@@ -787,7 +799,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
 
     await panel.getByTestId("panel-fold-toggle").click();
     await expect(panel.getByTestId("panel-fold")).toHaveAttribute("data-open", "false");
-    await expect(panel).toHaveScreenshot("properties-overview-panel-folded.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-folded.png");
   });
 
   test("Overview narrow panel stacks the profile fields", async ({ page, browserName }) => {
@@ -799,14 +811,14 @@ test.describe("Visual Regression: Panels, Overview States", () => {
       (el as HTMLElement).style.width = "260px";
     });
     await page.waitForTimeout(200);
-    await expect(panel).toHaveScreenshot("properties-overview-panel-narrow.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-narrow.png");
   });
 
   test("Overview settings dropdown, Auto", async ({ page, browserName }) => {
     const panel = await goToOverviewWithMain(page, browserName);
 
     const settings = await openOverviewSettings(page, panel);
-    await expect(settings).toHaveScreenshot("properties-overview-settings-auto.png");
+    await expect.soft(settings).toHaveScreenshot("properties-overview-settings-auto.png");
   });
 
   test("Overview settings dropdown, Custom", async ({ page, browserName }) => {
@@ -814,7 +826,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     const panel = await goToOverviewWithMain(page, browserName);
 
     const settings = await openOverviewSettings(page, panel);
-    await expect(settings).toHaveScreenshot("properties-overview-settings-custom.png");
+    await expect.soft(settings).toHaveScreenshot("properties-overview-settings-custom.png");
   });
 
   test("Overview custom properties list", async ({ page, browserName }) => {
@@ -826,7 +838,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     // The list's close button sits in the list's own popup, so its parent is that popup.
     const list = page.getByTestId("key-filter-close").locator("..");
     await expect(list).toBeVisible();
-    await expect(list).toHaveScreenshot("properties-overview-custom-keys-list.png");
+    await expect.soft(list).toHaveScreenshot("properties-overview-custom-keys-list.png");
   });
 
   test("Overview custom properties, none picked", async ({ page, browserName }) => {
@@ -834,6 +846,6 @@ test.describe("Visual Regression: Panels, Overview States", () => {
     const panel = await goToOverviewWithMain(page, browserName);
 
     await expect(panel.getByTestId("overview-empty")).toBeVisible();
-    await expect(panel).toHaveScreenshot("properties-overview-panel-custom-none.png");
+    await expect.soft(panel).toHaveScreenshot("properties-overview-panel-custom-none.png");
   });
 });

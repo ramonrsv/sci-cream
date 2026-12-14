@@ -15,7 +15,7 @@ test.describe("Visual Regression: Rail and Expanded Sidebar", () => {
     const sidebar = page.locator("#sidebar");
     await expect(sidebar).toHaveCSS("width", DESKTOP_RAIL_WIDTH);
 
-    await expect(sidebar).toHaveScreenshot("sidebar-rail.png");
+    await expect.soft(sidebar).toHaveScreenshot("sidebar-rail.png");
   });
 
   test("expanded sidebar", async ({ page }) => {
@@ -30,7 +30,7 @@ test.describe("Visual Regression: Rail and Expanded Sidebar", () => {
     await page.locator("#pin-sidebar-button").click();
     await expect(page.locator("#pin-sidebar-button")).toHaveAttribute("title", "Unpin sidebar");
 
-    await expect(sidebar).toHaveScreenshot("sidebar-expanded.png");
+    await expect.soft(sidebar).toHaveScreenshot("sidebar-expanded.png");
   });
 });
 
@@ -43,7 +43,7 @@ test.describe("Visual Regression: Rail and Expanded Header", () => {
     // The header's left band tracks the sidebar, so wait on the sidebar's settled width.
     await expect(page.locator("#sidebar")).toHaveCSS("width", DESKTOP_RAIL_WIDTH);
 
-    await expect(header).toHaveScreenshot("header-rail.png");
+    await expect.soft(header).toHaveScreenshot("header-rail.png");
   });
 
   test("expanded header", async ({ page }) => {
@@ -61,7 +61,7 @@ test.describe("Visual Regression: Rail and Expanded Header", () => {
     await page.locator("#pin-sidebar-button").click();
     await expect(page.locator("#pin-sidebar-button")).toHaveAttribute("title", "Unpin sidebar");
 
-    await expect(header).toHaveScreenshot("header-expanded.png");
+    await expect.soft(header).toHaveScreenshot("header-expanded.png");
   });
 });
 
@@ -97,7 +97,7 @@ test.describe("Visual Regression: Sidebar States, Mobile", () => {
     await page.locator("#pin-sidebar-button").click();
     await expect(sidebar).toHaveCSS("width", MOBILE_RAIL_WIDTH);
 
-    await expect(sidebar).toHaveScreenshot("sidebar-rail-shrunk.png");
+    await expect.soft(sidebar).toHaveScreenshot("sidebar-rail-shrunk.png");
   });
 
   test("expanded sidebar", async ({ page }) => {
@@ -109,6 +109,6 @@ test.describe("Visual Regression: Sidebar States, Mobile", () => {
     await page.locator("#peek-sidebar-button").click();
     await expect(sidebar).toHaveCSS("width", MOBILE_PEEK_WIDTH);
 
-    await expect(sidebar).toHaveScreenshot("sidebar-expanded-shrunk.png");
+    await expect.soft(sidebar).toHaveScreenshot("sidebar-expanded-shrunk.png");
   });
 });

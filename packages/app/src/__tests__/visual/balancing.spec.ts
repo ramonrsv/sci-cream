@@ -207,7 +207,7 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
         const view = await goToBalancingWithTargets(page, browserName, BAND_CASES, offBy);
 
         await expect(view.getByTestId("balancing-summary")).toBeVisible();
-        await expect(view).toHaveScreenshot(`balancing-view-statuses-${mode}${theme}.png`);
+        await expect.soft(view).toHaveScreenshot(`balancing-view-statuses-${mode}${theme}.png`);
       });
     }
 
@@ -216,7 +216,7 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
       const view = await goToBalancingWithTargets(page, browserName, BALANCED_CASES);
 
       await expect(view.getByTestId("balancing-banner")).toBeVisible();
-      await expect(view).toHaveScreenshot(`balancing-view-balanced${theme}.png`);
+      await expect.soft(view).toHaveScreenshot(`balancing-view-balanced${theme}.png`);
     });
   }
 
@@ -224,7 +224,7 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
     const view = await goToBalancingWithTargets(page, browserName, BALANCED_CASES);
 
     const banner = view.getByTestId("balancing-banner");
-    await expect(banner).toHaveScreenshot("balancing-banner.png");
+    await expect.soft(banner).toHaveScreenshot("balancing-banner.png");
     const bannerHeight = (await banner.boundingBox())!.height;
 
     // Push one target far off, so the banner gives way to the strip and its counts.
@@ -236,14 +236,16 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
 
     const summary = view.getByTestId("balancing-summary");
     await expect(summary).toContainText("2 of 3 within 5%");
-    await expect(summary).toHaveScreenshot("balancing-summary.png");
+    await expect.soft(summary).toHaveScreenshot("balancing-summary.png");
     expect((await summary.boundingBox())!.height).toBe(bannerHeight);
   });
 
   test("legend", async ({ page, browserName }) => {
     const view = await goToBalancingWithTargets(page, browserName, BAND_CASES);
 
-    await expect(view.getByTestId("balancing-legend")).toHaveScreenshot("balancing-legend.png");
+    await expect
+      .soft(view.getByTestId("balancing-legend"))
+      .toHaveScreenshot("balancing-legend.png");
   });
 
   test("met row", async ({ page, browserName }) => {
@@ -252,7 +254,7 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
     const { propKey } = BAND_CASES[0];
     const row = await locateBalancingRowByKeyAndExpectVisible(page, propKey);
     await expect(row.getByTestId(`balancing-row-${propKey}-target-met`)).toBeVisible();
-    await expect(row).toHaveScreenshot("balancing-row-met.png");
+    await expect.soft(row).toHaveScreenshot("balancing-row-met.png");
   });
 
   test("narrow panel", async ({ page, browserName }) => {
@@ -263,7 +265,7 @@ test.describe("Visual Regression: BalancingView, target statuses", () => {
       (el as HTMLElement).style.width = "380px";
     });
     await page.waitForTimeout(200);
-    await expect(view).toHaveScreenshot("balancing-view-narrow.png");
+    await expect.soft(view).toHaveScreenshot("balancing-view-narrow.png");
   });
 });
 
@@ -278,16 +280,16 @@ test.describe("Visual Regression: BalancingRow target input", () => {
     const clear = row.getByTestId(`balancing-row-${propKey}-clear-target`);
 
     await expect(clear).toHaveCSS("opacity", "0");
-    await expect(row).toHaveScreenshot("balancing-row-close.png");
+    await expect.soft(row).toHaveScreenshot("balancing-row-close.png");
 
     await input.hover();
     await expect(clear).toHaveCSS("opacity", "1");
-    await expect(row).toHaveScreenshot("balancing-row-clear-target-hover.png");
+    await expect.soft(row).toHaveScreenshot("balancing-row-clear-target-hover.png");
 
     await parkCursor(page);
     await input.focus();
     await expect(clear).toHaveCSS("opacity", "1");
-    await expect(row).toHaveScreenshot("balancing-row-clear-target-focus.png");
+    await expect.soft(row).toHaveScreenshot("balancing-row-clear-target-focus.png");
   });
 });
 
@@ -299,7 +301,7 @@ test.describe("Visual Regression: BalancingView settings", () => {
     await openBalancingPanelSettings(page);
     const settings = page.getByTestId("panel-settings-panel");
     await expect(settings).toBeVisible();
-    await expect(settings).toHaveScreenshot("balancing-settings.png");
+    await expect.soft(settings).toHaveScreenshot("balancing-settings.png");
   });
 });
 
@@ -346,7 +348,9 @@ test.describe("Visual Regression: BalancingView Balance button", () => {
         if (dark) await page.emulateMedia({ colorScheme: "dark" });
         const button = await goToBalanceButton(page, browserName, state);
 
-        await expect(button).toHaveScreenshot(`balancing-balance-button-auto-${state}${theme}.png`);
+        await expect
+          .soft(button)
+          .toHaveScreenshot(`balancing-balance-button-auto-${state}${theme}.png`);
       });
     }
   }
@@ -355,7 +359,7 @@ test.describe("Visual Regression: BalancingView Balance button", () => {
     const button = await goToBalanceButton(page, browserName, "off");
 
     await getBalancingAutoBalanceToggle(page).hover();
-    await expect(button).toHaveScreenshot("balancing-balance-button-auto-off-hover.png");
+    await expect.soft(button).toHaveScreenshot("balancing-balance-button-auto-off-hover.png");
   });
 });
 
@@ -365,7 +369,7 @@ test.describe("Visual Regression: BalancingRow, Empty State", () => {
     await goToPageAndWaitFor(page, "/calculator");
 
     const row = await locateBalancingRowByKeyAndExpectVisible(page, KEY_NO_TARGET);
-    await expect(row).toHaveScreenshot("balancing-row-empty.png");
+    await expect.soft(row).toHaveScreenshot("balancing-row-empty.png");
   });
 });
 
@@ -378,9 +382,9 @@ test.describe("Visual Regression: BalancingRow, reference buttons", () => {
 
       const row = await locateBalancingRowByKeyAndExpectVisible(page, KEY_MIXED_REF_VALS);
       await clearFocusAndHover(page);
-      await expect(row).toHaveScreenshot(
-        makeRecipesScreenshotFilename("balancing-row-mixed-ref-vals", recipeIds),
-      );
+      await expect
+        .soft(row)
+        .toHaveScreenshot(makeRecipesScreenshotFilename("balancing-row-mixed-ref-vals", recipeIds));
     });
   };
 
@@ -397,12 +401,12 @@ test.describe("Visual Regression: BalancingRow remove button, highlights", () =>
 
     let card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_IN_AUTO_FILTER);
     await expect(removeButton).toHaveCount(0);
-    await expect(card).toHaveScreenshot("balancing-row-auto-filter.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-auto-filter.png");
 
     await selectBalancingKeyFilterCustom(page);
     card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_IN_AUTO_FILTER);
     await expect(removeButton).toBeVisible();
-    await expect(card).toHaveScreenshot("balancing-row-custom-filter.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-custom-filter.png");
   });
 
   test("highlights for warnings and errors", async ({ page, browserName }) => {
@@ -414,11 +418,11 @@ test.describe("Visual Regression: BalancingRow remove button, highlights", () =>
 
     await input.fill("2");
     await clearFocusAndHover(page);
-    await expect(card).toHaveScreenshot("balancing-row-warning-highlight.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-warning-highlight.png");
 
     await input.fill("-2");
     await clearFocusAndHover(page);
-    await expect(card).toHaveScreenshot("balancing-row-error-highlight.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-error-highlight.png");
   });
 });
 
@@ -430,18 +434,18 @@ test.describe("Visual Regression: BalancingRow priority toggle", () => {
     const card = await locateBalancingRowByKeyAndExpectVisible(page, KEY_PRIORITY);
     const priorityButton = card.getByTestId(`balancing-row-${KEY_PRIORITY}-priority`);
 
-    await expect(card).toHaveScreenshot("balancing-row-priority-normal.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-priority-normal.png");
 
     // Using .dispatchEvent("click") instead of .click() to avoid hover state styling
 
     await priorityButton.dispatchEvent("click");
-    await expect(card).toHaveScreenshot("balancing-row-priority-high.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-priority-high.png");
 
     await priorityButton.dispatchEvent("click");
-    await expect(card).toHaveScreenshot("balancing-row-priority-critical.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-priority-critical.png");
 
     await priorityButton.dispatchEvent("click");
-    await expect(card).toHaveScreenshot("balancing-row-priority-low.png");
+    await expect.soft(card).toHaveScreenshot("balancing-row-priority-low.png");
   });
 });
 
@@ -460,11 +464,11 @@ test.describe("Visual Regression: BalancingView balancing issues", () => {
     await clearFocusAndHover(page);
 
     const view = await locateBalancingViewAndExpectVisible(page);
-    await expect(view).toHaveScreenshot("balancing-view-warnings-and-error-highlights.png");
+    await expect.soft(view).toHaveScreenshot("balancing-view-warnings-and-error-highlights.png");
 
     await view.getByTestId("issues-chip-toggle").click();
     const popup = page.locator(`[data-testid="issues-chip-popup"]`);
     await expect(popup).toBeVisible();
-    await expect(popup).toHaveScreenshot("balancing-issues-popup.png");
+    await expect.soft(popup).toHaveScreenshot("balancing-issues-popup.png");
   });
 });

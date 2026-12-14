@@ -8,8 +8,8 @@
  * run, or that matches more than one file, is skipped and reported, so nothing is overwritten on a
  * guess. Run it before anything clears `test-results/`.
  *
- * A test stops at its first failed screenshot, so a test that takes more than one leaves only that
- * first one; after accepting, a rerun can fail on the next, to accept the same way.
+ * The specs take screenshots with `expect.soft`, so a test goes on past a failed one, and a single
+ * run leaves every failure to accept.
  *
  * Usage: `pnpm test:visual:accept [--dry-run]`
  */
