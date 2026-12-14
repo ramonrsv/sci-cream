@@ -18,9 +18,9 @@ describe("formatLayoutItems", () => {
     ];
     expect(formatLayoutItems(layout, "lg")).toBe(
       [
-        `update("recipe",     { x:  0, y:     0, w:   4 }),`,
-        `update("properties", { x:  4, y:     0, w:   4 }),`,
-        `update("fpd-graph",  { x:  0, y:     3, w:   4 }),`,
+        `    update("recipe",     { x:  0, y:     0, w:   4 }),`,
+        `    update("properties", { x:  4, y:     0, w:   4 }),`,
+        `    update("fpd-graph",  { x:  0, y:     3, w:   4 }),`,
       ].join("\n"),
     );
   });
@@ -29,8 +29,8 @@ describe("formatLayoutItems", () => {
     const layout = [item("recipe", 0, 0, 4), item("balancing", 4, 0, 4, 7)];
     expect(formatLayoutItems(layout, "lg")).toBe(
       [
-        `update("recipe",    { x:  0, y:     0, w:   4 }),`,
-        `update("balancing", { x:  4, y:     0, w:   4, h: 7 }),`,
+        `    update("recipe",    { x:  0, y:     0, w:   4 }),`,
+        `    update("balancing", { x:  4, y:     0, w:   4, h: 7 }),`,
       ].join("\n"),
     );
   });
@@ -44,10 +44,10 @@ describe("formatLayoutItems", () => {
     ];
     expect(formatLayoutItems(layout, "lg")).toBe(
       [
-        `update("a", { x:  0, y:     0, w:   4 }),`,
-        `update("b", { x:  0, y:     h, w:   4 }),`,
-        `update("c", { x:  0, y: h * 2, w:   4 }),`,
-        `update("d", { x:  0, y:    ${H * 2 + 3}, w:   4 }),`,
+        `    update("a", { x:  0, y:     0, w:   4 }),`,
+        `    update("b", { x:  0, y:     h, w:   4 }),`,
+        `    update("c", { x:  0, y: h * 2, w:   4 }),`,
+        `    update("d", { x:  0, y:    ${H * 2 + 3}, w:   4 }),`,
       ].join("\n"),
     );
   });
@@ -56,8 +56,8 @@ describe("formatLayoutItems", () => {
     const layout = [item("a", 0, 0, GRID_COLS.md), item("b", 0, H, GRID_COLS.lg)];
     expect(formatLayoutItems(layout, "md")).toBe(
       [
-        `update("a", { x:  0, y:     0, w:  FW }),`,
-        `update("b", { x:  0, y:     h, w:  ${GRID_COLS.lg} }),`,
+        `    update("a", { x:  0, y:     0, w:  FW }),`,
+        `    update("b", { x:  0, y:     h, w:  ${GRID_COLS.lg} }),`,
       ].join("\n"),
     );
   });

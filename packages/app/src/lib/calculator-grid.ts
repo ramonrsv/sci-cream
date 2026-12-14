@@ -54,56 +54,56 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const xlLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
-    update("balancing",   { x:  7, y:     0, w:  12 }),
-    update("props-chart", { x: 19, y:     0, w:  13 }),
-    update("properties",  { x:  0, y:     h, w:   7 }),
-    update("fpd-graph",   { x:  7, y:     h, w:  10 }),
-    update("composition", { x: 17, y:     h, w:  15 }),
-    update("overview",    { x:  0, y: h * 2, w:   7 }),
+    update("overview",    { x:  7, y:     0, w:   8 }),
+    update("balancing",   { x: 15, y:     0, w:  10 }),
+    update("properties",  { x: 25, y:     0, w:   7 }),
+    update("props-chart", { x:  0, y:     h, w:  10 }),
+    update("fpd-graph",   { x: 10, y:     h, w:  11 }),
+    update("composition", { x: 21, y:     h, w:  11 }),
   ];
 
   // prettier-ignore
   const lgLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
-    update("balancing",   { x:  7, y:     0, w:  17, h: 7}),
-    update("props-chart", { x:  7, y:     7, w:  17, h: 7 }),
-    update("properties",  { x:  0, y:     h, w:   7 }),
-    update("fpd-graph",   { x:  7, y:    14, w:   9, h: 8 }),
-    update("composition", { x: 16, y:    14, w:   8 }),
-    update("overview",    { x:  0, y: h * 2, w:   7 }),
+    update("overview",    { x:  7, y:     0, w:   7 }),
+    update("balancing",   { x: 14, y:     0, w:  10 }),
+    update("props-chart", { x:  0, y:     h, w:   9, h: 10 }),
+    update("fpd-graph",   { x:  9, y:     h, w:   9, h: 10 }),
+    update("properties",  { x: 18, y:     h, w:   6 }),
+    update("composition", { x:  0, y:    21, w:  18 }),
   ];
 
   // prettier-ignore
   const mdLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   6 }),
-    update("balancing",   { x:  6, y:     0, w:  10, h: 7}),
-    update("props-chart", { x:  6, y:     7, w:  10, h: 7 }),
-    update("properties",  { x:  0, y:     h, w:   6 }),
-    update("fpd-graph",   { x:  6, y:    14, w:  10, h: 8 }),
-    update("composition", { x:  0, y: h * 2, w:  FW }),
-    update("overview",    { x:  0, y: h * 3, w:   6 }),
+    update("overview",    { x:  6, y:     0, w:   5 }),
+    update("props-chart", { x: 11, y:     0, w:   5 }),
+    update("fpd-graph",   { x:  0, y:     h, w:   6, h: 10 }),
+    update("balancing",   { x:  6, y:     h, w:  10, h: 10 }),
+    update("properties",  { x:  0, y:    21, w:   6 }),
+    update("composition", { x:  6, y:    21, w:  10 }),
   ];
 
   // prettier-ignore
   const smLayout: LayoutItem[] = [
-    update("recipe",      { x:  0, y:     0, w:  5 }),
-    update("balancing",   { x:  5, y:     0, w:  7 }),
-    update("properties",  { x:  0, y:     h, w:  4 }),
-    update("props-chart", { x:  4, y:     h, w:  8 }),
-    update("fpd-graph",   { x:  0, y: h * 2, w:  6 }),
-    update("composition", { x:  6, y: h * 2, w:  6 }),
-    update("overview",    { x:  0, y: h * 3, w:  4 }),
+    update("recipe",      { x:  0, y:     0, w:   5 }),
+    update("overview",    { x:  5, y:     0, w:   7, h: 10 }),
+    update("balancing",   { x:  5, y:    10, w:   7 }),
+    update("props-chart", { x:  0, y:     h, w:   5, h: 10 }),
+    update("fpd-graph",   { x:  0, y:    21, w:   7 }),
+    update("properties",  { x:  7, y:    21, w:   5 }),
+    update("composition", { x:  0, y:    32, w:  FW }),
   ];
 
   // prettier-ignore
   const xsLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:  FW }),
-    update("balancing",   { x:  0, y:     h, w:  FW }),
-    update("props-chart", { x:  0, y: h * 2, w:  FW }),
-    update("properties",  { x:  0, y: h * 3, w:  FW }),
-    update("fpd-graph",   { x:  0, y: h * 4, w:  FW, h: h - 1 }),
-    update("composition", { x:  0, y: h * 5 - 1, w: FW }),
-    update("overview",    { x:  0, y: h * 6 - 1, w: FW }),
+    update("overview",    { x:  0, y:     h, w:  FW }),
+    update("balancing",   { x:  0, y: h * 2, w:  FW }),
+    update("props-chart", { x:  0, y: h * 3, w:  FW }),
+    update("fpd-graph",   { x:  0, y: h * 4, w:  FW }),
+    update("properties",  { x:  0, y: h * 5, w:  FW }),
+    update("composition", { x:  0, y: h * 6, w:  FW }),
   ];
 
   /** A layout with each `FW` width resolved to the breakpoint's column count */
@@ -133,7 +133,7 @@ export function formatLayoutItems(layout: Layout, breakpoint: keyof typeof GRID_
       const width = w === GRID_COLS[breakpoint] ? "FW" : w;
       const pos = `x: ${pad(x, 2)}, y: ${pad(formatY(y), 5)}, w: ${pad(width, 3)}`;
       const height = h === REACT_GRID_COMPONENT_HEIGHT ? "" : `, h: ${h}`;
-      return `update(${key} { ${pos}${height} }),`;
+      return `    update(${key} { ${pos}${height} }),`;
     })
     .join("\n");
 }
