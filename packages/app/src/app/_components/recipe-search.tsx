@@ -12,6 +12,7 @@ import {
   Bridge as WasmBridge,
   MixProperties,
   type LightRecipe,
+  type Profile,
 } from "@workspace/sci-cream";
 
 import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
@@ -79,6 +80,8 @@ export type GroupedRecipe = {
   favourite?: boolean;
   /** The intro of the data file a built-in recipe comes from, if that file has one */
   intro?: DataFileIntro;
+  /** A built-in recipe's profile, as its source gives it; saved recipes have none yet */
+  profile?: Profile;
   versions: SavedRecipeVersionJson[];
 };
 
@@ -101,6 +104,7 @@ export function adaptEmbeddedToGrouped(entry: RecipeEntryJson): GroupedRecipe {
     name: entry.name,
     ...(entry.author !== undefined && { author: entry.author }),
     ...(intro !== undefined && { intro }),
+    ...(entry.profile !== undefined && { profile: entry.profile }),
     versions: [
       {
         version: 1,
@@ -366,6 +370,7 @@ function RecipeDetailPanel({
       {/* Version select (2+ versions), edit action (any saved version), delete (2+ versions) */}
       <RecipeDetailBody
         recipe={recipe}
+        profile={entry.profile}
         isValidIngredient={(name) => wasmResources.wasmBridge.has_ingredient(name)}
         ingredientCategory={(name) => bridgeIngredientCategory(wasmResources.wasmBridge, name)}
         userDefinedNames={userDefinedNames}

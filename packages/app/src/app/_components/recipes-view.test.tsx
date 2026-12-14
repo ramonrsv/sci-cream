@@ -3,6 +3,8 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
 
+import { GelatoBase, Style } from "@workspace/sci-cream";
+
 import { MAX_RECIPES } from "@/lib/styles/sizes";
 import {
   RecipeSearch,
@@ -256,6 +258,36 @@ describe("RecipesView", () => {
 
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
       expect(stored[0].savedRef).toBeUndefined();
+    });
+
+    it("has the calculator grade a built-in loaded into the main slot as its own style", () => {
+      const gelato: GroupedRecipe = {
+        id: "Corvitto: White Cream",
+        name: "White Cream",
+        profile: { style: Style.Gelato, base: GelatoBase.White, flavors: [] },
+        versions: [{ version: 1, recipe: [["Whole Milk", 100]], createdAt: "" }],
+      };
+      render(<RecipesView />);
+      capturedProps().onLoadRecipe!(gelato, gelato.versions[0], 0);
+
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEYS.calculatorProfile)!)).toEqual({
+        style: Style.Gelato,
+        base: "auto",
+        flavors: "auto",
+      });
+    });
+
+    it("leaves the calculator's profile when a built-in loads into a reference slot", () => {
+      const gelato: GroupedRecipe = {
+        id: "Corvitto: White Cream",
+        name: "White Cream",
+        profile: { style: Style.Gelato, base: GelatoBase.White, flavors: [] },
+        versions: [{ version: 1, recipe: [["Whole Milk", 100]], createdAt: "" }],
+      };
+      render(<RecipesView />);
+      capturedProps().onLoadRecipe!(gelato, gelato.versions[0], 1);
+
+      expect(localStorage.getItem(STORAGE_KEYS.calculatorProfile)).toBeNull();
     });
 
     it("does not modify other slots", () => {

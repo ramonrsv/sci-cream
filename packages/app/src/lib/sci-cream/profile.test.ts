@@ -9,6 +9,7 @@ import {
   MixProperties,
   PropKey,
   Style,
+  allRecipeEntries,
   detectProfile,
   type LightRecipe,
   type Profile,
@@ -19,13 +20,17 @@ import {
   getComposedRanges,
   isValidProfileSetting,
   makeProfileSetting,
+  profileSettingFor,
   profileSummary,
   resolveProfile,
+  setCalculatorProfileToStorage,
   toggleFlavor,
   type ProfileSetting,
 } from "./profile";
 
 import { WASM_BRIDGE } from "@/__tests__/util";
+import { getLocalStorage } from "@/lib/local-storage";
+import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 const mix = (recipe: LightRecipe) => WASM_BRIDGE.calculate_recipe_mix_properties(recipe);
 
@@ -260,5 +265,57 @@ describe("profileSummary", () => {
     expect(profileSummary({ style: Style.Gelato, base: GelatoBase.White, flavors: [] })).toBe(
       "Gelato · White",
     );
+  });
+});
+
+describe("profileSettingFor", () => {
+  it("keeps a profile's style, its base and flavors on auto", () => {
+    const profile: Profile = {
+      style: Style.Gelato,
+      base: GelatoBase.Yellow,
+      flavors: [Flavor.Nut],
+    };
+    expect(profileSettingFor(profile)).toEqual({
+      style: Style.Gelato,
+      base: "auto",
+      flavors: "auto",
+    });
+  });
+
+  it("keeps a profile's tier", () => {
+    const profile: Profile = {
+      style: Style.IceCream,
+      tier: IceCreamTier.Premium,
+      base: IceCreamBase.Custard,
+      flavors: [],
+    };
+    expect(profileSettingFor(profile)).toEqual({
+      style: Style.IceCream,
+      tier: IceCreamTier.Premium,
+      base: "auto",
+      flavors: "auto",
+    });
+  });
+
+  it("gives a setting that resolves back to each built-in recipe's profile, read from its mix", () => {
+    for (const entry of allRecipeEntries) {
+      const mixProperties = mix(entry.recipe);
+      expect(resolve(profileSettingFor(entry.profile!), mixProperties), entry.name).toEqual(
+        entry.profile,
+      );
+      mixProperties.free();
+    }
+  });
+});
+
+describe("setCalculatorProfileToStorage", () => {
+  it("stores the profile's setting under the calculator's key", () => {
+    const profile: Profile = { style: Style.Sorbet, flavors: [] };
+    setCalculatorProfileToStorage(profile);
+    expect(getLocalStorage(STORAGE_KEYS.calculatorProfile)).toEqual({
+      style: Style.Sorbet,
+      flavors: "auto",
+    });
+    localStorage.removeItem(STORAGE_KEYS.calculatorProfile);
   });
 });

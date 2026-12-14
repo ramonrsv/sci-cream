@@ -15,7 +15,12 @@ import {
 
 import { IssuesChip } from "@/app/_elements/issues-chip";
 import { PanelHeader } from "@/app/_elements/panel-header";
-import { ProfileEditor, type ProfileProps } from "@/app/_elements/profile-editor";
+import {
+  ProfileEditor,
+  RecipeProfile,
+  isFixedProfile,
+  type OverviewProfile,
+} from "@/app/_elements/profile-editor";
 import { LabelledRangeMeter } from "@/app/_elements/labelled-range-meter";
 import {
   KeyFilter,
@@ -153,8 +158,9 @@ const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Custom] = [KeyFilter.Auto
  * name, a gear opening which properties to show (on auto those the profile gives a range, in the
  * profile's order), then the panel's status: a count of the properties at each status, and a chip
  * of the issues composing the profile's ranges, if any. Under it, the profile the recipe is graded
- * against folds down to a summary. Then a row per property, with its value, status and range
- * meter; a property picked without a range shows its value alone, ungraded.
+ * against folds down to a summary: one the reader sets, or a recipe's own, shown read-only. Then
+ * a row per property, with its value, status and range meter; a property picked without a range
+ * shows its value alone, ungraded.
  *
  * `trailing` goes at the header line's right end, such as a recipe page's toggle to the table.
  * `profileDefaultOpen` says whether the profile starts unfolded, as it does by default.
@@ -170,7 +176,7 @@ export function PropertiesOverviewView({
   profileDefaultOpen,
   persistKey,
 }: {
-  profile: ProfileProps;
+  profile: OverviewProfile;
   issues: readonly IssueView[];
   main: RecipeSummary;
   ranges: ReadonlyMap<PropKey, PropRange>;
@@ -207,7 +213,9 @@ export function PropertiesOverviewView({
         return { propKey, range, value, status: rangeStatus(value, range) };
       });
 
-  const [setting] = profile.settingState;
+  const shownProfile = isFixedProfile(profile)
+    ? profile.fixed
+    : resolveProfile(profile.settingState[0], profile.detected);
 
   const settings = (
     <div className="flex items-center gap-2">
@@ -234,10 +242,14 @@ export function PropertiesOverviewView({
         trailing={trailing}
         fold={{
           label: "Profile",
-          summary: profileSummary(resolveProfile(setting, profile.detected)),
+          summary: profileSummary(shownProfile),
           persistKey: leafKey(persistKey, "profile-open"),
           defaultOpen: profileDefaultOpen,
-          content: <ProfileEditor {...profile} />,
+          content: isFixedProfile(profile) ? (
+            <RecipeProfile profile={profile.fixed} />
+          ) : (
+            <ProfileEditor {...profile} />
+          ),
         }}
       >
         {rows.length > 0 && <StatusCounts statuses={rows.map((row) => row.status)} />}

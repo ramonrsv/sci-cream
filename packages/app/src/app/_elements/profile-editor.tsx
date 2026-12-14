@@ -30,6 +30,14 @@ export interface ProfileProps {
   detected: Profile;
 }
 
+/** A profile to show: one the reader sets, or a recipe's own, which the reader can't change */
+export type OverviewProfile = ProfileProps | { fixed: Profile };
+
+/** Whether `profile` is a recipe's own, shown read-only */
+export function isFixedProfile(profile: OverviewProfile): profile is { fixed: Profile } {
+  return "fixed" in profile;
+}
+
 /** Whether `base` is ice cream's, not gelato's */
 function isIceCreamBase(base: IceCreamBase | GelatoBase): base is IceCreamBase {
   return (Object.values(IceCreamBase) as string[]).includes(base);
@@ -146,6 +154,14 @@ function FlavorChips({
 }
 
 /**
+ * The grid the profile's fields sit in: wide, Tier beside Style, and the cells after it spanning
+ * the last three columns; narrow, each field on a row, its label in the first column.
+ */
+const FIELDS_GRID =
+  "grid grid-cols-[auto_1fr] items-baseline justify-items-start gap-x-2 " +
+  "@sm:grid-cols-[auto_auto_auto_1fr]";
+
+/**
  * The profile's fields: its style, with its tier beside it, and its base where the style takes
  * them, and its flavors. Changing the style resets the tier and base.
  */
@@ -208,14 +224,12 @@ export function ProfileEditor({ settingState, detected }: ProfileProps) {
     }
   })();
 
-  // Wide, Tier sits beside Style, and the cells after it span the last three columns; narrow,
-  // each field takes a row, its label in the first column.
   const span = "@sm:col-span-3";
   const label = "text-secondary";
 
   return (
     <div className="@container" data-testid="profile-editor">
-      <div className="grid grid-cols-[auto_1fr] items-baseline justify-items-start gap-x-2 @sm:grid-cols-[auto_auto_auto_1fr]">
+      <div className={FIELDS_GRID}>
         <span className={label}>Style</span>
         <Select
           value={setting.style}
@@ -237,6 +251,62 @@ export function ProfileEditor({ settingState, detected }: ProfileProps) {
           />
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * A recipe's own profile, read-only, laid out as {@link ProfileEditor} lays out its fields: its
+ * style, its tier and base where it has them, and a chip per flavor it has.
+ */
+export function RecipeProfile({ profile }: { profile: Profile }) {
+  const tier = "tier" in profile ? profile.tier : undefined;
+  const base = "base" in profile ? profile.base : undefined;
+  const tierStr =
+    tier === undefined
+      ? undefined
+      : profile.style === Style.FrozenYogurt
+        ? frozenYogurtTierAsStr(tier as FrozenYogurtTier)
+        : iceCreamTierAsStr(tier as IceCreamTier);
+
+  const span = "@sm:col-span-3";
+  const label = "text-secondary";
+
+  return (
+    <div className="@container" data-testid="profile-facts">
+      <div className={`${FIELDS_GRID} gap-y-1`}>
+        <span className={label}>Style</span>
+        <span className={tierStr ? "" : span} data-testid="profile-facts-style">
+          {styleAsStr(profile.style)}
+        </span>
+        {tierStr && <span className={label}>Tier</span>}
+        {tierStr && <span>{tierStr}</span>}
+        {base && <span className={label}>Base</span>}
+        {base && (
+          <span className={span} data-testid="profile-facts-base">
+            {baseAsStr(base)}
+          </span>
+        )}
+        <span className={label}>Flavors</span>
+        <div className={`${span} flex flex-wrap items-center gap-1`}>
+          {profile.flavors.length === 0 ? (
+            <span className="text-secondary">None</span>
+          ) : (
+            profile.flavors.map((flavor) => (
+              <span
+                key={flavor}
+                className="border-brd rounded-md border px-1.5 py-0.5 text-xs"
+                data-testid={`profile-facts-flavor-${flavor}`}
+              >
+                {flavorAsStr(flavor)}
+              </span>
+            ))
+          )}
+        </div>
+      </div>
+      <p className="text-secondary mt-1 text-xs">
+        The recipe&apos;s own profile, as its source gives it.
+      </p>
     </div>
   );
 }

@@ -10,7 +10,7 @@ import { builtInIngredientHref } from "@/lib/built-in-link";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import type { Recipe } from "@/lib/recipe/recipe";
 
-import type { Category } from "@workspace/sci-cream";
+import type { Category, Profile } from "@workspace/sci-cream";
 
 /**
  * Read-only recipe comments rendered as markdown (GFM, with reference footnotes).
@@ -33,7 +33,8 @@ export function RecipeComments({
  *
  * A built-in ingredient's name in the table links to its page, unless one of `userDefinedNames`,
  * the names of the user-defined specs the recipe is calculated with, replaces it in the
- * calculation; in a new tab with `linksInNewTab`, as for {@link RecipeComments}.
+ * calculation; in a new tab with `linksInNewTab`, as for {@link RecipeComments}. A built-in's
+ * `profile`, its own, grades its properties.
  *
  * `toolbarStart` overlays an always-present invisible spacer in the table's toolbar band,
  * height-matched to the properties' header line so the two tables line up. `comments` renders
@@ -41,6 +42,7 @@ export function RecipeComments({
  */
 export function RecipeDetailBody({
   recipe,
+  profile,
   isValidIngredient,
   ingredientCategory,
   userDefinedNames,
@@ -50,6 +52,7 @@ export function RecipeDetailBody({
   linksInNewTab = false,
 }: {
   recipe: Recipe;
+  profile?: Profile;
   isValidIngredient: (name: string) => boolean;
   ingredientCategory?: (name: string) => Category | undefined;
   userDefinedNames: ReadonlySet<string>;
@@ -90,7 +93,7 @@ export function RecipeDetailBody({
             className="data-card flex min-h-0 flex-col *:min-h-0"
             data-testid="recipe-properties-frame"
           >
-            <RecipePropertiesView recipe={recipe} persistKey={persistKey} />
+            <RecipePropertiesView recipe={recipe} profile={profile} persistKey={persistKey} />
           </div>
         </div>
       </div>

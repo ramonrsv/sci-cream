@@ -13,7 +13,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { DEFAULT_PROFILE_SETTING, type ProfileSetting } from "@/lib/sci-cream/profile";
-import { ProfileEditor } from "./profile-editor";
+import { ProfileEditor, RecipeProfile } from "./profile-editor";
 
 afterEach(() => {
   cleanup();
@@ -166,5 +166,43 @@ describe("ProfileEditor", () => {
     const setSetting = renderWith(setting);
     fireEvent.click(screen.getByTestId("profile-flavors-auto"));
     expect(setSetting).toHaveBeenCalledWith(DEFAULT_PROFILE_SETTING);
+  });
+});
+
+describe("RecipeProfile", () => {
+  it("shows a recipe's style, base, and a chip per flavor, with nothing to change", () => {
+    render(<RecipeProfile profile={CUSTARD_CHOCOLATE} />);
+
+    expect(screen.getByTestId("profile-facts-style")).toHaveTextContent("Ice Cream");
+    expect(screen.getByTestId("profile-facts-base")).toHaveTextContent("Custard");
+    expect(screen.getByTestId(`profile-facts-flavor-${Flavor.Chocolate}`)).toHaveTextContent(
+      "Chocolate",
+    );
+    expect(screen.queryByTestId(`profile-facts-flavor-${Flavor.Nut}`)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  });
+
+  it("shows a tier where the profile has one, and None for no flavors", () => {
+    render(
+      <RecipeProfile
+        profile={{
+          style: Style.IceCream,
+          tier: IceCreamTier.Premium,
+          base: IceCreamBase.Normal,
+          flavors: [],
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Premium")).toBeVisible();
+    expect(screen.getByText("None")).toBeVisible();
+  });
+
+  it("shows no base for a style that takes none", () => {
+    render(<RecipeProfile profile={{ style: Style.Sorbet, flavors: [] }} />);
+
+    expect(screen.getByTestId("profile-facts-style")).toHaveTextContent("Sorbet");
+    expect(screen.queryByTestId("profile-facts-base")).not.toBeInTheDocument();
   });
 });

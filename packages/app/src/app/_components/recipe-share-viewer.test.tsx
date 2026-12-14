@@ -251,6 +251,14 @@ describe("ShareViewer", () => {
       expect(stores[2].name).toBe("To Ref B");
       expect(store.get(recipeIdxKey(STORAGE_KEYS.recipeEditorPanel))).toBe(2);
     });
+
+    it("leaves the calculator's profile for a shared recipe, which has none", async () => {
+      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared", ROWS)));
+
+      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator" }));
+
+      expect(localStorage.getItem(STORAGE_KEYS.calculatorProfile)).toBeNull();
+    });
   });
 
   describe("embed variant", () => {
@@ -323,6 +331,31 @@ describe("ShareViewer", () => {
       expect(screen.getByText("built-in")).toBeVisible();
       expect(screen.getByRole("cell", { name: "Skimmed Milk Powder" })).toBeVisible();
       expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
+    });
+
+    it("grades it against its own profile, shown read-only", () => {
+      const whiteCream = allRecipeEntries.find(
+        (entry) => recipeEntryId(entry) === "Corvitto: White Cream, -11°C",
+      )!;
+      render(<ShareViewer builtIn={whiteCream} />);
+
+      expect(screen.getByText("Gelato · White")).toBeVisible();
+      expect(screen.queryByTestId("profile-editor")).not.toBeInTheDocument();
+    });
+
+    it("has the calculator grade it as its own style, opened in the main slot", () => {
+      const whiteCream = allRecipeEntries.find(
+        (entry) => recipeEntryId(entry) === "Corvitto: White Cream, -11°C",
+      )!;
+      render(<ShareViewer builtIn={whiteCream} />);
+
+      fireEvent.click(screen.getByRole("button", { name: "Open in calculator" }));
+
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEYS.calculatorProfile)!)).toEqual({
+        style: "Gelato",
+        base: "auto",
+        flavors: "auto",
+      });
     });
 
     it("shows its data file's intro, collapsed", () => {

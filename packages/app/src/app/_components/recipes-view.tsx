@@ -16,6 +16,7 @@ import {
   setRecipeStoresToStorage,
   type RecipeStore,
 } from "@/lib/recipe/recipe";
+import { setCalculatorProfileToStorage } from "@/lib/sci-cream/profile";
 import { verify } from "@/lib/util";
 
 import {
@@ -49,6 +50,7 @@ export function RecipesView() {
    * Write the chosen version into the given localStorage slot and open the calculator on that slot.
    * For embedded entries (`recipeId === undefined`) the slot is populated anonymously; for saved
    * ones the slot carries a `savedRef` so the editor knows it is editing a specific saved version.
+   * A built-in loaded into the main slot has the calculator grade it as its own profile's style.
    */
   function handleLoadRecipe(
     entry: GroupedRecipe,
@@ -69,6 +71,8 @@ export function RecipesView() {
     stores[slotIndex] = store;
 
     setRecipeStoresToStorage(stores);
+    if (slotIndex === 0 && entry.profile !== undefined)
+      setCalculatorProfileToStorage(entry.profile);
     openCalculator(slotIndex);
   }
 

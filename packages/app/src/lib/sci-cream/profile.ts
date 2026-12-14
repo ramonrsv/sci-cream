@@ -16,6 +16,9 @@ import {
   type Profile,
 } from "@workspace/sci-cream";
 
+import { setLocalStorage } from "@/lib/local-storage";
+import { STORAGE_KEYS } from "@/lib/storage-keys";
+
 /** The profile the user chose, its base and flavors either chosen or `"auto"`, read from the mix */
 export type ProfileSetting = (
   | { style: typeof Style.IceCream; tier?: IceCreamTier; base: IceCreamBase | "auto" }
@@ -73,6 +76,21 @@ export function makeProfileSetting(style: Style, flavors: Flavor[] | "auto"): Pr
     case Style.Sorbet:
       return { style, flavors };
   }
+}
+
+/**
+ * The setting that grades a recipe as `profile`'s style and tier, its base and flavors on auto:
+ * for a built-in recipe, whose profile detection reads from its mix, as the crate's tests check.
+ */
+export function profileSettingFor(profile: Profile): ProfileSetting {
+  const setting = makeProfileSetting(profile.style, "auto");
+  const tier = "tier" in profile ? profile.tier : undefined;
+  return tier === undefined ? setting : ({ ...setting, tier } as ProfileSetting);
+}
+
+/** Has the calculator grade its main recipe as `profile` on its next mount */
+export function setCalculatorProfileToStorage(profile: Profile): void {
+  setLocalStorage(STORAGE_KEYS.calculatorProfile, profileSettingFor(profile));
 }
 
 /** `flavors` with `flavor` added, or removed if there, in `Flavor`'s order */

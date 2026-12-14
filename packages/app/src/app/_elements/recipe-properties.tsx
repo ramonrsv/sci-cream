@@ -2,9 +2,10 @@
 
 import { useMemo } from "react";
 
-import { detectProfile } from "@workspace/sci-cream";
+import { detectProfile, type ComposedRanges, type Profile } from "@workspace/sci-cream";
 
 import { PropertiesOverviewView } from "@/app/_elements/properties-overview";
+import { type OverviewProfile } from "@/app/_elements/profile-editor";
 import { PropertiesView } from "@/app/_elements/tables/properties";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import type { RecipeSummary } from "@/lib/recipe/recipe";
@@ -74,21 +75,28 @@ function ShownAsToggle({
   );
 }
 
+/** A recipe's ranges and issues, and what they come from: its own profile, or what it reads as */
+type Graded = ComposedRanges & { graded: { fixed: Profile } | { detected: Profile } };
+
 /**
  * A recipe page's properties: the {@link PropertiesOverviewView}, graded against a profile, or the
  * {@link PropertiesView} table, picked by a toggle at the right end of the header.
  *
- * The profile starts as ice cream with its base and flavors read from the recipe, as the
- * calculator's does, folded to its summary, and the reader can change it in the Overview's profile
- * fold to grade the recipe as another style; that choice is the reader's, remembered under
- * `persistKey`, and is not saved with the recipe. The table keeps its settings under `persistKey`
- * itself, as it did before the toggle, and the Overview keeps its own under `persistKey:overview`.
+ * A recipe with a `profile` of its own, as a built-in has, is graded against it, and the Overview's
+ * profile fold shows it read-only. Otherwise the profile starts as ice cream with its base and
+ * flavors read from the recipe, as the calculator's does, and the reader can change it in the fold
+ * to grade the recipe as another style; that choice is the reader's, remembered under
+ * `persistKey`, and is not saved with the recipe. The fold starts folded to its summary either way.
+ * The table keeps its settings under `persistKey` itself, as it did before the toggle, and the
+ * Overview keeps its own under `persistKey:overview`.
  */
 export function RecipePropertiesView({
   recipe,
+  profile,
   persistKey,
 }: {
   recipe: RecipeSummary;
+  profile?: Profile;
   persistKey?: string;
 }) {
   const [shownAs, setShownAs] = usePersistedState<PropertiesShownAs>(
@@ -104,16 +112,20 @@ export function RecipePropertiesView({
   );
   const profileSetting = profileSettingState[STATE_VAL];
 
-  const { ranges, issues, detected } = useMemo(() => {
+  // Graded against the recipe's own profile where it has one, else against the reader's setting
+  const { ranges, issues, graded } = useMemo((): Graded => {
+    if (profile !== undefined) return { ...getComposedRanges(profile), graded: { fixed: profile } };
     const detected = detectProfile(profileSetting.style, recipe.mixProperties);
-    return { ...getComposedRanges(resolveProfile(profileSetting, detected)), detected };
-  }, [profileSetting, recipe.mixProperties]);
+    return { ...getComposedRanges(resolveProfile(profileSetting, detected)), graded: { detected } };
+  }, [profile, profileSetting, recipe.mixProperties]);
+  const overviewProfile: OverviewProfile =
+    "fixed" in graded ? graded : { settingState: profileSettingState, detected: graded.detected };
 
   const toggle = <ShownAsToggle value={shownAs} onChange={setShownAs} />;
 
   return shownAs === PropertiesShownAs.Overview ? (
     <PropertiesOverviewView
-      profile={{ settingState: profileSettingState, detected }}
+      profile={overviewProfile}
       issues={issues}
       main={recipe}
       ranges={ranges}

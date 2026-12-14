@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   recipeEntryIntro,
   specEntryName,
+  type Profile,
   type RecipeEntryJson,
   type SpecEntryJson,
 } from "@workspace/sci-cream";
@@ -35,6 +36,7 @@ import {
   type SharePayload,
 } from "@/lib/recipe/share";
 import { useFreeOnReplace } from "@/lib/resources/wasm";
+import { setCalculatorProfileToStorage } from "@/lib/sci-cream/profile";
 import { MAX_RECIPES } from "@/lib/styles/sizes";
 
 /** Where the shown recipe comes from: a payload in the URL's fragment, or a built-in entry. */
@@ -136,8 +138,11 @@ export function ShareViewer({
   useFreeOnReplace(resolved?.bridge);
   useFreeOnReplace(resolved?.recipe.mixProperties);
 
-  /** Write the shared recipe anonymously into the chosen slot and open the calculator on it */
-  const openInCalculator = (payload: SharePayload, slot: number) => {
+  /**
+   * Write the shared recipe anonymously into the chosen slot and open the calculator on it; a
+   * built-in's `profile`, loaded into the main slot, has the calculator grade it as its style.
+   */
+  const openInCalculator = (payload: SharePayload, slot: number, profile?: Profile) => {
     const stores = getRecipeStoresFromStorage();
     stores[slot] = {
       name: payload.n,
@@ -145,6 +150,7 @@ export function ShareViewer({
       ...(payload.e ? { evaporation: payload.e } : {}),
     };
     setRecipeStoresToStorage(stores);
+    if (slot === 0 && profile !== undefined) setCalculatorProfileToStorage(profile);
     openCalculator(slot);
   };
 
@@ -208,7 +214,9 @@ export function ShareViewer({
             </a>
           ) : (
             <LoadAction
-              onLoad={(slot) => openInCalculator(payload, slot)}
+              onLoad={(slot) =>
+                openInCalculator(payload, slot, isBuiltIn ? source.entry.profile : undefined)
+              }
               slots={Array.from({ length: MAX_RECIPES }, (_, idx) => idx)}
               slotLabel={makeRecipeId}
               label="Open in calculator"
@@ -230,6 +238,7 @@ export function ShareViewer({
           In an embed, a link to the app opens in a new tab, as the frame can't navigate away. */}
       <RecipeDetailBody
         recipe={recipe}
+        profile={isBuiltIn ? source.entry.profile : undefined}
         isValidIngredient={(name) => bridge.has_ingredient(name)}
         ingredientCategory={(name) => bridgeIngredientCategory(bridge, name)}
         userDefinedNames={userDefinedNames}
