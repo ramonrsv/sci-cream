@@ -8,9 +8,13 @@ import {
   DELTA_TOGGLE_SHORT_LABELS,
 } from "@/app/_elements/selects/delta-toggle-select";
 import { NormMode, NORM_MODE_SHORT_LABELS } from "@/app/_elements/selects/normalize-toggle-select";
+import { DEFAULT_GRID_LAYOUTS, GRID_COLS } from "@/lib/calculator-grid";
+import { LAYOUT_VERSION, layoutFingerprint } from "@/lib/calculator-layout";
 import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
 import type { ProfileSetting } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { REACT_GRID_ROW_HEIGHT } from "@/lib/styles/sizes";
+import { verifyDefined } from "@/lib/util";
 
 import { RecipeID } from "@/__tests__/assets";
 import { makeRecipesTestName, makeRecipesScreenshotFilename } from "@/__tests__/visual/assets";
@@ -523,39 +527,73 @@ test.describe("Visual Regression: Panels, Table Scroll States", () => {
   });
 });
 
-/** Forced panel width (px) that makes the chart panel portrait, so the bars flip horizontal. */
-const HORIZONTAL_CHART_PANEL_WIDTH = 300;
+/** Bar orientations of the properties chart, which it picks from its panel's aspect ratio */
+type ChartOrientation = "horizontal" | "vertical";
+
+/** A panel size (px) */
+type PanelSize = { width: number; height: number };
+
+/** Chart panel size (px) giving each orientation: a portrait box and a landscape one */
+const CHART_PANEL_ORIENTATION_SIZES: Record<ChartOrientation, PanelSize> = {
+  horizontal: { width: 360, height: 640 },
+  vertical: { width: 640, height: 360 },
+};
 
 /**
- * Shrink the chart panel to a portrait box to flip the bars horizontal. Only the width changes,
- * so the panel stays inside its grid cell; then wait for the canvas to redraw.
+ * Size the chart panel to `size` before the page loads, so its orientation doesn't depend on the
+ * default layout. At `md`, the visual project's breakpoint, a stored layout moves it to a
+ * full-width row below the other panels, at least as tall, and a style rule sizes it within.
  */
-async function makePropertiesChartPanelPortrait(page: Page, panel: Locator) {
-  await panel.evaluate((el, width) => {
-    (el as HTMLElement).style.width = `${width}px`;
-  }, HORIZONTAL_CHART_PANEL_WIDTH);
-  await page.waitForTimeout(300);
+async function presetPropertiesChartPanel(page: Page, size: PanelSize) {
+  const md = DEFAULT_GRID_LAYOUTS.md;
+  verifyDefined(md, "No default md layout");
+
+  const y = Math.max(...md.map((item) => item.y + item.h));
+  // Rows are at least the row height each; the margins between them only add to it
+  const cell = { x: 0, y, w: GRID_COLS.md, h: Math.ceil(size.height / REACT_GRID_ROW_HEIGHT) };
+  const layouts = {
+    ...DEFAULT_GRID_LAYOUTS,
+    md: md.map((item) => (item.i === "props-chart" ? { ...item, ...cell } : item)),
+  };
+  const stored = { version: LAYOUT_VERSION, fingerprint: layoutFingerprint(layouts), layouts };
+
+  await page.addInitScript(
+    ([key, value, { width, height }]) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      document.addEventListener("DOMContentLoaded", () => {
+        const style = document.createElement("style");
+        style.textContent = `#properties-chart-panel { width: ${width}px; height: ${height}px; }`;
+        document.head.append(style);
+      });
+    },
+    [STORAGE_KEYS.calculatorLayouts, stored, size] as const,
+  );
 }
 
-test.describe("Visual Regression: Panels, Properties Chart Horizontal Orientation", () => {
-  const testPropertiesChartPanelHorizontal = (recipeIds: RecipeID[]) => {
+test.describe("Visual Regression: Panels, Properties Chart Orientation", () => {
+  const testPropertiesChartPanelOrientation = (
+    orientation: ChartOrientation,
+    recipeIds: RecipeID[],
+  ) => {
     test(
-      makeRecipesTestName("PropertiesChartPanel horizontal", recipeIds),
+      makeRecipesTestName(`PropertiesChartPanel ${orientation}`, recipeIds),
       async ({ page, browserName }) => {
+        await presetPropertiesChartPanel(page, CHART_PANEL_ORIENTATION_SIZES[orientation]);
+
         await goToPageAndPasteRecipes(page, browserName, recipeIds);
         const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-        await makePropertiesChartPanelPortrait(page, panel);
-
         await expect(panel).toHaveScreenshot(
-          makeRecipesScreenshotFilename("properties-chart-panel-horizontal", recipeIds),
+          makeRecipesScreenshotFilename(`properties-chart-panel-${orientation}`, recipeIds),
         );
       },
     );
   };
 
-  testPropertiesChartPanelHorizontal([RecipeID.Main]);
-  testPropertiesChartPanelHorizontal([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+  for (const orientation of ["horizontal", "vertical"] as const) {
+    testPropertiesChartPanelOrientation(orientation, [RecipeID.Main]);
+    testPropertiesChartPanelOrientation(orientation, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+  }
 });
 
 /** Targets (percentage units) on keys the Auto filter keeps for Main, offset so ticks stand out. */
@@ -587,11 +625,10 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
 
   test("PropertiesChartPanel targets, horizontal orientation", async ({ page, browserName }) => {
     await presetBalancingTargets(page, CHART_TARGETS);
+    await presetPropertiesChartPanel(page, CHART_PANEL_ORIENTATION_SIZES.horizontal);
 
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
-
-    await makePropertiesChartPanelPortrait(page, panel);
 
     await expect(panel).toHaveScreenshot("properties-chart-panel-targets-horizontal.png");
   });
