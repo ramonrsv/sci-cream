@@ -430,11 +430,11 @@ function RecipeDetailPanel({
         comments={
           editVersionEnabled ? (
             <EditableComments
-              // Remount on version change so the textarea re-seeds from the newly selected version
+              // Remount on version change so the field re-seeds from the newly selected version
               key={`${entry.id}-v${selectedVersion.version}`}
               initialValue={selectedVersion.comments ?? ""}
               ariaLabel="Recipe comments"
-              textareaClassName="min-h-47"
+              boxClassName="min-h-47"
               persistKey={STORAGE_KEYS.recipeSearchComments}
               onSave={(value) =>
                 onUpdateSavedRecipeVersion(entry, selectedVersion, {

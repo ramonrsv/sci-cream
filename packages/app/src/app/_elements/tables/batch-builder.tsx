@@ -299,8 +299,8 @@ export function BatchBuilder({
           onChange={(notes) => onChange({ ...selection, notes })}
           ariaLabel="Notes"
           placeholder="Procedure notes — ageing, churn temperature, observations…"
-          textareaClassName="min-h-20"
-          textareaTestId="batch-notes"
+          boxClassName="min-h-20"
+          testId="batch-notes"
           persistKey={STORAGE_KEYS.makeRecipeNotes}
         />
       </div>

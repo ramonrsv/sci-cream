@@ -5,6 +5,7 @@
 @import "react-resizable/css/styles.css";
 @import "react-json-view-lite/dist/index.css";
 @import "remark-github-blockquote-alert/alert.css";
+@import "@milkdown/kit/prose/view/style/prosemirror.css";
 
 /* Geist has no pictographs, so the rating glyphs in `lib/rating.ts` would vary with the system
    font. Declared face by face rather than through `@fontsource/noto-emoji/400.css`, which emits
@@ -339,11 +340,36 @@ body {
     @apply border-brd bg-surface text-txt-prim hover:border-brd-hov;
   }
 
-  /* Bordered box for the markdown comment field's textarea and preview; padded, focus-ringed. */
+  /* Bordered frame of a markdown field, holding its toolbar and editing box, rich or source, under
+     one focus ring. The box inside draws nothing of its own. */
   .markdown-field {
-    @apply rounded-lg border px-2 py-1;
+    @apply rounded-lg border;
     @apply border-brd bg-surface hover:border-brd-hov;
-    @apply focus:ring-foc focus:ring-2 focus:outline-none focus:ring-inset;
+    @apply focus-within:ring-foc focus-within:ring-2 focus-within:ring-inset;
+  }
+
+  .markdown-editor,
+  .markdown-source {
+    @apply block w-full bg-transparent focus:outline-none;
+  }
+
+  /* The field's formatting row: a rule under it, and quiet buttons that fill while pressed. */
+  .markdown-toolbar {
+    @apply border-brd border-b;
+  }
+
+  .markdown-toolbar button {
+    @apply text-txt-sec hover:bg-hov hover:text-txt-prim cursor-pointer;
+    @apply aria-pressed:bg-act aria-pressed:text-txt-prim;
+    @apply focus-visible:ring-foc focus-visible:ring-2 focus-visible:outline-none;
+    @apply disabled:cursor-not-allowed disabled:bg-transparent disabled:opacity-40;
+  }
+
+  /* The editor's placeholder, which `lib/markdown-placeholder.ts` sets while the doc is empty: at
+     the start of the empty paragraph, which prose leaves no top margin as the first child. */
+  .markdown-editor.is-empty::before {
+    @apply text-txt-sec pointer-events-none absolute;
+    content: attr(data-placeholder);
   }
 
   /* A single option row in the Headless UI `ThemeSelect` popup, highlighted on focus/selection. */
@@ -930,6 +956,43 @@ body {
   .prose a[data-footnote-backref] {
     display: none;
   }
+}
+
+/* The rich editor's GFM nodes, as Milkdown draws them, shown only as far as reading them needs;
+   they're edited in source mode. Unlayered, to beat typography's list and link styles. A task is
+   a list item Milkdown marks, with no checkbox, so its marker shows its state. */
+/* ProseMirror wraps every list item's text in a paragraph, which typography spaces as one; a
+   tight list, as markdown writes it, renders with no paragraphs, so drop their margins there. */
+.markdown-editor :is(ul, ol)[data-spread="false"] > li > p {
+  margin-block: 0;
+}
+
+.markdown-editor li[data-item-type="task"] {
+  list-style-type: "☐  ";
+}
+
+.markdown-editor li[data-item-type="task"][data-checked="true"] {
+  list-style-type: "☑  ";
+}
+
+/* A footnote's definition, a `dl` of its label and text: on one line, small and muted, as the
+   rendered note's footnotes are. */
+.markdown-editor dl[data-type="footnote_definition"] {
+  @apply text-txt-sec flex gap-2;
+  font-size: 0.875em;
+}
+
+.markdown-editor dl[data-type="footnote_definition"] > :is(dt, dd) {
+  @apply m-0 p-0;
+}
+
+.markdown-editor dl[data-type="footnote_definition"] > dt::after {
+  content: ":";
+}
+
+/* Links are text being edited, so the caret, not the pointer, shows over them */
+.markdown-editor a {
+  cursor: text;
 }
 
 /* Badge rows: preflight makes every image a block, so a paragraph of badges would stack.

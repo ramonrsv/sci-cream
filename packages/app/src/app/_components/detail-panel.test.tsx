@@ -1,8 +1,8 @@
 import "@testing-library/jest-dom/vitest";
 
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
+import { act, render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
 import {
   DeleteAction,
@@ -228,58 +228,108 @@ describe("DeleteAction", () => {
 // ---------------------------------------------------------------------------
 
 describe("EditableComments", () => {
-  beforeEach(() => vi.clearAllMocks());
+  /** A field root whose stored mode is source, where the tests read the textarea's text. */
+  const SOURCE_KEY = "test-comments";
 
-  it("seeds the textarea from initialValue", () => {
-    render(<EditableComments initialValue="hello" onSave={vi.fn()} />);
+  /** Renders `EditableComments` in source mode, letting the stored mode be restored on mount. */
+  const renderSource = async (
+    props: Omit<ComponentProps<typeof EditableComments>, "persistKey">,
+  ) => {
+    const view = render(<EditableComments {...props} persistKey={SOURCE_KEY} />);
+    await act(async () => {});
+    return view;
+  };
+
+  /** Rerenders as {@link renderSource} renders, so a remount restores the stored mode too. */
+  const rerenderSource = async (
+    rerender: (ui: ReactElement) => void,
+    props: Omit<ComponentProps<typeof EditableComments>, "persistKey">,
+    key?: string,
+  ) => {
+    rerender(<EditableComments key={key} {...props} persistKey={SOURCE_KEY} />);
+    await act(async () => {});
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    localStorage.clear();
+    localStorage.setItem(`${SOURCE_KEY}:mode`, JSON.stringify("source"));
+  });
+
+  it("seeds the textarea from initialValue", async () => {
+    await renderSource({ initialValue: "hello", onSave: vi.fn() });
     const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
     expect(textarea.value).toBe("hello");
   });
 
-  it("uses the provided ariaLabel", () => {
-    render(<EditableComments initialValue="" onSave={vi.fn()} ariaLabel="Recipe comments" />);
+  it("seeds the rich editor from initialValue", async () => {
+    localStorage.clear();
+    render(<EditableComments initialValue="**hello**" onSave={vi.fn()} />);
+    const editor = await screen.findByRole("textbox", { name: "Comments" });
+    await waitFor(() => expect(editor.querySelector("strong")).toHaveTextContent("hello"));
+  });
+
+  it("uses the provided ariaLabel", async () => {
+    await renderSource({ initialValue: "", onSave: vi.fn(), ariaLabel: "Recipe comments" });
     expect(screen.getByLabelText("Recipe comments")).toBeInTheDocument();
   });
 
-  it("renders the placeholder when the textarea is empty", () => {
-    render(<EditableComments initialValue="" onSave={vi.fn()} placeholder="Type here…" />);
+  it("uses the provided ariaLabel for the rich editor", async () => {
+    localStorage.clear();
+    render(<EditableComments initialValue="" onSave={vi.fn()} ariaLabel="Recipe comments" />);
+    expect(await screen.findByRole("textbox", { name: "Recipe comments" })).toBeInTheDocument();
+  });
+
+  it("renders the placeholder when the textarea is empty", async () => {
+    await renderSource({ initialValue: "", onSave: vi.fn(), placeholder: "Type here…" });
     expect(screen.getByPlaceholderText("Type here…")).toBeInTheDocument();
   });
 
-  it("tracks edits locally and calls onSave with the latest value", () => {
+  it("tracks edits locally and calls onSave with the latest value", async () => {
     const onSave = vi.fn();
-    render(<EditableComments initialValue="" onSave={onSave} />);
+    await renderSource({ initialValue: "", onSave });
     fireEvent.change(screen.getByLabelText("Comments"), { target: { value: "edited" } });
     fireEvent.click(screen.getByRole("button", { name: "Save comments" }));
     expect(onSave).toHaveBeenCalledWith("edited");
   });
 
-  it("does not reseed the textarea when initialValue changes after mount (consumer must remount)", () => {
-    const { rerender } = render(<EditableComments initialValue="first" onSave={vi.fn()} />);
+  it("does not reseed the textarea when initialValue changes after mount (consumer must remount)", async () => {
+    const { rerender } = await renderSource({ initialValue: "first", onSave: vi.fn() });
     fireEvent.change(screen.getByLabelText("Comments"), { target: { value: "edited" } });
-    rerender(<EditableComments initialValue="second" onSave={vi.fn()} />);
+    await rerenderSource(rerender, { initialValue: "second", onSave: vi.fn() });
     const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
     expect(textarea.value).toBe("edited");
   });
 
-  it("seeds from the new initialValue when remounted via key change", () => {
-    const { rerender } = render(<EditableComments key="a" initialValue="first" onSave={vi.fn()} />);
+  it("seeds from the new initialValue when remounted via key change", async () => {
+    const { rerender } = render(
+      <EditableComments key="a" initialValue="first" onSave={vi.fn()} persistKey={SOURCE_KEY} />,
+    );
+    await act(async () => {});
     fireEvent.change(screen.getByLabelText("Comments"), { target: { value: "edited" } });
-    rerender(<EditableComments key="b" initialValue="second" onSave={vi.fn()} />);
+    await rerenderSource(rerender, { initialValue: "second", onSave: vi.fn() }, "b");
     const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
     expect(textarea.value).toBe("second");
   });
 
-  it("defaults the textarea to min-h-20", () => {
-    render(<EditableComments initialValue="" onSave={vi.fn()} />);
+  it("defaults the box to min-h-20", async () => {
+    await renderSource({ initialValue: "", onSave: vi.fn() });
     expect(screen.getByLabelText("Comments")).toHaveClass("min-h-20");
   });
 
-  it("applies a custom textareaClassName in place of the default", () => {
-    render(<EditableComments initialValue="" onSave={vi.fn()} textareaClassName="min-h-37" />);
+  it("applies a custom boxClassName in place of the default", async () => {
+    await renderSource({ initialValue: "", onSave: vi.fn(), boxClassName: "min-h-37" });
     const textarea = screen.getByLabelText("Comments");
     expect(textarea).toHaveClass("min-h-37");
     expect(textarea).not.toHaveClass("min-h-20");
+  });
+
+  it("applies the box's classes to the rich editor too", async () => {
+    localStorage.clear();
+    render(<EditableComments initialValue="" onSave={vi.fn()} boxClassName="min-h-37" />);
+    const editor = await screen.findByRole("textbox", { name: "Comments" });
+    expect(editor).toHaveClass("min-h-37");
+    expect(editor).not.toHaveClass("min-h-20");
   });
 });
 

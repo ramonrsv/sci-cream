@@ -172,53 +172,53 @@ test.describe("Visual Regression: Recipe Search", () => {
     );
   });
 
-  test("saved recipe - editable comments textarea pre-filled from seed", async ({ page }) => {
+  test("saved recipe - editable comments pre-filled from seed", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
     // Source-filter to Saved so we don't accidentally pick a built-in with the same name
     await page.getByRole("button", { name: "Saved" }).click();
     await selectRecipeByName(page, "Chocolate Ice Cream");
 
-    const textarea = page.getByLabel("Recipe comments");
+    // The rich editor, a contenteditable: it holds text, not a value
+    const comments = page.getByLabel("Recipe comments");
     // Default-to-latest: the seeded v2 comments appear first
-    await expect(textarea).toHaveValue(/Slightly sweeter/);
+    await expect(comments).toContainText("Slightly sweeter");
     await expect(page.getByRole("button", { name: "Save comments" })).toBeAttached();
 
-    textarea.scrollIntoViewIfNeeded();
+    await comments.scrollIntoViewIfNeeded();
     await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
       "recipe-search-saved-comments-prefilled.png",
     );
   });
 
-  test("saved recipe - editable comments textarea empty (placeholder visible)", async ({
-    page,
-  }) => {
+  test("saved recipe - editable comments empty (placeholder visible)", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
     await page.getByRole("button", { name: "Saved" }).click();
     await selectRecipeByName(page, "Sugar-Free Base");
 
-    const textarea = page.getByLabel("Recipe comments");
-    await expect(textarea).toHaveValue("");
+    const comments = page.getByLabel("Recipe comments");
+    await expect(comments).toHaveText("");
+    await expect(comments).toHaveAttribute("data-placeholder", "Add comments…");
     await expect(page.getByRole("button", { name: "Save comments" })).toBeAttached();
 
-    await textarea.scrollIntoViewIfNeeded();
+    await comments.scrollIntoViewIfNeeded();
     await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
       "recipe-search-saved-comments-empty.png",
     );
   });
 
-  test("saved recipe - typed comments shown in textarea (dirty state)", async ({ page }) => {
+  test("saved recipe - typed comments shown in the editor (dirty state)", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
     await page.getByRole("button", { name: "Saved" }).click();
     await selectRecipeByName(page, "Sugar-Free Base");
 
-    const textarea = page.getByLabel("Recipe comments");
-    await textarea.fill("Try with 70% cocoa.");
-    await expect(textarea).toHaveValue("Try with 70% cocoa.");
+    const comments = page.getByLabel("Recipe comments");
+    await comments.fill("Try with 70% cocoa.");
+    await expect(comments).toHaveText("Try with 70% cocoa.");
 
-    await textarea.scrollIntoViewIfNeeded();
+    await comments.scrollIntoViewIfNeeded();
     await expect(page.locator(".search-detail-panel")).toHaveScreenshot(
       "recipe-search-saved-comments-edited.png",
     );

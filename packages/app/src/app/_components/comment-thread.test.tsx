@@ -59,8 +59,18 @@ async function renderThread() {
   await waitFor(() => expect(screen.queryByText("Loading comments…")).not.toBeInTheDocument());
 }
 
-/** Type `text` into whichever composer is currently open. */
+/**
+ * Switch the open composer to its markdown source, a plain textarea jsdom can type into; the
+ * rich editor's own typing is covered in markdown.test.tsx and the e2e tests.
+ */
+function showComposerSource() {
+  const toggle = screen.getByRole("button", { name: "Markdown source" });
+  if (toggle.getAttribute("aria-pressed") !== "true") fireEvent.click(toggle);
+}
+
+/** Type `text` into whichever composer is currently open, through its markdown source. */
 function typeIntoComposer(text: string) {
+  showComposerSource();
   fireEvent.change(screen.getByTestId("comment-input"), { target: { value: text } });
 }
 
@@ -291,6 +301,7 @@ describe("CommentThread per-comment actions", () => {
     await renderThread();
 
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    showComposerSource();
     expect(screen.getByTestId("comment-input")).toHaveValue("before");
 
     typeIntoComposer("after");

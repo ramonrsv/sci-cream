@@ -40,7 +40,7 @@ export const STORAGE_KEYS = {
   ingredientSearchCompositionView: `ingredient-search-composition-view${SCKV}`,
   ingredientShareCompositionView: `ingredient-share-composition-view${SCKV}`,
 
-  // ---- Markdown-field roots, one per render site: ${root}:tab -----------------------------------
+  // ---- Markdown-field roots, one per render site: ${root}:mode ----------------------------------
   recipeSearchComments: "recipe-search-comments",
   makeRecipeNotes: "make-recipe-notes",
 

@@ -139,25 +139,25 @@ export function DeleteAction({
 }
 
 /**
- * Per-comments editor: a {@link MarkdownField} (Write/Preview tabs) seeded from `initialValue`,
- * plus a Save button. State is component-owned by design; parents remount it via a `key` tied to
- * the active entry/version to reseed the field when the underlying record changes.
+ * Per-comments editor: a {@link MarkdownField} (rich text, or its markdown source) seeded from
+ * `initialValue`, plus a Save button. State is component-owned by design; parents remount it via a
+ * `key` tied to the active entry/version to reseed the field when the underlying record changes.
  */
 export function EditableComments({
   initialValue,
   onSave,
   ariaLabel = "Comments",
   placeholder = "Add comments…",
-  textareaClassName = "min-h-20",
+  boxClassName = "min-h-20",
   persistKey,
 }: {
   initialValue: string;
   onSave: (value: string) => void | Promise<void>;
   ariaLabel?: string;
   placeholder?: string;
-  /** Extra classes merged onto the textarea; callers use this to tune its height. */
-  textareaClassName?: string;
-  /** Persistence root for the field's Write/Preview tab; see {@link MarkdownField}. */
+  /** Extra classes merged onto the field's editing box; callers use this to tune its height. */
+  boxClassName?: string;
+  /** Persistence root for the field's rich/source mode; see {@link MarkdownField}. */
   persistKey?: string;
 }) {
   const [edited, setEdited] = useState<string>(initialValue);
@@ -168,7 +168,7 @@ export function EditableComments({
         onChange={setEdited}
         ariaLabel={ariaLabel}
         placeholder={placeholder}
-        textareaClassName={textareaClassName}
+        boxClassName={boxClassName}
         persistKey={persistKey}
       />
       <button onClick={() => onSave(edited)} className="action-button self-end px-2 py-0.5 text-sm">

@@ -148,7 +148,7 @@ export function CommentThread({ subject }: { subject: CommentSubject }) {
           onChange={setDraft}
           ariaLabel={editing ? "Edit comment" : "Comment"}
           placeholder={editing ? "Edit your comment…" : "Add a comment…"}
-          textareaTestId="comment-input"
+          testId="comment-input"
         />
         <ActionError error={error} messages={COMMENT_ERROR_MESSAGES} />
         <div className="flex gap-2">

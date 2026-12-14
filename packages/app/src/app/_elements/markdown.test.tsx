@@ -1,67 +1,265 @@
 import "@testing-library/jest-dom/vitest";
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, act, fireEvent } from "@testing-library/react";
+import { useState } from "react";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, cleanup, act, fireEvent, waitFor } from "@testing-library/react";
 
 import { Markdown, MarkdownField } from "@/app/_elements/markdown";
 
-describe("MarkdownField tab persistence", () => {
+describe("MarkdownField mode persistence", () => {
   const KEY = "test-field";
 
-  /** Renders the field and lets the mount effect that restores the stored tab run. */
+  /** Renders the field and lets the mount effect that restores the stored mode run. */
   const renderField = async (persistKey?: string) => {
     const view = render(<MarkdownField value="body" onChange={() => {}} persistKey={persistKey} />);
     await act(async () => {});
     return view;
   };
 
-  const clickTab = async (name: "Write" | "Preview") => {
-    fireEvent.click(screen.getByRole("tab", { name }));
+  const sourceToggle = () => screen.getByRole("button", { name: "Markdown source" });
+
+  const toggleSource = async () => {
+    fireEvent.click(sourceToggle());
     await act(async () => {});
   };
 
   beforeEach(() => localStorage.clear());
   afterEach(() => cleanup());
 
-  it("defaults to the Write tab", async () => {
+  it("defaults to rich mode", async () => {
     await renderField(KEY);
-    expect(screen.getByRole("tab", { name: "Write" })).toHaveAttribute("aria-selected", "true");
+    expect(sourceToggle()).toHaveAttribute("aria-pressed", "false");
+    expect(await screen.findByRole("textbox", { name: "Comments" })).toHaveAttribute(
+      "contenteditable",
+      "true",
+    );
   });
 
-  it("persists the selected tab under <persistKey>:tab", async () => {
+  it("persists source mode under <persistKey>:mode", async () => {
     await renderField(KEY);
-    await clickTab("Preview");
-    expect(localStorage.getItem(`${KEY}:tab`)).toBe(JSON.stringify("preview"));
+    await toggleSource();
+    expect(localStorage.getItem(`${KEY}:mode`)).toBe(JSON.stringify("source"));
   });
 
-  it("restores a stored tab on mount", async () => {
-    localStorage.setItem(`${KEY}:tab`, JSON.stringify("preview"));
+  it("restores a stored mode on mount", async () => {
+    localStorage.setItem(`${KEY}:mode`, JSON.stringify("source"));
     await renderField(KEY);
-    expect(screen.getByRole("tab", { name: "Preview" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.queryByLabelText("Comments")).not.toBeInTheDocument();
+    expect(sourceToggle()).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByLabelText("Comments")).toHaveValue("body");
   });
 
-  it("falls back to Write when the stored tab is not a valid tab name", async () => {
-    localStorage.setItem(`${KEY}:tab`, JSON.stringify("bogus"));
+  it("falls back to rich when the stored mode is not a valid mode", async () => {
+    // The Write/Preview tabs' old values, as `:tab`'s, or under `:mode`, mean nothing now
+    localStorage.setItem(`${KEY}:mode`, JSON.stringify("write"));
+    localStorage.setItem(`${KEY}:tab`, JSON.stringify("write"));
     await renderField(KEY);
-    expect(screen.getByRole("tab", { name: "Write" })).toHaveAttribute("aria-selected", "true");
+    expect(sourceToggle()).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("keeps each persistKey's tab independent", async () => {
+  it("keeps each persistKey's mode independent", async () => {
     await renderField(KEY);
-    await clickTab("Preview");
+    await toggleSource();
     cleanup();
 
     await renderField("other-field");
-    expect(screen.getByRole("tab", { name: "Write" })).toHaveAttribute("aria-selected", "true");
-    expect(localStorage.getItem(`${KEY}:tab`)).toBe(JSON.stringify("preview"));
+    expect(sourceToggle()).toHaveAttribute("aria-pressed", "false");
+    expect(localStorage.getItem(`${KEY}:mode`)).toBe(JSON.stringify("source"));
   });
 
   it("does not touch storage when persistKey is undefined", async () => {
     await renderField();
-    await clickTab("Preview");
-    expect(screen.getByRole("tab", { name: "Preview" })).toHaveAttribute("aria-selected", "true");
+    await toggleSource();
+    expect(sourceToggle()).toHaveAttribute("aria-pressed", "true");
     expect(localStorage.length).toBe(0);
+  });
+});
+
+describe("MarkdownField rich mode", () => {
+  /** Renders a rich field seeded with `value`, resolving once its editor is up. */
+  const renderRich = async (value: string, onChange = vi.fn()) => {
+    render(<MarkdownField value={value} onChange={onChange} />);
+    const editor = await screen.findByRole("textbox", { name: "Comments" });
+    // The toolbar enables once the editor hands it its commands
+    await waitFor(() => expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled());
+    return { editor, onChange };
+  };
+
+  /** Presses `key` in the editor with Ctrl, ProseMirror's `Mod` off a Mac. */
+  const pressMod = (editor: HTMLElement, key: string, shiftKey = false) =>
+    act(() => {
+      fireEvent.keyDown(editor, { key, ctrlKey: true, shiftKey });
+    });
+
+  const press = (name: string) =>
+    act(() => {
+      fireEvent.click(screen.getByRole("button", { name }));
+    });
+
+  /** The note's last markdown, as the field's parent would hold it. */
+  const lastValue = (onChange: ReturnType<typeof vi.fn>) => onChange.mock.lastCall?.[0];
+
+  afterEach(() => cleanup());
+
+  it("renders seeded markdown formatted", async () => {
+    const { editor } = await renderRich("**bold** and _italic_");
+    expect(editor.querySelector("strong")).toHaveTextContent("bold");
+    expect(editor.querySelector("em")).toHaveTextContent("italic");
+  });
+
+  it("does not call onChange on mount", async () => {
+    const { onChange } = await renderRich("Seeded *note* with\n\n* a list");
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("reloads the editor with a value it didn't write, such as a loaded note", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<MarkdownField value="" onChange={onChange} />);
+    await screen.findByRole("textbox", { name: "Comments" });
+
+    rerender(<MarkdownField value="Loaded **note**" onChange={onChange} />);
+    await waitFor(() =>
+      expect(
+        screen.getByRole("textbox", { name: "Comments" }).querySelector("strong"),
+      ).toHaveTextContent("note"),
+    );
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("keeps the editor it has while its own edits come back as the value", async () => {
+    /** A parent holding the value, as callers do. */
+    function Parent() {
+      const [value, setValue] = useState("word");
+      return <MarkdownField value={value} onChange={setValue} />;
+    }
+    render(<Parent />);
+    const editor = await screen.findByRole("textbox", { name: "Comments" });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled());
+
+    await pressMod(editor, "a");
+    await press("Bold");
+    expect(screen.getByRole("textbox", { name: "Comments" })).toBe(editor);
+    expect(editor.querySelector("strong")).toHaveTextContent("word");
+  });
+
+  it.each([
+    ["Bold", "**word**"],
+    ["Italic", "_word_"],
+    ["Inline code", "`word`"],
+    ["Bullet list", "- word"],
+    ["Numbered list", "1. word"],
+    ["Quote", "> word"],
+  ])("formats the selection with %s", async (button, expected) => {
+    const { editor, onChange } = await renderRich("word");
+    await pressMod(editor, "a");
+    await press(button);
+    expect(lastValue(onChange)).toBe(expected);
+  });
+
+  it("turns a format off where it is on", async () => {
+    const { editor, onChange } = await renderRich("**word**");
+    await pressMod(editor, "a");
+    await press("Bold");
+    expect(lastValue(onChange)).toBe("word");
+  });
+
+  it("presses the buttons of the formats at the selection", async () => {
+    // The editor opens with its cursor at the start, in the quote's bold text
+    await renderRich("> **word**");
+    const pressed = (name: string) => screen.getByRole("button", { name });
+    expect(pressed("Bold")).toHaveAttribute("aria-pressed", "true");
+    expect(pressed("Quote")).toHaveAttribute("aria-pressed", "true");
+    expect(pressed("Italic")).toHaveAttribute("aria-pressed", "false");
+    expect(pressed("Bullet list")).toHaveAttribute("aria-pressed", "false");
+    expect(pressed("Link")).toHaveAttribute("aria-pressed", "false");
+
+    // Bold off at the cursor turns it off for what's typed next, which the button follows
+    await press("Bold");
+    expect(pressed("Bold")).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("emits an empty string for an empty document", async () => {
+    const { editor, onChange } = await renderRich("Some text");
+    await pressMod(editor, "a");
+    act(() => {
+      fireEvent.keyDown(editor, { key: "Backspace" });
+    });
+    expect(lastValue(onChange)).toBe("");
+  });
+
+  it("shows the placeholder only while the document is empty", async () => {
+    const { editor } = await renderRich("");
+    expect(editor).toHaveClass("is-empty");
+    expect(editor).toHaveAttribute("data-placeholder", "Add comments…");
+  });
+
+  it("links the selection through the link popup", async () => {
+    const { editor, onChange } = await renderRich("site");
+    await pressMod(editor, "a");
+    await press("Link");
+    const input = await screen.findByRole("textbox", { name: "Link URL" });
+    fireEvent.change(input, { target: { value: "https://example.com" } });
+    await press("Apply");
+    expect(lastValue(onChange)).toBe("[site](https://example.com)");
+  });
+
+  it("removes a link, keeping its text", async () => {
+    const { editor, onChange } = await renderRich("[site](https://example.com)");
+    await pressMod(editor, "a");
+    await press("Link");
+    expect(await screen.findByRole("textbox", { name: "Link URL" })).toHaveValue(
+      "https://example.com",
+    );
+    await press("Remove");
+    expect(lastValue(onChange)).toBe("site");
+  });
+
+  it("keeps a note's footnotes, table, and task list through rich mode", async () => {
+    const note = [
+      "Sweet (Raphaelson, 2019)[^1].",
+      "",
+      "| Ingredient | Grams |",
+      "| ---------- | ----- |",
+      "| Sugar      | 100   |",
+      "",
+      "- [ ] Age overnight",
+      "- [x] Churn",
+      "",
+      "[^1]: Sugar.",
+    ].join("\n");
+    const { editor, onChange } = await renderRich(note);
+    // An edit and its undo leave the document as seeded, so the last emit is its round trip
+    await pressMod(editor, "a");
+    await press("Bold");
+    await pressMod(editor, "z");
+    const roundTrip = lastValue(onChange);
+    expect(roundTrip).toContain("(Raphaelson, 2019)[^1]");
+    expect(roundTrip).toContain("[^1]: Sugar.");
+    expect(roundTrip).toMatch(/\| Ingredient \| Grams \|/);
+    expect(roundTrip).toMatch(/\| Sugar +\| 100 +\|/);
+    expect(roundTrip).toContain("- [ ] Age overnight");
+    expect(roundTrip).toContain("- [x] Churn");
+  });
+
+  it("shows the editor's markdown in source mode, and loads the source back into the editor", async () => {
+    let value = "word";
+    const onChange = vi.fn((next: string) => (value = next));
+    const { rerender } = render(<MarkdownField value={value} onChange={onChange} />);
+    const editor = await screen.findByRole("textbox", { name: "Comments" });
+    await waitFor(() => expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled());
+    await pressMod(editor, "a");
+    await press("Bold");
+    rerender(<MarkdownField value={value} onChange={onChange} />);
+
+    await press("Markdown source");
+    const textarea = screen.getByLabelText("Comments");
+    expect(textarea).toHaveValue("**word**");
+    expect(screen.getByRole("button", { name: "Bold" })).toBeDisabled();
+
+    fireEvent.change(textarea, { target: { value: "_changed_" } });
+    rerender(<MarkdownField value={value} onChange={onChange} />);
+    await press("Markdown source");
+    const reloaded = await screen.findByRole("textbox", { name: "Comments" });
+    await waitFor(() => expect(reloaded.querySelector("em")).toHaveTextContent("changed"));
   });
 });
 

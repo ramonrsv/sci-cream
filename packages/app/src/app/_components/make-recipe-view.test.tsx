@@ -314,6 +314,8 @@ describe("MakeRecipeView — owner mode", () => {
     fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 
+    // The notes' markdown source is a plain textarea, which jsdom can type into
+    fireEvent.click(screen.getByRole("button", { name: "Markdown source" }));
     fireEvent.change(screen.getByTestId("batch-notes"), { target: { value: "Churn cold." } });
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 

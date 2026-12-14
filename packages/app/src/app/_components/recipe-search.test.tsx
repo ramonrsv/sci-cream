@@ -837,6 +837,11 @@ describe("RecipeSearch", () => {
   });
 
   describe("editable version details (per-version)", () => {
+    // The comments' markdown source is a plain textarea, which jsdom can type into and read back
+    beforeEach(() => {
+      localStorage.setItem(`${STORAGE_KEYS.recipeSearchComments}:mode`, JSON.stringify("source"));
+    });
+
     const savedWithVersions: SavedRecipeJson = {
       id: 42,
       name: "Strawberry Gelato",
