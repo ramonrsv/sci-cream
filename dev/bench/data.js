@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797286679840,
+  "lastUpdate": 1797286741985,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -780736,6 +780736,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a1ecc8b241db03eff408e3c42c7d625989b890c6",
+          "message": "Share one action group\n\nAdd ActionGroup beside SegmentedToggle: a tray of small buttons that\neach act at once, led by an optional icon and name, with a divider\nbefore a trailing action. Move the Balancing Fill group onto it, its\nslot marks drawn by SlotMark. Nothing changes on screen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T15:34:39-05:00",
+          "tree_id": "f5f0dbd4f5ac26fc950122b0f7b27905824eccac",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a1ecc8b241db03eff408e3c42c7d625989b890c6"
+        },
+        "date": 1797286663359,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 92475,
+            "range": "±1.12%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 716622,
+            "range": "±1.32%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 70226,
+            "range": "±1.87%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1443278,
+            "range": "±1.78%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
