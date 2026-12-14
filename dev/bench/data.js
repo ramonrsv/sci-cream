@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797228922169,
+  "lastUpdate": 1797228933997,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -877582,6 +877582,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.74,
             "range": "0.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e555f4e159162e91c67d5fcec7da61eb43ffa000",
+          "message": "Show the Overview on recipe pages\n\nRecipe pages now show a recipe's properties as the Overview, with a\ntoggle back to the properties table. The choice is remembered per\npage. The profile is folded to its summary and is the reader's\ngrading choice, not saved with the recipe.\n\nBoth views sit in the panel frame the properties table already has\non the page. The properties column is wider, so the toggle fits on\nthe header line. PanelHeader's fold gains defaultOpen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T23:55:01-05:00",
+          "tree_id": "24ca7a482db4b177bed661a522c0778f155c0fc1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e555f4e159162e91c67d5fcec7da61eb43ffa000"
+        },
+        "date": 1797228830920,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 70.04,
+            "range": "7.08",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.04,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.99,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 183,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 183,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 65.72,
+            "range": "7.27",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.33",
             "unit": "ms"
           }
         ]
