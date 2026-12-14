@@ -6,6 +6,9 @@ import { GUIDE_SCREENSHOT_SCALE, GUIDE_SCREENSHOTS_SRC } from "./src/lib/guide-s
 
 const PORT = process.env.PORT || "3000";
 
+/* WebKit runs the recipe-fill tests at 2-4x Chromium's time, near the 30 s default on CI. */
+const WEBKIT_TIMEOUT = 60 * 1000;
+
 // See https://playwright.dev/docs/test-configuration.
 export default defineConfig({
   testDir: "./src/__tests__/e2e",
@@ -27,11 +30,11 @@ export default defineConfig({
     /* Test against desktop browsers. */
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "firefox", use: { ...devices["Desktop Firefox"] } },
-    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] }, timeout: WEBKIT_TIMEOUT },
 
     /* Test against mobile viewports. */
     { name: "mobile-chrome", use: { ...devices["Pixel 5"] } },
-    { name: "mobile-safari", use: { ...devices["iPhone 12"] } },
+    { name: "mobile-safari", use: { ...devices["iPhone 12"] }, timeout: WEBKIT_TIMEOUT },
 
     /* Test against branded browsers. */
     // { name: "google-chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
