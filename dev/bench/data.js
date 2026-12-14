@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797289244257,
+  "lastUpdate": 1797289810352,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -783139,6 +783139,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1022593,
             "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "db644adfe4c1f46cca252568989224350fa7e448",
+          "message": "Wrap detail panel actions below the title\n\nWith the Load into group, a search detail panel's actions grew too\nwide for a narrow panel, and as they could neither shrink nor wrap\nthey overflowed onto the title, which was squeezed to a word a line.\nThe header now wraps its actions below the title when both don't\nfit, flush right as a PanelHeader's trailing actions do, and the\nactions wrap among themselves in the narrowest panels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:31:21-05:00",
+          "tree_id": "88c88d12773aa2f70e58188d4aa2d4d43d3a8a27",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/db644adfe4c1f46cca252568989224350fa7e448"
+        },
+        "date": 1797289735940,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 96132,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 746637,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 67888,
+            "range": "±1.91%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1532081,
+            "range": "±0.86%",
             "unit": "ops/sec",
             "extra": "92 samples"
           }
