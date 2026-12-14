@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797286576306,
+  "lastUpdate": 1797286679840,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -890410,6 +890410,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.61,
             "range": "0.42",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "21782843c3334349d8f0c09666ba9fcdda6505cc",
+          "message": "Share one segmented toggle\n\nAdd SegmentedToggle beside Select: a radiogroup of buttons, the\npicked one raised, with an optional mark and sm or xs text. Move the\nrecipe editor's slot toggle and the recipe page's Overview / Table\nswitch onto it, and pull the slot dot or ring into SlotMark. Nothing\nchanges on screen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:52:54-05:00",
+          "tree_id": "f475bfbe9d16e32e34b6cdf7ee37b35081692c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/21782843c3334349d8f0c09666ba9fcdda6505cc"
+        },
+        "date": 1797286549514,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 84.05,
+            "range": "10.16",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 23.7,
+            "range": "7.25",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 23.65,
+            "range": "7.21",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 211,
+            "range": "15.97",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 211,
+            "range": "15.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 79.26,
+            "range": "10.22",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.65,
+            "range": "0.30",
             "unit": "ms"
           }
         ]
