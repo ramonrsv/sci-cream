@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797289810352,
+  "lastUpdate": 1797289891060,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -934059,6 +934059,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/969b0844e1ff73dd881b37ae153121718a7db4e9"
         },
         "date": 1797288642783,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.12,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.7,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2707.9,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "db644adfe4c1f46cca252568989224350fa7e448",
+          "message": "Wrap detail panel actions below the title\n\nWith the Load into group, a search detail panel's actions grew too\nwide for a narrow panel, and as they could neither shrink nor wrap\nthey overflowed onto the title, which was squeezed to a word a line.\nThe header now wraps its actions below the title when both don't\nfit, flush right as a PanelHeader's trailing actions do, and the\nactions wrap among themselves in the narrowest panels.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:31:21-05:00",
+          "tree_id": "88c88d12773aa2f70e58188d4aa2d4d43d3a8a27",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/db644adfe4c1f46cca252568989224350fa7e448"
+        },
+        "date": 1797289761087,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
