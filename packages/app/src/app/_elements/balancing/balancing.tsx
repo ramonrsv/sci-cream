@@ -37,7 +37,7 @@ import {
   useKeyFilterState,
 } from "@/app/_elements/selects/key-filter-select";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
-import { SLOT_MARK_CLASSES } from "@/app/_elements/selects/recipe-select";
+import { SlotMark } from "@/app/_elements/selects/recipe-select";
 import { useOrderKeys } from "@/lib/group-by";
 import {
   applyQtyToggle,
@@ -76,6 +76,7 @@ import {
   type BalanceLocks,
 } from "@workspace/sci-cream";
 
+import { ActionGroup, ActionGroupButton, ActionGroupDivider } from "@/app/_elements/action-group";
 import { IssuesChip } from "@/app/_elements/issues-chip";
 import { PanelHeader } from "@/app/_elements/panel-header";
 import {
@@ -1093,50 +1094,46 @@ export function BalancingView({
 
   const actions = (balancingSupported || nonEmptyRefs.length > 0) && (
     <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
-      <div
-        role="group"
-        aria-label="Fill targets from"
-        className="bg-page flex shrink-0 items-center rounded-lg p-0.5"
+      <ActionGroup
+        ariaLabel="Fill targets from"
+        icon={<ArrowDownToLine size={COMPONENT_ACTION_ICON_SIZE - 9} />}
+        label="Fill"
       >
-        <span className="text-txt-sec flex items-center gap-1 pr-1 pl-1 text-xs" aria-hidden>
-          <ArrowDownToLine size={COMPONENT_ACTION_ICON_SIZE - 9} />
-          Fill
-        </span>
-        <FillButton
-          mark={0}
-          letter="M"
+        <ActionGroupButton
+          mark={<SlotMark idx={0} />}
           onClick={() => onFillTargetsFrom(main)}
           disabled={enabledProps.length === 0 || !mainFillable}
           title="Fill targets for all watched properties from the current recipe"
           testId="balancing-fill-all-main"
-        />
+        >
+          M
+        </ActionGroupButton>
         {nonEmptyRefs.map((ref) => {
           const hasAnyFillable = enabledProps.some((k) => isUsableNumber(getDisplayValue(k, ref)));
           return (
-            <FillButton
+            <ActionGroupButton
               key={ref.id}
-              mark={refs.indexOf(ref) + 1}
-              letter={ref.id.replace(/^Ref\s*/, "").trim() || ref.id}
+              mark={<SlotMark idx={refs.indexOf(ref) + 1} />}
               onClick={() => onFillTargetsFrom(ref)}
               disabled={enabledProps.length === 0 || !hasAnyFillable}
               title={`Fill targets for all watched properties from ${ref.id}`}
               testId={`balancing-fill-all-${ref.id}`}
-            />
+            >
+              {ref.id.replace(/^Ref\s*/, "").trim() || ref.id}
+            </ActionGroupButton>
           );
         })}
-        <span aria-hidden className="bg-brd mx-0.5 h-3.5 w-px" />
-        <button
-          type="button"
-          className={`${FILL_BUTTON_CLASSES} text-txt-sec px-1`}
+        <ActionGroupDivider />
+        <ActionGroupButton
+          tone="secondary"
           onClick={onClearAllTargets}
           disabled={Object.keys(targets).length === 0}
           title="Clear all target values"
-          aria-label="Clear all target values"
-          data-testid="balancing-clear-targets"
+          testId="balancing-clear-targets"
         >
           <Eraser size={COMPONENT_ACTION_ICON_SIZE - 8} aria-hidden />
-        </button>
-      </div>
+        </ActionGroupButton>
+      </ActionGroup>
       {balancingSupported && (
         <BalanceButton
           onBalance={onBalance}
@@ -1182,52 +1179,6 @@ export function BalancingView({
       </div>
       {enabledProps.length > 0 && <TargetLegend />}
     </div>
-  );
-}
-
-/** Classes shared by the buttons in the Balancing header's fill group */
-const FILL_BUTTON_CLASSES =
-  "focus-visible:ring-foc flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 " +
-  "text-xs font-semibold whitespace-nowrap hover:bg-surface focus-visible:ring-2 " +
-  "focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40";
-
-/**
- * A button in the Balancing header's fill group, filling every watched target from one recipe. It
- * carries the recipe's slot mark from the editor's slot toggle, solid for the recipe and a ring or
- * a dashed ring for the references, so the letter reads as the same recipe across the page.
- */
-function FillButton({
-  mark,
-  letter,
-  onClick,
-  disabled,
-  title,
-  testId,
-}: {
-  /** The recipe's index among the slots, choosing its mark from {@link SLOT_MARK_CLASSES} */
-  mark: number;
-  letter: string;
-  onClick: () => void;
-  disabled: boolean;
-  title: string;
-  testId: string;
-}) {
-  return (
-    <button
-      type="button"
-      className={`${FILL_BUTTON_CLASSES} text-txt-prim`}
-      onClick={onClick}
-      disabled={disabled}
-      title={title}
-      aria-label={title}
-      data-testid={testId}
-    >
-      <span
-        aria-hidden
-        className={`box-border size-2 shrink-0 rounded-full ${SLOT_MARK_CLASSES[mark] ?? ""}`}
-      />
-      {letter}
-    </button>
   );
 }
 
