@@ -209,15 +209,18 @@ export function propertiesCaption(qtyToggle: QtyToggle, deltaToggle: DeltaToggle
  * Renders all provided recipes as columns; the caller is responsible for slot filtering.
  *
  * `toolbarPrefix` leads the header line; the panel wrapper passes its drag handle there.
+ * `trailing` goes at its right end, such as a recipe page's toggle to the Overview.
  */
 export function PropertiesView({
   recipes,
   toolbarPrefix,
+  trailing,
   defaultSelected = DEFAULT_SELECTED_PROPERTIES,
   persistKey,
 }: {
   recipes: RecipeSummary[];
   toolbarPrefix?: ReactNode;
+  trailing?: ReactNode;
   defaultSelected?: Set<PropKey>;
   persistKey?: string;
 }) {
@@ -318,6 +321,7 @@ export function PropertiesView({
         toolbarPrefix={toolbarPrefix}
         settings={{ content: settings, changed: settingsChanged }}
         caption={propertiesCaption(qtyToggle, shownDelta)}
+        trailing={trailing}
       />
       <div
         data-testid="properties-table-pane"

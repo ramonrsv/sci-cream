@@ -39,6 +39,8 @@ export interface PanelHeaderProps {
     summary: ReactNode;
     /** Where to remember whether it's folded */
     persistKey?: string;
+    /** Whether it starts unfolded, until the reader folds or unfolds it; unfolded by default */
+    defaultOpen?: boolean;
     content: ReactNode;
   };
 }
@@ -87,6 +89,7 @@ export function PanelHeader({
             label={fold.label}
             summary={fold.summary}
             persistKey={fold.persistKey}
+            defaultOpen={fold.defaultOpen}
             testIdPrefix="panel-fold"
           >
             {fold.content}

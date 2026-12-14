@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { RecipeTable } from "@/app/_elements/tables/recipe";
-import { PropertiesView } from "@/app/_elements/tables/properties";
+import { RecipePropertiesView } from "@/app/_elements/recipe-properties";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { Markdown } from "@/app/_elements/markdown";
 import { builtInIngredientHref } from "@/lib/built-in-link";
@@ -27,15 +27,16 @@ export function RecipeComments({
 }
 
 /**
- * Shared body of a recipe detail view: the ingredient table beside the mix-properties view, with
- * optional comments below. Used by the recipe-search detail panel and the share viewer.
+ * Shared body of a recipe detail view: the ingredient table beside the recipe's properties, as the
+ * Overview or the table (see {@link RecipePropertiesView}), with optional comments below. Used by
+ * the recipe-search detail panel and the share viewer.
  *
  * A built-in ingredient's name in the table links to its page, unless one of `userDefinedNames`,
  * the names of the user-defined specs the recipe is calculated with, replaces it in the
  * calculation; in a new tab with `linksInNewTab`, as for {@link RecipeComments}.
  *
  * `toolbarStart` overlays an always-present invisible spacer in the table's toolbar band,
- * height-matched to {@link PropertiesView}'s toolbar so the two tables line up. `comments` renders
+ * height-matched to the properties' header line so the two tables line up. `comments` renders
  * beneath the body — {@link RecipeComments} for read-only text, or the caller's editable widget.
  */
 export function RecipeDetailBody({
@@ -78,7 +79,7 @@ export function RecipeDetailBody({
           />
         </div>
         <div
-          className="flex max-w-65 min-w-50 flex-1 basis-35 flex-col"
+          className="flex max-w-90 min-w-60 flex-1 basis-60 flex-col"
           style={{ maxHeight: `${STD_COMPONENT_H_PX}px` }}
         >
           {/* Framed as a panel, unlike the recipe table beside it, so it reads as a view of the
@@ -89,7 +90,7 @@ export function RecipeDetailBody({
             className="data-card flex min-h-0 flex-col *:min-h-0"
             data-testid="recipe-properties-frame"
           >
-            <PropertiesView recipes={[recipe]} persistKey={persistKey} />
+            <RecipePropertiesView recipe={recipe} persistKey={persistKey} />
           </div>
         </div>
       </div>

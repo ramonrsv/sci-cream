@@ -60,7 +60,7 @@ test.describe("Recipe Share Links", () => {
     await expect(page.getByTitle("Grams of water evaporated during preparation")).toContainText(
       "50",
     );
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
     await expect(page.getByText("Ripen overnight before churning.")).toBeVisible();
     await expect(page.getByTestId("share-unresolved-warning")).toHaveCount(0);
   });
@@ -74,7 +74,7 @@ test.describe("Recipe Share Links", () => {
 
     // Properties are still shown, calculated from the rows that resolve (like the editor)
     await expect(page.getByTestId("share-unresolved-warning")).toBeVisible();
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
     // The unknown row is still listed, flagged with the invalid-ingredient styling
     const unknownCell = page.getByRole("cell", { name: "Not A Real Ingredient" });
     await expect(unknownCell).toBeVisible();
@@ -119,7 +119,7 @@ test.describe("Recipe Share Links", () => {
 
     await expect(page.getByRole("heading", { name: "Dialog Shared" })).toBeVisible();
     await expectIngredientCells(page, getLightRecipe(RecipeID.Main));
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
   });
 
   test("user-defined specs are inlined only with per-ingredient consent", async ({ page }) => {
@@ -147,7 +147,7 @@ test.describe("Recipe Share Links", () => {
     // With the spec inlined, the full recipe resolves and the warning disappears
     await goToPageAndWaitFor(page, withSpec);
     await expect(page.getByTestId("share-unresolved-warning")).toHaveCount(0);
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
   });
 
   test("embed route renders chromeless inside a third-party iframe", async ({

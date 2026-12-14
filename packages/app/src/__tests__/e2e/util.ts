@@ -202,6 +202,12 @@ export function getPropertiesPanelKeyFilterSelectBox(page: Page) {
  */
 const PROPERTIES_VIEW = "#properties-view";
 
+/** On a recipe's page, show its properties as the table rather than the Overview */
+export async function showRecipePropertiesAsTable(page: Page) {
+  await page.getByTestId("properties-shown-as-table").click();
+  await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+}
+
 /** Choose the properties view's properties filter, through its settings */
 export async function setPropertiesPanelKeyFilter(page: Page, keyFilter: KeyFilter) {
   await setPanelSetting(page, PROPERTIES_VIEW, "#key-filter-select", keyFilter);

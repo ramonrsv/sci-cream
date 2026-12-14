@@ -479,7 +479,7 @@ describe("RecipeSearch", () => {
       // The panel still mounts (heading + mix properties render) despite the thrown calc; the
       // evaporated-amount cell carries the error as its tooltip and the invalid-value outline.
       expect(within(detailPanel).getByRole("heading", { name: "Evap Overflow" })).toBeVisible();
-      expect(within(detailPanel).getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(within(detailPanel).getByTestId("overview-rows")).toBeInTheDocument();
       const readout = within(detailPanel).getByTitle(/Invalid evaporation/);
       expect(readout).toHaveTextContent("500");
       expect(readout).toHaveClass("outline-red-400");
@@ -1038,10 +1038,32 @@ describe("RecipeSearch", () => {
 
   describe("Select persistence", () => {
     const QTY_KEY = `${STORAGE_KEYS.recipeSearchPropertiesView}:qty`;
+    const SHOWN_AS_KEY = `${STORAGE_KEYS.recipeSearchPropertiesView}:shown-as`;
+
+    it("shows the Overview first, and remembers a switch to the table", async () => {
+      render(<RecipeSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      await act(async () => {});
+
+      expect(screen.getByRole("heading", { name: "Overview" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Overview" })).toHaveAttribute(
+        "aria-checked",
+        "true",
+      );
+
+      fireEvent.click(screen.getByRole("radio", { name: "Table" }));
+      await act(async () => {});
+
+      expect(screen.getByRole("heading", { name: "Properties" })).toBeInTheDocument();
+      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(localStorage.getItem(SHOWN_AS_KEY)).toBe(JSON.stringify("table"));
+    });
 
     it("writes the QtyToggle leaf key when the PropertiesView select changes", async () => {
       const { container } = render(<RecipeSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("radio", { name: "Table" }));
       await act(async () => {});
 
       await setQtyToggle(container, QtyToggle.Quantity);
@@ -1052,6 +1074,7 @@ describe("RecipeSearch", () => {
 
     it("restores the QtyToggle value in PropertiesView on remount", async () => {
       localStorage.setItem(QTY_KEY, JSON.stringify(QtyToggle.Quantity));
+      localStorage.setItem(SHOWN_AS_KEY, JSON.stringify("table"));
       const { container } = render(<RecipeSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
       await act(async () => {});
@@ -1073,7 +1096,7 @@ describe("RecipeSearch", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
 
-      // Typing re-renders PropertiesView, re-reading recipe.mixProperties; before the fix that hit
+      // Typing re-renders the properties, re-reading recipe.mixProperties; before the fix that hit
       // the freed object and threw "null pointer passed to rust" (the reported crash).
       expect(() =>
         fireEvent.change(screen.getByPlaceholderText("Search by name, author, or ingredient…"), {
@@ -1081,9 +1104,9 @@ describe("RecipeSearch", () => {
         }),
       ).not.toThrow();
 
-      // Properties table re-rendered (its "Property" header is present), proving a live object.
+      // The Overview's rows re-rendered, reading each value, proving a live object.
       const detailPanel = document.querySelector(".search-detail-panel") as HTMLElement;
-      expect(within(detailPanel).getByText("Property")).toBeInTheDocument();
+      expect(within(detailPanel).getByTestId("overview-rows")).toBeInTheDocument();
     });
   });
 

@@ -80,10 +80,10 @@ describe("ShareViewer", () => {
       expect(await screen.findByRole("heading", { name: "Shared Base" })).toBeVisible();
       const wholeMilk = screen.getByRole("cell", { name: "Whole Milk" });
       expect(wholeMilk).toBeVisible();
-      // Scoped to the ingredient table, as the properties table has a "Sucrose" row too
+      // Scoped to the ingredient table, as the properties may have a "Sucrose" row too
       const recipeTable = wholeMilk.closest("table")!;
       expect(within(recipeTable).getByRole("cell", { name: "Sucrose" })).toBeVisible();
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
       expect(screen.queryByTestId("share-unresolved-warning")).not.toBeInTheDocument();
       expect(screen.queryByTestId("share-error")).not.toBeInTheDocument();
     });
@@ -104,7 +104,7 @@ describe("ShareViewer", () => {
 
       await screen.findByRole("heading", { name: "With Spec" });
       expect(screen.queryByTestId("share-unresolved-warning")).not.toBeInTheDocument();
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
     });
 
     it("links a built-in ingredient to its page, in place", async () => {
@@ -151,7 +151,7 @@ describe("ShareViewer", () => {
       await renderWithHash(await encodeSharePayload(makeSharePayload("Partly Unknown", rows)));
 
       expect(await screen.findByTestId("share-unresolved-warning")).toBeVisible();
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
       expect(screen.getByRole("cell", { name: "Not A Real Ingredient" })).toHaveClass(
         /outline-red-400/,
       );
@@ -176,7 +176,7 @@ describe("ShareViewer", () => {
       expect(readout).toBeInTheDocument();
       expect(readout).toHaveClass("outline-red-400");
       expect(readout).toHaveTextContent("500");
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
       expect(screen.queryByTestId("share-error")).not.toBeInTheDocument();
     });
   });
@@ -322,7 +322,7 @@ describe("ShareViewer", () => {
       );
       expect(screen.getByText("built-in")).toBeVisible();
       expect(screen.getByRole("cell", { name: "Skimmed Milk Powder" })).toBeVisible();
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
     });
 
     it("shows its data file's intro, collapsed", () => {
@@ -406,7 +406,7 @@ describe("ShareViewer", () => {
       // the re-render must read only live objects.
       await changeHash(await encodeSharePayload(makeSharePayload("Second", ROWS)));
       await screen.findByRole("heading", { name: "Second" });
-      expect(screen.getByTestId("properties-table-pane")).toBeInTheDocument();
+      expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
     });
   });
 });

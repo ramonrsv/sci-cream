@@ -16,6 +16,7 @@ import {
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
   selectRecipeByName,
+  showRecipePropertiesAsTable,
   presetBalancingSelection,
   locateBalancingRowByKeyAndExpectVisible,
   selectBalancingKeyFilterCustom,
@@ -58,6 +59,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         page.setViewportSize(viewport);
         await goToPageAndWaitFor(page, "/recipes");
         await selectRecipeByName(page, "Standard Base");
+        await showRecipePropertiesAsTable(page);
 
         // A recipe's page has no references, so its longest caption is "grams in the mix"
         await setPropertiesPanelQtyToggle(page, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);

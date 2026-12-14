@@ -156,6 +156,8 @@ const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Custom] = [KeyFilter.Auto
  * against folds down to a summary. Then a row per property, with its value, status and range
  * meter; a property picked without a range shows its value alone, ungraded.
  *
+ * `trailing` goes at the header line's right end, such as a recipe page's toggle to the table.
+ * `profileDefaultOpen` says whether the profile starts unfolded, as it does by default.
  * `persistKey` roots where it remembers its property filter and whether its profile is folded.
  */
 export function PropertiesOverviewView({
@@ -164,6 +166,8 @@ export function PropertiesOverviewView({
   main,
   ranges,
   toolbarPrefix,
+  trailing,
+  profileDefaultOpen,
   persistKey,
 }: {
   profile: ProfileProps;
@@ -171,6 +175,8 @@ export function PropertiesOverviewView({
   main: RecipeSummary;
   ranges: ReadonlyMap<PropKey, PropRange>;
   toolbarPrefix?: ReactNode;
+  trailing?: ReactNode;
+  profileDefaultOpen?: boolean;
   persistKey?: string;
 }) {
   const ranged = (key: PropKey) => ranges.has(key);
@@ -225,10 +231,12 @@ export function PropertiesOverviewView({
         title="Overview"
         toolbarPrefix={toolbarPrefix}
         settings={{ content: settings, changed: !auto }}
+        trailing={trailing}
         fold={{
           label: "Profile",
           summary: profileSummary(resolveProfile(setting, profile.detected)),
           persistKey: leafKey(persistKey, "profile-open"),
+          defaultOpen: profileDefaultOpen,
           content: <ProfileEditor {...profile} />,
         }}
       >

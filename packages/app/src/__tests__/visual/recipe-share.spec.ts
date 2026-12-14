@@ -30,7 +30,7 @@ async function goToShareLink(
 test.describe("Visual Regression: Recipe Share Viewer", () => {
   test("share viewer - light", async ({ page }) => {
     await goToShareLink(page, "Shared Main", getLightRecipe(RecipeID.Main), { evaporation: 50 });
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     // Fit all content in the viewport: the FPD canvas only rasterizes while on-screen, so an
     // element screenshot of the taller-than-viewport viewer would capture it blank otherwise.
@@ -41,7 +41,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
   test("share viewer - dark", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await goToShareLink(page, "Shared Main", getLightRecipe(RecipeID.Main), { evaporation: 50 });
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-dark.png");
@@ -52,7 +52,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
       comments:
         "Age the mix overnight at 4 °C, then churn cold. A pinch of salt lifts the flavour.",
     });
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-comments.png");
@@ -73,7 +73,7 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     // The iframe size suggested by the share dialog's copyable snippet
     await page.setViewportSize({ width: 600, height: 675 });
     await goToShareLink(page, "Embedded Main", getLightRecipe(RecipeID.Main), { embed: true });
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed.png");
   });
@@ -83,14 +83,14 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await page.setViewportSize({ width: 600, height: 675 });
     await goToPageAndWaitFor(page, "/share/embed/recipes/underbelly/standard-base");
     await expect(page.getByTestId("share-viewer")).toBeVisible();
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("share-embed-built-in.png");
   });
 
   test("built-in recipe page", async ({ page }) => {
     await goToPageAndWaitFor(page, "/recipes/underbelly/standard-base");
-    await expect(page.getByTestId("properties-table-pane")).toBeVisible();
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect(page.getByTestId("share-viewer")).toHaveScreenshot("recipe-page.png");
