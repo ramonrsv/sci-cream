@@ -33,6 +33,7 @@
     "dev:turbopack": "next dev --turbopack",
     "dev:webpack": "next dev --webpack",
     "start": "next start",
+    "open:viewports": "pnpm tsx ./scripts/open-viewports.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:baseline": "pnpm tsx ./scripts/baseline.ts",
