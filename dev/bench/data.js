@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797230378815,
+  "lastUpdate": 1797230486000,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -771155,6 +771155,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "000bd34a244f9a2f95721772bb5b4c4fe0d64993",
+          "message": "Grade built-in recipes by their own profile\n\nA built-in's recipe page and share viewer grade it against the\nprofile its source gives it, and the Overview's profile fold shows\nthat profile read-only, with a chip per flavor. Loading a built-in\ninto the main slot has the calculator grade it as its own style, its\nbase and flavors on auto, which read back as its profile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T00:30:06-05:00",
+          "tree_id": "a05139ae723e936eb31d49243baefd92d982da75",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/000bd34a244f9a2f95721772bb5b4c4fe0d64993"
+        },
+        "date": 1797230397558,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65840,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 589844,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52954,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1209353,
+            "range": "±0.17%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
