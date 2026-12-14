@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797287778455,
+  "lastUpdate": 1797287831206,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -728503,6 +728503,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 802.75,
             "range": "35.42",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "21782843c3334349d8f0c09666ba9fcdda6505cc",
+          "message": "Share one segmented toggle\n\nAdd SegmentedToggle beside Select: a radiogroup of buttons, the\npicked one raised, with an optional mark and sm or xs text. Move the\nrecipe editor's slot toggle and the recipe page's Overview / Table\nswitch onto it, and pull the slot dot or ring into SlotMark. Nothing\nchanges on screen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:52:54-05:00",
+          "tree_id": "f475bfbe9d16e32e34b6cdf7ee37b35081692c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/21782843c3334349d8f0c09666ba9fcdda6505cc"
+        },
+        "date": 1797287727773,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 53.63,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 53.38,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 81.5,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3246.5,
+            "range": "29.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 346.25,
+            "range": "4.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 363.25,
+            "range": "4.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 678.75,
+            "range": "10.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 32710.88,
+            "range": "134.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.95,
+            "range": "0.72",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 76.95,
+            "range": "129.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 92.37,
+            "range": "82.26",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 850,
+            "range": "19.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 50.13,
+            "range": "2.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 52.88,
+            "range": "2.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.5,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 52.5,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 149.63,
+            "range": "9.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 119.75,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.04,
+            "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 40.19,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 845.25,
+            "range": "30.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 925.25,
+            "range": "27.00",
             "unit": "ms"
           }
         ]
