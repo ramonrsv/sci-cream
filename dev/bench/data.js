@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797156630423,
+  "lastUpdate": 1797227748175,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -914851,6 +914851,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/26841e72e3ccda014ceae941644e7dc3845ca4f1"
         },
         "date": 1797155325524,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1347.65,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 409.05,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2116.17,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 659.5,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 791.66,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2662.82,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "511b2f97e7cc6671d22b09c76a7bc5d7327b629a",
+          "message": "Frame the property tables on the pages\n\nThe recipe page's Properties table and the ingredient page's\nComposition table now sit in a bordered, rounded frame, ready for\nthe Overview to share it. The recipe ingredient table stays\nunframed. PanelHeader insets the name with pl-3 when there is no\ntoolbarPrefix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T21:21:53-05:00",
+          "tree_id": "c14065a4f2cddd343abe3ec851f5e3952f3255c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/511b2f97e7cc6671d22b09c76a7bc5d7327b629a"
+        },
+        "date": 1797227670987,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
