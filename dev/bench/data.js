@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797233521258,
+  "lastUpdate": 1797233550318,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -882066,6 +882066,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.6,
             "range": "0.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b07c310042115df0cce96281e6b435b2a5bee7ef",
+          "message": "Show the mix by category on recipe pages\n\nA thin bar above a recipe page's ingredient table splits the mix by\ningredient category, sized by each one's grams, with a legend naming\neach and its percent. Shares under 1% draw as a sliver and keep their\npercent in the bar's label only. The toolbar band above the table now\nshows only when it holds something, such as the version select.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T02:12:28-05:00",
+          "tree_id": "3eec6a5be31b51478fb3d254ac135b309ccd7386",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b07c310042115df0cce96281e6b435b2a5bee7ef"
+        },
+        "date": 1797233460032,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 56.06,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.31,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.27,
+            "range": "0.92",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 146.5,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 146.5,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.01,
+            "range": "4.10",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.34,
+            "range": "0.37",
             "unit": "ms"
           }
         ]
