@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797228577085,
+  "lastUpdate": 1797228581731,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -891194,6 +891194,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/511b2f97e7cc6671d22b09c76a7bc5d7327b629a"
         },
         "date": 1797227882230,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7ff9ff2c28c2ea88fab314c89caa4a22741b7216",
+          "message": "End page panel frames at their last row\n\nThe Properties and Composition frames on the recipe and ingredient\npages had a fixed height, so short tables left empty space below\ntheir last row. They now end at their last row and stop at 596px,\nwhere long tables scroll inside the frame as before.\n\nThe fixed height kept the comments below from moving when switching\nentries. They now move only for entries shorter than the cap.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T21:32:51-05:00",
+          "tree_id": "24f130a51a8fbb9626fdb3570670f8d38d17991d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7ff9ff2c28c2ea88fab314c89caa4a22741b7216"
+        },
+        "date": 1797228580873,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
