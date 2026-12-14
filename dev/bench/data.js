@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797274346569,
+  "lastUpdate": 1797274352112,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -901050,6 +901050,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a4d658d1a6dddb4603f61739df1d0e96f272f820"
         },
         "date": 1797269658103,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd887e4f23554fdd5dead4a04d0c6c6638a30db8",
+          "message": "Rearrange the default layouts for the Overview\n\nThe redesigned Overview panel moves up beside the recipe editor in\nevery default layout, where it sat last, below every other panel. The\nrest are rearranged around it at each breakpoint.\n\nThe ?grid-debug overlay's copied layout lines gain the four-space\nindent makeDefaultLayouts declares them with, so they paste in place.\n\nThe panel keys are unchanged, so the stored layouts' fingerprint is\ntoo: saved layouts keep their arrangement; only those without one, or\nreset, take the new defaults.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T13:31:38-05:00",
+          "tree_id": "0072ad3ee01a26c3c3a0661480ac4ce9fdf24da2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd887e4f23554fdd5dead4a04d0c6c6638a30db8"
+        },
+        "date": 1797274350919,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
