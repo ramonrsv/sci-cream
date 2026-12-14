@@ -78,12 +78,17 @@ export function RecipeDetailBody({
           />
         </div>
         <div
-          className="max-w-65 min-w-50 flex-1 basis-35"
-          style={{ height: `${STD_COMPONENT_H_PX}px` }}
+          className="flex max-w-65 min-w-50 flex-1 basis-35 flex-col"
+          style={{ maxHeight: `${STD_COMPONENT_H_PX}px` }}
         >
           {/* Framed as a panel, unlike the recipe table beside it, so it reads as a view of the
-              recipe rather than more of the table; it has no drag handle, so its name is inset. */}
-          <div className="data-card h-full" data-testid="recipe-properties-frame">
+              recipe rather than more of the table; it has no drag handle, so its name is inset.
+              The frame ends at its last row, up to the column's cap, past which the view scrolls,
+              so a short table leaves no empty space in it or gap before the comments. */}
+          <div
+            className="data-card flex min-h-0 flex-col *:min-h-0"
+            data-testid="recipe-properties-frame"
+          >
             <PropertiesView recipes={[recipe]} persistKey={persistKey} />
           </div>
         </div>

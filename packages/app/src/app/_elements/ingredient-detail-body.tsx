@@ -129,12 +129,16 @@ export function IngredientDetailBody({
         <SpecDocLinks entry={entry} />
       </div>
       <div
-        className="max-w-65 min-w-50 flex-1 basis-35"
-        style={{ height: `${STD_COMPONENT_H_PX}px` }}
+        className="flex max-w-65 min-w-50 flex-1 basis-35 flex-col"
+        style={{ maxHeight: `${STD_COMPONENT_H_PX}px` }}
       >
         {ingredient ? (
-          // Framed as a panel, as on a recipe page, apart from the spec beside it.
-          <div className="data-card h-full" data-testid="ingredient-composition-frame">
+          // Framed as a panel, as on a recipe page, apart from the spec beside it; it ends at its
+          // last row, up to the column's cap, past which the view scrolls.
+          <div
+            className="data-card flex min-h-0 flex-col *:min-h-0"
+            data-testid="ingredient-composition-frame"
+          >
             <CompositionView composition={ingredient.composition} persistKey={persistKey} />
           </div>
         ) : (
