@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797269515600,
+  "lastUpdate": 1797269563161,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -776329,6 +776329,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.38%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a4d658d1a6dddb4603f61739df1d0e96f272f820",
+          "message": "Add a script to open the app at each viewport\n\npnpm open:viewports [path] opens a headed Chromium window per viewport\nthe visual tests capture, touch input included, each titled with its\nviewport's name.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T11:30:53-05:00",
+          "tree_id": "994985b19eb453d6abfe470970b7af09dba18404",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a4d658d1a6dddb4603f61739df1d0e96f272f820"
+        },
+        "date": 1797269487568,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 97225,
+            "range": "±1.99%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 699710,
+            "range": "±1.85%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 68781,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1500011,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
