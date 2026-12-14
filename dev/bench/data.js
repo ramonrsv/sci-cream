@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797230607649,
+  "lastUpdate": 1797230612555,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -894540,6 +894540,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/4d0766bd0068a09a49f8705cd81d0e8bfce3d645"
         },
         "date": 1797230189044,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "000bd34a244f9a2f95721772bb5b4c4fe0d64993",
+          "message": "Grade built-in recipes by their own profile\n\nA built-in's recipe page and share viewer grade it against the\nprofile its source gives it, and the Overview's profile fold shows\nthat profile read-only, with a chip per flavor. Loading a built-in\ninto the main slot has the calculator grade it as its own style, its\nbase and flavors on auto, which read back as its profile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T00:30:06-05:00",
+          "tree_id": "a05139ae723e936eb31d49243baefd92d982da75",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/000bd34a244f9a2f95721772bb5b4c4fe0d64993"
+        },
+        "date": 1797230611405,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
