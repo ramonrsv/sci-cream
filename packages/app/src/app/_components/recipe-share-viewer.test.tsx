@@ -10,7 +10,6 @@ import { allRecipeEntries, recipeEntryId, type LightRecipe } from "@workspace/sc
 import { ShareViewer } from "./recipe-share-viewer";
 import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { USER_DEFINED_FRUCTOSE_SPEC } from "@/__tests__/seed-assets";
-import { selectOptionByLabel } from "@/__tests__/unit/select";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import {
@@ -222,7 +221,7 @@ describe("ShareViewer", () => {
       const payload = makeSharePayload("To Calculator", ROWS, 50);
       await renderWithHash(await encodeSharePayload(payload));
 
-      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Recipe" }));
 
       expect(routerPush).toHaveBeenCalledWith("/calculator");
       const stores = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]");
@@ -242,10 +241,7 @@ describe("ShareViewer", () => {
           <ShareViewer />
         </RetainedStateContext>,
       );
-      await screen.findByRole("button", { name: "Open in calculator" });
-      await selectOptionByLabel("Target slot", "Ref B");
-
-      fireEvent.click(screen.getByRole("button", { name: "Open in calculator" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Ref B" }));
 
       const stores = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]");
       expect(stores[2].name).toBe("To Ref B");
@@ -255,7 +251,7 @@ describe("ShareViewer", () => {
     it("leaves the calculator's profile for a shared recipe, which has none", async () => {
       await renderWithHash(await encodeSharePayload(makeSharePayload("Shared", ROWS)));
 
-      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Recipe" }));
 
       expect(localStorage.getItem(STORAGE_KEYS.calculatorProfile)).toBeNull();
     });
@@ -267,7 +263,9 @@ describe("ShareViewer", () => {
       await renderWithHash(encoded, <ShareViewer embed />);
 
       await screen.findByRole("heading", { name: "Embedded" });
-      expect(screen.queryByRole("button", { name: "Open in calculator" })).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("group", { name: "Open in calculator as" }),
+      ).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
         "href",
         `/share#${encoded}`,
@@ -349,7 +347,7 @@ describe("ShareViewer", () => {
       )!;
       render(<ShareViewer builtIn={whiteCream} />);
 
-      fireEvent.click(screen.getByRole("button", { name: "Open in calculator" }));
+      fireEvent.click(screen.getByRole("button", { name: "Open in calculator as Recipe" }));
 
       expect(JSON.parse(localStorage.getItem(STORAGE_KEYS.calculatorProfile)!)).toEqual({
         style: "Gelato",

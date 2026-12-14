@@ -2,14 +2,13 @@
 
 import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { Maximize2, Pencil, Trash } from "lucide-react";
+import { Calculator, Maximize2, Pencil, Trash } from "lucide-react";
 
 import { EntitySource } from "@/app/_components/entity-search";
+import { ActionGroup, ActionGroupButton } from "@/app/_elements/action-group";
 import { MarkdownField } from "@/app/_elements/markdown";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
-import { Select, type SelectOption } from "@/app/_elements/selects/select";
-import { leafKey } from "@/lib/storage-keys";
-import { useRetainedState } from "@/lib/hooks/use-retained-state";
+import { SlotMark } from "@/app/_elements/selects/recipe-select";
 import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 
 /**
@@ -61,49 +60,44 @@ export function OpenPageAction({ href, label }: { href: string; label: string })
 }
 
 /**
- * Slot picker + load button. The picker is rendered only when `slots` has more than one entry;
- * with a single slot (or none), only the load button is shown. The internally-managed selection
- * defaults to the first slot, and is retained under `${persistKey}:slot` across client-side
- * navigation but not a reload, so a reload can't leave Load silently aimed at a reference slot.
+ * Load buttons in an {@link ActionGroup} led by a calculator icon and `label`, one per slot (slot 0
+ * without `slots`), each loading straight into it. A button shows its slot's mark and short name,
+ * as the editor's slot toggle does, and is named in full for readers, as in "Load into Ref A".
  */
 export function LoadAction({
   onLoad,
-  slots,
-  slotLabel,
-  label = "Load",
-  persistKey,
+  slots = [0],
+  slotLabel = String,
+  label = "Load into",
 }: {
   onLoad: (slot: number) => void;
   slots?: number[];
   slotLabel?: (slot: number) => string;
   label?: string;
-  persistKey?: string;
 }) {
-  const [targetSlot, setTargetSlot] = useRetainedState<number>(
-    leafKey(persistKey, "slot"),
-    slots?.[0] ?? 0,
-  );
-
-  const slotOptions: SelectOption<number>[] = (slots ?? []).map((slot) => ({
-    value: slot,
-    label: slotLabel?.(slot) ?? slot,
-  }));
-
   return (
-    <>
-      {slots && slots.length > 1 && (
-        <Select
-          value={targetSlot}
-          onChange={setTargetSlot}
-          options={slotOptions}
-          ariaLabel="Target slot"
-          title={`Target slot (${slotLabel?.(targetSlot) ?? targetSlot})`}
-        />
-      )}
-      <button onClick={() => onLoad(targetSlot)} className="action-button px-2 py-0.5 text-sm">
-        {label}
-      </button>
-    </>
+    <ActionGroup
+      ariaLabel={label}
+      icon={<Calculator size={DETAIL_PANEL_ACTION_ICON_SIZE - 2} />}
+      label={label}
+      surface="raised"
+      testId="load-action"
+    >
+      {slots.map((slot) => {
+        const name = slotLabel(slot);
+        return (
+          <ActionGroupButton
+            key={slot}
+            mark={<SlotMark idx={slot} />}
+            onClick={() => onLoad(slot)}
+            title={`${label} ${name}`}
+            testId={`load-action-slot-${slot}`}
+          >
+            {name.replace(/^Ref\s*/, "").trim() || name}
+          </ActionGroupButton>
+        );
+      })}
+    </ActionGroup>
   );
 }
 

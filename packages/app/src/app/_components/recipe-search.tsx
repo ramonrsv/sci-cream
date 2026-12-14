@@ -355,7 +355,6 @@ function RecipeDetailPanel({
             onLoad={(slot) => onLoadRecipe(entry, selectedVersion, slot)}
             slots={slots}
             slotLabel={makeRecipeId}
-            persistKey={STORAGE_KEYS.recipeSearch}
           />
         )}
         {deleteRecipeEnabled && (

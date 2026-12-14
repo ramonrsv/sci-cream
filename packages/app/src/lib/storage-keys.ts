@@ -27,7 +27,7 @@ export const STORAGE_KEYS = {
   balancingTargets: `balancing-targets${SCKV}`,
   balancingPriorities: `balancing-priorities${SCKV}`,
 
-  // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx | :slot -----------
+  // ---- Per-view roots: ${root}:qty | :filter | :selected; retained :recipeIdx -------------------
   propertiesPanelView: `properties-panel-view${SCKV}`,
   propertiesOverviewPanelView: `properties-overview-panel-view${SCKV}`, // Also :profile-open
   compositionBreakdownPanelView: `composition-breakdown-panel-view${SCKV}`,
@@ -36,7 +36,6 @@ export const STORAGE_KEYS = {
   recipeEditorPanel: "recipe-editor-panel",
   recipeSearchPropertiesView: `recipe-search-properties-view${SCKV}`,
   recipeSharePropertiesView: `share-properties-view${SCKV}`,
-  recipeShareLoadAction: "share-load-action",
   ingredientSearchCompositionView: `ingredient-search-composition-view${SCKV}`,
   ingredientShareCompositionView: `ingredient-share-composition-view${SCKV}`,
 
@@ -45,7 +44,7 @@ export const STORAGE_KEYS = {
   makeRecipeNotes: "make-recipe-notes",
 
   // ---- Search roots: ${root}:source; retained :query | :entry -----------------------------------
-  recipeSearch: "recipe-search", // Also :favourites | :rating; retained :slot | :version
+  recipeSearch: "recipe-search", // Also :favourites | :rating; retained :version
   ingredientSearch: "ingredient-search",
 
   // ---- Make-recipe ------------------------------------------------------------------------------

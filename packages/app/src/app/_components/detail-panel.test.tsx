@@ -12,12 +12,6 @@ import {
   LoadAction,
 } from "@/app/_components/detail-panel";
 import { EntitySource } from "@/app/_components/entity-search";
-import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
-import {
-  getSelectedOptionLabelByLabel,
-  getSelectOptionLabelsByLabel,
-  selectOptionByLabel,
-} from "@/__tests__/unit/select";
 
 afterEach(() => cleanup());
 
@@ -75,116 +69,66 @@ describe("DetailPanelHeader", () => {
 describe("LoadAction", () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it("renders a button with the default label 'Load'", () => {
-    render(<LoadAction onLoad={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Load" })).toBeInTheDocument();
-  });
-
-  it("uses a custom label when provided", () => {
-    render(<LoadAction onLoad={vi.fn()} label="Use this" />);
-    expect(screen.getByRole("button", { name: "Use this" })).toBeInTheDocument();
-  });
-
-  it("does not show a slot picker when slots is undefined", () => {
-    render(<LoadAction onLoad={vi.fn()} />);
-    expect(screen.queryByRole("button", { name: "Target slot" })).not.toBeInTheDocument();
-  });
-
-  it("does not show a slot picker when slots has a single entry", () => {
-    render(<LoadAction onLoad={vi.fn()} slots={[0]} />);
-    expect(screen.queryByRole("button", { name: "Target slot" })).not.toBeInTheDocument();
-  });
-
-  it("shows a slot picker when slots has more than one entry", async () => {
-    render(<LoadAction onLoad={vi.fn()} slots={[0, 1, 2]} slotLabel={(s) => `Slot ${s}`} />);
-    expect(await getSelectOptionLabelsByLabel("Target slot")).toEqual([
-      "Slot 0",
-      "Slot 1",
-      "Slot 2",
-    ]);
-  });
-
-  it("falls back to the numeric slot value when slotLabel is not provided", async () => {
+  it("renders a group named by its label, led by the label", () => {
     render(<LoadAction onLoad={vi.fn()} slots={[0, 1]} />);
-    expect(await getSelectOptionLabelsByLabel("Target slot")).toEqual(["0", "1"]);
+    const group = screen.getByRole("group", { name: "Load into" });
+    expect(group).toHaveTextContent(/^Load into/);
   });
 
-  it("calls onLoad with the first slot by default", () => {
+  it("uses a custom label for the group and its buttons", () => {
+    render(<LoadAction onLoad={vi.fn()} slots={[0]} label="Open as" />);
+    expect(screen.getByRole("group", { name: "Open as" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Open as 0" })).toBeInTheDocument();
+  });
+
+  it("shows a button per slot, named in full and showing a short name", () => {
+    const labels = ["Recipe", "Ref A", "Ref B"];
+    render(<LoadAction onLoad={vi.fn()} slots={[0, 1, 2]} slotLabel={(s) => labels[s]} />);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Load into Recipe",
+      "Load into Ref A",
+      "Load into Ref B",
+    ]);
+    expect(buttons.map((b) => b.textContent)).toEqual(["Recipe", "A", "B"]);
+  });
+
+  it("marks each button with its slot's mark", () => {
+    render(<LoadAction onLoad={vi.fn()} slots={[0, 1, 2]} />);
+    const marks = screen
+      .getAllByRole("button")
+      .map((b) => b.querySelector("[aria-hidden] > span")?.className ?? "");
+    expect(marks[0]).toContain("bg-current");
+    expect(marks[1]).toContain("border-2 border-current");
+    expect(marks[2]).toContain("border-dashed");
+  });
+
+  it("falls back to the numeric slot value when slotLabel is not provided", () => {
+    render(<LoadAction onLoad={vi.fn()} slots={[0, 1]} />);
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["0", "1"]);
+  });
+
+  it("loads straight into the slot of the button pressed", () => {
     const onLoad = vi.fn();
     render(<LoadAction onLoad={onLoad} slots={[3, 4]} />);
-    fireEvent.click(screen.getByRole("button", { name: "Load" }));
-    expect(onLoad).toHaveBeenCalledWith(3);
+    fireEvent.click(screen.getByRole("button", { name: "Load into 4" }));
+    expect(onLoad).toHaveBeenCalledTimes(1);
+    expect(onLoad).toHaveBeenCalledWith(4);
   });
 
-  it("calls onLoad with the user-selected slot after they change the picker", async () => {
-    const onLoad = vi.fn();
-    render(<LoadAction onLoad={onLoad} slots={[0, 1, 2]} />);
-    await selectOptionByLabel("Target slot", "2");
-    fireEvent.click(screen.getByRole("button", { name: "Load" }));
-    expect(onLoad).toHaveBeenCalledWith(2);
-  });
-
-  it("calls onLoad with 0 when no slots are provided", () => {
+  it("shows one button for slot 0 when no slots are provided", () => {
     const onLoad = vi.fn();
     render(<LoadAction onLoad={onLoad} />);
-    fireEvent.click(screen.getByRole("button", { name: "Load" }));
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Load into 0" }));
     expect(onLoad).toHaveBeenCalledWith(0);
   });
 
-  describe("target slot retention", () => {
-    const ROOT = "test-load-action";
-
-    beforeEach(() => localStorage.clear());
-
-    const loadAction = (persistKey: string | undefined, onLoad: () => void = vi.fn()) => (
-      <LoadAction onLoad={onLoad} slots={[0, 1, 2]} persistKey={persistKey} />
-    );
-
-    it("keeps the target slot when left and returned to", async () => {
-      const onLoad = vi.fn();
-      const { leaveAndReturn } = renderWithRetainedState(loadAction(ROOT, onLoad));
-      await selectOptionByLabel("Target slot", "2");
-
-      leaveAndReturn();
-
-      expect(getSelectedOptionLabelByLabel("Target slot")).toBe("2");
-      fireEvent.click(screen.getByRole("button", { name: "Load" }));
-      expect(onLoad).toHaveBeenCalledWith(2);
-    });
-
-    it("starts on the first slot again after a reload", async () => {
-      const first = renderWithRetainedState(loadAction(ROOT));
-      await selectOptionByLabel("Target slot", "2");
-      first.unmount();
-
-      renderWithRetainedState(loadAction(ROOT));
-
-      expect(getSelectedOptionLabelByLabel("Target slot")).toBe("0");
-    });
-
-    it("is held in memory only, never in localStorage", async () => {
-      renderWithRetainedState(loadAction(ROOT));
-      await selectOptionByLabel("Target slot", "2");
-
-      expect(localStorage).toHaveLength(0);
-    });
-
-    it("ignores a slot left in localStorage", () => {
-      localStorage.setItem(`${ROOT}:slot`, JSON.stringify(2));
-
-      renderWithRetainedState(loadAction(ROOT));
-
-      expect(getSelectedOptionLabelByLabel("Target slot")).toBe("0");
-    });
-
-    it("retains nothing without a persistKey", async () => {
-      const { leaveAndReturn } = renderWithRetainedState(loadAction(undefined));
-      await selectOptionByLabel("Target slot", "2");
-
-      leaveAndReturn();
-
-      expect(getSelectedOptionLabelByLabel("Target slot")).toBe("0");
-    });
+  it("keeps nothing in storage", () => {
+    localStorage.clear();
+    render(<LoadAction onLoad={vi.fn()} slots={[0, 1, 2]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Load into 2" }));
+    expect(localStorage).toHaveLength(0);
   });
 });
 

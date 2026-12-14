@@ -56,6 +56,33 @@ describe("ActionGroup", () => {
     expect(screen.getByTestId("g").firstElementChild!.tagName).toBe("BUTTON");
   });
 
+  it("sinks its tray by default, buttons hovering to the surface", () => {
+    render(
+      <ActionGroup ariaLabel="Actions" testId="g">
+        <ActionGroupButton title="Go" onClick={() => {}}>
+          Go
+        </ActionGroupButton>
+      </ActionGroup>,
+    );
+    expect(screen.getByTestId("g")).toHaveClass("bg-page", "rounded-lg");
+    expect(screen.getByTestId("g")).toHaveAttribute("data-surface", "sunken");
+    expect(screen.getByRole("button")).toHaveClass("hover:bg-surface");
+  });
+
+  it("raises its tray off a page, buttons hovering to the page", () => {
+    render(
+      <ActionGroup ariaLabel="Actions" surface="raised" testId="g">
+        <ActionGroupButton title="Go" onClick={() => {}}>
+          Go
+        </ActionGroupButton>
+      </ActionGroup>,
+    );
+    expect(screen.getByTestId("g")).toHaveClass("bg-surface", "rounded-xl");
+    expect(screen.getByTestId("g")).not.toHaveClass("bg-page");
+    expect(screen.getByTestId("g")).toHaveAttribute("data-surface", "raised");
+    expect(screen.getByRole("button")).toHaveClass("in-data-[surface=raised]:hover:bg-page");
+  });
+
   it("draws a divider hidden from readers", () => {
     render(
       <ActionGroup ariaLabel="Actions" testId="g">

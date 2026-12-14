@@ -1,6 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { selectOption } from "@/__tests__/e2e/select";
 import {
   getIngredientNameInputAtIdx,
   getRecipeEditorSelectedSlot,
@@ -33,8 +32,7 @@ async function loadRecipeIntoSlot(page: Page, slotLabel: string) {
   await showSidebarItems(page);
 
   await selectRecipeByName(page, RECIPE);
-  await selectOption(page, page.getByLabel("Target slot"), slotLabel);
-  await page.getByRole("button", { name: "Load" }).click();
+  await page.getByRole("button", { name: `Load into ${slotLabel}` }).click();
   await page.waitForURL(isCalculatorUrl);
 }
 

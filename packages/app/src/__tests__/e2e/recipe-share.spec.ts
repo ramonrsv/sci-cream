@@ -96,7 +96,7 @@ test.describe("Recipe Share Links", () => {
     const rows = getLightRecipe(RecipeID.Main);
     await goToPageAndWaitFor(page, await makeShareLink("To Calculator", rows));
 
-    await page.getByRole("button", { name: "Open in calculator" }).click();
+    await page.getByRole("button", { name: "Open in calculator as Recipe" }).click();
 
     await expect(page).toHaveURL(/\/calculator$/);
     await expect.poll(() => getRecipeEditorSelectedSlot(page)).toBe("Recipe");
@@ -188,7 +188,7 @@ test.describe("Recipe Share Links", () => {
     });
     await expect(frame.locator("#header")).toHaveCount(0); // no navbar shell
     // No calculator handoff in a third-party frame; a full-view link replaces it
-    await expect(frame.getByRole("button", { name: "Open in calculator" })).toHaveCount(0);
+    await expect(frame.getByRole("group", { name: "Open in calculator as" })).toHaveCount(0);
     await expect(frame.getByRole("link", { name: "View full recipe" })).toHaveAttribute(
       "href",
       `/share#${encoded}`,

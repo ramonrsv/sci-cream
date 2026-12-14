@@ -43,11 +43,10 @@ test.describe("Visual Regression: Recipe Search", () => {
     await goToRecipesPage(page);
     await selectRecipeByName(page, "Standard Base");
 
-    // Slot selector and Load button are rendered by the recipes page (onLoadRecipe + slots=[0,1,2])
-    await expect(page.getByRole("button", { name: "Load" })).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Load" }).locator("..").locator("select"),
-    ).toBeVisible();
+    // A Load button per slot is rendered by the recipes page (onLoadRecipe + slots=[0,1,2])
+    for (const slot of ["Recipe", "Ref A", "Ref B"]) {
+      await expect(page.getByRole("button", { name: `Load into ${slot}` })).toBeVisible();
+    }
 
     expect(await captureFullContent(page, page.getByTestId("search-detail-panel"))).toMatchSnapshot(
       `recipe-search-detail-panel.png`,

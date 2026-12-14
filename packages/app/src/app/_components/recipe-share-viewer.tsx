@@ -219,8 +219,7 @@ export function ShareViewer({
               }
               slots={Array.from({ length: MAX_RECIPES }, (_, idx) => idx)}
               slotLabel={makeRecipeId}
-              label="Open in calculator"
-              persistKey={STORAGE_KEYS.recipeShareLoadAction}
+              label="Open in calculator as"
             />
           )}
         </div>

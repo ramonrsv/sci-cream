@@ -531,23 +531,23 @@ describe("RecipeSearch", () => {
   });
 
   describe("load button", () => {
-    it("renders the Load button when onLoadRecipe is provided", () => {
+    it("renders the Load buttons when onLoadRecipe is provided", () => {
       render(<RecipeSearch onLoadRecipe={vi.fn()} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      expect(screen.getByRole("button", { name: "Load" })).toBeInTheDocument();
+      expect(screen.getByRole("group", { name: "Load into" })).toBeInTheDocument();
     });
 
-    it("does not render the Load button when onLoadRecipe is not provided", () => {
+    it("does not render the Load buttons when onLoadRecipe is not provided", () => {
       render(<RecipeSearch />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      expect(screen.queryByRole("button", { name: "Load" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("group", { name: "Load into" })).not.toBeInTheDocument();
     });
 
     it("calls onLoadRecipe with the selected entry, version, and default slot on click", () => {
       const onLoadRecipe = vi.fn();
       render(<RecipeSearch onLoadRecipe={onLoadRecipe} slots={[0]} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      fireEvent.click(screen.getByRole("button", { name: "Load" }));
+      fireEvent.click(screen.getByRole("button", { name: "Load into Recipe" }));
       expect(onLoadRecipe).toHaveBeenCalledWith(
         expect.objectContaining({ name: "Standard Base" }),
         expect.objectContaining({ version: 1 }),
@@ -556,25 +556,27 @@ describe("RecipeSearch", () => {
     });
   });
 
-  describe("slot select", () => {
-    it("does not show the slot select when only one slot is provided", () => {
+  describe("slot buttons", () => {
+    it("shows only the recipe's button when only one slot is provided", () => {
       render(<RecipeSearch onLoadRecipe={vi.fn()} slots={[0]} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      expect(screen.queryByRole("option", { name: "Ref A" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Load into Recipe" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Load into Ref A" })).not.toBeInTheDocument();
     });
 
-    it("shows the slot select when multiple slots are provided", async () => {
+    it("shows a button per slot when multiple slots are provided", () => {
       render(<RecipeSearch onLoadRecipe={vi.fn()} slots={[0, 1, 2]} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      expect(await getSelectOptionLabelsByLabel("Target slot")).toContain("Ref A");
+      for (const name of ["Recipe", "Ref A", "Ref B"]) {
+        expect(screen.getByRole("button", { name: `Load into ${name}` })).toBeInTheDocument();
+      }
     });
 
-    it("calls onLoadRecipe with the slot selected in the picker", async () => {
+    it("calls onLoadRecipe with the slot of the button pressed", () => {
       const onLoadRecipe = vi.fn();
       render(<RecipeSearch onLoadRecipe={onLoadRecipe} slots={[0, 1, 2]} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      await selectOptionByLabel("Target slot", "Ref A");
-      fireEvent.click(screen.getByRole("button", { name: "Load" }));
+      fireEvent.click(screen.getByRole("button", { name: "Load into Ref A" }));
       expect(onLoadRecipe).toHaveBeenCalledWith(
         expect.objectContaining({ name: "Standard Base" }),
         expect.objectContaining({ version: 1 }),
@@ -582,22 +584,10 @@ describe("RecipeSearch", () => {
       );
     });
 
-    it("keeps the target slot after leaving and returning", async () => {
-      const { leaveAndReturn } = renderWithRetainedState(
-        <RecipeSearch onLoadRecipe={vi.fn()} slots={[0, 1, 2]} />,
-      );
-      fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      await selectOptionByLabel("Target slot", "Ref A");
-
-      leaveAndReturn();
-
-      expect(getSelectedOptionLabelByLabel("Target slot")).toContain("Ref A");
-    });
-
-    it("is held in memory only, never in localStorage", async () => {
+    it("keeps no slot choice in storage", () => {
       renderWithRetainedState(<RecipeSearch onLoadRecipe={vi.fn()} slots={[0, 1, 2]} />);
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
-      await selectOptionByLabel("Target slot", "Ref A");
+      fireEvent.click(screen.getByRole("button", { name: "Load into Ref A" }));
 
       expect(Object.keys(localStorage).some((key) => key.endsWith(":slot"))).toBe(false);
     });
@@ -747,7 +737,7 @@ describe("RecipeSearch", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: /Iterated Recipe/ }));
       await selectOptionByLabel("Recipe version", /^v1\b/);
-      fireEvent.click(screen.getByRole("button", { name: "Load" }));
+      fireEvent.click(screen.getByRole("button", { name: "Load into Recipe" }));
       expect(onLoadRecipe).toHaveBeenCalledWith(
         expect.objectContaining({ name: "Iterated Recipe" }),
         expect.objectContaining({ version: 1 }),

@@ -1,6 +1,12 @@
 "use client";
 
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
+
+/**
+ * How an {@link ActionGroup}'s tray sits: `sunken` into a panel, as Balancing's Fill group does,
+ * or `raised` off the page beside `.action-button`s, as a recipe page's Load group does
+ */
+export type ActionGroupSurface = "sunken" | "raised";
 
 /** Props for {@link ActionGroup}. */
 export interface ActionGroupProps {
@@ -12,6 +18,8 @@ export interface ActionGroupProps {
   label?: ReactNode;
   /** The group's {@link ActionGroupButton}s, and any {@link ActionGroupDivider}. */
   children: ReactNode;
+  /** How the tray sits, `sunken` by default; `raised` on a page, beside `.action-button`s. */
+  surface?: ActionGroupSurface;
   /** `data-testid` of the group. */
   testId?: string;
   /** Additional classes merged onto the group. */
@@ -31,14 +39,17 @@ export function ActionGroup({
   icon,
   label,
   children,
+  surface = "sunken",
   testId,
   className = "",
 }: ActionGroupProps) {
+  const trayClass = surface === "raised" ? "bg-surface rounded-xl" : "bg-page rounded-lg";
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className={`bg-page flex shrink-0 items-center rounded-lg p-0.5 ${className}`}
+      className={`flex shrink-0 items-center p-0.5 ${trayClass} ${className}`}
+      data-surface={surface}
       data-testid={testId}
     >
       {(icon !== undefined || label !== undefined) && (
@@ -68,11 +79,16 @@ export interface ActionGroupButtonProps {
   testId?: string;
 }
 
-/** Classes of every {@link ActionGroupButton}, but its text color */
+/**
+ * Classes of every {@link ActionGroupButton}, but its text color. Its hover color is set off from
+ * the tray it sits in, read from the tray's `data-surface`: the surface on a sunken tray, the page
+ * on a raised one.
+ */
 const BUTTON_CLASSES =
   "focus-visible:ring-foc flex h-6 cursor-pointer items-center gap-1 rounded-md px-1.5 " +
-  "text-xs font-semibold whitespace-nowrap hover:bg-surface focus-visible:ring-2 " +
-  "focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40";
+  "text-xs font-semibold whitespace-nowrap focus-visible:ring-2 " +
+  "focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 " +
+  "hover:bg-surface in-data-[surface=raised]:hover:bg-page";
 
 /** A button in an {@link ActionGroup}, acting at once when pressed */
 export function ActionGroupButton({
@@ -84,10 +100,11 @@ export function ActionGroupButton({
   tone = "primary",
   testId,
 }: ActionGroupButtonProps) {
+  const toneClass = tone === "primary" ? "text-txt-prim" : "text-txt-sec";
   return (
     <button
       type="button"
-      className={`${BUTTON_CLASSES} ${tone === "primary" ? "text-txt-prim" : "text-txt-sec"}`}
+      className={`${BUTTON_CLASSES} ${toneClass}`}
       onClick={onClick}
       disabled={disabled}
       title={title}
