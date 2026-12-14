@@ -56,9 +56,20 @@ describe("DetailPanelHeader", () => {
   });
 
   it("does not render the actions container when no children are passed", () => {
-    const { container } = render(<DetailPanelHeader title="X" source={EntitySource.Embedded} />);
-    // The actions container has shrink-0; absence of that class means no actions rendered
-    expect(container.querySelector(".shrink-0")).toBeNull();
+    render(<DetailPanelHeader title="X" source={EntitySource.Embedded} />);
+    expect(screen.queryByTestId("detail-panel-actions")).toBeNull();
+  });
+
+  it("wraps its actions below the title, flush right, rather than over the title", () => {
+    render(
+      <DetailPanelHeader title="X" source={EntitySource.Embedded}>
+        <button>A</button>
+      </DetailPanelHeader>,
+    );
+    const actions = screen.getByTestId("detail-panel-actions");
+    expect(actions.parentElement).toHaveClass("flex-wrap");
+    expect(actions).toHaveClass("flex-wrap", "min-w-0", "ml-auto", "justify-end");
+    expect(actions).not.toHaveClass("shrink-0");
   });
 });
 

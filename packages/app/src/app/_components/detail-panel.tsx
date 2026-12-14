@@ -13,7 +13,9 @@ import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 
 /**
  * Header row for a detail panel: title and source badge on the left, optional `meta` badges next
- * to the source tag, and `children` rendered as right-aligned action buttons.
+ * to the source tag, and `children` rendered as right-aligned action buttons. In a panel too
+ * narrow for both, the actions wrap below the title rather than squeezing it, flush right as a
+ * `PanelHeader`'s trailing actions do, and wrap among themselves if they still don't fit.
  *
  * Used by consumers of {@link EntitySearch}'s `renderDetailPanel` to keep a consistent header
  * shape across different entity types without forcing the shell to know about per-entity actions.
@@ -30,7 +32,7 @@ export function DetailPanelHeader({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-3">
+    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
       <div className="flex min-w-0 flex-col gap-1">
         <h2 className="text-primary text-base font-semibold">{title}</h2>
         <div className="flex flex-wrap items-center gap-2">
@@ -40,7 +42,14 @@ export function DetailPanelHeader({
           </span>
         </div>
       </div>
-      {children && <div className="flex shrink-0 items-center gap-1">{children}</div>}
+      {children && (
+        <div
+          className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1"
+          data-testid="detail-panel-actions"
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }
