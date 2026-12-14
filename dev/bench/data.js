@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797281016882,
+  "lastUpdate": 1797283163910,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -929619,6 +929619,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/62e3c46e09663d78fae1cc5df8bdabfae6b0b674"
         },
         "date": 1797279537085,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.12,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.7,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2707.9,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "654361b9b9c9d35f39909e0679cd2768a1de528c",
+          "message": "List Underbelly first among recipe authors\n\nThe built-in recipes' authors, named on the home page and in the\nRecipes page's description, lead with LEADING_RECIPE_AUTHORS in its\norder, Underbelly alone for now, the rest following alphabetically. A\ntest checks that each leading author has a built-in recipe.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:42:03-05:00",
+          "tree_id": "4adae150a911cbf2db8339a2e899d3078f1b1288",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/654361b9b9c9d35f39909e0679cd2768a1de528c"
+        },
+        "date": 1797283062888,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
