@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797228667121,
+  "lastUpdate": 1797228822102,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -769255,6 +769255,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 817518,
             "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e555f4e159162e91c67d5fcec7da61eb43ffa000",
+          "message": "Show the Overview on recipe pages\n\nRecipe pages now show a recipe's properties as the Overview, with a\ntoggle back to the properties table. The choice is remembered per\npage. The profile is folded to its summary and is the reader's\ngrading choice, not saved with the recipe.\n\nBoth views sit in the panel frame the properties table already has\non the page. The properties column is wider, so the toggle fits on\nthe header line. PanelHeader's fold gains defaultOpen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T23:55:01-05:00",
+          "tree_id": "24ca7a482db4b177bed661a522c0778f155c0fc1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e555f4e159162e91c67d5fcec7da61eb43ffa000"
+        },
+        "date": 1797228749837,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 91978,
+            "range": "±1.29%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 722527,
+            "range": "±0.95%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 67566,
+            "range": "±1.32%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1469144,
+            "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
