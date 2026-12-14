@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797275484590,
+  "lastUpdate": 1797277235584,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -778071,6 +778071,58 @@ window.BENCHMARK_DATA = {
             "range": "±2.09%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "81d828880eba6e97dc5fd1b642268b0001aab4c5",
+          "message": "Test both properties chart orientations\n\nThe chart's orientation tests size its panel before the page loads,\nso the default layout no longer decides it: a stored layout gives the\npanel a full-width cell and a style rule sizes it, 640 x 360 for\nvertical bars and 360 x 640 for horizontal. Vertical gains tests of\nits own, for one recipe and for three, as horizontal has.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:25:30-05:00",
+          "tree_id": "27ddf1d8f772689eb62bb61580752fef3582f8d7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/81d828880eba6e97dc5fd1b642268b0001aab4c5"
+        },
+        "date": 1797277144441,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66379,
+            "range": "±0.49%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 590473,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52146,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1195847,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
