@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797277278104,
+  "lastUpdate": 1797277367971,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -887281,6 +887281,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.03,
             "range": "0.38",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "81d828880eba6e97dc5fd1b642268b0001aab4c5",
+          "message": "Test both properties chart orientations\n\nThe chart's orientation tests size its panel before the page loads,\nso the default layout no longer decides it: a stored layout gives the\npanel a full-width cell and a style rule sizes it, 640 x 360 for\nvertical bars and 360 x 640 for horizontal. Vertical gains tests of\nits own, for one recipe and for three, as horizontal has.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:25:30-05:00",
+          "tree_id": "27ddf1d8f772689eb62bb61580752fef3582f8d7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/81d828880eba6e97dc5fd1b642268b0001aab4c5"
+        },
+        "date": 1797277237811,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 86.81,
+            "range": "7.43",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.15,
+            "range": "4.64",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.11,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 218,
+            "range": "12.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 38,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 218,
+            "range": "12.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 80.96,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.83,
+            "range": "0.43",
             "unit": "ms"
           }
         ]
