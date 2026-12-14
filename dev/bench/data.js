@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797231514890,
+  "lastUpdate": 1797231521223,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -836804,6 +836804,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 18.12,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "42282dbd66b105049c5753b6cc236067c3e467ed",
+          "message": "Edit MarkdownField as rich text with a toolbar\n\nMarkdownField switched between a Write tab, a raw textarea, and a\nPreview tab, so formatting a comment meant writing markdown by hand.\n\nEdit it as rich text in a Milkdown editor by default, with a toolbar\nfor bold, italic, inline code, links, lists and quotes. Ctrl/Cmd+K\nopens a link popup. The toolbar's last button switches to the\nmarkdown source, a textarea, and the choice persists per field under\na :mode key; old :tab keys are left unread. The value stays markdown,\nlightly normalized on edit, and a new value from outside, such as a\nloaded batch's notes, reloads the editor.\n\nLoad the editor with next/dynamic and no SSR, keeping ProseMirror out\nof the shared chunk. Rename the field's textareaClassName and\ntextareaTestId props to boxClassName and testId. Port the tests: jsdom\nones type through the source textarea, and the visual spec reads the\neditor's text instead of a value.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T01:12:03-05:00",
+          "tree_id": "758214b2eba1db01487b560b29fc749063798c64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/42282dbd66b105049c5753b6cc236067c3e467ed"
+        },
+        "date": 1797231432360,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 874.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1041.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 825.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 992.8,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 840.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1007.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 803.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 970.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 805.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 972.35,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1293.24,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.57,
             "unit": "KB"
           },
           {
