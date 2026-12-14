@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797286571631,
+  "lastUpdate": 1797286576306,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -905338,6 +905338,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/654361b9b9c9d35f39909e0679cd2768a1de528c"
         },
         "date": 1797283261376,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "21782843c3334349d8f0c09666ba9fcdda6505cc",
+          "message": "Share one segmented toggle\n\nAdd SegmentedToggle beside Select: a radiogroup of buttons, the\npicked one raised, with an optional mark and sm or xs text. Move the\nrecipe editor's slot toggle and the recipe page's Overview / Table\nswitch onto it, and pull the slot dot or ring into SlotMark. Nothing\nchanges on screen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:52:54-05:00",
+          "tree_id": "f475bfbe9d16e32e34b6cdf7ee37b35081692c6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/21782843c3334349d8f0c09666ba9fcdda6505cc"
+        },
+        "date": 1797286575402,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
