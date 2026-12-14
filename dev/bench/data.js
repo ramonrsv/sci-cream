@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797283262692,
+  "lastUpdate": 1797283312636,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -889367,6 +889367,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.7,
             "range": "0.28",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "654361b9b9c9d35f39909e0679cd2768a1de528c",
+          "message": "List Underbelly first among recipe authors\n\nThe built-in recipes' authors, named on the home page and in the\nRecipes page's description, lead with LEADING_RECIPE_AUTHORS in its\norder, Underbelly alone for now, the rest following alphabetically. A\ntest checks that each leading author has a built-in recipe.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:42:03-05:00",
+          "tree_id": "4adae150a911cbf2db8339a2e899d3078f1b1288",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/654361b9b9c9d35f39909e0679cd2768a1de528c"
+        },
+        "date": 1797283221570,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.12,
+            "range": "5.36",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.61,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.56,
+            "range": "3.41",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 147.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 147.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.04,
+            "range": "5.53",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.42",
             "unit": "ms"
           }
         ]
