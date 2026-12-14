@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797286841394,
+  "lastUpdate": 1797286846353,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -905789,6 +905789,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/21782843c3334349d8f0c09666ba9fcdda6505cc"
         },
         "date": 1797286575402,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a1ecc8b241db03eff408e3c42c7d625989b890c6",
+          "message": "Share one action group\n\nAdd ActionGroup beside SegmentedToggle: a tray of small buttons that\neach act at once, led by an optional icon and name, with a divider\nbefore a trailing action. Move the Balancing Fill group onto it, its\nslot marks drawn by SlotMark. Nothing changes on screen.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T15:34:39-05:00",
+          "tree_id": "f5f0dbd4f5ac26fc950122b0f7b27905824eccac",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a1ecc8b241db03eff408e3c42c7d625989b890c6"
+        },
+        "date": 1797286845426,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
