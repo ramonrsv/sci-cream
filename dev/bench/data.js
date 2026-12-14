@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797231525266,
+  "lastUpdate": 1797231588968,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -772687,6 +772687,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1209353,
             "range": "±0.17%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "42282dbd66b105049c5753b6cc236067c3e467ed",
+          "message": "Edit MarkdownField as rich text with a toolbar\n\nMarkdownField switched between a Write tab, a raw textarea, and a\nPreview tab, so formatting a comment meant writing markdown by hand.\n\nEdit it as rich text in a Milkdown editor by default, with a toolbar\nfor bold, italic, inline code, links, lists and quotes. Ctrl/Cmd+K\nopens a link popup. The toolbar's last button switches to the\nmarkdown source, a textarea, and the choice persists per field under\na :mode key; old :tab keys are left unread. The value stays markdown,\nlightly normalized on edit, and a new value from outside, such as a\nloaded batch's notes, reloads the editor.\n\nLoad the editor with next/dynamic and no SSR, keeping ProseMirror out\nof the shared chunk. Rename the field's textareaClassName and\ntextareaTestId props to boxClassName and testId. Port the tests: jsdom\nones type through the source textarea, and the visual spec reads the\neditor's text instead of a value.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T01:12:03-05:00",
+          "tree_id": "758214b2eba1db01487b560b29fc749063798c64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/42282dbd66b105049c5753b6cc236067c3e467ed"
+        },
+        "date": 1797231456638,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48515,
+            "range": "±0.77%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 439277,
+            "range": "±2.39%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 39359,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 894702,
+            "range": "±0.44%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
