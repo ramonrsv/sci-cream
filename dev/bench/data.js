@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797283257233,
+  "lastUpdate": 1797283262692,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -904266,6 +904266,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/62e3c46e09663d78fae1cc5df8bdabfae6b0b674"
         },
         "date": 1797279682713,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "654361b9b9c9d35f39909e0679cd2768a1de528c",
+          "message": "List Underbelly first among recipe authors\n\nThe built-in recipes' authors, named on the home page and in the\nRecipes page's description, lead with LEADING_RECIPE_AUTHORS in its\norder, Underbelly alone for now, the rest following alphabetically. A\ntest checks that each leading author has a built-in recipe.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T14:42:03-05:00",
+          "tree_id": "4adae150a911cbf2db8339a2e899d3078f1b1288",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/654361b9b9c9d35f39909e0679cd2768a1de528c"
+        },
+        "date": 1797283261376,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
