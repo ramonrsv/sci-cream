@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797317298890,
+  "lastUpdate": 1797317312906,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -785910,6 +785910,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.24%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a16cf78317570c1bfec513f1656d852dc596c93a",
+          "message": "Show hardness zones in place of scoopability\n\nThe Overview's scoopability band, a temperature strip shaded by\nhardness, gives way to the recipe's hardness at the middle of its\nprofile's Serving Temp range: -14°C for ice cream, -12°C for sorbet.\nIts figure, then its label, lead a line ending in its zone, over a\ntrack of Soft, Standard, and Hard in one blue, fainter for a softer\nzone, with the bounds printed where zones meet, and 60 and 90, each\nticked, near the ends for scale.\n\nThe bounds, 72% and 82%, are estimated, with no source: about midway\nbetween built-in recipes taken as examples, read at -14°C, Grand\nMarnier Ice Cream (67%, soft), Standard Base (77%, standard), and\nUnderbelly's chocolates (88%, hard). A zone is a way of serving, not\na fault, so nothing takes a status color. The scale marks are round\nvalues just past the built-in recipes' range, the track running a\nlittle past them, 58% to 92%.\n\nReading the curve, moved from the band, now sits with the zones in\nlib/sci-cream/overview.ts, its tests with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T01:42:45-05:00",
+          "tree_id": "26d4e88cbb7df22328e7bc3bc5e7a38295fe75b9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a16cf78317570c1bfec513f1656d852dc596c93a"
+        },
+        "date": 1797317151827,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44890,
+            "range": "±0.95%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 364792,
+            "range": "±0.55%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 35413,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 771498,
+            "range": "±0.59%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
