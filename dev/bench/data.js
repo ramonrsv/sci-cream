@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797372897950,
+  "lastUpdate": 1797373022275,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -901727,6 +901727,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.19,
             "range": "0.36",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff43963adb956af1b971e8b3f642101dfe20eccc",
+          "message": "Read the FPD curves without WASM copies\n\nThe fpd, curves, and curve getters each clone into new WASM objects,\nevery point its own, which FpdGraph left unfreed on each render.\nget_fpd_curve returns a curve's temperatures as a Float64Array,\nread in place, and CurveKey, now exported, selects the curve.\n\nfpd-curves.bench.ts, both curves of one recipe:\n  fpd.curves getters, every object freed      ~22,000 ops/sec\n  get_fpd_curve                               ~760,000 ops/sec\n  get_fpd_curve, mapped as the graph plots    ~210,000 ops/sec\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T12:29:16-05:00",
+          "tree_id": "98d45ca7ed9de72df4a51b73c58810b58dc934bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff43963adb956af1b971e8b3f642101dfe20eccc"
+        },
+        "date": 1797372917552,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.02,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.34,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.31,
+            "range": "3.88",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.41,
+            "range": "3.98",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.16,
+            "range": "0.43",
             "unit": "ms"
           }
         ]
