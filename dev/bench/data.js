@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797321546705,
+  "lastUpdate": 1797348496275,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -939843,6 +939843,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/097217766e5ba8d1f8c080479de75e49b826bd2e"
         },
         "date": 1797319987885,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.15,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.13,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2708.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d353d08a8dd79bb0829a8af192643a9e9481f6c1",
+          "message": "Close out the properties overview in TODO\n\nThe recipe summary panel and the scoopability component are done; the\nPropertiesTable height prop and its no-scroll test are obsolete, the\ntable scrolling by design. Hiding calculator panels and reference\nticks on the Overview's meters move to the backlog.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T02:58:45-05:00",
+          "tree_id": "2fcb4ad2f8dab4b24d8d2b1037f0e21fd9b17384",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d353d08a8dd79bb0829a8af192643a9e9481f6c1"
+        },
+        "date": 1797348402689,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
