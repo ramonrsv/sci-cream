@@ -44,6 +44,16 @@ pub const PAC_TO_FPD_POLY_COEFFS: [f64; 3] = [-0.00009, -0.0612, 0.0];
 #[doc = include_str!("../../docs/references/index/20.md")]
 pub const FPD_CONST_FOR_MSNF_WS_SALTS: f64 = -2.37;
 
+/// Sucrose equivalence of a gram of salt, _342/58.4 (5.9)_ as printed (Goff & Hartel, 2025,
+/// p. 158)[^20]
+#[doc = include_str!("../../docs/references/index/20.md")]
+pub const GOFF_HARTEL_SE_FACTOR_SALT: f64 = 5.9;
+
+/// Sucrose equivalence of a gram of ethanol, _342/46 (7.4)_ as printed (Goff & Hartel, 2025,
+/// p. 158)[^20]
+#[doc = include_str!("../../docs/references/index/20.md")]
+pub const GOFF_HARTEL_SE_FACTOR_ALCOHOL: f64 = 7.4;
+
 /// PAC to FPD lookup table
 ///
 /// Table of empirical measurements, referenced from _Freezing point depression (°C) below 0 °C

@@ -23,8 +23,8 @@ use crate::{
     constants::{
         fpd::{
             CORVITTO_PAC_TO_SERVING_TEMP_TABLE, DEFAULT_FPD_METHOD, DEFAULT_PAC_TO_FPD_METHOD,
-            FPD_CONST_FOR_MSNF_WS_SALTS, PAC_TO_FPD_POLY_COEFFS, PAC_TO_FPD_TABLE, SERVING_TEMP_X_AXIS,
-            TARGET_SERVING_TEMP_14C,
+            FPD_CONST_FOR_MSNF_WS_SALTS, GOFF_HARTEL_SE_FACTOR_ALCOHOL, GOFF_HARTEL_SE_FACTOR_SALT,
+            PAC_TO_FPD_POLY_COEFFS, PAC_TO_FPD_TABLE, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C,
         },
         tolerances::COMPOSITION_EPSILON,
     },
@@ -270,7 +270,14 @@ pub enum PacToFpdMethod {
 /// Methods for calculating [FPD curves](crate::docs#freezing-point-depression-curve)
 #[derive(Copy, Clone, Debug)]
 pub enum FpdMethod {
-    /// Goff & Hartel method (2025, p. 157)[^20]
+    /// Goff & Hartel method (2025, pp. 157–160)[^20]
+    ///
+    /// - The sugars' sucrose equivalence, with salt and alcohol at the book's factors, read off the
+    ///   sucrose curve, plus a linear term for the milk salts.
+    /// - Past the sucrose table's 180 g per 100 g of water, where the book gives no rule,
+    ///   interpolation extends the table's last segment.
+    /// - Hardness factors, which the book doesn't have, are left out, so the hardness curve
+    ///   copies the frozen-water curve.
     ///
     /// See [`compute_fpd_curve_step_goff_hartel`].
     #[doc = include_str!("../docs/references/index/20.md")]
@@ -318,8 +325,8 @@ pub fn compute_fpd_curves(
 /// Compute a single point of the FPD curves at `frozen_water` percent, using the specified methods.
 ///
 /// Returns an `(fpd_frozen_water, hardness_fpd)` pair for the respective FPD curves, using the
-/// specified `pac_to_fpd_method` and `method` calculations (the hardness FPD is [`f64::NAN`]
-/// for methods without a hardness curve).
+/// specified `pac_to_fpd_method` and `method` calculations; the hardness curve mirrors frozen water
+/// for methods without a separate hardness estimation, e.g. [`GoffHartel`](FpdMethod::GoffHartel).
 ///
 /// # Errors
 ///
@@ -345,7 +352,7 @@ pub fn compute_fpd_curve_point(
 
     match method {
         FpdMethod::GoffHartel => compute_fpd_curve_step_goff_hartel(composition, frozen_water, &get_fpd_from_pac)
-            .map(|step| (step.fpd_total, f64::NAN)),
+            .map(|step| (step.fpd_total, step.fpd_total)),
         FpdMethod::SciCream => compute_fpd_curve_step_sci_cream(composition, frozen_water, &get_fpd_from_pac)
             .map(|step| (step.fpd_exc_hf, step.fpd_inc_hf)),
     }
@@ -397,6 +404,8 @@ pub fn compute_pac_from_fpd_curve_point(
 }
 
 /// Compute FPD from PAC via interpolation of [`PAC_TO_FPD_TABLE`]
+///
+/// Past the table's last row, it extends the table's last segment.
 ///
 /// # Errors
 ///
@@ -511,18 +520,12 @@ pub struct GoffHartelFpdCurveStep {
     pub frozen_water: f64,
     /// g/100g of mix that is still liquid water at this step
     pub water: f64,
-    /// Sucrose equivalent concentration [`PACsgr`](CompKey::PACsgr) at this step, g/100g water
+    /// Sucrose equivalence (SE) at this step, g/100g water
     pub se: f64,
-    /// Sucrose equivalent salt concentration [`PACslt`](CompKey::PACslt) at this step, g/100g water
-    pub sa: f64,
-    /// Sucrose eq. alcohol concentration [`PACalc`](CompKey::PACalc) at this step, g/100g water
-    pub alc: f64,
-    /// FPD due to sucrose equivalent concentration at this step, °C
+    /// FPD due to SE at this step, °C
     pub fpd_se: f64,
-    /// FPD due to salt concentration (from `sa` and MSNF/WS salts) at this step, °C
+    /// FPD due to the salts in MSNF and WS at this step, °C
     pub fpd_sa: f64,
-    /// FPD due to alcohol concentration at this step, °C
-    pub fpd_alc: f64,
     /// Total FPD at this step, °C
     pub fpd_total: f64,
 }
@@ -535,17 +538,19 @@ impl GoffHartelFpdCurveStep {
             frozen_water: f64::NAN,
             water: f64::NAN,
             se: f64::NAN,
-            sa: f64::NAN,
-            alc: f64::NAN,
             fpd_se: f64::NAN,
             fpd_sa: f64::NAN,
-            fpd_alc: f64::NAN,
             fpd_total: f64::NAN,
         }
     }
 }
 
-/// Compute a single step in the FPD curve using the Goff & Hartel method (2025, p. 157)[^20]
+/// Compute a single step in the FPD curve using the Goff & Hartel method (2025, pp. 157–160)[^20]
+///
+/// SE is [`PACsgr`](CompKey::PACsgr) plus salt and alcohol at [`GOFF_HARTEL_SE_FACTOR_SALT`] and
+/// [`GOFF_HARTEL_SE_FACTOR_ALCOHOL`] per gram, and `get_fpd_from_pac` reads its FPD at SE per
+/// 100 g of unfrozen water. The salts in MSNF and WS add [`FPD_CONST_FOR_MSNF_WS_SALTS`] per gram
+/// of MSNF per gram of unfrozen water.
 ///
 /// # Errors
 ///
@@ -558,18 +563,17 @@ pub fn compute_fpd_curve_step_goff_hartel(
 ) -> Result<GoffHartelFpdCurveStep> {
     let mut next = GoffHartelFpdCurveStep::empty();
 
+    let se = composition.get(CompKey::PACsgr)
+        + composition.get(CompKey::Salt) * GOFF_HARTEL_SE_FACTOR_SALT
+        + composition.get(CompKey::Alcohol) * GOFF_HARTEL_SE_FACTOR_ALCOHOL;
+
     next.frozen_water = next_frozen_water;
     next.water = (100.0 - next.frozen_water) / 100.0 * composition.get(CompKey::Water);
-    next.se = composition.get(CompKey::PACsgr) / next.water * 100.0;
-    next.sa = composition.get(CompKey::PACslt) / next.water * 100.0;
-    next.alc = composition.get(CompKey::PACalc) / next.water * 100.0;
+    next.se = se / next.water * 100.0;
 
-    let fpd_msnf_ws = composition.get(CompKey::MSNF) * FPD_CONST_FOR_MSNF_WS_SALTS / next.water;
     next.fpd_se = get_fpd_from_pac(next.se)?;
-    next.fpd_sa = get_fpd_from_pac(next.sa)? + fpd_msnf_ws;
-    next.fpd_alc = get_fpd_from_pac(next.alc)?;
-
-    next.fpd_total = next.fpd_se + next.fpd_sa + next.fpd_alc;
+    next.fpd_sa = composition.get(CompKey::MSNF) * FPD_CONST_FOR_MSNF_WS_SALTS / next.water;
+    next.fpd_total = next.fpd_se + next.fpd_sa;
 
     Ok(next)
 }
@@ -699,7 +703,7 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
-    use crate::tests::util::AssertKeys;
+    use crate::tests::{assets::get_comp_by_name, util::AssertKeys};
 
     use super::*;
     use crate::{
@@ -890,19 +894,16 @@ mod tests {
     fn compute_fpd_curve_point_matches_curves() {
         for pac_to_fpd in [PacToFpdMethod::Interpolation, PacToFpdMethod::Polynomial] {
             for method in [FpdMethod::GoffHartel, FpdMethod::SciCream] {
-                let curves = compute_fpd_curves(*REF_COMP_WITH_HF, pac_to_fpd, method).unwrap();
+                let curves = compute_fpd_curves(*GOFF_HARTEL_REF_COMP_WITH_HF, pac_to_fpd, method).unwrap();
 
                 for x in [0_usize, 50, 75, 99] {
                     let frozen_water = curves.frozen_water[x].x_axis;
                     let (fpd_fw, fpd_hardness) =
-                        compute_fpd_curve_point(*REF_COMP_WITH_HF, frozen_water, pac_to_fpd, method).unwrap();
+                        compute_fpd_curve_point(*GOFF_HARTEL_REF_COMP_WITH_HF, frozen_water, pac_to_fpd, method)
+                            .unwrap();
 
                     assert_eq_flt!(fpd_fw, curves.frozen_water[x].temp);
-                    if matches!(method, FpdMethod::GoffHartel) {
-                        assert_true!(fpd_hardness.is_nan()); // No hardness curve for this method
-                    } else {
-                        assert_eq_flt!(fpd_hardness, curves.hardness[x].temp);
-                    }
+                    assert_eq_flt!(fpd_hardness, curves.hardness[x].temp);
                 }
             }
         }
@@ -911,7 +912,11 @@ mod tests {
     #[test]
     fn compute_pac_from_fpd_curve_point_inverts_forward_points() {
         for pac_to_fpd in [PacToFpdMethod::Interpolation, PacToFpdMethod::Polynomial] {
-            for comp in [*REF_COMP, *REF_COMP_WITH_ALCOHOL, *REF_COMP_WITH_HF] {
+            for comp in [
+                *GOFF_HARTEL_REF_COMP,
+                *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+                *GOFF_HARTEL_REF_COMP_WITH_HF,
+            ] {
                 let (total, net) = pac_per_water(&comp);
 
                 // 100 is excluded: the forward point divides by the unfrozen water, which is 0.
@@ -933,7 +938,11 @@ mod tests {
 
     #[test]
     fn compute_pac_from_fpd_curve_point_inverts_fpd_reading() {
-        for comp in [*REF_COMP, *REF_COMP_WITH_ALCOHOL, *REF_COMP_WITH_HF] {
+        for comp in [
+            *GOFF_HARTEL_REF_COMP,
+            *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+            *GOFF_HARTEL_REF_COMP_WITH_HF,
+        ] {
             let fpd = FPD::compute_from_composition(comp).unwrap().get(FpdKey::FPD);
             assert_eq_flt!(pac_from_curve_point_default(0.0, fpd).unwrap(), pac_per_water(&comp).0);
         }
@@ -941,7 +950,11 @@ mod tests {
 
     #[test]
     fn compute_pac_from_fpd_curve_point_inverts_serving_temp_reading() {
-        for comp in [*REF_COMP, *REF_COMP_WITH_ALCOHOL, *REF_COMP_WITH_HF] {
+        for comp in [
+            *GOFF_HARTEL_REF_COMP,
+            *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+            *GOFF_HARTEL_REF_COMP_WITH_HF,
+        ] {
             let serving_temp = FPD::compute_from_composition(comp).unwrap().get(FpdKey::ServingTemp);
             assert_eq_flt!(
                 pac_from_curve_point_default(SERVING_TEMP_X_AXIS, serving_temp).unwrap(),
@@ -952,12 +965,16 @@ mod tests {
 
     #[test]
     fn compute_pac_from_fpd_curve_point_inverts_hardness_reading() {
-        for comp in [*REF_COMP, *REF_COMP_WITH_ALCOHOL, *REF_COMP_WITH_HF] {
+        for comp in [
+            *GOFF_HARTEL_REF_COMP,
+            *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+            *GOFF_HARTEL_REF_COMP_WITH_HF,
+        ] {
             let hardness = FPD::compute_from_composition(comp).unwrap().get(FpdKey::HardnessAt14C);
             assert_eq_flt!(
                 pac_from_curve_point_default(hardness, TARGET_SERVING_TEMP_14C).unwrap(),
                 pac_per_water(&comp).1,
-                epsilon = 0.012 // `x_axis_at_temp` residual; measured max ≈0.0113 (with alcohol)
+                epsilon = 0.012 // `x_axis_at_temp` residual; measured max ≈0.0106 (with alcohol)
             );
         }
     }
@@ -1013,11 +1030,12 @@ mod tests {
         );
     }
 
-    /// Ref. composition for [`REF_FROZEN_WATER_FPD`] (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
+    /// Ref. composition for [`GOFF_HARTEL_REF_COMP_FREEZING_CURVE`]
+    /// (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
     ///
     /// _10% MSNF, 2% whey solids, 12% sucrose, 4% 42DE CSS, and 60% water (40% total solids)_
     #[doc = include_str!("../docs/references/index/20.md")]
-    static REF_COMP: LazyLock<Composition> = LazyLock::new(|| {
+    static GOFF_HARTEL_REF_COMP: LazyLock<Composition> = LazyLock::new(|| {
         let (msnf, ws, sucrose, css_42de, total_solids) = (10.0, 2.0, 12.0, 4.0, 40.0);
 
         let lactose = (msnf * STD_LACTOSE_IN_MSNF) + (ws * STD_LACTOSE_IN_WS);
@@ -1041,24 +1059,27 @@ mod tests {
             )
     });
 
-    /// Same as [`REF_COMP`], but with alcohol added
-    static REF_COMP_WITH_ALCOHOL: LazyLock<Composition> = LazyLock::new(|| {
-        let mut ref_comp = *REF_COMP;
-        ref_comp.alcohol.by_weight = 2.0;
-        ref_comp.pac.alcohol = 14.8;
+    /// Same as [`GOFF_HARTEL_REF_COMP`], but with 2 g of alcohol at the crate's PAC, which
+    /// [`FpdMethod::GoffHartel`] ignores, taking the book's 7.4 per gram
+    static GOFF_HARTEL_REF_COMP_WITH_ALCOHOL: LazyLock<Composition> = LazyLock::new(|| {
+        let alcohol = 2.0;
+        let mut ref_comp = *GOFF_HARTEL_REF_COMP;
+        ref_comp.alcohol.by_weight = alcohol;
+        ref_comp.pac.alcohol = alcohol * pac::ALCOHOL / 100.0;
         ref_comp
     });
 
-    /// Same as [`REF_COMP`], but with hardness factor added
-    static REF_COMP_WITH_HF: LazyLock<Composition> = LazyLock::new(|| {
-        let mut ref_comp = *REF_COMP;
+    /// Same as [`GOFF_HARTEL_REF_COMP`], but with a hardness factor of 10, which
+    /// [`FpdMethod::GoffHartel`] ignores, as the book has no hardness factors
+    static GOFF_HARTEL_REF_COMP_WITH_HF: LazyLock<Composition> = LazyLock::new(|| {
+        let mut ref_comp = *GOFF_HARTEL_REF_COMP;
         ref_comp.pac.hardness_factor = 10.0;
         ref_comp
     });
 
     #[test]
     fn validate_reference_compositions() {
-        let comp = *REF_COMP;
+        let comp = *GOFF_HARTEL_REF_COMP;
         comp.assert_all_keys(&[
             (CompKey::MilkSolids, 24.0),
             (CompKey::MilkFat, 12.0),
@@ -1081,7 +1102,7 @@ mod tests {
             (CompKey::PACmlk, 4.408_849),
         ]);
 
-        let comp = *REF_COMP_WITH_ALCOHOL;
+        let comp = *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL;
         comp.assert_all_keys(&[
             (CompKey::MilkSolids, 24.0),
             (CompKey::MilkFat, 12.0),
@@ -1100,14 +1121,14 @@ mod tests {
             (CompKey::TotalSweeteners, 22.98),
             (CompKey::Alcohol, 2.0),
             (CompKey::ABV, 2.519_903),
-            (CompKey::NetPAC, 41.388_849),
-            (CompKey::TotalPAC, 41.388_849),
+            (CompKey::NetPAC, 41.448_849),
+            (CompKey::TotalPAC, 41.448_849),
             (CompKey::PACsgr, 22.18),
             (CompKey::PACmlk, 4.408_849),
-            (CompKey::PACalc, 14.8),
+            (CompKey::PACalc, 14.86),
         ]);
 
-        let comp = *REF_COMP_WITH_HF;
+        let comp = *GOFF_HARTEL_REF_COMP_WITH_HF;
         comp.assert_all_keys(&[
             (CompKey::MilkSolids, 24.0),
             (CompKey::MilkFat, 12.0),
@@ -1133,9 +1154,10 @@ mod tests {
         assert_eq_6dp!(comp.get(CompKey::TotalPAC) - comp.get(CompKey::HF), 16.588_849);
     }
 
-    /// Reference freezing curve for [`REF_COMP`] (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
+    /// Reference freezing curve for [`GOFF_HARTEL_REF_COMP`]
+    /// (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
     #[doc = include_str!("../docs/references/index/20.md")]
-    static REF_COMP_FREEZING_CURVE: LazyLock<Vec<GoffHartelFpdCurveStep>> = LazyLock::new(|| {
+    static GOFF_HARTEL_REF_COMP_FREEZING_CURVE: LazyLock<Vec<GoffHartelFpdCurveStep>> = LazyLock::new(|| {
         [
             // (fw, w,    se,  fpd_se, fpd_sa, fpd_t)
             (0.0, 60.0, 36.97, -2.27, -0.47, -2.74),
@@ -1154,69 +1176,155 @@ mod tests {
             frozen_water: fw,
             water: w,
             se,
-            sa: 0.0,
-            alc: 0.0,
             fpd_se,
             fpd_sa,
-            fpd_alc: 0.0,
             fpd_total: fpd_t,
         })
         .collect()
     });
 
-    /// Based on [`REF_COMP_FREEZING_CURVE`] but using [`REF_COMP_WITH_ALCOHOL`]
-    static REF_COMP_WITH_ALCOHOL_FREEZING_CURVE: LazyLock<Vec<GoffHartelFpdCurveStep>> = LazyLock::new(|| {
-        [
-            // (fw, w,    se,  alc, fpd_se, fpd_sa, fpd_alc, fpd_t)
-            (0.0, 58.0, 38.24, 25.52, -2.47, -0.49, -1.62, -4.58),
-            (10.0, 52.2, 42.49, 28.35, -2.76, -0.54, -1.81, -5.12),
-        ]
-        .into_iter()
-        .map(|(fw, w, se, alc, fpd_se, fpd_sa, fpd_alc, fpd_t)| GoffHartelFpdCurveStep {
-            frozen_water: fw,
-            water: w,
-            se,
-            sa: 0.0,
-            alc,
-            fpd_se,
-            fpd_sa,
-            fpd_alc,
-            fpd_total: fpd_t,
-        })
-        .collect()
-    });
+    /// [`GOFF_HARTEL_REF_COMP_WITH_ALCOHOL`]'s first steps, computed with the polynomial, its 2 g
+    /// of alcohol in SE at the book's 7.4 per gram (Goff & Hartel, 2025, p. 158)[^20]
+    #[doc = include_str!("../docs/references/index/20.md")]
+    static GOFF_HARTEL_REF_COMP_WITH_ALCOHOL_FREEZING_CURVE: LazyLock<Vec<GoffHartelFpdCurveStep>> =
+        LazyLock::new(|| {
+            [
+                // (fw, w,    se,        fpd_se,     fpd_sa,     fpd_t)
+                (0.0, 58.0, 63.758_621, -4.267_892, -0.490_345, -4.758_237),
+                (10.0, 52.2, 70.842_912, -4.787_271, -0.544_828, -5.332_098),
+            ]
+            .into_iter()
+            .map(|(fw, w, se, fpd_se, fpd_sa, fpd_t)| GoffHartelFpdCurveStep {
+                frozen_water: fw,
+                water: w,
+                se,
+                fpd_se,
+                fpd_sa,
+                fpd_total: fpd_t,
+            })
+            .collect()
+        });
 
     #[test]
     fn compute_fpd_curve_goff_hartel_interpolation() {
-        for ref_step in REF_COMP_FREEZING_CURVE.iter() {
-            let step =
-                compute_fpd_curve_step_goff_hartel(*REF_COMP, ref_step.frozen_water, &get_fpd_from_pac_inter).unwrap();
+        for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
+            let step = compute_fpd_curve_step_goff_hartel(
+                *GOFF_HARTEL_REF_COMP,
+                ref_step.frozen_water,
+                &get_fpd_from_pac_inter,
+            )
+            .unwrap();
 
-            assert_eq_flt!(step, ref_step, epsilon = 0.27);
+            // The book's two-decimal rows, up to 0.014 off its own Table 5.1: 3.97 at 40%, where
+            // the table interpolates to 3.98. Its 80% row, at 184.83 g, is past the table's 180 g,
+            // and its 14.27 follows no rule; extending the table's last segment gives 14.00.
+            let epsilon = if ref_step.frozen_water <= 75.0 { 0.015 } else { 0.27 };
+            assert_eq_flt!(step, ref_step, epsilon = epsilon);
         }
     }
 
     #[test]
     fn compute_fpd_curve_goff_hartel_polynomial() {
-        for ref_step in REF_COMP_FREEZING_CURVE.iter() {
-            let step =
-                compute_fpd_curve_step_goff_hartel(*REF_COMP, ref_step.frozen_water, &get_fpd_from_pac_poly).unwrap();
+        for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
+            let step = compute_fpd_curve_step_goff_hartel(
+                *GOFF_HARTEL_REF_COMP,
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
+            // Up to 0.30 off the book's rows, which interpolate Table 5.1: 9.51 against 9.21 at 70%
             assert_eq_flt!(step, ref_step, epsilon = 0.31);
         }
     }
 
     #[test]
     fn compute_fpd_curve_goff_hartel_polynomial_with_alcohol() {
-        for ref_step in REF_COMP_WITH_ALCOHOL_FREEZING_CURVE.iter() {
+        for ref_step in GOFF_HARTEL_REF_COMP_WITH_ALCOHOL_FREEZING_CURVE.iter() {
             let step = compute_fpd_curve_step_goff_hartel(
-                *REF_COMP_WITH_ALCOHOL,
+                *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
                 ref_step.frozen_water,
                 &get_fpd_from_pac_poly,
             )
             .unwrap();
 
-            assert_eq_flt!(step, ref_step, epsilon = 0.005);
+            assert_eq_6dp!(step, ref_step);
+        }
+    }
+
+    /// SE takes salt and alcohol at the book's factors (Goff & Hartel, 2025, p. 158)[^20], not at
+    /// the crate's PACs
+    #[doc = include_str!("../docs/references/index/20.md")]
+    #[test]
+    fn compute_fpd_curve_goff_hartel_se_includes_salt_and_alcohol() {
+        let (salt, alcohol) = (0.5, 2.0);
+        let mut comp = *GOFF_HARTEL_REF_COMP;
+        comp.micro.salt = salt;
+        comp.alcohol.by_weight = alcohol;
+        comp.pac.salt = salt * pac::SALT / 100.0;
+        comp.pac.alcohol = alcohol * pac::ALCOHOL / 100.0;
+
+        // The book's SE for its mix (p. 159), with salt and ethanol at its factors (p. 158)
+        let se = 22.18 + 5.9 * salt + 7.4 * alcohol;
+
+        for frozen_water in [0.0, 50.0] {
+            let step = compute_fpd_curve_step_goff_hartel(comp, frozen_water, &get_fpd_from_pac_inter).unwrap();
+            assert_eq_flt!(step.se, se / step.water * 100.0);
+            assert_eq_flt!(step.fpd_se, get_fpd_from_pac_inter(step.se).unwrap());
+        }
+    }
+
+    /// Hardness factors, which the book doesn't have, leave the curves as they are, and the
+    /// hardness curve copies the frozen-water curve
+    #[test]
+    fn compute_fpd_curves_goff_hartel_hardness() {
+        for pac_to_fpd in [PacToFpdMethod::Interpolation, PacToFpdMethod::Polynomial] {
+            let curves = compute_fpd_curves(*GOFF_HARTEL_REF_COMP_WITH_HF, pac_to_fpd, FpdMethod::GoffHartel).unwrap();
+
+            assert_eq!(curves, compute_fpd_curves(*GOFF_HARTEL_REF_COMP, pac_to_fpd, FpdMethod::GoffHartel).unwrap());
+            assert_eq!(curves.hardness, curves.frozen_water);
+        }
+    }
+
+    /// [`GOFF_HARTEL_REF_COMP`]'s mix built from the book's dairy ingredients
+    /// (Goff & Hartel, 2025, Table 3.2, p. 48)[^20] and the crate's sugars
+    #[doc = include_str!("../docs/references/index/20.md")]
+    static GOFF_HARTEL_REF_COMP_FROM_INGREDIENTS: LazyLock<Composition> = LazyLock::new(|| {
+        Composition::from_combination(&[
+            (get_comp_by_name("Goff & Hartel 40% Cream"), 29.85),
+            (get_comp_by_name("Goff & Hartel Skim Milk Powder"), 8.73),
+            (get_comp_by_name("Goff & Hartel Dry Whey"), 2.06),
+            (get_comp_by_name("Sucrose"), 12.0),
+            (get_comp_by_name("Glucose Powder 42 DE"), 4.21),
+            (get_comp_by_name("Water"), 43.15),
+        ])
+        .unwrap()
+    });
+
+    #[test]
+    fn compute_fpd_curve_goff_hartel_from_ingredients() {
+        let comp = *GOFF_HARTEL_REF_COMP_FROM_INGREDIENTS;
+
+        // Rounded to 0.01 g, the amounts land within 0.005 of the book's mix, its SE included
+        let book_comp = [
+            (CompKey::TotalFats, 12.0),
+            (CompKey::MSNF, 12.0),
+            (CompKey::Water, 60.0),
+            (CompKey::PACsgr, 22.18),
+        ];
+        for (key, book) in book_comp {
+            assert_eq_flt!(comp.get(key), book, epsilon = 0.005);
+        }
+
+        for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
+            let step =
+                compute_fpd_curve_step_goff_hartel(comp, ref_step.frozen_water, &get_fpd_from_pac_inter).unwrap();
+
+            // The bounds for the book's own composition, in the interpolation test above
+            let epsilon = if ref_step.frozen_water <= 75.0 { 0.015 } else { 0.27 };
+            assert_eq_flt!(step.fpd_se, ref_step.fpd_se, epsilon = epsilon);
+            assert_eq_flt!(step.fpd_sa, ref_step.fpd_sa, epsilon = epsilon);
+            assert_eq_flt!(step.fpd_total, ref_step.fpd_total, epsilon = epsilon);
         }
     }
 
@@ -1225,9 +1333,7 @@ mod tests {
             // pac.salt == 4.4088
             // (water, pac_slt)
             (60.0, 7.348),
-            (58.0, 7.601),
             (54.0, 8.164),
-            (52.2, 8.398),
             (48.0, 9.185),
             (42.0, 10.497),
             (36.0, 12.247),
@@ -1250,7 +1356,7 @@ mod tests {
             SciCreamFpdCurveStep {
                 frozen_water: step.frozen_water,
                 water: step.water,
-                pac_exc_hf: step.se + step.alc + pac_slt,
+                pac_exc_hf: step.se + pac_slt,
                 hf: 0.0,
                 fpd_exc_hf: step.fpd_total,
                 fpd_inc_hf: step.fpd_total,
@@ -1259,28 +1365,41 @@ mod tests {
         )
     }
 
-    /// The same as [`REF_COMP_FREEZING_CURVE`], but for with a `pac_slt` component added
-    static REF_COMP_FREEZING_CURVE_SCI_CREAM: LazyLock<Vec<(SciCreamFpdCurveStep, f64)>> = LazyLock::new(|| {
-        REF_COMP_FREEZING_CURVE
-            .iter()
-            .map(map_goff_hartel_to_sci_cream)
-            .collect()
-    });
-
-    /// The same as [`REF_COMP_WITH_ALCOHOL_FREEZING_CURVE`], but for with a `pac_slt` added
-    static REF_COMP_FREEZING_CURVE_SCI_CREAM_WITH_ALCOHOL: LazyLock<Vec<(SciCreamFpdCurveStep, f64)>> =
+    /// The same as [`GOFF_HARTEL_REF_COMP_FREEZING_CURVE`], but with a `pac_slt` component added
+    static GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM: LazyLock<Vec<(SciCreamFpdCurveStep, f64)>> =
         LazyLock::new(|| {
-            REF_COMP_WITH_ALCOHOL_FREEZING_CURVE
+            GOFF_HARTEL_REF_COMP_FREEZING_CURVE
                 .iter()
                 .map(map_goff_hartel_to_sci_cream)
                 .collect()
         });
 
+    /// [`GOFF_HARTEL_REF_COMP_WITH_ALCOHOL`]'s first steps, each FPD the sum of the polynomial's
+    /// separate readings of its sugars' and alcohol's PAC, and the linear term for its milk salts
+    static GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM_WITH_ALCOHOL: LazyLock<Vec<SciCreamFpdCurveStep>> =
+        LazyLock::new(|| {
+            [
+                // (fw, w, pac_exc_hf, fpd)
+                (0.0, 58.0, 71.464, -4.59),
+                (10.0, 52.2, 79.404, -5.12),
+            ]
+            .into_iter()
+            .map(|(fw, w, pac_exc_hf, fpd)| SciCreamFpdCurveStep {
+                frozen_water: fw,
+                water: w,
+                pac_exc_hf,
+                hf: 0.0,
+                fpd_exc_hf: fpd,
+                fpd_inc_hf: fpd,
+            })
+            .collect()
+        });
+
     #[test]
     fn get_fpd_from_pac_sci_cream_polynomial() {
-        for (ref_step, (_, pac_slt)) in REF_COMP_FREEZING_CURVE
+        for (ref_step, (_, pac_slt)) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE
             .iter()
-            .zip(REF_COMP_FREEZING_CURVE_SCI_CREAM.iter())
+            .zip(GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter())
         {
             assert_eq_flt!(get_fpd_from_pac_poly(*pac_slt).unwrap(), ref_step.fpd_sa, epsilon = 0.05);
         }
@@ -1288,9 +1407,10 @@ mod tests {
 
     #[test]
     fn compute_fpd_curve_sci_cream_polynomial() {
-        for (ref_step, _) in REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
+        for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
             let step =
-                compute_fpd_curve_step_sci_cream(*REF_COMP, ref_step.frozen_water, &get_fpd_from_pac_poly).unwrap();
+                compute_fpd_curve_step_sci_cream(*GOFF_HARTEL_REF_COMP, ref_step.frozen_water, &get_fpd_from_pac_poly)
+                    .unwrap();
 
             // This divergence at higher PAC values is expected due to the different way of summing
             // PAC before calculating FPD, as explained in the docs [`get_fpd_from_pac_polynomial`]
@@ -1302,27 +1422,34 @@ mod tests {
 
     #[test]
     fn compute_fpd_curve_sci_cream_polynomial_with_alcohol() {
-        for (ref_step, _) in REF_COMP_FREEZING_CURVE_SCI_CREAM_WITH_ALCOHOL.iter() {
-            let step =
-                compute_fpd_curve_step_sci_cream(*REF_COMP_WITH_ALCOHOL, ref_step.frozen_water, &get_fpd_from_pac_poly)
-                    .unwrap();
+        for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM_WITH_ALCOHOL.iter() {
+            let step = compute_fpd_curve_step_sci_cream(
+                *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
-            assert_eq_flt!(&step, ref_step, epsilon = 0.3);
+            // One reading of the summed PAC, against the sum of separate readings: 0.307 at 10%
+            assert_eq_flt!(&step, ref_step, epsilon = 0.31);
         }
     }
 
     #[test]
     fn compute_fpd_curve_sci_cream_polynomial_with_hf() {
         let comp_pac_less_hf = {
-            let mut comp = *REF_COMP;
+            let mut comp = *GOFF_HARTEL_REF_COMP;
             comp.pac.sugars -= 10.0;
             comp
         };
 
-        for (ref_step, _) in REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
-            let step_with_hf =
-                compute_fpd_curve_step_sci_cream(*REF_COMP_WITH_HF, ref_step.frozen_water, &get_fpd_from_pac_poly)
-                    .unwrap();
+        for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
+            let step_with_hf = compute_fpd_curve_step_sci_cream(
+                *GOFF_HARTEL_REF_COMP_WITH_HF,
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
             let step_pac_less_hf =
                 compute_fpd_curve_step_sci_cream(comp_pac_less_hf, ref_step.frozen_water, &get_fpd_from_pac_poly)
@@ -1336,7 +1463,7 @@ mod tests {
 
     #[test]
     fn compute_fpd_curve_sci_cream_polynomial_with_neg_pac_due_to_hf() {
-        let mut comp = *REF_COMP;
+        let mut comp = *GOFF_HARTEL_REF_COMP;
         assert_eq!(comp.get(CompKey::PACsgr), 22.18);
         assert_eq!(comp.get(CompKey::HF), 0.0);
         assert_eq_6dp!(comp.get(CompKey::TotalPAC) - comp.get(CompKey::HF), 26.588_849);
@@ -1346,7 +1473,7 @@ mod tests {
         assert_eq!(comp.get(CompKey::HF), 30.0);
         assert_eq_6dp!(comp.get(CompKey::TotalPAC) - comp.get(CompKey::HF), -3.411_151);
 
-        for (ref_step, _) in REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
+        for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
             let step_with_hf =
                 compute_fpd_curve_step_sci_cream(comp, ref_step.frozen_water, &get_fpd_from_pac_poly).unwrap();
 
@@ -1660,9 +1787,9 @@ mod tests {
         }
     }
 
-    /// [`REF_COMP_FREEZING_CURVE`] as both curves
-    static REF_COMP_CURVES: LazyLock<Curves> = LazyLock::new(|| {
-        let curve: Vec<CurvePoint> = REF_COMP_FREEZING_CURVE
+    /// [`GOFF_HARTEL_REF_COMP_FREEZING_CURVE`] as both curves
+    static GOFF_HARTEL_REF_COMP_CURVES: LazyLock<Curves> = LazyLock::new(|| {
+        let curve: Vec<CurvePoint> = GOFF_HARTEL_REF_COMP_FREEZING_CURVE
             .iter()
             .map(|step| CurvePoint::new(step.frozen_water, step.fpd_total))
             .collect();
@@ -1673,12 +1800,14 @@ mod tests {
         }
     });
 
-    /// `(x_axis, temp)` between the points of [`REF_COMP_CURVES`]
-    const REF_COMP_CURVES_BETWEEN_POINTS: [(f64, f64); 3] = [(5.0, -2.9), (7.5, -2.98), (77.5, -14.885)];
+    /// `(x_axis, temp)` between the points of [`GOFF_HARTEL_REF_COMP_CURVES`]
+    const GOFF_HARTEL_REF_COMP_CURVES_BETWEEN_POINTS: [(f64, f64); 3] = [(5.0, -2.9), (7.5, -2.98), (77.5, -14.885)];
 
     #[test]
     fn curves_get() {
-        let curves = FPD::compute_from_composition(*REF_COMP_WITH_HF).unwrap().curves;
+        let curves = FPD::compute_from_composition(*GOFF_HARTEL_REF_COMP_WITH_HF)
+            .unwrap()
+            .curves;
         assert_true!(curves.frozen_water != curves.hardness);
 
         assert_eq!(curves.get(CurveKey::FrozenWater), curves.frozen_water.as_slice());
@@ -1688,7 +1817,7 @@ mod tests {
     #[test]
     fn computed_curves_points_sit_at_the_x_value_of_their_index() {
         for method in [FpdMethod::GoffHartel, FpdMethod::SciCream] {
-            let curves = compute_fpd_curves(*REF_COMP_WITH_HF, DEFAULT_PAC_TO_FPD_METHOD, method).unwrap();
+            let curves = compute_fpd_curves(*GOFF_HARTEL_REF_COMP_WITH_HF, DEFAULT_PAC_TO_FPD_METHOD, method).unwrap();
             for key in CurveKey::iter() {
                 let x_axes: Vec<f64> = curves.get(key).iter().map(|point| point.x_axis).collect();
                 assert_eq!(x_axes, (0..100).map(f64::from).collect::<Vec<_>>(), "{method:?} {key:?}");
@@ -1699,36 +1828,36 @@ mod tests {
     #[test]
     fn curves_x_axis_at_temp() {
         for key in CurveKey::iter() {
-            for point in REF_COMP_CURVES.get(key) {
-                assert_eq_flt!(REF_COMP_CURVES.x_axis_at_temp(key, point.temp), point.x_axis);
+            for point in GOFF_HARTEL_REF_COMP_CURVES.get(key) {
+                assert_eq_flt!(GOFF_HARTEL_REF_COMP_CURVES.x_axis_at_temp(key, point.temp), point.x_axis);
             }
 
-            for (x_axis, temp) in REF_COMP_CURVES_BETWEEN_POINTS {
-                assert_eq_8dp!(REF_COMP_CURVES.x_axis_at_temp(key, temp), x_axis);
+            for (x_axis, temp) in GOFF_HARTEL_REF_COMP_CURVES_BETWEEN_POINTS {
+                assert_eq_8dp!(GOFF_HARTEL_REF_COMP_CURVES.x_axis_at_temp(key, temp), x_axis);
             }
 
             // Warmer than the first point, the mix is unfrozen; colder than the last, unknown
             for temp in [-1.0, 85.0] {
-                assert_eq!(REF_COMP_CURVES.x_axis_at_temp(key, temp), 0.0);
+                assert_eq!(GOFF_HARTEL_REF_COMP_CURVES.x_axis_at_temp(key, temp), 0.0);
             }
-            assert_true!(REF_COMP_CURVES.x_axis_at_temp(key, -20.0).is_nan());
+            assert_true!(GOFF_HARTEL_REF_COMP_CURVES.x_axis_at_temp(key, -20.0).is_nan());
         }
     }
 
     #[test]
     fn curves_temp_at_x_axis() {
         for key in CurveKey::iter() {
-            for point in REF_COMP_CURVES.get(key) {
-                assert_eq!(REF_COMP_CURVES.temp_at_x_axis(key, point.x_axis), point.temp);
+            for point in GOFF_HARTEL_REF_COMP_CURVES.get(key) {
+                assert_eq!(GOFF_HARTEL_REF_COMP_CURVES.temp_at_x_axis(key, point.x_axis), point.temp);
             }
 
-            for (x_axis, temp) in REF_COMP_CURVES_BETWEEN_POINTS {
-                assert_eq_8dp!(REF_COMP_CURVES.temp_at_x_axis(key, x_axis), temp);
+            for (x_axis, temp) in GOFF_HARTEL_REF_COMP_CURVES_BETWEEN_POINTS {
+                assert_eq_8dp!(GOFF_HARTEL_REF_COMP_CURVES.temp_at_x_axis(key, x_axis), temp);
             }
 
             // Before the first point, then past the last
             for x_axis in [-1.0, 85.0] {
-                assert_true!(REF_COMP_CURVES.temp_at_x_axis(key, x_axis).is_nan());
+                assert_true!(GOFF_HARTEL_REF_COMP_CURVES.temp_at_x_axis(key, x_axis).is_nan());
             }
         }
     }
