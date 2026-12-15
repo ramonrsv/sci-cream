@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797376853613,
+  "lastUpdate": 1797376898399,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -906011,6 +906011,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.36,
             "range": "0.74",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6571174ac790f63c664e3e6d4c85002c7c635ed4",
+          "message": "Lint the crate's TS with recommendedTypeChecked\n\nSwitch the crate's ESLint from typescript-eslint's `recommended` to\n`recommendedTypeChecked`, keeping `no-deprecated`, and fix what it\nfinds:\n\n- The benchmarks share `logCycle` and `logFastest` in place of the\n  same two handlers in each, with the one cast @types/benchmark's\n  `Target` needs, and `run-all.ts` marks its async IIFE `void`.\n- Tests cast the specs wasm-bindgen returns as `any`, and give a\n  block body to the `toThrow` callbacks that would return one.\n- `util.ts` filters enum values with type guards, not casts, and\n  `prop-key.ts` stringifies the key in its error.\n- The JS example drops a needless `!`, in the README and `lib.rs`\n  too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:29:37-05:00",
+          "tree_id": "cd1128320753ab1cafbcb101bd113fcb7751f062",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6571174ac790f63c664e3e6d4c85002c7c635ed4"
+        },
+        "date": 1797376762858,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.89,
+            "range": "7.95",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.92,
+            "range": "1.44",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.88,
+            "range": "1.44",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 211,
+            "range": "17.52",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 211,
+            "range": "17.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.89,
+            "range": "7.85",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.77,
+            "range": "0.56",
             "unit": "ms"
           }
         ]
