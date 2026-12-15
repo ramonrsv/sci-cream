@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797377300796,
+  "lastUpdate": 1797377390433,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -907082,6 +907082,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.77,
             "range": "0.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e6802fd50ce8d173165746c56771b5397147bbed",
+          "message": "Drop the app's unneeded type assertions\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose\n`no-unnecessary-type-assertion` flags them, remove each `!` and `as`\nthat doesn't change the type, or whose receiver already accepts it.\nWhere a Testing Library query or `querySelector` would infer its\nelement type from the `as`, pass it as the type argument instead:\n`getByTestId<HTMLInputElement>(…)`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:39:24-05:00",
+          "tree_id": "07ab523deda6ec63f2d7cb0619338f3b05557c5f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e6802fd50ce8d173165746c56771b5397147bbed"
+        },
+        "date": 1797377255019,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 80.86,
+            "range": "5.71",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.11,
+            "range": "4.93",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.05,
+            "range": "4.92",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 217.5,
+            "range": "10.57",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 217.5,
+            "range": "10.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.45,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.86,
+            "range": "0.62",
             "unit": "ms"
           }
         ]
