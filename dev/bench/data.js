@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379152589,
+  "lastUpdate": 1797379157387,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -925774,6 +925774,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cd68365668b70bf8946e47cdae70b585389ae50f"
         },
         "date": 1797378195251,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d",
+          "message": "Deprecate the WASM MixProperties fpd getter\n\nIts JS getter clones the whole FPD, both curves included, on every\naccess. Mark it `@deprecated` in its docs, which wasm-bindgen carries\ninto the typings for `no-deprecated` to flag, and move the JS example\nand the home figure's test to `get_fpd`. The FPD curves bench keeps\nits getter case, the baseline `get_fpd_curve` replaces. A TODO item\nmakes the field private once the deprecation has shipped, dropping\nthat case with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:39:37-05:00",
+          "tree_id": "0b7b949dcc212a89a294d26f737a25ecfc0d0600",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d"
+        },
+        "date": 1797379156429,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
