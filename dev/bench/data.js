@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378149784,
+  "lastUpdate": 1797378154961,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -923574,6 +923574,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e6802fd50ce8d173165746c56771b5397147bbed"
         },
         "date": 1797377236257,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d0446c7bfb287906ab15ad75ea86994979534355",
+          "message": "Handle the app's promises explicitly\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose promise\nrules flag them:\n\n- Await `page.setViewportSize` in the toolbar visual tests, which\n  could start before the resize.\n- Mark promises left unawaited on purpose with `void`: async event\n  handlers, the scripts' `main()`, and the bench runner.\n- Drop `async` where nothing is awaited: `generateStaticParams`, the\n  auth `session` callback, `headers()`, `pasteRecipe`, test helpers\n  and bodies, and `act` callbacks; drop `await` before the calls\n  that are now synchronous.\n- Mocks return `Promise.resolve`, and the bcrypt mock takes the\n  promise overload of `hash`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:50:09-05:00",
+          "tree_id": "0c8cb43523139318690b4e5d58c8a034d5adfb18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d0446c7bfb287906ab15ad75ea86994979534355"
+        },
+        "date": 1797378153879,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
