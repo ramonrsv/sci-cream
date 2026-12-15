@@ -517,7 +517,7 @@ NEW_RECIPE[8][0] = "Locust Bean Gum";
 
 const recipeLines = NEW_RECIPE.map(
   ([name, quantity]) =>
-    new RecipeLine(into_ingredient_from_spec(getIndependentIngredientSpecByName(name)!), quantity),
+    new RecipeLine(into_ingredient_from_spec(getIndependentIngredientSpecByName(name)), quantity),
 );
 
 const recipe = new Recipe("Chocolate Ice Cream", recipeLines);

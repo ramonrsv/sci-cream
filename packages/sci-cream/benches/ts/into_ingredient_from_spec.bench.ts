@@ -2,6 +2,8 @@ import Benchmark from "benchmark";
 
 import { getIndependentIngredientSpecByName, into_ingredient_from_spec } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const suite = new Benchmark.Suite("into_ingredient_from_spec");
 
 const ingredientSpecs = [
@@ -26,12 +28,8 @@ suite
   .add("into_ingredient_from_spec, multiple", () => {
     ingredientSpecs.forEach((spec) => into_ingredient_from_spec(spec).free());
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

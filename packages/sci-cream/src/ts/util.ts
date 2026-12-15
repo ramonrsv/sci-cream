@@ -1,11 +1,11 @@
 /** Returns all numeric values of a TypeScript enum object. */
 export function getTsEnumNumbers<E extends object>(enumObj: E): number[] {
-  return Object.values(enumObj).filter((value) => typeof value === "number") as number[];
+  return Object.values(enumObj).filter((value): value is number => typeof value === "number");
 }
 
 /** Returns all string values of a TypeScript enum object. */
 export function getTsEnumStrings<E extends object>(enumObj: E): string[] {
-  return Object.values(enumObj).filter((value) => typeof value === "string") as string[];
+  return Object.values(enumObj).filter((value): value is string => typeof value === "string");
 }
 
 /** Converts a TypeScript enum key to its string representation via reverse mapping. */

@@ -15,6 +15,7 @@ import {
 
 import { getWasmEnums } from "./util";
 import {
+  type SpecEntryJson,
   allSpecEntries,
   specEntryName,
   isSpecEntryAlias,
@@ -57,13 +58,13 @@ test("IngredientDatabase.get_all_ingredients", () => {
 
   expect(ingredients.length).toBe(SPEC_ENTRY_COUNT);
   for (const ing of ingredients) {
-    const spec = get_spec_entry_by_name(ing.name);
+    const spec = get_spec_entry_by_name(ing.name) as SpecEntryJson;
     expect(spec).toBeDefined();
     expect(ing.name).toEqual(specEntryName(spec));
 
     if (!isSpecEntryAlias(spec)) {
       expect(spec).toHaveProperty("category");
-      expect(ing.category).toEqual(TsCategory[spec.category]);
+      expect(ing.category).toEqual(TsCategory[spec.category as keyof typeof TsCategory]);
     }
   }
 });

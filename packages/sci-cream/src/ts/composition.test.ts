@@ -36,7 +36,7 @@ test("Composition NaN values", () => {
 
 test("get_ratio_key_parts returns the expected CompKey parts, as (PropKey, PropKey)", () => {
   const parts = [PropKey.TotalEmulsifiers, PropKey.TotalFats];
-  const wasm_parts = get_ratio_key_parts(RatioKey.EmulsifiersPerFat);
+  const wasm_parts = get_ratio_key_parts(RatioKey.EmulsifiersPerFat) as [PropKey, PropKey];
 
   expect(wasm_parts).toEqual(parts);
 });

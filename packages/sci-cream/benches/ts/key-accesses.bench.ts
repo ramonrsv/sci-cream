@@ -11,6 +11,8 @@ import {
   makeMixPropValueMap,
 } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const composition = new Composition();
 const compValueMap = makeCompValueMap(composition);
 
@@ -38,12 +40,8 @@ suite
   .add("makeMixPropValueMap", () => {
     makeMixPropValueMap(mixProperties);
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

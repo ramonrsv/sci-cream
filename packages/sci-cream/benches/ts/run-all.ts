@@ -3,7 +3,7 @@
 
 console.log("Starting TypeScript benchmarks for @workspace/sci-cream\n");
 
-(async () => {
+void (async () => {
   for (const bench of [
     "comp-value-as.bench.ts",
     "fpd-curves.bench.ts",

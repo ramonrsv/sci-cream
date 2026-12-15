@@ -4,7 +4,7 @@ import jsdoc from "eslint-plugin-jsdoc";
 
 const eslintConfig = [
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  ...tseslint.configs.recommendedTypeChecked,
   jsdoc.configs["flat/recommended-typescript-error"],
   {
     languageOptions: {

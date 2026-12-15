@@ -7,6 +7,8 @@ import {
   Bridge,
 } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const LAST_IDX = allSpecEntries.length - 1;
 
 const validIngNamesList = allSpecEntries.map((spec) => specEntryName(spec));
@@ -34,12 +36,8 @@ suite
   .add("Bridge.has_ingredient, last", () => {
     bridge.has_ingredient(specEntryName(allSpecEntries[LAST_IDX]));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

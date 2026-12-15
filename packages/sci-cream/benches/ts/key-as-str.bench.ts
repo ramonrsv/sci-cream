@@ -10,6 +10,8 @@ import {
   propKeyAsMedStr,
 } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const suite = new Benchmark.Suite("CompKey and PropKey to String");
 
 suite
@@ -25,12 +27,8 @@ suite
   .add("propKeyAsMedStr", () => {
     getPropKeys().forEach((key) => propKeyAsMedStr(key));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

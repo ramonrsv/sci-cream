@@ -9,6 +9,8 @@ import {
   Bridge,
 } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const allIngredientSpecs = getIndependentIngredientSpecs();
 const LAST_IDX = allIngredientSpecs.length - 1;
 
@@ -24,22 +26,22 @@ const suite = new Benchmark.Suite("Get Ingredient Instances");
 suite
   .add("into_ingredient_from_spec(getIngredientSpecByName, first)", () => {
     into_ingredient_from_spec(
-      getIndependentIngredientSpecByName(allIngredientSpecs[0].name)!,
+      getIndependentIngredientSpecByName(allIngredientSpecs[0].name),
     ).free();
   })
   .add("into_ingredient_from_spec(getIngredientSpecByName, last)", () => {
     into_ingredient_from_spec(
-      getIndependentIngredientSpecByName(allIngredientSpecs[LAST_IDX].name)!,
+      getIndependentIngredientSpecByName(allIngredientSpecs[LAST_IDX].name),
     ).free();
   })
   .add("into_ingredient_from_spec(get_ingredient_spec_by_name, first)", () => {
     into_ingredient_from_spec(
-      get_independent_ingredient_spec_by_name(allIngredientSpecs[0].name)!,
+      get_independent_ingredient_spec_by_name(allIngredientSpecs[0].name),
     ).free();
   })
   .add("into_ingredient_from_spec(get_ingredient_spec_by_name, last)", () => {
     into_ingredient_from_spec(
-      get_independent_ingredient_spec_by_name(allIngredientSpecs[LAST_IDX].name)!,
+      get_independent_ingredient_spec_by_name(allIngredientSpecs[LAST_IDX].name),
     ).free();
   })
   .add("into_ingredient_from_spec(map lookup, first)", () => {
@@ -60,12 +62,8 @@ suite
   .add("Bridge.get_ingredient_by_name, last", () => {
     bridge.get_ingredient_by_name(allIngredientSpecs[LAST_IDX].name).free();
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

@@ -190,12 +190,12 @@ test("into_ingredient_from_spec creates Ingredient instances", () => {
 });
 
 test("get_all_spec_entries", () => {
-  const entries = get_all_spec_entries();
+  const entries = get_all_spec_entries() as SpecEntryJson[];
   expect(entries.length).toBeGreaterThan(0);
   expect(entries.length).toBe(allSpecEntries.length);
 
   // Just check that names match, since the WASM entries may have `null` for empty optional fields
-  const entryNames = entries.map((e) => e.name ?? e.alias);
+  const entryNames = entries.map((e) => specEntryName(e));
   const expectedNames = allSpecEntries.map((e) => specEntryName(e));
   expect(entryNames.sort()).toEqual(expectedNames.sort());
 });
@@ -228,7 +228,9 @@ test("get_spec_entry_by_name", () => {
 });
 
 test("get_spec_entry_by_name, error cases", () => {
-  expect(() => get_spec_entry_by_name("Nonexistent Ingredient")).toThrow();
+  expect(() => {
+    get_spec_entry_by_name("Nonexistent Ingredient");
+  }).toThrow();
 });
 
 test("get_independent_ingredient_spec_by_name", () => {
@@ -242,7 +244,11 @@ test("get_independent_ingredient_spec_by_name", () => {
 });
 
 test("get_independent_ingredient_spec_by_name, error cases", () => {
-  expect(() => get_independent_ingredient_spec_by_name("Nonexistent Ingredient")).toThrow();
+  expect(() => {
+    get_independent_ingredient_spec_by_name("Nonexistent Ingredient");
+  }).toThrow();
   // Alias entries should also be rejected
-  expect(() => get_independent_ingredient_spec_by_name("Whole Milk")).toThrow();
+  expect(() => {
+    get_independent_ingredient_spec_by_name("Whole Milk");
+  }).toThrow();
 });

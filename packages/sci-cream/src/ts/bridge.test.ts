@@ -274,7 +274,9 @@ test("Bridge.balance_recipe throws on unknown ingredient", () => {
   const badRecipe: LightRecipe = [["Nonexistent Ingredient", 100]];
   const targets: BalanceTargets = [[PropKey.MilkFat, 10]];
 
-  expect(() => bridge.balance_recipe(badRecipe, targets)).toThrow();
+  expect(() => {
+    bridge.balance_recipe(badRecipe, targets);
+  }).toThrow();
 });
 
 test("Bridge.balance_recipe translates a ServingTemp target to its ratio proxy", () => {
@@ -410,7 +412,9 @@ test("Bridge.validate_recipe_targets throws on unknown ingredient", () => {
   const badRecipe: LightRecipe = [["Nonexistent Ingredient", 100]];
   const targets: BalanceTargets = [[PropKey.MilkFat, 14]];
 
-  expect(() => bridge.validate_recipe_targets(badRecipe, targets)).toThrow();
+  expect(() => {
+    bridge.validate_recipe_targets(badRecipe, targets);
+  }).toThrow();
 });
 
 /** Ice Cream Science chocolate recipe: pre-evaporation amounts (1089 g), 150 g evaporated. */
@@ -478,7 +482,9 @@ test("Bridge.deevaporate_recipe holds locked lines at their grams", () => {
 
 test("Bridge.deevaporate_recipe throws without evaporation", () => {
   const bridge = new Bridge(make_seeded_db());
-  expect(() => bridge.deevaporate_recipe(chocolatePreEvaporation, 0)).toThrow();
+  expect(() => {
+    bridge.deevaporate_recipe(chocolatePreEvaporation, 0);
+  }).toThrow();
 });
 
 test("Bridge.balance_recipe with evaporation hits post-evaporation targets", () => {

@@ -18,10 +18,12 @@ import {
   cloneRecipeLines,
   makeRecipeFromMadeLines,
   makeRecipeFromClonedLines,
+  logCycle,
+  logFastest,
 } from "./util";
 
 const specLines = LIGHT_RECIPE.map(([name, quantity]) => ({
-  spec: getIndependentIngredientSpecByName(name as string)!,
+  spec: getIndependentIngredientSpecByName(name as string),
   quantity: quantity as number,
 }));
 
@@ -125,12 +127,8 @@ suite
   .add("recipe.validate_targets(typical_keys)", () => {
     recipe.validate_targets(typical_targets);
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

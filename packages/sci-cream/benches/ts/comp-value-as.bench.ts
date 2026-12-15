@@ -9,6 +9,8 @@ import {
   getWasmEnums,
 } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const suite = new Benchmark.Suite("Composition Value as Quantity and Percentage");
 
 suite
@@ -24,12 +26,8 @@ suite
   .add("compositionValueAsPercentage", () => {
     getWasmEnums(CompKey).forEach(() => compositionValueAsPercentage(50, 200, 500));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

@@ -92,7 +92,7 @@ function dispatchPropKeyCallback<T>(
   if (isCompKey(prop_key)) return onComp(CompKey[prop_key]);
   if (isRatioKey(prop_key)) return onRatio(RatioKey[prop_key]);
   if (isFpdKey(prop_key)) return onFpd(FpdKey[prop_key]);
-  throw new Error("Invalid PropKey: " + prop_key);
+  throw new Error(`Invalid PropKey: ${String(prop_key)}`);
 }
 
 /**

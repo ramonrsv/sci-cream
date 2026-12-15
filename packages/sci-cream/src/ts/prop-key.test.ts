@@ -131,13 +131,13 @@ test("comp_key_as_med_str works for CompKey/FpdKey string values via PropKey", (
 
   for (const compStrKey of compStrKeys) {
     const compKeyMedStr = comp_key_as_med_str(CompKey[compStrKey]);
-    const propKeyMedStr = prop_key_as_med_str(compStrKey as PropKey);
+    const propKeyMedStr = prop_key_as_med_str(compStrKey);
     expect(propKeyMedStr).toBe(compKeyMedStr);
   }
 
   for (const fpdStrKey of fpdStrKeys) {
     const fpdKeyMedStr = fpd_key_as_med_str(FpdKey[fpdStrKey]);
-    const propKeyMedStr = prop_key_as_med_str(fpdStrKey as PropKey);
+    const propKeyMedStr = prop_key_as_med_str(fpdStrKey);
     expect(propKeyMedStr).toBe(fpdKeyMedStr);
   }
 });

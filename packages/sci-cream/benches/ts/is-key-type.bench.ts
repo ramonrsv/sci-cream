@@ -2,6 +2,8 @@ import Benchmark from "benchmark";
 
 import { getPropKeys, isCompKey, isFpdKey, isRatioKey } from "../../dist/index";
 
+import { logCycle, logFastest } from "./util";
+
 const allPropKeys = getPropKeys();
 const compKeys = allPropKeys.filter((k) => isCompKey(k));
 const ratioKeys = allPropKeys.filter((k) => isRatioKey(k));
@@ -28,12 +30,8 @@ suite
   .add("isFpdKey (FpdKey-only inputs)", () => {
     fpdKeys.forEach((key) => isFpdKey(key));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());

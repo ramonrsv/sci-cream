@@ -2,7 +2,7 @@ import Benchmark from "benchmark";
 
 import { getIndependentIngredientSpecs } from "../../dist/index";
 
-import { LIGHT_RECIPE, makeRecipeLines, cloneRecipeLines } from "./util";
+import { LIGHT_RECIPE, makeRecipeLines, cloneRecipeLines, logCycle, logFastest } from "./util";
 
 const specLines = LIGHT_RECIPE.map(([name, quantity]) => ({
   spec: getIndependentIngredientSpecs().find((spec) => spec.name === name)!,
@@ -36,12 +36,8 @@ freeVsNoFree
   .add("cloneRecipeLines, no free", () => {
     cloneRecipeLines(recipeLines);
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   freeVsNoFree.on("complete", () => resolve());

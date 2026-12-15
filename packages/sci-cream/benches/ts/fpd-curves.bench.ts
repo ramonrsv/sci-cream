@@ -7,7 +7,7 @@ import {
   new_ingredient_database_seeded_from_embedded_data,
 } from "../../dist/index";
 
-import { LIGHT_RECIPE } from "./util";
+import { LIGHT_RECIPE, logCycle, logFastest } from "./util";
 
 const bridge = new Bridge(new_ingredient_database_seeded_from_embedded_data());
 const mix = bridge.calculate_recipe_mix_properties(LIGHT_RECIPE);
@@ -44,12 +44,8 @@ suite
   .add("get_fpd_curve, Array.from", () => {
     KEYS.map((key) => Array.from(mix.get_fpd_curve(key), plotted));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 export default new Promise<void>((resolve) => {
   suite.on("complete", () => resolve());
