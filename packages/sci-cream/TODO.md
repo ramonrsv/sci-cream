@@ -33,6 +33,8 @@
       substituted proxy (e.g. `AbsNetPAC`); see `translate_balancing_targets`.
 - [ ] Once supported, add keys for `Stabilization`, `Emulsification`, etc. Intensive, like ABV?
 - [ ] Remove `Composition` functions for calculating ratios, `get_ratio` already handles that.
+- [ ] Make the wasm `MixProperties::fpd` field private once its JS getter's deprecation has shipped,
+      and drop its case in `fpd-curves.bench.ts`; JS reads it via `get_fpd` and `get_fpd_curve*`.
 - [ ] If all children of a key have a target, we can infer the parent's target and use it in checks.
 - [ ] Make the palette-derived balancing feasibility warnings (reachability, dominance, ratio-band,
       over-determination) lock- and evaporation-aware; `validate_balancing_targets` currently skips

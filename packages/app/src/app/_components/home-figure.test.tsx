@@ -5,6 +5,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 
 import {
   allRecipeEntries,
+  FpdKey,
   new_ingredient_database_seeded_from_embedded_data,
   Bridge as WasmBridge,
 } from "@workspace/sci-cream";
@@ -55,7 +56,7 @@ describe("HomeFigure", () => {
   it("states the serving temperature the graph marks, as the crate computes it", () => {
     const bridge = new WasmBridge(new_ingredient_database_seeded_from_embedded_data());
     const mix = bridge.calculate_recipe_mix_properties(ENTRY.recipe, ENTRY.evaporation);
-    const servingTemp = mix.fpd.serving_temp;
+    const servingTemp = mix.get_fpd(FpdKey.ServingTemp);
     mix.free();
     bridge.free();
 

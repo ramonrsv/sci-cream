@@ -23,7 +23,8 @@ const suite = new Benchmark.Suite("FPD curve reads");
 
 suite
   .add("fpd.curves getters, freed", () => {
-    const fpd = mix.fpd;
+    // The deprecated getter is this case's subject, the path `get_fpd_curve` replaces
+    const fpd = mix.fpd; // eslint-disable-line @typescript-eslint/no-deprecated
     const curves = fpd.curves;
     const read = (curve: CurvePoint[]) =>
       curve.map((point) => {

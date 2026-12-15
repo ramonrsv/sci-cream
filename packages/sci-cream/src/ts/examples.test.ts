@@ -46,10 +46,9 @@ test("example, without using WasmBridge", () => {
   expect(comp.get(CompKey.Lactose)).toBeCloseTo(4.817);
   // ...
 
-  const fpd = mix_properties.fpd;
-  expect(fpd.get(FpdKey.FPD)).toBeCloseTo(-3.603);
-  expect(fpd.get(FpdKey.ServingTemp)).toBeCloseTo(-13.598);
-  expect(fpd.get(FpdKey.HardnessAt14C)).toBeCloseTo(75.81);
+  expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
+  expect(mix_properties.get_fpd(FpdKey.ServingTemp)).toBeCloseTo(-13.598);
+  expect(mix_properties.get_fpd(FpdKey.HardnessAt14C)).toBeCloseTo(75.81);
 
   // Via prop keys:
   expect(getMixProperty(mix_properties, PropKey.Energy)).toBeCloseTo(231.914);
@@ -67,7 +66,7 @@ test("example, using WasmBridge", () => {
 
   expect(mix_properties.composition.get(CompKey.Energy)).toBeCloseTo(231.914);
   // ...
-  expect(mix_properties.fpd.get(FpdKey.FPD)).toBeCloseTo(-3.603);
+  expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
   // ...
 
   // Via prop keys:

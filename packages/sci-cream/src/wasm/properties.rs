@@ -27,6 +27,10 @@ pub struct MixProperties {
     /// Composition properties of the mix
     pub composition: Composition,
     /// [Freezing Point Depression (FPD)](crate::docs#freezing-point-depression)
+    ///
+    /// Its JS getter clones the whole FPD, both curves included, on every `.fpd` access.
+    ///
+    /// @deprecated From JS, read it through `get_fpd` and the `get_fpd_curve*` methods instead.
     #[wasm_bindgen(getter_with_clone)]
     pub fpd: FPD,
 }
