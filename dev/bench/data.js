@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797372817052,
+  "lastUpdate": 1797372884806,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -790109,6 +790109,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.82%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff43963adb956af1b971e8b3f642101dfe20eccc",
+          "message": "Read the FPD curves without WASM copies\n\nThe fpd, curves, and curve getters each clone into new WASM objects,\nevery point its own, which FpdGraph left unfreed on each render.\nget_fpd_curve returns a curve's temperatures as a Float64Array,\nread in place, and CurveKey, now exported, selects the curve.\n\nfpd-curves.bench.ts, both curves of one recipe:\n  fpd.curves getters, every object freed      ~22,000 ops/sec\n  get_fpd_curve                               ~760,000 ops/sec\n  get_fpd_curve, mapped as the graph plots    ~210,000 ops/sec\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T12:29:16-05:00",
+          "tree_id": "98d45ca7ed9de72df4a51b73c58810b58dc934bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff43963adb956af1b971e8b3f642101dfe20eccc"
+        },
+        "date": 1797372777908,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69126,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 509140,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53248,
+            "range": "±1.18%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1023091,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
