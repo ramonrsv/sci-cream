@@ -132,9 +132,10 @@ describe("EntitySearch", () => {
     it("renders the search input and source filter buttons", () => {
       renderShell();
       expect(screen.getByPlaceholderText("Search…")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "All" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Built-in" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Saved" })).toBeInTheDocument();
+      expect(screen.getByRole("radiogroup", { name: "Source" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "All" })).toHaveAttribute("aria-checked", "true");
+      expect(screen.getByRole("radio", { name: "Built-in" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Saved" })).toBeInTheDocument();
     });
 
     it("renders one list item per entry under All", () => {
@@ -201,7 +202,8 @@ describe("EntitySearch", () => {
 
     it("restricts the list when a non-All source is selected", () => {
       renderShell();
-      fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+      fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
+      expect(screen.getByRole("radio", { name: "Saved" })).toHaveAttribute("aria-checked", "true");
       expect(screen.queryByRole("button", { name: /Alpha/ })).not.toBeInTheDocument();
       expect(screen.getByRole("button", { name: /Gamma/ })).toBeInTheDocument();
     });
@@ -209,7 +211,7 @@ describe("EntitySearch", () => {
     it("persists the selected source across remounts when an id is given", () => {
       localStorage.clear();
       const { unmount } = renderShell({ id: "test-search" });
-      fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+      fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
       unmount();
 
       renderShell({ id: "test-search" });

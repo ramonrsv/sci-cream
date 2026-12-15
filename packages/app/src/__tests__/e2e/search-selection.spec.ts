@@ -82,7 +82,7 @@ test.describe("Search selection retention", () => {
     await showSidebarItems(page);
 
     // The embedded dataset has its own "Chocolate Ice Cream"; the Saved tab picks the seeded one
-    await page.getByRole("button", { name: "Saved", exact: true }).click();
+    await page.getByRole("radio", { name: "Saved", exact: true }).click();
     await selectRecipeByName(page, RECIPE);
     await selectOption(page, versionSelect(page), FIRST_VERSION);
 

@@ -104,7 +104,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToIngredientsPage(page);
     // Source-filter to Saved so we don't accidentally pick a built-in entry with the same name
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectIngredientByName(page, "Fructose (User-Defined)");
 
     const detailPanel = page.locator(".search-detail-panel");
@@ -139,7 +139,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToIngredientsPage(page);
 
-    await page.getByRole("button", { name: "Built-in" }).click();
+    await page.getByRole("radio", { name: "Built-in" }).click();
 
     await expect
       .soft(page.locator("#ingredient-search"))
@@ -150,7 +150,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToIngredientsPage(page);
 
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     // TEST_USER_B is seeded with the user-defined Fructose spec
     await expect(page.getByText("Fructose (User-Defined)")).toBeVisible();
 
@@ -162,7 +162,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
   test("source filter - saved only (empty, user not logged in)", async ({ page }) => {
     await goToIngredientsPage(page);
 
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
 
     await expect(page.getByText("No ingredients found.")).toBeVisible();
     await expect

@@ -6,6 +6,10 @@ import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { leafKey } from "@/lib/storage-keys";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
+import {
+  SegmentedToggle,
+  type SegmentedToggleOption,
+} from "@/app/_elements/selects/segmented-toggle";
 
 /** Sources of entries displayed by an {@link EntitySearch}, including `All` */
 export enum EntitySource {
@@ -150,7 +154,7 @@ export function EntitySearch<E>({
       ? null
       : (filtered.find((e) => getEntryKey(e) === selectedEntryKey) ?? null);
 
-  const sourceOptions: { value: EntitySource; label: string }[] = [
+  const sourceOptions: SegmentedToggleOption<EntitySource>[] = [
     { value: EntitySource.All, label: "All" },
     { value: EntitySource.Embedded, label: "Built-in" },
     { value: EntitySource.Saved, label: "Saved" },
@@ -162,19 +166,14 @@ export function EntitySearch<E>({
   const sourceFilter = (
     <div className="flex items-center gap-2">
       {toolbarExtra}
-      <div className="flex">
-        {sourceOptions.map(({ value, label }) => (
-          <button
-            key={value}
-            onClick={() => setSource(value)}
-            className={`action-button px-2 py-0.5 text-sm ${
-              source === value ? "border-brd font-medium" : ""
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <SegmentedToggle
+        value={source}
+        onChange={setSource}
+        options={sourceOptions}
+        ariaLabel="Source"
+        surface="raised"
+        testId="source-toggle"
+      />
     </div>
   );
 

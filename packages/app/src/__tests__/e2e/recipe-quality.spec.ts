@@ -32,7 +32,7 @@ test.describe("Recipe quality signals", () => {
     await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/recipes");
-    await page.getByRole("button", { name: "Saved", exact: true }).click();
+    await page.getByRole("radio", { name: "Saved", exact: true }).click();
     await expect(page.locator(".search-list-item").first()).toBeVisible();
   }
 

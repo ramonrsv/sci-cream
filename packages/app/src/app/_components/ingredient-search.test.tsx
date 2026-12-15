@@ -147,9 +147,9 @@ describe("IngredientSearch", () => {
 
     it("renders All, Built-in, and Saved source filter buttons", () => {
       render(<IngredientSearch />);
-      expect(screen.getByRole("button", { name: "All" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Built-in" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Saved" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "All" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Built-in" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Saved" })).toBeInTheDocument();
     });
 
     it("shows the empty-state prompt when no ingredient is selected", () => {
@@ -338,7 +338,7 @@ describe("IngredientSearch", () => {
         ChocolateSpec: { cocoa_solids: 70 },
       };
       const { container } = render(<IngredientSearch savedSpecs={[savedChocolate]} />);
-      fireEvent.click(screen.getByRole("button", { name: "Saved" }));
+      fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
       fireEvent.click(screen.getByRole("button", { name: /70% Dark Chocolate/ }));
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
       expect(within(detailPanel).getByText("saved")).toBeInTheDocument();

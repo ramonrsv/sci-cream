@@ -242,9 +242,9 @@ describe("RecipeSearch", () => {
 
     it("renders All, Built-in, and Saved source filter buttons", () => {
       render(<RecipeSearch />);
-      expect(screen.getByRole("button", { name: "All" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Built-in" })).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "Saved" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "All" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Built-in" })).toBeInTheDocument();
+      expect(screen.getByRole("radio", { name: "Saved" })).toBeInTheDocument();
     });
 
     it("shows the empty state prompt when no recipe is selected", () => {

@@ -61,6 +61,29 @@ describe("SegmentedToggle", () => {
     expect(screen.getByTestId("opt-0")).not.toHaveClass("bg-surface");
   });
 
+  it("sinks its tray by default", () => {
+    render(<Harness />);
+    expect(screen.getByTestId("numbers-toggle")).toHaveClass("bg-page", "rounded-lg");
+  });
+
+  it("raises its tray off a page, filling the checked option with the page color", () => {
+    render(
+      <SegmentedToggle
+        value={1}
+        onChange={() => {}}
+        options={OPTIONS}
+        ariaLabel="Numbers"
+        surface="raised"
+        testId="numbers-toggle"
+      />,
+    );
+    expect(screen.getByTestId("numbers-toggle")).toHaveClass("bg-surface", "rounded-xl");
+    expect(screen.getByTestId("numbers-toggle")).not.toHaveClass("bg-page");
+    expect(screen.getByTestId("opt-1")).toHaveClass("bg-page", "text-txt-prim");
+    expect(screen.getByTestId("opt-1")).not.toHaveClass("bg-surface", "shadow-sm");
+    expect(screen.getByTestId("opt-0")).toHaveClass("text-txt-sec");
+  });
+
   it("calls onChange with the clicked option's value and moves the check", async () => {
     const onChange = vi.fn();
     render(<Harness onChange={onChange} />);

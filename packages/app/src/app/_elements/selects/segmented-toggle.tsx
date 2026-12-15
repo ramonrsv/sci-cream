@@ -17,6 +17,12 @@ export interface SegmentedToggleOption<T> {
 /** Text sizes of {@link SegmentedToggle}: `sm` beside toolbar controls, `xs` in a panel header. */
 export type SegmentedToggleSize = "sm" | "xs";
 
+/**
+ * How a {@link SegmentedToggle}'s tray sits: `sunken` into a panel, as the editor's slot toggle
+ * does, or `raised` off the page beside `.action-button`s, as a search page's source toggle does
+ */
+export type SegmentedToggleSurface = "sunken" | "raised";
+
 /** Props for the generic {@link SegmentedToggle}. */
 export interface SegmentedToggleProps<T> {
   /** The currently picked value. */
@@ -29,6 +35,8 @@ export interface SegmentedToggleProps<T> {
   ariaLabel: string;
   /** Text size of the buttons, `sm` by default. */
   size?: SegmentedToggleSize;
+  /** How the tray sits, `sunken` by default; `raised` on a page, beside `.action-button`s. */
+  surface?: SegmentedToggleSurface;
   /** `id` of the group, for tests and selectors that look it up. */
   id?: string;
   /** `data-testid` of the group. */
@@ -42,8 +50,20 @@ const BUTTON_CLASSES =
   "focus-visible:ring-foc flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 " +
   "font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:outline-none";
 
-/** The raised look of the picked button, and the quiet look of the rest */
-const CHECKED_CLASSES = "bg-surface text-txt-prim shadow-sm";
+/** The tray of each surface: a sunken one in the page color, a raised one as an action button */
+const TRAY_CLASSES: Record<SegmentedToggleSurface, string> = {
+  sunken: "bg-page rounded-lg",
+  raised: "bg-surface rounded-xl",
+};
+
+/**
+ * The look of the picked button, set off from its tray: raised to the surface on a sunken tray,
+ * filled with the page color on a raised one. The rest are quiet text on either.
+ */
+const CHECKED_CLASSES: Record<SegmentedToggleSurface, string> = {
+  sunken: "bg-surface text-txt-prim shadow-sm",
+  raised: "bg-page text-txt-prim",
+};
 const UNCHECKED_CLASSES = "text-txt-sec hover:text-txt-prim";
 
 /**
@@ -61,6 +81,7 @@ export function SegmentedToggle<T>({
   options,
   ariaLabel,
   size = "sm",
+  surface = "sunken",
   id,
   testId,
   className = "",
@@ -72,7 +93,7 @@ export function SegmentedToggle<T>({
       id={id}
       role="radiogroup"
       aria-label={ariaLabel}
-      className={`bg-page flex shrink-0 rounded-lg p-0.5 ${className}`}
+      className={`flex shrink-0 p-0.5 ${TRAY_CLASSES[surface]} ${className}`}
       data-testid={testId}
     >
       {options.map((option, idx) => {
@@ -85,7 +106,7 @@ export function SegmentedToggle<T>({
             aria-checked={checked}
             onClick={() => onChange(option.value)}
             className={`${BUTTON_CLASSES} ${sizeClass} ${
-              checked ? CHECKED_CLASSES : UNCHECKED_CLASSES
+              checked ? CHECKED_CLASSES[surface] : UNCHECKED_CLASSES
             }`}
             data-testid={option.testId}
           >

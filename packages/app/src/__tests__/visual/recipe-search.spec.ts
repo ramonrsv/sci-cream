@@ -79,7 +79,7 @@ test.describe("Visual Regression: Recipe Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
 
-    await page.getByRole("button", { name: "Built-in" }).click();
+    await page.getByRole("radio", { name: "Built-in" }).click();
 
     await expect
       .soft(page.locator("#recipe-search"))
@@ -90,7 +90,7 @@ test.describe("Visual Regression: Recipe Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
 
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await expect
       .soft(page.locator("#recipe-search"))
       .toHaveScreenshot("recipe-search-source-saved.png");
@@ -99,7 +99,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   test("source filter - saved only (empty, user not logged in)", async ({ page }) => {
     await goToRecipesPage(page);
 
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
 
     await expect(page.getByText("No recipes found.")).toBeVisible();
     await expect
@@ -179,7 +179,7 @@ test.describe("Visual Regression: Recipe Search", () => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
     // Source-filter to Saved so we don't accidentally pick a built-in with the same name
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Chocolate Ice Cream");
 
     // The rich editor, a contenteditable: it holds text, not a value
@@ -197,7 +197,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   test("saved recipe - editable comments empty (placeholder visible)", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Sugar-Free Base");
 
     const comments = page.getByLabel("Recipe comments");
@@ -214,7 +214,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   test("saved recipe - typed comments shown in the editor (dirty state)", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Sugar-Free Base");
 
     const comments = page.getByLabel("Recipe comments");
@@ -230,7 +230,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   test("saved recipe with excess evaporation - readout flagged, panel intact", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Recipe with Excess Evaporation");
 
     // Invalid evaporation, so calculation fails: evap amount cell is fagged, error is in tooltip
@@ -249,7 +249,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Chocolate Ice Cream");
 
     // Two seeded versions surface the version select in the table's toolbar, default latest v2
@@ -266,7 +266,7 @@ test.describe("Visual Regression: Recipe Search", () => {
   }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToRecipesPage(page);
-    await page.getByRole("button", { name: "Saved" }).click();
+    await page.getByRole("radio", { name: "Saved" }).click();
     await selectRecipeByName(page, "Chocolate Ice Cream");
 
     await page.getByLabel("Edit version details").click();
