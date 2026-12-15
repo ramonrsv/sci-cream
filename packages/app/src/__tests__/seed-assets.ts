@@ -96,7 +96,7 @@ export const TEST_USER_B_RECIPES: SeedRecipeAsset[] = [
       {
         recipe: getLightRecipe(RecipeID.Main).map(([n, q]) =>
           n === "Sucrose" ? [n, q + 5] : [n, q],
-        ) as LightRecipe,
+        ),
         comments: "Slightly sweeter — bumped sucrose by 5g for a less bitter finish.",
         label: "sweeter tweak",
         rating: Rating.Great,

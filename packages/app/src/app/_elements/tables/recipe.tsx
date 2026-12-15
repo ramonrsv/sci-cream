@@ -521,7 +521,7 @@ export function RecipeEditor({
 
     try {
       const light = makeLightRecipe(recipe, wasmResources.hasIngredient);
-      const finalMass = light.reduce((sum, [, grams]) => sum + grams, 0) - recipe.evaporation!;
+      const finalMass = light.reduce((sum, [, grams]) => sum + grams, 0) - recipe.evaporation;
       const deevaporated = wasmResources.wasmBridge.deevaporate_recipe(
         light,
         recipe.evaporation,

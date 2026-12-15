@@ -181,15 +181,12 @@ describe("adaptEmbeddedToGrouped", () => {
       name: "Chocolate Ice Cream",
       recipe: [["Whole Milk", 1000]],
       evaporation: 150,
-    } as RecipeEntryJson);
+    });
     expect(grouped.versions[0].evaporation).toBe(150);
   });
 
   it("omits evaporation for an entry without any", () => {
-    const grouped = adaptEmbeddedToGrouped({
-      name: "Plain",
-      recipe: [["Whole Milk", 1000]],
-    } as RecipeEntryJson);
+    const grouped = adaptEmbeddedToGrouped({ name: "Plain", recipe: [["Whole Milk", 1000]] });
     expect("evaporation" in grouped.versions[0]).toBe(false);
   });
 
@@ -198,15 +195,12 @@ describe("adaptEmbeddedToGrouped", () => {
       name: "Standard Base",
       author: "Underbelly",
       recipe: [["Whole Milk", 1000]],
-    } as RecipeEntryJson);
+    });
     expect(grouped.intro?.title).toBe("Underbelly Recipes");
   });
 
   it("omits the intro for an entry from no data file", () => {
-    const grouped = adaptEmbeddedToGrouped({
-      name: "Plain",
-      recipe: [["Whole Milk", 1000]],
-    } as RecipeEntryJson);
+    const grouped = adaptEmbeddedToGrouped({ name: "Plain", recipe: [["Whole Milk", 1000]] });
     expect("intro" in grouped).toBe(false);
   });
 });
@@ -510,7 +504,7 @@ describe("RecipeSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Standard Base/ }));
       fireEvent.click(screen.getByTestId("share-recipe-button"));
 
-      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
       expect(link.value).toBe(`${window.location.origin}/recipes/alice/standard-base`);
     });
 
@@ -524,7 +518,7 @@ describe("RecipeSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
       fireEvent.click(screen.getByTestId("share-recipe-button"));
 
-      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
       expect(link.value).toMatch(/\/share#.+/);
       expect(screen.queryByRole("button", { name: "By name" })).not.toBeInTheDocument();
     });
@@ -874,7 +868,7 @@ describe("RecipeSearch", () => {
         <RecipeSearch savedRecipes={[savedWithVersions]} onUpdateSavedRecipeVersion={vi.fn()} />,
       );
       fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
-      expect((screen.getByLabelText("Recipe comments") as HTMLTextAreaElement).value).toBe(
+      expect(screen.getByLabelText<HTMLTextAreaElement>("Recipe comments").value).toBe(
         "After sweetener tweak.",
       );
     });
@@ -885,8 +879,8 @@ describe("RecipeSearch", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
       await openVersionDetailsPopup();
-      expect((screen.getByLabelText("Version name") as HTMLInputElement).value).toBe("3.1");
-      expect((screen.getByLabelText("Version label") as HTMLInputElement).value).toBe("sweeter");
+      expect(screen.getByLabelText<HTMLInputElement>("Version name").value).toBe("3.1");
+      expect(screen.getByLabelText<HTMLInputElement>("Version label").value).toBe("sweeter");
     });
 
     it("shows the version name (not the integer) in the dropdown option label", async () => {
@@ -905,7 +899,7 @@ describe("RecipeSearch", () => {
       );
       fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
       await selectOptionByLabel("Recipe version", /^v1\b/);
-      expect((screen.getByLabelText("Recipe comments") as HTMLTextAreaElement).value).toBe(
+      expect(screen.getByLabelText<HTMLTextAreaElement>("Recipe comments").value).toBe(
         "Tart but smooth.",
       );
     });
@@ -917,7 +911,7 @@ describe("RecipeSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Strawberry Gelato/ }));
       await selectOptionByLabel("Recipe version", /^v1\b/);
       await openVersionDetailsPopup();
-      expect((screen.getByLabelText("Version name") as HTMLInputElement).value).toBe("");
+      expect(screen.getByLabelText<HTMLInputElement>("Version name").value).toBe("");
     });
 
     it("saves the edited name and label as their own meta object, independent of comments", async () => {

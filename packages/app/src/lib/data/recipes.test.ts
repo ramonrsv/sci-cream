@@ -101,7 +101,7 @@ describe("fetchAllUserSavedRecipes", () => {
   test("every returned entry has at least one version with valid rows", async () => {
     const recipes = expectOk(await fetchAllUserSavedRecipes());
     expect(recipes).toBeDefined();
-    for (const entry of recipes!) {
+    for (const entry of recipes) {
       expectAllVersionsToBeValid(entry);
     }
   });
@@ -440,14 +440,14 @@ describe("setUserRecipeFavourite", () => {
       expect(starred?.favourite).toBe(true);
 
       const afterStar = expectOk(await fetchAllUserSavedRecipes());
-      expect(afterStar!.find((r) => r.name === name)?.favourite).toBe(true);
+      expect(afterStar.find((r) => r.name === name)?.favourite).toBe(true);
 
       const cleared = expectOk(await setUserRecipeFavourite(created.recipeId, false));
       expect(cleared?.favourite).toBe(false);
 
       // Omitted rather than `false`, matching the other optional fields in the wire shape.
       const afterClear = expectOk(await fetchAllUserSavedRecipes());
-      expect(afterClear!.find((r) => r.name === name)).not.toHaveProperty("favourite");
+      expect(afterClear.find((r) => r.name === name)).not.toHaveProperty("favourite");
     } finally {
       await deleteUserRecipe(created.recipeId);
     }
@@ -497,7 +497,7 @@ describe("deleteUserRecipe", () => {
     await createUserRecipeVersion(created.recipeId, [["Whole Milk", 200]]);
 
     const deleted = expectOk(await deleteUserRecipe(created.recipeId));
-    expect(deleted!.name).toBe(name);
+    expect(deleted.name).toBe(name);
 
     const all = expectOk(await fetchAllUserSavedRecipes());
     expect(all.find((r) => r.name === name)).toBeUndefined();

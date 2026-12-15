@@ -115,7 +115,7 @@ describe("SignUpForm", () => {
 
     await waitFor(() => expect(fetchSpy).toHaveBeenCalled());
 
-    const [url, options] = fetchSpy.mock.calls[0]!;
+    const [url, options] = fetchSpy.mock.calls[0];
     expect(url).toBe("/api/auth/signup");
     expect(options?.method).toBe("POST");
     const sentBody = JSON.parse(options?.body as string);

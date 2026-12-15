@@ -213,7 +213,7 @@ describe("EditableComments", () => {
 
   it("seeds the textarea from initialValue", async () => {
     await renderSource({ initialValue: "hello", onSave: vi.fn() });
-    const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
+    const textarea = screen.getByLabelText<HTMLTextAreaElement>("Comments");
     expect(textarea.value).toBe("hello");
   });
 
@@ -252,7 +252,7 @@ describe("EditableComments", () => {
     const { rerender } = await renderSource({ initialValue: "first", onSave: vi.fn() });
     fireEvent.change(screen.getByLabelText("Comments"), { target: { value: "edited" } });
     await rerenderSource(rerender, { initialValue: "second", onSave: vi.fn() });
-    const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
+    const textarea = screen.getByLabelText<HTMLTextAreaElement>("Comments");
     expect(textarea.value).toBe("edited");
   });
 
@@ -263,7 +263,7 @@ describe("EditableComments", () => {
     await act(async () => {});
     fireEvent.change(screen.getByLabelText("Comments"), { target: { value: "edited" } });
     await rerenderSource(rerender, { initialValue: "second", onSave: vi.fn() }, "b");
-    const textarea = screen.getByLabelText("Comments") as HTMLTextAreaElement;
+    const textarea = screen.getByLabelText<HTMLTextAreaElement>("Comments");
     expect(textarea.value).toBe("second");
   });
 
@@ -312,8 +312,8 @@ describe("EditVersionDetailsAction", () => {
 
   it("seeds the name and label fields from their initial values", async () => {
     await openPopup();
-    expect((screen.getByLabelText("Version name") as HTMLInputElement).value).toBe("3.1");
-    expect((screen.getByLabelText("Version label") as HTMLInputElement).value).toBe("first cut");
+    expect(screen.getByLabelText<HTMLInputElement>("Version name").value).toBe("3.1");
+    expect(screen.getByLabelText<HTMLInputElement>("Version label").value).toBe("first cut");
   });
 
   it("disables Save until a field changes, then calls onSave with just name and label", async () => {

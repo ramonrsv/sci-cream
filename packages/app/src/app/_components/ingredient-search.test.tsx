@@ -429,7 +429,7 @@ describe("IngredientSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Sealtest 3.25% Milk/ }));
       fireEvent.click(screen.getByTestId("share-ingredient-button"));
 
-      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
       expect(link.value).toBe(`${window.location.origin}/ingredients/sealtest-3-25-milk`);
     });
 

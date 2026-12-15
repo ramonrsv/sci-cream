@@ -24,7 +24,7 @@ async function openDialogWithPayload(length: number): Promise<HTMLInputElement> 
   vi.mocked(encodeBatchPayload).mockResolvedValue("A".repeat(length));
   render(<ShareBatchAction batch={BATCH} />);
   fireEvent.click(screen.getByTestId("share-batch-button"));
-  const input = (await screen.findByTestId("batch-share-link")) as HTMLInputElement;
+  const input = await screen.findByTestId<HTMLInputElement>("batch-share-link");
   await waitFor(() => expect(input.value).toMatch(/\/make-recipe#A+/));
   return input;
 }

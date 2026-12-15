@@ -180,7 +180,7 @@ describe("CalculatorView", () => {
     // TotalSolids is unconditionally shown, so its balancing row exists even for empty recipes.
     const TOTAL_SOLIDS = PropKey.TotalSolids;
     const targetInput = () =>
-      screen.getByTestId(`balancing-row-${String(TOTAL_SOLIDS)}-target`) as HTMLInputElement;
+      screen.getByTestId<HTMLInputElement>(`balancing-row-${String(TOTAL_SOLIDS)}-target`);
 
     it("hydrates stored targets into the balancing panel", async () => {
       localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [TOTAL_SOLIDS]: 30 }));

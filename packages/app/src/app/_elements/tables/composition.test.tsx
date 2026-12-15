@@ -82,7 +82,7 @@ describe("CompositionTable", () => {
       );
       const valueCells = container.querySelectorAll("td.comp-val");
       const nonEmpty = Array.from(valueCells).filter(
-        (cell) => cell.textContent!.trim() !== "" && cell.textContent!.trim() !== "-",
+        (cell) => cell.textContent.trim() !== "" && cell.textContent.trim() !== "-",
       );
       expect(nonEmpty.length).toBeGreaterThan(0);
     });

@@ -388,7 +388,7 @@ describe("BalancingView", () => {
     localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} />);
-    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(input.value).toBe("9.5");
   });
 
@@ -408,7 +408,7 @@ describe("BalancingView", () => {
   it("persists target value changes to localStorage", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} />);
-    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     fireEvent.change(input, { target: { value: "9.5" } });
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
     expect(stored[MSNF]).toBe(9.5);
@@ -417,7 +417,7 @@ describe("BalancingView", () => {
   it("renders caller-owned targets when targetsState is provided", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />);
-    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(input.value).toBe("7.5");
   });
 
@@ -425,7 +425,7 @@ describe("BalancingView", () => {
     const main = makeMockRecipe(RecipeID.Main);
     const setTargets = vi.fn();
     render(<BalancingView main={main} targetsState={[{}, setTargets]} />);
-    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     fireEvent.change(input, { target: { value: "9.5" } });
 
     expect(setTargets).toHaveBeenCalledTimes(1);
@@ -439,7 +439,7 @@ describe("BalancingView", () => {
     localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MSNF]: 9.5 }));
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} targetsState={[{}, vi.fn()]} />);
-    const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(input.value).toBe("");
   });
 
@@ -742,12 +742,10 @@ describe("BalancingView Fill from Ref", () => {
     render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
     // Sanity-check: target inputs start empty for default-watched keys
-    const msnfInput = screen.getByTestId(
-      `balancing-row-${String(MSNF)}-target`,
-    ) as HTMLInputElement;
-    const solidsInput = screen.getByTestId(
+    const msnfInput = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
+    const solidsInput = screen.getByTestId<HTMLInputElement>(
       `balancing-row-${String(TOTAL_SOLIDS)}-target`,
-    ) as HTMLInputElement;
+    );
     expect(msnfInput.value).toBe("");
     expect(solidsInput.value).toBe("");
 
@@ -765,9 +763,7 @@ describe("BalancingView Fill from Ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
     render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
 
-    const msnfInput = screen.getByTestId(
-      `balancing-row-${String(MSNF)}-target`,
-    ) as HTMLInputElement;
+    const msnfInput = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(msnfInput.value).toBe("99");
 
     fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
@@ -782,9 +778,7 @@ describe("BalancingView Fill from Ref", () => {
     // Fixed-point check: re-snapping a step-snapped value to the same step is a no-op. Stronger
     // than a decimal-place check because it catches half-step misses (e.g. 12.7 under step "0.5"
     // would pass a `toFixed(1)` check but isn't a multiple of 0.5).
-    const msnfInput = screen.getByTestId(
-      `balancing-row-${String(MSNF)}-target`,
-    ) as HTMLInputElement;
+    const msnfInput = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     const parsed = parseFloat(msnfInput.value);
     expect(parsed).toBe(roundToCompositionValueFormat(parsed));
   });
@@ -1286,9 +1280,7 @@ describe("BalancingView Set from current", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const msnfInput = screen.getByTestId(
-      `balancing-row-${String(MSNF)}-target`,
-    ) as HTMLInputElement;
+    const msnfInput = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(msnfInput.value).toBe("");
 
     fireEvent.click(screen.getByTestId("balancing-fill-all-main"));
@@ -1324,9 +1316,7 @@ describe("BalancingView Clear all targets", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} wasmBridge={WASM_BRIDGE} onApplyBalancedMain={vi.fn()} />);
 
-    const msnfInput = screen.getByTestId(
-      `balancing-row-${String(MSNF)}-target`,
-    ) as HTMLInputElement;
+    const msnfInput = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     expect(msnfInput.value).toBe("9.5");
 
     fireEvent.click(screen.getByTestId("balancing-clear-targets"));

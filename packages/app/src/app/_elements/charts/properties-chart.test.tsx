@@ -315,7 +315,7 @@ describe("PropertiesBarChart", () => {
 
       expect(data).toHaveLength(propKeys.length);
       propKeys.forEach((key, i) => {
-        const expected = expectedMainNorm(mixProperties!, mixTotal!, key);
+        const expected = expectedMainNorm(mixProperties, mixTotal!, key);
         expect(data[i]).toBeCloseTo(expected);
         // Every drawn bar lands within the fixed normalized axis.
         expect(data[i]).toBeGreaterThanOrEqual(0);
@@ -336,7 +336,7 @@ describe("PropertiesBarChart", () => {
 
       // The range key's band is the acceptable range mapped into its normalized domain.
       const range = acceptableRange(rangeKey)!;
-      const value = truePropValue(mixProperties!, mixTotal!, rangeKey);
+      const value = truePropValue(mixProperties, mixTotal!, rangeKey);
       const domain = computeMeterDomain([range.min, range.max, value])!;
       expect(bands[0].yMin).toBeCloseTo(valueToMeterPct(range.min, domain));
       expect(bands[0].yMax).toBeCloseTo(valueToMeterPct(range.max, domain));
@@ -489,7 +489,7 @@ describe("PropertiesBarChart", () => {
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
       // The default matches the union-domain mirror used elsewhere.
       expect(capturedBarProps!.data.datasets[0].data[0]).toBeCloseTo(
-        expectedMainNorm(mixProperties!, mixTotal!, MSNF),
+        expectedMainNorm(mixProperties, mixTotal!, MSNF),
       );
     });
 
@@ -796,7 +796,7 @@ describe("PropertiesChartView", () => {
       expect(data.labels).toContain(EmulsPerFatLabel);
       expect(data.labels).toContain(AbsPACLabel);
 
-      const mixProps = recipeCtx.recipes[0].mixProperties!;
+      const mixProps = recipeCtx.recipes[0].mixProperties;
       expect(mixProps.composition.get_ratio(RatioKey.EmulsifiersPerFat)).toBeNaN();
       expect(mixProps.composition.get_ratio(RatioKey.AbsPAC)).toBe(0);
       expect(getMixProperty(mixProps, EmulsPerFatPropKey)).toBeNaN();
@@ -834,7 +834,7 @@ describe("PropertiesChartView", () => {
       ]) {
         expect(data.labels).toContain(prop_key_as_short_str(key));
         const actual = data.datasets[0].data[getPropIndex(data.labels, key)];
-        const expected = expectedMainNorm(mixProperties!, mixTotal!, key);
+        const expected = expectedMainNorm(mixProperties, mixTotal!, key);
         // An absent/zero property yields no bar (NaN); a real value normalizes onto its track.
         if (Number.isNaN(expected)) {
           expect(actual).toBeNaN();

@@ -118,7 +118,7 @@ function followFramePage(frame: HTMLIFrameElement, navigate: (url: string) => vo
   followed.add(page);
   showFramePage(frame);
   // The frame's own globals, as its page's elements are instances of its classes, not the app's
-  const view = page.defaultView as (Window & typeof globalThis) | null;
+  const view = page.defaultView;
   verifyDefined(view, "A loaded page has its window");
   view.addEventListener("hashchange", () => showFramePage(frame));
   // Rustdoc's search, as it opens, pushes an entry, which would be the frame's

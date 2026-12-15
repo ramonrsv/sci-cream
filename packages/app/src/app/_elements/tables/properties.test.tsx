@@ -189,7 +189,7 @@ describe("PropertiesTable", () => {
       );
       const valueCells = container.querySelectorAll("td.comp-val");
       const nonEmpty = Array.from(valueCells).filter(
-        (cell) => cell.textContent!.trim() !== "" && cell.textContent!.trim() !== "-",
+        (cell) => cell.textContent.trim() !== "" && cell.textContent.trim() !== "-",
       );
       expect(nonEmpty.length).toBeGreaterThan(0);
     });
@@ -207,8 +207,8 @@ describe("PropertiesTable", () => {
       const propKey = PropKey.TotalFats;
       const expected = applyQtyToggleAndFormat(
         getMixProperty(recipes[0].mixProperties, propKey),
-        recipes[0].mixTotal!,
-        recipes[0].mixTotal!,
+        recipes[0].mixTotal,
+        recipes[0].mixTotal,
         QtyToggle.Percentage,
         isPropKeyQuantity(propKey),
       ).trim();
@@ -230,8 +230,8 @@ describe("PropertiesTable", () => {
       const propKey = PropKey.TotalFats;
       const expected = applyQtyToggleAndFormat(
         getMixProperty(recipes[0].mixProperties, propKey),
-        recipes[0].mixTotal!,
-        recipes[0].mixTotal!,
+        recipes[0].mixTotal,
+        recipes[0].mixTotal,
         QtyToggle.Quantity,
         isPropKeyQuantity(propKey),
       ).trim();
@@ -254,8 +254,8 @@ describe("PropertiesTable", () => {
     const expectedValue = (recipe: RecipeSummary) =>
       applyQtyToggleAndFormat(
         getMixProperty(recipe.mixProperties, DELTA_PROP_KEY),
-        recipe.mixTotal!,
-        recipe.mixTotal!,
+        recipe.mixTotal,
+        recipe.mixTotal,
         QtyToggle.Percentage,
         isPropKeyQuantity(DELTA_PROP_KEY),
       ).trim();
@@ -264,9 +264,9 @@ describe("PropertiesTable", () => {
     const expectedDelta = (main: RecipeSummary, ref: RecipeSummary, relative: boolean) =>
       computeDeltaAndFormat(
         getMixProperty(main.mixProperties, DELTA_PROP_KEY),
-        main.mixTotal!,
+        main.mixTotal,
         getMixProperty(ref.mixProperties, DELTA_PROP_KEY),
-        ref.mixTotal!,
+        ref.mixTotal,
         QtyToggle.Percentage,
         isPropKeyQuantity(DELTA_PROP_KEY),
         relative,

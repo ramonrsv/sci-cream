@@ -162,18 +162,16 @@ export function RangeMeter({
     >
       <div
         className="range-meter-band"
-        style={
-          {
-            left: `${pct(range.min)}%`,
-            right: `${100 - pct(range.max)}%`,
-            ...(ideal === undefined
-              ? {}
-              : {
-                  "--ideal-from": `${bandPct(ideal.min, range)}%`,
-                  "--ideal-to": `${bandPct(ideal.max, range)}%`,
-                }),
-          } as React.CSSProperties
-        }
+        style={{
+          left: `${pct(range.min)}%`,
+          right: `${100 - pct(range.max)}%`,
+          ...(ideal === undefined
+            ? {}
+            : {
+                "--ideal-from": `${bandPct(ideal.min, range)}%`,
+                "--ideal-to": `${bandPct(ideal.max, range)}%`,
+              }),
+        }}
       />
       {refs.map((ref) => (
         <span

@@ -14,7 +14,7 @@ import {
 
 /** Build a `LayoutItem` with sensible defaults; only `i` is required */
 function item(i: string, overrides: Partial<LayoutItem> = {}): LayoutItem {
-  return { i, x: 0, y: 0, w: 4, h: 4, ...overrides } as LayoutItem;
+  return { i, x: 0, y: 0, w: 4, h: 4, ...overrides };
 }
 
 /** Build a `ResponsiveLayouts` with three breakpoints and a fixed panel set */
@@ -39,7 +39,7 @@ describe("layoutFingerprint", () => {
 
   it("is invariant to panel order within a breakpoint", () => {
     const a = makeDefaults();
-    const b: ResponsiveLayouts = { lg: [a.lg![2]!, a.lg![0]!, a.lg![1]!], md: a.md, sm: a.sm };
+    const b: ResponsiveLayouts = { lg: [a.lg![2], a.lg![0], a.lg![1]], md: a.md, sm: a.sm };
     expect(layoutFingerprint(a)).toBe(layoutFingerprint(b));
   });
 
@@ -52,7 +52,7 @@ describe("layoutFingerprint", () => {
   it("is invariant to x/y/w/h changes when panel keys are unchanged", () => {
     const a = makeDefaults();
     const b = makeDefaults();
-    b.lg = b.lg!.map((it) => ({ ...it, x: it.x + 100, w: it.w + 5 }) as LayoutItem);
+    b.lg = b.lg!.map((it) => ({ ...it, x: it.x + 100, w: it.w + 5 }));
     expect(layoutFingerprint(a)).toBe(layoutFingerprint(b));
   });
 
@@ -73,7 +73,7 @@ describe("layoutFingerprint", () => {
   it("changes when a panel is renamed", () => {
     const a = makeDefaults();
     const b = makeDefaults();
-    b.lg = b.lg!.map((it) => (it.i === "recipe" ? ({ ...it, i: "renamed" } as LayoutItem) : it));
+    b.lg = b.lg!.map((it) => (it.i === "recipe" ? { ...it, i: "renamed" } : it));
     expect(layoutFingerprint(a)).not.toBe(layoutFingerprint(b));
   });
 
@@ -104,7 +104,7 @@ describe("saveLayouts + loadStoredLayouts round-trip", () => {
   it("returns the saved layouts when version and fingerprint match", () => {
     const defaults = makeDefaults();
     const customized = makeDefaults();
-    customized.lg = customized.lg!.map((it) => ({ ...it, x: it.x + 1 }) as LayoutItem);
+    customized.lg = customized.lg!.map((it) => ({ ...it, x: it.x + 1 }));
 
     saveLayouts(customized);
     const loaded = loadStoredLayouts(defaults);

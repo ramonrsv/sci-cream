@@ -80,7 +80,7 @@ describe("FpdGraphPanel", () => {
       const { container } = render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
       const header = container.querySelector('[data-testid="panel-header"]');
       expect(header).toBeInTheDocument();
-      expect(header).toContainElement(container.querySelector(".drag-handle") as HTMLElement);
+      expect(header).toContainElement(container.querySelector(".drag-handle"));
       expect(screen.getByTestId("panel-title")).toHaveTextContent("Freezing Curves");
       expect(screen.queryByTestId("panel-settings-button")).not.toBeInTheDocument();
     });

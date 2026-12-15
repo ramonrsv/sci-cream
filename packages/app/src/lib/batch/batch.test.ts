@@ -164,13 +164,13 @@ describe("canonicalBatchContent", () => {
 
   it("ignores color, so recoloring a recipe never discards weighing progress", () => {
     const recolored = makeBatch();
-    recolored.recipes[0]!.color = CategoryColor.White;
+    recolored.recipes[0].color = CategoryColor.White;
     expect(canonicalBatchContent(recolored)).toBe(canonicalBatchContent(makeBatch()));
   });
 
   it("ignores provenance, so owner and recipient agree on the same weighing content", () => {
     const owner = makeBatch();
-    owner.recipes[0]!.version = { ref: { recipeId: 7, versionNumber: 3 } };
+    owner.recipes[0].version = { ref: { recipeId: 7, versionNumber: 3 } };
     expect(canonicalBatchContent(owner)).toBe(canonicalBatchContent(makeBatch()));
   });
 
@@ -178,15 +178,15 @@ describe("canonicalBatchContent", () => {
     const base = canonicalBatchContent(makeBatch());
 
     const qty = makeBatch();
-    qty.recipes[0]!.rows[0] = ["Strawberry", 301];
+    qty.recipes[0].rows[0] = ["Strawberry", 301];
     expect(canonicalBatchContent(qty)).not.toBe(base);
 
     const ingredient = makeBatch();
-    ingredient.recipes[0]!.rows[0] = ["Raspberry", 300];
+    ingredient.recipes[0].rows[0] = ["Raspberry", 300];
     expect(canonicalBatchContent(ingredient)).not.toBe(base);
 
     const renamed = makeBatch();
-    renamed.recipes[0]!.name = "Raspberry Sorbet";
+    renamed.recipes[0].name = "Raspberry Sorbet";
     expect(canonicalBatchContent(renamed)).not.toBe(base);
   });
 
@@ -198,7 +198,7 @@ describe("canonicalBatchContent", () => {
 
   it("normalizes float noise from scaling", () => {
     const noisy = makeBatch();
-    noisy.recipes[0]!.rows[0] = ["Strawberry", 300.0000000001];
+    noisy.recipes[0].rows[0] = ["Strawberry", 300.0000000001];
     expect(canonicalBatchContent(noisy)).toBe(canonicalBatchContent(makeBatch()));
   });
 
@@ -241,7 +241,7 @@ describe("batchChecklistKey", () => {
     expect(batchChecklistKey(makeBatch({ notes: "Added later" }))).toBe(key);
 
     const edited = makeBatch();
-    edited.recipes[0]!.rows[0] = ["Strawberry", 350];
+    edited.recipes[0].rows[0] = ["Strawberry", 350];
     expect(batchChecklistKey(edited)).not.toBe(key);
   });
 });

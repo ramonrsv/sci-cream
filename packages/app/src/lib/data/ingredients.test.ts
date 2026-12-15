@@ -96,7 +96,7 @@ describe("fetchUserIngredientSpecByName", () => {
     const specDrizzle = expectOk(await fetchUserIngredientSpecByName(spec.name));
     expectDrizzleSpecToMatch(specDrizzle, spec, user);
 
-    const ingParsed = into_ingredient_from_spec(specDrizzle!.spec);
+    const ingParsed = into_ingredient_from_spec(specDrizzle.spec);
     expectParsedIngredientToMatchSpec(ingParsed, spec);
   });
 
@@ -109,7 +109,7 @@ describe("fetchUserIngredientSpecByName", () => {
     const specDrizzle = expectOk(await fetchUserIngredientSpecByName(spec.name));
     expectDrizzleSpecToMatch(specDrizzle, spec, user);
 
-    bridge.seed_from_specs([specDrizzle!.spec], OnConflict.Reject);
+    bridge.seed_from_specs([specDrizzle.spec], OnConflict.Reject);
     expect(bridge.has_ingredient(spec.name)).toBe(true);
     expectParsedIngredientToMatchSpec(bridge.get_ingredient_by_name(spec.name), spec);
   });
@@ -123,9 +123,9 @@ describe("fetchAllUserIngredientSpecs", () => {
 
     const specsDrizzle = expectOk(await fetchAllUserIngredientSpecs());
     expect(specsDrizzle).toBeDefined();
-    expect(specsDrizzle!.length).toBeGreaterThan(0);
+    expect(specsDrizzle.length).toBeGreaterThan(0);
 
-    const specDrizzle = specsDrizzle!.find((s) => s.name === spec.name);
+    const specDrizzle = specsDrizzle.find((s) => s.name === spec.name);
     expectDrizzleSpecToMatch(specDrizzle, spec, user);
 
     const ingParsed = into_ingredient_from_spec(specDrizzle!.spec);
@@ -140,13 +140,13 @@ describe("fetchAllUserIngredientSpecs", () => {
 
     const specsDrizzle = expectOk(await fetchAllUserIngredientSpecs());
     expect(specsDrizzle).toBeDefined();
-    expect(specsDrizzle!.length).toBeGreaterThan(0);
+    expect(specsDrizzle.length).toBeGreaterThan(0);
 
-    const specDrizzle = specsDrizzle!.find((s) => s.name === spec.name);
+    const specDrizzle = specsDrizzle.find((s) => s.name === spec.name);
     expectDrizzleSpecToMatch(specDrizzle, spec, user);
 
     bridge.seed_from_specs(
-      specsDrizzle!.map((s) => s.spec),
+      specsDrizzle.map((s) => s.spec),
       OnConflict.Reject,
     );
     expect(bridge.get_all_ingredients().length).toBeGreaterThan(0);
@@ -159,9 +159,9 @@ describe("fetchAllUserIngredientSpecs", () => {
 
     const specs = expectOk(await fetchAllUserIngredientSpecs());
     expect(specs).toBeDefined();
-    expect(specs!.length).toBeGreaterThan(1);
+    expect(specs.length).toBeGreaterThan(1);
 
-    const names = specs!.map((s) => s.name);
+    const names = specs.map((s) => s.name);
     expect(names).toEqual([...names].sort());
   });
 });

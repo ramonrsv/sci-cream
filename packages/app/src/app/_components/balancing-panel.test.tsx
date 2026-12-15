@@ -167,7 +167,7 @@ describe("BalancingPanel", () => {
       render(
         <BalancingPanel recipes={recipeCtx.recipes} targetsState={[{ [MSNF]: 7.5 }, vi.fn()]} />,
       );
-      const input = screen.getByTestId(`balancing-row-${String(MSNF)}-target`) as HTMLInputElement;
+      const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
       expect(input.value).toBe("7.5");
     });
   });

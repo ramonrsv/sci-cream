@@ -134,9 +134,7 @@ describe("usePersistedState", () => {
     }
     localStorage.setItem(KEY, JSON.stringify(Color.Blue));
     const { result } = renderHook(() =>
-      usePersistedState(KEY, Color.Red, {
-        isValid: (v) => Object.values(Color).includes(v as Color),
-      }),
+      usePersistedState(KEY, Color.Red, { isValid: (v) => Object.values(Color).includes(v) }),
     );
     await act(async () => {});
     expect(result.current[0]).toBe(Color.Blue);

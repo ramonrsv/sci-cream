@@ -114,7 +114,7 @@ describe("recordColorPick", () => {
 
   it("is a no-op when the pick is already that position's color", () => {
     const before = loadColorSequence();
-    recordColorPick(2, before[2]!);
+    recordColorPick(2, before[2]);
     expect(loadColorSequence()).toEqual(before);
   });
 

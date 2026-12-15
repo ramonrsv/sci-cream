@@ -151,10 +151,10 @@ const SHARED_BATCH_WIDE: Batch = {
 const SHARED_BATCH_COLORED: Batch = {
   ...SHARED_BATCH_WIDE,
   recipes: [
-    { ...SHARED_BATCH_WIDE.recipes[0]!, color: CategoryColor.White },
-    { ...SHARED_BATCH_WIDE.recipes[1]!, color: CategoryColor.Black },
-    { ...SHARED_BATCH_WIDE.recipes[2]!, color: CategoryColor.Purple },
-    SHARED_BATCH_WIDE.recipes[3]!,
+    { ...SHARED_BATCH_WIDE.recipes[0], color: CategoryColor.White },
+    { ...SHARED_BATCH_WIDE.recipes[1], color: CategoryColor.Black },
+    { ...SHARED_BATCH_WIDE.recipes[2], color: CategoryColor.Purple },
+    SHARED_BATCH_WIDE.recipes[3],
   ],
 };
 

@@ -42,7 +42,7 @@ function renderWith(setting: ProfileSetting, detected: Profile = CUSTARD_CHOCOLA
 /** Choose `value` in the select named `name`, whose options are keyed by index */
 function choose(name: string, label: string) {
   const select = screen.getByRole("combobox", { name });
-  const option = within(select).getByRole("option", { name: label }) as HTMLOptionElement;
+  const option = within(select).getByRole<HTMLOptionElement>("option", { name: label });
   fireEvent.change(select, { target: { value: option.value } });
 }
 

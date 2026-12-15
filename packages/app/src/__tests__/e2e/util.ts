@@ -462,8 +462,8 @@ export function getExpectedRecipeUpdateValues(
   lightRecipe: LightRecipe,
   ingIdx: number = PASTE_CHECK_DEFAULT_ING_IDX,
 ): ExpectedRecipeUpdate {
-  const ingName = lightRecipe[ingIdx][0] as string;
-  const ingQty = lightRecipe[ingIdx][1] as number;
+  const ingName = lightRecipe[ingIdx][0];
+  const ingQty = lightRecipe[ingIdx][1];
 
   const mixProps = WASM_BRIDGE.calculate_recipe_mix_properties(lightRecipe);
   const servingTempVal = getMixProperty(mixProps, PropKey.ServingTemp);
@@ -493,7 +493,7 @@ export function makeExpectedRecipeUpdates(
   const updates: ExpectedRecipeUpdate[] = [];
 
   for (let i = 0; i < updateCount; i++) {
-    (localLightRecipe[ingIdx][1] as number) += 1;
+    localLightRecipe[ingIdx][1] += 1;
     updates.push(getExpectedRecipeUpdateValues(localLightRecipe, ingIdx));
   }
 
@@ -634,7 +634,7 @@ export async function fillRecipeIntoEditor(page: Page, recipeId: RecipeID) {
     const ingNameInput = getIngredientNameInputAtIdx(page, ingIdx);
     const ingQtyInput = getIngredientQtyInputAtIdx(page, ingIdx);
 
-    await ingNameInput.fill(name as string);
+    await ingNameInput.fill(name);
     await ingQtyInput.fill(String(qty));
   }
 }

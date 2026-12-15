@@ -180,8 +180,8 @@ function targetsToBalanceArgs(
     .map(([propKey, val]): BalanceTargets[number] => {
       const priority = priorities[propKey as PropKey];
       return priority !== undefined && priority !== Priority.Normal
-        ? [propKey as PropKey, val as number, priority]
-        : [propKey as PropKey, val as number];
+        ? [propKey as PropKey, val, priority]
+        : [propKey as PropKey, val];
     });
 }
 
@@ -511,7 +511,7 @@ export function BalancingRow({
                 <button
                   type="button"
                   className="action-button comp-val flex w-16 items-center justify-center gap-1 px-1 text-xs"
-                  onClick={() => onTargetChange(roundToCompositionValueFormat(refValue!))}
+                  onClick={() => onTargetChange(roundToCompositionValueFormat(refValue))}
                   title={`Fill target from ${ref.id}`}
                   aria-label={`Use ${ref.id} value as ${name} target`}
                   data-testid={`${testIdPrefix}-fill-${ref.id}`}
@@ -942,12 +942,12 @@ export function BalancingView({
     const map: Partial<Record<PropKey, KeyIssue>> = {};
     for (const { severity, keys, message } of report?.issues ?? []) {
       for (const key of keys) {
-        const existing = map[key as PropKey];
+        const existing = map[key];
         if (existing) {
           existing.titles.push(message);
           if (severity === Severity.Error) existing.severity = Severity.Error;
         } else {
-          map[key as PropKey] = { severity, titles: [message] };
+          map[key] = { severity, titles: [message] };
         }
       }
     }

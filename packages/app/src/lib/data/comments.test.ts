@@ -156,8 +156,8 @@ describe("fetchComments", () => {
 
     const comments = expectOk(await fetchComments(SUBJECT));
 
-    expect(comments!.map((c) => c.body)).toEqual(["public root", "public reply"]);
-    expect(comments!.some((c) => c.parentId !== null)).toBe(true);
+    expect(comments.map((c) => c.body)).toEqual(["public root", "public reply"]);
+    expect(comments.some((c) => c.parentId !== null)).toBe(true);
   });
 
   test("never includes the author's email", async () => {
@@ -165,7 +165,7 @@ describe("fetchComments", () => {
 
     const comments = expectOk(await fetchComments(SUBJECT));
     expect(JSON.stringify(comments)).not.toContain(TEST_USER_A.email);
-    expect(comments![0].authorDisplayName).toBe(TEST_USER_A.name);
+    expect(comments[0].authorDisplayName).toBe(TEST_USER_A.name);
   });
 
   test("returns comments oldest first, roots and replies together", async () => {
@@ -173,8 +173,8 @@ describe("fetchComments", () => {
     const reply = await insertComment(SUBJECT, TEST_USER_B.email, "second", root);
 
     const comments = expectOk(await fetchComments(SUBJECT));
-    expect(comments!.map((c) => c.id)).toEqual([root, reply]);
-    expect(comments![1].parentId).toBe(root);
+    expect(comments.map((c) => c.id)).toEqual([root, reply]);
+    expect(comments[1].parentId).toBe(root);
   });
 
   test("returns only the requested subject's comments", async () => {
@@ -182,7 +182,7 @@ describe("fetchComments", () => {
     await insertComment(OTHER_SUBJECT, TEST_USER_A.email, "on science");
 
     const comments = expectOk(await fetchComments(SUBJECT));
-    expect(comments!.map((c) => c.body)).toEqual(["on overview"]);
+    expect(comments.map((c) => c.body)).toEqual(["on overview"]);
   });
 
   test("returns a tombstoned root with an empty body and its deletion named", async () => {
@@ -193,7 +193,7 @@ describe("fetchComments", () => {
     await deleteComment(root);
 
     const comments = expectOk(await fetchComments(SUBJECT));
-    const tombstone = comments!.find((c) => c.id === root);
+    const tombstone = comments.find((c) => c.id === root);
     expect(tombstone).toMatchObject({ body: "", deletion: CommentDeletion.Author });
   });
 
@@ -241,7 +241,7 @@ describe("postComment", () => {
     signInAs(TEST_USER_A.email);
 
     expect((await postComment(chapter, "On sugars")).ok).toBe(true);
-    expect(expectOk(await fetchComments(chapter))!.map((c) => c.body)).toEqual(["On sugars"]);
+    expect(expectOk(await fetchComments(chapter)).map((c) => c.body)).toEqual(["On sugars"]);
   });
 
   test("rejects an anonymous post", async () => {
@@ -460,12 +460,8 @@ describe("deleteComment", () => {
 
     // The middle of a thread reads correctly only if the removed reply still occupies its slot.
     const comments = expectOk(await fetchComments(SUBJECT));
-    expect(comments!.map((c) => c.body)).toEqual(["root", "", "second"]);
-    expect(comments!.map((c) => c.deletion)).toEqual([
-      undefined,
-      CommentDeletion.Author,
-      undefined,
-    ]);
+    expect(comments.map((c) => c.body)).toEqual(["root", "", "second"]);
+    expect(comments.map((c) => c.deletion)).toEqual([undefined, CommentDeletion.Author, undefined]);
   });
 
   test("keeps a root tombstoned while a tombstoned reply still hangs off it", async () => {
@@ -511,7 +507,7 @@ describe("deleteComment", () => {
     await deleteComment(root);
 
     const comments = expectOk(await fetchComments(SUBJECT));
-    expect(comments!.find((c) => c.id === root)).toMatchObject({
+    expect(comments.find((c) => c.id === root)).toMatchObject({
       deletion: CommentDeletion.Moderator,
     });
   });
@@ -525,9 +521,7 @@ describe("deleteComment", () => {
     await deleteComment(root);
 
     const comments = expectOk(await fetchComments(SUBJECT));
-    expect(comments!.find((c) => c.id === root)).toMatchObject({
-      deletion: CommentDeletion.Author,
-    });
+    expect(comments.find((c) => c.id === root)).toMatchObject({ deletion: CommentDeletion.Author });
   });
 
   test("closes the open reports on a comment a moderator removes", async () => {
@@ -773,7 +767,7 @@ describe("fetchOpenReports", () => {
     await reportComment(id, "needs a look");
 
     const reports = expectOk(await fetchOpenReports());
-    const found = reports!.find((r) => r.commentId === id);
+    const found = reports.find((r) => r.commentId === id);
 
     expect(found).toBeDefined();
     expect(found!.reporterDisplayName).toBe(TEST_USER_A.name);
@@ -802,7 +796,7 @@ describe("fetchOpenReports", () => {
     await resolveReport(id, await userId(TEST_USER_A.email));
 
     const reports = expectOk(await fetchOpenReports());
-    expect(reports!.some((r) => r.commentId === id)).toBe(false);
+    expect(reports.some((r) => r.commentId === id)).toBe(false);
   });
 });
 

@@ -50,9 +50,9 @@ export function makeMockRecipe(recipeId: RecipeID) {
   lightRecipe.forEach(([name, qty], rowIdx) => {
     recipe.ingredientRows[rowIdx] = {
       index: rowIdx,
-      name: name as string,
-      quantity: qty as number,
-      ingredient: WASM_BRIDGE.get_ingredient_by_name(name as string),
+      name: name,
+      quantity: qty,
+      ingredient: WASM_BRIDGE.get_ingredient_by_name(name),
     };
   });
 

@@ -72,7 +72,7 @@ describe("CompositionBreakdown", () => {
           qtyToggle={QtyToggle.Quantity}
         />,
       );
-      const table = container.querySelector("#composition-breakdown-table")! as HTMLElement;
+      const table = container.querySelector<HTMLElement>("#composition-breakdown-table")!;
       expect(within(table).getByText("Ingredient")).toBeInTheDocument();
       expect(within(table).getByText("Qty (g)")).toBeInTheDocument();
     });
@@ -102,7 +102,7 @@ describe("CompositionBreakdown", () => {
           qtyToggle={QtyToggle.Quantity}
         />,
       );
-      const thead = container.querySelector("#composition-breakdown-table thead")! as HTMLElement;
+      const thead = container.querySelector<HTMLElement>("#composition-breakdown-table thead")!;
       expect(within(thead).getByText("Ingredient")).toBeInTheDocument();
     });
 
@@ -115,7 +115,7 @@ describe("CompositionBreakdown", () => {
           qtyToggle={QtyToggle.Quantity}
         />,
       );
-      const thead = container.querySelector("#composition-breakdown-table thead")! as HTMLElement;
+      const thead = container.querySelector<HTMLElement>("#composition-breakdown-table thead")!;
       expect(within(thead).getByText("Qty (g)")).toBeInTheDocument();
     });
 
@@ -128,7 +128,7 @@ describe("CompositionBreakdown", () => {
           qtyToggle={QtyToggle.Percentage}
         />,
       );
-      const thead = container.querySelector("#composition-breakdown-table thead")! as HTMLElement;
+      const thead = container.querySelector<HTMLElement>("#composition-breakdown-table thead")!;
       expect(within(thead).getByText("Qty (%)")).toBeInTheDocument();
     });
 
@@ -246,7 +246,7 @@ describe("CompositionBreakdown", () => {
       const ingTable = within(container.querySelector("#composition-breakdown-table tbody")!);
       const lightRecipe = getLightRecipe(RecipeID.Main);
       for (const [name] of lightRecipe) {
-        expect(ingTable.getByText(name as string)).toBeInTheDocument();
+        expect(ingTable.getByText(name)).toBeInTheDocument();
       }
     });
   });
@@ -340,7 +340,7 @@ describe("CompositionBreakdown", () => {
 
       const firstRow = recipeCtx.recipes[0].ingredientRows[0];
       const expected = applyQtyToggleAndFormat(
-        firstRow.ingredient!.composition!.get(CompKey.MilkFat),
+        firstRow.ingredient!.composition.get(CompKey.MilkFat),
         firstRow.quantity,
         recipeCtx.recipes[0].mixTotal,
         QtyToggle.Quantity,
@@ -367,7 +367,7 @@ describe("CompositionBreakdown", () => {
 
       const firstRow = recipeCtx.recipes[0].ingredientRows[0];
       const expected = applyQtyToggleAndFormat(
-        firstRow.ingredient!.composition!.get(CompKey.MilkFat),
+        firstRow.ingredient!.composition.get(CompKey.MilkFat),
         firstRow.quantity,
         recipeCtx.recipes[0].mixTotal,
         QtyToggle.Composition,
@@ -455,7 +455,7 @@ describe("CompositionBreakdownView", () => {
     it("should render the underlying breakdown table", () => {
       const recipeCtx = makeMockRecipeContext([]);
       const { container } = render(<CompositionBreakdownView recipes={recipeCtx.recipes} />);
-      const table = container.querySelector("#composition-breakdown-table")! as HTMLElement;
+      const table = container.querySelector<HTMLElement>("#composition-breakdown-table")!;
       expect(table).toBeInTheDocument();
       expect(within(table).getByText("Ingredient")).toBeInTheDocument();
     });

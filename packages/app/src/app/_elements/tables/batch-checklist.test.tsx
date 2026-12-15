@@ -40,11 +40,11 @@ describe("BatchChecklist container colors", () => {
   it("paints an unpicked recipe with the hue its position earns", () => {
     renderChecklist({
       ...BATCH,
-      recipes: [{ name: "Strawberry Sorbet", rows: [["Sucrose", 100]] }, BATCH.recipes[1]!],
+      recipes: [{ name: "Strawberry Sorbet", rows: [["Sucrose", 100]] }, BATCH.recipes[1]],
     });
 
     for (const chip of chipsForRecipe(0)) {
-      expect(chip.style.getPropertyValue("--cat")).toBe(`var(${CATEGORY_COLORS[0]!})`);
+      expect(chip.style.getPropertyValue("--cat")).toBe(`var(${CATEGORY_COLORS[0]})`);
       expect(chip).not.toHaveClass("cat-solid");
     }
   });
@@ -52,7 +52,7 @@ describe("BatchChecklist container colors", () => {
   it("paints a picked color instead, on the badge and its cells alike", () => {
     renderChecklist({
       ...BATCH,
-      recipes: [{ ...BATCH.recipes[0]!, color: CategoryColor.Purple }, BATCH.recipes[1]!],
+      recipes: [{ ...BATCH.recipes[0], color: CategoryColor.Purple }, BATCH.recipes[1]],
     });
 
     for (const chip of chipsForRecipe(0)) {
@@ -69,7 +69,7 @@ describe("BatchChecklist container colors", () => {
     ["Black", "var(--color-cat-black-ink)"],
   ] as const)("fills %s solid, with its own ink", (name, ink) => {
     const color = CategoryColor[name];
-    renderChecklist({ ...BATCH, recipes: [{ ...BATCH.recipes[0]!, color }, BATCH.recipes[1]!] });
+    renderChecklist({ ...BATCH, recipes: [{ ...BATCH.recipes[0], color }, BATCH.recipes[1]] });
 
     for (const chip of chipsForRecipe(0)) {
       expect(chip).toHaveClass("cat-solid");
@@ -97,7 +97,7 @@ describe("BatchChecklist units", () => {
   });
 
   it("puts the unit in the recipe column when a lone recipe leaves no total column", () => {
-    renderChecklist({ ...BATCH, recipes: [BATCH.recipes[0]!] });
+    renderChecklist({ ...BATCH, recipes: [BATCH.recipes[0]] });
 
     expect(columnHeaders()).toEqual(["Ingredient", "g"]);
     expect(screen.queryByTestId("checklist-total-Sucrose")).not.toBeInTheDocument();
@@ -160,7 +160,7 @@ describe("BatchChecklist recipe completion", () => {
 
   // `every` calls an empty list complete, which would hand a builder's empty slot a finished badge.
   it("never finishes a recipe that contributes no ingredients", () => {
-    renderWeighed({ ...SPLIT, recipes: [SPLIT.recipes[0]!, { name: "Empty", rows: [] }] }, [
+    renderWeighed({ ...SPLIT, recipes: [SPLIT.recipes[0], { name: "Empty", rows: [] }] }, [
       [0, "Sucrose"],
       [0, "Strawberry"],
     ]);

@@ -65,7 +65,7 @@ describe("makeBatchPayload", () => {
 
   it("drops provenance, so refs never reach the wire", () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { ref: { recipeId: 7, versionNumber: 3 } };
+    batch.recipes[0].version = { ref: { recipeId: 7, versionNumber: 3 } };
     const payload = makeBatchPayload(batch);
     expect(JSON.stringify(payload)).not.toContain("recipeId");
     expect(payload.b[0]).toEqual({ n: "Base", r: ROWS });
@@ -95,7 +95,7 @@ describe("encodeBatchPayload / decodeBatchPayload", () => {
 
   it("survives a full round trip back into a Batch, without provenance", async () => {
     const batch = makeBatch({ title: "T", notes: "N" });
-    batch.recipes[0]!.version = { ref: { recipeId: 7, versionNumber: 3 } };
+    batch.recipes[0].version = { ref: { recipeId: 7, versionNumber: 3 } };
     const decoded = await decodeBatchPayload(await encodeBatchPayload(makeBatchPayload(batch)));
     expect(makeBatchFromPayload(decoded)).toEqual({
       title: "T",
@@ -263,13 +263,13 @@ describe("container colors on the wire", () => {
 describe("opt-in version labels on the wire", () => {
   it("omits the version label by default, even when the recipe has one", async () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { name: "2.1" };
+    batch.recipes[0].version = { name: "2.1" };
     expect(makeBatchPayload(batch)).toEqual({ v: 1, d: "2026-07-18", b: [{ n: "Base", r: ROWS }] });
   });
 
   it("includes the resolved label once opted in", () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { name: "2.1" };
+    batch.recipes[0].version = { name: "2.1" };
     expect(makeBatchPayload(batch, { includeVersions: true })).toMatchObject({
       b: [{ vn: "2.1" }],
     });
@@ -277,7 +277,7 @@ describe("opt-in version labels on the wire", () => {
 
   it("falls back to the plain version number when there is no name", () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { ref: { recipeId: 7, versionNumber: 3 } };
+    batch.recipes[0].version = { ref: { recipeId: 7, versionNumber: 3 } };
     const payload = makeBatchPayload(batch, { includeVersions: true });
 
     expect(payload.b[0]).toMatchObject({ vn: "3" });
@@ -286,13 +286,13 @@ describe("opt-in version labels on the wire", () => {
 
   it("still says nothing for the default version, even opted in", () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { ref: { recipeId: 7, versionNumber: 1 } };
+    batch.recipes[0].version = { ref: { recipeId: 7, versionNumber: 1 } };
     expect(makeBatchPayload(batch, { includeVersions: true }).b[0]).not.toHaveProperty("vn");
   });
 
   it("round-trips the label into the recipient's Batch, still without a ref", async () => {
     const batch = makeBatch();
-    batch.recipes[0]!.version = { name: "2.1", ref: { recipeId: 7, versionNumber: 2 } };
+    batch.recipes[0].version = { name: "2.1", ref: { recipeId: 7, versionNumber: 2 } };
 
     const encoded = await encodeBatchPayload(makeBatchPayload(batch, { includeVersions: true }));
     const decoded = makeBatchFromPayload(await decodeBatchPayload(encoded));

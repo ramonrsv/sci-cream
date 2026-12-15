@@ -63,13 +63,13 @@ function formatThousands(num: number, includePlusSign: boolean = false) {
   const numIntAbs = numInt ? Math.abs(numInt) : numInt;
 
   verify(
-    numIntAbs! >= 1000,
+    numIntAbs >= 1000,
     () => `abs(num) ${Math.abs(num)} must round to >= 1000 for formatThousands`,
   );
 
   const optPlusSign = includePlusSign && num > 0 ? "+" : "";
 
-  return numIntAbs! % 1000 > 0
+  return numIntAbs % 1000 > 0
     ? padToFixedDecimalPosition(num / 1000, 1, 3, 1, includePlusSign) + "k"
     : (optPlusSign + (numInt / 1000).toString()).padStart(3, " ") + "k  ";
 }

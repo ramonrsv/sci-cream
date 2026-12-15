@@ -43,7 +43,7 @@ function mockUserSpecs(specs: { name: string; spec: unknown }[]) {
 /** Open the dialog and wait for the share link field to be populated. */
 async function openDialog(): Promise<HTMLInputElement> {
   fireEvent.click(screen.getByTestId("share-recipe-button"));
-  const input = (await screen.findByTestId("share-link")) as HTMLInputElement;
+  const input = await screen.findByTestId<HTMLInputElement>("share-link");
   await waitFor(() => expect(input.value).toMatch(/\/share#.+/));
   return input;
 }
@@ -81,7 +81,7 @@ describe("ShareRecipeAction", () => {
       r: ROWS,
       e: 25,
     });
-    const embed = (await screen.findByTestId("share-embed")) as HTMLInputElement;
+    const embed = await screen.findByTestId<HTMLInputElement>("share-embed");
     expect(embed.value).toMatch(/^<iframe src=".*\/share\/embed#.+" width=/);
   });
 
@@ -93,8 +93,8 @@ describe("ShareRecipeAction", () => {
       fireEvent.click(screen.getByTestId("share-recipe-button"));
 
       const { origin } = window.location;
-      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
-      const embed = screen.getByTestId("share-embed") as HTMLInputElement;
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
+      const embed = screen.getByTestId<HTMLInputElement>("share-embed");
       expect(screen.getByRole("button", { name: "By name" })).toHaveAttribute(
         "aria-pressed",
         "true",
@@ -111,10 +111,10 @@ describe("ShareRecipeAction", () => {
       fireEvent.click(screen.getByTestId("share-recipe-button"));
       fireEvent.click(await screen.findByRole("button", { name: "Self-contained" }));
 
-      const link = (await screen.findByTestId("share-link")) as HTMLInputElement;
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
       await waitFor(() => expect(link.value).toMatch(/\/share#.+/));
       await expect(decodeLink(link)).resolves.toMatchObject({ n: "Vanilla", r: ROWS });
-      const embed = screen.getByTestId("share-embed") as HTMLInputElement;
+      const embed = screen.getByTestId<HTMLInputElement>("share-embed");
       expect(embed.value).toMatch(/^<iframe src=".*\/share\/embed#.+" width=/);
     });
 

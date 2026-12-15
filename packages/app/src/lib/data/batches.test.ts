@@ -251,7 +251,7 @@ describe("deleteUserBatch", () => {
     expect(await countBatchRecipes(created.id)).toBe(2);
 
     const deleted = expectOk(await deleteUserBatch(created.id));
-    expect(deleted!.id).toBe(created.id);
+    expect(deleted.id).toBe(created.id);
 
     // The batch is gone, and the FK cascade left no orphaned `batch_recipes` rows behind.
     expect(await fetchBatchById(created.id)).toBeUndefined();
