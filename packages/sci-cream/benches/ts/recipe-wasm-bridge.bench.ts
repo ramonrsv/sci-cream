@@ -10,7 +10,7 @@ import {
   getAllNativeBalancingKeys,
   getTypicalBalancingKeys,
   PropKey,
-} from "../../dist/index.js";
+} from "../../dist/index";
 
 import {
   LIGHT_RECIPE,
@@ -18,7 +18,7 @@ import {
   cloneRecipeLines,
   makeRecipeFromMadeLines,
   makeRecipeFromClonedLines,
-} from "./util.ts";
+} from "./util";
 
 const specLines = LIGHT_RECIPE.map(([name, quantity]) => ({
   spec: getIndependentIngredientSpecByName(name as string)!,

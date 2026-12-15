@@ -3,7 +3,7 @@ import {
   into_ingredient_from_spec,
   RecipeLine,
   Recipe,
-} from "../../dist/index.js";
+} from "../../dist/index";
 
 /** Sample chocolate ice cream light recipe used as benchmark input. */
 export const LIGHT_RECIPE = [
