@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797372258582,
+  "lastUpdate": 1797372263176,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -916006,6 +916006,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e5b948763ab36a31d3148b83605a59769f0c9a7c"
         },
         "date": 1797351062507,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2de7611785bc1d14a0da592c2808a7390f33f981",
+          "message": "Read the FPD curves through Curves methods\n\nAdd CurveKey and Curves::get, x_axis_at_temp, and temp_at_x_axis,\nwhich read either curve at a temperature or an x value, NaN past its\nends. FPD reads serving_temp and hardness_at_14c through them, with\noutput unchanged: temp_at_x_axis returns a point's own temperature at\nits x value, and x_axis_at_temp keeps get_x_axis_at_fpd's arithmetic.\n\nget_x_axis_at_fpd is removed, and SERVING_TEMP_X_AXIS becomes an f64,\nread as an x value rather than used as an index.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T11:28:11-05:00",
+          "tree_id": "0e68147d88022df8dcbab16fd629d3242e76b1e8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2de7611785bc1d14a0da592c2808a7390f33f981"
+        },
+        "date": 1797372262232,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
