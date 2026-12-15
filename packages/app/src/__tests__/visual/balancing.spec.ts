@@ -120,7 +120,7 @@ test("KEY_MIXED_REF_VALS has a value for Ref B but not Ref A recipes", () => {
 test("KEY_UNAFFECTABLE is not affected by any recipe changes", () => {
   const isUnaffectable = (propKey: PropKey, recipe: LightRecipe) =>
     recipe.every(([name]) => {
-      const val = WASM_BRIDGE.get_ingredient_by_name(name).composition.get(propToCompKey(propKey));
+      const val = WASM_BRIDGE.get_ingredient_by_name(name).get_comp(propToCompKey(propKey));
       return Number.isNaN(val) || val === 0;
     });
 

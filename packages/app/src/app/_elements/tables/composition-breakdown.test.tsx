@@ -340,7 +340,7 @@ describe("CompositionBreakdown", () => {
 
       const firstRow = recipeCtx.recipes[0].ingredientRows[0];
       const expected = applyQtyToggleAndFormat(
-        firstRow.ingredient!.composition.get(CompKey.MilkFat),
+        firstRow.ingredient!.get_comp(CompKey.MilkFat),
         firstRow.quantity,
         recipeCtx.recipes[0].mixTotal,
         QtyToggle.Quantity,
@@ -367,7 +367,7 @@ describe("CompositionBreakdown", () => {
 
       const firstRow = recipeCtx.recipes[0].ingredientRows[0];
       const expected = applyQtyToggleAndFormat(
-        firstRow.ingredient!.composition.get(CompKey.MilkFat),
+        firstRow.ingredient!.get_comp(CompKey.MilkFat),
         firstRow.quantity,
         recipeCtx.recipes[0].mixTotal,
         QtyToggle.Composition,
@@ -395,7 +395,7 @@ describe("CompositionBreakdown", () => {
       const mixProps = recipeCtx.recipes[0].mixProperties;
       const mixTotal = recipeCtx.recipes[0].mixTotal;
       const expected = applyQtyToggleAndFormat(
-        mixProps.composition.get(CompKey.MilkFat),
+        mixProps.get_comp(CompKey.MilkFat),
         mixTotal,
         mixTotal,
         QtyToggle.Quantity,

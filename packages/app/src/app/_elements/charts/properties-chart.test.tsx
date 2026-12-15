@@ -797,8 +797,8 @@ describe("PropertiesChartView", () => {
       expect(data.labels).toContain(AbsPACLabel);
 
       const mixProps = recipeCtx.recipes[0].mixProperties;
-      expect(mixProps.composition.get_ratio(RatioKey.EmulsifiersPerFat)).toBeNaN();
-      expect(mixProps.composition.get_ratio(RatioKey.AbsPAC)).toBe(0);
+      expect(mixProps.get_ratio(RatioKey.EmulsifiersPerFat)).toBeNaN();
+      expect(mixProps.get_ratio(RatioKey.AbsPAC)).toBe(0);
       expect(getMixProperty(mixProps, EmulsPerFatPropKey)).toBeNaN();
       expect(getMixProperty(mixProps, AbsPACPropKey)).toBe(0);
 

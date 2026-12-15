@@ -1347,13 +1347,13 @@ describe("Recipe Helper Functions", () => {
     });
 
     it("applies a new evaporation value and recomputes the post-evaporation composition", () => {
-      const waterBefore = recipe.mixProperties.composition.get(CompKey.Water);
+      const waterBefore = recipe.mixProperties.get_comp(CompKey.Water);
 
       const updated = makeUpdatedRecipe(recipe, { evaporation: 150 }, resources);
 
       expect(updated.evaporation).toBe(150);
       // Removing water concentrates the mix, so per-100g water drops.
-      expect(updated.mixProperties.composition.get(CompKey.Water)).toBeLessThan(waterBefore);
+      expect(updated.mixProperties.get_comp(CompKey.Water)).toBeLessThan(waterBefore);
     });
 
     it("leaves evaporation and mix properties untouched when the key is absent", () => {
@@ -1367,14 +1367,14 @@ describe("Recipe Helper Functions", () => {
 
     it("clears evaporation when set to 0 and recomputes", () => {
       // Read the baseline before updating: makeUpdatedRecipe frees the input's old mix properties.
-      const baselineWater = recipe.mixProperties.composition.get(CompKey.Water);
+      const baselineWater = recipe.mixProperties.get_comp(CompKey.Water);
 
       const withEvap = makeUpdatedRecipe(recipe, { evaporation: 150 }, resources);
-      expect(withEvap.mixProperties.composition.get(CompKey.Water)).toBeLessThan(baselineWater);
+      expect(withEvap.mixProperties.get_comp(CompKey.Water)).toBeLessThan(baselineWater);
 
       const cleared = makeUpdatedRecipe(withEvap, { evaporation: 0 }, resources);
       expect(cleared.evaporation).toBe(0);
-      expect(cleared.mixProperties.composition.get(CompKey.Water)).toBeCloseTo(baselineWater, 6);
+      expect(cleared.mixProperties.get_comp(CompKey.Water)).toBeCloseTo(baselineWater, 6);
     });
 
     it("records `mixError` and empties mix properties when evaporation exceeds available water", () => {
@@ -1386,11 +1386,9 @@ describe("Recipe Helper Functions", () => {
       // Reset to a fresh, empty MixProperties — not the concentrated milk composition.
       const empty = new MixProperties();
       expect(updated.mixProperties).toBeInstanceOf(MixProperties);
-      expect(updated.mixProperties.composition.get(CompKey.Water)).toBe(
-        empty.composition.get(CompKey.Water),
-      );
-      expect(updated.mixProperties.composition.get(CompKey.TotalSolids)).toBe(
-        empty.composition.get(CompKey.TotalSolids),
+      expect(updated.mixProperties.get_comp(CompKey.Water)).toBe(empty.get_comp(CompKey.Water));
+      expect(updated.mixProperties.get_comp(CompKey.TotalSolids)).toBe(
+        empty.get_comp(CompKey.TotalSolids),
       );
     });
 
@@ -1400,7 +1398,7 @@ describe("Recipe Helper Functions", () => {
 
       const recovered = makeUpdatedRecipe(errored, { evaporation: 100 }, resources);
       expect(recovered.mixError).toBeUndefined();
-      expect(recovered.mixProperties.composition.get(CompKey.Water)).toBeLessThan(100);
+      expect(recovered.mixProperties.get_comp(CompKey.Water)).toBeLessThan(100);
     });
   });
 

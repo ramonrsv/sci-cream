@@ -468,8 +468,7 @@ export function getExpectedRecipeUpdateValues(
   const mixProps = WASM_BRIDGE.calculate_recipe_mix_properties(lightRecipe);
   const servingTempVal = getMixProperty(mixProps, PropKey.ServingTemp);
 
-  const ingComp = WASM_BRIDGE.get_ingredient_by_name(ingName).composition;
-  const ingCompPacVal = ingComp.get(CompKey.TotalPAC);
+  const ingCompPacVal = WASM_BRIDGE.get_ingredient_by_name(ingName).get_comp(CompKey.TotalPAC);
 
   const servingTemp = formatCompositionValue(servingTempVal);
   const ingCompPac = applyQtyToggleAndFormat(
