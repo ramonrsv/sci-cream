@@ -100,6 +100,7 @@ test.describe("Pages of built-in recipes", () => {
     await goToPageAndWaitFor(page, AUTHOR_PAGE);
 
     await expect(page.getByRole("heading", { name: AUTHOR_HEADING })).toBeVisible();
+    await openAuthorRail(page);
     await expect(page.getByRole("link", { name: RECIPE, exact: true })).toHaveAttribute(
       "href",
       RECIPE_PAGE,
