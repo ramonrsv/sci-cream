@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797375528245,
+  "lastUpdate": 1797375551955,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -858137,6 +858137,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1293.46,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "742a149ce6fb367976fda7843fe203ded983fb00",
+          "message": "Lint with types and flag deprecated APIs\n\nBoth packages' ESLint now reads types through the project service and\nwarns on @typescript-eslint/no-deprecated. The existing uses are fixed:\nVitest's toThrowError becomes toThrow, and the signup form's\nReact.FormEvent becomes the SubmitEvent its onSubmit is typed with.\nThe packages' root config files, in no tsconfig, which editors lint as\nthey open them, take the project service's default project.\n\nThe crate's tsconfig.json now includes the tests, so ESLint and the\neditor check them with the package's options; tsconfig.build.json keeps\nthem out of vite-plugin-dts. scripts/tsconfig.json, which only put the\nscripts' tests back in, goes, and so does the benches/ts exclude, which\nmatched nothing the includes cover.\n\nCI's ESLint jobs build the package first, since type-aware rules need\nits types: without them, they pass with nothing checked.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T13:57:35-05:00",
+          "tree_id": "7392674dbfaf5c05ba1ec9c69fbb88816adf153d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/742a149ce6fb367976fda7843fe203ded983fb00"
+        },
+        "date": 1797375417956,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.51,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1044.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 828.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 995.32,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 844.19,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1011.4,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 805.68,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 972.9,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 807.32,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 974.53,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1293.44,
             "unit": "KB"
           },
           {
