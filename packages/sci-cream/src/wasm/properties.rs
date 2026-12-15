@@ -14,6 +14,9 @@ use crate::{
     wasm::Composition,
 };
 
+#[cfg(doc)]
+use crate::fpd::Curves;
+
 /// WASM compatible alternative [`MixProperties`](RustMixProperties) that uses a newtype
 /// [`Composition`]
 #[wasm_bindgen]
@@ -64,6 +67,24 @@ impl MixProperties {
     #[must_use]
     pub fn get_fpd_curve(&self, key: CurveKey) -> Vec<f64> {
         self.fpd.curves.get(key).iter().map(|point| point.temp).collect()
+    }
+
+    /// Reads the `key` curve's x value in % at `temp` in °C, without the getters' clones
+    ///
+    /// From [`Curves::x_axis_at_temp`], interpolated between points: 0 warmer than the curve's
+    /// first point, as the mix is unfrozen, and NaN colder than its last.
+    #[must_use]
+    pub fn get_fpd_curve_x_axis_at_temp(&self, key: CurveKey, temp: f64) -> f64 {
+        self.fpd.curves.x_axis_at_temp(key, temp)
+    }
+
+    /// Reads the `key` curve's temperature in °C at `x_axis` in %, without the getters' clones
+    ///
+    /// From [`Curves::temp_at_x_axis`], interpolated between points, and NaN outside the curve's
+    /// x range.
+    #[must_use]
+    pub fn get_fpd_curve_temp_at_x_axis(&self, key: CurveKey, x_axis: f64) -> f64 {
+        self.fpd.curves.temp_at_x_axis(key, x_axis)
     }
 }
 
@@ -138,6 +159,22 @@ mod tests {
             assert_eq!(mix.get_fpd_curve(key), temps, "{key:?}");
         }
         assert_ne!(mix.get_fpd_curve(CurveKey::FrozenWater), mix.get_fpd_curve(CurveKey::Hardness));
+    }
+
+    #[test]
+    fn get_fpd_curve_readings_are_the_curves_own() {
+        let mix = MixProperties::from(reference_recipe_properties("Ice Cream Science", "Chocolate Ice Cream"));
+        let curves = &mix.fpd.curves;
+        for key in CurveKey::iter() {
+            for temp in [-5.0, -14.0] {
+                assert_eq_flt!(mix.get_fpd_curve_x_axis_at_temp(key, temp), curves.x_axis_at_temp(key, temp));
+            }
+            for x_axis in [0.0, 37.5, 75.0] {
+                assert_eq_flt!(mix.get_fpd_curve_temp_at_x_axis(key, x_axis), curves.temp_at_x_axis(key, x_axis));
+            }
+        }
+        assert_eq_flt!(mix.get_fpd_curve_x_axis_at_temp(CurveKey::Hardness, -14.0), mix.get_fpd(FpdKey::HardnessAt14C));
+        assert_eq_flt!(mix.get_fpd_curve_temp_at_x_axis(CurveKey::Hardness, 75.0), mix.get_fpd(FpdKey::ServingTemp));
     }
 
     #[test]

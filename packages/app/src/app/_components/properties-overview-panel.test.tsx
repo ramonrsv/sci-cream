@@ -5,6 +5,7 @@ import { render, cleanup, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import {
+  CurveKey,
   IceCreamBase,
   PropKey,
   Severity,
@@ -20,7 +21,7 @@ import type { ProfileProps } from "@/app/_elements/profile-editor";
 import { DEFAULT_PROFILE_SETTING } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { formatCompositionValue, roundToCompositionValueFormat } from "@/lib/comp-value-format";
-import { getHardnessZone, hardnessAt, rangeStatus } from "@/lib/sci-cream/overview";
+import { getHardnessZone, rangeStatus } from "@/lib/sci-cream/overview";
 import { Color } from "@/lib/styles/colors";
 
 import { RecipeID } from "@/__tests__/assets";
@@ -354,7 +355,7 @@ describe("PropertiesOverviewPanel", () => {
       const ranges = new Map(ICE_CREAM_RANGES).set(PropKey.ServingTemp, serving);
       render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
       expect(screen.getByTestId("overview-hardness-label")).toHaveTextContent("Hardness at -11°C");
-      const at11 = hardnessAt(main.mixProperties.fpd.curves.hardness, -11);
+      const at11 = main.mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -11);
       expect(at11).toBeLessThan(getMixProperty(main.mixProperties, PropKey.HardnessAt14C));
       expect(screen.getByTestId("overview-hardness-figure")).toHaveTextContent(
         `${formatCompositionValue(at11).trim()}%`,

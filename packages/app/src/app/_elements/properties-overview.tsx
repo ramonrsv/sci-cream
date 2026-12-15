@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 
 import {
+  CurveKey,
   PropKey,
   getMixProperty,
   getMixScopePropKeys,
@@ -35,7 +36,6 @@ import { isRecipeEmpty, type RecipeSummary } from "@/lib/recipe/recipe";
 import {
   STATUS_COUNT_WORDS,
   countStatuses,
-  hardnessAt,
   hardnessReadingTemp,
   isGradableRange,
   rangeStatus,
@@ -274,13 +274,13 @@ export function PropertiesOverviewView({
 
   // Hardness is read at the middle of the profile's Serving Temp range, if it has one
   const servingRange = ranges.get(PropKey.ServingTemp);
-  const curve = main.mixProperties.fpd?.curves?.hardness;
   const readingTemp =
     servingRange && isGradableRange(servingRange) ? hardnessReadingTemp(servingRange) : undefined;
-  const hardness =
-    !empty && curve && readingTemp !== undefined
-      ? roundToCompositionValueFormat(hardnessAt(curve, readingTemp))
-      : undefined;
+  const reading =
+    !empty && readingTemp !== undefined
+      ? main.mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, readingTemp)
+      : NaN;
+  const hardness = Number.isNaN(reading) ? undefined : roundToCompositionValueFormat(reading);
 
   const shownProfile = isFixedProfile(profile)
     ? profile.fixed

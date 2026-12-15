@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 
 import {
+  CurveKey,
   PropKey,
   allRecipeEntries,
   getMixProperty,
-  type CurvePoint,
   type PropRange,
 } from "@workspace/sci-cream";
 
@@ -15,7 +15,6 @@ import {
   STATUS_COUNT_WORDS,
   countStatuses,
   getHardnessZone,
-  hardnessAt,
   hardnessReadingTemp,
   isGradableRange,
   rangeStatus,
@@ -136,24 +135,6 @@ describe("countStatuses", () => {
   });
 });
 
-/** A hardness curve: unfrozen above -3°C, then 10% harder for each 2°C colder, to 90% at -19°C */
-const CURVE = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90].map(
-  (x_axis, i) => ({ x_axis, temp: -1 - 2 * i }) as CurvePoint,
-);
-
-describe("hardnessAt", () => {
-  it("reads the hardness at a curve point, and between two points", () => {
-    expect(hardnessAt(CURVE, -5)).toBe(20);
-    expect(hardnessAt(CURVE, -6)).toBeCloseTo(25);
-  });
-
-  it("is 0 warmer than the curve starts, and the last hardness colder than it ends", () => {
-    expect(hardnessAt(CURVE, 0)).toBe(0);
-    expect(hardnessAt(CURVE, -40)).toBe(90);
-    expect(hardnessAt([], -10)).toBe(0);
-  });
-});
-
 describe("hardnessReadingTemp", () => {
   it("reads at the middle of the acceptable range", () => {
     expect(hardnessReadingTemp({ acceptable: { min: -18, max: -10 }, ideal: null })).toBe(-14);
@@ -233,14 +214,17 @@ describe("hardness zones of the built-in recipes", () => {
 
   it.each(EXAMPLES)("places %s, read in its own profile, in %s", (name, zone) => {
     const { mixProperties, serving } = example(name);
-    const hardness = hardnessAt(mixProperties.fpd.curves.hardness, hardnessReadingTemp(serving));
+    const hardness = mixProperties.get_fpd_curve_x_axis_at_temp(
+      CurveKey.Hardness,
+      hardnessReadingTemp(serving),
+    );
     expect(getHardnessZone(hardness).label).toBe(zone);
     mixProperties.free();
   });
 
   it.each(EXAMPLES)("reads %s at -14°C as the crate's Hardness at -14°C", (name) => {
     const { mixProperties } = example(name);
-    expect(hardnessAt(mixProperties.fpd.curves.hardness, -14)).toBeCloseTo(
+    expect(mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14)).toBeCloseTo(
       getMixProperty(mixProperties, PropKey.HardnessAt14C),
       12,
     );

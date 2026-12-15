@@ -1,4 +1,4 @@
-import type { CurvePoint, PropRange } from "@workspace/sci-cream";
+import type { PropRange } from "@workspace/sci-cream";
 
 import { Color, getRangeColor } from "@/lib/styles/colors";
 
@@ -67,24 +67,6 @@ export function countStatuses(statuses: readonly RangeStatus[]): { color: Color;
     color,
     count: statuses.filter((status) => status.color === color).length,
   }));
-}
-
-/**
- * The hardness, in %, of a mix at `temp` °C, read off its hardness curve, whose points rise in
- * hardness as their temperature falls. Warmer than the curve's first point, the mix isn't frozen,
- * so 0; colder than its last, the curve's last hardness. Between two points it interpolates.
- */
-export function hardnessAt(curve: readonly CurvePoint[], temp: number): number {
-  if (curve.length === 0 || temp >= curve[0].temp) return 0;
-  for (let i = 1; i < curve.length; i++) {
-    const [warm, cold] = [curve[i - 1], curve[i]];
-    if (temp >= cold.temp) {
-      const span = warm.temp - cold.temp;
-      const frac = span > 0 ? (warm.temp - temp) / span : 1;
-      return warm.x_axis + frac * (cold.x_axis - warm.x_axis);
-    }
-  }
-  return curve[curve.length - 1].x_axis;
 }
 
 /** The temperature, in °C, to read a mix's hardness at for a Serving Temp range: its midpoint */

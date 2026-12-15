@@ -218,11 +218,16 @@ impl Curves {
 
     /// The x value, frozen water or hardness in %, at which the `key` curve reaches `temp` in °C
     ///
-    /// Interpolates linearly between points, and is [`f64::NAN`] where the curve doesn't reach
-    /// `temp`.
+    /// Interpolates linearly between points. Warmer than the curve's first point, the mix hasn't
+    /// begun to freeze, so it is 0; colder than its last, [`f64::NAN`].
     #[must_use]
     pub fn x_axis_at_temp(&self, key: CurveKey, temp: f64) -> f64 {
-        self.get(key)
+        let curve = self.get(key);
+        if curve.first().is_some_and(|first| temp > first.temp) {
+            return 0.0;
+        }
+
+        curve
             .windows(2)
             .find(|pair| pair[0].temp >= temp && pair[1].temp <= temp)
             .map_or(f64::NAN, |pair| {
@@ -1702,10 +1707,11 @@ mod tests {
                 assert_eq_8dp!(REF_COMP_CURVES.x_axis_at_temp(key, temp), x_axis);
             }
 
-            // Warmer than the first point, then colder than the last
-            for temp in [-1.0, 85.0, -20.0] {
-                assert_true!(REF_COMP_CURVES.x_axis_at_temp(key, temp).is_nan());
+            // Warmer than the first point, the mix is unfrozen; colder than the last, unknown
+            for temp in [-1.0, 85.0] {
+                assert_eq!(REF_COMP_CURVES.x_axis_at_temp(key, temp), 0.0);
             }
+            assert_true!(REF_COMP_CURVES.x_axis_at_temp(key, -20.0).is_nan());
         }
     }
 
