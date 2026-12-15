@@ -13,7 +13,7 @@
 //!
 //! The FPD keys all invert the same forward curve relation, pinned at each key's defining
 //! `(frozen water, fpd)` point — with `x_s` = [`SERVING_TEMP_X_AXIS`] and -14°C =
-//! [`TARGET_SERVING_TEMP_14C`] — under the fixed methods of [`FPD::compute_from_composition`],
+//! [`TARGET_SERVING_TEMP_14C`] — under the fixed method of [`FPD::compute_from_composition`],
 //! whose readings the translations exactly invert. The resulting PAC per 100 g of mix water is
 //! precisely the proxy's ratio value: the total PAC for `AbsPAC` (frozen-water curve), and the
 //! PAC net of the hardness factor for `AbsNetPAC` (hardness curve).
@@ -23,7 +23,7 @@ use crate::{
     composition::CompKey,
     constants::{
         density::abv_to_abw,
-        fpd::{DEFAULT_FPD_METHOD, DEFAULT_PAC_TO_FPD_METHOD, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C},
+        fpd::{DEFAULT_FPD_METHOD, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C},
     },
     fpd::{FpdKey, compute_pac_from_fpd_curve_point},
 };
@@ -60,9 +60,9 @@ pub fn translate_balancing_targets(
 ///
 /// The value must already be error-checked (see `append_target_error_issues` in the validate mod).
 fn translate_target_value(key: BalanceKey, value: f64) -> f64 {
-    // Matching the forward computation's methods keeps the point inversion exact.
+    // Matching the forward computation's method keeps the point inversion exact.
     let pac_at = |frozen_water: f64, fpd: f64| {
-        compute_pac_from_fpd_curve_point(frozen_water, fpd, DEFAULT_PAC_TO_FPD_METHOD, DEFAULT_FPD_METHOD)
+        compute_pac_from_fpd_curve_point(frozen_water, fpd, DEFAULT_FPD_METHOD)
             .expect("translation domain checks admit only in-domain values")
     };
 

@@ -40,7 +40,7 @@ respectively (Corvitto, 2005, p. 33)[^3]. Note, however, that Corvitto's method 
 serving temperature differs from the Goff & Hartel method in several aspects. Most notably, Corvitto
 ignores the FPD contributions of milk salts, and appears to take the serving temperature at 70%
 frozen water, as opposed to 75% in Goff & Hartel (Goff & Hartel, 2013, p. 181)[^2], (Corvitto, 2005,
-p. 78)[^3]; see [`SERVING_TEMP_X_AXIS`] and [`CORVITTO_PAC_TO_SERVING_TEMP_TABLE`] for more details.
+p. 78)[^3]; see [`SERVING_TEMP_X_AXIS`] and [`CORVITTO_AFP_TO_SERVING_TEMP_TABLE`] for more details.
 This means that Corvitto's -11°C and -18°C roughly translate to -14°C and -20°C in the Goff & Hartel
 method, respectively.
 

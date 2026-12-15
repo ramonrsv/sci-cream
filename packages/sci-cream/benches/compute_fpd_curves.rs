@@ -13,19 +13,19 @@ pub(crate) fn bench_recipe_calculate(c: &mut Criterion) {
     let composition = REF_RECIPE.calculate_composition().unwrap();
 
     let _ = c.bench_function("compute_fpd_curves(Interpolation, Goff & Hartel)", |b| {
-        b.iter(|| black_box(compute_fpd_curves(composition, Interpolation, GoffHartel).unwrap()));
+        b.iter(|| black_box(compute_fpd_curves(composition, GoffHartel(Interpolation)).unwrap()));
     });
 
     let _ = c.bench_function("compute_fpd_curves(Polynomial, Goff & Hartel)", |b| {
-        b.iter(|| black_box(compute_fpd_curves(composition, Polynomial, GoffHartel).unwrap()));
+        b.iter(|| black_box(compute_fpd_curves(composition, GoffHartel(Polynomial)).unwrap()));
     });
 
     let _ = c.bench_function("compute_fpd_curves(Interpolation, Sci-Cream)", |b| {
-        b.iter(|| black_box(compute_fpd_curves(composition, Interpolation, SciCream).unwrap()));
+        b.iter(|| black_box(compute_fpd_curves(composition, SciCream(Interpolation)).unwrap()));
     });
 
     let _ = c.bench_function("compute_fpd_curves(Polynomial, Sci-Cream)", |b| {
-        b.iter(|| black_box(compute_fpd_curves(composition, Polynomial, SciCream).unwrap()));
+        b.iter(|| black_box(compute_fpd_curves(composition, SciCream(Polynomial)).unwrap()));
     });
 }
 

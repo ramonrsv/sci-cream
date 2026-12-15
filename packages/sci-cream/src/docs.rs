@@ -136,7 +136,7 @@ pub mod recipes {
     #[cfg(doc)]
     use crate::constants::{
         density,
-        fpd::{CORVITTO_PAC_TO_SERVING_TEMP_TABLE, SERVING_TEMP_X_AXIS},
+        fpd::{CORVITTO_AFP_TO_SERVING_TEMP_TABLE, SERVING_TEMP_X_AXIS},
         units,
     };
 }

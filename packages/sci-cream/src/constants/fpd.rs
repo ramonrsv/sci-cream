@@ -6,17 +6,11 @@ use crate::fpd::{FpdMethod, PacToFpdMethod};
 #[cfg(doc)]
 use crate::fpd::{FPD, compute_pac_from_fpd_curve_point};
 
-/// The default [`PacToFpdMethod`], used by [`FPD::compute_from_composition`].
-///
-/// Also used by `balancing::translate::translate_target_value` to invert FPD curve points to PAC
-/// values via [`compute_pac_from_fpd_curve_point`]; methods must match the forward computation.
-pub const DEFAULT_PAC_TO_FPD_METHOD: PacToFpdMethod = PacToFpdMethod::Interpolation;
-
 /// The default [`FpdMethod`], used by [`FPD::compute_from_composition`].
 ///
 /// Also used by `balancing::translate::translate_target_value` to invert FPD curve points to PAC
-/// values via [`compute_pac_from_fpd_curve_point`]; methods must match the forward computation.
-pub const DEFAULT_FPD_METHOD: FpdMethod = FpdMethod::SciCream;
+/// values via [`compute_pac_from_fpd_curve_point`]; it must match the forward computation's method.
+pub const DEFAULT_FPD_METHOD: FpdMethod = FpdMethod::SciCream(PacToFpdMethod::Interpolation);
 
 /// Typical target serving temperature (in °C) for ice cream (Raphaelson, 2016, Hardness)[^7]
 #[doc = include_str!("../../docs/references/index/7.md")]
@@ -25,7 +19,7 @@ pub const TARGET_SERVING_TEMP_14C: f64 = -14.0;
 /// Typical x-axis value ("hardness" or "frozen water") for the serving temperature of an ice
 /// cream mix in an FPD curve
 ///
-/// Corvitto (2005, p. 78)[^3] uses 70%, see [`CORVITTO_PAC_TO_SERVING_TEMP_TABLE`] for details.
+/// Corvitto (2005, p. 78)[^3] uses 70%, see [`CORVITTO_AFP_TO_SERVING_TEMP_TABLE`] for details.
 #[doc = include_str!("../../docs/references/index/3.md")]
 pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
 
@@ -124,26 +118,42 @@ pub const PAC_TO_FPD_TABLE: [(u32, f64); 61] = [
     (180, 13.68),
 ];
 
-/// Reference table for Corvitto PAC to serving temperature (Corvitto, 2005, p. 78)[^3]
+/// AFP of salt, the same as sucrose's
 ///
-/// For most standard ice cream mixes this roughly matches the FPD at ~70% frozen water
-/// calculated using the Goff & Hartel method (2025, p. 157)[^20] with
-/// [`PAC_TO_FPD_POLY_COEFFS`], adjusting [`PAC::sugars`](field@crate::composition::PAC::sugars) to
-/// match the PAC in this table, but ignoring the contributions to FPD by salts present in
-/// MSNF and WS - Corvitto seems to have ignored these.
+/// _"Salt, like saccarose, is an anti-freezer and has an AFP of 100"_ (Corvitto, 2005, p. 329)[^3]
+#[doc = include_str!("../../docs/references/index/3.md")]
+pub const CORVITTO_AFP_SALT: f64 = 100.0;
+
+/// AFP of a gram of alcohol in a kg of mix
+///
+/// _"each percentage of alcohol in a kilo of mix is equal to 9 points of AFP"_ (Corvitto, 2005, p.
+/// 357)[^3], a percentage being a gram per 100 g of spirit (Corvitto, 2005, p. 358)[^3]
+#[doc = include_str!("../../docs/references/index/3.md")]
+pub const CORVITTO_AFP_PER_ALCOHOL: f64 = 9.0;
+
+/// Serving temperature by total AFP in points per kg of mix (Corvitto, 2005, p. 78)[^3]
+///
+/// The book gives 20-point ranges to a degree, from 241–260 points at -10°C to 401–420 at -18°C.
+/// The table takes the middle of each, so its line, rounded, reads every range back.
+///
+/// For most standard ice cream mixes this roughly matches the FPD at ~70% frozen water calculated
+/// using the Goff & Hartel method (2025, p. 157)[^20] with [`PAC_TO_FPD_POLY_COEFFS`], adjusting
+/// [`PAC::sugars`](field@crate::composition::PAC::sugars) to a tenth of the AFP in this table, but
+/// ignoring the contributions to FPD by salts present in MSNF and WS - Corvitto seems to have
+/// ignored these.
 #[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/3.md")]
-pub const CORVITTO_PAC_TO_SERVING_TEMP_TABLE: [(f64, f64); 9] = [
-    // (pac, serving_temp)
-    (25.0, -10.0),
-    (27.0, -11.0),
-    (29.0, -12.0),
-    (31.0, -13.0),
-    (33.0, -14.0),
-    (35.0, -15.0),
-    (37.0, -16.0),
-    (39.0, -17.0),
-    (41.0, -18.0),
+pub const CORVITTO_AFP_TO_SERVING_TEMP_TABLE: [(f64, f64); 9] = [
+    // (afp, serving_temp)
+    (250.5, -10.0),
+    (270.5, -11.0),
+    (290.5, -12.0),
+    (310.5, -13.0),
+    (330.5, -14.0),
+    (350.5, -15.0),
+    (370.5, -16.0),
+    (390.5, -17.0),
+    (410.5, -18.0),
 ];
 
 #[cfg(test)]
@@ -184,15 +194,15 @@ mod tests {
     }
 
     #[test]
-    fn corvitto_pac_to_serving_temp_table_supports_interpolation() {
-        assert_true!(table_supports_interpolation(&CORVITTO_PAC_TO_SERVING_TEMP_TABLE, |p| p.0));
+    fn corvitto_afp_to_serving_temp_table_supports_interpolation() {
+        assert_true!(table_supports_interpolation(&CORVITTO_AFP_TO_SERVING_TEMP_TABLE, |p| p.0));
     }
 
     #[test]
-    fn interpolate_pairs_recovers_corvitto_pac_to_serving_temp_table() {
-        for (pac, expected_serving_temp) in &CORVITTO_PAC_TO_SERVING_TEMP_TABLE {
+    fn interpolate_pairs_recovers_corvitto_afp_to_serving_temp_table() {
+        for (afp, expected_serving_temp) in &CORVITTO_AFP_TO_SERVING_TEMP_TABLE {
             assert_eq!(
-                interpolate_pairs(&CORVITTO_PAC_TO_SERVING_TEMP_TABLE, *pac, |p| p.0, |p| p.1),
+                interpolate_pairs(&CORVITTO_AFP_TO_SERVING_TEMP_TABLE, *afp, |p| p.0, |p| p.1),
                 *expected_serving_temp,
             );
         }
