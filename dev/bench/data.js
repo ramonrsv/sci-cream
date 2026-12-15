@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797377237202,
+  "lastUpdate": 1797377263890,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -739953,6 +739953,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 821.63,
             "range": "14.33",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6c4672b66ba44ee3ddd665c3a763d64976338051",
+          "message": "Type-check, lint, and format the JS benchmarks\n\nThe benchmarks were in no tsconfig, so tsc skipped them, ESLint and\nPrettier never read them, and editors checked them with default\noptions, failing type-aware lint as files no project covers.\n\ntsconfig.json now includes benches, which tsconfig.build.json keeps\nout of the build, and lint:js and prettier cover them. Their imports\ndrop the file extensions, one of which, \"./util.ts\", tsc rejects.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:02:22-05:00",
+          "tree_id": "2602bd0f2f339e274178eedbcc0061c7e2cf37d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6c4672b66ba44ee3ddd665c3a763d64976338051"
+        },
+        "date": 1797377126999,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 58.13,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 66,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 99.38,
+            "range": "9.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3498.38,
+            "range": "61.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 420.25,
+            "range": "8.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 431.25,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 805.5,
+            "range": "16.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39271.88,
+            "range": "86.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.28,
+            "range": "1.37",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 75.17,
+            "range": "114.96",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 100.95,
+            "range": "10.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 942,
+            "range": "12.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 59.25,
+            "range": "2.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.25,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 47.63,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 57,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 166.13,
+            "range": "8.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 132.25,
+            "range": "5.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 59.68,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 46.32,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 969.75,
+            "range": "23.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1112.38,
+            "range": "31.22",
             "unit": "ms"
           }
         ]
