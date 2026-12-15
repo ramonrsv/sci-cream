@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797300658236,
+  "lastUpdate": 1797300696857,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -849490,6 +849490,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/docs/[...slug] route-only JS (gzip)",
             "value": 805.16,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 972.37,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1295.84,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.75,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0fa0108018b0cee805d4adefe38742cc8f5f120c",
+          "message": "Source serving temperature ranges by style\n\nEvery style's serving temperature range was a provisional -18 to\n-10°C. Ice cream, gelato, frozen yogurt, and sherbet keep it, now\nsourced from Reid & Arbuckle's 1938 study of serving temperatures,\nnew to the bibliography, Corvitto's display cabinet and restaurant\nfreezers, Clarke, Goff & Hartel's dipping cabinet and gelato\nfreezer, and Underbelly. Sorbet gets its own, -14 to -10°C: Goff &\nHartel serve it at about -10°C, apart from ice cream, and Underbelly\nat -12 to -14°C, while Lebovitz softens it before serving, as it\nfreezes harder than ice cream.\n\nThe reference recipes that missed the range still miss it, each\nnow with its cause in place of the provisional range.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:46:37-05:00",
+          "tree_id": "6bc8ebaa0355e99614b311bac1bb8ec5cb77a446",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0fa0108018b0cee805d4adefe38742cc8f5f120c"
+        },
+        "date": 1797300603078,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 875.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1042.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 826.07,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 993.29,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 842.22,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1009.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 803.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 970.79,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 805.15,
             "unit": "KB"
           },
           {
