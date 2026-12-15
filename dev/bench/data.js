@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378139909,
+  "lastUpdate": 1797378149784,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862109,6 +862109,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1293.45,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d0446c7bfb287906ab15ad75ea86994979534355",
+          "message": "Handle the app's promises explicitly\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose promise\nrules flag them:\n\n- Await `page.setViewportSize` in the toolbar visual tests, which\n  could start before the resize.\n- Mark promises left unawaited on purpose with `void`: async event\n  handlers, the scripts' `main()`, and the bench runner.\n- Drop `async` where nothing is awaited: `generateStaticParams`, the\n  auth `session` callback, `headers()`, `pasteRecipe`, test helpers\n  and bodies, and `act` callbacks; drop `await` before the calls\n  that are now synchronous.\n- Mocks return `Promise.resolve`, and the bcrypt mock takes the\n  promise overload of `hash`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:50:09-05:00",
+          "tree_id": "0c8cb43523139318690b4e5d58c8a034d5adfb18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d0446c7bfb287906ab15ad75ea86994979534355"
+        },
+        "date": 1797378042179,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.52,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1044.73,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 828.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 995.33,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 844.2,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1011.41,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 805.69,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 972.91,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 807.33,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 974.54,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1293.48,
             "unit": "KB"
           },
           {
