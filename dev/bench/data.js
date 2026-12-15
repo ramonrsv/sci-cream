@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797352053259,
+  "lastUpdate": 1797372218863,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -942155,6 +942155,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2708.05,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2de7611785bc1d14a0da592c2808a7390f33f981",
+          "message": "Read the FPD curves through Curves methods\n\nAdd CurveKey and Curves::get, x_axis_at_temp, and temp_at_x_axis,\nwhich read either curve at a temperature or an x value, NaN past its\nends. FPD reads serving_temp and hardness_at_14c through them, with\noutput unchanged: temp_at_x_axis returns a point's own temperature at\nits x value, and x_axis_at_temp keeps get_x_axis_at_fpd's arithmetic.\n\nget_x_axis_at_fpd is removed, and SERVING_TEMP_X_AXIS becomes an f64,\nread as an x value rather than used as an index.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T11:28:11-05:00",
+          "tree_id": "0e68147d88022df8dcbab16fd629d3242e76b1e8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2de7611785bc1d14a0da592c2808a7390f33f981"
+        },
+        "date": 1797372115856,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1385.1,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.5,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2167.71,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 673.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.16,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.57,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 806.27,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2715.95,
             "unit": "KB"
           }
         ]
