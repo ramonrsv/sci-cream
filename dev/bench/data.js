@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797375551955,
+  "lastUpdate": 1797375557116,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -919174,6 +919174,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a4e4854e5596733a24110c32cf62c7142710b050"
         },
         "date": 1797374658019,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "742a149ce6fb367976fda7843fe203ded983fb00",
+          "message": "Lint with types and flag deprecated APIs\n\nBoth packages' ESLint now reads types through the project service and\nwarns on @typescript-eslint/no-deprecated. The existing uses are fixed:\nVitest's toThrowError becomes toThrow, and the signup form's\nReact.FormEvent becomes the SubmitEvent its onSubmit is typed with.\nThe packages' root config files, in no tsconfig, which editors lint as\nthey open them, take the project service's default project.\n\nThe crate's tsconfig.json now includes the tests, so ESLint and the\neditor check them with the package's options; tsconfig.build.json keeps\nthem out of vite-plugin-dts. scripts/tsconfig.json, which only put the\nscripts' tests back in, goes, and so does the benches/ts exclude, which\nmatched nothing the includes cover.\n\nCI's ESLint jobs build the package first, since type-aware rules need\nits types: without them, they pass with nothing checked.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T13:57:35-05:00",
+          "tree_id": "7392674dbfaf5c05ba1ec9c69fbb88816adf153d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/742a149ce6fb367976fda7843fe203ded983fb00"
+        },
+        "date": 1797375556220,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
