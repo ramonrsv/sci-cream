@@ -60,9 +60,6 @@ pub fn translate_balancing_targets(
 ///
 /// The value must already be error-checked (see `append_target_error_issues` in the validate mod).
 fn translate_target_value(key: BalanceKey, value: f64) -> f64 {
-    #[expect(clippy::cast_precision_loss, reason = "SERVING_TEMP_X_AXIS is a small constant")]
-    const SERVING_TEMP_X: f64 = SERVING_TEMP_X_AXIS as f64;
-
     // Matching the forward computation's methods keeps the point inversion exact.
     let pac_at = |frozen_water: f64, fpd: f64| {
         compute_pac_from_fpd_curve_point(frozen_water, fpd, DEFAULT_PAC_TO_FPD_METHOD, DEFAULT_FPD_METHOD)
@@ -72,7 +69,7 @@ fn translate_target_value(key: BalanceKey, value: f64) -> f64 {
     match key {
         BalanceKey::Comp(CompKey::ABV) => abv_to_abw(value),
         BalanceKey::Fpd(FpdKey::FPD) => pac_at(0.0, value),
-        BalanceKey::Fpd(FpdKey::ServingTemp) => pac_at(SERVING_TEMP_X, value),
+        BalanceKey::Fpd(FpdKey::ServingTemp) => pac_at(SERVING_TEMP_X_AXIS, value),
         BalanceKey::Fpd(FpdKey::HardnessAt14C) => pac_at(value, TARGET_SERVING_TEMP_14C),
         BalanceKey::Comp(_) | BalanceKey::Ratio(_) => {
             unreachable!("only keys with a proxy have a translated target value")

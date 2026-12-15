@@ -27,7 +27,7 @@ pub const TARGET_SERVING_TEMP_14C: f64 = -14.0;
 ///
 /// Corvitto (2005, p. 78)[^3] uses 70%, see [`CORVITTO_PAC_TO_SERVING_TEMP_TABLE`] for details.
 #[doc = include_str!("../../docs/references/index/3.md")]
-pub const SERVING_TEMP_X_AXIS: usize = 75;
+pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
 
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]
 ///

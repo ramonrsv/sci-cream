@@ -77,6 +77,15 @@ impl FpdKey {
     }
 }
 
+/// Keys for selecting one of the [`Curves`] via [`Curves::get()`]
+#[derive(EnumIter, Hash, PartialEq, Eq, Copy, Clone, Debug)]
+pub enum CurveKey {
+    /// The [frozen water](Curves::frozen_water) curve
+    FrozenWater,
+    /// The [hardness](Curves::hardness) curve
+    Hardness,
+}
+
 /// [Freezing Point Depression (FPD)](crate::docs#freezing-point-depression) properties...
 #[cfg_attr(feature = "wasm", wasm_bindgen)]
 #[derive(PartialEq, Clone, Debug)]
@@ -117,13 +126,13 @@ impl FPD {
         let curves = compute_fpd_curves(composition, DEFAULT_PAC_TO_FPD_METHOD, DEFAULT_FPD_METHOD)?;
 
         let fpd = curves.frozen_water[0].temp;
-        let serving_temp = curves.hardness[SERVING_TEMP_X_AXIS].temp;
-        let hardness_at_14c = get_x_axis_at_fpd(&curves.hardness, TARGET_SERVING_TEMP_14C);
+        let serving_temp = curves.temp_at_x_axis(CurveKey::Hardness, SERVING_TEMP_X_AXIS);
+        let hardness_at_14c = curves.x_axis_at_temp(CurveKey::Hardness, TARGET_SERVING_TEMP_14C);
 
         Ok(Self {
             fpd,
             serving_temp,
-            hardness_at_14c: hardness_at_14c.unwrap_or(f64::NAN),
+            hardness_at_14c,
             curves,
         })
     }
@@ -194,6 +203,51 @@ impl Curves {
         Self {
             frozen_water: make_empty_curve(),
             hardness: make_empty_curve(),
+        }
+    }
+
+    /// The curve that `key` selects
+    #[must_use]
+    pub fn get(&self, key: CurveKey) -> &[CurvePoint] {
+        match key {
+            CurveKey::FrozenWater => &self.frozen_water,
+            CurveKey::Hardness => &self.hardness,
+        }
+    }
+
+    /// The x value, frozen water or hardness in %, at which the `key` curve reaches `temp` in °C
+    ///
+    /// Interpolates linearly between points, and is [`f64::NAN`] where the curve doesn't reach
+    /// `temp`.
+    #[must_use]
+    pub fn x_axis_at_temp(&self, key: CurveKey, temp: f64) -> f64 {
+        self.get(key)
+            .windows(2)
+            .find(|pair| pair[0].temp >= temp && pair[1].temp <= temp)
+            .map_or(f64::NAN, |pair| {
+                let (high, low) = (&pair[0], &pair[1]);
+                let slope = (low.x_axis - high.x_axis) / (low.temp - high.temp);
+                high.x_axis + (temp - high.temp) * slope
+            })
+    }
+
+    /// The temperature in °C of the `key` curve at `x_axis`, frozen water or hardness in %
+    ///
+    /// Reads a point's own temperature at its x value, interpolates linearly between points, and
+    /// is [`f64::NAN`] outside the curve's x range.
+    #[must_use]
+    pub fn temp_at_x_axis(&self, key: CurveKey, x_axis: f64) -> f64 {
+        let curve = self.get(key);
+        let i = curve.partition_point(|point| point.x_axis < x_axis);
+
+        match curve.get(i) {
+            Some(point) if point.x_axis <= x_axis => point.temp,
+            Some(right) if i > 0 => {
+                let left = &curve[i - 1];
+                let slope = (right.temp - left.temp) / (right.x_axis - left.x_axis);
+                left.temp + (x_axis - left.x_axis) * slope
+            }
+            _ => f64::NAN,
         }
     }
 }
@@ -304,8 +358,8 @@ pub fn compute_fpd_curve_point(
 /// method makes the point inversion exact.
 ///
 /// **Note**: [`FPD::compute_from_composition`]'s hardness reading linearly interpolates the
-/// integer-`x` sampled curve (see [`get_x_axis_at_fpd`]), so round-tripping a fractional hardness
-/// reading through this inverse carries a small linearization residual.
+/// integer-`x` sampled curve (see [`Curves::x_axis_at_temp`]), so round-tripping a fractional
+/// hardness reading through this inverse carries a small linearization residual.
 ///
 /// # Errors
 ///
@@ -598,24 +652,6 @@ pub fn compute_fpd_curve_step_sci_cream(
     Ok(next)
 }
 
-/// Get the x-axis (frozen water or hardness) value at a given FPD (temperature) from an FPD curve
-#[must_use]
-pub fn get_x_axis_at_fpd(curve: &[CurvePoint], target_fpd: f64) -> Option<f64> {
-    for i in 0..curve.len() - 1 {
-        let high = &curve[i];
-        let low = &curve[i + 1];
-
-        if high.temp >= target_fpd && low.temp <= target_fpd {
-            let run = target_fpd - high.temp;
-            let slope = (low.x_axis - high.x_axis) / (low.temp - high.temp);
-
-            return Some(high.x_axis + run * slope);
-        }
-    }
-
-    None
-}
-
 impl Default for FPD {
     fn default() -> Self {
         Self::empty()
@@ -651,6 +687,8 @@ impl AbsDiffEq for SciCreamFpdCurveStep {
 #[allow(clippy::unwrap_used, clippy::float_cmp)]
 mod tests {
     use std::sync::LazyLock;
+
+    use strum::IntoEnumIterator;
 
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
@@ -897,12 +935,12 @@ mod tests {
 
     #[test]
     fn compute_pac_from_fpd_curve_point_inverts_serving_temp_reading() {
-        #[expect(clippy::cast_precision_loss, reason = "SERVING_TEMP_X_AXIS is a small constant")]
-        const SERVING_TEMP_X: f64 = SERVING_TEMP_X_AXIS as f64;
-
         for comp in [*REF_COMP, *REF_COMP_WITH_ALCOHOL, *REF_COMP_WITH_HF] {
             let serving_temp = FPD::compute_from_composition(comp).unwrap().get(FpdKey::ServingTemp);
-            assert_eq_flt!(pac_from_curve_point_default(SERVING_TEMP_X, serving_temp).unwrap(), pac_per_water(&comp).1);
+            assert_eq_flt!(
+                pac_from_curve_point_default(SERVING_TEMP_X_AXIS, serving_temp).unwrap(),
+                pac_per_water(&comp).1
+            );
         }
     }
 
@@ -913,13 +951,13 @@ mod tests {
             assert_eq_flt!(
                 pac_from_curve_point_default(hardness, TARGET_SERVING_TEMP_14C).unwrap(),
                 pac_per_water(&comp).1,
-                epsilon = 0.012 // `get_x_axis_at_fpd` residual; measured max ≈0.0113 (with alcohol)
+                epsilon = 0.012 // `x_axis_at_temp` residual; measured max ≈0.0113 (with alcohol)
             );
         }
     }
 
     /// Integer hardness targets round-trip exactly: the curve crosses -14°C at an integer-`x`
-    /// node, where `get_x_axis_at_fpd`'s linearization is exact. 99 and 100 read back `NaN` —
+    /// node, where `Curves::x_axis_at_temp`'s linearization is exact. 99 and 100 read back `NaN` —
     /// past the last sampled segment (float noise at 99, outright at 100).
     #[test]
     fn compute_pac_from_fpd_curve_point_integer_hardness_round_trip() {
@@ -1616,25 +1654,64 @@ mod tests {
         }
     }
 
-    #[test]
-    fn get_x_axis_at_fpd() {
-        let curve = &REF_COMP_FREEZING_CURVE
+    /// [`REF_COMP_FREEZING_CURVE`] as both curves
+    static REF_COMP_CURVES: LazyLock<Curves> = LazyLock::new(|| {
+        let curve: Vec<CurvePoint> = REF_COMP_FREEZING_CURVE
             .iter()
             .map(|step| CurvePoint::new(step.frozen_water, step.fpd_total))
-            .collect::<Vec<CurvePoint>>();
+            .collect();
 
-        for point in curve {
-            let x_axis = super::get_x_axis_at_fpd(curve, point.temp).unwrap();
-            assert_eq_flt!(x_axis, point.x_axis);
+        Curves {
+            frozen_water: curve.clone(),
+            hardness: curve,
         }
+    });
 
-        for fpd in [-1.0, 85.0] {
-            assert_true!(super::get_x_axis_at_fpd(curve, fpd).is_none());
+    /// `(x_axis, temp)` between the points of [`REF_COMP_CURVES`]
+    const REF_COMP_CURVES_BETWEEN_POINTS: [(f64, f64); 3] = [(5.0, -2.9), (7.5, -2.98), (77.5, -14.885)];
+
+    #[test]
+    fn curves_get() {
+        let curves = FPD::compute_from_composition(*REF_COMP_WITH_HF).unwrap().curves;
+        assert_true!(curves.frozen_water != curves.hardness);
+
+        assert_eq!(curves.get(CurveKey::FrozenWater), curves.frozen_water.as_slice());
+        assert_eq!(curves.get(CurveKey::Hardness), curves.hardness.as_slice());
+    }
+
+    #[test]
+    fn curves_x_axis_at_temp() {
+        for key in CurveKey::iter() {
+            for point in REF_COMP_CURVES.get(key) {
+                assert_eq_flt!(REF_COMP_CURVES.x_axis_at_temp(key, point.temp), point.x_axis);
+            }
+
+            for (x_axis, temp) in REF_COMP_CURVES_BETWEEN_POINTS {
+                assert_eq_8dp!(REF_COMP_CURVES.x_axis_at_temp(key, temp), x_axis);
+            }
+
+            // Warmer than the first point, then colder than the last
+            for temp in [-1.0, 85.0, -20.0] {
+                assert_true!(REF_COMP_CURVES.x_axis_at_temp(key, temp).is_nan());
+            }
         }
+    }
 
-        for (expected_x_axis, target_fpd) in &[(5.0, -2.9), (7.5, -2.98), (77.5, -14.885)] {
-            let x_axis = super::get_x_axis_at_fpd(curve, *target_fpd).unwrap();
-            assert_eq_8dp!(x_axis, *expected_x_axis);
+    #[test]
+    fn curves_temp_at_x_axis() {
+        for key in CurveKey::iter() {
+            for point in REF_COMP_CURVES.get(key) {
+                assert_eq!(REF_COMP_CURVES.temp_at_x_axis(key, point.x_axis), point.temp);
+            }
+
+            for (x_axis, temp) in REF_COMP_CURVES_BETWEEN_POINTS {
+                assert_eq_8dp!(REF_COMP_CURVES.temp_at_x_axis(key, x_axis), temp);
+            }
+
+            // Before the first point, then past the last
+            for x_axis in [-1.0, 85.0] {
+                assert_true!(REF_COMP_CURVES.temp_at_x_axis(key, x_axis).is_nan());
+            }
         }
     }
 
