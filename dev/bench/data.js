@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378202771,
+  "lastUpdate": 1797378287228,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -908403,6 +908403,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.86,
             "range": "0.62",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d0446c7bfb287906ab15ad75ea86994979534355",
+          "message": "Handle the app's promises explicitly\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose promise\nrules flag them:\n\n- Await `page.setViewportSize` in the toolbar visual tests, which\n  could start before the resize.\n- Mark promises left unawaited on purpose with `void`: async event\n  handlers, the scripts' `main()`, and the bench runner.\n- Drop `async` where nothing is awaited: `generateStaticParams`, the\n  auth `session` callback, `headers()`, `pasteRecipe`, test helpers\n  and bodies, and `act` callbacks; drop `await` before the calls\n  that are now synchronous.\n- Mocks return `Promise.resolve`, and the bcrypt mock takes the\n  promise overload of `hash`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:50:09-05:00",
+          "tree_id": "0c8cb43523139318690b4e5d58c8a034d5adfb18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d0446c7bfb287906ab15ad75ea86994979534355"
+        },
+        "date": 1797378192002,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.44,
+            "range": "1.97",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.97,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 149,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 149,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.86,
+            "range": "1.94",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4,
+            "range": "0.23",
             "unit": "ms"
           }
         ]
