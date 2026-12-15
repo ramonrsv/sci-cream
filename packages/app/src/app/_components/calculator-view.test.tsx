@@ -19,7 +19,7 @@ import { PropKey } from "@workspace/sci-cream";
 
 const matchMediaMock = vi
   .fn()
-  .mockImplementation((query) => ({
+  .mockImplementation((query: string) => ({
     matches: false,
     media: query,
     onchange: null,
@@ -193,7 +193,9 @@ describe("CalculatorView", () => {
       render(<CalculatorView />);
       fireEvent.change(targetInput(), { target: { value: "12" } });
       await act(async () => {});
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
+      const stored = JSON.parse(
+        localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}",
+      ) as Record<string, number>;
       expect(stored[TOTAL_SOLIDS]).toBe(12);
     });
   });

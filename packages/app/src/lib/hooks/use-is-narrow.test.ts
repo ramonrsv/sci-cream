@@ -3,23 +3,25 @@ import { renderHook } from "@testing-library/react";
 
 import { useIsNarrow } from "./use-is-narrow";
 
-/** Stub `matchMedia` so every query resolves to `matches`. */
+/** Stub `matchMedia` so every query resolves to `matches`, returning the stub. */
 function stubMatchMedia(matches: boolean) {
+  const matchMedia = vi
+    .fn()
+    .mockReturnValue({
+      matches,
+      media: "",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    });
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
     writable: true,
-    value: vi
-      .fn()
-      .mockReturnValue({
-        matches,
-        media: "",
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }),
+    value: matchMedia,
   });
+  return matchMedia;
 }
 
 describe("useIsNarrow", () => {
@@ -28,10 +30,10 @@ describe("useIsNarrow", () => {
   });
 
   it("is the complement of the `sm` min-width query", () => {
-    stubMatchMedia(true); // viewport is at least `sm`
+    const matchMedia = stubMatchMedia(true); // viewport is at least `sm`
     const { result } = renderHook(() => useIsNarrow());
     expect(result.current).toBe(false);
-    expect(window.matchMedia).toHaveBeenCalledWith("(min-width: 640px)");
+    expect(matchMedia).toHaveBeenCalledWith("(min-width: 640px)");
   });
 
   it("is true when the viewport is below `sm`", () => {

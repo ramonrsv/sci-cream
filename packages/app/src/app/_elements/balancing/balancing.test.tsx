@@ -400,7 +400,7 @@ describe("BalancingView", () => {
     await chooseKeyFilter(KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-remove`));
     await act(async () => {});
-    const stored = JSON.parse(localStorage.getItem(`${persistKey}:selected`) ?? "[]");
+    const stored = JSON.parse(localStorage.getItem(`${persistKey}:selected`) ?? "[]") as string[];
     expect(stored).not.toContain(MSNF);
     expect(stored).toContain(TOTAL_SOLIDS);
   });
@@ -410,7 +410,9 @@ describe("BalancingView", () => {
     render(<BalancingView main={main} />);
     const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${String(MSNF)}-target`);
     fireEvent.change(input, { target: { value: "9.5" } });
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}",
+    ) as Record<string, number>;
     expect(stored[MSNF]).toBe(9.5);
   });
 
@@ -459,7 +461,9 @@ describe("BalancingView", () => {
     render(<BalancingView main={main} />);
     // Default is Normal; one click cycles to High.
     fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-priority`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}",
+    ) as Record<string, unknown>;
     expect(stored[MSNF]).toBe(Priority.High);
   });
 
@@ -472,7 +476,9 @@ describe("BalancingView", () => {
     render(<BalancingView main={main} />);
     // Hydrated as Low; one click advances to Normal, which drops the entry.
     fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-priority`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}",
+    ) as Record<string, unknown>;
     expect(MSNF in stored).toBe(false);
   });
 
@@ -485,7 +491,9 @@ describe("BalancingView", () => {
     render(<BalancingView main={main} />);
     await chooseKeyFilter(KeyFilter.Custom);
     fireEvent.click(screen.getByTestId(`balancing-row-${String(MSNF)}-remove`));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}",
+    ) as Record<string, unknown>;
     expect(MSNF in stored).toBe(false);
   });
 
@@ -787,7 +795,9 @@ describe("BalancingView Fill from Ref", () => {
     const ctx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]);
     render(<BalancingView main={ctx.recipes[0]} refs={[ctx.recipes[1]]} />);
     fireEvent.click(screen.getByTestId("balancing-fill-all-Ref A"));
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}",
+    ) as Record<string, number>;
     expect(typeof stored[MSNF]).toBe("number");
   });
 });
@@ -1324,7 +1334,9 @@ describe("BalancingView Clear all targets", () => {
     fireEvent.click(screen.getByTestId("balancing-clear-targets"));
 
     expect(msnfInput.value).toBe("");
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingTargets) ?? "{}",
+    ) as Record<string, number>;
     expect(Object.keys(stored)).toHaveLength(0);
   });
 
@@ -1339,7 +1351,9 @@ describe("BalancingView Clear all targets", () => {
 
     fireEvent.click(screen.getByTestId("balancing-clear-targets"));
 
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}");
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.balancingPriorities) ?? "{}",
+    ) as Record<string, unknown>;
     expect(stored[MSNF]).toBe(Priority.High);
   });
 });

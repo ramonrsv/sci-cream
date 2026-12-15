@@ -16,7 +16,9 @@ const PAGE = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">\
 /** `html`'s DOM, without the source positions the parser records. */
 function domOf(html: string): unknown {
   return JSON.parse(
-    JSON.stringify(fromHtml(html), (key, value) => (key === "position" ? undefined : value)),
+    JSON.stringify(fromHtml(html), (key, value: unknown) =>
+      key === "position" ? undefined : value,
+    ),
   );
 }
 

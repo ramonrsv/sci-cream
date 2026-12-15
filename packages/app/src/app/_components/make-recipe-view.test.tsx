@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { useSession } from "next-auth/react";
 
@@ -230,7 +230,7 @@ describe("MakeRecipeView — link mode", () => {
 
 describe("MakeRecipeView — invalid links", () => {
   // Every case drives a decode failure that logs an expected `make-recipe:` error; swallow it.
-  let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
+  let consoleErrorSpy: MockInstance<typeof console.error>;
   beforeEach(() => {
     consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
   });
@@ -426,7 +426,7 @@ describe("MakeRecipeView — saving a batch", () => {
     fireEvent.click(screen.getByTestId("save-batch-button"));
     await waitFor(() => expect(createUserBatch).toHaveBeenCalledTimes(1));
     expect(createUserBatch).toHaveBeenCalledWith({
-      date: expect.any(String),
+      date: expect.any(String) as string,
       recipes: [{ name: "My Gelato", rows: [["Whole Milk", 500]], color: "Blue" }],
     });
 

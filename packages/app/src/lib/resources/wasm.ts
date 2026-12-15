@@ -24,7 +24,7 @@ export { useSeededWasmResources } from "@/lib/resources/session";
  */
 export interface WasmResources {
   wasmBridge: WasmBridge;
-  hasIngredient(name: string): boolean;
+  hasIngredient: (name: string) => boolean;
 }
 
 /** `useState` tuple for `WasmResources`, passed between components that read/update resources */

@@ -19,7 +19,7 @@ export function resolvedNextThemeToAppTheme(resolvedNextTheme: string | undefine
 export function appThemeToNextTheme(appTheme: Theme): string {
   if (appTheme === Theme.Light) return "light";
   if (appTheme === Theme.Dark) return "dark";
-  throw new Error(`Unexpected app theme: ${appTheme}`);
+  throw new Error(`Unexpected app theme: ${String(appTheme)}`);
 }
 
 /** Hook that returns the current app `Theme`, resolved from `next-themes` */

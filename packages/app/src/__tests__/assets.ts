@@ -31,7 +31,7 @@ export function recipeIdToIdx(recipeId: RecipeID): number {
     case RecipeID.RefBWithUserDefined:
       return 2;
     default:
-      throw new Error(`Invalid recipeId: ${recipeId}`);
+      throw new Error(`Invalid recipeId: ${String(recipeId)}`);
   }
 }
 
@@ -52,7 +52,7 @@ export function recipeIdToOption(recipeId: RecipeID): string {
     case RecipeID.RefBWithUserDefined:
       return "Ref B";
     default:
-      throw new Error(`Invalid recipeId: ${recipeId}`);
+      throw new Error(`Invalid recipeId: ${String(recipeId)}`);
   }
 }
 

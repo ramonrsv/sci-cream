@@ -11,10 +11,9 @@ import { findUserByEmail, insertUser } from "@/lib/data/support/users";
  * email is already registered, and 201 on success. It stores a hash of the password using `bcrypt`.
  */
 export async function POST(request: Request) {
-  const body = await request.json();
-  const { name, email, password } = body;
+  const { name, email, password } = (await request.json()) as Record<string, unknown>;
 
-  if (!name || !email || !password)
+  if (typeof name !== "string" || typeof email !== "string" || !name || !email || !password)
     return NextResponse.json({ error: "Name, email, and password are required." }, { status: 400 });
 
   if (typeof password !== "string" || password.length < 8)

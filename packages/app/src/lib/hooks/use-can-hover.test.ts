@@ -3,23 +3,25 @@ import { renderHook } from "@testing-library/react";
 
 import { useCanHover } from "./use-can-hover";
 
-/** Stub `matchMedia` so every query resolves to `matches`. */
+/** Stub `matchMedia` so every query resolves to `matches`, returning the stub. */
 function stubMatchMedia(matches: boolean) {
+  const matchMedia = vi
+    .fn()
+    .mockReturnValue({
+      matches,
+      media: "",
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    });
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
     writable: true,
-    value: vi
-      .fn()
-      .mockReturnValue({
-        matches,
-        media: "",
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      }),
+    value: matchMedia,
   });
+  return matchMedia;
 }
 
 describe("useCanHover", () => {
@@ -28,10 +30,10 @@ describe("useCanHover", () => {
   });
 
   it("is true when the primary pointer can hover", () => {
-    stubMatchMedia(true);
+    const matchMedia = stubMatchMedia(true);
     const { result } = renderHook(() => useCanHover());
     expect(result.current).toBe(true);
-    expect(window.matchMedia).toHaveBeenCalledWith("(hover: hover)");
+    expect(matchMedia).toHaveBeenCalledWith("(hover: hover)");
   });
 
   it("is false when the primary pointer cannot hover", () => {

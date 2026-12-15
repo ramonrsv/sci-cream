@@ -10,6 +10,8 @@ import {
   getWasmEnums,
 } from "@workspace/sci-cream";
 
+import { logCycle, logFastest } from "@/__benches__/unit/util";
+
 const suite = new Benchmark.Suite("CompKey and PropKey to String");
 
 suite
@@ -25,12 +27,8 @@ suite
   .add("propKeyAsMedStr", () => {
     getPropKeys().forEach((key) => propKeyAsMedStr(key));
   })
-  .on("cycle", (event: Benchmark.Event) => {
-    console.log(String(event.target));
-  })
-  .on("complete", function (this: Benchmark.Suite) {
-    console.log(`Fastest is '${this.filter("fastest").map("name")}'`);
-  });
+  .on("cycle", logCycle)
+  .on("complete", logFastest);
 
 // @todo Investigate why this is necessary here, but not in sci-cream
 // eslint-disable-next-line import/no-anonymous-default-export

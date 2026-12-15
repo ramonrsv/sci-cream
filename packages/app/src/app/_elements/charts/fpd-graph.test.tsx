@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { setupVitestCanvasMock } from "vitest-canvas-mock";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import { render, screen, cleanup, act, waitFor } from "@testing-library/react";
 
 import {
@@ -405,7 +405,7 @@ describe("FpdGraph theme repaint", () => {
   const LIGHT_TEXT = "rgb(20, 20, 20)";
   const DARK_TEXT = "rgb(235, 235, 235)";
 
-  let getComputedStyleSpy: ReturnType<typeof vi.spyOn>;
+  let getComputedStyleSpy: MockInstance<typeof window.getComputedStyle>;
 
   beforeEach(() => {
     capturedLineProps = null;
@@ -417,7 +417,7 @@ describe("FpdGraph theme repaint", () => {
         () =>
           ({
             getPropertyValue: (name: string) =>
-              name === ThemeColor.TextPrimary
+              name === (ThemeColor.TextPrimary as string)
                 ? document.documentElement.classList.contains("dark")
                   ? DARK_TEXT
                   : LIGHT_TEXT

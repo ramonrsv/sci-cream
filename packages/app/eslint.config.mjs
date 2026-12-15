@@ -1,16 +1,20 @@
+/// <reference types="node" />
+
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import jsdoc from "eslint-plugin-jsdoc";
+import tseslint from "typescript-eslint";
 
 const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
+  ...tseslint.configs.recommendedTypeChecked,
   { settings: { react: { version: "19" } } },
   jsdoc.configs["flat/recommended-typescript-error"],
   {
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ["*.config.mjs", "*.config.ts"] },
+        projectService: { allowDefaultProject: ["*.config.mjs"] },
         tsconfigRootDir: import.meta.dirname,
       },
     },

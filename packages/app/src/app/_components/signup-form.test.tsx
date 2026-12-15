@@ -118,7 +118,7 @@ describe("SignUpForm", () => {
     const [url, options] = fetchSpy.mock.calls[0];
     expect(url).toBe("/api/auth/signup");
     expect(options?.method).toBe("POST");
-    const sentBody = JSON.parse(options?.body as string);
+    const sentBody = JSON.parse(options?.body as string) as unknown;
     expect(sentBody).toEqual({
       name: "Alice",
       email: "alice@example.com",

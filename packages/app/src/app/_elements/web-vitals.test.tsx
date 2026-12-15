@@ -4,7 +4,7 @@ import { render, cleanup } from "@testing-library/react";
 import type { Metric } from "@/app/_elements/web-vitals";
 
 // Mock next/web-vitals before importing the component
-const mockUseReportWebVitals = vi.fn();
+const mockUseReportWebVitals = vi.fn<(callback: (metric: Metric) => void) => void>();
 vi.mock("next/web-vitals", () => ({ useReportWebVitals: mockUseReportWebVitals }));
 
 // Import after mocks are set up (vi.mock is hoisted)

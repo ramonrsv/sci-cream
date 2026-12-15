@@ -146,7 +146,7 @@ describe("saveLayouts + loadStoredLayouts round-trip", () => {
     saveLayouts(defaults);
     const raw = localStorage.getItem(STORAGE_KEYS.calculatorLayouts);
     expect(raw).not.toBeNull();
-    const parsed = JSON.parse(raw!);
+    const parsed = JSON.parse(raw!) as { version: number; fingerprint: string; layouts: unknown };
     expect(parsed.version).toBe(LAYOUT_VERSION);
     expect(parsed.fingerprint).toBe(layoutFingerprint(defaults));
     expect(parsed.layouts).toEqual(defaults);

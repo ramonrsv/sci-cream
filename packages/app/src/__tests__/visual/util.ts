@@ -120,7 +120,7 @@ export async function captureFullContent(
   { stickyHeader }: { stickyHeader?: Locator } = {},
 ): Promise<Buffer> {
   const box = await scroller.boundingBox();
-  if (!box) throw new Error(`scroller ${scroller} has no bounding box`);
+  if (!box) throw new Error(`scroller ${String(scroller)} has no bounding box`);
 
   const headerHeight = stickyHeader ? ((await stickyHeader.boundingBox())?.height ?? 0) : 0;
   if (headerHeight >= box.height) {

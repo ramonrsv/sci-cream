@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import { render, screen, cleanup, fireEvent, act, within } from "@testing-library/react";
 
 import { allRecipeEntries, recipeEntryId, type LightRecipe } from "@workspace/sci-cream";
@@ -11,6 +11,7 @@ import { ShareViewer } from "./recipe-share-viewer";
 import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { USER_DEFINED_FRUCTOSE_SPEC } from "@/__tests__/seed-assets";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
+import type { RecipeStore } from "@/lib/recipe/recipe";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import {
   MAX_ENCODED_CHARS,
@@ -159,7 +160,7 @@ describe("ShareViewer", () => {
 
   describe("mixError degradation", () => {
     // The WASM calc throws by design here, logging an expected `share:` error; swallow it.
-    let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
+    let consoleErrorSpy: MockInstance<typeof console.error>;
     beforeEach(() => {
       consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     });
@@ -182,7 +183,7 @@ describe("ShareViewer", () => {
 
   describe("error states", () => {
     // Every case drives a failure path that logs an expected `share:` error; swallow it.
-    let consoleErrorSpy: ReturnType<typeof vi.spyOn>;
+    let consoleErrorSpy: MockInstance<typeof console.error>;
     beforeEach(() => {
       consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     });
@@ -224,7 +225,9 @@ describe("ShareViewer", () => {
       fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Recipe" }));
 
       expect(routerPush).toHaveBeenCalledWith("/calculator");
-      const stores = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]");
+      const stores = JSON.parse(
+        localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]",
+      ) as RecipeStore[];
       expect(stores[0]).toEqual({
         name: "To Calculator",
         serializedRows: "Whole Milk\t500\nSucrose\t100",
@@ -243,7 +246,9 @@ describe("ShareViewer", () => {
       );
       fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Ref B" }));
 
-      const stores = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]");
+      const stores = JSON.parse(
+        localStorage.getItem(STORAGE_KEYS.recipeStores) ?? "[]",
+      ) as RecipeStore[];
       expect(stores[2].name).toBe("To Ref B");
       expect(store.get(recipeIdxKey(STORAGE_KEYS.recipeEditorPanel))).toBe(2);
     });

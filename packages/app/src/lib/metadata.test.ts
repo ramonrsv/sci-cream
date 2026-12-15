@@ -16,7 +16,12 @@ describe("pageMetadata", () => {
         description: "Sweet.",
         url: "/a/b",
         images: [
-          { url: "/opengraph-image?v=1", width: 1200, height: 630, alt: expect.any(String) },
+          {
+            url: "/opengraph-image?v=1",
+            width: 1200,
+            height: 630,
+            alt: expect.any(String) as string,
+          },
         ],
       },
     });

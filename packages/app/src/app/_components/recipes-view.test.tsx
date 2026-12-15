@@ -25,6 +25,7 @@ import { useSessionResources, type SessionResources } from "@/lib/resources/sess
 import type { WasmResourcesState } from "@/lib/resources/wasm";
 
 import { RecipesView } from "./recipes-view";
+import type { RecipeStore } from "@/lib/recipe/recipe";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 // ---------------------------------------------------------------------------
@@ -234,7 +235,7 @@ describe("RecipesView", () => {
       render(<RecipesView />);
       capturedProps().onLoadRecipe!(entry, version, 1);
 
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!) as RecipeStore[];
       expect(stored[1].serializedRows).toBe("Heavy Cream\t500\nSucrose\t100");
       expect(stored[1].savedRef).toEqual({ recipeId: 42, versionNumber: 1 });
     });
@@ -243,7 +244,7 @@ describe("RecipesView", () => {
       render(<RecipesView />);
       capturedProps().onLoadRecipe!(entry, version, 0);
 
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!) as RecipeStore[];
       expect(stored[0].name).toBe("Standard Base");
     });
 
@@ -256,7 +257,7 @@ describe("RecipesView", () => {
       render(<RecipesView />);
       capturedProps().onLoadRecipe!(embedded, embedded.versions[0], 0);
 
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!) as RecipeStore[];
       expect(stored[0].savedRef).toBeUndefined();
     });
 
@@ -294,7 +295,7 @@ describe("RecipesView", () => {
       render(<RecipesView />);
       capturedProps().onLoadRecipe!(entry, version, 1);
 
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!) as RecipeStore[];
       expect(stored[0].serializedRows).toBe("");
       expect(stored[2].serializedRows).toBe("");
     });
@@ -337,7 +338,7 @@ describe("RecipesView", () => {
       render(<RecipesView />);
       capturedProps().onLoadRecipe!(multiRowEntry, multiRowVersion, 0);
 
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!);
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.recipeStores)!) as RecipeStore[];
       expect(stored[0].serializedRows).toBe(
         "Whole Milk\t700\nSkimmed Milk Powder\t80\nSucrose\t120",
       );

@@ -141,7 +141,10 @@ function remarkPlaceholders(values: Record<string, string>) {
       if (node.type !== "text" || node.value === undefined) return;
       node.value = node.value.replace(PLACEHOLDER, (_, name: string) => {
         const value = values[name];
-        verifyDefined(value, `Unknown placeholder {{${name}}}, not one of: ${Object.keys(values)}`);
+        verifyDefined(
+          value,
+          `Unknown placeholder {{${name}}}, not one of: ${Object.keys(values).join(",")}`,
+        );
         return value;
       });
     });

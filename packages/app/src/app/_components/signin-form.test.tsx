@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-const mockSignIn = vi.fn();
+const mockSignIn = vi.fn<(...args: unknown[]) => unknown>();
 
 // searchParams is module-level so individual tests can override it
 let mockSearchParams = new URLSearchParams();

@@ -96,7 +96,8 @@ describe("MarkdownField rich mode", () => {
     });
 
   /** The note's last markdown, as the field's parent would hold it. */
-  const lastValue = (onChange: ReturnType<typeof vi.fn>) => onChange.mock.lastCall?.[0];
+  const lastValue = (onChange: ReturnType<typeof vi.fn>) =>
+    onChange.mock.lastCall?.[0] as string | undefined;
 
   afterEach(() => cleanup());
 

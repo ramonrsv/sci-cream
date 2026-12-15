@@ -38,28 +38,28 @@ describe("POST /api/auth/signup", () => {
   it("returns 400 when name is missing", async () => {
     const res = await POST(makeRequest({ email: "a@b.com", password: "password123" }));
     expect(res.status).toBe(400);
-    const body = await res.json();
+    const body = (await res.json()) as { error: string };
     expect(body.error).toMatch(/are required/i);
   });
 
   it("returns 400 when email is missing", async () => {
     const res = await POST(makeRequest({ name: "Alice", password: "password123" }));
     expect(res.status).toBe(400);
-    const body = await res.json();
+    const body = (await res.json()) as { error: string };
     expect(body.error).toMatch(/are required/i);
   });
 
   it("returns 400 when password is missing", async () => {
     const res = await POST(makeRequest({ name: "Alice", email: "a@b.com" }));
     expect(res.status).toBe(400);
-    const body = await res.json();
+    const body = (await res.json()) as { error: string };
     expect(body.error).toMatch(/are required/i);
   });
 
   it("returns 400 when password is shorter than 8 characters", async () => {
     const res = await POST(makeRequest({ name: "Alice", email: "a@b.com", password: "short" }));
     expect(res.status).toBe(400);
-    const body = await res.json();
+    const body = (await res.json()) as { error: string };
     expect(body.error).toMatch(/8 characters/i);
   });
 
@@ -81,7 +81,7 @@ describe("POST /api/auth/signup", () => {
       makeRequest({ name: "Alice", email: "a@b.com", password: "password123" }),
     );
     expect(res.status).toBe(409);
-    const body = await res.json();
+    const body = (await res.json()) as { error: string };
     expect(body.error).toMatch(/already exists/i);
   });
 
@@ -108,7 +108,7 @@ describe("POST /api/auth/signup", () => {
       makeRequest({ name: "Alice", email: "a@b.com", password: "password123" }),
     );
     expect(res.status).toBe(201);
-    const body = await res.json();
+    const body = (await res.json()) as { success: boolean };
     expect(body.success).toBe(true);
   });
 

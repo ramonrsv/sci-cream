@@ -26,7 +26,7 @@ test.describe("Local Storage Functionality", () => {
     await sleep_ms(2000);
 
     const recipes = await page.evaluate((key) => {
-      return JSON.parse(localStorage.getItem(key) || "[]");
+      return JSON.parse(localStorage.getItem(key) || "[]") as unknown[];
     }, STORAGE_KEYS.recipeStores);
     expect(recipes).toHaveLength(3);
 

@@ -53,8 +53,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     session({ session, token }) {
-      if (token.dbUserId) {
-        session.user.id = String(token.dbUserId);
+      // The `users.id` the `jwt` callback stores, which the token types as `unknown`
+      const dbUserId = token.dbUserId as number | undefined;
+      if (dbUserId) {
+        session.user.id = String(dbUserId);
       }
       return session;
     },

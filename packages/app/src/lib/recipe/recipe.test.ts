@@ -54,7 +54,7 @@ vi.mock("@workspace/sci-cream", async () => {
   const actual = await vi.importActual("@workspace/sci-cream");
   return {
     ...actual,
-    into_ingredient_from_spec: vi.fn((spec) => {
+    into_ingredient_from_spec: vi.fn((spec: { name?: string }) => {
       const ingredient = { name: spec.name || "Test Ingredient", composition: new Composition() };
       return ingredient;
     }),

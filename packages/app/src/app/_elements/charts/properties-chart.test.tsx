@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { setupVitestCanvasMock } from "vitest-canvas-mock";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
 import {
@@ -621,7 +621,7 @@ describe("PropertiesBarChart theme repaint", () => {
   const LIGHT_BORDER = "rgb(220, 220, 220)";
   const DARK_BORDER = "rgb(40, 40, 40)";
 
-  let getComputedStyleSpy: ReturnType<typeof vi.spyOn>;
+  let getComputedStyleSpy: MockInstance<typeof window.getComputedStyle>;
 
   beforeEach(() => {
     capturedBarProps = null;
@@ -634,7 +634,7 @@ describe("PropertiesBarChart theme repaint", () => {
         () =>
           ({
             getPropertyValue: (name: string) =>
-              name === ThemeColor.Border
+              name === (ThemeColor.Border as string)
                 ? document.documentElement.classList.contains("dark")
                   ? DARK_BORDER
                   : LIGHT_BORDER

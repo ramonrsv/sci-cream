@@ -134,7 +134,9 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
 
   const specs = shot.callouts ?? [];
   const labels = specs.map((callout) => callout.label);
-  expect(new Set(labels).size, `callout labels ${labels} are not distinct`).toBe(labels.length);
+  expect(new Set(labels).size, `callout labels ${labels.join(",")} are not distinct`).toBe(
+    labels.length,
+  );
 
   await shot.frame.scrollIntoViewIfNeeded();
   await parkCursor(page);

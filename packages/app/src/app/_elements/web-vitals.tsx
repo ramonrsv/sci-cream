@@ -5,10 +5,11 @@ import { useEffect } from "react";
 
 import { HYDRATION_MARK } from "@/lib/app-shell";
 
-/** Callback signature accepted by `useReportWebVitals` */
-type ReportWebVitalsCallback = Parameters<typeof useReportWebVitals>[0];
-/** A single Web Vitals metric report produced by Next.js */
-export type Metric = Parameters<ReportWebVitalsCallback>[0];
+/**
+ * A single Web Vitals metric report produced by Next.js, as far as the app reads it: Next ships
+ * its compiled `web-vitals` without types, so `useReportWebVitals` types its metric as `any`
+ */
+export type Metric = { name: string; value: number; rating: "good" | "needs-improvement" | "poor" };
 
 // Extend Window interface to include our custom property
 declare global {
@@ -18,7 +19,7 @@ declare global {
 }
 
 /** Log a Web Vitals metric to the console and expose it on `window.__webVitals` for E2E tests */
-const handleWebVitals: ReportWebVitalsCallback = (metric) => {
+const handleWebVitals = (metric: Metric) => {
   console.log(`${metric.name}: ${parseFloat(metric.value.toFixed(2))} (rating: ${metric.rating})`);
 
   // Expose metrics for E2E testing
