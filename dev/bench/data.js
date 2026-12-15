@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797301046423,
+  "lastUpdate": 1797302138327,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -730960,6 +730960,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 896.75,
             "range": "10.06",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0fa0108018b0cee805d4adefe38742cc8f5f120c",
+          "message": "Source serving temperature ranges by style\n\nEvery style's serving temperature range was a provisional -18 to\n-10°C. Ice cream, gelato, frozen yogurt, and sherbet keep it, now\nsourced from Reid & Arbuckle's 1938 study of serving temperatures,\nnew to the bibliography, Corvitto's display cabinet and restaurant\nfreezers, Clarke, Goff & Hartel's dipping cabinet and gelato\nfreezer, and Underbelly. Sorbet gets its own, -14 to -10°C: Goff &\nHartel serve it at about -10°C, apart from ice cream, and Underbelly\nat -12 to -14°C, while Lebovitz softens it before serving, as it\nfreezes harder than ice cream.\n\nThe reference recipes that missed the range still miss it, each\nnow with its cause in place of the provisional range.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:46:37-05:00",
+          "tree_id": "6bc8ebaa0355e99614b311bac1bb8ec5cb77a446",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0fa0108018b0cee805d4adefe38742cc8f5f120c"
+        },
+        "date": 1797302009539,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 58.25,
+            "range": "6.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 61.63,
+            "range": "6.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 93.5,
+            "range": "5.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3326.88,
+            "range": "59.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 417,
+            "range": "5.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 434.75,
+            "range": "9.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 824.75,
+            "range": "8.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39806.25,
+            "range": "249.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 69.25,
+            "range": "5.08",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 70.24,
+            "range": "19.03",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 65.65,
+            "range": "78.22",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 935,
+            "range": "17.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 62.75,
+            "range": "3.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 63.38,
+            "range": "3.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.75,
+            "range": "2.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 57.25,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 169,
+            "range": "9.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 138.38,
+            "range": "5.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 60.62,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 46.87,
+            "range": "1.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 945,
+            "range": "18.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1115.75,
+            "range": "64.35",
             "unit": "ms"
           }
         ]
