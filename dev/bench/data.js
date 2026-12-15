@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378384844,
+  "lastUpdate": 1797378482516,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -951418,6 +951418,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d0446c7bfb287906ab15ad75ea86994979534355"
         },
         "date": 1797377885668,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.35,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2169.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 673.41,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 114.37,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 807.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2723.51,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd68365668b70bf8946e47cdae70b585389ae50f",
+          "message": "Lint the app with recommendedTypeChecked\n\nAdd typescript-eslint as a direct dev dependency and switch the app's\nESLint to its `recommendedTypeChecked`, after the assertion and promise\nfixes, and fix the `any` it finds:\n\n- Next ships its compiled `web-vitals` untyped, so `Metric` is a local\n  type of the fields the app reads.\n- `WasmResources.hasIngredient` is a function property, as\n  `makeWasmResources` builds it, not a method.\n- Spies and mocks are typed; JSON read back in tests and response\n  bodies are cast to what they hold.\n- The signup route rejects a non-string name or email as missing.\n- The unit bench's handlers move to `unit/util.ts`, as in the crate.\n\nThe config references Node's types, which TypeScript 6 no longer loads\nby default, and `allowDefaultProject` lists only `*.config.mjs`: the\n`*.config.ts` files are in the tsconfig, and listing them broke their\nparsing in the editor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:06:53-05:00",
+          "tree_id": "79edbe55e87a041f9e55e13ef98ce678b4cc2674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd68365668b70bf8946e47cdae70b585389ae50f"
+        },
+        "date": 1797378346052,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
