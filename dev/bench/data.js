@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797320100972,
+  "lastUpdate": 1797320119102,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -938882,6 +938882,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a16cf78317570c1bfec513f1656d852dc596c93a"
         },
         "date": 1797317124360,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1379.21,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 415.15,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2159.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.13,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 112.22,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 803.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2708.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "097217766e5ba8d1f8c080479de75e49b826bd2e",
+          "message": "Open the author rail before checking its links\n\nThe author page folds its rail of recipes into a closed bar below md,\nhiding its links, so the mobile projects could not find the recipe\nlink the test checks. Open the rail first, as the Back and Forward\ntest does.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T02:30:00-05:00",
+          "tree_id": "c395fc2f541369924dacdd87f5fc4a04f1355de2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/097217766e5ba8d1f8c080479de75e49b826bd2e"
+        },
+        "date": 1797319987885,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
