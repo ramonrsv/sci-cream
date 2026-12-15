@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797376058758,
+  "lastUpdate": 1797376118231,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -738259,6 +738259,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1057.13,
             "range": "27.58",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a4e4854e5596733a24110c32cf62c7142710b050",
+          "message": "Read the overview's hardness through the crate\n\nThe properties overview read its hardness through the fpd getters,\ncloning the whole FPD, into hardnessAt, a TS twin of\nCurves::x_axis_at_temp that differed at the curve's ends. It now reads\nget_fpd_curve_x_axis_at_temp, which get_fpd_curve_temp_at_x_axis\njoins over temp_at_x_axis, and hardnessAt is gone.\n\nx_axis_at_temp gives 0 warmer than a curve's first point, as the mix\nis unfrozen there, and still NaN colder than its last; the overview\nleaves the hardness out on NaN.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T13:24:38-05:00",
+          "tree_id": "1e501cfa3f6eaee8e3907ca8d1a39837d03ecf09",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a4e4854e5596733a24110c32cf62c7142710b050"
+        },
+        "date": 1797375981310,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 54.75,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 57.5,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 91.25,
+            "range": "6.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3306.5,
+            "range": "35.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 409.13,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 453,
+            "range": "7.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 802.88,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38925.5,
+            "range": "144.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 66.97,
+            "range": "2.35",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 54.82,
+            "range": "18.59",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 54.58,
+            "range": "55.41",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 913.88,
+            "range": "8.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 59.88,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.75,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 49.25,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 56,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 160.88,
+            "range": "8.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 131.5,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 59.59,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 45.72,
+            "range": "0.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 958.13,
+            "range": "36.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1017.5,
+            "range": "15.13",
             "unit": "ms"
           }
         ]
