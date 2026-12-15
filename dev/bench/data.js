@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378482516,
+  "lastUpdate": 1797378544527,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -909224,6 +909224,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4,
             "range": "0.23",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd68365668b70bf8946e47cdae70b585389ae50f",
+          "message": "Lint the app with recommendedTypeChecked\n\nAdd typescript-eslint as a direct dev dependency and switch the app's\nESLint to its `recommendedTypeChecked`, after the assertion and promise\nfixes, and fix the `any` it finds:\n\n- Next ships its compiled `web-vitals` untyped, so `Metric` is a local\n  type of the fields the app reads.\n- `WasmResources.hasIngredient` is a function property, as\n  `makeWasmResources` builds it, not a method.\n- Spies and mocks are typed; JSON read back in tests and response\n  bodies are cast to what they hold.\n- The signup route rejects a non-string name or email as missing.\n- The unit bench's handlers move to `unit/util.ts`, as in the crate.\n\nThe config references Node's types, which TypeScript 6 no longer loads\nby default, and `allowDefaultProject` lists only `*.config.mjs`: the\n`*.config.ts` files are in the tsconfig, and listing them broke their\nparsing in the editor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:06:53-05:00",
+          "tree_id": "79edbe55e87a041f9e55e13ef98ce678b4cc2674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd68365668b70bf8946e47cdae70b585389ae50f"
+        },
+        "date": 1797378409182,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.38,
+            "range": "6.77",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.14,
+            "range": "6.74",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.11,
+            "range": "6.70",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 202.5,
+            "range": "10.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 202.5,
+            "range": "10.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.91,
+            "range": "7.27",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.58,
+            "range": "0.54",
             "unit": "ms"
           }
         ]
