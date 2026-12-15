@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797351433118,
+  "lastUpdate": 1797352053259,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -735055,6 +735055,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 817.88,
             "range": "17.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e5b948763ab36a31d3148b83605a59769f0c9a7c",
+          "message": "Rename the FPD methods to FpdMethod and SciCream\n\n`FpdCurvesMethod` is now `FpdMethod`, as it will also name Corvitto's\nmethod, which computes no curves, and its `ModifiedGoffHartelCorvitto`\nis `SciCream`, the crate's own method, beside the faithful Goff &\nHartel and Corvitto methods to come. `DEFAULT_FPD_METHOD`,\n`SciCreamFpdCurveStep`, `compute_fpd_curve_step_sci_cream`, and\n`Error::UnsupportedFpdMethod` follow, as do the `method` parameters.\nOutputs are unchanged.\n\nThe `SciCream` doc states what the method takes from each book: the\nsucrose curve at PAC per 100 g of unfrozen water from Goff & Hartel,\nthe hardness factor from Corvitto, and as its own, one lookup of the\nsummed PAC, counting milk salts, salt, and alcohol as PAC.\n\nThe two Sci-Cream benchmarks are relabeled, which restarts their\nhistory.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T10:22:31-05:00",
+          "tree_id": "d45d80702791f91a01cfbd1ba962f53fad63bd8c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e5b948763ab36a31d3148b83605a59769f0c9a7c"
+        },
+        "date": 1797351976739,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 54.25,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 53.63,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 75.75,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3049.88,
+            "range": "44.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 279,
+            "range": "12.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 288.13,
+            "range": "3.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 528.5,
+            "range": "13.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 25163.5,
+            "range": "286.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 73.25,
+            "range": "2.70",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.6,
+            "range": "116.19",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 70.7,
+            "range": "28.60",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 798.63,
+            "range": "30.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 40.5,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40.75,
+            "range": "1.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 32.38,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 39,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 117.75,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 97.75,
+            "range": "6.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.45,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.62,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 791.5,
+            "range": "39.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 824.5,
+            "range": "10.83",
             "unit": "ms"
           }
         ]
