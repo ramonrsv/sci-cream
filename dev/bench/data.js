@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797372263176,
+  "lastUpdate": 1797372311871,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -789394,6 +789394,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.37%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2de7611785bc1d14a0da592c2808a7390f33f981",
+          "message": "Read the FPD curves through Curves methods\n\nAdd CurveKey and Curves::get, x_axis_at_temp, and temp_at_x_axis,\nwhich read either curve at a temperature or an x value, NaN past its\nends. FPD reads serving_temp and hardness_at_14c through them, with\noutput unchanged: temp_at_x_axis returns a point's own temperature at\nits x value, and x_axis_at_temp keeps get_x_axis_at_fpd's arithmetic.\n\nget_x_axis_at_fpd is removed, and SERVING_TEMP_X_AXIS becomes an f64,\nread as an x value rather than used as an index.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T11:28:11-05:00",
+          "tree_id": "0e68147d88022df8dcbab16fd629d3242e76b1e8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2de7611785bc1d14a0da592c2808a7390f33f981"
+        },
+        "date": 1797372153003,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46578,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 412753,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 36403,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 804002,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
