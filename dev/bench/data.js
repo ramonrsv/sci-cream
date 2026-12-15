@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797378743188,
+  "lastUpdate": 1797379092847,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -742494,6 +742494,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 790.5,
             "range": "33.17",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d0446c7bfb287906ab15ad75ea86994979534355",
+          "message": "Handle the app's promises explicitly\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose promise\nrules flag them:\n\n- Await `page.setViewportSize` in the toolbar visual tests, which\n  could start before the resize.\n- Mark promises left unawaited on purpose with `void`: async event\n  handlers, the scripts' `main()`, and the bench runner.\n- Drop `async` where nothing is awaited: `generateStaticParams`, the\n  auth `session` callback, `headers()`, `pasteRecipe`, test helpers\n  and bodies, and `act` callbacks; drop `await` before the calls\n  that are now synchronous.\n- Mocks return `Promise.resolve`, and the bcrypt mock takes the\n  promise overload of `hash`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:50:09-05:00",
+          "tree_id": "0c8cb43523139318690b4e5d58c8a034d5adfb18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d0446c7bfb287906ab15ad75ea86994979534355"
+        },
+        "date": 1797378996589,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39.75,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.63,
+            "range": "1.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 62,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2531.75,
+            "range": "30.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 288.25,
+            "range": "2.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 302.75,
+            "range": "3.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 560,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27186.88,
+            "range": "36.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 79.53,
+            "range": "3.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 174.43,
+            "range": "134.41",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 96.46,
+            "range": "41.12",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 782,
+            "range": "27.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 44.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.88,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 116,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 94.13,
+            "range": "10.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 38.6,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.72,
+            "range": "0.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 791.5,
+            "range": "13.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 810.88,
+            "range": "26.08",
             "unit": "ms"
           }
         ]
