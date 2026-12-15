@@ -47,7 +47,7 @@ export default async function BlogSlugPage({ params }: Props) {
     <div className="blog-post">
       <JsonLd data={blogPostingJsonLd({ title, description, date, updated, author, path })} />
       <Byline author={author} date={date} updated={updated} />
-      <MarkdownArticle page={page} />
+      <MarkdownArticle html={page.contentHtml!} />
       <CommentThread subject={{ type: "blog", key: slug }} />
     </div>
   );

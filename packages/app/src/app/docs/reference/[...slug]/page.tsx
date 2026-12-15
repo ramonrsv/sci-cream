@@ -40,7 +40,7 @@ export default async function ReferenceChapterPage({ params }: Props) {
   return (
     <>
       <JsonLd data={docsBreadcrumbJsonLd(await getDocsNav(), page.slug)} />
-      <MarkdownArticle page={page} />
+      <MarkdownArticle html={page.contentHtml!} />
       <CommentThread subject={{ type: "docs", key: page.slug }} />
     </>
   );

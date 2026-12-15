@@ -187,8 +187,11 @@ describe("DocsToc", () => {
     render(<DocsToc nav={sampleNav()} />);
 
     const toggle = screen.getByRole("button", { name: /contents/i });
+    const nav = screen.getByRole("navigation", { name: "Documentation" });
+    const [list] = within(nav).getAllByRole("list");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(toggle).toHaveAttribute("aria-controls", "docs-toc-list");
+    expect(list.id).not.toBe("");
+    expect(toggle).toHaveAttribute("aria-controls", list.id);
 
     await user.click(toggle);
 

@@ -139,7 +139,23 @@ describe("builtInAuthors", () => {
   });
 
   it("gives each author their data file's intro", () => {
-    for (const { name, intro } of builtInAuthors()) expect(intro?.title).toBe(`${name} Recipes`);
+    for (const { name, intro } of builtInAuthors()) expect(intro.title).toBe(`${name} Recipes`);
+  });
+
+  it("refuses an author whose data file has no intro", async () => {
+    vi.resetModules();
+    vi.doMock("@workspace/sci-cream", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("@workspace/sci-cream")>()),
+      recipeEntryIntro: () => undefined,
+    }));
+
+    const { builtInAuthors: authorsOfMock } = await import("@/lib/entry-pages");
+    expect(() => authorsOfMock()).toThrow(
+      `Built-in recipe author "${allRecipeEntries[0].author}" has no data file intro`,
+    );
+
+    vi.doUnmock("@workspace/sci-cream");
+    vi.resetModules();
   });
 });
 

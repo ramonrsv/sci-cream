@@ -14,6 +14,12 @@ const RECIPE_EMBED = "/share/embed/recipes/underbelly/standard-base";
 const AUTHOR_PAGE = "/recipes/underbelly";
 const AUTHOR_HEADING = "Recipes by Underbelly";
 
+/** Open the author page's rail of recipes when the viewport collapses it into a bar. */
+async function openAuthorRail(page: Page) {
+  const toggle = page.getByRole("navigation", { name: "Recipes" }).getByRole("button");
+  if (await toggle.isVisible()) await toggle.click();
+}
+
 /** The search's detail panel heading for `name`, shown while that entry is selected. */
 function detailHeading(page: Page, name: string) {
   return page.locator(".search-detail-panel").getByRole("heading", { name, exact: true });
@@ -98,7 +104,9 @@ test.describe("Pages of built-in recipes", () => {
       "href",
       RECIPE_PAGE,
     );
-    await expect(page.getByRole("region", { name: "About Underbelly Recipes" })).toBeVisible();
+    await expect(
+      page.getByRole("article").getByText(/These are recipes from Underbelly's/),
+    ).toBeVisible();
     await expect(page.locator('#sidebar a[href="/recipes"]')).toHaveClass(/sidebar-item-active/);
   });
 
@@ -122,6 +130,7 @@ test.describe("Pages of built-in recipes", () => {
     await expect(page).toHaveURL(new RegExp(`${AUTHOR_PAGE}$`));
     await expect(authorHeading).toBeVisible();
 
+    await openAuthorRail(page);
     await page.getByRole("link", { name: RECIPE, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${RECIPE_PAGE}$`));
     await expect(recipeHeading).toBeVisible();

@@ -432,7 +432,7 @@ function rehypePagePlugins(headings: MarkdownHeading[]): PluggableList {
 }
 
 /** Render a markdown body to HTML, filling in `placeholders` where given. */
-async function renderMarkdown(
+export async function renderMarkdown(
   markdown: string,
   placeholders?: Record<string, string>,
 ): Promise<RenderedContent> {

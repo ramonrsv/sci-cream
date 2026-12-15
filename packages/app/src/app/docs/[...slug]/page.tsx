@@ -48,7 +48,7 @@ export default async function DocsSlugPage({ params }: Props) {
   return (
     <>
       <JsonLd data={docsBreadcrumbJsonLd(await getDocsNav(), key)} />
-      <MarkdownArticle page={page} />
+      <MarkdownArticle html={page.contentHtml!} />
       <CommentThread subject={{ type: "docs", key }} />
     </>
   );

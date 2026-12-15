@@ -13,9 +13,7 @@ vi.mock("next/link", () => ({
 
 /** Render `html` as a page's article. */
 function renderArticle(html: string) {
-  return render(
-    <MarkdownArticle page={{ slug: "page", frontmatter: { title: "Page" }, contentHtml: html }} />,
-  );
+  return render(<MarkdownArticle html={html} />);
 }
 
 afterEach(() => cleanup());

@@ -637,7 +637,7 @@ body {
     @apply bg-brd;
   }
 
-  /* Blog and Documentation pages */
+  /* Blog and Documentation pages, and the recipe author pages laid out as the docs */
   .blog-post {
     @apply page-gutters mx-auto max-w-5xl py-2 sm:py-10;
   }

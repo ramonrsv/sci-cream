@@ -34,11 +34,20 @@ describe("generateMetadata", () => {
 });
 
 describe("BuiltInAuthorPage", () => {
-  it("lists the author's recipes, each linking to its page", async () => {
+  it("is titled by the author", async () => {
     render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
 
-    expect(screen.getByRole("heading", { name: "Recipes by Underbelly" })).toBeInTheDocument();
-    const links = within(screen.getByRole("list")).getAllByRole("link");
+    // Anchored at the start only: the title's permalink adds to its name
+    expect(
+      screen.getByRole("heading", { level: 1, name: /^Recipes by Underbelly/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("lists the author's recipes in its rail, each linking to its page", async () => {
+    render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
+
+    const rail = screen.getByRole("navigation", { name: "Recipes" });
+    const links = within(rail).getAllByRole("link");
     expect(links.map((link) => link.textContent)).toEqual(
       builtInAuthorAt(PARAMS).recipes.map(({ name }) => name),
     );
@@ -48,10 +57,10 @@ describe("BuiltInAuthorPage", () => {
     );
   });
 
-  it("shows the author's data file intro in full", async () => {
+  it("shows the author's data file intro in full, as its body", async () => {
     render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
 
-    const intro = screen.getByRole("region", { name: "About Underbelly Recipes" });
+    const intro = screen.getByRole("article");
     expect(within(intro).getByText(/These are recipes from Underbelly's/)).toBeVisible();
     expect(within(intro).getByRole("link", { name: "ice cream blog" })).toBeVisible();
   });
