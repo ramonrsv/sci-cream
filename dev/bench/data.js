@@ -141940,13 +141940,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 92255,
             "range": "± 630",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 90377,
             "range": "± 721",
             "unit": "ns/iter"
