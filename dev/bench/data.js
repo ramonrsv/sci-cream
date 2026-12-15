@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797300701263,
+  "lastUpdate": 1797300716117,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -784168,6 +784168,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.86%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0fa0108018b0cee805d4adefe38742cc8f5f120c",
+          "message": "Source serving temperature ranges by style\n\nEvery style's serving temperature range was a provisional -18 to\n-10°C. Ice cream, gelato, frozen yogurt, and sherbet keep it, now\nsourced from Reid & Arbuckle's 1938 study of serving temperatures,\nnew to the bibliography, Corvitto's display cabinet and restaurant\nfreezers, Clarke, Goff & Hartel's dipping cabinet and gelato\nfreezer, and Underbelly. Sorbet gets its own, -14 to -10°C: Goff &\nHartel serve it at about -10°C, apart from ice cream, and Underbelly\nat -12 to -14°C, while Lebovitz softens it before serving, as it\nfreezes harder than ice cream.\n\nThe reference recipes that missed the range still miss it, each\nnow with its cause in place of the provisional range.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-14T17:46:37-05:00",
+          "tree_id": "6bc8ebaa0355e99614b311bac1bb8ec5cb77a446",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0fa0108018b0cee805d4adefe38742cc8f5f120c"
+        },
+        "date": 1797300611036,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70767,
+            "range": "±1.92%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 542960,
+            "range": "±1.18%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54424,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1028923,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
