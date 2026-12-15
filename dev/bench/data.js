@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379092847,
+  "lastUpdate": 1797379117375,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -952447,6 +952447,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2723.51,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d",
+          "message": "Deprecate the WASM MixProperties fpd getter\n\nIts JS getter clones the whole FPD, both curves included, on every\naccess. Mark it `@deprecated` in its docs, which wasm-bindgen carries\ninto the typings for `no-deprecated` to flag, and move the JS example\nand the home figure's test to `get_fpd`. The FPD curves bench keeps\nits getter case, the baseline `get_fpd_curve` replaces. A TODO item\nmakes the field private once the deprecation has shipped, dropping\nthat case with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:39:37-05:00",
+          "tree_id": "0b7b949dcc212a89a294d26f737a25ecfc0d0600",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d"
+        },
+        "date": 1797379009412,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.35,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2169.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 673.41,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 114.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.06,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 807.53,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2724.09,
             "unit": "KB"
           }
         ]
