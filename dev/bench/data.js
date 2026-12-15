@@ -29096,13 +29096,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 193367,
             "range": "± 3301",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 190182,
             "range": "± 3196",
             "unit": "ns/iter"
@@ -29216,13 +29216,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 186073,
             "range": "± 1839",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 183783,
             "range": "± 6112",
             "unit": "ns/iter"
@@ -29372,13 +29372,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 157704,
             "range": "± 1732",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 155106,
             "range": "± 838",
             "unit": "ns/iter"
@@ -29528,13 +29528,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 120474,
             "range": "± 1409",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 118123,
             "range": "± 1166",
             "unit": "ns/iter"
@@ -29684,13 +29684,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 120758,
             "range": "± 641",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 118194,
             "range": "± 1526",
             "unit": "ns/iter"
@@ -29840,13 +29840,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 162627,
             "range": "± 3186",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158380,
             "range": "± 22460",
             "unit": "ns/iter"
@@ -29996,13 +29996,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 161362,
             "range": "± 2257",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 159007,
             "range": "± 1904",
             "unit": "ns/iter"
@@ -30152,13 +30152,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 158532,
             "range": "± 23775",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 156060,
             "range": "± 23813",
             "unit": "ns/iter"
@@ -30308,13 +30308,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 186528,
             "range": "± 1321",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 186405,
             "range": "± 1717",
             "unit": "ns/iter"
@@ -30464,13 +30464,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 141294,
             "range": "± 663",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 139844,
             "range": "± 2127",
             "unit": "ns/iter"
@@ -30620,13 +30620,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 159312,
             "range": "± 781",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 156946,
             "range": "± 688",
             "unit": "ns/iter"
@@ -30806,13 +30806,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 184892,
             "range": "± 975",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 183861,
             "range": "± 7414",
             "unit": "ns/iter"
@@ -30992,13 +30992,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 162325,
             "range": "± 2229",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 160392,
             "range": "± 1914",
             "unit": "ns/iter"
@@ -31178,13 +31178,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 191232,
             "range": "± 7081",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 188151,
             "range": "± 3720",
             "unit": "ns/iter"
@@ -31364,13 +31364,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 160728,
             "range": "± 1693",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157607,
             "range": "± 2815",
             "unit": "ns/iter"
@@ -31550,13 +31550,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 200660,
             "range": "± 7488",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 198033,
             "range": "± 8680",
             "unit": "ns/iter"
@@ -31736,13 +31736,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 160379,
             "range": "± 1750",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157979,
             "range": "± 1714",
             "unit": "ns/iter"
@@ -31922,13 +31922,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 183738,
             "range": "± 2975",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 181861,
             "range": "± 3316",
             "unit": "ns/iter"
@@ -32108,13 +32108,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 199165,
             "range": "± 20267",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 195840,
             "range": "± 19441",
             "unit": "ns/iter"
@@ -32294,13 +32294,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 165904,
             "range": "± 5891",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 164435,
             "range": "± 3965",
             "unit": "ns/iter"
@@ -32480,13 +32480,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151355,
             "range": "± 1443",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148965,
             "range": "± 709",
             "unit": "ns/iter"
@@ -32666,13 +32666,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173624,
             "range": "± 1966",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171906,
             "range": "± 2703",
             "unit": "ns/iter"
@@ -32852,13 +32852,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151350,
             "range": "± 2011",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149363,
             "range": "± 1091",
             "unit": "ns/iter"
@@ -33038,13 +33038,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171179,
             "range": "± 46559",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167341,
             "range": "± 47304",
             "unit": "ns/iter"
@@ -33224,13 +33224,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 178293,
             "range": "± 2041",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177360,
             "range": "± 2972",
             "unit": "ns/iter"
@@ -33410,13 +33410,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 150662,
             "range": "± 3043",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148814,
             "range": "± 4413",
             "unit": "ns/iter"
@@ -33596,13 +33596,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114755,
             "range": "± 1418",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 111593,
             "range": "± 608",
             "unit": "ns/iter"
@@ -33782,13 +33782,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151816,
             "range": "± 579",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149419,
             "range": "± 788",
             "unit": "ns/iter"
@@ -33968,13 +33968,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173689,
             "range": "± 1295",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167912,
             "range": "± 2089",
             "unit": "ns/iter"
@@ -34154,13 +34154,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176535,
             "range": "± 4051",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168643,
             "range": "± 15280",
             "unit": "ns/iter"
@@ -34340,13 +34340,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175479,
             "range": "± 2096",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149471,
             "range": "± 2401",
             "unit": "ns/iter"
@@ -34526,13 +34526,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177736,
             "range": "± 1961",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178358,
             "range": "± 1427",
             "unit": "ns/iter"
@@ -34712,13 +34712,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176268,
             "range": "± 3049",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171674,
             "range": "± 2820",
             "unit": "ns/iter"
@@ -34898,13 +34898,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152240,
             "range": "± 613",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177165,
             "range": "± 1982",
             "unit": "ns/iter"
@@ -35084,13 +35084,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172628,
             "range": "± 1513",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171564,
             "range": "± 1719",
             "unit": "ns/iter"
@@ -35270,13 +35270,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 113757,
             "range": "± 541",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 110761,
             "range": "± 3059",
             "unit": "ns/iter"
@@ -35456,13 +35456,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 179788,
             "range": "± 8043",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149294,
             "range": "± 733",
             "unit": "ns/iter"
@@ -35642,13 +35642,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151208,
             "range": "± 503",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 176048,
             "range": "± 1971",
             "unit": "ns/iter"
@@ -35828,13 +35828,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151428,
             "range": "± 3080",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149335,
             "range": "± 1531",
             "unit": "ns/iter"
@@ -36014,13 +36014,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176744,
             "range": "± 1187",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172577,
             "range": "± 1689",
             "unit": "ns/iter"
@@ -36200,13 +36200,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172953,
             "range": "± 1864",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170681,
             "range": "± 1982",
             "unit": "ns/iter"
@@ -36386,13 +36386,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174490,
             "range": "± 2533",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168560,
             "range": "± 1761",
             "unit": "ns/iter"
@@ -36572,13 +36572,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173406,
             "range": "± 4530",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171624,
             "range": "± 5221",
             "unit": "ns/iter"
@@ -36758,13 +36758,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151587,
             "range": "± 2739",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149411,
             "range": "± 612",
             "unit": "ns/iter"
@@ -36944,13 +36944,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152617,
             "range": "± 1808",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150185,
             "range": "± 474",
             "unit": "ns/iter"
@@ -37130,13 +37130,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173886,
             "range": "± 1830",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173866,
             "range": "± 2822",
             "unit": "ns/iter"
@@ -37316,13 +37316,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151708,
             "range": "± 664",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149251,
             "range": "± 585",
             "unit": "ns/iter"
@@ -37502,13 +37502,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 155943,
             "range": "± 4089",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153453,
             "range": "± 3780",
             "unit": "ns/iter"
@@ -37688,13 +37688,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174035,
             "range": "± 1737",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170811,
             "range": "± 2331",
             "unit": "ns/iter"
@@ -37874,13 +37874,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152169,
             "range": "± 652",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149546,
             "range": "± 1682",
             "unit": "ns/iter"
@@ -38060,13 +38060,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153927,
             "range": "± 1308",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152116,
             "range": "± 1373",
             "unit": "ns/iter"
@@ -38246,13 +38246,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174779,
             "range": "± 1360",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171516,
             "range": "± 3777",
             "unit": "ns/iter"
@@ -38432,13 +38432,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173477,
             "range": "± 1763",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167409,
             "range": "± 37250",
             "unit": "ns/iter"
@@ -38618,13 +38618,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 183867,
             "range": "± 7027",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180632,
             "range": "± 7050",
             "unit": "ns/iter"
@@ -38804,13 +38804,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 155209,
             "range": "± 1192",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152839,
             "range": "± 3769",
             "unit": "ns/iter"
@@ -38990,13 +38990,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116031,
             "range": "± 599",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112837,
             "range": "± 806",
             "unit": "ns/iter"
@@ -39176,13 +39176,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134934,
             "range": "± 2750",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133515,
             "range": "± 2204",
             "unit": "ns/iter"
@@ -39362,13 +39362,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152778,
             "range": "± 1059",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150235,
             "range": "± 572",
             "unit": "ns/iter"
@@ -39548,13 +39548,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 115539,
             "range": "± 791",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112232,
             "range": "± 828",
             "unit": "ns/iter"
@@ -39734,13 +39734,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171569,
             "range": "± 1566",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167769,
             "range": "± 1817",
             "unit": "ns/iter"
@@ -39920,13 +39920,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151325,
             "range": "± 1058",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149223,
             "range": "± 1062",
             "unit": "ns/iter"
@@ -40106,13 +40106,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172155,
             "range": "± 2206",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171320,
             "range": "± 1621",
             "unit": "ns/iter"
@@ -40292,13 +40292,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182271,
             "range": "± 1242",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150252,
             "range": "± 550",
             "unit": "ns/iter"
@@ -40478,13 +40478,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 133951,
             "range": "± 3274",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130131,
             "range": "± 3217",
             "unit": "ns/iter"
@@ -40664,13 +40664,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171880,
             "range": "± 5959",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167946,
             "range": "± 2071",
             "unit": "ns/iter"
@@ -40850,13 +40850,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 178674,
             "range": "± 5726",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149163,
             "range": "± 493",
             "unit": "ns/iter"
@@ -41036,13 +41036,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151124,
             "range": "± 1389",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149310,
             "range": "± 14166",
             "unit": "ns/iter"
@@ -41222,13 +41222,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151163,
             "range": "± 11854",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148953,
             "range": "± 619",
             "unit": "ns/iter"
@@ -41408,13 +41408,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151368,
             "range": "± 590",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149353,
             "range": "± 669",
             "unit": "ns/iter"
@@ -41594,13 +41594,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170206,
             "range": "± 1053",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167787,
             "range": "± 922",
             "unit": "ns/iter"
@@ -41780,13 +41780,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 169489,
             "range": "± 1276",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167426,
             "range": "± 5995",
             "unit": "ns/iter"
@@ -41966,13 +41966,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170633,
             "range": "± 2418",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167776,
             "range": "± 2161",
             "unit": "ns/iter"
@@ -42152,13 +42152,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181491,
             "range": "± 14950",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150054,
             "range": "± 2254",
             "unit": "ns/iter"
@@ -42338,13 +42338,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170459,
             "range": "± 5819",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168412,
             "range": "± 801",
             "unit": "ns/iter"
@@ -42524,13 +42524,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151052,
             "range": "± 569",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149052,
             "range": "± 632",
             "unit": "ns/iter"
@@ -42710,13 +42710,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170771,
             "range": "± 6140",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167196,
             "range": "± 1124",
             "unit": "ns/iter"
@@ -42896,13 +42896,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153294,
             "range": "± 15022",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151029,
             "range": "± 862",
             "unit": "ns/iter"
@@ -43082,13 +43082,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 150955,
             "range": "± 571",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148839,
             "range": "± 991",
             "unit": "ns/iter"
@@ -43268,13 +43268,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182386,
             "range": "± 2642",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149238,
             "range": "± 1628",
             "unit": "ns/iter"
@@ -43454,13 +43454,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151046,
             "range": "± 12412",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149163,
             "range": "± 12387",
             "unit": "ns/iter"
@@ -43640,13 +43640,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154509,
             "range": "± 698",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152648,
             "range": "± 561",
             "unit": "ns/iter"
@@ -43826,13 +43826,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114904,
             "range": "± 628",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 111271,
             "range": "± 697",
             "unit": "ns/iter"
@@ -44012,13 +44012,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 168117,
             "range": "± 4039",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167514,
             "range": "± 6257",
             "unit": "ns/iter"
@@ -44198,13 +44198,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76801,
             "range": "± 1291",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 74751,
             "range": "± 3428",
             "unit": "ns/iter"
@@ -44384,13 +44384,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151009,
             "range": "± 1166",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148912,
             "range": "± 3372",
             "unit": "ns/iter"
@@ -44570,13 +44570,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153826,
             "range": "± 1633",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151840,
             "range": "± 3389",
             "unit": "ns/iter"
@@ -44756,13 +44756,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151741,
             "range": "± 8651",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149551,
             "range": "± 660",
             "unit": "ns/iter"
@@ -44942,13 +44942,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 131303,
             "range": "± 556",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 129660,
             "range": "± 1384",
             "unit": "ns/iter"
@@ -45128,13 +45128,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151237,
             "range": "± 14340",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150181,
             "range": "± 14797",
             "unit": "ns/iter"
@@ -45314,13 +45314,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114112,
             "range": "± 677",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 111120,
             "range": "± 551",
             "unit": "ns/iter"
@@ -45500,13 +45500,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174134,
             "range": "± 2615",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172501,
             "range": "± 2484",
             "unit": "ns/iter"
@@ -45686,13 +45686,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 168079,
             "range": "± 7835",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 165272,
             "range": "± 6787",
             "unit": "ns/iter"
@@ -45872,13 +45872,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 150779,
             "range": "± 605",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149253,
             "range": "± 15204",
             "unit": "ns/iter"
@@ -46058,13 +46058,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 167127,
             "range": "± 9369",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 164816,
             "range": "± 20058",
             "unit": "ns/iter"
@@ -46244,13 +46244,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151313,
             "range": "± 611",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149197,
             "range": "± 975",
             "unit": "ns/iter"
@@ -46430,13 +46430,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135798,
             "range": "± 676",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133044,
             "range": "± 3193",
             "unit": "ns/iter"
@@ -46616,13 +46616,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151075,
             "range": "± 1291",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149355,
             "range": "± 1080",
             "unit": "ns/iter"
@@ -46802,13 +46802,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151222,
             "range": "± 1554",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149458,
             "range": "± 11701",
             "unit": "ns/iter"
@@ -46988,13 +46988,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151436,
             "range": "± 1132",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179551,
             "range": "± 2046",
             "unit": "ns/iter"
@@ -47174,13 +47174,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 113354,
             "range": "± 1430",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 109823,
             "range": "± 1647",
             "unit": "ns/iter"
@@ -47360,13 +47360,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 150403,
             "range": "± 546",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148487,
             "range": "± 10995",
             "unit": "ns/iter"
@@ -47546,13 +47546,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151006,
             "range": "± 11019",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148868,
             "range": "± 1478",
             "unit": "ns/iter"
@@ -47732,13 +47732,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 99138,
             "range": "± 1806",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 97889,
             "range": "± 3102",
             "unit": "ns/iter"
@@ -47918,13 +47918,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151614,
             "range": "± 1097",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149957,
             "range": "± 1304",
             "unit": "ns/iter"
@@ -48104,13 +48104,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 150991,
             "range": "± 838",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149250,
             "range": "± 743",
             "unit": "ns/iter"
@@ -48290,13 +48290,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151555,
             "range": "± 12344",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149861,
             "range": "± 11944",
             "unit": "ns/iter"
@@ -48476,13 +48476,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151681,
             "range": "± 745",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149984,
             "range": "± 1017",
             "unit": "ns/iter"
@@ -48662,13 +48662,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151564,
             "range": "± 7091",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149771,
             "range": "± 4192",
             "unit": "ns/iter"
@@ -48848,13 +48848,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151599,
             "range": "± 564",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149881,
             "range": "± 669",
             "unit": "ns/iter"
@@ -49034,13 +49034,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151845,
             "range": "± 2840",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150129,
             "range": "± 574",
             "unit": "ns/iter"
@@ -49220,13 +49220,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 155101,
             "range": "± 1334",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153182,
             "range": "± 1306",
             "unit": "ns/iter"
@@ -49406,13 +49406,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 118431,
             "range": "± 1226",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 116107,
             "range": "± 1165",
             "unit": "ns/iter"
@@ -49592,13 +49592,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152119,
             "range": "± 1407",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150316,
             "range": "± 1520",
             "unit": "ns/iter"
@@ -49778,13 +49778,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174229,
             "range": "± 3926",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169650,
             "range": "± 2326",
             "unit": "ns/iter"
@@ -49964,13 +49964,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153334,
             "range": "± 908",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151577,
             "range": "± 949",
             "unit": "ns/iter"
@@ -50150,13 +50150,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151319,
             "range": "± 649",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149246,
             "range": "± 650",
             "unit": "ns/iter"
@@ -50336,13 +50336,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151369,
             "range": "± 817",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149685,
             "range": "± 3202",
             "unit": "ns/iter"
@@ -50522,13 +50522,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151965,
             "range": "± 1342",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149909,
             "range": "± 3841",
             "unit": "ns/iter"
@@ -50708,13 +50708,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151040,
             "range": "± 754",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149274,
             "range": "± 760",
             "unit": "ns/iter"
@@ -50894,13 +50894,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 115041,
             "range": "± 12985",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112627,
             "range": "± 13109",
             "unit": "ns/iter"
@@ -51080,13 +51080,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152042,
             "range": "± 5482",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150243,
             "range": "± 976",
             "unit": "ns/iter"
@@ -51266,13 +51266,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116542,
             "range": "± 454",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 113568,
             "range": "± 653",
             "unit": "ns/iter"
@@ -51452,13 +51452,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175351,
             "range": "± 1811",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172614,
             "range": "± 9272",
             "unit": "ns/iter"
@@ -51638,13 +51638,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175929,
             "range": "± 1775",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 174362,
             "range": "± 3204",
             "unit": "ns/iter"
@@ -51824,13 +51824,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151933,
             "range": "± 661",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149983,
             "range": "± 859",
             "unit": "ns/iter"
@@ -52010,13 +52010,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151958,
             "range": "± 508",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150134,
             "range": "± 880",
             "unit": "ns/iter"
@@ -52196,13 +52196,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116488,
             "range": "± 387",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 114255,
             "range": "± 829",
             "unit": "ns/iter"
@@ -52382,13 +52382,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171603,
             "range": "± 769",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170670,
             "range": "± 1349",
             "unit": "ns/iter"
@@ -52568,13 +52568,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 180913,
             "range": "± 1631",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150173,
             "range": "± 2111",
             "unit": "ns/iter"
@@ -52754,13 +52754,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182337,
             "range": "± 1015",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180276,
             "range": "± 14787",
             "unit": "ns/iter"
@@ -52940,13 +52940,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177359,
             "range": "± 8382",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178359,
             "range": "± 5160",
             "unit": "ns/iter"
@@ -53126,13 +53126,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152888,
             "range": "± 659",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150950,
             "range": "± 1728",
             "unit": "ns/iter"
@@ -53312,13 +53312,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175954,
             "range": "± 1866",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 176507,
             "range": "± 2297",
             "unit": "ns/iter"
@@ -53498,13 +53498,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 178975,
             "range": "± 2550",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171155,
             "range": "± 2130",
             "unit": "ns/iter"
@@ -53684,13 +53684,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154881,
             "range": "± 4946",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152947,
             "range": "± 1959",
             "unit": "ns/iter"
@@ -53870,13 +53870,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116148,
             "range": "± 219",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 113701,
             "range": "± 373",
             "unit": "ns/iter"
@@ -54056,13 +54056,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175905,
             "range": "± 2204",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172774,
             "range": "± 11876",
             "unit": "ns/iter"
@@ -54242,13 +54242,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172937,
             "range": "± 1845",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169040,
             "range": "± 1334",
             "unit": "ns/iter"
@@ -54428,13 +54428,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 185328,
             "range": "± 1616",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 183098,
             "range": "± 1565",
             "unit": "ns/iter"
@@ -54614,13 +54614,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182364,
             "range": "± 824",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180717,
             "range": "± 1029",
             "unit": "ns/iter"
@@ -54800,13 +54800,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174513,
             "range": "± 21735",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171509,
             "range": "± 22068",
             "unit": "ns/iter"
@@ -54986,13 +54986,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154190,
             "range": "± 803",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177855,
             "range": "± 14741",
             "unit": "ns/iter"
@@ -55172,13 +55172,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 156514,
             "range": "± 12971",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152082,
             "range": "± 2142",
             "unit": "ns/iter"
@@ -55358,13 +55358,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134863,
             "range": "± 1732",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 131785,
             "range": "± 2777",
             "unit": "ns/iter"
@@ -55544,13 +55544,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181966,
             "range": "± 847",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150457,
             "range": "± 936",
             "unit": "ns/iter"
@@ -55730,13 +55730,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176397,
             "range": "± 2440",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172955,
             "range": "± 1756",
             "unit": "ns/iter"
@@ -55916,13 +55916,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177470,
             "range": "± 3077",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173547,
             "range": "± 2046",
             "unit": "ns/iter"
@@ -56102,13 +56102,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175968,
             "range": "± 1630",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173719,
             "range": "± 1975",
             "unit": "ns/iter"
@@ -56288,13 +56288,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 183143,
             "range": "± 5524",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180789,
             "range": "± 5040",
             "unit": "ns/iter"
@@ -56474,13 +56474,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151887,
             "range": "± 670",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179652,
             "range": "± 4539",
             "unit": "ns/iter"
@@ -56660,13 +56660,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182379,
             "range": "± 14329",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150835,
             "range": "± 681",
             "unit": "ns/iter"
@@ -56846,13 +56846,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174240,
             "range": "± 1989",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172494,
             "range": "± 1913",
             "unit": "ns/iter"
@@ -57032,13 +57032,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152899,
             "range": "± 623",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179518,
             "range": "± 4097",
             "unit": "ns/iter"
@@ -57218,13 +57218,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174302,
             "range": "± 1821",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172638,
             "range": "± 1711",
             "unit": "ns/iter"
@@ -57404,13 +57404,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172942,
             "range": "± 3160",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168649,
             "range": "± 3798",
             "unit": "ns/iter"
@@ -57590,13 +57590,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152718,
             "range": "± 11804",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180639,
             "range": "± 1880",
             "unit": "ns/iter"
@@ -57776,13 +57776,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 188843,
             "range": "± 2113",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 185578,
             "range": "± 2710",
             "unit": "ns/iter"
@@ -57962,13 +57962,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181123,
             "range": "± 1261",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179105,
             "range": "± 3729",
             "unit": "ns/iter"
@@ -58148,13 +58148,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132724,
             "range": "± 2364",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130376,
             "range": "± 2566",
             "unit": "ns/iter"
@@ -58334,13 +58334,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152185,
             "range": "± 16788",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150362,
             "range": "± 16670",
             "unit": "ns/iter"
@@ -58520,13 +58520,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181072,
             "range": "± 13250",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179218,
             "range": "± 2449",
             "unit": "ns/iter"
@@ -58706,13 +58706,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151929,
             "range": "± 3529",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149931,
             "range": "± 434",
             "unit": "ns/iter"
@@ -58892,13 +58892,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152001,
             "range": "± 3866",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179579,
             "range": "± 1108",
             "unit": "ns/iter"
@@ -59078,13 +59078,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151720,
             "range": "± 319",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149894,
             "range": "± 650",
             "unit": "ns/iter"
@@ -59264,13 +59264,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177835,
             "range": "± 1861",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172383,
             "range": "± 1607",
             "unit": "ns/iter"
@@ -59450,13 +59450,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173198,
             "range": "± 1710",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172845,
             "range": "± 1502",
             "unit": "ns/iter"
@@ -59636,13 +59636,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151844,
             "range": "± 649",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149908,
             "range": "± 631",
             "unit": "ns/iter"
@@ -59822,13 +59822,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175787,
             "range": "± 1598",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173707,
             "range": "± 1746",
             "unit": "ns/iter"
@@ -60008,13 +60008,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152853,
             "range": "± 10646",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179873,
             "range": "± 2627",
             "unit": "ns/iter"
@@ -60194,13 +60194,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152782,
             "range": "± 1836",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179840,
             "range": "± 1882",
             "unit": "ns/iter"
@@ -60380,13 +60380,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152741,
             "range": "± 3095",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150792,
             "range": "± 661",
             "unit": "ns/iter"
@@ -60566,13 +60566,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114746,
             "range": "± 867",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112421,
             "range": "± 879",
             "unit": "ns/iter"
@@ -60752,13 +60752,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151565,
             "range": "± 634",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149665,
             "range": "± 1621",
             "unit": "ns/iter"
@@ -60938,13 +60938,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177218,
             "range": "± 1943",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173062,
             "range": "± 1419",
             "unit": "ns/iter"
@@ -61124,13 +61124,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175251,
             "range": "± 2988",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172810,
             "range": "± 3383",
             "unit": "ns/iter"
@@ -61310,13 +61310,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182936,
             "range": "± 1411",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150648,
             "range": "± 928",
             "unit": "ns/iter"
@@ -61496,13 +61496,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 115360,
             "range": "± 6047",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 113003,
             "range": "± 6505",
             "unit": "ns/iter"
@@ -61682,13 +61682,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 96232,
             "range": "± 931",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93808,
             "range": "± 3033",
             "unit": "ns/iter"
@@ -61868,13 +61868,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134760,
             "range": "± 56271",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 132433,
             "range": "± 56209",
             "unit": "ns/iter"
@@ -62054,13 +62054,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181184,
             "range": "± 791",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150232,
             "range": "± 913",
             "unit": "ns/iter"
@@ -62240,13 +62240,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173442,
             "range": "± 2991",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171617,
             "range": "± 2111",
             "unit": "ns/iter"
@@ -62426,13 +62426,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152231,
             "range": "± 704",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178399,
             "range": "± 1972",
             "unit": "ns/iter"
@@ -62612,13 +62612,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151763,
             "range": "± 1418",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179397,
             "range": "± 898",
             "unit": "ns/iter"
@@ -62798,13 +62798,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181494,
             "range": "± 1004",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150473,
             "range": "± 686",
             "unit": "ns/iter"
@@ -62984,13 +62984,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135727,
             "range": "± 830",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 135375,
             "range": "± 1085",
             "unit": "ns/iter"
@@ -63170,13 +63170,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 156009,
             "range": "± 584",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153939,
             "range": "± 634",
             "unit": "ns/iter"
@@ -63356,13 +63356,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152131,
             "range": "± 552",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179777,
             "range": "± 2164",
             "unit": "ns/iter"
@@ -63542,13 +63542,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152543,
             "range": "± 592",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150682,
             "range": "± 1365",
             "unit": "ns/iter"
@@ -63728,13 +63728,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 137209,
             "range": "± 1537",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 134578,
             "range": "± 1399",
             "unit": "ns/iter"
@@ -63914,13 +63914,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176192,
             "range": "± 3931",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 174512,
             "range": "± 3653",
             "unit": "ns/iter"
@@ -64100,13 +64100,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182751,
             "range": "± 4893",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178571,
             "range": "± 3412",
             "unit": "ns/iter"
@@ -64286,13 +64286,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174475,
             "range": "± 1878",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171018,
             "range": "± 1466",
             "unit": "ns/iter"
@@ -64472,13 +64472,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 203860,
             "range": "± 5352",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 154340,
             "range": "± 1189",
             "unit": "ns/iter"
@@ -64658,13 +64658,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181484,
             "range": "± 1078",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178093,
             "range": "± 2818",
             "unit": "ns/iter"
@@ -64844,13 +64844,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175408,
             "range": "± 1996",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170042,
             "range": "± 1910",
             "unit": "ns/iter"
@@ -65030,13 +65030,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 137419,
             "range": "± 1307",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133688,
             "range": "± 1359",
             "unit": "ns/iter"
@@ -65216,13 +65216,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 180306,
             "range": "± 3920",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178944,
             "range": "± 13798",
             "unit": "ns/iter"
@@ -65402,13 +65402,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152478,
             "range": "± 1141",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150532,
             "range": "± 859",
             "unit": "ns/iter"
@@ -65588,13 +65588,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153031,
             "range": "± 13907",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180212,
             "range": "± 978",
             "unit": "ns/iter"
@@ -65774,13 +65774,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172668,
             "range": "± 7735",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172626,
             "range": "± 7970",
             "unit": "ns/iter"
@@ -65960,13 +65960,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151943,
             "range": "± 601",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150085,
             "range": "± 545",
             "unit": "ns/iter"
@@ -66146,13 +66146,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 137088,
             "range": "± 1386",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 136715,
             "range": "± 1502",
             "unit": "ns/iter"
@@ -66332,13 +66332,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175956,
             "range": "± 5727",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 174436,
             "range": "± 6403",
             "unit": "ns/iter"
@@ -66518,13 +66518,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175991,
             "range": "± 1276",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 175042,
             "range": "± 2106",
             "unit": "ns/iter"
@@ -66704,13 +66704,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 177596,
             "range": "± 3415",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177409,
             "range": "± 3345",
             "unit": "ns/iter"
@@ -66890,13 +66890,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153041,
             "range": "± 13965",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150754,
             "range": "± 707",
             "unit": "ns/iter"
@@ -67076,13 +67076,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 157271,
             "range": "± 3494",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 155527,
             "range": "± 3637",
             "unit": "ns/iter"
@@ -67262,13 +67262,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181188,
             "range": "± 888",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 175455,
             "range": "± 1048",
             "unit": "ns/iter"
@@ -67448,13 +67448,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181302,
             "range": "± 12329",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 179250,
             "range": "± 1125",
             "unit": "ns/iter"
@@ -67634,13 +67634,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 187218,
             "range": "± 9822",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158625,
             "range": "± 8156",
             "unit": "ns/iter"
@@ -67820,13 +67820,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 133174,
             "range": "± 3014",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 131522,
             "range": "± 3502",
             "unit": "ns/iter"
@@ -68006,13 +68006,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172843,
             "range": "± 1996",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170374,
             "range": "± 1799",
             "unit": "ns/iter"
@@ -68192,13 +68192,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173356,
             "range": "± 1633",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170672,
             "range": "± 1716",
             "unit": "ns/iter"
@@ -68378,13 +68378,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182661,
             "range": "± 1802",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177807,
             "range": "± 3278",
             "unit": "ns/iter"
@@ -68564,13 +68564,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154933,
             "range": "± 1216",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152780,
             "range": "± 1202",
             "unit": "ns/iter"
@@ -68750,13 +68750,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175310,
             "range": "± 3757",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 175988,
             "range": "± 2506",
             "unit": "ns/iter"
@@ -68936,13 +68936,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151942,
             "range": "± 1694",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149933,
             "range": "± 403",
             "unit": "ns/iter"
@@ -69122,13 +69122,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151885,
             "range": "± 3432",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149859,
             "range": "± 2481",
             "unit": "ns/iter"
@@ -69308,13 +69308,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151944,
             "range": "± 8849",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149901,
             "range": "± 5673",
             "unit": "ns/iter"
@@ -69494,13 +69494,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 184463,
             "range": "± 1194",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149840,
             "range": "± 464",
             "unit": "ns/iter"
@@ -69680,13 +69680,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 97695,
             "range": "± 7947",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 95898,
             "range": "± 2062",
             "unit": "ns/iter"
@@ -69866,13 +69866,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 96537,
             "range": "± 1714",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 94507,
             "range": "± 1721",
             "unit": "ns/iter"
@@ -70052,13 +70052,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152135,
             "range": "± 620",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150234,
             "range": "± 737",
             "unit": "ns/iter"
@@ -70238,13 +70238,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114342,
             "range": "± 680",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112521,
             "range": "± 898",
             "unit": "ns/iter"
@@ -70424,13 +70424,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152730,
             "range": "± 1259",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150554,
             "range": "± 882",
             "unit": "ns/iter"
@@ -70610,13 +70610,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 110762,
             "range": "± 646",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 108826,
             "range": "± 839",
             "unit": "ns/iter"
@@ -70796,13 +70796,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176642,
             "range": "± 10513",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173867,
             "range": "± 5210",
             "unit": "ns/iter"
@@ -70982,13 +70982,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 180658,
             "range": "± 1599",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150192,
             "range": "± 867",
             "unit": "ns/iter"
@@ -71168,13 +71168,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175467,
             "range": "± 6169",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172390,
             "range": "± 2185",
             "unit": "ns/iter"
@@ -71354,13 +71354,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114541,
             "range": "± 523",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 111732,
             "range": "± 866",
             "unit": "ns/iter"
@@ -71540,13 +71540,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152140,
             "range": "± 690",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150188,
             "range": "± 598",
             "unit": "ns/iter"
@@ -71726,13 +71726,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151535,
             "range": "± 2359",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149582,
             "range": "± 923",
             "unit": "ns/iter"
@@ -71912,13 +71912,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171691,
             "range": "± 7130",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169982,
             "range": "± 1620",
             "unit": "ns/iter"
@@ -72098,13 +72098,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 97527,
             "range": "± 13542",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 95986,
             "range": "± 11136",
             "unit": "ns/iter"
@@ -72284,13 +72284,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175496,
             "range": "± 4620",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171676,
             "range": "± 1463",
             "unit": "ns/iter"
@@ -72470,13 +72470,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174151,
             "range": "± 2533",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170846,
             "range": "± 1681",
             "unit": "ns/iter"
@@ -72656,13 +72656,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151288,
             "range": "± 318",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149457,
             "range": "± 968",
             "unit": "ns/iter"
@@ -72842,13 +72842,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153269,
             "range": "± 14221",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150023,
             "range": "± 516",
             "unit": "ns/iter"
@@ -73028,13 +73028,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152173,
             "range": "± 733",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150251,
             "range": "± 711",
             "unit": "ns/iter"
@@ -73214,13 +73214,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 111026,
             "range": "± 505",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 109011,
             "range": "± 685",
             "unit": "ns/iter"
@@ -73400,13 +73400,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151914,
             "range": "± 556",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149972,
             "range": "± 790",
             "unit": "ns/iter"
@@ -73586,13 +73586,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95327,
             "range": "± 651",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93671,
             "range": "± 906",
             "unit": "ns/iter"
@@ -73772,13 +73772,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175698,
             "range": "± 11637",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171925,
             "range": "± 2963",
             "unit": "ns/iter"
@@ -73958,13 +73958,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151783,
             "range": "± 476",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149817,
             "range": "± 518",
             "unit": "ns/iter"
@@ -74144,13 +74144,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135975,
             "range": "± 1712",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 136071,
             "range": "± 1385",
             "unit": "ns/iter"
@@ -74330,13 +74330,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 182089,
             "range": "± 1689",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 181284,
             "range": "± 1458",
             "unit": "ns/iter"
@@ -74516,13 +74516,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151283,
             "range": "± 941",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149439,
             "range": "± 4834",
             "unit": "ns/iter"
@@ -74702,13 +74702,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151630,
             "range": "± 802",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149756,
             "range": "± 1861",
             "unit": "ns/iter"
@@ -74888,13 +74888,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 197646,
             "range": "± 21657",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177194,
             "range": "± 840",
             "unit": "ns/iter"
@@ -75074,13 +75074,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170576,
             "range": "± 4073",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168369,
             "range": "± 1835",
             "unit": "ns/iter"
@@ -75260,13 +75260,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151636,
             "range": "± 692",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149975,
             "range": "± 2704",
             "unit": "ns/iter"
@@ -75446,13 +75446,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151864,
             "range": "± 13161",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150050,
             "range": "± 12881",
             "unit": "ns/iter"
@@ -75632,13 +75632,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151180,
             "range": "± 1121",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149485,
             "range": "± 473",
             "unit": "ns/iter"
@@ -75818,13 +75818,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170361,
             "range": "± 1033",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167431,
             "range": "± 1462",
             "unit": "ns/iter"
@@ -76004,13 +76004,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170551,
             "range": "± 2820",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 166609,
             "range": "± 1286",
             "unit": "ns/iter"
@@ -76190,13 +76190,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152055,
             "range": "± 1160",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150244,
             "range": "± 566",
             "unit": "ns/iter"
@@ -76376,13 +76376,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 194416,
             "range": "± 1524",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 191995,
             "range": "± 1436",
             "unit": "ns/iter"
@@ -76562,13 +76562,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152192,
             "range": "± 937",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180665,
             "range": "± 801",
             "unit": "ns/iter"
@@ -76748,13 +76748,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170498,
             "range": "± 1998",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 167705,
             "range": "± 2445",
             "unit": "ns/iter"
@@ -76934,13 +76934,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153664,
             "range": "± 968",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151510,
             "range": "± 985",
             "unit": "ns/iter"
@@ -77120,13 +77120,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132088,
             "range": "± 3769",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 131896,
             "range": "± 1200",
             "unit": "ns/iter"
@@ -77306,13 +77306,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152368,
             "range": "± 720",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150603,
             "range": "± 1683",
             "unit": "ns/iter"
@@ -77492,13 +77492,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 97536,
             "range": "± 1703",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 95237,
             "range": "± 723",
             "unit": "ns/iter"
@@ -77678,13 +77678,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171831,
             "range": "± 1353",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170211,
             "range": "± 18704",
             "unit": "ns/iter"
@@ -77864,13 +77864,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 131148,
             "range": "± 874",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 128783,
             "range": "± 1387",
             "unit": "ns/iter"
@@ -78050,13 +78050,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 98191,
             "range": "± 3844",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 96075,
             "range": "± 3296",
             "unit": "ns/iter"
@@ -78236,13 +78236,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151748,
             "range": "± 1514",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149953,
             "range": "± 1028",
             "unit": "ns/iter"
@@ -78422,13 +78422,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151760,
             "range": "± 8154",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149898,
             "range": "± 1265",
             "unit": "ns/iter"
@@ -78608,13 +78608,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 82859,
             "range": "± 1178",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 80923,
             "range": "± 3774",
             "unit": "ns/iter"
@@ -78794,13 +78794,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 113069,
             "range": "± 1786",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 112613,
             "range": "± 1612",
             "unit": "ns/iter"
@@ -78980,13 +78980,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151821,
             "range": "± 1052",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178091,
             "range": "± 6129",
             "unit": "ns/iter"
@@ -79166,13 +79166,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151318,
             "range": "± 815",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149374,
             "range": "± 4626",
             "unit": "ns/iter"
@@ -79352,13 +79352,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172564,
             "range": "± 5302",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168345,
             "range": "± 5385",
             "unit": "ns/iter"
@@ -79538,13 +79538,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 97985,
             "range": "± 3666",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 95934,
             "range": "± 2865",
             "unit": "ns/iter"
@@ -79724,13 +79724,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 83182,
             "range": "± 784",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 88378,
             "range": "± 7067",
             "unit": "ns/iter"
@@ -79910,13 +79910,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151227,
             "range": "± 973",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149335,
             "range": "± 325",
             "unit": "ns/iter"
@@ -80096,13 +80096,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170796,
             "range": "± 1058",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169635,
             "range": "± 1152",
             "unit": "ns/iter"
@@ -80282,13 +80282,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 96774,
             "range": "± 859",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 95184,
             "range": "± 449",
             "unit": "ns/iter"
@@ -80468,13 +80468,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 131538,
             "range": "± 1024",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130922,
             "range": "± 809",
             "unit": "ns/iter"
@@ -80654,13 +80654,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151523,
             "range": "± 764",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149941,
             "range": "± 1183",
             "unit": "ns/iter"
@@ -80840,13 +80840,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153850,
             "range": "± 13412",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151817,
             "range": "± 1332",
             "unit": "ns/iter"
@@ -81026,13 +81026,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170007,
             "range": "± 3816",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168600,
             "range": "± 3963",
             "unit": "ns/iter"
@@ -81212,13 +81212,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 157418,
             "range": "± 2098",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157037,
             "range": "± 1799",
             "unit": "ns/iter"
@@ -81398,13 +81398,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132439,
             "range": "± 593",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133909,
             "range": "± 830",
             "unit": "ns/iter"
@@ -81584,13 +81584,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176950,
             "range": "± 1328",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173720,
             "range": "± 6589",
             "unit": "ns/iter"
@@ -81770,13 +81770,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152151,
             "range": "± 605",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150399,
             "range": "± 608",
             "unit": "ns/iter"
@@ -81956,13 +81956,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152130,
             "range": "± 536",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150451,
             "range": "± 582",
             "unit": "ns/iter"
@@ -82142,13 +82142,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154529,
             "range": "± 977",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152707,
             "range": "± 2280",
             "unit": "ns/iter"
@@ -82328,13 +82328,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 82467,
             "range": "± 1263",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 80378,
             "range": "± 1210",
             "unit": "ns/iter"
@@ -82514,13 +82514,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175341,
             "range": "± 1471",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171413,
             "range": "± 1261",
             "unit": "ns/iter"
@@ -82700,13 +82700,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 117747,
             "range": "± 521",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 115289,
             "range": "± 891",
             "unit": "ns/iter"
@@ -82886,13 +82886,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 127414,
             "range": "± 3979",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 126355,
             "range": "± 3218",
             "unit": "ns/iter"
@@ -83072,13 +83072,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172253,
             "range": "± 1400",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171626,
             "range": "± 2337",
             "unit": "ns/iter"
@@ -83258,13 +83258,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 155487,
             "range": "± 1180",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153950,
             "range": "± 1637",
             "unit": "ns/iter"
@@ -83444,13 +83444,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173115,
             "range": "± 1874",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171317,
             "range": "± 2037",
             "unit": "ns/iter"
@@ -83630,13 +83630,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173285,
             "range": "± 1887",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170478,
             "range": "± 4435",
             "unit": "ns/iter"
@@ -83816,13 +83816,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152545,
             "range": "± 464",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150718,
             "range": "± 484",
             "unit": "ns/iter"
@@ -84002,13 +84002,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 88313,
             "range": "± 3070",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 86081,
             "range": "± 2756",
             "unit": "ns/iter"
@@ -84188,13 +84188,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 111299,
             "range": "± 715",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 109290,
             "range": "± 801",
             "unit": "ns/iter"
@@ -84374,13 +84374,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 82880,
             "range": "± 5524",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 81387,
             "range": "± 1128",
             "unit": "ns/iter"
@@ -84560,13 +84560,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152069,
             "range": "± 902",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150344,
             "range": "± 535",
             "unit": "ns/iter"
@@ -84746,13 +84746,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152559,
             "range": "± 8702",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150766,
             "range": "± 3389",
             "unit": "ns/iter"
@@ -84932,13 +84932,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173998,
             "range": "± 2023",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 175607,
             "range": "± 3145",
             "unit": "ns/iter"
@@ -85118,13 +85118,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153591,
             "range": "± 15087",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151621,
             "range": "± 349",
             "unit": "ns/iter"
@@ -85304,13 +85304,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171436,
             "range": "± 1472",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172474,
             "range": "± 29946",
             "unit": "ns/iter"
@@ -85490,13 +85490,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 82640,
             "range": "± 372",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 80857,
             "range": "± 2644",
             "unit": "ns/iter"
@@ -85676,13 +85676,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153338,
             "range": "± 1643",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151612,
             "range": "± 1573",
             "unit": "ns/iter"
@@ -85862,13 +85862,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134383,
             "range": "± 1363",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133386,
             "range": "± 1892",
             "unit": "ns/iter"
@@ -86048,13 +86048,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154202,
             "range": "± 1301",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152413,
             "range": "± 1349",
             "unit": "ns/iter"
@@ -86234,13 +86234,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173592,
             "range": "± 4662",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172355,
             "range": "± 3234",
             "unit": "ns/iter"
@@ -86420,13 +86420,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152185,
             "range": "± 645",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150386,
             "range": "± 391",
             "unit": "ns/iter"
@@ -86606,13 +86606,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152194,
             "range": "± 483",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150543,
             "range": "± 650",
             "unit": "ns/iter"
@@ -86792,13 +86792,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151891,
             "range": "± 669",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150100,
             "range": "± 1283",
             "unit": "ns/iter"
@@ -86978,13 +86978,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 82301,
             "range": "± 4274",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 79596,
             "range": "± 3403",
             "unit": "ns/iter"
@@ -87164,13 +87164,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152577,
             "range": "± 1425",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150703,
             "range": "± 601",
             "unit": "ns/iter"
@@ -87350,13 +87350,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114114,
             "range": "± 999",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 110408,
             "range": "± 549",
             "unit": "ns/iter"
@@ -87536,13 +87536,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 84020,
             "range": "± 3192",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 81808,
             "range": "± 3839",
             "unit": "ns/iter"
@@ -87722,13 +87722,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152005,
             "range": "± 585",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150436,
             "range": "± 812",
             "unit": "ns/iter"
@@ -87908,13 +87908,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151776,
             "range": "± 570",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149950,
             "range": "± 402",
             "unit": "ns/iter"
@@ -88094,13 +88094,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 81088,
             "range": "± 1600",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 79314,
             "range": "± 588",
             "unit": "ns/iter"
@@ -88280,13 +88280,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151458,
             "range": "± 1582",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178060,
             "range": "± 1404",
             "unit": "ns/iter"
@@ -88466,13 +88466,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 180521,
             "range": "± 7916",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150235,
             "range": "± 2173",
             "unit": "ns/iter"
@@ -88652,13 +88652,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152713,
             "range": "± 708",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150794,
             "range": "± 848",
             "unit": "ns/iter"
@@ -88838,13 +88838,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152608,
             "range": "± 772",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151013,
             "range": "± 889",
             "unit": "ns/iter"
@@ -89024,13 +89024,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 157143,
             "range": "± 1690",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 154956,
             "range": "± 1093",
             "unit": "ns/iter"
@@ -89210,13 +89210,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 166483,
             "range": "± 4113",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 163928,
             "range": "± 4228",
             "unit": "ns/iter"
@@ -89396,13 +89396,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 126972,
             "range": "± 2343",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 124540,
             "range": "± 2398",
             "unit": "ns/iter"
@@ -89582,13 +89582,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152394,
             "range": "± 479",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150322,
             "range": "± 553",
             "unit": "ns/iter"
@@ -89768,13 +89768,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152457,
             "range": "± 945",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 178842,
             "range": "± 960",
             "unit": "ns/iter"
@@ -89954,13 +89954,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 138007,
             "range": "± 2247",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 136030,
             "range": "± 1808",
             "unit": "ns/iter"
@@ -90140,13 +90140,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154962,
             "range": "± 908",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153141,
             "range": "± 919",
             "unit": "ns/iter"
@@ -90326,13 +90326,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 180949,
             "range": "± 3955",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 176317,
             "range": "± 3976",
             "unit": "ns/iter"
@@ -90512,13 +90512,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151589,
             "range": "± 616",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149874,
             "range": "± 1419",
             "unit": "ns/iter"
@@ -90698,13 +90698,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152323,
             "range": "± 379",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150536,
             "range": "± 771",
             "unit": "ns/iter"
@@ -90884,13 +90884,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 113102,
             "range": "± 3289",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 110779,
             "range": "± 517",
             "unit": "ns/iter"
@@ -91070,13 +91070,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152641,
             "range": "± 618",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151040,
             "range": "± 712",
             "unit": "ns/iter"
@@ -91256,13 +91256,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 114601,
             "range": "± 740",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 111540,
             "range": "± 525",
             "unit": "ns/iter"
@@ -91454,13 +91454,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95717,
             "range": "± 4182",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92096,
             "range": "± 1519",
             "unit": "ns/iter"
@@ -91652,13 +91652,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 81031,
             "range": "± 3341",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 79137,
             "range": "± 700",
             "unit": "ns/iter"
@@ -91850,13 +91850,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152486,
             "range": "± 12114",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150539,
             "range": "± 1048",
             "unit": "ns/iter"
@@ -92048,13 +92048,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134514,
             "range": "± 3760",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 134074,
             "range": "± 3758",
             "unit": "ns/iter"
@@ -92246,13 +92246,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154815,
             "range": "± 1318",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151667,
             "range": "± 2770",
             "unit": "ns/iter"
@@ -92444,13 +92444,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 133933,
             "range": "± 1255",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 132688,
             "range": "± 1320",
             "unit": "ns/iter"
@@ -92642,13 +92642,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 167996,
             "range": "± 5330",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 162615,
             "range": "± 2022",
             "unit": "ns/iter"
@@ -92840,13 +92840,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154642,
             "range": "± 980",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152644,
             "range": "± 762",
             "unit": "ns/iter"
@@ -93038,13 +93038,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 100459,
             "range": "± 7370",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 101006,
             "range": "± 2088",
             "unit": "ns/iter"
@@ -93236,13 +93236,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151291,
             "range": "± 2594",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149280,
             "range": "± 469",
             "unit": "ns/iter"
@@ -93434,13 +93434,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 181053,
             "range": "± 9340",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 180664,
             "range": "± 1214",
             "unit": "ns/iter"
@@ -93632,13 +93632,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144952,
             "range": "± 3872",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142913,
             "range": "± 3810",
             "unit": "ns/iter"
@@ -93830,13 +93830,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152148,
             "range": "± 22736",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150258,
             "range": "± 649",
             "unit": "ns/iter"
@@ -94028,13 +94028,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154498,
             "range": "± 797",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153068,
             "range": "± 885",
             "unit": "ns/iter"
@@ -94226,13 +94226,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 168488,
             "range": "± 1640",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169128,
             "range": "± 1780",
             "unit": "ns/iter"
@@ -94424,13 +94424,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152191,
             "range": "± 749",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150622,
             "range": "± 1547",
             "unit": "ns/iter"
@@ -94622,13 +94622,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 80159,
             "range": "± 1613",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 79165,
             "range": "± 3093",
             "unit": "ns/iter"
@@ -94820,13 +94820,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116226,
             "range": "± 537",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 113446,
             "range": "± 998",
             "unit": "ns/iter"
@@ -95018,13 +95018,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 81914,
             "range": "± 458",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 79928,
             "range": "± 2015",
             "unit": "ns/iter"
@@ -95216,13 +95216,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154230,
             "range": "± 1757",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 152069,
             "range": "± 2140",
             "unit": "ns/iter"
@@ -95414,13 +95414,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152221,
             "range": "± 738",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150052,
             "range": "± 727",
             "unit": "ns/iter"
@@ -95612,13 +95612,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152001,
             "range": "± 687",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149803,
             "range": "± 669",
             "unit": "ns/iter"
@@ -95810,13 +95810,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135058,
             "range": "± 4566",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 131634,
             "range": "± 4208",
             "unit": "ns/iter"
@@ -96008,13 +96008,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 119721,
             "range": "± 961",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 115439,
             "range": "± 1653",
             "unit": "ns/iter"
@@ -96206,13 +96206,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 140000,
             "range": "± 4049",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 137077,
             "range": "± 2813",
             "unit": "ns/iter"
@@ -96404,13 +96404,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135122,
             "range": "± 804",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133816,
             "range": "± 795",
             "unit": "ns/iter"
@@ -96602,13 +96602,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 140201,
             "range": "± 2351",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 138662,
             "range": "± 2738",
             "unit": "ns/iter"
@@ -96800,13 +96800,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151998,
             "range": "± 4296",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149961,
             "range": "± 558",
             "unit": "ns/iter"
@@ -96998,13 +96998,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 84464,
             "range": "± 5781",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 81802,
             "range": "± 3108",
             "unit": "ns/iter"
@@ -97196,13 +97196,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175130,
             "range": "± 4680",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172077,
             "range": "± 4863",
             "unit": "ns/iter"
@@ -97394,13 +97394,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135838,
             "range": "± 1531",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133802,
             "range": "± 1518",
             "unit": "ns/iter"
@@ -97592,13 +97592,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151658,
             "range": "± 803",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168677,
             "range": "± 1183",
             "unit": "ns/iter"
@@ -97790,13 +97790,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134666,
             "range": "± 762",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 132118,
             "range": "± 3419",
             "unit": "ns/iter"
@@ -97988,13 +97988,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 116525,
             "range": "± 539",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 114297,
             "range": "± 673",
             "unit": "ns/iter"
@@ -98186,13 +98186,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152221,
             "range": "± 725",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150014,
             "range": "± 711",
             "unit": "ns/iter"
@@ -98384,13 +98384,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132294,
             "range": "± 1144",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130454,
             "range": "± 1304",
             "unit": "ns/iter"
@@ -98582,13 +98582,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151901,
             "range": "± 615",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149814,
             "range": "± 728",
             "unit": "ns/iter"
@@ -98780,13 +98780,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 137310,
             "range": "± 8079",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 135777,
             "range": "± 885",
             "unit": "ns/iter"
@@ -98978,13 +98978,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 133442,
             "range": "± 1304",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130804,
             "range": "± 1814",
             "unit": "ns/iter"
@@ -99176,13 +99176,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135531,
             "range": "± 879",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 135573,
             "range": "± 882",
             "unit": "ns/iter"
@@ -99374,13 +99374,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152236,
             "range": "± 746",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149711,
             "range": "± 379",
             "unit": "ns/iter"
@@ -99572,13 +99572,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152085,
             "range": "± 757",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150032,
             "range": "± 899",
             "unit": "ns/iter"
@@ -99770,13 +99770,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 85090,
             "range": "± 1613",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 82953,
             "range": "± 5896",
             "unit": "ns/iter"
@@ -99968,13 +99968,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135567,
             "range": "± 4639",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133442,
             "range": "± 934",
             "unit": "ns/iter"
@@ -100166,13 +100166,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152061,
             "range": "± 682",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149845,
             "range": "± 759",
             "unit": "ns/iter"
@@ -100364,13 +100364,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 84800,
             "range": "± 4836",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 82974,
             "range": "± 4947",
             "unit": "ns/iter"
@@ -100562,13 +100562,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152470,
             "range": "± 676",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149861,
             "range": "± 896",
             "unit": "ns/iter"
@@ -100760,13 +100760,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152225,
             "range": "± 725",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150195,
             "range": "± 877",
             "unit": "ns/iter"
@@ -100958,13 +100958,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152110,
             "range": "± 4145",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150025,
             "range": "± 3693",
             "unit": "ns/iter"
@@ -101156,13 +101156,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 178727,
             "range": "± 7870",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 177296,
             "range": "± 7609",
             "unit": "ns/iter"
@@ -101354,13 +101354,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152349,
             "range": "± 741",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150339,
             "range": "± 623",
             "unit": "ns/iter"
@@ -101552,13 +101552,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152221,
             "range": "± 876",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150055,
             "range": "± 2007",
             "unit": "ns/iter"
@@ -101750,13 +101750,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76373,
             "range": "± 1390",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 76613,
             "range": "± 1539",
             "unit": "ns/iter"
@@ -101948,13 +101948,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134583,
             "range": "± 3648",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133090,
             "range": "± 4857",
             "unit": "ns/iter"
@@ -102146,13 +102146,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 79877,
             "range": "± 822",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 78184,
             "range": "± 3957",
             "unit": "ns/iter"
@@ -102344,13 +102344,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152316,
             "range": "± 1875",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150286,
             "range": "± 3797",
             "unit": "ns/iter"
@@ -102542,13 +102542,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135361,
             "range": "± 1851",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133585,
             "range": "± 1514",
             "unit": "ns/iter"
@@ -102740,13 +102740,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 134962,
             "range": "± 1460",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 133059,
             "range": "± 1684",
             "unit": "ns/iter"
@@ -102938,13 +102938,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77474,
             "range": "± 1788",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 75440,
             "range": "± 5928",
             "unit": "ns/iter"
@@ -103136,13 +103136,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144796,
             "range": "± 1280",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142840,
             "range": "± 1208",
             "unit": "ns/iter"
@@ -103334,13 +103334,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 127133,
             "range": "± 1322",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 128000,
             "range": "± 3342",
             "unit": "ns/iter"
@@ -103532,13 +103532,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146653,
             "range": "± 1456",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 144659,
             "range": "± 1985",
             "unit": "ns/iter"
@@ -103730,13 +103730,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 104518,
             "range": "± 522",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 101762,
             "range": "± 831",
             "unit": "ns/iter"
@@ -103928,13 +103928,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 158710,
             "range": "± 4422",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157034,
             "range": "± 3023",
             "unit": "ns/iter"
@@ -104126,13 +104126,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76148,
             "range": "± 226",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 74094,
             "range": "± 241",
             "unit": "ns/iter"
@@ -104324,13 +104324,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 124450,
             "range": "± 1012",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 122338,
             "range": "± 2713",
             "unit": "ns/iter"
@@ -104522,13 +104522,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145223,
             "range": "± 1057",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143170,
             "range": "± 1140",
             "unit": "ns/iter"
@@ -104720,13 +104720,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146065,
             "range": "± 723",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 144004,
             "range": "± 864",
             "unit": "ns/iter"
@@ -104918,13 +104918,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 102939,
             "range": "± 1655",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 99770,
             "range": "± 1630",
             "unit": "ns/iter"
@@ -105116,13 +105116,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74267,
             "range": "± 5055",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 71928,
             "range": "± 3639",
             "unit": "ns/iter"
@@ -105314,13 +105314,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 165842,
             "range": "± 21549",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 163124,
             "range": "± 18574",
             "unit": "ns/iter"
@@ -105512,13 +105512,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143684,
             "range": "± 747",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 141547,
             "range": "± 1140",
             "unit": "ns/iter"
@@ -105710,13 +105710,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 108786,
             "range": "± 286",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 105900,
             "range": "± 437",
             "unit": "ns/iter"
@@ -105908,13 +105908,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143299,
             "range": "± 10682",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 140278,
             "range": "± 3636",
             "unit": "ns/iter"
@@ -106106,13 +106106,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77184,
             "range": "± 717",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 74595,
             "range": "± 2512",
             "unit": "ns/iter"
@@ -106304,13 +106304,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 135920,
             "range": "± 2435",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130594,
             "range": "± 1379",
             "unit": "ns/iter"
@@ -106502,13 +106502,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74353,
             "range": "± 1536",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 71819,
             "range": "± 1026",
             "unit": "ns/iter"
@@ -106700,13 +106700,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 72194,
             "range": "± 645",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 69356,
             "range": "± 2145",
             "unit": "ns/iter"
@@ -106898,13 +106898,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143696,
             "range": "± 2381",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 141501,
             "range": "± 506",
             "unit": "ns/iter"
@@ -107096,13 +107096,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 128871,
             "range": "± 3964",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 130296,
             "range": "± 1664",
             "unit": "ns/iter"
@@ -107294,13 +107294,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76106,
             "range": "± 2398",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 72800,
             "range": "± 1918",
             "unit": "ns/iter"
@@ -107492,13 +107492,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144755,
             "range": "± 481",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142793,
             "range": "± 634",
             "unit": "ns/iter"
@@ -107690,13 +107690,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 102135,
             "range": "± 2186",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 99498,
             "range": "± 1703",
             "unit": "ns/iter"
@@ -107888,13 +107888,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 107999,
             "range": "± 760",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 105460,
             "range": "± 1420",
             "unit": "ns/iter"
@@ -108086,13 +108086,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 71277,
             "range": "± 2734",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 68616,
             "range": "± 1216",
             "unit": "ns/iter"
@@ -108284,13 +108284,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 78712,
             "range": "± 477",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 76495,
             "range": "± 457",
             "unit": "ns/iter"
@@ -108482,13 +108482,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 109652,
             "range": "± 947",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 106256,
             "range": "± 864",
             "unit": "ns/iter"
@@ -108680,13 +108680,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146213,
             "range": "± 1596",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143886,
             "range": "± 1701",
             "unit": "ns/iter"
@@ -108878,13 +108878,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144869,
             "range": "± 1153",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142956,
             "range": "± 886",
             "unit": "ns/iter"
@@ -109076,13 +109076,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 129441,
             "range": "± 20878",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 126400,
             "range": "± 20711",
             "unit": "ns/iter"
@@ -109274,13 +109274,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145295,
             "range": "± 2382",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143244,
             "range": "± 2423",
             "unit": "ns/iter"
@@ -109472,13 +109472,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77680,
             "range": "± 3053",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 77554,
             "range": "± 2593",
             "unit": "ns/iter"
@@ -109670,13 +109670,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132523,
             "range": "± 2708",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 127716,
             "range": "± 5528",
             "unit": "ns/iter"
@@ -109868,13 +109868,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145162,
             "range": "± 979",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143340,
             "range": "± 520",
             "unit": "ns/iter"
@@ -110066,13 +110066,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 73374,
             "range": "± 1248",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 70834,
             "range": "± 1735",
             "unit": "ns/iter"
@@ -110264,13 +110264,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 163061,
             "range": "± 2088",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 159185,
             "range": "± 3255",
             "unit": "ns/iter"
@@ -110462,13 +110462,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145374,
             "range": "± 949",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143299,
             "range": "± 1571",
             "unit": "ns/iter"
@@ -110660,13 +110660,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74135,
             "range": "± 2951",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 72647,
             "range": "± 3370",
             "unit": "ns/iter"
@@ -110858,13 +110858,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 107834,
             "range": "± 1083",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 102456,
             "range": "± 1279",
             "unit": "ns/iter"
@@ -111056,13 +111056,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 72817,
             "range": "± 1104",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 69468,
             "range": "± 2866",
             "unit": "ns/iter"
@@ -111254,13 +111254,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 71074,
             "range": "± 4625",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 69531,
             "range": "± 9503",
             "unit": "ns/iter"
@@ -111452,13 +111452,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145266,
             "range": "± 677",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143442,
             "range": "± 1012",
             "unit": "ns/iter"
@@ -111650,13 +111650,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 121972,
             "range": "± 1542",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 120482,
             "range": "± 2500",
             "unit": "ns/iter"
@@ -111848,13 +111848,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 80711,
             "range": "± 453",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 77120,
             "range": "± 684",
             "unit": "ns/iter"
@@ -112046,13 +112046,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 79476,
             "range": "± 575",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 78085,
             "range": "± 565",
             "unit": "ns/iter"
@@ -112244,13 +112244,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 120466,
             "range": "± 3037",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 118211,
             "range": "± 3424",
             "unit": "ns/iter"
@@ -112442,13 +112442,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 126122,
             "range": "± 5953",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 120426,
             "range": "± 814",
             "unit": "ns/iter"
@@ -112640,13 +112640,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74894,
             "range": "± 1533",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 71478,
             "range": "± 3282",
             "unit": "ns/iter"
@@ -112838,13 +112838,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143736,
             "range": "± 475",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 141662,
             "range": "± 4364",
             "unit": "ns/iter"
@@ -113036,13 +113036,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145677,
             "range": "± 1550",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143608,
             "range": "± 1451",
             "unit": "ns/iter"
@@ -113234,13 +113234,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146239,
             "range": "± 1515",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143801,
             "range": "± 3383",
             "unit": "ns/iter"
@@ -113432,13 +113432,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 127735,
             "range": "± 7686",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 129687,
             "range": "± 2896",
             "unit": "ns/iter"
@@ -113630,13 +113630,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143915,
             "range": "± 1091",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142033,
             "range": "± 500",
             "unit": "ns/iter"
@@ -113828,13 +113828,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170172,
             "range": "± 1727",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 161242,
             "range": "± 1729",
             "unit": "ns/iter"
@@ -114026,13 +114026,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 158852,
             "range": "± 5408",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 156493,
             "range": "± 4933",
             "unit": "ns/iter"
@@ -114224,13 +114224,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 80559,
             "range": "± 323",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 78594,
             "range": "± 437",
             "unit": "ns/iter"
@@ -114422,13 +114422,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145621,
             "range": "± 4070",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143637,
             "range": "± 1751",
             "unit": "ns/iter"
@@ -114620,13 +114620,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 79108,
             "range": "± 5515",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 77063,
             "range": "± 1384",
             "unit": "ns/iter"
@@ -114818,13 +114818,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76180,
             "range": "± 2329",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 72574,
             "range": "± 2220",
             "unit": "ns/iter"
@@ -115016,13 +115016,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 133837,
             "range": "± 6834",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 135174,
             "range": "± 3267",
             "unit": "ns/iter"
@@ -115214,13 +115214,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 102457,
             "range": "± 1495",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 99048,
             "range": "± 596",
             "unit": "ns/iter"
@@ -115412,13 +115412,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 80242,
             "range": "± 610",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 77908,
             "range": "± 740",
             "unit": "ns/iter"
@@ -115610,13 +115610,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 104973,
             "range": "± 914",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 101966,
             "range": "± 923",
             "unit": "ns/iter"
@@ -115808,13 +115808,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145420,
             "range": "± 759",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 144835,
             "range": "± 919",
             "unit": "ns/iter"
@@ -116006,13 +116006,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77662,
             "range": "± 475",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 75411,
             "range": "± 407",
             "unit": "ns/iter"
@@ -116204,13 +116204,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144822,
             "range": "± 1015",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142602,
             "range": "± 676",
             "unit": "ns/iter"
@@ -116402,13 +116402,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 148387,
             "range": "± 2374",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 146323,
             "range": "± 2345",
             "unit": "ns/iter"
@@ -116600,13 +116600,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77580,
             "range": "± 373",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 75190,
             "range": "± 635",
             "unit": "ns/iter"
@@ -116798,13 +116798,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 70372,
             "range": "± 913",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 67786,
             "range": "± 744",
             "unit": "ns/iter"
@@ -116996,13 +116996,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 125512,
             "range": "± 2228",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 123562,
             "range": "± 1621",
             "unit": "ns/iter"
@@ -117194,13 +117194,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 91463,
             "range": "± 1156",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 89715,
             "range": "± 1046",
             "unit": "ns/iter"
@@ -117392,13 +117392,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145145,
             "range": "± 4558",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 146316,
             "range": "± 5279",
             "unit": "ns/iter"
@@ -117590,13 +117590,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145021,
             "range": "± 1331",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142771,
             "range": "± 542",
             "unit": "ns/iter"
@@ -117788,13 +117788,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 125059,
             "range": "± 2366",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 120082,
             "range": "± 1521",
             "unit": "ns/iter"
@@ -117986,13 +117986,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145161,
             "range": "± 919",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143059,
             "range": "± 488",
             "unit": "ns/iter"
@@ -118184,13 +118184,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 76835,
             "range": "± 344",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 74177,
             "range": "± 339",
             "unit": "ns/iter"
@@ -118382,13 +118382,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144669,
             "range": "± 1422",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142744,
             "range": "± 783",
             "unit": "ns/iter"
@@ -118580,13 +118580,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145252,
             "range": "± 2397",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143129,
             "range": "± 4639",
             "unit": "ns/iter"
@@ -118778,13 +118778,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 168496,
             "range": "± 40509",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158977,
             "range": "± 43170",
             "unit": "ns/iter"
@@ -118976,13 +118976,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145970,
             "range": "± 2596",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143976,
             "range": "± 971",
             "unit": "ns/iter"
@@ -119174,13 +119174,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145894,
             "range": "± 1668",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143541,
             "range": "± 1893",
             "unit": "ns/iter"
@@ -119372,13 +119372,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 124760,
             "range": "± 6507",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 121735,
             "range": "± 1292",
             "unit": "ns/iter"
@@ -119570,13 +119570,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 125448,
             "range": "± 5098",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 128138,
             "range": "± 4873",
             "unit": "ns/iter"
@@ -119768,13 +119768,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 90764,
             "range": "± 704",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 88599,
             "range": "± 3733",
             "unit": "ns/iter"
@@ -119966,13 +119966,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145349,
             "range": "± 5026",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143129,
             "range": "± 904",
             "unit": "ns/iter"
@@ -120164,13 +120164,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145390,
             "range": "± 799",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 145509,
             "range": "± 573",
             "unit": "ns/iter"
@@ -120362,13 +120362,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 121739,
             "range": "± 1963",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 119228,
             "range": "± 3104",
             "unit": "ns/iter"
@@ -120560,13 +120560,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145322,
             "range": "± 513",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143341,
             "range": "± 1219",
             "unit": "ns/iter"
@@ -120758,13 +120758,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144765,
             "range": "± 2999",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142707,
             "range": "± 766",
             "unit": "ns/iter"
@@ -120956,13 +120956,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145359,
             "range": "± 763",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143427,
             "range": "± 710",
             "unit": "ns/iter"
@@ -121154,13 +121154,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74940,
             "range": "± 1156",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 72598,
             "range": "± 3067",
             "unit": "ns/iter"
@@ -121352,13 +121352,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146082,
             "range": "± 22421",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 144246,
             "range": "± 22517",
             "unit": "ns/iter"
@@ -121550,13 +121550,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 71133,
             "range": "± 723",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 68340,
             "range": "± 735",
             "unit": "ns/iter"
@@ -121748,13 +121748,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 74272,
             "range": "± 2857",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 72928,
             "range": "± 1752",
             "unit": "ns/iter"
@@ -121946,13 +121946,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 132014,
             "range": "± 6406",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 136408,
             "range": "± 6304",
             "unit": "ns/iter"
@@ -122144,13 +122144,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 75020,
             "range": "± 1044",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 71758,
             "range": "± 4163",
             "unit": "ns/iter"
@@ -122342,13 +122342,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 102896,
             "range": "± 1155",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 101644,
             "range": "± 1018",
             "unit": "ns/iter"
@@ -122540,13 +122540,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 123425,
             "range": "± 2336",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 121525,
             "range": "± 2092",
             "unit": "ns/iter"
@@ -122738,13 +122738,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 71152,
             "range": "± 1657",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 71599,
             "range": "± 382",
             "unit": "ns/iter"
@@ -122936,13 +122936,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 124612,
             "range": "± 1874",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 122258,
             "range": "± 1097",
             "unit": "ns/iter"
@@ -123134,13 +123134,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 121404,
             "range": "± 1594",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 119492,
             "range": "± 1522",
             "unit": "ns/iter"
@@ -123332,13 +123332,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 77572,
             "range": "± 393",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 75380,
             "range": "± 370",
             "unit": "ns/iter"
@@ -123530,13 +123530,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 143079,
             "range": "± 3687",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 141969,
             "range": "± 3377",
             "unit": "ns/iter"
@@ -123728,13 +123728,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 71818,
             "range": "± 3972",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 69804,
             "range": "± 1950",
             "unit": "ns/iter"
@@ -123926,13 +123926,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 163506,
             "range": "± 2397",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 160029,
             "range": "± 2251",
             "unit": "ns/iter"
@@ -124124,13 +124124,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144771,
             "range": "± 13421",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142662,
             "range": "± 13234",
             "unit": "ns/iter"
@@ -124322,13 +124322,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 105386,
             "range": "± 766",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 102952,
             "range": "± 894",
             "unit": "ns/iter"
@@ -124520,13 +124520,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 121714,
             "range": "± 2103",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 118130,
             "range": "± 1503",
             "unit": "ns/iter"
@@ -124718,13 +124718,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 124308,
             "range": "± 1262",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 122012,
             "range": "± 2937",
             "unit": "ns/iter"
@@ -124916,13 +124916,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 160897,
             "range": "± 1599",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158044,
             "range": "± 5851",
             "unit": "ns/iter"
@@ -125114,13 +125114,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 75957,
             "range": "± 401",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 73878,
             "range": "± 428",
             "unit": "ns/iter"
@@ -125312,13 +125312,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 144689,
             "range": "± 980",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142417,
             "range": "± 855",
             "unit": "ns/iter"
@@ -125510,13 +125510,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172514,
             "range": "± 686",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170640,
             "range": "± 2146",
             "unit": "ns/iter"
@@ -125708,13 +125708,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 146400,
             "range": "± 4287",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157571,
             "range": "± 7600",
             "unit": "ns/iter"
@@ -125906,13 +125906,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173228,
             "range": "± 886",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171518,
             "range": "± 1160",
             "unit": "ns/iter"
@@ -126104,13 +126104,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173463,
             "range": "± 890",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171547,
             "range": "± 1380",
             "unit": "ns/iter"
@@ -126302,13 +126302,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173170,
             "range": "± 951",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172288,
             "range": "± 908",
             "unit": "ns/iter"
@@ -126500,13 +126500,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 147675,
             "range": "± 2817",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 144328,
             "range": "± 3684",
             "unit": "ns/iter"
@@ -126698,13 +126698,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173292,
             "range": "± 5699",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171509,
             "range": "± 914",
             "unit": "ns/iter"
@@ -126896,13 +126896,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95159,
             "range": "± 482",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93519,
             "range": "± 514",
             "unit": "ns/iter"
@@ -127094,13 +127094,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 145761,
             "range": "± 3826",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 142723,
             "range": "± 3937",
             "unit": "ns/iter"
@@ -127292,13 +127292,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 152886,
             "range": "± 1333",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 148322,
             "range": "± 1693",
             "unit": "ns/iter"
@@ -127490,13 +127490,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95383,
             "range": "± 515",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93398,
             "range": "± 588",
             "unit": "ns/iter"
@@ -127688,13 +127688,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 156709,
             "range": "± 4403",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150198,
             "range": "± 6788",
             "unit": "ns/iter"
@@ -127886,13 +127886,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 191620,
             "range": "± 3343",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 187310,
             "range": "± 2654",
             "unit": "ns/iter"
@@ -128084,13 +128084,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 172542,
             "range": "± 1611",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 170890,
             "range": "± 1365",
             "unit": "ns/iter"
@@ -128282,13 +128282,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 86674,
             "range": "± 1118",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 104140,
             "range": "± 3032",
             "unit": "ns/iter"
@@ -128480,13 +128480,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 149571,
             "range": "± 1297",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 153411,
             "range": "± 3092",
             "unit": "ns/iter"
@@ -128678,13 +128678,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173146,
             "range": "± 1127",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171312,
             "range": "± 791",
             "unit": "ns/iter"
@@ -128876,13 +128876,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 121839,
             "range": "± 631",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 118430,
             "range": "± 2685",
             "unit": "ns/iter"
@@ -129074,13 +129074,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151339,
             "range": "± 2511",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 157624,
             "range": "± 7898",
             "unit": "ns/iter"
@@ -129272,13 +129272,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 148095,
             "range": "± 4951",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 143551,
             "range": "± 2495",
             "unit": "ns/iter"
@@ -129470,13 +129470,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 171282,
             "range": "± 1797",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169368,
             "range": "± 913",
             "unit": "ns/iter"
@@ -129668,13 +129668,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173110,
             "range": "± 537",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 171308,
             "range": "± 2297",
             "unit": "ns/iter"
@@ -129866,13 +129866,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 99192,
             "range": "± 1456",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 100363,
             "range": "± 1542",
             "unit": "ns/iter"
@@ -130064,13 +130064,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 176420,
             "range": "± 863",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 174488,
             "range": "± 1192",
             "unit": "ns/iter"
@@ -130262,13 +130262,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94813,
             "range": "± 403",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93077,
             "range": "± 492",
             "unit": "ns/iter"
@@ -130460,13 +130460,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153327,
             "range": "± 2351",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151105,
             "range": "± 3790",
             "unit": "ns/iter"
@@ -130658,13 +130658,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 173867,
             "range": "± 8720",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172363,
             "range": "± 860",
             "unit": "ns/iter"
@@ -130856,13 +130856,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 164776,
             "range": "± 4344",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158574,
             "range": "± 5707",
             "unit": "ns/iter"
@@ -131054,13 +131054,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 89082,
             "range": "± 7594",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 86994,
             "range": "± 359",
             "unit": "ns/iter"
@@ -131252,13 +131252,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 129865,
             "range": "± 25502",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 127132,
             "range": "± 25512",
             "unit": "ns/iter"
@@ -131450,13 +131450,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174565,
             "range": "± 1405",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172849,
             "range": "± 745",
             "unit": "ns/iter"
@@ -131648,13 +131648,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 103956,
             "range": "± 5320",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 102470,
             "range": "± 1697",
             "unit": "ns/iter"
@@ -131846,13 +131846,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 178967,
             "range": "± 6543",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 176957,
             "range": "± 816",
             "unit": "ns/iter"
@@ -132044,13 +132044,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 96129,
             "range": "± 1177",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93631,
             "range": "± 1021",
             "unit": "ns/iter"
@@ -132242,13 +132242,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95472,
             "range": "± 1403",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92989,
             "range": "± 1849",
             "unit": "ns/iter"
@@ -132440,13 +132440,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 93980,
             "range": "± 658",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 91524,
             "range": "± 557",
             "unit": "ns/iter"
@@ -132634,13 +132634,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 162958,
             "range": "± 3917",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151654,
             "range": "± 2713",
             "unit": "ns/iter"
@@ -132832,13 +132832,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 83110,
             "range": "± 1049",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 81690,
             "range": "± 3959",
             "unit": "ns/iter"
@@ -133030,13 +133030,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 129881,
             "range": "± 663",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 127332,
             "range": "± 525",
             "unit": "ns/iter"
@@ -133228,13 +133228,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153021,
             "range": "± 2060",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150179,
             "range": "± 3973",
             "unit": "ns/iter"
@@ -133426,13 +133426,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 129171,
             "range": "± 3377",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 126045,
             "range": "± 3335",
             "unit": "ns/iter"
@@ -133624,13 +133624,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 151098,
             "range": "± 4994",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 149234,
             "range": "± 4929",
             "unit": "ns/iter"
@@ -133822,13 +133822,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 153062,
             "range": "± 1564",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150080,
             "range": "± 5684",
             "unit": "ns/iter"
@@ -134020,13 +134020,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175671,
             "range": "± 718",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173690,
             "range": "± 1227",
             "unit": "ns/iter"
@@ -134218,13 +134218,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 92345,
             "range": "± 6377",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 91114,
             "range": "± 2146",
             "unit": "ns/iter"
@@ -134416,13 +134416,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94906,
             "range": "± 883",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 91851,
             "range": "± 861",
             "unit": "ns/iter"
@@ -134614,13 +134614,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175539,
             "range": "± 786",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173790,
             "range": "± 1456",
             "unit": "ns/iter"
@@ -134812,13 +134812,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 175243,
             "range": "± 1044",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 173399,
             "range": "± 749",
             "unit": "ns/iter"
@@ -135010,13 +135010,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 91025,
             "range": "± 1330",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 88184,
             "range": "± 1483",
             "unit": "ns/iter"
@@ -135208,13 +135208,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94948,
             "range": "± 790",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92389,
             "range": "± 786",
             "unit": "ns/iter"
@@ -135406,13 +135406,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 90207,
             "range": "± 2737",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 87976,
             "range": "± 3806",
             "unit": "ns/iter"
@@ -135604,13 +135604,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 124378,
             "range": "± 808",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 121053,
             "range": "± 1372",
             "unit": "ns/iter"
@@ -135802,13 +135802,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94226,
             "range": "± 3922",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 90258,
             "range": "± 2638",
             "unit": "ns/iter"
@@ -136000,13 +136000,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174566,
             "range": "± 1494",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172631,
             "range": "± 1682",
             "unit": "ns/iter"
@@ -136198,13 +136198,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 96473,
             "range": "± 496",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 94790,
             "range": "± 594",
             "unit": "ns/iter"
@@ -136396,13 +136396,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174454,
             "range": "± 2274",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172761,
             "range": "± 1975",
             "unit": "ns/iter"
@@ -136594,13 +136594,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 95483,
             "range": "± 673",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 93303,
             "range": "± 754",
             "unit": "ns/iter"
@@ -136792,13 +136792,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 174577,
             "range": "± 1700",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 172431,
             "range": "± 1167",
             "unit": "ns/iter"
@@ -136990,13 +136990,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 91581,
             "range": "± 1959",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92328,
             "range": "± 1567",
             "unit": "ns/iter"
@@ -137188,13 +137188,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 197395,
             "range": "± 8812",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 209050,
             "range": "± 6354",
             "unit": "ns/iter"
@@ -137386,13 +137386,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 123337,
             "range": "± 3304",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 122574,
             "range": "± 2810",
             "unit": "ns/iter"
@@ -137584,13 +137584,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 104277,
             "range": "± 1675",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 101910,
             "range": "± 5579",
             "unit": "ns/iter"
@@ -137782,13 +137782,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 106702,
             "range": "± 46933",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 104478,
             "range": "± 45673",
             "unit": "ns/iter"
@@ -137980,13 +137980,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 86714,
             "range": "± 11479",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 85568,
             "range": "± 1365",
             "unit": "ns/iter"
@@ -138178,13 +138178,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 90120,
             "range": "± 2602",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 85190,
             "range": "± 948",
             "unit": "ns/iter"
@@ -138376,13 +138376,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 154334,
             "range": "± 3959",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 150523,
             "range": "± 1978",
             "unit": "ns/iter"
@@ -138574,13 +138574,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 156657,
             "range": "± 2031",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 151111,
             "range": "± 4981",
             "unit": "ns/iter"
@@ -138772,13 +138772,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 156642,
             "range": "± 3636",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 156056,
             "range": "± 2448",
             "unit": "ns/iter"
@@ -138970,13 +138970,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 162803,
             "range": "± 1649",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 158800,
             "range": "± 3817",
             "unit": "ns/iter"
@@ -139168,13 +139168,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 92305,
             "range": "± 6041",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 91250,
             "range": "± 4730",
             "unit": "ns/iter"
@@ -139366,13 +139366,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94856,
             "range": "± 745",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92671,
             "range": "± 654",
             "unit": "ns/iter"
@@ -139564,13 +139564,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 88230,
             "range": "± 4164",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 87510,
             "range": "± 2544",
             "unit": "ns/iter"
@@ -139762,13 +139762,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94001,
             "range": "± 626",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92127,
             "range": "± 837",
             "unit": "ns/iter"
@@ -139960,13 +139960,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 92964,
             "range": "± 1082",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 91845,
             "range": "± 1386",
             "unit": "ns/iter"
@@ -140158,13 +140158,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170531,
             "range": "± 1045",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168586,
             "range": "± 680",
             "unit": "ns/iter"
@@ -140356,13 +140356,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 85270,
             "range": "± 785",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 85340,
             "range": "± 1345",
             "unit": "ns/iter"
@@ -140554,13 +140554,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94264,
             "range": "± 499",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92111,
             "range": "± 413",
             "unit": "ns/iter"
@@ -140752,13 +140752,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170700,
             "range": "± 1002",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 169499,
             "range": "± 1113",
             "unit": "ns/iter"
@@ -140950,13 +140950,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 93218,
             "range": "± 567",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 90835,
             "range": "± 771",
             "unit": "ns/iter"
@@ -141148,13 +141148,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 94396,
             "range": "± 435",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 92070,
             "range": "± 449",
             "unit": "ns/iter"
@@ -141346,13 +141346,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 93146,
             "range": "± 1902",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 89982,
             "range": "± 1566",
             "unit": "ns/iter"
@@ -141544,13 +141544,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 170730,
             "range": "± 8315",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 168779,
             "range": "± 3382",
             "unit": "ns/iter"
@@ -141742,13 +141742,13 @@ window.BENCHMARK_DATA = {
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Interpolation, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
             "value": 84228,
             "range": "± 2121",
             "unit": "ns/iter"
           },
           {
-            "name": "compute_fpd_curves(Polynomial, Modified Goff & Hartel & Corvitto)",
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
             "value": 84276,
             "range": "± 9888",
             "unit": "ns/iter"
