@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797351064090,
+  "lastUpdate": 1797351069306,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -899797,6 +899797,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.55,
             "range": "0.44",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e5b948763ab36a31d3148b83605a59769f0c9a7c",
+          "message": "Rename the FPD methods to FpdMethod and SciCream\n\n`FpdCurvesMethod` is now `FpdMethod`, as it will also name Corvitto's\nmethod, which computes no curves, and its `ModifiedGoffHartelCorvitto`\nis `SciCream`, the crate's own method, beside the faithful Goff &\nHartel and Corvitto methods to come. `DEFAULT_FPD_METHOD`,\n`SciCreamFpdCurveStep`, `compute_fpd_curve_step_sci_cream`, and\n`Error::UnsupportedFpdMethod` follow, as do the `method` parameters.\nOutputs are unchanged.\n\nThe `SciCream` doc states what the method takes from each book: the\nsucrose curve at PAC per 100 g of unfrozen water from Goff & Hartel,\nthe hardness factor from Corvitto, and as its own, one lookup of the\nsummed PAC, counting milk salts, salt, and alcohol as PAC.\n\nThe two Sci-Cream benchmarks are relabeled, which restarts their\nhistory.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T10:22:31-05:00",
+          "tree_id": "d45d80702791f91a01cfbd1ba962f53fad63bd8c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e5b948763ab36a31d3148b83605a59769f0c9a7c"
+        },
+        "date": 1797350977331,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 57.3,
+            "range": "5.70",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.11,
+            "range": "0.85",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.1,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 155,
+            "range": "10.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 155,
+            "range": "10.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.25,
+            "range": "5.65",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.32",
             "unit": "ms"
           }
         ]
