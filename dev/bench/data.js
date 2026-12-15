@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797348496275,
+  "lastUpdate": 1797348523245,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -787650,6 +787650,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1189162,
             "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d353d08a8dd79bb0829a8af192643a9e9481f6c1",
+          "message": "Close out the properties overview in TODO\n\nThe recipe summary panel and the scoopability component are done; the\nPropertiesTable height prop and its no-scroll test are obsolete, the\ntable scrolling by design. Hiding calculator panels and reference\nticks on the Overview's meters move to the backlog.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T02:58:45-05:00",
+          "tree_id": "2fcb4ad2f8dab4b24d8d2b1037f0e21fd9b17384",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d353d08a8dd79bb0829a8af192643a9e9481f6c1"
+        },
+        "date": 1797348418626,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 72498,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 536551,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54546,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1038857,
+            "range": "±0.23%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
