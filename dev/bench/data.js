@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797375646042,
+  "lastUpdate": 1797375827169,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -791959,6 +791959,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.33%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6c4672b66ba44ee3ddd665c3a763d64976338051",
+          "message": "Type-check, lint, and format the JS benchmarks\n\nThe benchmarks were in no tsconfig, so tsc skipped them, ESLint and\nPrettier never read them, and editors checked them with default\noptions, failing type-aware lint as files no project covers.\n\ntsconfig.json now includes benches, which tsconfig.build.json keeps\nout of the build, and lint:js and prettier cover them. Their imports\ndrop the file extensions, one of which, \"./util.ts\", tsc rejects.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:02:22-05:00",
+          "tree_id": "2602bd0f2f339e274178eedbcc0061c7e2cf37d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6c4672b66ba44ee3ddd665c3a763d64976338051"
+        },
+        "date": 1797375694155,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 47424,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 418859,
+            "range": "±1.83%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33247,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 802018,
+            "range": "±0.68%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
