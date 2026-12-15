@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797317254887,
+  "lastUpdate": 1797317293391,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -851435,6 +851435,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 18.75,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a16cf78317570c1bfec513f1656d852dc596c93a",
+          "message": "Show hardness zones in place of scoopability\n\nThe Overview's scoopability band, a temperature strip shaded by\nhardness, gives way to the recipe's hardness at the middle of its\nprofile's Serving Temp range: -14°C for ice cream, -12°C for sorbet.\nIts figure, then its label, lead a line ending in its zone, over a\ntrack of Soft, Standard, and Hard in one blue, fainter for a softer\nzone, with the bounds printed where zones meet, and 60 and 90, each\nticked, near the ends for scale.\n\nThe bounds, 72% and 82%, are estimated, with no source: about midway\nbetween built-in recipes taken as examples, read at -14°C, Grand\nMarnier Ice Cream (67%, soft), Standard Base (77%, standard), and\nUnderbelly's chocolates (88%, hard). A zone is a way of serving, not\na fault, so nothing takes a status color. The scale marks are round\nvalues just past the built-in recipes' range, the track running a\nlittle past them, 58% to 92%.\n\nReading the curve, moved from the band, now sits with the zones in\nlib/sci-cream/overview.ts, its tests with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T01:42:45-05:00",
+          "tree_id": "26d4e88cbb7df22328e7bc3bc5e7a38295fe75b9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a16cf78317570c1bfec513f1656d852dc596c93a"
+        },
+        "date": 1797317160478,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 875.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1042.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 825.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 993.2,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 842.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1009.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 803.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 970.79,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 805.2,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 972.42,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1291.23,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.72,
             "unit": "KB"
           },
           {
