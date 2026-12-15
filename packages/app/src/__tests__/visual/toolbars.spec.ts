@@ -30,7 +30,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       test.use({ hasTouch });
 
       test("toolbar overflow - calculator - recipe editor", async ({ page }) => {
-        page.setViewportSize(viewport);
+        await page.setViewportSize(viewport);
 
         await goToPageAndWaitFor(page, "/calculator");
 
@@ -41,7 +41,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       });
 
       test("toolbar overflow - calculator - properties view", async ({ page, browserName }) => {
-        page.setViewportSize(viewport);
+        await page.setViewportSize(viewport);
 
         // Paste two recipes so the references can be compared, then pick the settings with the
         // longest caption: "grams in the mix, absolute difference vs each reference"
@@ -56,7 +56,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       });
 
       test("toolbar overflow - recipes - properties view", async ({ page }) => {
-        page.setViewportSize(viewport);
+        await page.setViewportSize(viewport);
         await goToPageAndWaitFor(page, "/recipes");
         await selectRecipeByName(page, "Standard Base");
         await showRecipePropertiesAsTable(page);
@@ -74,7 +74,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
         page,
         browserName,
       }) => {
-        page.setViewportSize(viewport);
+        await page.setViewportSize(viewport);
 
         // Longest caption: reference in the longest units, "Ref A, g per 100 g of each ingredient"
         await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA]);
@@ -91,7 +91,7 @@ test.describe("Visual Regression: Toolbars, Space Constraints", () => {
       });
 
       test("toolbar overflow - calculator - balancing view", async ({ page, browserName }) => {
-        page.setViewportSize(viewport);
+        await page.setViewportSize(viewport);
 
         const TOTAL_SOLIDS = PropKey.TotalSolids;
         const SUCRALOSE = PropKey.Sucralose;

@@ -37,9 +37,9 @@ const { getPostAuthor } = await import("@/lib/blog");
 // ---------------------------------------------------------------------------
 
 describe("generateStaticParams", () => {
-  it("returns a param object for each slug", async () => {
+  it("returns a param object for each slug", () => {
     vi.mocked(getMarkdownSlugs).mockReturnValue(["post-a", "post-b"]);
-    expect(await generateStaticParams()).toEqual([{ slug: "post-a" }, { slug: "post-b" }]);
+    expect(generateStaticParams()).toEqual([{ slug: "post-a" }, { slug: "post-b" }]);
     expect(getMarkdownSlugs).toHaveBeenCalledWith("blog");
   });
 });

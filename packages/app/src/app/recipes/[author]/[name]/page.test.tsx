@@ -32,8 +32,8 @@ const PARAMS = { author: "underbelly", name: "standard-base" };
 afterEach(() => cleanup());
 
 describe("generateStaticParams", () => {
-  it("prerenders every built-in recipe's page, and no other path", async () => {
-    expect(await generateStaticParams()).toEqual(builtInRecipeParams());
+  it("prerenders every built-in recipe's page, and no other path", () => {
+    expect(generateStaticParams()).toEqual(builtInRecipeParams());
     expect(page.dynamicParams).toBe(false);
   });
 });

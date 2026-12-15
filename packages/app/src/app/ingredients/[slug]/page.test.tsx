@@ -32,8 +32,8 @@ const PARAMS = { slug: "cocoa-powder-10-12-fat" };
 afterEach(() => cleanup());
 
 describe("generateStaticParams", () => {
-  it("prerenders every built-in ingredient's page, and no other path", async () => {
-    expect(await generateStaticParams()).toEqual(builtInIngredientParams());
+  it("prerenders every built-in ingredient's page, and no other path", () => {
+    expect(generateStaticParams()).toEqual(builtInIngredientParams());
     expect(page.dynamicParams).toBe(false);
   });
 });

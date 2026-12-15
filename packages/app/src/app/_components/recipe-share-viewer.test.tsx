@@ -47,14 +47,14 @@ const ROWS: LightRecipe = [
 ];
 
 /** Set the URL fragment and render the viewer; decoding is async, so callers must `find*`. */
-async function renderWithHash(encoded: string, ui = <ShareViewer />) {
+function renderWithHash(encoded: string, ui = <ShareViewer />) {
   window.location.hash = `#${encoded}`;
   return render(ui);
 }
 
 /** Point the already-rendered viewer at a new payload by changing the fragment. */
-async function changeHash(encoded: string) {
-  await act(async () => {
+function changeHash(encoded: string) {
+  act(() => {
     window.location.hash = `#${encoded}`;
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
@@ -74,7 +74,7 @@ describe("ShareViewer", () => {
 
   describe("ready state", () => {
     it("renders the recipe name, rows, and mix properties for a valid link", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
 
       expect(await screen.findByRole("heading", { name: "Shared Base" })).toBeVisible();
       const wholeMilk = screen.getByRole("cell", { name: "Whole Milk" });
@@ -89,7 +89,7 @@ describe("ShareViewer", () => {
 
     it("renders shared comments read-only beneath the body", async () => {
       const payload = makeSharePayload("With Notes", ROWS, undefined, "Ripen overnight.");
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
 
       expect(await screen.findByText("Ripen overnight.")).toBeVisible();
     });
@@ -99,7 +99,7 @@ describe("ShareViewer", () => {
       const payload = makeSharePayload("With Spec", rows, undefined, undefined, [
         USER_DEFINED_FRUCTOSE_SPEC,
       ]);
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
 
       await screen.findByRole("heading", { name: "With Spec" });
       expect(screen.queryByTestId("share-unresolved-warning")).not.toBeInTheDocument();
@@ -107,7 +107,7 @@ describe("ShareViewer", () => {
     });
 
     it("links a built-in ingredient to its page, in place", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
 
       const link = await screen.findByRole("link", { name: "Whole Milk" });
       expect(link).toHaveAttribute("href", "/ingredients/whole-milk");
@@ -122,7 +122,7 @@ describe("ShareViewer", () => {
         USER_DEFINED_FRUCTOSE_SPEC,
         ownSucrose,
       ]);
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
 
       await screen.findByRole("heading", { name: "With Spec" });
       expect(screen.getByRole("link", { name: "Whole Milk" })).toBeInTheDocument();
@@ -132,10 +132,10 @@ describe("ShareViewer", () => {
     });
 
     it("re-decodes when the fragment changes without a remount", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("First", ROWS)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("First", ROWS)));
       await screen.findByRole("heading", { name: "First" });
 
-      await changeHash(await encodeSharePayload(makeSharePayload("Second", ROWS)));
+      changeHash(await encodeSharePayload(makeSharePayload("Second", ROWS)));
       expect(await screen.findByRole("heading", { name: "Second" })).toBeVisible();
     });
   });
@@ -147,7 +147,7 @@ describe("ShareViewer", () => {
     ];
 
     it("warns, flags the row, and still shows properties from the rows that resolve", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("Partly Unknown", rows)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("Partly Unknown", rows)));
 
       expect(await screen.findByTestId("share-unresolved-warning")).toBeVisible();
       expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
@@ -168,7 +168,7 @@ describe("ShareViewer", () => {
     it("flags the evaporation readout red instead of failing the link", async () => {
       // Evaporation far exceeding the mix's water: the WASM calculation throws
       const payload = makeSharePayload("Evap Overflow", [["Sucrose", 100]], 500);
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
 
       await screen.findByRole("heading", { name: "Evap Overflow" });
       const readout = screen.getByTitle(/Invalid evaporation/);
@@ -189,7 +189,7 @@ describe("ShareViewer", () => {
     afterEach(() => consoleErrorSpy.mockRestore());
 
     it("shows the Invalid message for a corrupted fragment", async () => {
-      await renderWithHash("not-a-valid-payload");
+      renderWithHash("not-a-valid-payload");
       expect(await screen.findByTestId("share-error")).toHaveTextContent(/invalid or corrupted/);
     });
 
@@ -198,12 +198,12 @@ describe("ShareViewer", () => {
         ...makeSharePayload("Future", ROWS),
         v: SHARE_PAYLOAD_VERSION + 1,
       } as unknown as SharePayload;
-      await renderWithHash(await encodeSharePayload(future));
+      renderWithHash(await encodeSharePayload(future));
       expect(await screen.findByTestId("share-error")).toHaveTextContent(/newer version/);
     });
 
     it("shows the TooLarge message for an over-long fragment", async () => {
-      await renderWithHash("A".repeat(MAX_ENCODED_CHARS + 1));
+      renderWithHash("A".repeat(MAX_ENCODED_CHARS + 1));
       expect(await screen.findByTestId("share-error")).toHaveTextContent(/maximum supported size/);
     });
 
@@ -211,7 +211,7 @@ describe("ShareViewer", () => {
       const payload = makeSharePayload("Bad Spec", ROWS, undefined, undefined, [
         { NotASpecKind: { nonsense: true } },
       ]);
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
       expect(await screen.findByTestId("share-error")).toHaveTextContent(/invalid ingredient spec/);
     });
   });
@@ -219,7 +219,7 @@ describe("ShareViewer", () => {
   describe("open in calculator", () => {
     it("writes the recipe store to the chosen slot and navigates", async () => {
       const payload = makeSharePayload("To Calculator", ROWS, 50);
-      await renderWithHash(await encodeSharePayload(payload));
+      renderWithHash(await encodeSharePayload(payload));
 
       fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Recipe" }));
 
@@ -235,7 +235,7 @@ describe("ShareViewer", () => {
     it("opens the calculator's editor on the slot it loaded into", async () => {
       const store = new Map<string, unknown>();
       const encoded = await encodeSharePayload(makeSharePayload("To Ref B", ROWS));
-      await renderWithHash(
+      renderWithHash(
         encoded,
         <RetainedStateContext value={store}>
           <ShareViewer />
@@ -249,7 +249,7 @@ describe("ShareViewer", () => {
     });
 
     it("leaves the calculator's profile for a shared recipe, which has none", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared", ROWS)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("Shared", ROWS)));
 
       fireEvent.click(await screen.findByRole("button", { name: "Open in calculator as Recipe" }));
 
@@ -260,7 +260,7 @@ describe("ShareViewer", () => {
   describe("embed variant", () => {
     it("replaces the calculator handoff with a full-view link", async () => {
       const encoded = await encodeSharePayload(makeSharePayload("Embedded", ROWS));
-      await renderWithHash(encoded, <ShareViewer embed />);
+      renderWithHash(encoded, <ShareViewer embed />);
 
       await screen.findByRole("heading", { name: "Embedded" });
       expect(
@@ -273,7 +273,7 @@ describe("ShareViewer", () => {
     });
 
     it("tags a recipe from a payload as shared, not built-in", async () => {
-      await renderWithHash(
+      renderWithHash(
         await encodeSharePayload(makeSharePayload("Embedded", ROWS)),
         <ShareViewer embed />,
       );
@@ -285,7 +285,7 @@ describe("ShareViewer", () => {
 
     it("opens the comments' links to the app in a new tab, as the frame can't be left", async () => {
       const comments = "Mind its [POD](/docs/reference/sweeteners#pod).";
-      await renderWithHash(
+      renderWithHash(
         await encodeSharePayload(makeSharePayload("Embedded", ROWS, undefined, comments)),
         <ShareViewer embed />,
       );
@@ -297,7 +297,7 @@ describe("ShareViewer", () => {
 
     it("opens the comments' links to the app in place outside an embed", async () => {
       const comments = "Mind its [POD](/docs/reference/sweeteners#pod).";
-      await renderWithHash(
+      renderWithHash(
         await encodeSharePayload(makeSharePayload("Shared", ROWS, undefined, comments)),
       );
 
@@ -415,7 +415,7 @@ describe("ShareViewer", () => {
     });
 
     it("leaves the intro and the link to the search off a shared recipe", async () => {
-      await renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+      renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
 
       await screen.findByRole("heading", { name: "Shared Base" });
       expect(screen.queryByText(/^About /)).not.toBeInTheDocument();
@@ -425,7 +425,7 @@ describe("ShareViewer", () => {
 
   describe("WASM lifetime (StrictMode)", () => {
     it("survives a StrictMode mount cycle and a payload replacement", async () => {
-      await renderWithHash(
+      renderWithHash(
         await encodeSharePayload(makeSharePayload("First", ROWS)),
         <StrictMode>
           <ShareViewer />
@@ -435,7 +435,7 @@ describe("ShareViewer", () => {
 
       // Replacing the payload frees the previous bridge and MixProperties via useFreeOnReplace;
       // the re-render must read only live objects.
-      await changeHash(await encodeSharePayload(makeSharePayload("Second", ROWS)));
+      changeHash(await encodeSharePayload(makeSharePayload("Second", ROWS)));
       await screen.findByRole("heading", { name: "Second" });
       expect(screen.getByTestId("overview-rows")).toBeInTheDocument();
     });

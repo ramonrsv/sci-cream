@@ -1253,7 +1253,9 @@ describe("BalancingView Auto-balance", () => {
     expect(toggle).toHaveAttribute("aria-pressed", "false");
     expect(balance).not.toHaveClass("opacity-50");
 
-    act(() => fireEvent.click(toggle));
+    act(() => {
+      fireEvent.click(toggle);
+    });
 
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(balance).toHaveClass("opacity-50");

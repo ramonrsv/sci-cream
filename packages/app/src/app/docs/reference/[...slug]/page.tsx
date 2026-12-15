@@ -18,7 +18,7 @@ interface Props {
 export const dynamicParams = false;
 
 /** Returns every chapter's slug for static generation, one path segment per array entry. */
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getReferenceChapterSlugs().map((slug) => ({ slug: slug.split("/") }));
 }
 

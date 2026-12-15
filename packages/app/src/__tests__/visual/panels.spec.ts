@@ -107,7 +107,7 @@ test.describe("Visual Regression: Panels, Empty State", () => {
 });
 
 test.describe("Visual Regression: Panels, Main and Reference Recipes Populated", () => {
-  const testRecipeEditorPanel = async (recipeIds: RecipeID[]) => {
+  const testRecipeEditorPanel = (recipeIds: RecipeID[]) => {
     test(makeRecipesTestName("RecipeEditorPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
@@ -118,7 +118,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     });
   };
 
-  const testPropertiesPanel = async (recipeIds: RecipeID[]) => {
+  const testPropertiesPanel = (recipeIds: RecipeID[]) => {
     test(makeRecipesTestName("PropertiesPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#properties-panel");
@@ -130,7 +130,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     });
   };
 
-  const testCompositionBreakdownPanel = async (recipeIds: RecipeID[]) => {
+  const testCompositionBreakdownPanel = (recipeIds: RecipeID[]) => {
     test(
       makeRecipesTestName("CompositionBreakdownPanel", recipeIds),
       async ({ page, browserName }) => {
@@ -147,7 +147,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     );
   };
 
-  const testPropertiesChartPanel = async (recipeIds: RecipeID[]) => {
+  const testPropertiesChartPanel = (recipeIds: RecipeID[]) => {
     test(makeRecipesTestName("PropertiesChartPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
@@ -158,7 +158,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     });
   };
 
-  const testFpdGraphPanel = async (recipeIds: RecipeID[]) => {
+  const testFpdGraphPanel = (recipeIds: RecipeID[]) => {
     test(makeRecipesTestName("FpdGraphPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
@@ -169,7 +169,7 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     });
   };
 
-  const testBalancingPanel = async (recipeIds: RecipeID[]) => {
+  const testBalancingPanel = (recipeIds: RecipeID[]) => {
     test(makeRecipesTestName("BalancingPanel", recipeIds), async ({ page, browserName }) => {
       await goToPageAndPasteRecipes(page, browserName, recipeIds);
       const panel = await locatePanelAndExpectVisible(page, "#balancing-panel");

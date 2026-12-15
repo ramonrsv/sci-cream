@@ -12,7 +12,8 @@ import { hash } from "bcryptjs";
 
 const mockFindUser = vi.mocked(findUserByEmail);
 const mockInsertUser = vi.mocked(insertUser);
-const mockHash = vi.mocked(hash);
+// The promise overload the route calls, not the callback one `vi.mocked` would take
+const mockHash = vi.mocked<(password: string, salt: number | string) => Promise<string>>(hash);
 
 /** Helper function to create a Request object with the given body for testing the POST handler */
 function makeRequest(body: object) {

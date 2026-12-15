@@ -95,13 +95,15 @@ export function getCheckedRecipeSlotLabel(container: HTMLElement, scope = ""): s
 }
 
 /** Press the slot labelled `label`, e.g. "Ref A", in the `RecipeSlotToggle` within `scope`. */
-export async function selectRecipeSlot(container: HTMLElement, label: string, scope = "") {
+export function selectRecipeSlot(container: HTMLElement, label: string, scope = "") {
   const slots = container.querySelectorAll<HTMLElement>(
     `${scope} #recipe-slot-toggle [role="radio"]`,
   );
   const slot = [...slots].find((el) => el.textContent === label);
   if (!slot) throw new Error(`no recipe slot labelled ${label}`);
-  await act(async () => fireEvent.click(slot));
+  act(() => {
+    fireEvent.click(slot);
+  });
 }
 
 /** Finds a `RecipeSelect` element and selects the requested RecipeID */
@@ -135,7 +137,7 @@ export async function setColorModeSelect(container: HTMLElement, optionValue: Co
 }
 
 /** Find the 'Clear' button in `RecipeEditor` */
-export async function getClearRecipeButton(container: HTMLElement) {
+export function getClearRecipeButton(container: HTMLElement) {
   const button = within(container).getByRole("button", { name: /Clear/i });
   expect(button).toBeInTheDocument();
   return button;

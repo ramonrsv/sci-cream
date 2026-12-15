@@ -58,7 +58,7 @@ describe("usePersistedState", () => {
     expect(localStorage.getItem(KEY)).toBeNull();
   });
 
-  it("does not overwrite an existing stored value with defaultValue on mount", async () => {
+  it("does not overwrite an existing stored value with defaultValue on mount", () => {
     localStorage.setItem(KEY, JSON.stringify(7));
     renderHook(() => usePersistedState(KEY, 42));
     // After synchronous render the stored value must not have been clobbered

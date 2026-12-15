@@ -55,7 +55,7 @@ export function SignUpForm() {
 
         {error && <div className="signin-failed mb-4 p-3">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-3">
           <input
             type="text"
             placeholder="Name"

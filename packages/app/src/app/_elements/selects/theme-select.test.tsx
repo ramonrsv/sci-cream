@@ -82,7 +82,7 @@ describe("ThemeSelect", () => {
     expect(screen.getByRole("button")).toBeInTheDocument();
   });
 
-  it("applies the initial theme to the document on mount", async () => {
+  it("applies the initial theme to the document on mount", () => {
     render(<TestWrapper initialTheme={Theme.Dark} />);
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(currentTheme).toBe(Theme.Dark);

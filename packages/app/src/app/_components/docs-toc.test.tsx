@@ -209,7 +209,7 @@ describe("DocsToc", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("marks the heading in view as the location, the page link holding `page`", async () => {
+  it("marks the heading in view as the location, the page link holding `page`", () => {
     const observers: { emit: (id: string) => void }[] = [];
 
     /** A stand-in observer, jsdom having none; the hook skips observing without one. */
@@ -238,7 +238,9 @@ describe("DocsToc", () => {
     mockPathname = "/docs/overview";
     render(<DocsToc nav={sampleNav()} />);
 
-    await act(async () => observers[0]?.emit("crate"));
+    act(() => {
+      observers[0]?.emit("crate");
+    });
 
     expect(screen.getByRole("link", { name: "Crate" })).toHaveAttribute("aria-current", "location");
     expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");

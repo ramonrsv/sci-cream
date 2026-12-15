@@ -123,7 +123,7 @@ afterEach(() => {
 
 describe("MakeRecipeView — link mode", () => {
   it("renders the shared batch: title, date, legend, and merged checklist", async () => {
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
 
     expect(await screen.findByTestId("make-recipe-view")).toBeInTheDocument();
     expect(screen.getByText("Test batch")).toBeInTheDocument();
@@ -145,7 +145,7 @@ describe("MakeRecipeView — link mode", () => {
   });
 
   it("hides the owner controls, since a recipient cannot edit the batch", async () => {
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
     await screen.findByTestId("make-recipe-view");
 
     expect(screen.queryByTestId("batch-builder")).not.toBeInTheDocument();
@@ -154,14 +154,14 @@ describe("MakeRecipeView — link mode", () => {
 
   it("shows the batch notes when the link carries them", async () => {
     const withNotes = { ...BATCH, notes: "Age 12 h at 4 °C." };
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(withNotes)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(withNotes)));
     await screen.findByTestId("make-recipe-view");
 
     expect(screen.getByText("Age 12 h at 4 °C.")).toBeInTheDocument();
   });
 
   it("tracks progress as cells are checked off", async () => {
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
     await screen.findByTestId("make-recipe-view");
 
     // Strawberry, Sucrose x2, Whole Milk = 4 cells
@@ -179,7 +179,7 @@ describe("MakeRecipeView — link mode", () => {
 
   it("restores progress stored under the batch's content hash", async () => {
     setLocalStorage(batchChecklistKey(BATCH), [cellKey("Strawberry", 0)]);
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
     await screen.findByTestId("make-recipe-view");
 
     // The view renders as soon as the batch decodes, but restoring the stored set is a further
@@ -204,7 +204,7 @@ describe("MakeRecipeView — link mode", () => {
     setLocalStorage(batchChecklistKey(BATCH), [cellKey("Strawberry", 0)]);
     setLocalStorage(batchChecklistKey(other), [cellKey("Sucrose", 0)]);
 
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
     await screen.findByTestId("make-recipe-view");
     await waitFor(() => {
       expect(screen.getByTestId("checklist-cell-0-Strawberry")).toHaveAttribute(
@@ -217,7 +217,7 @@ describe("MakeRecipeView — link mode", () => {
   });
 
   it("records the checklist in the eviction index", async () => {
-    await renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
+    renderWithHash(await encodeBatchPayload(makeBatchPayload(BATCH)));
     await screen.findByTestId("make-recipe-view");
 
     // Recording the batch is an effect too, so it lands a commit after the view appears
@@ -237,7 +237,7 @@ describe("MakeRecipeView — invalid links", () => {
   afterEach(() => consoleErrorSpy.mockRestore());
 
   it("shows a checklist-specific error and no partial checklist", async () => {
-    await renderWithHash("not-a-payload");
+    renderWithHash("not-a-payload");
 
     const error = await screen.findByTestId("make-recipe-error");
     expect(error).toHaveTextContent(/checklist link/);
@@ -245,7 +245,7 @@ describe("MakeRecipeView — invalid links", () => {
   });
 
   it("reports an over-long fragment without attempting to decode it", async () => {
-    await renderWithHash("A".repeat(MAX_BATCH_ENCODED_CHARS + 1));
+    renderWithHash("A".repeat(MAX_BATCH_ENCODED_CHARS + 1));
 
     expect(await screen.findByTestId("make-recipe-error")).toHaveTextContent(
       /maximum supported size/,
@@ -258,7 +258,7 @@ describe("MakeRecipeView — invalid links", () => {
       d: "2026-07-18",
       b: [{ n: "A", r: [["Sucrose", 1]] }],
     });
-    await renderWithHash(encoded);
+    renderWithHash(encoded);
 
     expect(await screen.findByTestId("make-recipe-error")).toHaveTextContent(/newer version/);
   });

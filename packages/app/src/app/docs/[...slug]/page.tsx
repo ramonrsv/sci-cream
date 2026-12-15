@@ -18,7 +18,7 @@ interface Props {
 export const dynamicParams = false;
 
 /** Returns all valid slugs for static generation, one path segment per array entry. */
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getMarkdownSlugs("docs").map((slug) => ({ slug: slug.split("/") }));
 }
 

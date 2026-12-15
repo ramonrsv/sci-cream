@@ -17,7 +17,7 @@ import { and, eq, gt, isNull, sql } from "drizzle-orm";
 const session = vi.hoisted(() => ({ email: undefined as string | undefined }));
 
 vi.mock("@/lib/auth", () => ({
-  auth: vi.fn(async () => (session.email ? { user: { email: session.email } } : null)),
+  auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
 const {

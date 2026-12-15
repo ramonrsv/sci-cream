@@ -145,18 +145,18 @@ describe("CalculatorView", () => {
       expect(recipeLabel(container)).toBe(label);
     });
 
-    it("keeps the slot the user selected when the page is left and returned to", async () => {
+    it("keeps the slot the user selected when the page is left and returned to", () => {
       const { container, leaveAndReturn } = renderWithRetainedState(<CalculatorView />);
-      await selectRecipeSlot(container, "Ref A", EDITOR);
+      selectRecipeSlot(container, "Ref A", EDITOR);
 
       leaveAndReturn();
 
       expect(recipeLabel(container)).toBe("Ref A");
     });
 
-    it("opens on the main recipe again after a reload", async () => {
+    it("opens on the main recipe again after a reload", () => {
       const first = renderWithRetainedState(<CalculatorView />);
-      await selectRecipeSlot(first.container, "Ref A", EDITOR);
+      selectRecipeSlot(first.container, "Ref A", EDITOR);
       first.unmount();
 
       const second = renderWithRetainedState(<CalculatorView />);
@@ -164,9 +164,9 @@ describe("CalculatorView", () => {
       expect(recipeLabel(second.container)).toBe("Recipe");
     });
 
-    it("is held in memory only, never in localStorage", async () => {
+    it("is held in memory only, never in localStorage", () => {
       const { container } = renderWithRetainedState(<CalculatorView />);
-      await selectRecipeSlot(container, "Ref A", EDITOR);
+      selectRecipeSlot(container, "Ref A", EDITOR);
 
       expect(Object.keys(localStorage).some((key) => key.endsWith(":recipeIdx"))).toBe(false);
     });

@@ -7,6 +7,6 @@ import { allBenchmarkResultsForUpload } from "@/__benches__/e2e/util";
 // collected from shared `allBenchmarkResultsForUpload` across benchmark suites, exported from
 // `@/__benches__/e2e/util`. Note, this file is named with a `zzz-` prefix to ensure it runs last.
 
-test("should output benchmark results to file", async () => {
+test("should output benchmark results to file", () => {
   writeBenchmarkResultsToFile(allBenchmarkResultsForUpload, "bench_output_e2e.json");
 });

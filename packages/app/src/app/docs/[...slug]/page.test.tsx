@@ -21,9 +21,11 @@ function node(slug: string, title: string, children: DocsNavNode[] = []): DocsNa
 
 // The contents the breadcrumbs follow, holding every page these tests render
 vi.mock("@/lib/docs-nav", () => ({
-  getDocsNav: vi.fn(async () => [
-    node("other-resources", "Other Resources", [node("other-resources/science", "Science")]),
-  ]),
+  getDocsNav: vi.fn(() =>
+    Promise.resolve([
+      node("other-resources", "Other Resources", [node("other-resources/science", "Science")]),
+    ]),
+  ),
 }));
 
 vi.mock("@/lib/markdown", async (importOriginal) => ({
@@ -50,9 +52,9 @@ afterEach(() => cleanup());
 // ---------------------------------------------------------------------------
 
 describe("generateStaticParams", () => {
-  it("returns a param object for each slug, split into path segments", async () => {
+  it("returns a param object for each slug, split into path segments", () => {
     vi.mocked(getMarkdownSlugs).mockReturnValue(["intro", "other-resources/science"]);
-    expect(await generateStaticParams()).toEqual([
+    expect(generateStaticParams()).toEqual([
       { slug: ["intro"] },
       { slug: ["other-resources", "science"] },
     ]);

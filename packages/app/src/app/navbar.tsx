@@ -338,7 +338,7 @@ function AccountButton({ iconSize }: { iconSize: number }) {
         <span id="user-name" className="hidden text-sm sm:inline">
           {session.user.name}
         </span>
-        <button title="Sign out" className="header-button ml-1" onClick={() => signOut()}>
+        <button title="Sign out" className="header-button ml-1" onClick={() => void signOut()}>
           <LogOut size={iconSize} />
         </button>
       </div>
@@ -349,7 +349,7 @@ function AccountButton({ iconSize }: { iconSize: number }) {
     <button
       title="Sign in"
       className="header-button m-4 flex items-center gap-1"
-      onClick={() => signIn()}
+      onClick={() => void signIn()}
     >
       <LogIn size={iconSize} />
     </button>

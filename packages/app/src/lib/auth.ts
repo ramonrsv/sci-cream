@@ -52,7 +52,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return token;
     },
-    async session({ session, token }) {
+    session({ session, token }) {
       if (token.dbUserId) {
         session.user.id = String(token.dbUserId);
       }

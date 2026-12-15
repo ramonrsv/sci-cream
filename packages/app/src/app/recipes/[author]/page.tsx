@@ -21,7 +21,7 @@ interface Props {
 export const dynamicParams = false;
 
 /** Returns every built-in recipe author's params for static generation. */
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return builtInAuthorParams();
 }
 

@@ -307,4 +307,4 @@ async function main() {
   await seedComments(SEED_COMMENTS);
 }
 
-main();
+void main();

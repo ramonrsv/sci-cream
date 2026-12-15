@@ -261,7 +261,7 @@ describe("container colors on the wire", () => {
 });
 
 describe("opt-in version labels on the wire", () => {
-  it("omits the version label by default, even when the recipe has one", async () => {
+  it("omits the version label by default, even when the recipe has one", () => {
     const batch = makeBatch();
     batch.recipes[0].version = { name: "2.1" };
     expect(makeBatchPayload(batch)).toEqual({ v: 1, d: "2026-07-18", b: [{ n: "Base", r: ROWS }] });

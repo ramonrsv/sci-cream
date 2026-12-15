@@ -26,7 +26,7 @@ export function CopyButton({
 
   return (
     <button
-      onClick={handleCopy}
+      onClick={() => void handleCopy()}
       className="action-button shrink-0 px-2 py-0.5 text-sm"
       data-testid={testId}
     >

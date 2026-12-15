@@ -130,7 +130,7 @@ export function DeleteAction({
   };
   return (
     <button
-      onClick={handleClick}
+      onClick={() => void handleClick()}
       title={label}
       aria-label={label}
       className="action-button px-2 py-0.5 text-sm"
@@ -174,7 +174,10 @@ export function EditableComments({
         boxClassName={boxClassName}
         persistKey={persistKey}
       />
-      <button onClick={() => onSave(edited)} className="action-button self-end px-2 py-0.5 text-sm">
+      <button
+        onClick={() => void onSave(edited)}
+        className="action-button self-end px-2 py-0.5 text-sm"
+      >
         Save comments
       </button>
     </div>
@@ -239,7 +242,7 @@ function EditVersionDetailsForm({
         />
       </div>
       <button
-        onClick={handleSave}
+        onClick={() => void handleSave()}
         disabled={nameError !== undefined || unchanged}
         title={nameError}
         className="action-button self-end px-2 py-0.5 text-sm"

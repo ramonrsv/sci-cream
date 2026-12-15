@@ -46,7 +46,7 @@ export function SignInForm() {
           {oauthProviders.map(({ id, name, icon }) => (
             <button
               key={id}
-              onClick={() => signIn(id, { redirectTo: callbackUrl })}
+              onClick={() => void signIn(id, { redirectTo: callbackUrl })}
               className="signin-provider flex w-full items-center justify-center gap-3 px-4 py-2.5"
             >
               <Image src={icon} alt={name} width={20} height={20} />
@@ -66,7 +66,7 @@ export function SignInForm() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            signIn("credentials", { email, password, redirectTo: callbackUrl });
+            void signIn("credentials", { email, password, redirectTo: callbackUrl });
           }}
           className="flex flex-col gap-3"
         >

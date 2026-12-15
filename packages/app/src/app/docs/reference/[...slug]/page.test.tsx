@@ -21,11 +21,13 @@ function node(slug: string, title: string, children: DocsNavNode[] = []): DocsNa
 
 // The contents the breadcrumbs follow, holding the chapter these tests render
 vi.mock("@/lib/docs-nav", () => ({
-  getDocsNav: vi.fn(async () => [
-    node("reference", "Science Reference", [
-      node("reference/sweeteners", "Sweeteners", [node("reference/sweeteners/sugars", "Sugars")]),
+  getDocsNav: vi.fn(() =>
+    Promise.resolve([
+      node("reference", "Science Reference", [
+        node("reference/sweeteners", "Sweeteners", [node("reference/sweeteners/sugars", "Sugars")]),
+      ]),
     ]),
-  ]),
+  ),
 }));
 
 vi.mock("@/lib/docs-reference", () => ({
@@ -66,9 +68,9 @@ const sugarsParams = () => ({ params: Promise.resolve({ slug: ["sweeteners", "su
 // ---------------------------------------------------------------------------
 
 describe("generateStaticParams", () => {
-  it("returns a param object for each chapter, split into path segments", async () => {
+  it("returns a param object for each chapter, split into path segments", () => {
     vi.mocked(getReferenceChapterSlugs).mockReturnValue(["sweeteners", "sweeteners/sugars"]);
-    expect(await generateStaticParams()).toEqual([
+    expect(generateStaticParams()).toEqual([
       { slug: ["sweeteners"] },
       { slug: ["sweeteners", "sugars"] },
     ]);

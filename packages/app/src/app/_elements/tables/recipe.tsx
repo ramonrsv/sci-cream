@@ -564,7 +564,7 @@ export function RecipeEditor({
    * Only the rows change: the slot keeps its name, saved identity, evaporation, and baseline, so
    * a paste registers as an edit of the loaded recipe (dirty when it differs from the saved one).
    */
-  const pasteRecipe = async (recipeIdx: number, serializedRows: string) => {
+  const pasteRecipe = (recipeIdx: number, serializedRows: string) => {
     userQuantityEdit();
 
     const current = allRecipes[recipeIdx];
@@ -613,7 +613,7 @@ export function RecipeEditor({
 
   /** Read a tab-separated recipe string from clipboard and apply it to the current recipe slot */
   const pasteCurrentRecipeFromClipboard = async () => {
-    await pasteRecipe(currentRecipeIdx, await navigator.clipboard.readText());
+    pasteRecipe(currentRecipeIdx, await navigator.clipboard.readText());
   };
 
   /**
@@ -1074,7 +1074,7 @@ export function RecipeEditor({
             {/* Branch: always shown (disabled off main or before first save) */}
             <button
               onClick={() =>
-                saveCurrentRecipeAsNewVersion(
+                void saveCurrentRecipeAsNewVersion(
                   newVersionInputName === "" ? undefined : newVersionInputName,
                 )
               }
@@ -1088,7 +1088,7 @@ export function RecipeEditor({
           </div>
           {/* Save: overwrites the loaded version; sits flush-right */}
           <button
-            onClick={saveCurrentRecipe}
+            onClick={() => void saveCurrentRecipe()}
             title={saveTitle}
             disabled={!canSave || saveStatus === SaveStatus.Saving}
             aria-label="Save recipe"

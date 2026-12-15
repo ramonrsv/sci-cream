@@ -90,7 +90,7 @@ describe("useTheme", () => {
     expect(result.current.theme).toBe(Theme.Light);
   });
 
-  it("returns Theme.Dark when the system preference is dark", async () => {
+  it("returns Theme.Dark when the system preference is dark", () => {
     mockMatchMedia(true);
     const { result } = renderHook(() => useTheme(), { wrapper });
     expect(result.current.theme).toBe(Theme.Dark);

@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   },
   // Framing: 'self' everywhere except under /share/embed, designed for third-party iframes and
   // rendering no session-scoped controls. Last same-key match wins, so the embed rule stays last.
-  async headers() {
+  headers() {
     return [
       // The hosted rustdoc repeats what docs.rs publishes, so it stays out of search results.
       { source: "/rustdoc/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },

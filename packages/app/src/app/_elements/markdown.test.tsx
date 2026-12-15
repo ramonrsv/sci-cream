@@ -135,8 +135,8 @@ describe("MarkdownField rich mode", () => {
     const editor = await screen.findByRole("textbox", { name: "Comments" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled());
 
-    await pressMod(editor, "a");
-    await press("Bold");
+    pressMod(editor, "a");
+    press("Bold");
     expect(screen.getByRole("textbox", { name: "Comments" })).toBe(editor);
     expect(editor.querySelector("strong")).toHaveTextContent("word");
   });
@@ -150,15 +150,15 @@ describe("MarkdownField rich mode", () => {
     ["Quote", "> word"],
   ])("formats the selection with %s", async (button, expected) => {
     const { editor, onChange } = await renderRich("word");
-    await pressMod(editor, "a");
-    await press(button);
+    pressMod(editor, "a");
+    press(button);
     expect(lastValue(onChange)).toBe(expected);
   });
 
   it("turns a format off where it is on", async () => {
     const { editor, onChange } = await renderRich("**word**");
-    await pressMod(editor, "a");
-    await press("Bold");
+    pressMod(editor, "a");
+    press("Bold");
     expect(lastValue(onChange)).toBe("word");
   });
 
@@ -173,13 +173,13 @@ describe("MarkdownField rich mode", () => {
     expect(pressed("Link")).toHaveAttribute("aria-pressed", "false");
 
     // Bold off at the cursor turns it off for what's typed next, which the button follows
-    await press("Bold");
+    press("Bold");
     expect(pressed("Bold")).toHaveAttribute("aria-pressed", "false");
   });
 
   it("emits an empty string for an empty document", async () => {
     const { editor, onChange } = await renderRich("Some text");
-    await pressMod(editor, "a");
+    pressMod(editor, "a");
     act(() => {
       fireEvent.keyDown(editor, { key: "Backspace" });
     });
@@ -194,22 +194,22 @@ describe("MarkdownField rich mode", () => {
 
   it("links the selection through the link popup", async () => {
     const { editor, onChange } = await renderRich("site");
-    await pressMod(editor, "a");
-    await press("Link");
+    pressMod(editor, "a");
+    press("Link");
     const input = await screen.findByRole("textbox", { name: "Link URL" });
     fireEvent.change(input, { target: { value: "https://example.com" } });
-    await press("Apply");
+    press("Apply");
     expect(lastValue(onChange)).toBe("[site](https://example.com)");
   });
 
   it("removes a link, keeping its text", async () => {
     const { editor, onChange } = await renderRich("[site](https://example.com)");
-    await pressMod(editor, "a");
-    await press("Link");
+    pressMod(editor, "a");
+    press("Link");
     expect(await screen.findByRole("textbox", { name: "Link URL" })).toHaveValue(
       "https://example.com",
     );
-    await press("Remove");
+    press("Remove");
     expect(lastValue(onChange)).toBe("site");
   });
 
@@ -228,9 +228,9 @@ describe("MarkdownField rich mode", () => {
     ].join("\n");
     const { editor, onChange } = await renderRich(note);
     // An edit and its undo leave the document as seeded, so the last emit is its round trip
-    await pressMod(editor, "a");
-    await press("Bold");
-    await pressMod(editor, "z");
+    pressMod(editor, "a");
+    press("Bold");
+    pressMod(editor, "z");
     const roundTrip = lastValue(onChange);
     expect(roundTrip).toContain("(Raphaelson, 2019)[^1]");
     expect(roundTrip).toContain("[^1]: Sugar.");
@@ -246,18 +246,18 @@ describe("MarkdownField rich mode", () => {
     const { rerender } = render(<MarkdownField value={value} onChange={onChange} />);
     const editor = await screen.findByRole("textbox", { name: "Comments" });
     await waitFor(() => expect(screen.getByRole("button", { name: "Bold" })).toBeEnabled());
-    await pressMod(editor, "a");
-    await press("Bold");
+    pressMod(editor, "a");
+    press("Bold");
     rerender(<MarkdownField value={value} onChange={onChange} />);
 
-    await press("Markdown source");
+    press("Markdown source");
     const textarea = screen.getByLabelText("Comments");
     expect(textarea).toHaveValue("**word**");
     expect(screen.getByRole("button", { name: "Bold" })).toBeDisabled();
 
     fireEvent.change(textarea, { target: { value: "_changed_" } });
     rerender(<MarkdownField value={value} onChange={onChange} />);
-    await press("Markdown source");
+    press("Markdown source");
     const reloaded = await screen.findByRole("textbox", { name: "Comments" });
     await waitFor(() => expect(reloaded.querySelector("em")).toHaveTextContent("changed"));
   });

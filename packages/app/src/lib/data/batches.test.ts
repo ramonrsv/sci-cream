@@ -9,7 +9,7 @@ import { expect, test, describe, beforeEach, vi } from "vitest";
 const session = vi.hoisted(() => ({ email: undefined as string | undefined }));
 
 vi.mock("@/lib/auth", () => ({
-  auth: vi.fn(async () => (session.email ? { user: { email: session.email } } : null)),
+  auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
 import { eq, sql } from "drizzle-orm";

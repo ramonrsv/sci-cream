@@ -3,7 +3,7 @@
 
 console.log("Starting TypeScript benchmarks for packages/app\n");
 
-(async () => {
+void (async () => {
   for (const bench of ["key-as-str.bench.ts"]) {
     try {
       console.log(`Running ${bench} benchmarks...`);

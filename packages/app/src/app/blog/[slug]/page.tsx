@@ -15,7 +15,7 @@ interface Props {
 }
 
 /** Returns all valid slugs for static generation. */
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getMarkdownSlugs("blog").map((slug) => ({ slug }));
 }
 

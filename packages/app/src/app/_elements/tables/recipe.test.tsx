@@ -416,11 +416,11 @@ describe("RecipeEditor", () => {
     expect(getCheckedRecipeSlotLabel(container)).toBe("Ref B");
   });
 
-  it("should keep the selected slot when left and returned to", async () => {
+  it("should keep the selected slot when left and returned to", () => {
     const { container, leaveAndReturn } = renderWithRetainedState(
       <RecipeEditor {...makeRecipeEditorProps([0, 1, 2])} persistKey="test-editor" />,
     );
-    await selectRecipeSlot(container, "Ref A");
+    selectRecipeSlot(container, "Ref A");
 
     leaveAndReturn();
 
@@ -986,7 +986,7 @@ describe("RecipeEditor", () => {
       expect(getFirstQuantityInputElement().value).toBe("10");
     });
 
-    await selectRecipeSlot(container, "Ref A");
+    selectRecipeSlot(container, "Ref A");
     expect(getCheckedRecipeSlotLabel(container)).toBe("Ref A");
     await waitFor(() => {
       expect(getFirstSearchInputElement().value).toBe("Ingredient B");
@@ -1245,7 +1245,7 @@ describe("RecipeEditor", () => {
       expect(screen.getByTitle("Add ingredients to save")).toBeDisabled();
     });
 
-    it("is disabled when the selected slot is not the main recipe", async () => {
+    it("is disabled when the selected slot is not the main recipe", () => {
       mockSignedIn();
       // Populate slot 1 (Ref A) with an otherwise-saveable recipe to isolate the slot guard
       recipeContext.recipes[1].name = "Ref Recipe";
@@ -1253,7 +1253,7 @@ describe("RecipeEditor", () => {
       recipeContext.recipes[1].ingredientRows[0].quantity = 500;
       recipeContext.recipes[1].mixTotal = 500;
       const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0, 1])} />);
-      await selectRecipeSlot(container, "Ref A");
+      selectRecipeSlot(container, "Ref A");
       // Off the main recipe, both the Save and branch buttons carry the wrong-slot title, disabled
       const controls = screen.getAllByTitle("Select main recipe to save");
       expect(controls).toHaveLength(2);
@@ -1631,7 +1631,7 @@ describe("RecipeEditor", () => {
       });
     });
 
-    it("on a reference slot, keeps the badge but hides the input and disables the branch button", async () => {
+    it("on a reference slot, keeps the badge but hides the input and disables the branch button", () => {
       mockSignedIn();
       // A saved recipe loaded into Ref A (slot 1): its version still shows, but it can't be
       // branched, so the new-version input is hidden and the always-shown branch button is disabled.
@@ -1641,7 +1641,7 @@ describe("RecipeEditor", () => {
       recipeContext.recipes[1].mixTotal = 500;
       recipeContext.recipes[1].savedRef = { recipeId: 7, versionNumber: 3 };
       const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0, 1])} />);
-      await selectRecipeSlot(container, "Ref A");
+      selectRecipeSlot(container, "Ref A");
 
       expect(screen.getByTitle("Editing version 3")).toBeInTheDocument();
       expect(screen.queryByLabelText("New version")).not.toBeInTheDocument();

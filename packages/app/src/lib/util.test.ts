@@ -33,7 +33,7 @@ describe("sleep_ms", () => {
   it("does not resolve before the specified delay", async () => {
     vi.useFakeTimers();
     let resolved = false;
-    sleep_ms(500).then(() => {
+    void sleep_ms(500).then(() => {
       resolved = true;
     });
     vi.advanceTimersByTime(499);
