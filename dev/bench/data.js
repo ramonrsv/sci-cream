@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797313324070,
+  "lastUpdate": 1797314445264,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -731779,6 +731779,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1115.75,
             "range": "64.35",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6a1f0263047eaa0a5665466b413b223af19514f6",
+          "message": "Lay out author pages as the docs, with a rail\n\nAn author page listed their recipes, then their data file's intro,\nwhich moved down the more recipes they had. The intro is now the\npage's body, titled \"Recipes by <author>\" and rendered as a docs page\nis, beside a rail of their recipes that folds into a bar below md, as\nthe docs contents do. Every author's data file must have an intro, or\nthe build fails.\n\nThe docs contents' rail and bar move into RailNav, which closes the\nbar when a link in it is followed, so entries rendered on the server\nneed no handler of their own. MarkdownArticle takes its HTML alone,\nsince an intro is no page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T00:32:25-05:00",
+          "tree_id": "469184686439297cc7ed4499c45e089ea04b1d64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6a1f0263047eaa0a5665466b413b223af19514f6"
+        },
+        "date": 1797314291324,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 66,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 63.38,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 99,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3870.13,
+            "range": "55.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 424.88,
+            "range": "9.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 424,
+            "range": "5.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 801.88,
+            "range": "10.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38187.75,
+            "range": "249.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.04,
+            "range": "1.86",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 71.33,
+            "range": "25.09",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 95.98,
+            "range": "64.49",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 911.38,
+            "range": "13.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 61.25,
+            "range": "3.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.38,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 55.63,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 167.13,
+            "range": "6.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 131.13,
+            "range": "5.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 59.87,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 45.56,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 933.38,
+            "range": "27.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1042.5,
+            "range": "39.51",
             "unit": "ms"
           }
         ]
