@@ -21,8 +21,8 @@ import {
   isFixedProfile,
   type OverviewProfile,
 } from "@/app/_elements/profile-editor";
+import { HardnessZones } from "@/app/_elements/hardness-zones";
 import { LabelledRangeMeter } from "@/app/_elements/labelled-range-meter";
-import { ScoopabilityBand } from "@/app/_elements/scoopability-band";
 import {
   KeyFilter,
   KeyFilterSelect,
@@ -35,6 +35,8 @@ import { isRecipeEmpty, type RecipeSummary } from "@/lib/recipe/recipe";
 import {
   STATUS_COUNT_WORDS,
   countStatuses,
+  hardnessAt,
+  hardnessReadingTemp,
   isGradableRange,
   rangeStatus,
   type RangeStatus,
@@ -212,10 +214,10 @@ const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Custom] = [KeyFilter.Auto
  * name, a gear opening which properties to show (on auto those the profile gives a range, in the
  * profile's order), then a chip of the issues composing the profile's ranges, if any. Under it, the
  * profile the recipe is graded against folds down to a summary: one the reader sets, or a recipe's
- * own, shown read-only. Then, where the profile ranges the serving temperature, a band of how the
- * recipe scoops; a row counting the properties at each status; and a tile per property, with its
- * value, status and range meter, as many across as fit; a property picked without a range shows
- * its value alone, ungraded.
+ * own, shown read-only. Then, where the profile ranges the serving temperature, the recipe's
+ * hardness at the middle of that range, among zones from soft to hard; a row counting the
+ * properties at each status; and a tile per property, with its value, status and range meter, as
+ * many across as fit; a property picked without a range shows its value alone, ungraded.
  *
  * `trailing` goes at the header line's right end, such as a recipe page's toggle to the table.
  * `profileDefaultOpen` says whether the profile starts unfolded, as it does by default.
@@ -270,13 +272,14 @@ export function PropertiesOverviewView({
 
   const graded = rows.flatMap(({ range }) => (range && isGradableRange(range) ? [range] : []));
 
-  // The band shows where the recipe scoops against the profile's Serving Temp range, if it has one
+  // Hardness is read at the middle of the profile's Serving Temp range, if it has one
   const servingRange = ranges.get(PropKey.ServingTemp);
-  const servingTemp = getMixProperty(main.mixProperties, PropKey.ServingTemp);
   const curve = main.mixProperties.fpd?.curves?.hardness;
-  const scoop =
-    !empty && servingRange && isGradableRange(servingRange) && curve && Number.isFinite(servingTemp)
-      ? { curve, servingTemp, range: servingRange }
+  const readingTemp =
+    servingRange && isGradableRange(servingRange) ? hardnessReadingTemp(servingRange) : undefined;
+  const hardness =
+    !empty && curve && readingTemp !== undefined
+      ? roundToCompositionValueFormat(hardnessAt(curve, readingTemp))
       : undefined;
 
   const shownProfile = isFixedProfile(profile)
@@ -320,7 +323,9 @@ export function PropertiesOverviewView({
       >
         {issues.length > 0 && <IssuesChip label="Profile issues" issues={issues} />}
       </PanelHeader>
-      {scoop && <ScoopabilityBand {...scoop} />}
+      {readingTemp !== undefined && hardness !== undefined && (
+        <HardnessZones temp={readingTemp} hardness={hardness} />
+      )}
       {rows.length > 0 && <StatusCounts statuses={rows.map((row) => row.status)} />}
       {empty || rows.length === 0 ? (
         <p className="text-secondary px-3 py-2 text-sm" data-testid="overview-empty">

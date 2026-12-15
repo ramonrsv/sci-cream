@@ -19,8 +19,8 @@ import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-p
 import type { ProfileProps } from "@/app/_elements/profile-editor";
 import { DEFAULT_PROFILE_SETTING } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { formatCompositionValue } from "@/lib/comp-value-format";
-import { rangeStatus } from "@/lib/sci-cream/overview";
+import { formatCompositionValue, roundToCompositionValueFormat } from "@/lib/comp-value-format";
+import { getHardnessZone, hardnessAt, rangeStatus } from "@/lib/sci-cream/overview";
 import { Color } from "@/lib/styles/colors";
 
 import { RecipeID } from "@/__tests__/assets";
@@ -288,10 +288,10 @@ describe("PropertiesOverviewPanel", () => {
       const greens = rows.filter((row) => row.getAttribute("data-status") === Color.GraphGreen);
       const counts = screen.getByTestId("overview-counts");
       expect(screen.getByTestId("panel-header").contains(counts)).toBe(false);
-      // Under the header and the scoopability band
-      const band = screen.getByTestId("overview-scoop-band");
-      expect(screen.getByTestId("panel-header").nextElementSibling).toBe(band);
-      expect(band.nextElementSibling).toBe(counts);
+      // Under the header and the hardness zones
+      const hardness = screen.getByTestId("overview-hardness");
+      expect(screen.getByTestId("panel-header").nextElementSibling).toBe(hardness);
+      expect(hardness.nextElementSibling).toBe(counts);
       expect(counts).toHaveAttribute("role", "status");
       const green = counts.querySelector<HTMLElement>(`[data-status="${Color.GraphGreen}"]`)!;
       // The count and its short word, on a fill of its color; the full meaning in its tooltip.
@@ -334,23 +334,41 @@ describe("PropertiesOverviewPanel", () => {
       }
     });
 
-    it("should show how the recipe scoops against the Serving Temp range, above the counts", () => {
-      expect(ICE_CREAM_RANGES.has(PropKey.ServingTemp)).toBe(true);
+    it("should show the hardness at the middle of the Serving Temp range, above the counts", () => {
+      expect(ICE_CREAM_RANGES.get(PropKey.ServingTemp)?.acceptable).toEqual({ min: -18, max: -10 });
       renderMain();
-      const band = screen.getByTestId("overview-scoop-band");
-      expect(band.nextElementSibling).toBe(screen.getByTestId("overview-counts"));
-      const temp = getMixProperty(main.mixProperties, PropKey.ServingTemp);
-      expect(screen.getByTestId("overview-scoop-temp")).toHaveTextContent(temp.toFixed(1));
+      const hardness = screen.getByTestId("overview-hardness");
+      expect(hardness.nextElementSibling).toBe(screen.getByTestId("overview-counts"));
+      expect(screen.getByTestId("overview-hardness-label")).toHaveTextContent("Hardness at -14°C");
+      const at14 = getMixProperty(main.mixProperties, PropKey.HardnessAt14C);
+      expect(screen.getByTestId("overview-hardness-figure")).toHaveTextContent(
+        `${formatCompositionValue(at14).trim()}%`,
+      );
+      expect(screen.getByTestId("overview-hardness-zone")).toHaveTextContent(
+        getHardnessZone(roundToCompositionValueFormat(at14)!).label,
+      );
     });
 
-    it("should leave the band out without a Serving Temp range, or a recipe", () => {
+    it("should read the hardness at the middle of a warmer Serving Temp range", () => {
+      const serving = { acceptable: { min: -14, max: -8 }, ideal: null };
+      const ranges = new Map(ICE_CREAM_RANGES).set(PropKey.ServingTemp, serving);
+      render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
+      expect(screen.getByTestId("overview-hardness-label")).toHaveTextContent("Hardness at -11°C");
+      const at11 = hardnessAt(main.mixProperties.fpd.curves.hardness, -11);
+      expect(at11).toBeLessThan(getMixProperty(main.mixProperties, PropKey.HardnessAt14C));
+      expect(screen.getByTestId("overview-hardness-figure")).toHaveTextContent(
+        `${formatCompositionValue(at11).trim()}%`,
+      );
+    });
+
+    it("should leave the hardness out without a Serving Temp range, or a recipe", () => {
       const ranges = new Map(ICE_CREAM_RANGES);
       ranges.delete(PropKey.ServingTemp);
       render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
-      expect(screen.queryByTestId("overview-scoop-band")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("overview-hardness")).not.toBeInTheDocument();
       cleanup();
       render(<PropertiesOverviewPanel {...EMPTY_PROPS} issues={[]} />);
-      expect(screen.queryByTestId("overview-scoop-band")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("overview-hardness")).not.toBeInTheDocument();
     });
 
     it("should draw the meters flat", () => {

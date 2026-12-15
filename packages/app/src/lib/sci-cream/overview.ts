@@ -1,4 +1,4 @@
-import type { PropRange } from "@workspace/sci-cream";
+import type { CurvePoint, PropRange } from "@workspace/sci-cream";
 
 import { Color, getRangeColor } from "@/lib/styles/colors";
 
@@ -67,4 +67,61 @@ export function countStatuses(statuses: readonly RangeStatus[]): { color: Color;
     color,
     count: statuses.filter((status) => status.color === color).length,
   }));
+}
+
+/**
+ * The hardness, in %, of a mix at `temp` °C, read off its hardness curve, whose points rise in
+ * hardness as their temperature falls. Warmer than the curve's first point, the mix isn't frozen,
+ * so 0; colder than its last, the curve's last hardness. Between two points it interpolates.
+ */
+export function hardnessAt(curve: readonly CurvePoint[], temp: number): number {
+  if (curve.length === 0 || temp >= curve[0].temp) return 0;
+  for (let i = 1; i < curve.length; i++) {
+    const [warm, cold] = [curve[i - 1], curve[i]];
+    if (temp >= cold.temp) {
+      const span = warm.temp - cold.temp;
+      const frac = span > 0 ? (warm.temp - temp) / span : 1;
+      return warm.x_axis + frac * (cold.x_axis - warm.x_axis);
+    }
+  }
+  return curve[curve.length - 1].x_axis;
+}
+
+/** The temperature, in °C, to read a mix's hardness at for a Serving Temp range: its midpoint */
+export function hardnessReadingTemp(serving: PropRange): number {
+  return (serving.acceptable.min + serving.acceptable.max) / 2;
+}
+
+/** A span of hardness, in %, named for how a mix served within it scoops */
+export interface HardnessZone {
+  label: string;
+  min: number;
+  max: number;
+}
+
+/**
+ * Hardness values, in %, printed near the ends of the zones' track for scale, each ticked to tell
+ * it from a bound between zones. Not sourced: rounded just past the built-in recipes at -14°C.
+ */
+export const HARDNESS_SCALE_MARKS = [60, 90];
+
+/** The span of hardness, in %, the zones' track covers: the scale marks, and a little past each */
+export const HARDNESS_TRACK = { min: 58, max: 92 };
+
+/**
+ * The hardness zones at a serving temperature, in order. Estimated, with no source: the inner
+ * bounds sit about midway between built-in recipes taken as examples, read at -14°C: Grand Marnier
+ * Ice Cream (67%, soft), Standard Base (77%, standard), and Underbelly's chocolates (88%, hard).
+ */
+export const HARDNESS_ZONES: readonly HardnessZone[] = [
+  { label: "Soft", min: HARDNESS_TRACK.min, max: 72 },
+  { label: "Standard", min: 72, max: 82 },
+  { label: "Hard", min: 82, max: HARDNESS_TRACK.max },
+];
+
+/** The zone `hardness` falls in, the outer zones taking any value past their span */
+export function getHardnessZone(hardness: number): HardnessZone {
+  return (
+    HARDNESS_ZONES.find((zone) => hardness < zone.max) ?? HARDNESS_ZONES[HARDNESS_ZONES.length - 1]
+  );
 }
