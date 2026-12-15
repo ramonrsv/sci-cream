@@ -14,7 +14,6 @@
 - [ ] Increase the height of comments in `/recipes`; it's difficult to edit in such a short slot.
 - [ ] `ShareErrorNotice` and `BatchErrorNotice` are byte-identical but for their `data-testid`.
       Share one view-level notice element, distinct from the inline `ActionError`.
-- [ ] Add `height` prop to `PropertiesTable` so that it can adapt the number of properties shown.
 - [ ] Targets not selected for balancing in `Balancing` can show in `PropertiesChart`; investigate.
 - [ ] In the `PropertiesChart` tooltip, move the numeric value to the left so it does not overflow.
 - [ ] Make the reference and target ticks in `PropertiesBarChart` more visible. Also in Balancing?
@@ -47,7 +46,6 @@
 - [ ] Add a 'User Guide' navbar item to contain documentation about how to use the app.
 - [ ] Add legal pages, a privacy policy and terms of use, and link them from the home page footer.
 - [ ] Figure out how to show `sci-cream`'s beginner-friendly overview to new users of the app.
-- [ ] Add scoopability and FPD properties component with visuals.
 - [ ] Add Nutrition Facts Table component.
 - [ ] There are some `react-grid-layout` layout shifts on page refresh; it's worse on mobile.
 - [ ] Add tests to verify `/recipes` & `/ingredients`' handling of slow fetches of user content.
@@ -79,7 +77,6 @@
       to draw three rating glyphs that a 3-glyph cut does in 2.3KB, and Geist ships 728 and 889
       codepoints for Latin text. One subsetting step for all; vendored bytes pin snapshot glyphs.
 - [ ] Add the author's custom key selection to the recipe-share payload, as an optional field.
-- [ ] Add a recipe summary panel showing only the key properties, simpler than `PropertiesTable`.
 - [ ] Share built-in recipes with a link naming them, not one encoding them into the URL fragment.
 - [ ] Copy a recipe from a `/make-recipe` batch, or load it into a calculator slot (`LoadAction`).
 - [ ] Check off a whole `/make-recipe` row at once, from the ingredient name or its total cell.
@@ -99,6 +96,7 @@
 
 ## Backlog
 
+- [ ] Let the user hide calculator panels, also maybe add an edit option to enable move/resize.
 - [ ] Give make-recipe a single total-amount input that rescales every recipe to hit total amount.
 - [ ] Implement scroll restoration, so that pages return to the last point when navigating back.
 - [ ] Look into usability on vertical mobile screens; the shrinking sidebar may not be enough.
@@ -110,7 +108,6 @@
       invalid-ingredient-name red before loading, etc.), so consider adding a loading screen to
       allow all those things to settle before displaying the main page (see how Monarch does it).
 - [ ] Look into Next.js's system for displaying component placeholders to avoid layout changes.
-- [ ] Add test to check that `PropertiesTable` has no vertical scroll with default layout/filters.
 - [ ] When there are too many properties to show in `PropertiesBarChart`, it kind of silently crops
       the properties being displayed. Look into a way to either indicate the cropping, or add
       support for a horizontal scrollbar as an indicator of when `PropertiesBarChart` overflows.
@@ -168,6 +165,8 @@
 
 ## Completed
 
+- [x] Add a recipe summary panel showing only the key properties, simpler than `PropertiesTable`.
+- [x] Add scoopability and FPD properties component with visuals.
 - [x] Add a home page with a quick intro and overview, pointing to user guide, docs, etc.
 - [x] Migrate every action in `lib/data/` off its `userEmail` argument onto `requireUser()` from
       `lib/data/session.ts` — a caller-supplied email is a claim the client makes about itself, so
