@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797348537013,
+  "lastUpdate": 1797348583172,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -898754,6 +898754,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.86,
             "range": "0.61",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d353d08a8dd79bb0829a8af192643a9e9481f6c1",
+          "message": "Close out the properties overview in TODO\n\nThe recipe summary panel and the scoopability component are done; the\nPropertiesTable height prop and its no-scroll test are obsolete, the\ntable scrolling by design. Hiding calculator panels and reference\nticks on the Overview's meters move to the backlog.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T02:58:45-05:00",
+          "tree_id": "2fcb4ad2f8dab4b24d8d2b1037f0e21fd9b17384",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d353d08a8dd79bb0829a8af192643a9e9481f6c1"
+        },
+        "date": 1797348504511,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 54.23,
+            "range": "5.64",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.04,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.97,
+            "range": "1.67",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 141.5,
+            "range": "12.48",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 141.5,
+            "range": "12.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.7,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.55,
+            "range": "0.44",
             "unit": "ms"
           }
         ]
