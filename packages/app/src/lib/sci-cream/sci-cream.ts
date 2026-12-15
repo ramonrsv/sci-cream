@@ -79,7 +79,7 @@ export function makeAutoHeuristicFunction(
 
   const isCompKeyActive = (propKey: PropKey) =>
     main.ingredientRows.some((row) =>
-      isActiveValue(row.ingredient?.composition.get(propToCompKey(propKey)) ?? NaN),
+      isActiveValue(row.ingredient?.get_comp(propToCompKey(propKey)) ?? NaN),
     );
 
   const isRatioKeyActive = (propKey: PropKey) => {

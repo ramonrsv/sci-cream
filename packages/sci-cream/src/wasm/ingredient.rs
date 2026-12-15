@@ -9,7 +9,7 @@
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    composition::Composition as RustComposition,
+    composition::{CompKey, Composition as RustComposition, RatioKey},
     ingredient::{Category, Ingredient as RustIngredient, IntoIngredient},
     specs::IngredientSpec,
     wasm::{Composition, JsResult},
@@ -28,6 +28,9 @@ pub struct Ingredient {
     /// The category of the ingredient, e.g. [`Category::Dairy`], [`Category::Sweetener`], etc.
     pub category: Category,
     /// The [`Composition`] of the ingredient, holding its properties and data used in calculations
+    ///
+    /// Its JS getter copies the whole `Composition` on every `.composition` access: prefer
+    /// `get_comp` and `get_ratio`, unless the whole `Composition` is needed.
     pub composition: Composition,
 }
 
@@ -43,6 +46,18 @@ impl Ingredient {
             category,
             composition,
         }
+    }
+
+    /// Reads a [`CompKey`] value of [`composition`](Self::composition), without its getter's copy
+    #[must_use]
+    pub fn get_comp(&self, key: CompKey) -> f64 {
+        self.composition.get(key)
+    }
+
+    /// Reads a [`RatioKey`] value of [`composition`](Self::composition), without its getter's copy
+    #[must_use]
+    pub fn get_ratio(&self, key: RatioKey) -> f64 {
+        self.composition.get_ratio(key)
     }
 
     /// Clones the `Ingredient` instance, useful when handling WASM objects in JavaScript.
@@ -106,7 +121,7 @@ pub(crate) mod tests {
 
     use super::*;
     use crate::{
-        composition::{CompKey, Composition as RustComposition},
+        composition::{CompKey, Composition as RustComposition, RatioKey},
         ingredient::Category,
         wasm::composition::Composition,
     };
@@ -135,6 +150,14 @@ pub(crate) mod tests {
         assert_eq!(ing.name, "Whole Milk");
         assert_eq!(ing.category, Category::Dairy);
         assert_eq_flt!(ing.composition.get(CompKey::Energy), 0.0);
+    }
+
+    #[test]
+    fn get_methods_read_composition() {
+        assert_eq_flt!(SUCROSE_ING.get_comp(CompKey::Energy), 10.0);
+        assert_eq_flt!(SUCROSE_ING.get_comp(CompKey::Water), 100.0);
+        assert_eq_flt!(SUCROSE_ING.get_ratio(RatioKey::StabilizersPerWater), 0.0);
+        assert_true!(SUCROSE_ING.get_ratio(RatioKey::EmulsifiersPerFat).is_nan());
     }
 
     #[test]

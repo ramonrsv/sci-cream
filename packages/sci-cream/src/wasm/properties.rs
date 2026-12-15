@@ -25,6 +25,9 @@ pub struct MixProperties {
     /// Total amount of the mix in grams
     pub total_amount: f64,
     /// Composition properties of the mix
+    ///
+    /// Its JS getter copies the whole `Composition` on every `.composition` access: prefer
+    /// `get_comp` and `get_ratio`, unless the whole `Composition` is needed.
     pub composition: Composition,
     /// [Freezing Point Depression (FPD)](crate::docs#freezing-point-depression)
     ///

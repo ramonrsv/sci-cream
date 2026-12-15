@@ -523,10 +523,9 @@ const recipeLines = NEW_RECIPE.map(
 const recipe = new Recipe("Chocolate Ice Cream", recipeLines);
 const mix_properties = recipe.calculate_mix_properties();
 
-const comp = mix_properties.composition;
-expect(comp.get(CompKey.Energy)).toBeCloseTo(231.914);
-expect(comp.get(CompKey.MilkFat)).toBeCloseTo(13.637);
-expect(comp.get(CompKey.Lactose)).toBeCloseTo(4.817);
+expect(mix_properties.get_comp(CompKey.Energy)).toBeCloseTo(231.914);
+expect(mix_properties.get_comp(CompKey.MilkFat)).toBeCloseTo(13.637);
+expect(mix_properties.get_comp(CompKey.Lactose)).toBeCloseTo(4.817);
 // ...
 
 expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
@@ -559,7 +558,7 @@ import {
 const bridge = new WasmBridge(new_ingredient_database_seeded_from_embedded_data());
 const mix_properties = bridge.calculate_recipe_mix_properties(RECIPE);
 
-expect(mix_properties.composition.get(CompKey.Energy)).toBeCloseTo(231.914);
+expect(mix_properties.get_comp(CompKey.Energy)).toBeCloseTo(231.914);
 // ...
 expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
 // ...

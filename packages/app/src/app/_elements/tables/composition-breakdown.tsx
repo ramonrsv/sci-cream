@@ -85,12 +85,12 @@ export function CompositionBreakdown({
 
   /**
    * Formats a per-ingredient composition cell value, applying the current qtyToggle, or returns an
-   * empty string if the row has no ingredient or no found composition data for that ingredient.
+   * empty string if the row has no ingredient.
    */
   const formattedCompCell = (row: IngredientRow, compKey: CompKey) => {
-    return row.ingredient && row.ingredient.composition
+    return row.ingredient
       ? applyQtyToggleAndFormat(
-          row.ingredient.composition.get(compKey),
+          row.ingredient.get_comp(compKey),
           row.quantity,
           recipe.mixTotal,
           qtyToggle,
@@ -232,7 +232,7 @@ export function CompositionBreakdownView({
   /** Returns `true` if every ingredient row has a zero (or absent) value for the given comp key */
   const isPropEmpty = (compKey: CompKey) => {
     return recipe.ingredientRows.every((row) => {
-      return row.ingredient === undefined || row.ingredient.composition?.get(compKey) === 0.0;
+      return row.ingredient === undefined || row.ingredient.get_comp(compKey) === 0.0;
     });
   };
 
