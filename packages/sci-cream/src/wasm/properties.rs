@@ -9,7 +9,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::{
     composition::{CompKey, Composition as RustComposition, RatioKey},
-    fpd::{FPD, FpdKey},
+    fpd::{CurveKey, FPD, FpdKey},
     properties::MixProperties as RustMixProperties,
     wasm::Composition,
 };
@@ -57,6 +57,14 @@ impl MixProperties {
     pub fn get_fpd(&self, key: FpdKey) -> f64 {
         self.fpd.get(key)
     }
+
+    /// Reads the `key` curve's temperatures in °C, without the getters' clones
+    ///
+    /// The temperature at index `i` is the curve's at x value `i`.
+    #[must_use]
+    pub fn get_fpd_curve(&self, key: CurveKey) -> Vec<f64> {
+        self.fpd.curves.get(key).iter().map(|point| point.temp).collect()
+    }
 }
 
 impl From<RustMixProperties> for MixProperties {
@@ -84,8 +92,12 @@ impl From<MixProperties> for RustMixProperties {
 mod tests {
     use std::sync::LazyLock;
 
-    use crate::tests::asserts::shadow_asserts::assert_eq;
+    use strum::IntoEnumIterator;
+
+    use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
     use crate::tests::asserts::*;
+
+    use crate::tests::assets::reference_recipe_properties;
 
     use super::*;
 
@@ -116,6 +128,16 @@ mod tests {
         assert_true!(mix.get_ratio(RatioKey::EmulsifiersPerFat).is_nan());
         assert_eq_flt!(mix.get_fpd(FpdKey::FPD), 0.0);
         assert_eq_flt!(mix.get_fpd(FpdKey::HardnessAt14C), 75.0);
+    }
+
+    #[test]
+    fn get_fpd_curve_reads_each_curves_temperatures() {
+        let mix = MixProperties::from(reference_recipe_properties("Ice Cream Science", "Chocolate Ice Cream"));
+        for key in CurveKey::iter() {
+            let temps: Vec<f64> = mix.fpd.curves.get(key).iter().map(|point| point.temp).collect();
+            assert_eq!(mix.get_fpd_curve(key), temps, "{key:?}");
+        }
+        assert_ne!(mix.get_fpd_curve(CurveKey::FrozenWater), mix.get_fpd_curve(CurveKey::Hardness));
     }
 
     #[test]

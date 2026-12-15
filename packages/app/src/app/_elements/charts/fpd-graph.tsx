@@ -16,6 +16,8 @@ import {
   type ScriptableScaleContext,
 } from "chart.js";
 
+import { CurveKey } from "@workspace/sci-cream";
+
 import { RecipeSummary } from "@/lib/recipe/recipe";
 import { ChartLegend, type LegendEntry } from "@/app/_elements/charts/chart-legend";
 import { useThemeRepaint } from "@/lib/theme";
@@ -142,14 +144,20 @@ export function FpdGraph({
     datasets: recipes.flatMap(({ recipe, isMain }) => {
       const recipeColor = recipeColorOf(isMain);
 
-      const curves = recipe.mixProperties.fpd!.curves!;
+      /** The `key` curve's temperatures, those at or above 0°C as NaN, left unplotted */
+      const plotted = (key: CurveKey) =>
+        Array.from(recipe.mixProperties.get_fpd_curve(key), (temp) => (temp >= 0 ? NaN : temp));
       const borderWidth = isMain ? MAIN_LINE_WIDTH : REF_LINE_WIDTH;
       const borderColor = recipeColor;
       const recipeLabel = isMain ? "" : ` (${recipe.name || recipe.id})`;
 
       const lines = [
-        { lineLabel: "Hardness", curve: curves.hardness },
-        { lineLabel: "Frozen Water", borderDash: FROZEN_WATER_DASH, curve: curves.frozen_water },
+        { lineLabel: "Hardness", curve: plotted(CurveKey.Hardness) },
+        {
+          lineLabel: "Frozen Water",
+          borderDash: FROZEN_WATER_DASH,
+          curve: plotted(CurveKey.FrozenWater),
+        },
       ];
 
       return lines.map(({ lineLabel, borderDash, curve }) => ({
@@ -159,7 +167,7 @@ export function FpdGraph({
         // disambiguation, so renaming a ref recipe doesn't make its lines jump on every keystroke.
         id: `${recipe.id}:${lineLabel}`,
         label: `${lineLabel}${recipeLabel}`,
-        data: curve.map((point) => (point.temp >= 0 ? NaN : point.temp)),
+        data: curve,
         borderWidth: borderWidth,
         borderColor: borderColor,
         backgroundColor: (context: ScriptableContext<"line">) => {

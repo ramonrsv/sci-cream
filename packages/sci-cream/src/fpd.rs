@@ -78,6 +78,7 @@ impl FpdKey {
 }
 
 /// Keys for selecting one of the [`Curves`] via [`Curves::get()`]
+#[cfg_attr(feature = "wasm", wasm_bindgen)]
 #[derive(EnumIter, Hash, PartialEq, Eq, Copy, Clone, Debug)]
 pub enum CurveKey {
     /// The [frozen water](Curves::frozen_water) curve
@@ -1677,6 +1678,17 @@ mod tests {
 
         assert_eq!(curves.get(CurveKey::FrozenWater), curves.frozen_water.as_slice());
         assert_eq!(curves.get(CurveKey::Hardness), curves.hardness.as_slice());
+    }
+
+    #[test]
+    fn computed_curves_points_sit_at_the_x_value_of_their_index() {
+        for method in [FpdMethod::GoffHartel, FpdMethod::SciCream] {
+            let curves = compute_fpd_curves(*REF_COMP_WITH_HF, DEFAULT_PAC_TO_FPD_METHOD, method).unwrap();
+            for key in CurveKey::iter() {
+                let x_axes: Vec<f64> = curves.get(key).iter().map(|point| point.x_axis).collect();
+                assert_eq!(x_axes, (0..100).map(f64::from).collect::<Vec<_>>(), "{method:?} {key:?}");
+            }
+        }
     }
 
     #[test]

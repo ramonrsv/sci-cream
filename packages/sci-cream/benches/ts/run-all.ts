@@ -6,6 +6,7 @@ console.log("Starting TypeScript benchmarks for @workspace/sci-cream\n");
 (async () => {
   for (const bench of [
     "comp-value-as.bench.ts",
+    "fpd-curves.bench.ts",
     "get_ingredient_specs.bench.ts",
     "get_ingredients.bench.ts",
     "has_ingredient.bench.ts",
