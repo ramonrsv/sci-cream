@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797313003830,
+  "lastUpdate": 1797313008269,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -910646,6 +910646,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/0fa0108018b0cee805d4adefe38742cc8f5f120c"
         },
         "date": 1797300700230,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6a1f0263047eaa0a5665466b413b223af19514f6",
+          "message": "Lay out author pages as the docs, with a rail\n\nAn author page listed their recipes, then their data file's intro,\nwhich moved down the more recipes they had. The intro is now the\npage's body, titled \"Recipes by <author>\" and rendered as a docs page\nis, beside a rail of their recipes that folds into a bar below md, as\nthe docs contents do. Every author's data file must have an intro, or\nthe build fails.\n\nThe docs contents' rail and bar move into RailNav, which closes the\nbar when a link in it is followed, so entries rendered on the server\nneed no handler of their own. MarkdownArticle takes its HTML alone,\nsince an intro is no page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T00:32:25-05:00",
+          "tree_id": "469184686439297cc7ed4499c45e089ea04b1d64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6a1f0263047eaa0a5665466b413b223af19514f6"
+        },
+        "date": 1797313007522,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
