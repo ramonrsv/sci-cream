@@ -1,7 +1,7 @@
 //! Constants and utilities for [Freezing Point Depression
 //! (FPD)](crate::docs#freezing-point-depression) calculations
 
-use crate::fpd::{FpdCurvesMethod, PacToFpdMethod};
+use crate::fpd::{FpdMethod, PacToFpdMethod};
 
 #[cfg(doc)]
 use crate::fpd::{FPD, compute_pac_from_fpd_curve_point};
@@ -12,11 +12,11 @@ use crate::fpd::{FPD, compute_pac_from_fpd_curve_point};
 /// values via [`compute_pac_from_fpd_curve_point`]; methods must match the forward computation.
 pub const DEFAULT_PAC_TO_FPD_METHOD: PacToFpdMethod = PacToFpdMethod::Interpolation;
 
-/// The default [`FpdCurvesMethod`], used by [`FPD::compute_from_composition`].
+/// The default [`FpdMethod`], used by [`FPD::compute_from_composition`].
 ///
 /// Also used by `balancing::translate::translate_target_value` to invert FPD curve points to PAC
 /// values via [`compute_pac_from_fpd_curve_point`]; methods must match the forward computation.
-pub const DEFAULT_FPD_CURVES_METHOD: FpdCurvesMethod = FpdCurvesMethod::ModifiedGoffHartelCorvitto;
+pub const DEFAULT_FPD_METHOD: FpdMethod = FpdMethod::SciCream;
 
 /// Typical target serving temperature (in °C) for ice cream (Raphaelson, 2016, Hardness)[^7]
 #[doc = include_str!("../../docs/references/index/7.md")]

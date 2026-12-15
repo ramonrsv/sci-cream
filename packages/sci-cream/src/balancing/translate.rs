@@ -23,7 +23,7 @@ use crate::{
     composition::CompKey,
     constants::{
         density::abv_to_abw,
-        fpd::{DEFAULT_FPD_CURVES_METHOD, DEFAULT_PAC_TO_FPD_METHOD, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C},
+        fpd::{DEFAULT_FPD_METHOD, DEFAULT_PAC_TO_FPD_METHOD, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C},
     },
     fpd::{FpdKey, compute_pac_from_fpd_curve_point},
 };
@@ -65,7 +65,7 @@ fn translate_target_value(key: BalanceKey, value: f64) -> f64 {
 
     // Matching the forward computation's methods keeps the point inversion exact.
     let pac_at = |frozen_water: f64, fpd: f64| {
-        compute_pac_from_fpd_curve_point(frozen_water, fpd, DEFAULT_PAC_TO_FPD_METHOD, DEFAULT_FPD_CURVES_METHOD)
+        compute_pac_from_fpd_curve_point(frozen_water, fpd, DEFAULT_PAC_TO_FPD_METHOD, DEFAULT_FPD_METHOD)
             .expect("translation domain checks admit only in-domain values")
     };
 

@@ -5,7 +5,7 @@ use thiserror::Error;
 #[cfg(feature = "wasm")]
 use wasm_bindgen::JsValue;
 
-use crate::{fpd::FpdCurvesMethod, specs::Unit};
+use crate::{fpd::FpdMethod, specs::Unit};
 
 #[cfg(doc)]
 use crate::{
@@ -50,9 +50,9 @@ pub enum Error {
     /// Frozen water (or hardness) percentage is not within [0, 100]%.
     #[error("Frozen water percentage is not within [0, 100]%: {0}")]
     FrozenWaterNotWithin100Percent(f64),
-    /// FPD curves method is not supported for this operation.
-    #[error("FPD curves method is not supported for this operation: {0:?}")]
-    UnsupportedFpdCurvesMethod(FpdCurvesMethod),
+    /// FPD method is not supported for this operation.
+    #[error("FPD method is not supported for this operation: {0:?}")]
+    UnsupportedFpdMethod(FpdMethod),
     /// Composition unit is not supported for this operation.
     #[error("Composition unit is not supported for this operation: {0}")]
     UnsupportedCompositionUnit(Unit),
