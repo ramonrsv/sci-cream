@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797377077158,
+  "lastUpdate": 1797377226202,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -794446,6 +794446,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 812029,
             "range": "±0.69%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e6802fd50ce8d173165746c56771b5397147bbed",
+          "message": "Drop the app's unneeded type assertions\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose\n`no-unnecessary-type-assertion` flags them, remove each `!` and `as`\nthat doesn't change the type, or whose receiver already accepts it.\nWhere a Testing Library query or `querySelector` would infer its\nelement type from the `as`, pass it as the type argument instead:\n`getByTestId<HTMLInputElement>(…)`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:39:24-05:00",
+          "tree_id": "07ab523deda6ec63f2d7cb0619338f3b05557c5f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e6802fd50ce8d173165746c56771b5397147bbed"
+        },
+        "date": 1797377129885,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66121,
+            "range": "±0.65%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 595791,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52110,
+            "range": "±0.16%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1194433,
+            "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "94 samples"
           }
