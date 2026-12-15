@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797317681162,
+  "lastUpdate": 1797318685449,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -732598,6 +732598,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1042.5,
             "range": "39.51",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a16cf78317570c1bfec513f1656d852dc596c93a",
+          "message": "Show hardness zones in place of scoopability\n\nThe Overview's scoopability band, a temperature strip shaded by\nhardness, gives way to the recipe's hardness at the middle of its\nprofile's Serving Temp range: -14°C for ice cream, -12°C for sorbet.\nIts figure, then its label, lead a line ending in its zone, over a\ntrack of Soft, Standard, and Hard in one blue, fainter for a softer\nzone, with the bounds printed where zones meet, and 60 and 90, each\nticked, near the ends for scale.\n\nThe bounds, 72% and 82%, are estimated, with no source: about midway\nbetween built-in recipes taken as examples, read at -14°C, Grand\nMarnier Ice Cream (67%, soft), Standard Base (77%, standard), and\nUnderbelly's chocolates (88%, hard). A zone is a way of serving, not\na fault, so nothing takes a status color. The scale marks are round\nvalues just past the built-in recipes' range, the track running a\nlittle past them, 58% to 92%.\n\nReading the curve, moved from the band, now sits with the zones in\nlib/sci-cream/overview.ts, its tests with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T01:42:45-05:00",
+          "tree_id": "26d4e88cbb7df22328e7bc3bc5e7a38295fe75b9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a16cf78317570c1bfec513f1656d852dc596c93a"
+        },
+        "date": 1797318529388,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 57.63,
+            "range": "8.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 61.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 95.75,
+            "range": "6.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3434.5,
+            "range": "60.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 397.63,
+            "range": "10.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 416.25,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 798.75,
+            "range": "17.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38379,
+            "range": "602.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 69.94,
+            "range": "0.67",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 51.6,
+            "range": "86.63",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 71.34,
+            "range": "5.15",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 918,
+            "range": "24.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 61.88,
+            "range": "2.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 60.75,
+            "range": "3.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 48.38,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 55.75,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 162.88,
+            "range": "6.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 144,
+            "range": "7.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 64.41,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 50.78,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 1034,
+            "range": "12.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1125.88,
+            "range": "22.40",
             "unit": "ms"
           }
         ]
