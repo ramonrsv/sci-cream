@@ -3,9 +3,9 @@
 //!
 //! This module contains structs to represent FPD properties of ice cream mixes, including [FPD
 //! curves](crate::docs#freezing-point-depression-curve), as well as functionality to calculate
-//! these using the Goff & Hartel method (2013, p. 181)[^2], and the crate's own Sci-Cream method,
+//! these using the Goff & Hartel method (2025, p. 157)[^20], and the crate's own Sci-Cream method,
 //! which builds on it and on Corvitto's (2005, p. 243)[^3] hardness factors for cocoa and nuts.
-#![doc = include_str!("../docs/references/index/2.md")]
+#![doc = include_str!("../docs/references/index/20.md")]
 #![doc = include_str!("../docs/references/index/3.md")]
 
 use std::ops::RangeInclusive;
@@ -270,12 +270,12 @@ pub enum PacToFpdMethod {
 /// Methods for calculating [FPD curves](crate::docs#freezing-point-depression-curve)
 #[derive(Copy, Clone, Debug)]
 pub enum FpdMethod {
-    /// Goff & Hartel method (2013, p. 181)[^2]
+    /// Goff & Hartel method (2025, p. 157)[^20]
     ///
     /// See [`compute_fpd_curve_step_goff_hartel`].
-    #[doc = include_str!("../docs/references/index/2.md")]
+    #[doc = include_str!("../docs/references/index/20.md")]
     GoffHartel,
-    /// The crate's own method, building on Goff & Hartel (2013, p. 181)[^2] and Corvitto (2005,
+    /// The crate's own method, building on Goff & Hartel (2025, p. 157)[^20] and Corvitto (2005,
     /// p. 243)[^3]
     ///
     /// - From Goff & Hartel: the sucrose curve, read at PAC per 100 g of unfrozen water.
@@ -283,7 +283,7 @@ pub enum FpdMethod {
     /// - Its own: one lookup of the summed PAC, with milk salts, salt, and alcohol each as PAC.
     ///
     /// See [`compute_fpd_curve_step_sci_cream`].
-    #[doc = include_str!("../docs/references/index/2.md")]
+    #[doc = include_str!("../docs/references/index/20.md")]
     #[doc = include_str!("../docs/references/index/3.md")]
     SciCream,
 }
@@ -545,12 +545,12 @@ impl GoffHartelFpdCurveStep {
     }
 }
 
-/// Compute a single step in the FPD curve using the Goff & Hartel method (2013, p. 181)[^2]
+/// Compute a single step in the FPD curve using the Goff & Hartel method (2025, p. 157)[^20]
 ///
 /// # Errors
 ///
 /// Forwards any errors that may arise from the provided `get_fpd_from_pac` function.
-#[doc = include_str!("../docs/references/index/2.md")]
+#[doc = include_str!("../docs/references/index/20.md")]
 pub fn compute_fpd_curve_step_goff_hartel(
     composition: Composition,
     next_frozen_water: f64,
@@ -612,7 +612,7 @@ impl SciCreamFpdCurveStep {
 
 /// Compute a single step in the FPD curve using the Sci-Cream method
 ///
-/// This function implements a modified version of the Goff & Hartel method (2013, p. 181)[^2]
+/// This function implements a modified version of the Goff & Hartel method (2025, p. 157)[^20]
 /// implemented in [`compute_fpd_curve_step_goff_hartel`], with the difference that the
 /// contributions from salts in MSNF and WS are included in the PAC values, which are summed before
 /// computing FPD. This can yield significantly different results than computing FPD for each PAC
@@ -626,7 +626,7 @@ impl SciCreamFpdCurveStep {
 /// # Errors
 ///
 /// Forwards any errors that may arise from the provided `get_fpd_from_pac` function.
-#[doc = include_str!("../docs/references/index/2.md")]
+#[doc = include_str!("../docs/references/index/20.md")]
 #[doc = include_str!("../docs/references/index/3.md")]
 pub fn compute_fpd_curve_step_sci_cream(
     composition: Composition,
@@ -1013,10 +1013,10 @@ mod tests {
         );
     }
 
-    /// Ref. composition for [`REF_FROZEN_WATER_FPD`] (Goff & Hartel, 2013, Table 6.2, p. 184)[^2]
+    /// Ref. composition for [`REF_FROZEN_WATER_FPD`] (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
     ///
-    /// _10% MSNF, 2% whey solids, 12% sucrose, 4% 42DE CSS, 60% water (40% total solids)_
-    #[doc = include_str!("../docs/references/index/2.md")]
+    /// _10% MSNF, 2% whey solids, 12% sucrose, 4% 42DE CSS, and 60% water (40% total solids)_
+    #[doc = include_str!("../docs/references/index/20.md")]
     static REF_COMP: LazyLock<Composition> = LazyLock::new(|| {
         let (msnf, ws, sucrose, css_42de, total_solids) = (10.0, 2.0, 12.0, 4.0, 40.0);
 
@@ -1133,8 +1133,8 @@ mod tests {
         assert_eq_6dp!(comp.get(CompKey::TotalPAC) - comp.get(CompKey::HF), 16.588_849);
     }
 
-    /// Reference freezing curve for [`REF_COMP`] (Goff & Hartel, 2013, Table 6.2, p. 184)[^2]
-    #[doc = include_str!("../docs/references/index/2.md")]
+    /// Reference freezing curve for [`REF_COMP`] (Goff & Hartel, 2025, Table 5.2, p. 160)[^20]
+    #[doc = include_str!("../docs/references/index/20.md")]
     static REF_COMP_FREEZING_CURVE: LazyLock<Vec<GoffHartelFpdCurveStep>> = LazyLock::new(|| {
         [
             // (fw, w,    se,  fpd_se, fpd_sa, fpd_t)

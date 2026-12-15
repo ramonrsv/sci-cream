@@ -44,8 +44,8 @@ be controlled. The equivalent concentration of sucrose in water corresponds more
 actual observed freezing point depression. The term Absolute PAC (Abs. PAC, APAC), coined by
 Underbelly (Raphaelson, 2023, Appendix 3)[^1], represents this ratio, and is calculated as PAC
 divided by total water. Indeed, SE/water (g/100g of water) is used in the Goff-Hartel method (Goff &
-Hartel, 2013, p. 181)[^2] for calculating a FPD Curve, looking up from an empirical table of
-freezing point depression of sucrose solutions (Goff & Hartel, 2013, Table 6.1, p. 182)[^2].
+Hartel, 2025, p. 157)[^20] for calculating a FPD Curve, looking up from an empirical table of
+freezing point depression of sucrose solutions (Goff & Hartel, 2025, Table 5.1, p. 160)[^20].
 
 ## Freezing Point Depression Curve
 

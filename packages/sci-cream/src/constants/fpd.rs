@@ -32,23 +32,23 @@ pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]
 ///
 /// _Polynomial equation with intercept through zero derived from regression model where g
-/// sucrose/100 g water is graphed against FPD °C._ (Goff & Hartel, 2013, Table 6.3.c, p. 186)[^2]
-#[doc = include_str!("../../docs/references/index/2.md")]
+/// sucrose/100 g water is graphed against FPD °C._ (Goff & Hartel, 2025, Table 5.3.c, p. 162)[^20]
+#[doc = include_str!("../../docs/references/index/20.md")]
 pub const PAC_TO_FPD_POLY_COEFFS: [f64; 3] = [-0.00009, -0.0612, 0.0];
 
 /// Freezing Point Depression (FPD) constant (°C) for salts contained in MSNF and WS
 ///
 /// _The freezing point depression for salts (°C) contained in MSNF and WS, ... based on the
-/// average molecular weight and concentration of salts present in milk._ (Goff & Hartel, 2013,
-/// p.183)[^2]
-#[doc = include_str!("../../docs/references/index/2.md")]
+/// average molecular weight and concentration of the salts present in milk._ (Goff & Hartel,
+/// 2025, p. 158)[^20]
+#[doc = include_str!("../../docs/references/index/20.md")]
 pub const FPD_CONST_FOR_MSNF_WS_SALTS: f64 = -2.37;
 
 /// PAC to FPD lookup table
 ///
-/// Table of empirical measurements, referenced from  _Freezing point depression (°C) below 0°C
-/// of sucrose solutions (g/100g water)_ (Goff & Hartel, 2013, Table 6.1, p. 182)[^2]
-#[doc = include_str!("../../docs/references/index/2.md")]
+/// Table of empirical measurements, referenced from _Freezing point depression (°C) below 0 °C
+/// of sucrose solutions (g/100 g water)_ (Goff & Hartel, 2025, Table 5.1, p. 160)[^20]
+#[doc = include_str!("../../docs/references/index/20.md")]
 pub const PAC_TO_FPD_TABLE: [(u32, f64); 61] = [
     // (g Sucrose/100g water, FPD (°C))
     (0, 0.00),
@@ -117,11 +117,11 @@ pub const PAC_TO_FPD_TABLE: [(u32, f64); 61] = [
 /// Reference table for Corvitto PAC to serving temperature (Corvitto, 2005, p. 78)[^3]
 ///
 /// For most standard ice cream mixes this roughly matches the FPD at ~70% frozen water
-/// calculated using the Goff & Hartel method (2013, p. 181)[^2] with
+/// calculated using the Goff & Hartel method (2025, p. 157)[^20] with
 /// [`PAC_TO_FPD_POLY_COEFFS`], adjusting [`PAC::sugars`](field@crate::composition::PAC::sugars) to
 /// match the PAC in this table, but ignoring the contributions to FPD by salts present in
 /// MSNF and WS - Corvitto seems to have ignored these.
-#[doc = include_str!("../../docs/references/index/2.md")]
+#[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/3.md")]
 pub const CORVITTO_PAC_TO_SERVING_TEMP_TABLE: [(f64, f64); 9] = [
     // (pac, serving_temp)
