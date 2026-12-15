@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797372719541,
+  "lastUpdate": 1797372817052,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -943135,6 +943135,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2715.95,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff43963adb956af1b971e8b3f642101dfe20eccc",
+          "message": "Read the FPD curves without WASM copies\n\nThe fpd, curves, and curve getters each clone into new WASM objects,\nevery point its own, which FpdGraph left unfreed on each render.\nget_fpd_curve returns a curve's temperatures as a Float64Array,\nread in place, and CurveKey, now exported, selects the curve.\n\nfpd-curves.bench.ts, both curves of one recipe:\n  fpd.curves getters, every object freed      ~22,000 ops/sec\n  get_fpd_curve                               ~760,000 ops/sec\n  get_fpd_curve, mapped as the graph plots    ~210,000 ops/sec\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T12:29:16-05:00",
+          "tree_id": "98d45ca7ed9de72df4a51b73c58810b58dc934bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff43963adb956af1b971e8b3f642101dfe20eccc"
+        },
+        "date": 1797372711735,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1385.56,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.46,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2168.44,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 672.31,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 113.37,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.8,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 805.55,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2719.36,
             "unit": "KB"
           }
         ]
