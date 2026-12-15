@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797313008269,
+  "lastUpdate": 1797313028893,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -785039,6 +785039,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.48%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6a1f0263047eaa0a5665466b413b223af19514f6",
+          "message": "Lay out author pages as the docs, with a rail\n\nAn author page listed their recipes, then their data file's intro,\nwhich moved down the more recipes they had. The intro is now the\npage's body, titled \"Recipes by <author>\" and rendered as a docs page\nis, beside a rail of their recipes that folds into a bar below md, as\nthe docs contents do. Every author's data file must have an intro, or\nthe build fails.\n\nThe docs contents' rail and bar move into RailNav, which closes the\nbar when a link in it is followed, so entries rendered on the server\nneed no handler of their own. MarkdownArticle takes its HTML alone,\nsince an intro is no page.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T00:32:25-05:00",
+          "tree_id": "469184686439297cc7ed4499c45e089ea04b1d64",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6a1f0263047eaa0a5665466b413b223af19514f6"
+        },
+        "date": 1797312924351,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 67372,
+            "range": "±1.09%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 541584,
+            "range": "±1.07%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53908,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 974043,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
