@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797377263890,
+  "lastUpdate": 1797377300796,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -949090,6 +949090,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6571174ac790f63c664e3e6d4c85002c7c635ed4"
         },
         "date": 1797376532541,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.35,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.9,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2169.76,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 673.41,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 114.37,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 22.97,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 807.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2723.51,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e6802fd50ce8d173165746c56771b5397147bbed",
+          "message": "Drop the app's unneeded type assertions\n\nAhead of typescript-eslint's `recommendedTypeChecked`, whose\n`no-unnecessary-type-assertion` flags them, remove each `!` and `as`\nthat doesn't change the type, or whose receiver already accepts it.\nWhere a Testing Library query or `querySelector` would infer its\nelement type from the `as`, pass it as the type argument instead:\n`getByTestId<HTMLInputElement>(…)`.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T14:39:24-05:00",
+          "tree_id": "07ab523deda6ec63f2d7cb0619338f3b05557c5f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e6802fd50ce8d173165746c56771b5397147bbed"
+        },
+        "date": 1797377166746,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
