@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797373465052,
+  "lastUpdate": 1797374324974,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -736721,6 +736721,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 895.88,
             "range": "35.52",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff43963adb956af1b971e8b3f642101dfe20eccc",
+          "message": "Read the FPD curves without WASM copies\n\nThe fpd, curves, and curve getters each clone into new WASM objects,\nevery point its own, which FpdGraph left unfreed on each render.\nget_fpd_curve returns a curve's temperatures as a Float64Array,\nread in place, and CurveKey, now exported, selects the curve.\n\nfpd-curves.bench.ts, both curves of one recipe:\n  fpd.curves getters, every object freed      ~22,000 ops/sec\n  get_fpd_curve                               ~760,000 ops/sec\n  get_fpd_curve, mapped as the graph plots    ~210,000 ops/sec\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T12:29:16-05:00",
+          "tree_id": "98d45ca7ed9de72df4a51b73c58810b58dc934bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff43963adb956af1b971e8b3f642101dfe20eccc"
+        },
+        "date": 1797374190160,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 57.88,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 67.25,
+            "range": "6.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 99.38,
+            "range": "7.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3432.5,
+            "range": "50.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 493.5,
+            "range": "17.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 450.38,
+            "range": "5.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 989.13,
+            "range": "24.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 40617.38,
+            "range": "62.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.81,
+            "range": "2.26",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 40.74,
+            "range": "82.62",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 132.09,
+            "range": "62.14",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 931.5,
+            "range": "15.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 60.5,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 58.13,
+            "range": "2.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 48,
+            "range": "3.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 56.38,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 160.75,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 133,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 59.47,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 47.14,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 983.63,
+            "range": "40.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 1057.13,
+            "range": "27.58",
             "unit": "ms"
           }
         ]
