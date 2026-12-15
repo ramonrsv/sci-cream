@@ -7,6 +7,15 @@ const eslintConfig = [
   ...tseslint.configs.recommended,
   jsdoc.configs["flat/recommended-typescript-error"],
   {
+    languageOptions: {
+      parserOptions: {
+        projectService: { allowDefaultProject: ["*.config.mjs", "*.config.ts"] },
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: { "@typescript-eslint/no-deprecated": "warn" },
+  },
+  {
     rules: {
       "jsdoc/require-jsdoc": [
         "warn",

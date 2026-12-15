@@ -16,7 +16,7 @@ export function SignUpForm() {
   const [loading, setLoading] = useState(false);
 
   /** Validate fields, POST to the signup API, and redirect to the sign-in page on success */
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
     setError("");
 

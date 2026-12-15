@@ -126,7 +126,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-pnpm
+      - uses: ./.github/actions/setup-rust
+        with:
+          cargo-installs: wasm-pack
+      - uses: ./.github/actions/setup-node
+      # Type-aware rules read `@workspace/sci-cream`'s types, so the package is built first
+      - uses: ./.github/actions/sci-cream-package
 
       - name: Run ESLint check
         run: pnpm run lint

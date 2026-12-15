@@ -4,7 +4,7 @@ import wasm from "vite-plugin-wasm";
 import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [wasm(), dts({ bundleTypes: true, tsconfigPath: "./tsconfig.json" })],
+  plugins: [wasm(), dts({ bundleTypes: true, tsconfigPath: "./tsconfig.build.json" })],
   build: {
     lib: {
       entry: {

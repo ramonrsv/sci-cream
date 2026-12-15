@@ -76,7 +76,7 @@ test("specEntryName returns name for ingredient/alias specs", () => {
 
 test("specEntryName throws for invalid spec entry", () => {
   const invalidEntry = { invalid: "entry" } as unknown as SpecEntryJson;
-  expect(() => specEntryName(invalidEntry)).toThrowError();
+  expect(() => specEntryName(invalidEntry)).toThrow();
 });
 
 test("specEntryIntro gives an entry its data file's intro, its links resolved", () => {
@@ -228,7 +228,7 @@ test("get_spec_entry_by_name", () => {
 });
 
 test("get_spec_entry_by_name, error cases", () => {
-  expect(() => get_spec_entry_by_name("Nonexistent Ingredient")).toThrowError();
+  expect(() => get_spec_entry_by_name("Nonexistent Ingredient")).toThrow();
 });
 
 test("get_independent_ingredient_spec_by_name", () => {
@@ -242,7 +242,7 @@ test("get_independent_ingredient_spec_by_name", () => {
 });
 
 test("get_independent_ingredient_spec_by_name, error cases", () => {
-  expect(() => get_independent_ingredient_spec_by_name("Nonexistent Ingredient")).toThrowError();
+  expect(() => get_independent_ingredient_spec_by_name("Nonexistent Ingredient")).toThrow();
   // Alias entries should also be rejected
-  expect(() => get_independent_ingredient_spec_by_name("Whole Milk")).toThrowError();
+  expect(() => get_independent_ingredient_spec_by_name("Whole Milk")).toThrow();
 });
