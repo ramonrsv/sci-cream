@@ -1,4 +1,8 @@
-import type { PropRange } from "@workspace/sci-cream";
+import {
+  get_standard_hardness_x_axis_end,
+  get_standard_hardness_x_axis_start,
+  type PropRange,
+} from "@workspace/sci-cream";
 
 import { Color, getRangeColor } from "@/lib/styles/colors";
 
@@ -90,16 +94,22 @@ export const HARDNESS_SCALE_MARKS = [60, 90];
 /** The span of hardness, in %, the zones' track covers: the scale marks, and a little past each */
 export const HARDNESS_TRACK = { min: 58, max: 92 };
 
+/** Hardness (%) below which a mix is soft, the start of the crate's `STANDARD_HARDNESS_X_AXIS` */
+const STANDARD_START = get_standard_hardness_x_axis_start();
+/** Hardness (%) from which a mix is hard, the end of the crate's `STANDARD_HARDNESS_X_AXIS` */
+const STANDARD_END = get_standard_hardness_x_axis_end();
+
 /**
- * The hardness zones at a serving temperature, in order. The center is the crate's 75% hardness for
- * the ideal serving temperature. The "soft" and "hard" zones are estimated from example built-in
- * recipes that span the range, read at -14°C: Grand Marnier Ice Cream (67%, soft), Standard Base
- * (77%, standard), and Underbelly's chocolates (88%, hard).
+ * The hardness zones at a serving temperature, in order, split at the ends of the crate's standard
+ * range, 5 points either side of its 75% hardness for the ideal serving temperature. Its hard end
+ * is sourced there; its soft end is not. Built-in recipes that span the range, read at -14°C, show
+ * where the zones lie: Grand Marnier Ice Cream (67%, soft), Standard Base (77%, standard), and
+ * Underbelly's chocolates (88%, hard).
  */
 export const HARDNESS_ZONES: readonly HardnessZone[] = [
-  { label: "Soft", min: HARDNESS_TRACK.min, max: 70 },
-  { label: "Standard", min: 70, max: 80 },
-  { label: "Hard", min: 80, max: HARDNESS_TRACK.max },
+  { label: "Soft", min: HARDNESS_TRACK.min, max: STANDARD_START },
+  { label: "Standard", min: STANDARD_START, max: STANDARD_END },
+  { label: "Hard", min: STANDARD_END, max: HARDNESS_TRACK.max },
 ];
 
 /** The zone `hardness` falls in, the outer zones taking any value past their span */

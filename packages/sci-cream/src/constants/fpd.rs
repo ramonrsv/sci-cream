@@ -1,6 +1,8 @@
 //! Constants and utilities for [Freezing Point Depression
 //! (FPD)](crate::docs#freezing-point-depression) calculations
 
+use std::ops::Range;
+
 use crate::fpd::{FpdMethod, PacToFpdMethod};
 
 #[cfg(doc)]
@@ -37,6 +39,34 @@ pub const DRAW_TEMP_X_AXIS: f64 = 50.0;
 #[doc = include_str!("../../docs/references/index/4.md")]
 #[doc = include_str!("../../docs/references/index/90.md")]
 pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
+
+/// Range of hardness (%) at which ice cream counts as standard, read on the "hardness" FPD curve
+///
+/// Below its start ice cream counts as soft, and from its end as hard. The sources speak of frozen
+/// water; the hardness curve stands in for it here, as it does for [`SERVING_TEMP_X_AXIS`].
+///
+/// The end is sourced: _The products are hardened when a minimum of 80% of the water is frozen
+/// into ice crystals_ (Tetra Pak, n.d., ch. 21)[^162]. From about 50% at draw, the ice _increases
+/// to about 80% when the temperature has decreased to -18°C_ (Goff & Hartel, 2025, p. 281)[^20].
+/// This is a hardened state, not a limit on scooping.
+///
+/// The start is not sourced: no source found gives a share of frozen water at which ice cream stops
+/// being soft. It sits 5 points below [`SERVING_TEMP_X_AXIS`], as the end sits 5 points above it,
+/// so the range is centered on the serving point:
+///
+/// ```
+/// # use sci_cream::constants::fpd::{SERVING_TEMP_X_AXIS, STANDARD_HARDNESS_X_AXIS};
+/// let range = STANDARD_HARDNESS_X_AXIS;
+/// assert_eq!((range.start + range.end) / 2.0, SERVING_TEMP_X_AXIS);
+/// ```
+///
+/// Corroborated by built-in Underbelly recipes, read at -14°C:
+/// - Grand Marnier Ice Cream (67%, soft)
+/// - Standard Base (77%, standard)
+/// - Double/Single Origin Chocolate (~88%, hard)
+#[doc = include_str!("../../docs/references/index/162.md")]
+#[doc = include_str!("../../docs/references/index/20.md")]
+pub const STANDARD_HARDNESS_X_AXIS: Range<f64> = 70.0..80.0;
 
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]
 ///
@@ -185,6 +215,12 @@ mod tests {
     use crate::util::{
         fast_interpolate_pairs, interpolate_pairs, table_supports_fast_interpolation, table_supports_interpolation,
     };
+
+    #[test]
+    fn standard_hardness_starts_past_draw_and_brackets_serving() {
+        assert_true!(DRAW_TEMP_X_AXIS < STANDARD_HARDNESS_X_AXIS.start);
+        assert_true!(STANDARD_HARDNESS_X_AXIS.contains(&SERVING_TEMP_X_AXIS));
+    }
 
     #[test]
     fn pac_to_fpd_table_supports_fast_interpolation() {

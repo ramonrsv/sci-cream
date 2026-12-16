@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+### Added
+
+- `STANDARD_HARDNESS_X_AXIS` (70..80), hardness zone, 5 points either side of `SERVING_TEMP_X_AXIS`
+- WASM getters for the `*_X_AXIS` family of constants, for different hardness points and zones
+
 ### Changed
 
 - `Bridge::validate_recipe_targets` takes an optional `total_amount`, as `balance_recipe` does.
