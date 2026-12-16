@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797453186722,
+  "lastUpdate": 1797453224631,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -969808,6 +969808,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f"
         },
         "date": 1797452751013,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "95635a354a9ec9f9c58294b93ddc7dcd78f11307",
+          "message": "Add row order helpers to the recipe model\n\nAdd helpers that keep a recipe's filled rows packed in its leading\nslots, for an editor that shows only those rows. filledRows and\nisRecipeFull read them, and makeRowOrderUpdates lays rows back into\norder. On it build makeMovedRowUpdates, makeRemovedRowUpdates, which\nfrees the removed row's ingredient, and makeInsertedRowUpdates, which\nputs a row back, as Undo needs. makeBlankRow gives an empty slot a\nfresh key, and makeEmptyRecipe now uses it. Nothing calls the rest\nyet, so the editor is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T14:35:28-05:00",
+          "tree_id": "e3e71fec374cf3ff1356197862fc9081f91576d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/95635a354a9ec9f9c58294b93ddc7dcd78f11307"
+        },
+        "date": 1797453081902,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
