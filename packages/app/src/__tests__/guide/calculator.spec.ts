@@ -1,6 +1,7 @@
 import { RecipeID } from "@/__tests__/assets";
 import {
   getEvaporationInput,
+  getRecipeEditorBatchSizeInput,
   getRecipeEditorSlotToggle,
   goToPageAndPasteRecipes,
 } from "@/__tests__/e2e/util";
@@ -19,11 +20,22 @@ guideShot("recipe editor", async ({ page, browserName }) => {
     frame: panel,
     callouts: [
       { label: "A", target: getRecipeEditorSlotToggle(page) },
-      // Its label starts at its left edge, which a box pulled in to clear Batch would run over
-      { label: "B", target: getEvaporationInput(page).locator(".."), outset: { left: 6 } },
-      { label: "C", target: actions, placement: "top-right" },
-      { label: "D", target: nameRow, placement: "left" },
-      { label: "E", target: panel.getByTestId("recipe-editor-table-pane"), placement: "left" },
+      { label: "B", target: actions, placement: "top-right" },
+      { label: "C", target: nameRow, placement: "left" },
+      // Both labels start at the left edge, which a box pulled in to clear a neighbour would cover
+      {
+        label: "D",
+        target: getRecipeEditorBatchSizeInput(page).locator(".."),
+        placement: "left",
+        outset: { left: 6 },
+      },
+      {
+        label: "E",
+        target: getEvaporationInput(page).locator(".."),
+        placement: "right",
+        outset: { left: 6 },
+      },
+      { label: "F", target: panel.getByTestId("recipe-editor-table-pane"), placement: "left" },
     ],
   };
 });
