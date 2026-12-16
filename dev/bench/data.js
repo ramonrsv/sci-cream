@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379892139,
+  "lastUpdate": 1797379897552,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -927818,6 +927818,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/68f7ddf59791bb95a6d06b38e8d96b70b4bc88db"
         },
         "date": 1797379689609,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fcc6df2ed05372eb0a6f16520f5df5111451e40d",
+          "message": "Read the tests' single values without copies\n\nThe tests and the e2e and visual helpers that read one composition\nvalue through the `composition` getter now read it through `get_comp`\nand `get_ratio`, as the app does. Those that need the whole\n`Composition` keep the getter.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:52:57-05:00",
+          "tree_id": "3f430c4fa8341e6bd21473321c8962f913e88a36",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fcc6df2ed05372eb0a6f16520f5df5111451e40d"
+        },
+        "date": 1797379896639,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
