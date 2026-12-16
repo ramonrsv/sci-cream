@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797396084071,
+  "lastUpdate": 1797396105955,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -803750,6 +803750,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.61%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881",
+          "message": "Replace HardnessAt14C with a sourced DrawTemp\n\nFpdKey::DrawTemp reads the hardness curve at DRAW_TEMP_X_AXIS, 50:\nabout half the water is frozen at draw (Goff & Hartel, 2025, p. 281),\nas Goff's e-book, Tetra Pak, Gallagher (2024) and Warren (2015) also\ngive. It replaces HardnessAt14C, a hardness at one style's temperature,\nwhich the app reads per profile from the curve. A temperature at a\nfixed fraction holds across styles. Under Corvitto, DrawTemp is NaN.\n\nSERVING_TEMP_X_AXIS stays at 75, now cited to Corvitto (p. 81), Clarke\n(2004, p. 143), and the e-book's 72% at -16°C. TARGET_SERVING_TEMP_14C\nis removed.\n\nAs a balancing target, DrawTemp translates to AbsNetPAC, as ServingTemp\ndoes. The properties table shows FPD, Draw Temp and Serving Temp by\ndefault. Tetra Pak, Gallagher, Warren and the Global Cold Chain\nFoundation join the bibliography.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T23:17:31-05:00",
+          "tree_id": "49dd4760e716db1d55851752adeb930f1cb32ed7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881"
+        },
+        "date": 1797395966519,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44694,
+            "range": "±0.93%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 447007,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33714,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 823132,
+            "range": "±0.19%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
