@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797461093113,
+  "lastUpdate": 1797461097905,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -948711,6 +948711,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ae35c0e6b69365ab05a07442de73dd421cbf6613"
         },
         "date": 1797460923046,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "45ab0354c0981687731e8ca484073df0044ebc40",
+          "message": "Add visual tests for the freezing curves panel\n\nCover the Freezing Curves panel beyond its default Focus range: the\nFull range with its storage freezer line, for all three recipes and\nfor the main one alone, both ranges in the dark theme, a readout set\nwith the arrow keys and one set with the pointer, and the chart at a\nphone's width with all three recipes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "97ffd7fa7234062e0789a1713d97b0f096580d4b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/45ab0354c0981687731e8ca484073df0044ebc40"
+        },
+        "date": 1797461096969,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
