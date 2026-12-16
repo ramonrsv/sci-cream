@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797455638566,
+  "lastUpdate": 1797455748610,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -927119,6 +927119,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.03,
             "range": "0.84",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af17136248c382651cacf4c0fc44d0014d442bc4",
+          "message": "Pull CI's Postgres image from the ECR mirror\n\nPull postgres:17 from AWS's public mirror of Docker Hub's official\nimages instead of Docker Hub, whose anonymous limit, shared by the\nrunners' IPs, failed jobs with 429s before any step ran. App CI's\nservices name it once, as a postgres-image anchor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:07:09-05:00",
+          "tree_id": "f4cdeb41f2884e9978982c6f798b94c1588a0c93",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af17136248c382651cacf4c0fc44d0014d442bc4"
+        },
+        "date": 1797455607902,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.39,
+            "range": "8.12",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.29,
+            "range": "7.61",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.2,
+            "range": "7.64",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 206.5,
+            "range": "13.56",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 206.5,
+            "range": "13.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.55,
+            "range": "7.77",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.76,
+            "range": "0.71",
             "unit": "ms"
           }
         ]
