@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797461961745,
+  "lastUpdate": 1797461966878,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -950476,6 +950476,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/45ab0354c0981687731e8ca484073df0044ebc40"
         },
         "date": 1797461096969,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "adea7f40fb9b748fa36912ad708601a43216ada2",
+          "message": "Shade the serving range on the freezing curves\n\nThe Freezing Curves panel now shades the calculator profile's Serving\nTemp range in a green band across the chart, its edges ruled and\nlabelled, and colors each recipe's serving temperature as the Overview\ngrades it: green inside the range, orange just outside, red past that.\nAn ideal band, where a profile has one, is green and the rest of the\nrange yellow. The first freezing and draw labels move under the band's\nlabel where the two would meet. The home page's figure is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:50:50-05:00",
+          "tree_id": "55bac670cf76ef27fbc6c611217097f13b7e77c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/adea7f40fb9b748fa36912ad708601a43216ada2"
+        },
+        "date": 1797461965845,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
