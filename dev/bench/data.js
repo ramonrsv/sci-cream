@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797396105955,
+  "lastUpdate": 1797396112533,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -871202,6 +871202,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1293.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881",
+          "message": "Replace HardnessAt14C with a sourced DrawTemp\n\nFpdKey::DrawTemp reads the hardness curve at DRAW_TEMP_X_AXIS, 50:\nabout half the water is frozen at draw (Goff & Hartel, 2025, p. 281),\nas Goff's e-book, Tetra Pak, Gallagher (2024) and Warren (2015) also\ngive. It replaces HardnessAt14C, a hardness at one style's temperature,\nwhich the app reads per profile from the curve. A temperature at a\nfixed fraction holds across styles. Under Corvitto, DrawTemp is NaN.\n\nSERVING_TEMP_X_AXIS stays at 75, now cited to Corvitto (p. 81), Clarke\n(2004, p. 143), and the e-book's 72% at -16°C. TARGET_SERVING_TEMP_14C\nis removed.\n\nAs a balancing target, DrawTemp translates to AbsNetPAC, as ServingTemp\ndoes. The properties table shows FPD, Draw Temp and Serving Temp by\ndefault. Tetra Pak, Gallagher, Warren and the Global Cold Chain\nFoundation join the bibliography.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T23:17:31-05:00",
+          "tree_id": "49dd4760e716db1d55851752adeb930f1cb32ed7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881"
+        },
+        "date": 1797395972987,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.6,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1044.82,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 828.18,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 995.39,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 844.27,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1011.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 805.73,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 972.94,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 807.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 974.58,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1293.5,
             "unit": "KB"
           },
           {
