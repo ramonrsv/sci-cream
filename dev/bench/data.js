@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797380435751,
+  "lastUpdate": 1797380447968,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -744879,6 +744879,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 879.13,
             "range": "26.06",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "68f7ddf59791bb95a6d06b38e8d96b70b4bc88db",
+          "message": "Read single composition values without copies\n\nThe JS getter of `composition`, on the wasm `MixProperties` and\n`Ingredient`, copies the whole `Composition` on every access. Copying\nit has genuine uses, so rather than deprecate the getter, note it in\nboth fields' docs, pointing to `get_comp` and `get_ratio`.\n\n`Ingredient` gains those two methods, as `MixProperties` has. The\ncomposition breakdown's cells and the auto heuristic read each\ningredient value through `get_comp`, and the JS example reads the\nmix's through it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:48:22-05:00",
+          "tree_id": "787b030414342c03a0ef6f7494b743b3bf812b1f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/68f7ddf59791bb95a6d06b38e8d96b70b4bc88db"
+        },
+        "date": 1797380349522,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.88,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.25,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 55.13,
+            "range": "4.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2180.13,
+            "range": "51.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 284.5,
+            "range": "2.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 294.63,
+            "range": "2.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 549.13,
+            "range": "6.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 26289.25,
+            "range": "45.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.84,
+            "range": "3.08",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.71,
+            "range": "62.20",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 70.11,
+            "range": "26.14",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 720.88,
+            "range": "7.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 41.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 37.5,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 33.25,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 116.75,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 92.75,
+            "range": "8.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.46,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.05,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 727.5,
+            "range": "22.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 776.13,
+            "range": "39.72",
             "unit": "ms"
           }
         ]
