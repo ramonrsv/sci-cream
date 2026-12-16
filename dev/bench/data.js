@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797447566574,
+  "lastUpdate": 1797447608044,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -923303,6 +923303,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.27,
             "range": "0.44",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "901f3c1a876dbc38cc4162f766e2cd10226215d4",
+          "message": "Share the standard hardness range from the crate\n\nSTANDARD_HARDNESS_X_AXIS (70..80) is the hardness range ice cream\ncounts as standard in: soft below its start, hard from its end, and\ncentered on SERVING_TEMP_X_AXIS, which a doctest checks. The end is\nsourced: ice cream is hardened once at least 80% of its water is\nfrozen (Tetra Pak, ch. 21), which it reaches at about -18°C (Goff &\nHartel, 2025, p. 281). No source gives the start, so 70% mirrors the\nend about the serving point.\n\nwasm_bindgen can't export a const, so getters expose the range's ends,\nDRAW_TEMP_X_AXIS and SERVING_TEMP_X_AXIS to JavaScript. The Overview's\nhardness zones, already at 70 and 80, now read the range's ends.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T12:51:00-05:00",
+          "tree_id": "11c4ebf9c2fae1c6448baf2cdcb470e902be88c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/901f3c1a876dbc38cc4162f766e2cd10226215d4"
+        },
+        "date": 1797447457633,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 86.75,
+            "range": "11.38",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.65,
+            "range": "6.60",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.6,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 216.5,
+            "range": "15.02",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 42,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 216.5,
+            "range": "15.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 78.25,
+            "range": "6.47",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.39,
+            "range": "0.63",
             "unit": "ms"
           }
         ]
