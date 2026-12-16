@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797380447968,
+  "lastUpdate": 1797380516833,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -955996,6 +955996,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/fcc6df2ed05372eb0a6f16520f5df5111451e40d"
         },
         "date": 1797379643855,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1384.61,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2167.59,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.98,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 115.99,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 806.13,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2724.3,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b0e920135a609f0210b2797d2b329668a3b25aab",
+          "message": "Cite Goff & Hartel's 8th edition for FPD\n\nThe FPD docs and test fixtures now cite the 8th edition (2025) in\nplace of the 7th (2013), whose method, tables, and constants it\nrepeats unchanged: the SE equation is on p. 157, the milk salts'\nconstant on p. 158, Tables 5.1 and 5.2 on p. 160, and Table 5.3's\npolynomial on p. 162.\n\nThe quotes follow its print: \"concentration of the salts\", \"0 °C\" and\n\"g/100 g water\" in Table 5.1's title, and \"and 60% water\" in the\nreference mix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:50:47-05:00",
+          "tree_id": "709c503871fc535c134f43ebbb03689838bc6ea2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b0e920135a609f0210b2797d2b329668a3b25aab"
+        },
+        "date": 1797380377853,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
