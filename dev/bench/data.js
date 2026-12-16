@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797461135875,
+  "lastUpdate": 1797461174969,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -976979,6 +976979,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ae35c0e6b69365ab05a07442de73dd421cbf6613"
         },
         "date": 1797460824983,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "45ab0354c0981687731e8ca484073df0044ebc40",
+          "message": "Add visual tests for the freezing curves panel\n\nCover the Freezing Curves panel beyond its default Focus range: the\nFull range with its storage freezer line, for all three recipes and\nfor the main one alone, both ranges in the dark theme, a readout set\nwith the arrow keys and one set with the pointer, and the chart at a\nphone's width with all three recipes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "97ffd7fa7234062e0789a1713d97b0f096580d4b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/45ab0354c0981687731e8ca484073df0044ebc40"
+        },
+        "date": 1797461061659,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
