@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797452345177,
+  "lastUpdate": 1797452487546,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -924374,6 +924374,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.39,
             "range": "0.63",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8dbff540985850c4c0734c45fdc880f0a2a6527e",
+          "message": "Add freezing curve readings for the new chart\n\nThe Freezing Curves panel is moving from chart.js to SVG, with\nsoft, scoopable and hard bands, labelled points and a Focus view\naround serving. Put the numbers it needs in plain functions first,\nso the chart and its foot table only draw them.\n\nreadFreezingCurves takes a mix's curves from get_fpd_curve as\nFloat64Arrays, plus its water, and reads between their points\nthrough the crate's x_axis_at_temp and temp_at_x_axis, so the marks\nmatch the crate's own FPD, DrawTemp and ServingTemp. On top sit the\nstandard hardness range, serving (75%) and draw (50%) on the\nhardness curve, the first freezing point, the hardness zone at a\ntemperature, and ice as a share of the mix. The zones split as the\nOverview's do, each starting at its lower edge. focusDomain frames\nthe recipes' draw, serving and the home freezer line, snapped to\n2°C, and falls back to the full chart when there is nothing to\nframe.\n\nThe crate gains HOME_FREEZER_TEMP (-18°C) and STORAGE_FREEZER_TEMP\n(-25°C), with their sources and WASM getters. The app reads every\nsuch value from the crate and leaves the sources there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T13:34:32-05:00",
+          "tree_id": "de84e1882d7c1a446d6e577d35efa8b55ea128be",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8dbff540985850c4c0734c45fdc880f0a2a6527e"
+        },
+        "date": 1797452347411,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 84.81,
+            "range": "20.80",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.95,
+            "range": "9.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.89,
+            "range": "9.75",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 214,
+            "range": "29.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 214,
+            "range": "29.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.35,
+            "range": "13.06",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.03,
+            "range": "0.84",
             "unit": "ms"
           }
         ]
