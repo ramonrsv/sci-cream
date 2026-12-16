@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379157387,
+  "lastUpdate": 1797379240589,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -910295,6 +910295,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.58,
             "range": "0.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d",
+          "message": "Deprecate the WASM MixProperties fpd getter\n\nIts JS getter clones the whole FPD, both curves included, on every\naccess. Mark it `@deprecated` in its docs, which wasm-bindgen carries\ninto the typings for `no-deprecated` to flag, and move the JS example\nand the home figure's test to `get_fpd`. The FPD curves bench keeps\nits getter case, the baseline `get_fpd_curve` replaces. A TODO item\nmakes the field private once the deprecation has shipped, dropping\nthat case with it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:39:37-05:00",
+          "tree_id": "0b7b949dcc212a89a294d26f737a25ecfc0d0600",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d7f7f0919168684fc8a5e9af8a7bd55a5e0fc2d"
+        },
+        "date": 1797379140901,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.47,
+            "range": "3.80",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.6,
+            "range": "4.46",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.54,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150.5,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150.5,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.8,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.71,
+            "range": "0.45",
             "unit": "ms"
           }
         ]
