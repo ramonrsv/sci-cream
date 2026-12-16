@@ -9,6 +9,13 @@ import {
   isRecipeEmpty,
   isRowFilled,
   lastFilledRowIndex,
+  filledRows,
+  isRecipeFull,
+  makeBlankRow,
+  makeRowOrderUpdates,
+  makeMovedRowUpdates,
+  makeRemovedRowUpdates,
+  makeInsertedRowUpdates,
   recipeHasIngredients,
   calculateMixTotal,
   effectiveMixTotal,
@@ -1432,6 +1439,192 @@ describe("Recipe Helper Functions", () => {
         resources,
       );
       expect(pasted.evaporation).toBe(0);
+    });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Row order: add, remove, and move rows
+// ---------------------------------------------------------------------------
+
+describe("Row order helpers", () => {
+  let resources: WasmResources;
+  let recipe: Recipe;
+
+  /** Fill the recipe's leading slots with the given names, 100 g each, resolved to ingredients */
+  function fill(names: string[]) {
+    const rows = names.map((name, idx) =>
+      makeUpdatedRow(recipe.ingredientRows[idx], name, "100", resources),
+    );
+    recipe = makeUpdatedRecipe(recipe, { rows }, resources);
+  }
+
+  /** The recipe after applying `updates` to it */
+  const apply = (updates: Parameters<typeof makeUpdatedRecipe>[1]) =>
+    makeUpdatedRecipe(recipe, updates, resources);
+
+  /** Names of the filled rows, in order */
+  const namesOf = (r: Recipe) => filledRows(r).map((row) => row.name);
+
+  beforeEach(() => {
+    resources = makeWasmResourcesFromEmbeddedData();
+    recipe = makeEmptyRecipe(0);
+  });
+
+  describe("makeBlankRow", () => {
+    it("gives each blank row its slot and a key no other row has", () => {
+      const a = makeBlankRow(3);
+      const b = makeBlankRow(3);
+      expect(a).toMatchObject({ index: 3, name: "", quantity: undefined, ingredient: undefined });
+      expect(a.key).toBeDefined();
+      expect(a.key).not.toBe(b.key);
+    });
+
+    it("gives every row of an empty recipe its own key", () => {
+      const keys = new Set(recipe.ingredientRows.map((row) => row.key));
+      expect(keys.size).toBe(RECIPE_TOTAL_ROWS);
+    });
+  });
+
+  describe("filledRows and isRecipeFull", () => {
+    it("lists the filled rows in slot order, skipping gaps", () => {
+      recipe.ingredientRows[4].name = "Sucrose";
+      recipe.ingredientRows[1].name = "Whole Milk";
+      recipe.ingredientRows[2].quantity = 0;
+      expect(filledRows(recipe).map((row) => row.index)).toEqual([1, 2, 4]);
+    });
+
+    it("reads a recipe as full only once every slot is filled", () => {
+      recipe.ingredientRows.forEach((row) => (row.name = "Whole Milk"));
+      expect(isRecipeFull(recipe)).toBe(true);
+      recipe.ingredientRows[7].name = "";
+      expect(isRecipeFull(recipe)).toBe(false);
+    });
+  });
+
+  describe("makeRowOrderUpdates", () => {
+    it("packs the rows into the leading slots, re-indexed, keeping their keys", () => {
+      recipe.ingredientRows[2].name = "Sucrose";
+      recipe.ingredientRows[5].name = "Whole Milk";
+      const [sucrose, milk] = filledRows(recipe);
+
+      const updated = apply(makeRowOrderUpdates(recipe, [milk, sucrose]));
+
+      expect(updated.ingredientRows[0]).toMatchObject({
+        index: 0,
+        name: "Whole Milk",
+        key: milk.key,
+      });
+      expect(updated.ingredientRows[1]).toMatchObject({
+        index: 1,
+        name: "Sucrose",
+        key: sucrose.key,
+      });
+      expect(updated.ingredientRows.slice(2).every((row) => !isRowFilled(row))).toBe(true);
+      updated.ingredientRows.forEach((row, idx) => expect(row.index).toBe(idx));
+    });
+
+    it("keeps blank slots that are already in place as they are", () => {
+      fill(["Whole Milk"]);
+      const updates = makeRowOrderUpdates(recipe, filledRows(recipe));
+      expect(updates.rows?.[5]).toBe(recipe.ingredientRows[5]);
+    });
+
+    it("refuses more rows than the recipe has slots", () => {
+      const rows = Array.from({ length: RECIPE_TOTAL_ROWS + 1 }, (_, idx) => makeBlankRow(idx));
+      expect(() => makeRowOrderUpdates(recipe, rows)).toThrow();
+    });
+  });
+
+  describe("makeMovedRowUpdates", () => {
+    beforeEach(() => fill(["Whole Milk", "Whipping Cream", "Sucrose", "Dextrose"]));
+
+    it("moves a row down, shifting the rows between up", () => {
+      const updated = apply(makeMovedRowUpdates(recipe, 0, 2));
+      expect(namesOf(updated)).toEqual(["Whipping Cream", "Sucrose", "Whole Milk", "Dextrose"]);
+    });
+
+    it("moves a row up, shifting the rows between down", () => {
+      const updated = apply(makeMovedRowUpdates(recipe, 3, 1));
+      expect(namesOf(updated)).toEqual(["Whole Milk", "Dextrose", "Whipping Cream", "Sucrose"]);
+    });
+
+    it("carries the row's grams, lock, ingredient and key with it", () => {
+      recipe.ingredientRows[0].locked = true;
+      recipe.ingredientRows[0].quantity = 250;
+      const { key, ingredient } = recipe.ingredientRows[0];
+
+      const moved = apply(makeMovedRowUpdates(recipe, 0, 3)).ingredientRows[3];
+
+      expect(moved).toMatchObject({ name: "Whole Milk", quantity: 250, locked: true, key });
+      expect(moved.ingredient).toBe(ingredient);
+    });
+
+    it("keeps the mix total, as a move changes no amount", () => {
+      expect(apply(makeMovedRowUpdates(recipe, 1, 2)).mixTotal).toBe(400);
+    });
+
+    it("refuses a position outside the filled rows", () => {
+      expect(() => makeMovedRowUpdates(recipe, 0, 4)).toThrow();
+      expect(() => makeMovedRowUpdates(recipe, -1, 0)).toThrow();
+    });
+  });
+
+  describe("makeRemovedRowUpdates", () => {
+    beforeEach(() => fill(["Whole Milk", "Whipping Cream", "Sucrose"]));
+
+    it("removes the row and shifts the rows below it up", () => {
+      const updated = apply(makeRemovedRowUpdates(recipe, 1));
+      expect(namesOf(updated)).toEqual(["Whole Milk", "Sucrose"]);
+      expect(updated.ingredientRows[1].index).toBe(1);
+      expect(updated.mixTotal).toBe(200);
+    });
+
+    it("frees the removed row's ingredient", () => {
+      const ingredient = recipe.ingredientRows[2].ingredient!;
+      const free = vi.spyOn(ingredient, "free");
+      makeRemovedRowUpdates(recipe, 2);
+      expect(free).toHaveBeenCalledOnce();
+    });
+
+    it("refuses a position outside the filled rows", () => {
+      expect(() => makeRemovedRowUpdates(recipe, 3)).toThrow();
+    });
+  });
+
+  describe("makeInsertedRowUpdates", () => {
+    it("appends a resolved row at the end with no grams", () => {
+      fill(["Whole Milk"]);
+      const updates = makeInsertedRowUpdates(recipe, 1, { name: "Sucrose" }, resources);
+      const updated = apply(updates);
+
+      expect(namesOf(updated)).toEqual(["Whole Milk", "Sucrose"]);
+      expect(updated.ingredientRows[1].quantity).toBeUndefined();
+      expect(updated.ingredientRows[1].ingredient?.name).toBe("Sucrose");
+      expect(updated.ingredientRows[1].key).toBeDefined();
+    });
+
+    it("inserts a row with its grams and lock, shifting the rows from there down", () => {
+      fill(["Whole Milk", "Sucrose"]);
+      const line = { name: "Whipping Cream", quantity: 120, locked: true };
+      const updated = apply(makeInsertedRowUpdates(recipe, 1, line, resources));
+
+      expect(namesOf(updated)).toEqual(["Whole Milk", "Whipping Cream", "Sucrose"]);
+      expect(updated.ingredientRows[1]).toMatchObject({ quantity: 120, locked: true });
+      expect(updated.mixTotal).toBe(320);
+    });
+
+    it("keeps a name that is not an ingredient, unresolved, as a paste does", () => {
+      const updated = apply(makeInsertedRowUpdates(recipe, 0, { name: "Mystery" }, resources));
+      expect(updated.ingredientRows[0]).toMatchObject({ name: "Mystery", ingredient: undefined });
+    });
+
+    it("refuses to insert into a full recipe, or past the filled rows", () => {
+      fill(["Whole Milk"]);
+      expect(() => makeInsertedRowUpdates(recipe, 2, { name: "Sucrose" }, resources)).toThrow();
+
+      recipe.ingredientRows.forEach((row) => (row.name ||= "Sucrose"));
+      expect(() => makeInsertedRowUpdates(recipe, 0, { name: "Salt" }, resources)).toThrow();
     });
   });
 });

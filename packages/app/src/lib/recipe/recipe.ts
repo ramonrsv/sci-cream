@@ -44,6 +44,11 @@ export const RECIPE_ERROR_MESSAGES: Record<DataError | RecipeError, string> = {
 /** A single row in the recipe grid, holding the name, quantity, and resolved WASM `Ingredient` */
 export interface IngredientRow {
   index: number;
+  /**
+   * Stable identity for React keys and drag and drop, unique within its recipe. It follows the row
+   * when rows move, while `index` is always the row's position. Set on the editor's rows only.
+   */
+  key?: number;
   name: string;
   quantity?: number;
   ingredient?: Ingredient;
@@ -144,18 +149,21 @@ export function makeRecipeId(recipeIdx: number): string {
   return recipeIdx === 0 ? "Recipe" : `Ref ${String.fromCharCode(64 + recipeIdx)}`;
 }
 
+/** Last {@link IngredientRow.key} handed out; keys only need to be unique, so one counter serves */
+let lastRowKey = 0;
+
+/** Create a blank ingredient row for slot `index`, with a fresh {@link IngredientRow.key} */
+export function makeBlankRow(index: number): IngredientRow {
+  return { index, key: ++lastRowKey, name: "", quantity: undefined, ingredient: undefined };
+}
+
 /** Create a blank `Recipe` at the given index with empty ingredient rows and `MixProperties` */
 export function makeEmptyRecipe(recipeIdx: number): Recipe {
   return {
     index: recipeIdx,
     id: makeRecipeId(recipeIdx),
     name: "",
-    ingredientRows: Array.from({ length: RECIPE_TOTAL_ROWS }, (_, rowIdx) => ({
-      index: rowIdx,
-      name: "",
-      quantity: undefined,
-      ingredient: undefined,
-    })),
+    ingredientRows: Array.from({ length: RECIPE_TOTAL_ROWS }, (_, rowIdx) => makeBlankRow(rowIdx)),
     mixTotal: undefined,
     mixProperties: new MixProperties(),
   };
@@ -607,6 +615,103 @@ export function makeUpdatedRow(
   }
 
   return row;
+}
+
+/** The filled rows of `recipe` (see {@link isRowFilled}), in the editor's order */
+export function filledRows(recipe: Recipe): IngredientRow[] {
+  return recipe.ingredientRows.filter(isRowFilled);
+}
+
+/**
+ * Build a {@link RecipeUpdates} that lays `rows` into the recipe's leading slots in the given
+ * order, re-indexed, and blanks every slot after them, so the filled rows stay packed at the top.
+ *
+ * Each row moves whole, with its WASM `Ingredient`, lock, and key; none is freed here. So `rows`
+ * should hold each live row at most once, and a row the caller leaves out must already be freed.
+ */
+export function makeRowOrderUpdates(recipe: Recipe, rows: IngredientRow[]): RecipeUpdates {
+  verify(
+    rows.length <= recipe.ingredientRows.length,
+    `${rows.length} rows do not fit the ${recipe.ingredientRows.length} slots of the recipe grid`,
+  );
+
+  return {
+    rows: recipe.ingredientRows.map((slot, idx) =>
+      idx < rows.length
+        ? { ...rows[idx], index: idx }
+        : isRowFilled(slot) || slot.index !== idx
+          ? makeBlankRow(idx)
+          : slot,
+    ),
+  };
+}
+
+/**
+ * Build a {@link RecipeUpdates} that moves the filled row at position `from` to position `to`,
+ * both counted among the filled rows, shifting the rows between them by one, as drag and drop does.
+ */
+export function makeMovedRowUpdates(recipe: Recipe, from: number, to: number): RecipeUpdates {
+  const rows = filledRows(recipe);
+  verify(
+    from >= 0 && from < rows.length && to >= 0 && to < rows.length,
+    `cannot move row ${from} to ${to} of ${rows.length}`,
+  );
+
+  const [moved] = rows.splice(from, 1);
+  rows.splice(to, 0, moved);
+  return makeRowOrderUpdates(recipe, rows);
+}
+
+/**
+ * Build a {@link RecipeUpdates} that removes the filled row at `position`, counted among the
+ * filled rows, shifting the rows below it up. Frees the removed row's WASM `Ingredient`.
+ */
+export function makeRemovedRowUpdates(recipe: Recipe, position: number): RecipeUpdates {
+  const rows = filledRows(recipe);
+  verify(
+    position >= 0 && position < rows.length,
+    `cannot remove row ${position} of ${rows.length}`,
+  );
+
+  const [removed] = rows.splice(position, 1);
+  removed.ingredient?.free();
+  return makeRowOrderUpdates(recipe, rows);
+}
+
+/** An ingredient row's content, without its slot or WASM object, e.g. to restore a removed row */
+export interface IngredientLine {
+  name: string;
+  quantity?: number;
+  locked?: boolean;
+}
+
+/** Returns `true` when every slot of the recipe grid holds a filled row, leaving no room to add */
+export function isRecipeFull(recipe: Recipe): boolean {
+  return filledRows(recipe).length >= recipe.ingredientRows.length;
+}
+
+/**
+ * Build a {@link RecipeUpdates} that inserts `line` as a new row at `position`, counted among the
+ * filled rows (their count appends it), shifting the rows from there down. Resolves its WASM
+ * `Ingredient` as {@link makeUpdatedRow} does. The recipe must not be full ({@link isRecipeFull}).
+ */
+export function makeInsertedRowUpdates(
+  recipe: Recipe,
+  position: number,
+  line: IngredientLine,
+  resources: WasmResources,
+): RecipeUpdates {
+  const rows = filledRows(recipe);
+  verify(!isRecipeFull(recipe), "cannot insert a row into a full recipe");
+  verify(
+    position >= 0 && position <= rows.length,
+    `cannot insert at ${position} of ${rows.length}`,
+  );
+
+  const qtyStr = line.quantity === undefined ? "" : line.quantity.toString();
+  const inserted = makeUpdatedRow(makeBlankRow(position), line.name, qtyStr, resources);
+  rows.splice(position, 0, { ...inserted, ...(line.locked && { locked: true }) });
+  return makeRowOrderUpdates(recipe, rows);
 }
 
 /**
