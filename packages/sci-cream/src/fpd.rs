@@ -209,11 +209,11 @@ pub struct Curves {
     pub frozen_water: Vec<CurvePoint>,
     /// Represents the relationship between "hardness" and temperature
     ///
-    /// "Hardness" attempts to quantity the perceived firmness of the mix at various temperatures.
-    /// If using [`FpdMethod::GoffHartel`], this curve is equivalent to the `frozen_water`
-    /// curve, frozen water percentage being a proxy for hardness. If using
-    /// [`FpdMethod::SciCream`], this curves also incorporates the effects
-    /// of hardness factors (e.g., from cocoa or nut ingredients) as per Corvitto.
+    /// "Hardness" attempts to quantify the perceived firmness of the mix at various temperatures.
+    /// Under [`FpdMethod::GoffHartel`], this curve equals the `frozen_water` curve, frozen water
+    /// being a proxy for hardness. Under [`FpdMethod::SciCream`], it also takes in Corvitto's
+    /// hardness factors, e.g. from cocoa or nut ingredients. Under [`FpdMethod::Corvitto`], which
+    /// gives no curves, its temperatures are [`f64::NAN`].
     #[cfg_attr(feature = "wasm", wasm_bindgen(getter_with_clone))]
     pub hardness: Vec<CurvePoint>,
 }
