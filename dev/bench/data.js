@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797384212654,
+  "lastUpdate": 1797384265058,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -915806,6 +915806,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.65,
             "range": "0.48",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "60e34ef173ae008b6ed700bbc56cfc7a1e3a99aa",
+          "message": "Add Corvitto's method as FpdMethod::Corvitto\n\nFpdMethod::Corvitto follows Corvitto (2005, pp. 76-78): AFP per kg of\nmix, from the sugars' PAC, salt at 100 (p. 329), and alcohol at 9\npoints per gram (p. 357), less the hardening of cocoa and nut fat,\nread to a serving temperature by the book's table. The book gives no\nfreezing point, curves, or hardness reading, so those are NaN under\nit, and the curve functions return UnsupportedFpdMethod.\ncompute_afp_corvitto gives each term as a CorvittoAfp.\n\nThe serving temperature table moves to AFP points, at the middle of\neach 20-point range, from 250.5 to 410.5, matching CorvittoAfp's\nunits and reading every range back. It is renamed\nCORVITTO_AFP_TO_SERVING_TEMP_TABLE.\n\nFPD::compute_with computes under any method. GoffHartel and SciCream\ncarry their PacToFpdMethod, so no function takes an argument a method\nignores, and DEFAULT_FPD_METHOD replaces DEFAULT_PAC_TO_FPD_METHOD.\nThe benchmarks keep their names.\n\n26 of the book's recipe tables check the method: 19 follow its rules\nwithin the book's whole-point rounding, and 7 pin where it departs,\nsuch as the cocoa hardening rounded up and the nougat paste left out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T17:55:05-05:00",
+          "tree_id": "eb2515b2f93a22679b820ffbabe1acea362405e2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/60e34ef173ae008b6ed700bbc56cfc7a1e3a99aa"
+        },
+        "date": 1797384126058,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.8,
+            "range": "9.00",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.19,
+            "range": "7.62",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.15,
+            "range": "7.65",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 209,
+            "range": "17.18",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 209,
+            "range": "17.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.61,
+            "range": "7.27",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.21,
+            "range": "0.59",
             "unit": "ms"
           }
         ]
