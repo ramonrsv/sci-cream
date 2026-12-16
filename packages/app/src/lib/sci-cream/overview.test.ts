@@ -145,9 +145,9 @@ describe("hardnessReadingTemp", () => {
 describe("getHardnessZone", () => {
   it("names the zone a hardness falls in, each zone starting at its lower bound", () => {
     expect(getHardnessZone(60).label).toBe("Soft");
-    expect(getHardnessZone(72).label).toBe("Standard");
-    expect(getHardnessZone(81.9).label).toBe("Standard");
-    expect(getHardnessZone(82).label).toBe("Hard");
+    expect(getHardnessZone(70).label).toBe("Standard");
+    expect(getHardnessZone(79.9).label).toBe("Standard");
+    expect(getHardnessZone(80).label).toBe("Hard");
   });
 
   it("gives a hardness past the track to the zone at its end", () => {

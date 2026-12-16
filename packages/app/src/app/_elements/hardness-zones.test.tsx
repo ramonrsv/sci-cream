@@ -41,10 +41,10 @@ describe("HardnessZones", () => {
     render(<HardnessZones temp={-14} hardness={67} />);
     expect(screen.getAllByText("Soft")).toEqual([screen.getByTestId("overview-hardness-zone")]);
     const bounds = screen.getAllByTestId("overview-hardness-bound");
-    expect(bounds.map((bound) => bound.textContent)).toEqual(["72", "82"]);
+    expect(bounds.map((bound) => bound.textContent)).toEqual(["70", "80"]);
     expect(bounds.map((bound) => parseFloat(bound.style.left))).toEqual([
-      expect.closeTo(41.18, 2),
-      expect.closeTo(70.59, 2),
+      expect.closeTo(35.29, 2),
+      expect.closeTo(64.71, 2),
     ]);
   });
 

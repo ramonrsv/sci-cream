@@ -91,14 +91,15 @@ export const HARDNESS_SCALE_MARKS = [60, 90];
 export const HARDNESS_TRACK = { min: 58, max: 92 };
 
 /**
- * The hardness zones at a serving temperature, in order. Estimated, with no source: the inner
- * bounds sit about midway between built-in recipes taken as examples, read at -14°C: Grand Marnier
- * Ice Cream (67%, soft), Standard Base (77%, standard), and Underbelly's chocolates (88%, hard).
+ * The hardness zones at a serving temperature, in order. The center is the crate's 75% hardness for
+ * the ideal serving temperature. The "soft" and "hard" zones are estimated from example built-in
+ * recipes that span the range, read at -14°C: Grand Marnier Ice Cream (67%, soft), Standard Base
+ * (77%, standard), and Underbelly's chocolates (88%, hard).
  */
 export const HARDNESS_ZONES: readonly HardnessZone[] = [
-  { label: "Soft", min: HARDNESS_TRACK.min, max: 72 },
-  { label: "Standard", min: 72, max: 82 },
-  { label: "Hard", min: 82, max: HARDNESS_TRACK.max },
+  { label: "Soft", min: HARDNESS_TRACK.min, max: 70 },
+  { label: "Standard", min: 70, max: 80 },
+  { label: "Hard", min: 80, max: HARDNESS_TRACK.max },
 ];
 
 /** The zone `hardness` falls in, the outer zones taking any value past their span */
