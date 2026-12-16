@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797399313819,
+  "lastUpdate": 1797400958832,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -805548,6 +805548,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.43%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73",
+          "message": "Center the hardness zones on the serving hardness\n\nThe overview's Standard zone now spans 70-80%, centered on the\ncrate's 75% hardness at the ideal serving temperature, in place of\n72-82%. Soft and Hard keep their outer bounds, and the built-in\nrecipes that span the range still mark where soft and hard lie.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:26:11-05:00",
+          "tree_id": "fd5d5556f69a0a847cad3b943d3a0426b024e6d6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73"
+        },
+        "date": 1797400878920,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 101715,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 728501,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 74465,
+            "range": "±0.15%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1538859,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
