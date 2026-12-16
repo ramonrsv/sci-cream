@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797458415989,
+  "lastUpdate": 1797458482119,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -929105,6 +929105,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.18,
             "range": "0.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a6cb3cf6f459eeb71d561ec487f0f61d07ccad66",
+          "message": "Add an SVG chart for the freezing curves\n\nDraw hardness and frozen water against temperature as plain SVG,\nready to replace the chart.js graph in the Freezing Curves panel.\n\nEach recipe wears its own category color: hardness solid, frozen\nwater dashed, the first recipe on top. Soft and hard are shaded and\nthe scoopable range is left clear between thin edges. Serving points\n(75% hard) are ringed and listed in the plot's clear corner, draw\npoints (50% hard) are ringed, and with the full range shown the\nfirst freezing points are dotted. A dotted line marks a home\nfreezer's -18°C, and with the full range shown a dashed line marks\na storage freezer's -25°C, both from the crate. The domain comes\nfrom focusDomain or FULL_DOMAIN.\n\nA readout line follows the pointer, or the arrow keys once the chart\nhas focus, and dots where each hardness line crosses it. The chart\nreports it through onReadoutChange and is a slider for it to\nassistive tech. Colors are CSS variables, so a theme change needs no\nrepaint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "08466691a1960d873cc41f2c88dec129677f01d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a6cb3cf6f459eeb71d561ec487f0f61d07ccad66"
+        },
+        "date": 1797458368240,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.46,
+            "range": "4.40",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.39,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.34,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.5,
+            "range": "4.51",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.21,
+            "range": "0.54",
             "unit": "ms"
           }
         ]
