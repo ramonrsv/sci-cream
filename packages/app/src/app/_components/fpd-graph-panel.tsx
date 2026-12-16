@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { GripVertical } from "lucide-react";
 
+import type { PropRange } from "@workspace/sci-cream";
+
 import { Recipe, filterActiveSlots } from "@/lib/recipe/recipe";
 import {
   type CurveSeries,
@@ -47,9 +49,16 @@ const RANGE_OPTIONS: SegmentedToggleOption<ChartRange>[] = [
  *
  * The main recipe and any non-empty references are drawn by {@link FreezingCurvesChart}, each in
  * its slot's category color, over {@link FreezingCurvesTable}, which reads them at the temperature
- * the chart points at, or the home freezer's -18°C.
+ * the chart points at, or the home freezer's -18°C. `servingRange`, the calculator profile's
+ * Serving Temp range, shades the chart's serving band and grades its serving labels.
  */
-export function FpdGraphPanel({ recipes }: { recipes: Recipe[] }) {
+export function FpdGraphPanel({
+  recipes,
+  servingRange,
+}: {
+  recipes: Recipe[];
+  servingRange?: PropRange;
+}) {
   const [range, setRange] = usePersistedState<ChartRange>(
     STORAGE_KEYS.fpdGraphPanelRange,
     ChartRange.Focus,
@@ -95,6 +104,7 @@ export function FpdGraphPanel({ recipes }: { recipes: Recipe[] }) {
         <FreezingCurvesChart
           series={series}
           domain={domain}
+          serving={servingRange}
           readout={readout}
           onReadoutChange={setReadout}
         />

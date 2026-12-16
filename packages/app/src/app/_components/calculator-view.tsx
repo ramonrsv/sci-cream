@@ -8,7 +8,7 @@ import {
   useContainerWidth,
   type Layout,
 } from "react-grid-layout";
-import { detectProfile, type LightRecipe } from "@workspace/sci-cream";
+import { PropKey, detectProfile, type LightRecipe } from "@workspace/sci-cream";
 
 import { CompositionBreakdownPanel } from "@/app/_components/composition-breakdown-panel";
 import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-panel";
@@ -120,6 +120,7 @@ export function CalculatorView() {
   const propertiesChartPanelProps = { recipes, ranges, targets: targetsState[STATE_VAL] };
   const profileProps = { settingState: profileSettingState, detected };
   const overviewPanelProps = { profile: profileProps, issues, main: recipes[0], ranges };
+  const fpdGraphPanelProps = { recipes, servingRange: ranges.get(PropKey.ServingTemp) };
 
   const [layouts, setLayouts] = useState<ResponsiveLayouts>(DEFAULT_GRID_LAYOUTS);
   const hydratedRef = useRef(false);
@@ -159,7 +160,7 @@ export function CalculatorView() {
     "properties":  <PropertiesPanel recipes={recipes} />,
     "composition": <CompositionBreakdownPanel recipes={recipes} />,
     "props-chart": <PropertiesChartPanel {...propertiesChartPanelProps} />,
-    "fpd-graph":   <FpdGraphPanel recipes={recipes} />,
+    "fpd-graph":   <FpdGraphPanel {...fpdGraphPanelProps} />,
     "balancing":   <BalancingPanel {...balancingPanelProps} />,
     "overview":    <PropertiesOverviewPanel {...overviewPanelProps} />,
   };

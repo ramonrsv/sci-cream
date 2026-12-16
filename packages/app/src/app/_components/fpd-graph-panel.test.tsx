@@ -103,6 +103,27 @@ describe("FpdGraphPanel", () => {
     });
   });
 
+  // ---- Serving Band ---------------------------------------------------------------------------
+
+  describe("Serving Band", () => {
+    const servingRange = { acceptable: { min: -18, max: -10 }, ideal: null };
+    const servingLabel = () => chart().querySelector('[data-mark="serve-label"]');
+
+    it("should shade the serving range it's given and grade the serving labels by it", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} servingRange={servingRange} />);
+      expect(chart().querySelector('[data-mark="serving-band"]')).toBeInTheDocument();
+      expect(servingLabel()).toHaveAttribute("data-status");
+    });
+
+    it("should show no band without a range", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      expect(chart().querySelector('[data-mark="serving-band"]')).not.toBeInTheDocument();
+      expect(servingLabel()).not.toHaveAttribute("data-status");
+    });
+  });
+
   // ---- Table ----------------------------------------------------------------------------------
 
   describe("Table", () => {

@@ -3,7 +3,9 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
-import { CategoryColor, getCssColor } from "@/lib/styles/colors";
+import type { PropRange } from "@workspace/sci-cream";
+
+import { CategoryColor, Color, StatusInk, ThemeColor, getCssColor } from "@/lib/styles/colors";
 import { type ChartDomain, FULL_DOMAIN } from "@/lib/sci-cream/freezing-curves";
 
 import { type CurveSeries, FreezingCurvesChart } from "./freezing-curves-chart";
@@ -22,6 +24,9 @@ const SERIES: CurveSeries[] = [
 
 /** The focus framing for SERIES: draw down to -22°C, past -17°C serving and the -18°C freezer */
 const FOCUS: ChartDomain = { x0: 40, x1: 100, y0: -10, y1: -22, xStep: 10, yStep: 2 };
+
+/** Ice cream's Serving Temp range, which has no ideal band */
+const ICE_CREAM_SERVING: PropRange = { acceptable: { min: -18, max: -10 }, ideal: null };
 
 const chart = () => screen.getByTestId("freezing-curves-chart");
 const marks = (mark: string) => chart().querySelectorAll(`[data-mark="${mark}"]`);
@@ -150,6 +155,119 @@ describe("FreezingCurvesChart", () => {
 
       rerender(<FreezingCurvesChart series={SERIES} domain={{ ...FULL_DOMAIN, y1: -20 }} />);
       expect(marks("storage-freezer")).toHaveLength(0);
+    });
+  });
+
+  describe("serving band", () => {
+    const serveLabels = () => [...chart().querySelectorAll('[data-mark="serve-label"]')];
+    const statuses = () => serveLabels().map((l) => l.getAttribute("data-status"));
+    const inks = () => serveLabels().map((l) => l.querySelector("text")!.getAttribute("fill"));
+    const bandRects = () => [...marks("serving-band")[0].querySelectorAll("rect")];
+    const shades = () => bandRects().map((r) => r.getAttribute("data-shade"));
+    const edges = () => [...marks("serving-edge")].map((e) => Number(e.getAttribute("y1")));
+
+    it("shows no band, and leaves the serving labels ungraded, without a range", () => {
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} />);
+      expect(marks("serving-band")).toHaveLength(0);
+      expect(marks("serving-edge")).toHaveLength(0);
+      expect(marks("serving-band-label")).toHaveLength(0);
+      expect(statuses()).toEqual([null, null]);
+      expect(inks()).toEqual([
+        getCssColor(ThemeColor.TextPrimary),
+        getCssColor(ThemeColor.TextPrimary),
+      ]);
+    });
+
+    it("shades the range across the plot, rules its edges and labels it", () => {
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={ICE_CREAM_SERVING} />);
+      // Without an ideal band, one green shade covers the whole acceptable range, edge to edge
+      expect(shades()).toEqual(["ideal"]);
+      const [band] = bandRects();
+      expect(band.getAttribute("fill")).toContain(getCssColor(Color.GraphGreen));
+      expect(edges()).toHaveLength(2);
+      expect(Number(band.getAttribute("y"))).toBeCloseTo(edges()[0]);
+      expect(Number(band.getAttribute("y")) + Number(band.getAttribute("height"))).toBeCloseTo(
+        edges()[1],
+      );
+      expect(edges()[0]).toBeLessThan(edges()[1]);
+      expect(marks("serving-band-label")[0]).toHaveTextContent("Serving -18°C to -10°C");
+    });
+
+    it("grades each serving label as the Overview does, in its status ink", () => {
+      // -14.5°C is in range; -17°C is within the margin, 15% of the range's width, below it
+      const serving: PropRange = { acceptable: { min: -16.5, max: -10 }, ideal: null };
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={serving} />);
+      expect(statuses()).toEqual([Color.GraphGreen, Color.GraphOrange]);
+      expect(inks()).toEqual([getCssColor(StatusInk.Green), getCssColor(StatusInk.Orange)]);
+    });
+
+    it("marks a serving temperature past the margin red", () => {
+      const serving: PropRange = { acceptable: { min: -14, max: -10 }, ideal: null };
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={serving} />);
+      expect(statuses()).toEqual([Color.GraphOrange, Color.GraphRedDull]);
+      expect(inks()[1]).toBe(getCssColor(StatusInk.Red));
+    });
+
+    it("shades an ideal band green and the rest of the range yellow", () => {
+      const serving: PropRange = {
+        acceptable: { min: -18, max: -10 },
+        ideal: { min: -16, max: -12 },
+      };
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={serving} />);
+      // Yellow below and above the ideal band, coldest first, with no shade over another
+      expect(shades()).toEqual(["outer", "ideal", "outer"]);
+      const [cold, ideal, warm] = bandRects();
+      expect(cold.getAttribute("fill")).toContain(getCssColor(Color.GraphYellow));
+      expect(ideal.getAttribute("fill")).toContain(getCssColor(Color.GraphGreen));
+      const end = (r: Element) => Number(r.getAttribute("y")) + Number(r.getAttribute("height"));
+      expect(end(ideal)).toBeCloseTo(Number(cold.getAttribute("y")));
+      expect(end(warm)).toBeCloseTo(Number(ideal.getAttribute("y")));
+      expect(statuses()).toEqual([Color.GraphGreen, Color.GraphYellow]);
+    });
+
+    it("cuts the band to the temperatures in view, ruling only the edges shown", () => {
+      const serving: PropRange = { acceptable: { min: -30, max: -15 }, ideal: null };
+      render(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={serving} />);
+      const [band] = bandRects();
+      const bottom = Number(band.getAttribute("y")) + Number(band.getAttribute("height"));
+      expect(edges()).toHaveLength(1);
+      expect(bottom).toBeCloseTo(300 - 34);
+    });
+
+    it("sets the first freezing label under the band's label where the two would meet", () => {
+      const labelY = () =>
+        Number(marks("freezing-label")[0].querySelector("text")!.getAttribute("y"));
+      const { rerender } = render(<FreezingCurvesChart series={SERIES} domain={FULL_DOMAIN} />);
+      const alone = labelY();
+      // A band whose label's baseline, 14px under its top, falls on the freezing label's
+      const { y0, y1 } = FULL_DOMAIN;
+      const plotHeight = 300 - 24 - 34;
+      const max = y0 - ((alone - 14 - 24) / plotHeight) * (y0 - y1);
+      const serving: PropRange = { acceptable: { min: y1, max }, ideal: null };
+      rerender(<FreezingCurvesChart series={SERIES} domain={FULL_DOMAIN} serving={serving} />);
+      const band = Number(marks("serving-band-label")[0].getAttribute("y"));
+      expect(band).toBeCloseTo(alone);
+      expect(labelY()).toBeGreaterThanOrEqual(band + 17);
+    });
+
+    it("leaves out a band out of view or empty, and the label of one too thin for it", () => {
+      const cold: PropRange = { acceptable: { min: -40, max: -30 }, ideal: null };
+      const { rerender } = render(
+        <FreezingCurvesChart series={SERIES} domain={FOCUS} serving={cold} />,
+      );
+      expect(marks("serving-band")).toHaveLength(0);
+      expect(statuses()).toEqual([Color.GraphRedDull, Color.GraphRedDull]);
+
+      const empty: PropRange = { acceptable: { min: -12, max: -12 }, ideal: null };
+      rerender(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={empty} />);
+      // An empty composed range grades nothing, as the Overview leaves it ungraded
+      expect(marks("serving-band")).toHaveLength(0);
+      expect(statuses()).toEqual([null, null]);
+
+      const thin: PropRange = { acceptable: { min: -10.5, max: -10 }, ideal: null };
+      rerender(<FreezingCurvesChart series={SERIES} domain={FOCUS} serving={thin} />);
+      expect(marks("serving-band")).toHaveLength(1);
+      expect(marks("serving-band-label")).toHaveLength(0);
     });
   });
 

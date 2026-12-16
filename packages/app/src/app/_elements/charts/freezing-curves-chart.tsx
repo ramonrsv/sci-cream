@@ -2,8 +2,18 @@
 
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useId } from "react";
 
+import type { Bounds, PropRange } from "@workspace/sci-cream";
+
 import { useElementSize } from "@/lib/hooks/use-element-size";
-import { type CategoryColor, ThemeColor, getCssColor } from "@/lib/styles/colors";
+import { isGradableRange, rangeStatus } from "@/lib/sci-cream/overview";
+import {
+  type CategoryColor,
+  Color,
+  StatusInk,
+  ThemeColor,
+  getCssColor,
+  statusInkCss,
+} from "@/lib/styles/colors";
 import { formatTemp } from "@/lib/temperature";
 import {
   type ChartDomain,
@@ -88,6 +98,34 @@ const GRID = getCssColor(ThemeColor.Border);
 const SOFT_FILL = `color-mix(in oklab, ${TEXT_SECONDARY} 6%, transparent)`;
 const HARD_FILL = `color-mix(in oklab, ${TEXT_SECONDARY} 13%, transparent)`;
 const BAND_EDGE = `color-mix(in oklab, ${TEXT_SECONDARY} 40%, transparent)`;
+/**
+ * Shades for the serving band, green and yellow as the range meters shade, though lighter, since
+ * this band spans the plot behind the curves, its ruled edges, and the ink of its label
+ */
+const servingTint = (color: Color, percent: number) =>
+  `color-mix(in oklab, ${getCssColor(color)} ${String(percent)}%, transparent)`;
+const SERVING_IDEAL_FILL = servingTint(Color.GraphGreen, 13);
+const SERVING_OUTER_FILL = servingTint(Color.GraphYellow, 13);
+const SERVING_EDGE = servingTint(Color.GraphGreen, 55);
+const SERVING_INK = getCssColor(StatusInk.Green);
+/** Height (px) the serving band needs in view for its label to fit inside it */
+const SERVING_LABEL_ROOM = 20;
+/** Where (px) the serving band's label sits: its baseline under the band's top, and its inset */
+const SERVING_LABEL_DROP = 14;
+const SERVING_LABEL_INSET = 6;
+
+/**
+ * The serving band's shades, coldest first: its ideal band green, with yellow over the rest of the
+ * acceptable range on either side, or the whole range green where there is no ideal band
+ */
+function servingBandShades({ acceptable, ideal }: PropRange): { bounds: Bounds; fill: string }[] {
+  if (!ideal) return [{ bounds: acceptable, fill: SERVING_IDEAL_FILL }];
+  return [
+    { bounds: { min: acceptable.min, max: ideal.min }, fill: SERVING_OUTER_FILL },
+    { bounds: ideal, fill: SERVING_IDEAL_FILL },
+    { bounds: { min: ideal.max, max: acceptable.max }, fill: SERVING_OUTER_FILL },
+  ].filter(({ bounds }) => bounds.max > bounds.min);
+}
 
 /** Rounds `value` to the nearest multiple of `step`, keeping one decimal clean of float noise */
 const roundTo = (value: number, step: number) =>
@@ -106,9 +144,10 @@ function ticks(from: number, to: number, step: number): number[] {
 
 /**
  * A label for one recipe's point: a dot in the recipe's color at `dot`, a thin line of that color
- * leading from `point` toward it, and the text, haloed off the curves. The text follows the dot,
- * or with `textEnd` ends there, right-aligned, as the serving labels stack. Tying each label to
- * one recipe's point keeps the draw and first freezing labels from reading as every recipe's.
+ * leading from `point` toward it, and the text, in `ink`, haloed off the curves. The text follows
+ * the dot, or with `textEnd` ends there, right-aligned, as the serving labels stack, and `status`,
+ * a serving label's grade, is kept on it as `data-status`. Tying each label to one recipe's point
+ * keeps the draw and first freezing labels from reading as every recipe's.
  */
 function PointLabel({
   mark,
@@ -117,6 +156,8 @@ function PointLabel({
   dot,
   textEnd,
   strong = false,
+  ink = TEXT,
+  status,
   children,
 }: {
   mark: string;
@@ -125,6 +166,8 @@ function PointLabel({
   dot: { x: number; y: number };
   textEnd?: number;
   strong?: boolean;
+  ink?: string;
+  status?: Color;
   children: ReactNode;
 }) {
   const color = getCssColor(recipe.color);
@@ -134,7 +177,7 @@ function PointLabel({
   const endX = point.x + (dot.x - point.x) * stop;
   const endY = point.y + (dot.y - point.y) * stop;
   return (
-    <g data-mark={mark} data-recipe={recipe.id}>
+    <g data-mark={mark} data-recipe={recipe.id} data-status={status}>
       <path
         d={`M${point.x} ${point.y}L${endX} ${endY}`}
         stroke={color}
@@ -147,7 +190,7 @@ function PointLabel({
         x={textEnd ?? dot.x + LABEL_DOT_RADIUS + 4}
         y={dot.y + FONT_SIZE / 3}
         textAnchor={textEnd === undefined ? "start" : "end"}
-        fill={TEXT}
+        fill={ink}
         fontWeight={strong ? 500 : undefined}
         paintOrder="stroke"
         stroke={SURFACE}
@@ -167,6 +210,11 @@ function PointLabel({
  * dotted line marks a home freezer's -18°C, and with the full range shown a dashed one a storage
  * freezer's -25°C.
  *
+ * `serving`, a profile's Serving Temp range, shades the temperatures a mix should serve at in a
+ * band across the plot, and colors each serving label by where its temperature falls in it, as the
+ * Overview grades it: green inside, orange just outside, red past that. Without it, as on the home
+ * page, neither shows.
+ *
  * `domain` sets what's shown, from {@link focusDomain} or {@link FULL_DOMAIN}. `readout` is a
  * temperature to read across, set by pointing at the chart or with the arrow keys once it has
  * focus, and reported through `onReadoutChange`; `undefined` hides it. The chart is a slider for
@@ -179,9 +227,11 @@ export function FreezingCurvesChart({
   domain,
   readout,
   onReadoutChange,
+  serving,
 }: {
   series: CurveSeries[];
   domain: ChartDomain;
+  serving?: PropRange;
   readout?: number;
   onReadoutChange?: (temp: number | undefined) => void;
 }) {
@@ -228,12 +278,37 @@ export function FreezingCurvesChart({
   const freezers = FREEZERS.filter(
     ({ temp, fullOnly }) => (showFull || !fullOnly) && inTemps(temp),
   );
+  // The serving band, cut to the temperatures in view; an empty composed range has none
+  const servingRange = serving && isGradableRange(serving) ? serving : undefined;
+  const bandSpan = ({ min, max }: Bounds) => {
+    const warm = Math.min(max, y0);
+    const cold = Math.max(min, y1);
+    return warm > cold ? { y: y(warm), height: y(cold) - y(warm) } : undefined;
+  };
+  const servingBand = servingRange && bandSpan(servingRange.acceptable);
+  const servingShades = servingRange ? servingBandShades(servingRange) : [];
+  const servingEdges = servingRange
+    ? [servingRange.acceptable.max, servingRange.acceptable.min].filter(inTemps)
+    : [];
+  const servingLabel =
+    servingRange && servingBand && servingBand.height >= SERVING_LABEL_ROOM
+      ? `Serving ${formatTemp(servingRange.acceptable.min, 0)} to ` +
+        formatTemp(servingRange.acceptable.max, 0)
+      : undefined;
+  /** The serving band's label's baseline and the span (px) its text covers */
+  const servingLabelBox = servingLabel &&
+    servingBand && {
+      baseline: servingBand.y + SERVING_LABEL_DROP,
+      from: left + SERVING_LABEL_INSET,
+      to: left + SERVING_LABEL_INSET + servingLabel.length * CHAR_WIDTH,
+    };
+
   const draw = first && drawTemp(first.curves);
   const freezing = first && initialFreezingPoint(first.curves);
 
   // The draw and first freezing labels name the first recipe's points, led to them in its color.
   // Each sits under every recipe's point and every line across its own width, dot to text end,
-  // where the falling curves leave room.
+  // where the falling curves leave room, and under the serving band's label where they'd meet.
   const percentAt = (px: number) => x0 + ((px - left) / plotWidth) * (x1 - x0);
   const labelY = (dotX: number, text: string, points: number[]) => {
     const endPx = dotX + LABEL_DOT_RADIUS + 4 + text.length * CHAR_WIDTH;
@@ -244,7 +319,12 @@ export function FreezingCurvesChart({
       for (let i = from; i <= to; i++) temps.push(curves.hardness[i], curves.frozenWater[i]);
     }
     const lowest = Math.max(top, ...temps.filter(shows).map(y));
-    return Math.min(lowest + POINT_LABEL_DROP, bottom - 4);
+    let below = lowest + POINT_LABEL_DROP;
+    const box = servingLabelBox;
+    if (box && dotX - LABEL_DOT_RADIUS < box.to && endPx > box.from) {
+      if (Math.abs(below - box.baseline) < SERVE_LABEL_GAP) below = box.baseline + SERVE_LABEL_GAP;
+    }
+    return Math.min(below, bottom - 4);
   };
   const drawText = draw !== undefined ? `Draw ${formatTemp(draw)}` : "";
   const drawDotX = x(DRAW_HARDNESS) + LABEL_LEAD_X;
@@ -350,6 +430,27 @@ export function FreezingCurvesChart({
             <line key={edge} x1={x(edge)} x2={x(edge)} y1={top} y2={bottom} stroke={BAND_EDGE} />
           ))}
 
+        {servingBand && (
+          <g data-mark="serving-band">
+            {servingShades.map(({ bounds, fill }) => {
+              const span = bandSpan(bounds);
+              return (
+                span && (
+                  <rect
+                    key={bounds.min}
+                    x={left}
+                    y={span.y}
+                    width={plotWidth}
+                    height={span.height}
+                    fill={fill}
+                    data-shade={fill === SERVING_IDEAL_FILL ? "ideal" : "outer"}
+                  />
+                )
+              );
+            })}
+          </g>
+        )}
+
         {ticks(y0, y1, domain.yStep).map((temp) => (
           <g key={temp}>
             {temp !== 0 && <line x1={left} x2={right} y1={y(temp)} y2={y(temp)} stroke={GRID} />}
@@ -392,6 +493,18 @@ export function FreezingCurvesChart({
           </g>
         ))}
 
+        {servingEdges.map((temp) => (
+          <line
+            key={temp}
+            x1={left}
+            x2={right}
+            y1={y(temp)}
+            y2={y(temp)}
+            stroke={SERVING_EDGE}
+            data-mark="serving-edge"
+          />
+        ))}
+
         {/* The first recipe is drawn last, so it sits on top */}
         <g clipPath={`url(#${clipId})`} fill="none" strokeLinejoin="round">
           {[...series].reverse().map((s) => (
@@ -406,6 +519,21 @@ export function FreezingCurvesChart({
             </g>
           ))}
         </g>
+
+        {servingLabel && servingBand && (
+          <text
+            x={left + SERVING_LABEL_INSET}
+            y={servingBand.y + SERVING_LABEL_DROP}
+            fill={SERVING_INK}
+            fontWeight={500}
+            paintOrder="stroke"
+            stroke={SURFACE}
+            strokeWidth={4}
+            data-mark="serving-band-label"
+          >
+            {servingLabel}
+          </text>
+        )}
 
         {series.map((s) => {
           const color = getCssColor(s.color);
@@ -478,19 +606,24 @@ export function FreezingCurvesChart({
             >
               Serve, {SERVING_HARDNESS}% hard
             </text>
-            {serveLabels.map(({ s, temp, pointY, labelY }) => (
-              <PointLabel
-                key={s.id}
-                mark="serve-label"
-                recipe={s}
-                point={{ x: x(SERVING_HARDNESS) + SERVE_RADIUS + 1, y: pointY }}
-                dot={{ x: serveDotX, y: labelY }}
-                textEnd={serveTextX}
-                strong
-              >
-                {formatTemp(temp)}
-              </PointLabel>
-            ))}
+            {serveLabels.map(({ s, temp, pointY, labelY }) => {
+              const status = servingRange && rangeStatus(temp, servingRange).color;
+              return (
+                <PointLabel
+                  key={s.id}
+                  mark="serve-label"
+                  recipe={s}
+                  point={{ x: x(SERVING_HARDNESS) + SERVE_RADIUS + 1, y: pointY }}
+                  dot={{ x: serveDotX, y: labelY }}
+                  textEnd={serveTextX}
+                  strong
+                  ink={(status && statusInkCss(status)) ?? TEXT}
+                  status={status}
+                >
+                  {formatTemp(temp)}
+                </PointLabel>
+              );
+            })}
           </g>
         )}
 
