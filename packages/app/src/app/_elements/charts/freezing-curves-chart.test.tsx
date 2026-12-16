@@ -89,8 +89,14 @@ describe("FreezingCurvesChart", () => {
       render(<FreezingCurvesChart series={SERIES} domain={FOCUS} />);
       const labels = marks("serve-labels")[0];
       expect(labels).toHaveTextContent("Serve, 75% hard");
-      const order = [...labels.querySelectorAll("[data-serve-label]")].map((l) => l.textContent);
+      const order = [...labels.querySelectorAll('[data-mark="serve-label"]')].map(
+        (l) => l.textContent,
+      );
       expect(order).toEqual(["-14.5°C", "-17.0°C"]);
+      const recipes = [...labels.querySelectorAll('[data-mark="serve-label"]')].map((l) =>
+        l.getAttribute("data-recipe"),
+      );
+      expect(recipes).toEqual(["Ref A", "Recipe"]);
     });
 
     it("labels the first recipe's draw, and its first freezing point only with the full range", () => {
@@ -102,6 +108,19 @@ describe("FreezingCurvesChart", () => {
       rerender(<FreezingCurvesChart series={SERIES} domain={FULL_DOMAIN} />);
       expect(chart()).toHaveTextContent("Starts freezing -2.0°C");
       expect(marks("freezing")).toHaveLength(2);
+    });
+
+    it("ties the draw and first freezing labels to the main recipe, in its color", () => {
+      render(<FreezingCurvesChart series={SERIES} domain={FULL_DOMAIN} />);
+      const main = getCssColor(SERIES[0].color);
+      for (const mark of ["draw-label", "freezing-label"]) {
+        const [label] = marks(mark);
+        expect(label).toHaveAttribute("data-recipe", SERIES[0].id);
+        expect(label.querySelector("path")).toHaveAttribute("stroke", main);
+        expect(label.querySelector("circle")).toHaveAttribute("fill", main);
+      }
+      expect(marks("draw-label")[0]).toHaveTextContent("Draw -12.0°C");
+      expect(marks("freezing-label")[0]).toHaveTextContent("Starts freezing -2.0°C");
     });
 
     it("marks the home freezer only when its -18°C is in range", () => {

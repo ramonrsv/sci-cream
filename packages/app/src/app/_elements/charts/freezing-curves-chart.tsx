@@ -1,6 +1,6 @@
 "use client";
 
-import { type KeyboardEvent, type PointerEvent, useId } from "react";
+import { type KeyboardEvent, type PointerEvent, type ReactNode, useId } from "react";
 
 import { useElementSize } from "@/lib/hooks/use-element-size";
 import { type CategoryColor, ThemeColor, getCssColor } from "@/lib/styles/colors";
@@ -61,6 +61,15 @@ const SERVE_LABEL_GAP = 17;
 const SERVE_LABEL_INSET = 6;
 /** Distance (px) from a serving label's text end back to its color dot */
 const SERVE_DOT_OFFSET = 64;
+/** Radius (px) of the color dot that starts a point's label, tying it to its recipe */
+const LABEL_DOT_RADIUS = 4;
+/** How far (px) a label's leader stops short of its dot's center */
+const LABEL_LEAD_GAP = LABEL_DOT_RADIUS + 3;
+/**
+ * How far right (px) of its point a point's label starts: its leader leaves the point's side, off
+ * the column every recipe's point of that kind shares, so it can't pass through another's
+ */
+const LABEL_LEAD_X = 16;
 /** How far (px) the draw and first freezing labels sit below the lowest of their points */
 const POINT_LABEL_DROP = 20;
 /** How far (°C) an arrow key moves the readout, and the step a pointer's reading rounds to */
@@ -89,6 +98,61 @@ function ticks(from: number, to: number, step: number): number[] {
   if (from <= to) for (let v = Math.ceil(from / step) * step; v <= to; v += step) out.push(v);
   else for (let v = Math.floor(from / step) * step; v >= to; v -= step) out.push(v);
   return out;
+}
+
+/**
+ * A label for one recipe's point: a dot in the recipe's color at `dot`, a thin line of that color
+ * leading from `point` toward it, and the text, haloed off the curves. The text follows the dot,
+ * or with `textEnd` ends there, right-aligned, as the serving labels stack. Tying each label to
+ * one recipe's point keeps the draw and first freezing labels from reading as every recipe's.
+ */
+function PointLabel({
+  mark,
+  recipe,
+  point,
+  dot,
+  textEnd,
+  strong = false,
+  children,
+}: {
+  mark: string;
+  recipe: CurveSeries;
+  point: { x: number; y: number };
+  dot: { x: number; y: number };
+  textEnd?: number;
+  strong?: boolean;
+  children: ReactNode;
+}) {
+  const color = getCssColor(recipe.color);
+  // The line stops short of the dot, along its own direction
+  const length = Math.hypot(dot.x - point.x, dot.y - point.y);
+  const stop = length > 0 ? Math.max(0, 1 - LABEL_LEAD_GAP / length) : 0;
+  const endX = point.x + (dot.x - point.x) * stop;
+  const endY = point.y + (dot.y - point.y) * stop;
+  return (
+    <g data-mark={mark} data-recipe={recipe.id}>
+      <path
+        d={`M${point.x} ${point.y}L${endX} ${endY}`}
+        stroke={color}
+        strokeOpacity={0.55}
+        strokeWidth={1}
+        fill="none"
+      />
+      <circle cx={dot.x} cy={dot.y} r={LABEL_DOT_RADIUS} fill={color} />
+      <text
+        x={textEnd ?? dot.x + LABEL_DOT_RADIUS + 4}
+        y={dot.y + FONT_SIZE / 3}
+        textAnchor={textEnd === undefined ? "start" : "end"}
+        fill={TEXT}
+        fontWeight={strong ? 500 : undefined}
+        paintOrder="stroke"
+        stroke={SURFACE}
+        strokeWidth={3}
+      >
+        {children}
+      </text>
+    </g>
+  );
 }
 
 /**
@@ -163,8 +227,8 @@ export function FreezingCurvesChart({
   const draw = first && drawTemp(first.curves);
   const freezing = first && initialFreezingPoint(first.curves);
 
-  // The draw and first freezing labels name the first recipe's points and sit under every
-  // recipe's, where the falling curves leave room
+  // The draw and first freezing labels name the first recipe's points, led to them in its color,
+  // and sit under every recipe's, where the falling curves leave room
   const lowest = (temps: number[]) => Math.max(top, ...temps.filter(shows).map(y));
   const drawLabelY = lowest(series.map((s) => drawTemp(s.curves))) + POINT_LABEL_DROP;
   const freezingLabelY =
@@ -359,47 +423,52 @@ export function FreezingCurvesChart({
         })}
 
         {draw !== undefined && shows(draw) && (
-          <text x={x(DRAW_HARDNESS)} y={drawLabelY} textAnchor="middle" fill={TEXT}>
+          <PointLabel
+            mark="draw-label"
+            recipe={first}
+            point={{ x: x(DRAW_HARDNESS) + DRAW_RADIUS + 1, y: y(draw) }}
+            dot={{ x: x(DRAW_HARDNESS) + LABEL_LEAD_X, y: drawLabelY - FONT_SIZE / 3 }}
+          >
             Draw {formatTemp(draw)}
-          </text>
+          </PointLabel>
         )}
         {showFull && freezing !== undefined && shows(freezing) && (
-          <text x={x(0) + 8} y={freezingLabelY} fill={TEXT}>
+          <PointLabel
+            mark="freezing-label"
+            recipe={first}
+            point={{ x: x(0) + 4, y: y(freezing) }}
+            dot={{ x: x(0) + LABEL_LEAD_X, y: freezingLabelY - FONT_SIZE / 3 }}
+          >
             Starts freezing {formatTemp(freezing)}
-          </text>
+          </PointLabel>
         )}
 
         {serveLabels.length > 0 && (
-          <g data-mark="serve-labels" paintOrder="stroke" strokeWidth={3} stroke={SURFACE}>
+          <g data-mark="serve-labels">
             <text
               x={serveTextX}
               y={serveLabels[0].labelY - 14}
               textAnchor="end"
               fill={TEXT_SECONDARY}
               fontSize={FONT_SIZE - 0.5}
+              paintOrder="stroke"
+              stroke={SURFACE}
+              strokeWidth={3}
             >
               Serve, {SERVING_HARDNESS}% hard
             </text>
             {serveLabels.map(({ s, temp, pointY, labelY }) => (
-              <g key={s.id} data-serve-label={s.id}>
-                <path
-                  d={`M${x(SERVING_HARDNESS) + 6} ${pointY}L${serveDotX - 8} ${labelY}`}
-                  stroke={getCssColor(s.color)}
-                  strokeOpacity={0.55}
-                  strokeWidth={1}
-                  fill="none"
-                />
-                <circle
-                  cx={serveDotX}
-                  cy={labelY}
-                  r={4}
-                  fill={getCssColor(s.color)}
-                  stroke="none"
-                />
-                <text x={serveTextX} y={labelY + 4} textAnchor="end" fill={TEXT} fontWeight={500}>
-                  {formatTemp(temp)}
-                </text>
-              </g>
+              <PointLabel
+                key={s.id}
+                mark="serve-label"
+                recipe={s}
+                point={{ x: x(SERVING_HARDNESS) + SERVE_RADIUS + 1, y: pointY }}
+                dot={{ x: serveDotX, y: labelY }}
+                textEnd={serveTextX}
+                strong
+              >
+                {formatTemp(temp)}
+              </PointLabel>
             ))}
           </g>
         )}
