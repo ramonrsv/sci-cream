@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797452623687,
+  "lastUpdate": 1797452851020,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -968703,6 +968703,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8dbff540985850c4c0734c45fdc880f0a2a6527e"
         },
         "date": 1797452176114,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f",
+          "message": "Put the recipe name above Batch and Evap\n\nThe editor's toolbar now reads: the slot toggle with the copy, paste,\nshare and clear actions; the recipe's name with save-as and save; then\nBatch (g) with Scale and Evap with de-evaporate, still right-aligned,\nso their icons sit under the save icons. Nothing else moves.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T14:01:30-05:00",
+          "tree_id": "1da900eed2aa7ddb4b49884b25eb65de4243b2b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f"
+        },
+        "date": 1797452751013,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
