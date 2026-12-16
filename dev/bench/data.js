@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797452297186,
+  "lastUpdate": 1797452315403,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -967787,6 +967787,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2730.22,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8dbff540985850c4c0734c45fdc880f0a2a6527e",
+          "message": "Add freezing curve readings for the new chart\n\nThe Freezing Curves panel is moving from chart.js to SVG, with\nsoft, scoopable and hard bands, labelled points and a Focus view\naround serving. Put the numbers it needs in plain functions first,\nso the chart and its foot table only draw them.\n\nreadFreezingCurves takes a mix's curves from get_fpd_curve as\nFloat64Arrays, plus its water, and reads between their points\nthrough the crate's x_axis_at_temp and temp_at_x_axis, so the marks\nmatch the crate's own FPD, DrawTemp and ServingTemp. On top sit the\nstandard hardness range, serving (75%) and draw (50%) on the\nhardness curve, the first freezing point, the hardness zone at a\ntemperature, and ice as a share of the mix. The zones split as the\nOverview's do, each starting at its lower edge. focusDomain frames\nthe recipes' draw, serving and the home freezer line, snapped to\n2°C, and falls back to the full chart when there is nothing to\nframe.\n\nThe crate gains HOME_FREEZER_TEMP (-18°C) and STORAGE_FREEZER_TEMP\n(-25°C), with their sources and WASM getters. The app reads every\nsuch value from the crate and leaves the sources there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T13:34:32-05:00",
+          "tree_id": "de84e1882d7c1a446d6e577d35efa8b55ea128be",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8dbff540985850c4c0734c45fdc880f0a2a6527e"
+        },
+        "date": 1797452176114,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
             "unit": "KB"
           }
         ]
