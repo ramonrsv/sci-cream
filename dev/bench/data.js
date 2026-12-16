@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797392613371,
+  "lastUpdate": 1797392654959,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -802851,6 +802851,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.11%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1619126e8ecf4bb72fd68e496ac32d901005959d",
+          "message": "Pick the search source with a toggle\n\nThe All / Built-in / Saved filter on /recipes and /ingredients was a\nrow of action buttons, the picked one only bolder and outlined. It is\nnow a SegmentedToggle, a \"Source\" radiogroup, like the editor's slot\ntoggle.\n\nThe toolbar sits on the page background, where the sunken tray would\nvanish, so SegmentedToggle gains a raised surface, as ActionGroup did:\na tray like an action button, the picked option filled with the page\ncolor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T18:35:20-05:00",
+          "tree_id": "6efbee6bd5f5fd5266126c352a3c68af13eb6c94",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1619126e8ecf4bb72fd68e496ac32d901005959d"
+        },
+        "date": 1797392509895,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48136,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 438354,
+            "range": "±1.32%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 37897,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 880561,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
