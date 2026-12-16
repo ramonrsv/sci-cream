@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797455633260,
+  "lastUpdate": 1797455638566,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -943062,6 +943062,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/95635a354a9ec9f9c58294b93ddc7dcd78f11307"
         },
         "date": 1797453185780,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af17136248c382651cacf4c0fc44d0014d442bc4",
+          "message": "Pull CI's Postgres image from the ECR mirror\n\nPull postgres:17 from AWS's public mirror of Docker Hub's official\nimages instead of Docker Hub, whose anonymous limit, shared by the\nrunners' IPs, failed jobs with 429s before any step ran. App CI's\nservices name it once, as a postgres-image anchor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:07:09-05:00",
+          "tree_id": "f4cdeb41f2884e9978982c6f798b94c1588a0c93",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af17136248c382651cacf4c0fc44d0014d442bc4"
+        },
+        "date": 1797455637402,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
