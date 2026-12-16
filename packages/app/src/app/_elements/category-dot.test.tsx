@@ -3,12 +3,20 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
 
-import { Category, Composition, Ingredient, PropKey, TsCategory } from "@workspace/sci-cream";
+import {
+  Category,
+  CompKey,
+  Composition,
+  Ingredient,
+  PropKey,
+  TsCategory,
+} from "@workspace/sci-cream";
 
 import {
   CategoryBar,
   CategoryDot,
   bridgeIngredientCategory,
+  compKeyCategory,
   ingredientCategory,
   propKeyCategory,
 } from "@/app/_elements/category-dot";
@@ -74,6 +82,18 @@ describe("propKeyCategory", () => {
     expect(propKeyCategory(PropKey.TotalSolids)).toBeUndefined();
     expect(propKeyCategory(PropKey.MilkFat)).toBeUndefined();
     expect(propKeyCategory(PropKey.FPD)).toBeUndefined();
+  });
+});
+
+describe("compKeyCategory", () => {
+  it("names the category behind a source's composition value", () => {
+    expect(compKeyCategory(CompKey.MilkSolids)).toBe(Category.Dairy);
+    expect(compKeyCategory(CompKey.CocoaSolids)).toBe(Category.Chocolate);
+  });
+
+  it("returns undefined for a value no one category stands behind", () => {
+    expect(compKeyCategory(CompKey.MilkFat)).toBeUndefined();
+    expect(compKeyCategory(CompKey.Energy)).toBeUndefined();
   });
 });
 

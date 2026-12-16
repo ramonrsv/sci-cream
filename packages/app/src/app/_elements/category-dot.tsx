@@ -1,4 +1,12 @@
-import { Bridge, Category, Ingredient, PropKey, TsCategory } from "@workspace/sci-cream";
+import {
+  Bridge,
+  Category,
+  CompKey,
+  Ingredient,
+  PropKey,
+  TsCategory,
+  compToPropKey,
+} from "@workspace/sci-cream";
 
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
@@ -61,9 +69,14 @@ export function propKeyCategory(propKey: PropKey): Category | undefined {
   return PROP_KEY_CATEGORIES[propKey];
 }
 
+/** {@link propKeyCategory} for a composition value, such as Dairy for milk solids */
+export function compKeyCategory(compKey: CompKey): Category | undefined {
+  return propKeyCategory(compToPropKey(compKey));
+}
+
 /**
  * Short upright bar in a category's hue, shown before a property group's name in the properties
- * table. With no category it is an invisible placeholder of the same size, so names stay aligned.
+ * and composition tables. With no category it is an invisible placeholder of the same size.
  */
 export function CategoryBar({ category }: { category?: Category }) {
   const base = "h-3.5 w-0.75 shrink-0 rounded-sm";

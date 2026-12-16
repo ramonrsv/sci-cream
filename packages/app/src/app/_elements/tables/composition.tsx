@@ -3,6 +3,7 @@
 import { ReactNode } from "react";
 
 import { PanelHeader } from "@/app/_elements/panel-header";
+import { CategoryBar, compKeyCategory } from "@/app/_elements/category-dot";
 
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import {
@@ -35,7 +36,8 @@ export function CompositionTable({
   compKeys: CompKey[];
   /**
    * Optional per-row hierarchy metadata, parallel to `compKeys`. When present, labels indent by
-   * `depth` and roll-up rows are emphasized; when absent, rows render flat and centered.
+   * `depth`, roll-up rows are emphasized and each label leads with a {@link CategoryBar} in the
+   * hue of the category behind it, if any; when absent, rows render flat and centered.
    */
   rowMeta?: ReadonlyArray<{ depth: number; isRollup: boolean }>;
 }) {
@@ -77,7 +79,14 @@ export function CompositionTable({
           return (
             <tr key={`${String(compKey)}-${i}`} className="h-6.25">
               <td className={className} style={style}>
-                {comp_key_as_med_str(compKey)}
+                {rowMeta === undefined ? (
+                  comp_key_as_med_str(compKey)
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <CategoryBar category={compKeyCategory(compKey)} />
+                    {comp_key_as_med_str(compKey)}
+                  </div>
+                )}
               </td>
               <td className="table-inner-cell comp-val px-1.25">{formattedCell(compKey)}</td>
             </tr>
