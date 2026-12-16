@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797400994167,
+  "lastUpdate": 1797400998561,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -935830,6 +935830,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8c99f119188c2be6e74aee3a0e3a3435d80a2742"
         },
         "date": 1797398226408,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73",
+          "message": "Center the hardness zones on the serving hardness\n\nThe overview's Standard zone now spans 70-80%, centered on the\ncrate's 75% hardness at the ideal serving temperature, in place of\n72-82%. Soft and Hard keep their outer bounds, and the built-in\nrecipes that span the range still mark where soft and hard lie.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:26:11-05:00",
+          "tree_id": "fd5d5556f69a0a847cad3b943d3a0426b024e6d6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73"
+        },
+        "date": 1797400997827,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
