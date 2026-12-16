@@ -390,10 +390,10 @@ enum SaveStatus {
 }
 
 /**
- * Recipe editor view: toolbar (slot toggle, batch size, evaporation, copy/paste/clear buttons,
- * recipe name) plus the {@link RecipeEditorTable}. Owns all editor state — recipe-context updates,
- * ingredient resolution, localStorage persistence, and clipboard interactions — and writes through
- * to the shared `RecipeContext` via the provided state setter.
+ * Recipe editor view: toolbar (slot toggle, copy/paste/share/clear buttons, recipe name, batch
+ * size, evaporation) plus the {@link RecipeEditorTable}. Owns all editor state — recipe-context
+ * updates, ingredient resolution, localStorage persistence, and clipboard interactions — and writes
+ * through to the shared `RecipeContext` via the provided state setter.
  *
  * The selected slot is retained under `persistKey` (see `useRecipeIdxState`), surviving navigation
  * but not a reload, which starts on the main recipe. `toolbarPrefix` renders in the toolbar's
@@ -961,73 +961,6 @@ export function RecipeEditor({
             ),
           )}
         </div>
-        {/* Amounts row: batch size with Scale, then evaporation with de-evaporate, as matching
-           input-and-icon pairs. `basis-full` puts it on its own line within the toolbar, and it
-           sits right-aligned, like the app's other actions, with its icons under the row above. */}
-        <div
-          className="flex shrink-0 basis-full flex-wrap items-center justify-end gap-x-3"
-          data-testid="recipe-editor-amounts"
-        >
-          {/* Batch size, and Scale to resize the shown recipe to it without balancing */}
-          <div
-            className="flex items-center gap-1"
-            title="Grams the recipe makes: Scale resizes to it, and Balance keeps it"
-          >
-            <span className={AMOUNT_LABEL_CLASSES}>Batch (g)</span>
-            <input
-              type="number"
-              min={0}
-              step={standardInputStepByPercent(batchSize ?? currentRecipe.mixTotal)}
-              className="boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm"
-              value={batchSize ?? ""}
-              placeholder={currentRecipe.mixTotal ? currentRecipe.mixTotal.toFixed(0) : "—"}
-              onChange={(e) => setBatchSize(parseGramsInput(e))}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && canScale) scaleCurrentRecipe();
-              }}
-              aria-label="Batch size (g)"
-              data-testid="recipe-batch-size"
-            />
-            <button
-              type="button"
-              className="action-button px-1 py-0.75"
-              onClick={scaleCurrentRecipe}
-              disabled={!canScale}
-              title={scaleTitle}
-              aria-label="Scale"
-              data-testid="recipe-scale-button"
-            >
-              <Scaling size={iconSize} />
-            </button>
-          </div>
-          {/* Evaporation: grams of water removed, and de-evaporate to fold it into the recipe */}
-          <div className="flex items-center gap-1" title={evaporationTitle}>
-            <span className={AMOUNT_LABEL_CLASSES}>Evap (g)</span>
-            <input
-              type="number"
-              min={0}
-              step={standardInputStepByPercent(currentRecipe.evaporation)}
-              className={`boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm ${
-                evaporationError ? "outline-2 -outline-offset-2 outline-red-400 outline-solid" : ""
-              }`}
-              value={currentRecipe.evaporation || ""}
-              placeholder="—"
-              onChange={(e) => updateCurrentRecipeEvaporation(parseGramsInput(e))}
-              aria-label="Evaporation (g)"
-              aria-invalid={evaporationError}
-              data-testid="recipe-evaporation-grams"
-            />
-            <button
-              type="button"
-              className="action-button px-1 py-0.75"
-              onClick={deevaporateCurrentRecipe}
-              disabled={!canDeevaporate}
-              title={deevaporateTitle}
-            >
-              <Droplets size={iconSize} className={deevaporateError ? "text-red-500" : undefined} />
-            </button>
-          </div>
-        </div>
         {/* Name row: unsaved dot, name field, version badge/input, Save-new-version, and Save.
            `basis-full` on the div puts it always on its own wrapped line within the toolbar. */}
         <div className="-my-0.5 flex shrink-0 basis-full flex-wrap items-center gap-1 pl-2">
@@ -1096,6 +1029,74 @@ export function RecipeEditor({
           >
             <Save size={iconSize} className={saveIconColorClass} />
           </button>
+        </div>
+        {/* Amounts row, below the name: batch size with Scale, then evaporation with de-evaporate,
+           as matching input-and-icon pairs. `basis-full` puts it on its own line within the
+           toolbar, and it sits right-aligned, like the app's other actions, with its icons under
+           the name row's save icons. */}
+        <div
+          className="flex shrink-0 basis-full flex-wrap items-center justify-end gap-x-3"
+          data-testid="recipe-editor-amounts"
+        >
+          {/* Batch size, and Scale to resize the shown recipe to it without balancing */}
+          <div
+            className="flex items-center gap-1"
+            title="Grams the recipe makes: Scale resizes to it, and Balance keeps it"
+          >
+            <span className={AMOUNT_LABEL_CLASSES}>Batch (g)</span>
+            <input
+              type="number"
+              min={0}
+              step={standardInputStepByPercent(batchSize ?? currentRecipe.mixTotal)}
+              className="boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm"
+              value={batchSize ?? ""}
+              placeholder={currentRecipe.mixTotal ? currentRecipe.mixTotal.toFixed(0) : "—"}
+              onChange={(e) => setBatchSize(parseGramsInput(e))}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && canScale) scaleCurrentRecipe();
+              }}
+              aria-label="Batch size (g)"
+              data-testid="recipe-batch-size"
+            />
+            <button
+              type="button"
+              className="action-button px-1 py-0.75"
+              onClick={scaleCurrentRecipe}
+              disabled={!canScale}
+              title={scaleTitle}
+              aria-label="Scale"
+              data-testid="recipe-scale-button"
+            >
+              <Scaling size={iconSize} />
+            </button>
+          </div>
+          {/* Evaporation: grams of water removed, and de-evaporate to fold it into the recipe */}
+          <div className="flex items-center gap-1" title={evaporationTitle}>
+            <span className={AMOUNT_LABEL_CLASSES}>Evap (g)</span>
+            <input
+              type="number"
+              min={0}
+              step={standardInputStepByPercent(currentRecipe.evaporation)}
+              className={`boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm ${
+                evaporationError ? "outline-2 -outline-offset-2 outline-red-400 outline-solid" : ""
+              }`}
+              value={currentRecipe.evaporation || ""}
+              placeholder="—"
+              onChange={(e) => updateCurrentRecipeEvaporation(parseGramsInput(e))}
+              aria-label="Evaporation (g)"
+              aria-invalid={evaporationError}
+              data-testid="recipe-evaporation-grams"
+            />
+            <button
+              type="button"
+              className="action-button px-1 py-0.75"
+              onClick={deevaporateCurrentRecipe}
+              disabled={!canDeevaporate}
+              title={deevaporateTitle}
+            >
+              <Droplets size={iconSize} className={deevaporateError ? "text-red-500" : undefined} />
+            </button>
+          </div>
         </div>
       </div>
       <div

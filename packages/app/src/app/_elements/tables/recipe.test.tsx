@@ -576,7 +576,7 @@ describe("RecipeEditor", () => {
       await user.type(getIngredientQuantityElement(container, 1), "100");
     }
 
-    it("pairs Batch with Scale and Evap with de-evaporate, right-aligned below the actions", () => {
+    it("pairs Batch with Scale and Evap with de-evaporate, right-aligned below the name", () => {
       render(<RecipeEditorWithSpy />);
 
       const scale = screen.getByRole("button", { name: "Scale" });
@@ -586,16 +586,20 @@ describe("RecipeEditor", () => {
       const deevaporate = screen.getByTestId("recipe-evaporation-grams").nextElementSibling;
       expect(deevaporate?.querySelector("svg")).not.toBeNull();
 
-      // Copy, paste, share and clear share the slot toggle's row, ahead of the amounts row.
+      // Copy, paste, share and clear share the slot toggle's row, ahead of the name row.
       const actions = screen.getByTestId("recipe-editor-actions");
       expect(actions.previousElementSibling).toHaveAttribute("id", "recipe-slot-toggle");
       expect(screen.getByTitle("Paste recipe from clipboard").closest("[data-testid]")).toBe(
         actions,
       );
 
-      // The amounts row follows, right-aligned like the actions, so its icons sit under theirs.
+      const nameRow = screen.getByLabelText("Recipe name").parentElement;
+      expect(actions.nextElementSibling).toBe(nameRow);
+
+      // The amounts row follows the name, right-aligned like the actions, so its icons sit under
+      // the name row's save icons.
       const amounts = screen.getByTestId("recipe-editor-amounts");
-      expect(actions.nextElementSibling).toBe(amounts);
+      expect(nameRow?.nextElementSibling).toBe(amounts);
       expect(amounts).toHaveClass("justify-end");
       expect(amounts).toContainElement(scale);
     });
