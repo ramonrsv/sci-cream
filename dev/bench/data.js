@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797381401898,
+  "lastUpdate": 1797381817271,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -746729,6 +746729,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 831.13,
             "range": "24.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b0e920135a609f0210b2797d2b329668a3b25aab",
+          "message": "Cite Goff & Hartel's 8th edition for FPD\n\nThe FPD docs and test fixtures now cite the 8th edition (2025) in\nplace of the 7th (2013), whose method, tables, and constants it\nrepeats unchanged: the SE equation is on p. 157, the milk salts'\nconstant on p. 158, Tables 5.1 and 5.2 on p. 160, and Table 5.3's\npolynomial on p. 162.\n\nThe quotes follow its print: \"concentration of the salts\", \"0 °C\" and\n\"g/100 g water\" in Table 5.1's title, and \"and 60% water\" in the\nreference mix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:50:47-05:00",
+          "tree_id": "709c503871fc535c134f43ebbb03689838bc6ea2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b0e920135a609f0210b2797d2b329668a3b25aab"
+        },
+        "date": 1797381680856,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 53.75,
+            "range": "1.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 60.25,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 91.63,
+            "range": "8.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3147.75,
+            "range": "28.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 404,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 423.63,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 804.38,
+            "range": "6.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38800.63,
+            "range": "340.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.01,
+            "range": "1.92",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 68.16,
+            "range": "70.21",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 89.94,
+            "range": "94.64",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 918.63,
+            "range": "20.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 58.38,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 55.88,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 49.13,
+            "range": "2.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 59.75,
+            "range": "13.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 160.75,
+            "range": "5.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120.75,
+            "range": "2.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 56.47,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 42.94,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 913.75,
+            "range": "27.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 993,
+            "range": "43.06",
             "unit": "ms"
           }
         ]
