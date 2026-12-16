@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797458858168,
+  "lastUpdate": 1797458897345,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -814563,6 +814563,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.15%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "944b881a5d54294075bb05d3a3ca550393420dde",
+          "message": "Show the new freezing curves chart in its panel\n\nReplace the chart.js graph in the FPD panel with the SVG chart. The\npanel gains a Focus/Full range toggle, on the shared SegmentedToggle\n(Focus by default, kept in local storage), a caption with the main\nrecipe's scoopable range, and a table under the chart with each\nrecipe's freezing, draw and serving temperatures and its hardness and\nice share at the readout.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "2cb726fa0f8157146387aa2e34e67bd0ae763955",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/944b881a5d54294075bb05d3a3ca550393420dde"
+        },
+        "date": 1797458759422,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 51868,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 458869,
+            "range": "±2.39%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 41201,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 955936,
+            "range": "±0.20%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
