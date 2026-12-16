@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797440120473,
+  "lastUpdate": 1797440173214,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -874181,6 +874181,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1287.8,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 18.72,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8ad1c8510dd81a862b2fdece2ee9432f0bdb0fea",
+          "message": "Credit Corvitto's 75% frozen water, not 70%\n\nCorvitto serves at about 75% frozen water (p. 81), as\nSERVING_TEMP_X_AXIS does. The ~70% the docs credited to him is the\ncrate's finding: on the Goff & Hartel curve, his AFP table's\ntemperatures fall near 70% frozen water for his white creams, or 67-69%\ncounting the milk salts. His table doesn't account for effects that vary\nper mix, such as the milk salts and the mix's water content.\n\ncorvitto.md also credited a 75% to Goff & Hartel (2013, p. 181), who\ngive no serving fraction; that claim and its citation are gone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T11:27:58-05:00",
+          "tree_id": "6f4d420698f15f0a50ce140d331c19355b4bf82c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8ad1c8510dd81a862b2fdece2ee9432f0bdb0fea"
+        },
+        "date": 1797440033006,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.75,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1044.96,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 829.42,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 996.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 844.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1011.71,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 805.8,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 973.02,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 807.44,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 974.65,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1287.89,
             "unit": "KB"
           },
           {
