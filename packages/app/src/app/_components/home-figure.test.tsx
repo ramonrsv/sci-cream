@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
 import {
   allRecipeEntries,
@@ -10,7 +10,6 @@ import {
   Bridge as WasmBridge,
 } from "@workspace/sci-cream";
 
-import type { RecipeSummary } from "@/lib/recipe/recipe";
 import { makeWasmResources, useSeededWasmResources } from "@/lib/resources/wasm";
 import { formatTemp } from "@/lib/temperature";
 
@@ -18,13 +17,6 @@ vi.mock("@/lib/resources/wasm", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/resources/wasm")>();
   return { ...actual, useSeededWasmResources: vi.fn() };
 });
-
-// The canvas chart is `FpdGraph`'s own test's subject; this one checks what the figure hands it
-vi.mock("@/app/_elements/charts/fpd-graph", () => ({
-  FpdGraph: ({ main }: { main: RecipeSummary }) => (
-    <div data-testid="fpd-graph" data-recipe={main.name} />
-  ),
-}));
 
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: React.ReactNode }) => (
@@ -47,10 +39,29 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe("HomeFigure", () => {
-  it("draws Underbelly's chocolate with the calculator's FPD graph", () => {
+  it("draws Underbelly's chocolate with the calculator's freezing curves chart", () => {
     render(<HomeFigure />);
-    expect(screen.getByTestId("fpd-graph")).toHaveAttribute("data-recipe", ENTRY.name);
+    const chart = screen.getByTestId("freezing-curves-chart");
+    expect(chart.querySelector('[data-series="Recipe"] [data-line="hardness"]')).not.toBeNull();
+    expect(chart.querySelector('[data-series="Recipe"] [data-line="frozen-water"]')).not.toBeNull();
+    expect(screen.getByText(ENTRY.name)).toBeInTheDocument();
     expect(screen.getByText("by Underbelly")).toBeInTheDocument();
+  });
+
+  it("shows the full range, from where the mix starts to freeze, with a key to the lines", () => {
+    render(<HomeFigure />);
+    expect(screen.getByText(/Starts freezing/)).toBeInTheDocument();
+    expect(screen.getByText("Hardness")).toBeInTheDocument();
+    expect(screen.getByText("Frozen water")).toBeInTheDocument();
+  });
+
+  it("moves the chart's readout with the arrow keys", () => {
+    render(<HomeFigure />);
+    const chart = screen.getByRole("slider");
+    expect(chart.querySelector('[data-mark="readout"]')).toBeNull();
+    fireEvent.keyDown(chart, { key: "ArrowUp" });
+    expect(chart).toHaveAttribute("aria-valuenow", "-17.5");
+    expect(chart.querySelector('[data-mark="readout"]')).not.toBeNull();
   });
 
   it("states the serving temperature the graph marks, as the crate computes it", () => {

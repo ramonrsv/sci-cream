@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import { FpdKey, allRecipeEntries, type RecipeEntryJson } from "@workspace/sci-cream";
 
-import { FpdGraph } from "@/app/_elements/charts/fpd-graph";
+import {
+  FreezingCurvesChart,
+  type CurveSeries,
+} from "@/app/_elements/charts/freezing-curves-chart";
+import { FreezingCurvesKey } from "@/app/_elements/charts/freezing-curves-table";
 import { docsHref } from "@/lib/docs";
-import type { RecipeSummary } from "@/lib/recipe/recipe";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
+import { FULL_DOMAIN, readFreezingCurves } from "@/lib/sci-cream/freezing-curves";
+import { categoryColor } from "@/lib/styles/colors";
 import { formatTemp } from "@/lib/temperature";
 import { STATE_VAL, verifyDefined } from "@/lib/util";
 
@@ -32,33 +37,46 @@ function figureRecipe(): RecipeEntryJson {
 }
 
 /**
- * The home page's figure: a built-in recipe's FPD curves, drawn by the calculator's `FpdGraph`.
+ * The home page's figure: a built-in recipe's FPD curves, drawn by the calculator's chart over its
+ * full range, from where the mix starts to freeze to -30°C.
  *
  * Computed with the session's bridge, as the Recipes page computes the recipe it shows, so the
- * graph is the one the calculator draws when the recipe is loaded there.
+ * chart is the one the calculator draws, in its Full view, when the recipe is loaded there.
  */
 export function HomeFigure() {
   const wasmResources = useSeededWasmResources()[STATE_VAL];
 
   // Keyed on `wasmResources` to rerun on reseeds; see `WasmResources`.
-  const { recipe, servingTemp } = useMemo(() => {
+  const { name, mixProperties, series, servingTemp } = useMemo(() => {
     const { name, recipe, evaporation: evap } = figureRecipe();
     const mixProperties = wasmResources.wasmBridge.calculate_recipe_mix_properties(recipe, evap);
-    const summary: RecipeSummary = { id: "Recipe", name: name, mixProperties };
-    return { recipe: summary, servingTemp: mixProperties.get_fpd(FpdKey.ServingTemp) };
+    const series: CurveSeries[] = [
+      { id: "Recipe", name, color: categoryColor(0), curves: readFreezingCurves(mixProperties) },
+    ];
+    return { name, mixProperties, series, servingTemp: mixProperties.get_fpd(FpdKey.ServingTemp) };
   }, [wasmResources]);
 
   // Free the prior `MixProperties` once a new one replaces it, never the live one.
-  useFreeOnReplace(recipe.mixProperties);
+  useFreeOnReplace(mixProperties);
+
+  const [readout, setReadout] = useState<number | undefined>();
 
   return (
     <figure className="data-card flex flex-col gap-3 p-4 sm:p-5">
       <p className="text-sm">
-        <span className="font-medium">{recipe.name}</span>{" "}
+        <span className="font-medium">{name}</span>{" "}
         <span className="text-txt-sec">by {FIGURE_AUTHOR}</span>
       </p>
-      <div className="relative aspect-4/3 w-full">
-        <FpdGraph main={recipe} />
+      <div className="flex flex-col gap-1.5">
+        <div className="relative aspect-4/3 w-full">
+          <FreezingCurvesChart
+            series={series}
+            domain={FULL_DOMAIN}
+            readout={readout}
+            onReadoutChange={setReadout}
+          />
+        </div>
+        <FreezingCurvesKey className="text-txt-sec justify-center gap-4 text-xs" />
       </div>
       <figcaption className="text-txt-sec text-sm">
         Freezing point depression curves for this recipe, with frozen water and hardness lines,

@@ -7,8 +7,8 @@ import { releaseListMask, setViewportHeightForAllAppContentScreenshot } from "./
 /**
  * Visual coverage for the home page, in both themes, and on a phone.
  *
- * The figure is the calculator's `FpdGraph`, whose canvas animation the project's `reducedMotion`
- * turns off, as for the calculator's own shots.
+ * The figure is the calculator's `FreezingCurvesChart`, an SVG with no animation, so it needs no
+ * settling before the shot.
  *
  * The release list is masked whole: its versions and dates change with every release, as the
  * docs pages' badge rows do. The figure and the data counts change only with the crate's data,

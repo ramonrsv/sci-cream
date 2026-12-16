@@ -35,12 +35,14 @@ const MARGIN = { top: 24, right: 16, bottom: 34, left: 42 };
 const FALLBACK_SIZE = { width: 480, height: 300 };
 /** Size (px) of tick, label and band text */
 const FONT_SIZE = 12;
-/** Stroke widths (px): a hardness line, a frozen water line, and a point's ring */
-const HARDNESS_WIDTH = 2.4;
-const FROZEN_WATER_WIDTH = 1.6;
+/** Stroke width (px) of a hardness line, which the table's key matches */
+export const HARDNESS_WIDTH = 2.4;
+/** Stroke width (px) of a frozen water line, which the table's key matches */
+export const FROZEN_WATER_WIDTH = 1.6;
+/** Stroke width (px) of a point's ring */
 const RING_WIDTH = 2.5;
 /** Dash pattern of the frozen water lines, telling them from the solid hardness lines */
-const FROZEN_WATER_DASH = "4 3";
+export const FROZEN_WATER_DASH = "4 3";
 /** The freezer lines: the home one dotted, the storage one dashed and shown only in full range */
 const FREEZERS = [
   { mark: "freezer", name: "Home", temp: HOME_FREEZER_TEMP, dash: "2 4", fullOnly: false },
@@ -70,8 +72,10 @@ const LABEL_LEAD_GAP = LABEL_DOT_RADIUS + 3;
  * the column every recipe's point of that kind shares, so it can't pass through another's
  */
 const LABEL_LEAD_X = 16;
-/** How far (px) the draw and first freezing labels sit below the lowest of their points */
-const POINT_LABEL_DROP = 20;
+/** How far (px) a point label's baseline sits below the lowest curve or point over its width */
+const POINT_LABEL_DROP = 15;
+/** Rough width (px) of a character at {@link FONT_SIZE}, to size a label before it's drawn */
+const CHAR_WIDTH = FONT_SIZE * 0.56;
 /** How far (°C) an arrow key moves the readout, and the step a pointer's reading rounds to */
 const KEY_STEP = 0.5;
 const POINTER_STEP = 0.1;
@@ -227,12 +231,35 @@ export function FreezingCurvesChart({
   const draw = first && drawTemp(first.curves);
   const freezing = first && initialFreezingPoint(first.curves);
 
-  // The draw and first freezing labels name the first recipe's points, led to them in its color,
-  // and sit under every recipe's, where the falling curves leave room
-  const lowest = (temps: number[]) => Math.max(top, ...temps.filter(shows).map(y));
-  const drawLabelY = lowest(series.map((s) => drawTemp(s.curves))) + POINT_LABEL_DROP;
-  const freezingLabelY =
-    lowest(series.map((s) => initialFreezingPoint(s.curves))) + POINT_LABEL_DROP;
+  // The draw and first freezing labels name the first recipe's points, led to them in its color.
+  // Each sits under every recipe's point and every line across its own width, dot to text end,
+  // where the falling curves leave room.
+  const percentAt = (px: number) => x0 + ((px - left) / plotWidth) * (x1 - x0);
+  const labelY = (dotX: number, text: string, points: number[]) => {
+    const endPx = dotX + LABEL_DOT_RADIUS + 4 + text.length * CHAR_WIDTH;
+    const from = Math.max(x0, Math.floor(percentAt(dotX - LABEL_DOT_RADIUS)));
+    const to = Math.min(x1, Math.ceil(percentAt(endPx)));
+    const temps = [...points];
+    for (const { curves } of series) {
+      for (let i = from; i <= to; i++) temps.push(curves.hardness[i], curves.frozenWater[i]);
+    }
+    const lowest = Math.max(top, ...temps.filter(shows).map(y));
+    return Math.min(lowest + POINT_LABEL_DROP, bottom - 4);
+  };
+  const drawText = draw !== undefined ? `Draw ${formatTemp(draw)}` : "";
+  const drawDotX = x(DRAW_HARDNESS) + LABEL_LEAD_X;
+  const drawLabelY = labelY(
+    drawDotX,
+    drawText,
+    series.map((s) => drawTemp(s.curves)),
+  );
+  const freezingText = freezing !== undefined ? `Starts freezing ${formatTemp(freezing)}` : "";
+  const freezingDotX = x(0) + LABEL_LEAD_X;
+  const freezingLabelY = labelY(
+    freezingDotX,
+    freezingText,
+    series.map((s) => initialFreezingPoint(s.curves)),
+  );
 
   // Serving labels stack down the clear corner right of the curves, each led to its point
   let serveLabels = series
@@ -345,13 +372,7 @@ export function FreezingCurvesChart({
         <text x={left + plotWidth / 2} y={height - 3} textAnchor="middle" fill={TEXT_SECONDARY}>
           Hardness, % of water frozen
         </text>
-        <text
-          x={12}
-          y={top + plotHeight / 2}
-          textAnchor="middle"
-          fill={TEXT_SECONDARY}
-          transform={`rotate(-90 12 ${top + plotHeight / 2})`}
-        >
+        <text x={left - 6} y={top - 8} textAnchor="end" fill={TEXT_SECONDARY}>
           °C
         </text>
 
@@ -427,9 +448,9 @@ export function FreezingCurvesChart({
             mark="draw-label"
             recipe={first}
             point={{ x: x(DRAW_HARDNESS) + DRAW_RADIUS + 1, y: y(draw) }}
-            dot={{ x: x(DRAW_HARDNESS) + LABEL_LEAD_X, y: drawLabelY - FONT_SIZE / 3 }}
+            dot={{ x: drawDotX, y: drawLabelY - FONT_SIZE / 3 }}
           >
-            Draw {formatTemp(draw)}
+            {drawText}
           </PointLabel>
         )}
         {showFull && freezing !== undefined && shows(freezing) && (
@@ -437,9 +458,9 @@ export function FreezingCurvesChart({
             mark="freezing-label"
             recipe={first}
             point={{ x: x(0) + 4, y: y(freezing) }}
-            dot={{ x: x(0) + LABEL_LEAD_X, y: freezingLabelY - FONT_SIZE / 3 }}
+            dot={{ x: freezingDotX, y: freezingLabelY - FONT_SIZE / 3 }}
           >
-            Starts freezing {formatTemp(freezing)}
+            {freezingText}
           </PointLabel>
         )}
 

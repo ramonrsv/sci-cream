@@ -123,6 +123,15 @@ describe("FreezingCurvesChart", () => {
       expect(marks("freezing-label")[0]).toHaveTextContent("Starts freezing -2.0°C");
     });
 
+    it("sets the draw label below every line across its width, not just below the points", () => {
+      render(<FreezingCurvesChart series={SERIES} domain={FULL_DOMAIN} />);
+      const label = marks("draw-label")[0].querySelector("text")!;
+      // At the fallback 480×300 the label spans about 53-75%, from its dot to its text's end,
+      // where the lowest line is the first recipe's frozen water, at -20.75°C by 75%:
+      // y = 24 + (20.75 / 30) × 242 ≈ 191, well below its draw point's 141
+      expect(Number(label.getAttribute("y"))).toBeGreaterThan(191);
+    });
+
     it("marks the home freezer only when its -18°C is in range", () => {
       const { rerender } = render(<FreezingCurvesChart series={SERIES} domain={FOCUS} />);
       expect(marks("freezer")[0]).toHaveTextContent("Home freezer -18°C");

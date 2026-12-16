@@ -11,12 +11,16 @@ import {
   servingTemp,
 } from "@/lib/sci-cream/freezing-curves";
 
-import type { CurveSeries } from "./freezing-curves-chart";
+import {
+  FROZEN_WATER_DASH,
+  FROZEN_WATER_WIDTH,
+  HARDNESS_WIDTH,
+  type CurveSeries,
+} from "./freezing-curves-chart";
 
-/** Width and height (px) of a line swatch in the key, and the frozen water line's dash pattern */
+/** Width and height (px) of a line swatch in the key */
 const SWATCH_WIDTH = 18;
 const SWATCH_HEIGHT = 6;
-const FROZEN_WATER_DASH = "4 3";
 
 /** Shown in place of a reading a recipe doesn't have, such as an empty recipe's */
 const MISSING = "–";
@@ -38,11 +42,21 @@ function KeyLine({ label, dash }: { label: string; dash?: string }) {
           y1={SWATCH_HEIGHT / 2}
           y2={SWATCH_HEIGHT / 2}
           stroke="currentColor"
-          strokeWidth={dash ? 1.6 : 2.4}
+          strokeWidth={dash ? FROZEN_WATER_WIDTH : HARDNESS_WIDTH}
           strokeDasharray={dash}
         />
       </svg>
       {label}
+    </span>
+  );
+}
+
+/** The key to the chart's line styles: solid for hardness, dashed for frozen water */
+export function FreezingCurvesKey({ className = "" }: { className?: string }) {
+  return (
+    <span className={`flex ${className}`}>
+      <KeyLine label="Hardness" />
+      <KeyLine label="Frozen water" dash={FROZEN_WATER_DASH} />
     </span>
   );
 }
@@ -69,10 +83,7 @@ export function FreezingCurvesTable({
         <thead className="text-txt-sec text-xs leading-tight">
           <tr className="[&>th]:px-1.5 [&>th]:pt-1.5 [&>th]:pb-1 [&>th]:align-bottom [&>th]:font-medium">
             <th scope="col" className="text-left" data-testid="freezing-curves-key">
-              <span className="flex flex-col gap-0.5">
-                <KeyLine label="Hardness" />
-                <KeyLine label="Frozen water" dash={FROZEN_WATER_DASH} />
-              </span>
+              <FreezingCurvesKey className="flex-col gap-0.5" />
             </th>
             <th scope="col" className="text-right">
               Starts

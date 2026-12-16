@@ -468,8 +468,8 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   `CompositionBreakdown`, `PropertiesBarChart`, `RecipeTable`, `RecipeEditorTable`, etc.) and a
   view that wraps it with a toolbar (`PropertiesView`, `CompositionBreakdownView`,
   `PropertiesChartView`, `RecipeEditor`). The view layer is the drop-in widget consumers outside
-  the calculator (e.g. recipe search) reuse. `FpdGraph` has no toolbar, so its file holds only
-  the bare element.
+  the calculator (e.g. recipe search) reuse. `FreezingCurvesChart` and `FreezingCurvesTable` have
+  no toolbar, so their files hold only the bare elements.
 - **`lib/recipe/recipe.ts`** — recipe data layer: `Recipe`/`RecipeSummary` types, factory helpers
   (`makeEmptyRecipeContext`, `makeRecipeResources*`), update helpers (`makeUpdatedRecipe*`),
   serialization (`stringifyRecipe`, `parseRecipeString`), and localStorage persistence. Pure
