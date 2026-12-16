@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797460924053,
+  "lastUpdate": 1797460969628,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -976662,6 +976662,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ad3e5fb37e0bfa2580004f1c70e0815610557f4a"
         },
         "date": 1797459393167,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ae35c0e6b69365ab05a07442de73dd421cbf6613",
+          "message": "Move the home figure to the new chart\n\nDraw the home page's figure with the SVG freezing curves chart over\nits full range, with a key to the line styles and the same readout\nas the calculator. Remove the chart.js FpdGraph, now unused, with\nits test and the color helper only it needed.\n\nSet the draw and first freezing labels below every line across\ntheir width, not just below the points, so they no longer cross a\nsteep frozen water line, and set the degrees title upright.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "56c4b743e77797ae25429f4c50bade1fca855d11",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ae35c0e6b69365ab05a07442de73dd421cbf6613"
+        },
+        "date": 1797460824983,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
