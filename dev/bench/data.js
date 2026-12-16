@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797453150133,
+  "lastUpdate": 1797453166821,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -810628,6 +810628,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 901974,
             "range": "±0.41%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "95635a354a9ec9f9c58294b93ddc7dcd78f11307",
+          "message": "Add row order helpers to the recipe model\n\nAdd helpers that keep a recipe's filled rows packed in its leading\nslots, for an editor that shows only those rows. filledRows and\nisRecipeFull read them, and makeRowOrderUpdates lays rows back into\norder. On it build makeMovedRowUpdates, makeRemovedRowUpdates, which\nfrees the removed row's ingredient, and makeInsertedRowUpdates, which\nputs a row back, as Undo needs. makeBlankRow gives an empty slot a\nfresh key, and makeEmptyRecipe now uses it. Nothing calls the rest\nyet, so the editor is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T14:35:28-05:00",
+          "tree_id": "e3e71fec374cf3ff1356197862fc9081f91576d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/95635a354a9ec9f9c58294b93ddc7dcd78f11307"
+        },
+        "date": 1797453065010,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65738,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 602639,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53222,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1220070,
+            "range": "±0.17%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
