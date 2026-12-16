@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379897552,
+  "lastUpdate": 1797380098179,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -912281,6 +912281,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.59,
             "range": "1.11",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fcc6df2ed05372eb0a6f16520f5df5111451e40d",
+          "message": "Read the tests' single values without copies\n\nThe tests and the e2e and visual helpers that read one composition\nvalue through the `composition` getter now read it through `get_comp`\nand `get_ratio`, as the app does. Those that need the whole\n`Composition` keep the getter.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:52:57-05:00",
+          "tree_id": "3f430c4fa8341e6bd21473321c8962f913e88a36",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fcc6df2ed05372eb0a6f16520f5df5111451e40d"
+        },
+        "date": 1797379955059,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.94,
+            "range": "4.67",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.7,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.64,
+            "range": "5.25",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 197.5,
+            "range": "9.58",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 197.5,
+            "range": "9.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 73.15,
+            "range": "4.60",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.26,
+            "range": "0.61",
             "unit": "ms"
           }
         ]
