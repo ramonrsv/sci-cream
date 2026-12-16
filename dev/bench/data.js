@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797381002209,
+  "lastUpdate": 1797381168332,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -957356,6 +957356,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2724.3,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44f71327378621be932869a874d5219dd35a533d",
+          "message": "Follow Goff & Hartel's 8th edition in GoffHartel\n\nGoffHartel now follows the book (2025, pp. 157-160): its SE is the\nsugars' PAC plus salt and alcohol at the book's 342/MW factors, 5.9\nand 7.4 per gram (GOFF_HARTEL_SE_FACTOR_SALT and _ALCOHOL), read\nonce off the sucrose curve, plus the linear term for the milk salts.\nSalt and alcohol were separate readings of the crate's PACs; mixes\nwithout them give the same output as before.\n\nThe book has no hardness factors, so GoffHartel's hardness curve\ncopies the frozen-water curve in place of NaN. GoffHartelFpdCurveStep\ndrops its sa, alc, and fpd_alc fields. SciCream, the default, is\nunchanged.\n\nA mix built from the book's dairy ingredients meets Table 5.2 within\nthe bounds of its stated composition, and new tests cover SE's salt\nand alcohol factors and the ignored hardness factor. The REF_COMP\nfixtures are renamed GOFF_HARTEL_REF_COMP*, and the alcohol one takes\nthe crate's PAC for its 2 g, 14.86 rather than the book's 14.8, so\nthe SciCream alcohol test's bound is 0.31.\n\nThe GoffHartel benchmarks now read the curve once per step instead\nof three times, which shows as a step in their history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:51:11-05:00",
+          "tree_id": "70e70c5bf99887fbccc47ddcb128ad95902c4134",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44f71327378621be932869a874d5219dd35a533d"
+        },
+        "date": 1797381033376,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1383.47,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 417.1,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2166.07,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 670.65,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 115.99,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 805.13,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2722.77,
             "unit": "KB"
           }
         ]
