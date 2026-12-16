@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797452940048,
+  "lastUpdate": 1797452946218,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -941122,6 +941122,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8dbff540985850c4c0734c45fdc880f0a2a6527e"
         },
         "date": 1797452344420,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f",
+          "message": "Put the recipe name above Batch and Evap\n\nThe editor's toolbar now reads: the slot toggle with the copy, paste,\nshare and clear actions; the recipe's name with save-as and save; then\nBatch (g) with Scale and Evap with de-evaporate, still right-aligned,\nso their icons sit under the save icons. Nothing else moves.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T14:01:30-05:00",
+          "tree_id": "1da900eed2aa7ddb4b49884b25eb65de4243b2b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f"
+        },
+        "date": 1797452944992,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
