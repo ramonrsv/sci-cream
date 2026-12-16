@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797398569397,
+  "lastUpdate": 1797399313819,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -750273,6 +750273,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 820.25,
             "range": "15.16",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c99f119188c2be6e74aee3a0e3a3435d80a2742",
+          "message": "Show what 100 g is made of on ingredient pages\n\nAn ingredient's detail view, on its own page and in the search panel,\nnow opens with a bar of its parts per 100 g: milk, cocoa, nut and egg\nsolids, sweeteners, stabilizers, emulsifiers, other solids, alcohol and\nwater, in the ingredient category colors. It sits above the JSON spec\nin place of the toolbar spacer, the way a recipe's category mix sits\nabove its table.\n\nSweeteners, stabilizers and emulsifiers take only the solids that the\nmilk, cocoa, nut and egg solids leave, so an egg's lecithin or a nut's\nown sugars are not counted twice, and the parts sum to 100 g.\n\nThe bar itself moves out of CategoryMix into ShareBar, in its own\nshare-bar.tsx with its tests, and CategoryMix and IngredientParts\nboth import it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:12:27-05:00",
+          "tree_id": "440dfadc3d3ecda363316f6a71f2a9e228412f8c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c99f119188c2be6e74aee3a0e3a3435d80a2742"
+        },
+        "date": 1797399214513,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.88,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.88,
+            "range": "3.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.25,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2360,
+            "range": "74.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 285.88,
+            "range": "2.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 299.63,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 561.5,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27141.38,
+            "range": "93.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.94,
+            "range": "7.87",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.14,
+            "range": "50.70",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 63.72,
+            "range": "76.73",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 769,
+            "range": "31.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.63,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 41.25,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.75,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 39.75,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 121.13,
+            "range": "3.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 97.38,
+            "range": "8.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 41.46,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.49,
+            "range": "0.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 789.25,
+            "range": "17.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 829.63,
+            "range": "46.19",
             "unit": "ms"
           }
         ]
