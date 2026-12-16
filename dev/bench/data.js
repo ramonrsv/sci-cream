@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797440459120,
+  "lastUpdate": 1797441519218,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -751967,6 +751967,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1019.25,
             "range": "39.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8ad1c8510dd81a862b2fdece2ee9432f0bdb0fea",
+          "message": "Credit Corvitto's 75% frozen water, not 70%\n\nCorvitto serves at about 75% frozen water (p. 81), as\nSERVING_TEMP_X_AXIS does. The ~70% the docs credited to him is the\ncrate's finding: on the Goff & Hartel curve, his AFP table's\ntemperatures fall near 70% frozen water for his white creams, or 67-69%\ncounting the milk salts. His table doesn't account for effects that vary\nper mix, such as the milk salts and the mix's water content.\n\ncorvitto.md also credited a 75% to Goff & Hartel (2013, p. 181), who\ngive no serving fraction; that claim and its citation are gone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T11:27:58-05:00",
+          "tree_id": "6f4d420698f15f0a50ce140d331c19355b4bf82c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8ad1c8510dd81a862b2fdece2ee9432f0bdb0fea"
+        },
+        "date": 1797441376773,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 51.88,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 54.63,
+            "range": "1.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 77.5,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 3257.5,
+            "range": "77.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 424.75,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 447.25,
+            "range": "4.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 835.88,
+            "range": "8.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 40530.63,
+            "range": "36.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.5,
+            "range": "2.06",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 52.51,
+            "range": "44.19",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 210.9,
+            "range": "104.89",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 911.88,
+            "range": "14.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 55.88,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 54.63,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 45.88,
+            "range": "1.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 53.13,
+            "range": "2.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 157.25,
+            "range": "5.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 129.25,
+            "range": "9.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 56.27,
+            "range": "0.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 43.06,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 922.63,
+            "range": "26.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 981.63,
+            "range": "27.16",
             "unit": "ms"
           }
         ]
