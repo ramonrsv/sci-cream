@@ -17,9 +17,11 @@ import { makeMockRecipeContext } from "@/__tests__/unit/util";
 
 const chart = () => screen.getByTestId("freezing-curves-chart");
 const rows = () =>
-  [...screen.getByTestId("freezing-curves-table").querySelectorAll("tbody tr")].map((row) =>
-    row.getAttribute("data-testid"),
-  );
+  [
+    ...screen
+      .getByTestId("freezing-curves-table")
+      .querySelectorAll('tbody tr[data-testid^="freezing-curves-row-"]'),
+  ].map((row) => row.getAttribute("data-testid"));
 
 describe("FpdGraphPanel", () => {
   beforeEach(() => localStorage.clear());
@@ -157,6 +159,45 @@ describe("FpdGraphPanel", () => {
     });
   });
 
+  describe("Narrow panel", () => {
+    // jsdom applies no container queries, so these check the classes that swap the two layouts
+    it("should show the readout's column only where the panel has room for it", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      expect(screen.getByTestId("freezing-curves-table").parentElement).toHaveClass("@container");
+      expect(screen.getByTestId("freezing-curves-at")).toHaveClass("hidden", "@sm:table-cell");
+      const row = screen.getByTestId(`freezing-curves-row-${RecipeID.Main}`);
+      expect(within(row).getAllByRole("cell")[3]).toHaveClass("hidden", "@sm:table-cell");
+    });
+
+    it("should otherwise give each recipe's reading a line of its own, under its row", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefB]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      const body = screen.getByTestId("freezing-curves-table").querySelector("tbody")!;
+      expect([...body.children].map((row) => row.getAttribute("data-testid"))).toEqual([
+        `freezing-curves-row-${RecipeID.Main}`,
+        `freezing-curves-at-row-${RecipeID.Main}`,
+        `freezing-curves-row-${RecipeID.RefB}`,
+        `freezing-curves-at-row-${RecipeID.RefB}`,
+      ]);
+      const line = screen.getByTestId(`freezing-curves-at-row-${RecipeID.Main}`);
+      expect(line).toHaveClass("@sm:hidden");
+      expect(line).toHaveTextContent(
+        /^At -18\.0°C: \d+% (soft|scoopable|hard), \d+% of mix is ice$/,
+      );
+      expect(within(line).getByRole("cell")).toHaveAttribute("colspan", "4");
+    });
+
+    it("should follow the readout where the chart points", () => {
+      const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
+      render(<FpdGraphPanel recipes={recipeCtx.recipes} />);
+      fireEvent.keyDown(chart(), { key: "ArrowUp" });
+      expect(screen.getByTestId(`freezing-curves-at-row-${RecipeID.Main}`)).toHaveTextContent(
+        /^At -17\.5°C: /,
+      );
+    });
+  });
+
   describe("Empty recipe", () => {
     it("should leave an empty recipe's readings blank rather than at 0°C", () => {
       const recipeCtx = makeMockRecipeContext([]);
@@ -167,6 +208,9 @@ describe("FpdGraphPanel", () => {
           .getAllByRole("cell")
           .map((cell) => cell.textContent),
       ).toEqual(["–", "–", "–", "–"]);
+      expect(screen.getByTestId(`freezing-curves-at-row-${RecipeID.Main}`)).toHaveTextContent(
+        "At -18.0°C: –",
+      );
     });
   });
 
