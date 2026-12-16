@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797459330796,
+  "lastUpdate": 1797459367742,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -814969,6 +814969,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.20%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ad3e5fb37e0bfa2580004f1c70e0815610557f4a",
+          "message": "Tie the chart's point labels to their recipe\n\nLead the Draw and Starts freezing labels to the main recipe's point\nwith a thin line and a dot in its color, as the serving labels are,\nso they no longer read as every recipe's. One PointLabel now draws\nall three kinds of label.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "62c3eea9f8d1d957262619c78e544974d50a029b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ad3e5fb37e0bfa2580004f1c70e0815610557f4a"
+        },
+        "date": 1797459219610,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 47890,
+            "range": "±0.90%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 432913,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38832,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 892425,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
