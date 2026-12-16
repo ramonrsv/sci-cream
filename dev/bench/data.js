@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797392593849,
+  "lastUpdate": 1797392613371,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -916825,6 +916825,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.21,
             "range": "0.59",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1619126e8ecf4bb72fd68e496ac32d901005959d",
+          "message": "Pick the search source with a toggle\n\nThe All / Built-in / Saved filter on /recipes and /ingredients was a\nrow of action buttons, the picked one only bolder and outlined. It is\nnow a SegmentedToggle, a \"Source\" radiogroup, like the editor's slot\ntoggle.\n\nThe toolbar sits on the page background, where the sunken tray would\nvanish, so SegmentedToggle gains a raised surface, as ActionGroup did:\na tray like an action button, the picked option filled with the page\ncolor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T18:35:20-05:00",
+          "tree_id": "6efbee6bd5f5fd5266126c352a3c68af13eb6c94",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1619126e8ecf4bb72fd68e496ac32d901005959d"
+        },
+        "date": 1797392520174,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.88,
+            "range": "5.76",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.4,
+            "range": "4.98",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.36,
+            "range": "4.95",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 143.5,
+            "range": "6.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 143.5,
+            "range": "6.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 52.78,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 2.9,
+            "range": "0.33",
             "unit": "ms"
           }
         ]
