@@ -1,5 +1,6 @@
 import type { Category } from "@workspace/sci-cream";
 
+import { ShareBar } from "@/app/_elements/share-bar";
 import { isRowFilled, type Recipe } from "@/lib/recipe/recipe";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
@@ -34,19 +35,9 @@ export function categoryShares(
     .sort((a, b) => b.grams - a.grams);
 }
 
-/** Shares under this percent draw as a fixed sliver, and their legend entry drops the percent */
-const SLIVER_BELOW_PERCENT = 1;
-
-/** A share's percent to one decimal, without a trailing `.0`, or `<0.1` when it rounds to zero */
-export function formatSharePercent(percent: number): string {
-  if (percent > 0 && percent < 0.05) return "<0.1";
-  return percent.toFixed(1).replace(/\.0$/, "");
-}
-
 /**
- * A recipe's mix by ingredient category: a thin bar, a segment per category sized by its share,
- * over a legend naming each. A share under 1% draws as a visible sliver, its legend entry leaving
- * the percent to the bar's label. Renders nothing when no ingredient has a category.
+ * A recipe's mix by ingredient category, as a {@link ShareBar} of its category shares.
+ * Renders nothing when no ingredient has a category.
  */
 export function CategoryMix({
   recipe,
@@ -55,43 +46,19 @@ export function CategoryMix({
   recipe: Recipe;
   categoryOf: (name: string) => Category | undefined;
 }) {
-  const shares = categoryShares(recipe, categoryOf);
-  if (shares.length === 0) return null;
-
-  const label = shares.map((s) => `${s.category} ${formatSharePercent(s.percent)}%`).join(", ");
-  const color = (category: Category) => getCssColor(ingredientColor(category));
-  const isSliver = (share: CategoryShare) => share.percent < SLIVER_BELOW_PERCENT;
+  const segments = categoryShares(recipe, categoryOf).map((share) => ({
+    id: share.category,
+    name: share.category,
+    percent: share.percent,
+    color: getCssColor(ingredientColor(share.category)),
+  }));
 
   return (
-    <div className="mb-3" data-testid="category-mix">
-      <div
-        role="img"
-        aria-label={`Mix by category: ${label}`}
-        className="mb-2 flex h-2.5 gap-0.5 overflow-hidden rounded-full"
-      >
-        {shares.map((share) => (
-          <span
-            key={share.category}
-            data-category={share.category}
-            style={{
-              flex: isSliver(share) ? "0 0 3px" : `${share.percent} 0 0`,
-              backgroundColor: color(share.category),
-            }}
-          />
-        ))}
-      </div>
-      <ul className="text-secondary flex flex-wrap gap-x-3 gap-y-1 text-xs" aria-hidden>
-        {shares.map((share) => (
-          <li key={share.category} className="flex items-center gap-1.25">
-            <span
-              className="size-2 shrink-0 rounded-xs"
-              style={{ backgroundColor: color(share.category) }}
-            />
-            {share.category}
-            {!isSliver(share) && ` ${formatSharePercent(share.percent)}%`}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ShareBar
+      label="Mix by category"
+      segments={segments}
+      dataAttr="category"
+      testId="category-mix"
+    />
   );
 }

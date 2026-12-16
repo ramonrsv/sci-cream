@@ -48,6 +48,13 @@ describe("IngredientShareViewer", () => {
     expect(screen.getByText(/a typical grade used in commercial products/)).toBeVisible();
   });
 
+  it("shows what 100 g of it is made of", () => {
+    render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+    const parts = screen.getByRole("img", { name: /^Per 100 g: Cocoa solids/ });
+    expect(parts).toBeVisible();
+  });
+
   it("shows its data file's intro, collapsed", () => {
     render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
 

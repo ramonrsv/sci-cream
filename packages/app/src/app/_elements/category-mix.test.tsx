@@ -5,7 +5,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 
 import { Category } from "@workspace/sci-cream";
 
-import { CategoryMix, categoryShares, formatSharePercent } from "@/app/_elements/category-mix";
+import { CategoryMix, categoryShares } from "@/app/_elements/category-mix";
 import { makeEmptyRecipe, type Recipe } from "@/lib/recipe/recipe";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
@@ -67,19 +67,6 @@ describe("categoryShares", () => {
 
   it("is empty for an empty recipe", () => {
     expect(categoryShares(makeEmptyRecipe(0), categoryOf)).toEqual([]);
-  });
-});
-
-describe("formatSharePercent", () => {
-  it("rounds to one decimal and drops a trailing .0", () => {
-    expect(formatSharePercent(84.04)).toBe("84");
-    expect(formatSharePercent(11.94)).toBe("11.9");
-    expect(formatSharePercent(0.2)).toBe("0.2");
-    expect(formatSharePercent(100)).toBe("100");
-  });
-
-  it("shows a share that rounds to zero as under 0.1", () => {
-    expect(formatSharePercent(0.04)).toBe("<0.1");
   });
 });
 

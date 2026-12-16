@@ -13,6 +13,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { EntryLink } from "@/app/_elements/entry-link";
+import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { builtInIngredientPath } from "@/lib/entry-pages";
@@ -95,8 +96,8 @@ function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
 }
 
 /**
- * Shared body of an ingredient detail view: the JSON spec beside the resolved composition. Used by
- * the ingredient-search detail panel and the ingredient share viewer.
+ * Shared body of an ingredient detail view: what 100 g of it is made of over its JSON spec, beside
+ * the resolved composition. Used by the ingredient-search detail panel and the share viewer.
  */
 export function IngredientDetailBody({
   entry,
@@ -121,10 +122,14 @@ export function IngredientDetailBody({
   return (
     <div className="@container flex flex-wrap items-start gap-6">
       <div className="min-w-50 flex-1 basis-65">
-        {/* Reserve the adjacent view's toolbar height so the JSON spec lines up with it. */}
-        <div className="hidden @[484px]:block">
-          <ToolbarSpacer />
-        </div>
+        {ingredient ? (
+          <IngredientParts composition={ingredient.composition} />
+        ) : (
+          /* Reserve the adjacent view's toolbar height so the JSON spec lines up with it. */
+          <div className="hidden @[484px]:block">
+            <ToolbarSpacer />
+          </div>
+        )}
         <JsonView data={displayEntry(entry)} {...JSON_VIEW_PROPS} />
         <SpecDocLinks entry={entry} />
       </div>
