@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797463164494,
+  "lastUpdate": 1797463188219,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -981292,6 +981292,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/32eb67348a2805d72678480a1ade4f7604904c63"
         },
         "date": 1797462152700,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff92409492e1380ae2cf6b6a4bc27119c9a4ec16",
+          "message": "Fit the freezing curves table on a phone\n\nAt phone width the readout's column didn't fit, so the table scrolled\nsideways and cut off the reading. Where the panel is narrower than\n24rem, the column now goes and each recipe's reading takes a line of\nits own under its row. The table's wrapper is a size container, so the\nswitch follows the panel's width, not the window's.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:38:10-05:00",
+          "tree_id": "677a1abd7aba960c1a18f7be1f22f87fbe8f2f01",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff92409492e1380ae2cf6b6a4bc27119c9a4ec16"
+        },
+        "date": 1797463043221,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
