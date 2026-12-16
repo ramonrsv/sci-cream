@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: &postgres-image public.ecr.aws/docker/library/postgres:17
         env: &postgres-env
           POSTGRES_DB: sci_cream
           POSTGRES_USER: postgres
@@ -68,7 +68,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:
@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:
@@ -162,7 +162,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:
@@ -278,7 +278,7 @@ jobs:
       contents: write
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:
@@ -320,7 +320,7 @@ jobs:
       contents: write
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:
@@ -373,7 +373,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: *postgres-image
         env: *postgres-env
         options: *postgres-options
         ports:

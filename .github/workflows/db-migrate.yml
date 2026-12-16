@@ -39,7 +39,7 @@ jobs:
     environment: production
     services:
       postgres:
-        image: postgres:17
+        image: public.ecr.aws/docker/library/postgres:17
         env:
           POSTGRES_DB: sci_cream_clone
           POSTGRES_USER: postgres
