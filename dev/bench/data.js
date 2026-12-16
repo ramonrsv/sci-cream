@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797458035597,
+  "lastUpdate": 1797458227267,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -972891,6 +972891,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c97e6e3cccb589401051e985a07ef8207d9aa02a"
         },
         "date": 1797457497371,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a6cb3cf6f459eeb71d561ec487f0f61d07ccad66",
+          "message": "Add an SVG chart for the freezing curves\n\nDraw hardness and frozen water against temperature as plain SVG,\nready to replace the chart.js graph in the Freezing Curves panel.\n\nEach recipe wears its own category color: hardness solid, frozen\nwater dashed, the first recipe on top. Soft and hard are shaded and\nthe scoopable range is left clear between thin edges. Serving points\n(75% hard) are ringed and listed in the plot's clear corner, draw\npoints (50% hard) are ringed, and with the full range shown the\nfirst freezing points are dotted. A dotted line marks a home\nfreezer's -18°C, and with the full range shown a dashed line marks\na storage freezer's -25°C, both from the crate. The domain comes\nfrom focusDomain or FULL_DOMAIN.\n\nA readout line follows the pointer, or the arrow keys once the chart\nhas focus, and dots where each hardness line crosses it. The chart\nreports it through onReadoutChange and is a slider for it to\nassistive tech. Colors are CSS variables, so a theme change needs no\nrepaint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "08466691a1960d873cc41f2c88dec129677f01d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a6cb3cf6f459eeb71d561ec487f0f61d07ccad66"
+        },
+        "date": 1797458143096,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
