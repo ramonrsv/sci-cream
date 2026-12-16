@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797461489996,
+  "lastUpdate": 1797461660896,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -977864,6 +977864,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/45ab0354c0981687731e8ca484073df0044ebc40"
         },
         "date": 1797461061659,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "adea7f40fb9b748fa36912ad708601a43216ada2",
+          "message": "Shade the serving range on the freezing curves\n\nThe Freezing Curves panel now shades the calculator profile's Serving\nTemp range in a green band across the chart, its edges ruled and\nlabelled, and colors each recipe's serving temperature as the Overview\ngrades it: green inside the range, orange just outside, red past that.\nAn ideal band, where a profile has one, is green and the rest of the\nrange yellow. The first freezing and draw labels move under the band's\nlabel where the two would meet. The home page's figure is unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:50:50-05:00",
+          "tree_id": "55bac670cf76ef27fbc6c611217097f13b7e77c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/adea7f40fb9b748fa36912ad708601a43216ada2"
+        },
+        "date": 1797461574767,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
