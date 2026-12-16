@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797458924660,
+  "lastUpdate": 1797459330796,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -759122,6 +759122,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 733.25,
             "range": "21.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a6cb3cf6f459eeb71d561ec487f0f61d07ccad66",
+          "message": "Add an SVG chart for the freezing curves\n\nDraw hardness and frozen water against temperature as plain SVG,\nready to replace the chart.js graph in the Freezing Curves panel.\n\nEach recipe wears its own category color: hardness solid, frozen\nwater dashed, the first recipe on top. Soft and hard are shaded and\nthe scoopable range is left clear between thin edges. Serving points\n(75% hard) are ringed and listed in the plot's clear corner, draw\npoints (50% hard) are ringed, and with the full range shown the\nfirst freezing points are dotted. A dotted line marks a home\nfreezer's -18°C, and with the full range shown a dashed line marks\na storage freezer's -25°C, both from the crate. The domain comes\nfrom focusDomain or FULL_DOMAIN.\n\nA readout line follows the pointer, or the arrow keys once the chart\nhas focus, and dots where each hardness line crosses it. The chart\nreports it through onReadoutChange and is a slider for it to\nassistive tech. Colors are CSS variables, so a theme change needs no\nrepaint.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "08466691a1960d873cc41f2c88dec129677f01d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a6cb3cf6f459eeb71d561ec487f0f61d07ccad66"
+        },
+        "date": 1797459230338,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.38,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.75,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 58.63,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2426.13,
+            "range": "57.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 291,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 302.38,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 562.5,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27244.75,
+            "range": "41.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.91,
+            "range": "2.39",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 77.99,
+            "range": "103.33",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 68.81,
+            "range": "143.47",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 768.75,
+            "range": "21.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 45.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 40,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 123,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.5,
+            "range": "6.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.68,
+            "range": "1.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.88,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 821.88,
+            "range": "18.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 846.88,
+            "range": "26.50",
             "unit": "ms"
           }
         ]
