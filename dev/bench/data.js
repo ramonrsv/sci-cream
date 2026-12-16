@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797461097905,
+  "lastUpdate": 1797461135875,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -816024,6 +816024,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.44%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ae35c0e6b69365ab05a07442de73dd421cbf6613",
+          "message": "Move the home figure to the new chart\n\nDraw the home page's figure with the SVG freezing curves chart over\nits full range, with a key to the line styles and the same readout\nas the calculator. Remove the chart.js FpdGraph, now unused, with\nits test and the color helper only it needed.\n\nSet the draw and first freezing labels below every line across\ntheir width, not just below the points, so they no longer cross a\nsteep frozen water line, and set the degrees title upright.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "56c4b743e77797ae25429f4c50bade1fca855d11",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ae35c0e6b69365ab05a07442de73dd421cbf6613"
+        },
+        "date": 1797461005594,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 55578,
+            "range": "±1.34%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 534720,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 44775,
+            "range": "±0.39%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1068008,
+            "range": "±0.59%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
