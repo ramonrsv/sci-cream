@@ -32,6 +32,7 @@ export const STORAGE_KEYS = {
   propertiesOverviewPanelView: `properties-overview-panel-view${SCKV}`, // Also :profile-open
   compositionBreakdownPanelView: `composition-breakdown-panel-view${SCKV}`,
   propertiesChartPanelView: `properties-chart-panel-view${SCKV}`,
+  fpdGraphPanelRange: "fpd-graph-panel-range", // Focus or Full
   balancingPanelView: `balancing-panel-view${SCKV}`,
   recipeEditorPanel: "recipe-editor-panel",
   recipeSearchPropertiesView: `recipe-search-properties-view${SCKV}`,
