@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797462658246,
+  "lastUpdate": 1797463017052,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -819308,6 +819308,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff92409492e1380ae2cf6b6a4bc27119c9a4ec16",
+          "message": "Fit the freezing curves table on a phone\n\nAt phone width the readout's column didn't fit, so the table scrolled\nsideways and cut off the reading. Where the panel is narrower than\n24rem, the column now goes and each recipe's reading takes a line of\nits own under its row. The table's wrapper is a size container, so the\nswitch follows the panel's width, not the window's.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:38:10-05:00",
+          "tree_id": "677a1abd7aba960c1a18f7be1f22f87fbe8f2f01",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff92409492e1380ae2cf6b6a4bc27119c9a4ec16"
+        },
+        "date": 1797462876542,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 47063,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 450274,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 34621,
+            "range": "±0.20%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 821516,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
