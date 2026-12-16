@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797465190454,
+  "lastUpdate": 1797465200109,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -820519,6 +820519,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd229ea7c0a71c5e1a564c9e7ebf9c5f4de01253",
+          "message": "Mark category groups in the Composition table\n\nThe ingredient page's Composition table gets the category bars the\nProperties table's group rows have: a short upright bar in the\ncategory's hue before a value one category stands behind, such as\nDairy for milk solids and Sweetener for sweeteners, through a new\ncompKeyCategory. Other labels keep a hidden bar, so they stay aligned.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:48:36-05:00",
+          "tree_id": "35e04273ccc15d4c8d4f780c60ced993891861bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd229ea7c0a71c5e1a564c9e7ebf9c5f4de01253"
+        },
+        "date": 1797465079346,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69680,
+            "range": "±1.39%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 544427,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51423,
+            "range": "±0.50%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1036955,
+            "range": "±0.13%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
