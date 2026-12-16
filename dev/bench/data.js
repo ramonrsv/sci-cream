@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797447521857,
+  "lastUpdate": 1797447566574,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -808245,6 +808245,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.55%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "901f3c1a876dbc38cc4162f766e2cd10226215d4",
+          "message": "Share the standard hardness range from the crate\n\nSTANDARD_HARDNESS_X_AXIS (70..80) is the hardness range ice cream\ncounts as standard in: soft below its start, hard from its end, and\ncentered on SERVING_TEMP_X_AXIS, which a doctest checks. The end is\nsourced: ice cream is hardened once at least 80% of its water is\nfrozen (Tetra Pak, ch. 21), which it reaches at about -18°C (Goff &\nHartel, 2025, p. 281). No source gives the start, so 70% mirrors the\nend about the serving point.\n\nwasm_bindgen can't export a const, so getters expose the range's ends,\nDRAW_TEMP_X_AXIS and SERVING_TEMP_X_AXIS to JavaScript. The Overview's\nhardness zones, already at 70 and 80, now read the range's ends.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T12:51:00-05:00",
+          "tree_id": "11c4ebf9c2fae1c6448baf2cdcb470e902be88c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/901f3c1a876dbc38cc4162f766e2cd10226215d4"
+        },
+        "date": 1797447485245,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 95342,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 722126,
+            "range": "±2.69%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 73883,
+            "range": "±1.90%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1543801,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
