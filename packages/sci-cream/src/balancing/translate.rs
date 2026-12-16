@@ -4,16 +4,16 @@
 //! rows). Targets on other intensive keys — [`CompKey::ABV`] and the [`FpdKey`]s — are translated
 //! here to equivalent targets on their [`proxy`](BalanceKey::proxy) key:
 //!
-//! | Original target     | Proxy target | Value translation                                    |
-//! |---------------------|--------------|------------------------------------------------------|
-//! | `ABV`               | `Alcohol`    | [`abv_to_abw`]                                       |
-//! | `FPD` = T           | `AbsPAC`     | [`compute_pac_from_fpd_curve_point`] at `(0, T)`     |
-//! | `ServingTemp` = T   | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(x_s, T)`   |
-//! | `HardnessAt14C` = h | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(h, -14°C)` |
+//! | Original target   | Proxy target | Value translation                                  |
+//! |-------------------|--------------|----------------------------------------------------|
+//! | `ABV`             | `Alcohol`    | [`abv_to_abw`]                                     |
+//! | `FPD` = T         | `AbsPAC`     | [`compute_pac_from_fpd_curve_point`] at `(0, T)`   |
+//! | `DrawTemp` = T    | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(x_d, T)` |
+//! | `ServingTemp` = T | `AbsNetPAC`  | [`compute_pac_from_fpd_curve_point`] at `(x_s, T)` |
 //!
 //! The FPD keys all invert the same forward curve relation, pinned at each key's defining
-//! `(frozen water, fpd)` point — with `x_s` = [`SERVING_TEMP_X_AXIS`] and -14°C =
-//! [`TARGET_SERVING_TEMP_14C`] — under the fixed method of [`FPD::compute_from_composition`],
+//! `(frozen water, fpd)` point — with `x_d` = [`DRAW_TEMP_X_AXIS`] and `x_s` =
+//! [`SERVING_TEMP_X_AXIS`] — under the fixed method of [`FPD::compute_from_composition`],
 //! whose readings the translations exactly invert. The resulting PAC per 100 g of mix water is
 //! precisely the proxy's ratio value: the total PAC for `AbsPAC` (frozen-water curve), and the
 //! PAC net of the hardness factor for `AbsNetPAC` (hardness curve).
@@ -23,7 +23,7 @@ use crate::{
     composition::CompKey,
     constants::{
         density::abv_to_abw,
-        fpd::{DEFAULT_FPD_METHOD, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C},
+        fpd::{DEFAULT_FPD_METHOD, DRAW_TEMP_X_AXIS, SERVING_TEMP_X_AXIS},
     },
     fpd::{FpdKey, compute_pac_from_fpd_curve_point},
 };
@@ -69,8 +69,8 @@ fn translate_target_value(key: BalanceKey, value: f64) -> f64 {
     match key {
         BalanceKey::Comp(CompKey::ABV) => abv_to_abw(value),
         BalanceKey::Fpd(FpdKey::FPD) => pac_at(0.0, value),
+        BalanceKey::Fpd(FpdKey::DrawTemp) => pac_at(DRAW_TEMP_X_AXIS, value),
         BalanceKey::Fpd(FpdKey::ServingTemp) => pac_at(SERVING_TEMP_X_AXIS, value),
-        BalanceKey::Fpd(FpdKey::HardnessAt14C) => pac_at(value, TARGET_SERVING_TEMP_14C),
         BalanceKey::Comp(_) | BalanceKey::Ratio(_) => {
             unreachable!("only keys with a proxy have a translated target value")
         }

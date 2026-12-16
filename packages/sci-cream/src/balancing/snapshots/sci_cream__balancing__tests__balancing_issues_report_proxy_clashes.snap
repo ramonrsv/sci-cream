@@ -11,7 +11,7 @@ targets:
   ABV                     4.00
   Alcohol                 3.20
   ServingTemp           -13.00
-  HardnessAt14C          72.00
+  DrawTemp               -6.00
 
 [error] Targets 'ABV' + 'Alcohol' each control 'Alcohol', so at most one can be targeted
-[error] Targets 'Serving Temp' + 'Hardness @-14°C' each control 'Abs.Net PAC', so at most one can be targeted
+[error] Targets 'Serving Temp' + 'Draw Temp' each control 'Abs.Net PAC', so at most one can be targeted

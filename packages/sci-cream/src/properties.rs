@@ -228,9 +228,9 @@ mod tests {
     }
 
     #[test]
-    fn mix_properties_empty_hardness_at_14c_is_nan() {
+    fn mix_properties_empty_draw_temp_is_zero() {
         let mix_props = MixProperties::empty();
-        assert_true!(mix_props.get(FpdKey::HardnessAt14C.into()).is_nan());
+        assert_eq_flt!(mix_props.get(FpdKey::DrawTemp.into()), 0.0);
     }
 
     #[test]
@@ -240,14 +240,7 @@ mod tests {
         assert_eq!(from_new.total_amount, from_empty.total_amount);
         assert_eq_flt!(from_new.get(CompKey::MilkFat.into()), from_empty.get(CompKey::MilkFat.into()));
         assert_eq_flt!(from_new.get(FpdKey::FPD.into()), from_empty.get(FpdKey::FPD.into()));
-        assert_true!(from_new.get(FpdKey::HardnessAt14C.into()).is_nan());
-
-        // Equality assertions fails because of FPD::hardness_at_14c being NaN
-        assert_ne!(from_new, from_empty);
-        let mut from_new = from_new;
-        from_new.fpd.hardness_at_14c = 70.0;
-        let mut from_empty = from_empty;
-        from_empty.fpd.hardness_at_14c = 70.0;
+        assert_eq_flt!(from_new.get(FpdKey::DrawTemp.into()), from_empty.get(FpdKey::DrawTemp.into()));
         assert_eq!(from_new, from_empty);
     }
 
@@ -258,14 +251,7 @@ mod tests {
         assert_eq!(from_default.total_amount, from_empty.total_amount);
         assert_eq_flt!(from_default.get(CompKey::MilkFat.into()), from_empty.get(CompKey::MilkFat.into()));
         assert_eq_flt!(from_default.get(FpdKey::FPD.into()), from_empty.get(FpdKey::FPD.into()));
-        assert_true!(from_default.get(FpdKey::HardnessAt14C.into()).is_nan());
-
-        // Equality assertions fails because of FPD::hardness_at_14c being NaN
-        assert_ne!(from_default, from_empty);
-        let mut from_default = from_default;
-        from_default.fpd.hardness_at_14c = 70.0;
-        let mut from_empty = from_empty;
-        from_empty.fpd.hardness_at_14c = 70.0;
+        assert_eq_flt!(from_default.get(FpdKey::DrawTemp.into()), from_empty.get(FpdKey::DrawTemp.into()));
         assert_eq!(from_default, from_empty);
     }
 }

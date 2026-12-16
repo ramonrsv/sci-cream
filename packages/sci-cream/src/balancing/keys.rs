@@ -94,7 +94,7 @@ impl BalanceKey {
         match self {
             Self::Comp(CompKey::ABV) => Some(Self::Comp(CompKey::Alcohol)),
             Self::Fpd(FpdKey::FPD) => Some(Self::Ratio(RatioKey::AbsPAC)),
-            Self::Fpd(FpdKey::ServingTemp | FpdKey::HardnessAt14C) => Some(Self::Ratio(RatioKey::AbsNetPAC)),
+            Self::Fpd(FpdKey::DrawTemp | FpdKey::ServingTemp) => Some(Self::Ratio(RatioKey::AbsNetPAC)),
             Self::Comp(_) | Self::Ratio(_) => None,
         }
     }

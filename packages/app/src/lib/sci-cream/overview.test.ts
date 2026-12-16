@@ -181,7 +181,7 @@ describe("HARDNESS_SCALE_MARKS", () => {
         entry.recipe,
         entry.evaporation,
       );
-      const hardness = getMixProperty(mixProperties, PropKey.HardnessAt14C);
+      const hardness = mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14);
       expect(hardness, entry.name).toBeGreaterThan(soft);
       expect(hardness, entry.name).toBeLessThan(hard);
       mixProperties.free();
@@ -222,10 +222,10 @@ describe("hardness zones of the built-in recipes", () => {
     mixProperties.free();
   });
 
-  it.each(EXAMPLES)("reads %s at -14°C as the crate's Hardness at -14°C", (name) => {
+  it.each(EXAMPLES)("reads %s's Draw Temp off its hardness curve at 50%", (name) => {
     const { mixProperties } = example(name);
-    expect(mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14)).toBeCloseTo(
-      getMixProperty(mixProperties, PropKey.HardnessAt14C),
+    expect(mixProperties.get_fpd_curve_temp_at_x_axis(CurveKey.Hardness, 50)).toBeCloseTo(
+      getMixProperty(mixProperties, PropKey.DrawTemp),
       12,
     );
     mixProperties.free();

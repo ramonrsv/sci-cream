@@ -284,11 +284,12 @@ test("isPropKeyQuantity returns true for PropKeys derived from quantity CompKeys
 test("isPropKeyQuantity returns false for PropKeys derived from RatioKeys and FpdKeys", () => {
   const nonQtyPropKeys: PropKey[] = [
     ratioToPropKey(RatioKey.AbsPAC),
+    ratioToPropKey(RatioKey.AbsNetPAC),
     ratioToPropKey(RatioKey.EmulsifiersPerFat),
     ratioToPropKey(RatioKey.StabilizersPerWater),
     fpdToPropKey(FpdKey.FPD),
+    fpdToPropKey(FpdKey.DrawTemp),
     fpdToPropKey(FpdKey.ServingTemp),
-    fpdToPropKey(FpdKey.HardnessAt14C),
   ];
 
   for (const key of nonQtyPropKeys) {

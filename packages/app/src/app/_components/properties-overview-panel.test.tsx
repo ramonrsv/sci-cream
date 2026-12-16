@@ -341,7 +341,7 @@ describe("PropertiesOverviewPanel", () => {
       const hardness = screen.getByTestId("overview-hardness");
       expect(hardness.nextElementSibling).toBe(screen.getByTestId("overview-counts"));
       expect(screen.getByTestId("overview-hardness-label")).toHaveTextContent("Hardness at -14°C");
-      const at14 = getMixProperty(main.mixProperties, PropKey.HardnessAt14C);
+      const at14 = main.mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14);
       expect(screen.getByTestId("overview-hardness-figure")).toHaveTextContent(
         `${formatCompositionValue(at14).trim()}%`,
       );
@@ -356,7 +356,8 @@ describe("PropertiesOverviewPanel", () => {
       render(<PropertiesOverviewPanel {...EMPTY_PROPS} ranges={ranges} main={main} issues={[]} />);
       expect(screen.getByTestId("overview-hardness-label")).toHaveTextContent("Hardness at -11°C");
       const at11 = main.mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -11);
-      expect(at11).toBeLessThan(getMixProperty(main.mixProperties, PropKey.HardnessAt14C));
+      const at14 = main.mixProperties.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14);
+      expect(at11).toBeLessThan(at14);
       expect(screen.getByTestId("overview-hardness-figure")).toHaveTextContent(
         `${formatCompositionValue(at11).trim()}%`,
       );

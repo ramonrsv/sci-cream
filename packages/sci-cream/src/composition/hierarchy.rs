@@ -320,7 +320,7 @@ mod forests {
                 vec![N::lf(Comp(HF))],
             ),
             // Other functional groups
-            N::br(Fpd(FPD), vec![N::lf(Fpd(ServingTemp)), N::lf(Fpd(HardnessAt14C))]),
+            N::br(Fpd(FPD), vec![N::lf(Fpd(DrawTemp)), N::lf(Fpd(ServingTemp))]),
             N::lf(Comp(Water)),
             N::lf(Comp(SaturatedFat)),
             N::lf(Comp(TransFat)),

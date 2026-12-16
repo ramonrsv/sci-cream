@@ -133,8 +133,8 @@ mod tests {
         total_amount: 500.0,
         composition: RustComposition::new().energy(42.0),
         fpd: FPD {
-            // Equality assertions fail if FPD::hardness_at_14c is NaN
-            hardness_at_14c: 75.0,
+            // Apart from the empty mix's 0°C, so that reading it reads this field
+            draw_temp: -5.5,
             ..FPD::empty()
         },
     });
@@ -155,7 +155,7 @@ mod tests {
         assert_eq_flt!(mix.get_ratio(RatioKey::StabilizersPerWater), 0.0);
         assert_true!(mix.get_ratio(RatioKey::EmulsifiersPerFat).is_nan());
         assert_eq_flt!(mix.get_fpd(FpdKey::FPD), 0.0);
-        assert_eq_flt!(mix.get_fpd(FpdKey::HardnessAt14C), 75.0);
+        assert_eq_flt!(mix.get_fpd(FpdKey::DrawTemp), -5.5);
     }
 
     #[test]
@@ -180,7 +180,7 @@ mod tests {
                 assert_eq_flt!(mix.get_fpd_curve_temp_at_x_axis(key, x_axis), curves.temp_at_x_axis(key, x_axis));
             }
         }
-        assert_eq_flt!(mix.get_fpd_curve_x_axis_at_temp(CurveKey::Hardness, -14.0), mix.get_fpd(FpdKey::HardnessAt14C));
+        assert_eq_flt!(mix.get_fpd_curve_temp_at_x_axis(CurveKey::Hardness, 50.0), mix.get_fpd(FpdKey::DrawTemp));
         assert_eq_flt!(mix.get_fpd_curve_temp_at_x_axis(CurveKey::Hardness, 75.0), mix.get_fpd(FpdKey::ServingTemp));
     }
 

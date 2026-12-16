@@ -102,8 +102,8 @@ for (key, value) in [
     (AbsPAC.into(), 56.6165), // TotalPAC / Water
     (HF.into(), 7.0441),
     (FPD.into(), -3.6032), // °C
+    (DrawTemp.into(), -6.1808), // °C
     (ServingTemp.into(), -13.598), // °C
-    (HardnessAt14C.into(), 75.8095), // [0, 100] scale
 ] {
     assert_eq_4dp!(mix_properties.get(key), value);
 }
@@ -529,8 +529,8 @@ expect(mix_properties.get_comp(CompKey.Lactose)).toBeCloseTo(4.817);
 // ...
 
 expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
+expect(mix_properties.get_fpd(FpdKey.DrawTemp)).toBeCloseTo(-6.181);
 expect(mix_properties.get_fpd(FpdKey.ServingTemp)).toBeCloseTo(-13.598);
-expect(mix_properties.get_fpd(FpdKey.HardnessAt14C)).toBeCloseTo(75.81);
 
 // Via prop keys:
 expect(getMixProperty(mix_properties, PropKey.Energy)).toBeCloseTo(231.914);

@@ -235,16 +235,16 @@ impl KeyAsStrings for FpdKey {
     fn as_med_str(&self) -> &'static str {
         match self {
             Self::FPD => "FPD",
+            Self::DrawTemp => "Draw Temp",
             Self::ServingTemp => "Serving Temp",
-            Self::HardnessAt14C => "Hardness @-14°C",
         }
     }
 
     fn as_long_str(&self) -> &'static str {
         match self {
             Self::FPD => "Freezing Point Depression",
+            Self::DrawTemp => "Draw Temperature",
             Self::ServingTemp => "Serving Temperature",
-            Self::HardnessAt14C => "Hardness at -14°C",
         }
     }
 }
@@ -773,21 +773,21 @@ mod tests {
 
     #[test]
     fn fpd_keys_as_short_str() {
-        let expected_vec = vec!["FPD", "Serving Temp", "Hardness @-14°C"];
+        let expected_vec = vec!["FPD", "Draw Temp", "Serving Temp"];
         let actual_vec: Vec<&'static str> = FpdKey::iter().map(|h| h.as_short_str()).collect();
         assert_eq!(actual_vec, expected_vec);
     }
 
     #[test]
     fn fpd_keys_as_med_str() {
-        let expected_vec = vec!["FPD", "Serving Temp", "Hardness @-14°C"];
+        let expected_vec = vec!["FPD", "Draw Temp", "Serving Temp"];
         let actual_vec: Vec<&'static str> = FpdKey::iter().map(|h| h.as_med_str()).collect();
         assert_eq!(actual_vec, expected_vec);
     }
 
     #[test]
     fn fpd_keys_as_long_str() {
-        let expected_vec = vec!["Freezing Point Depression", "Serving Temperature", "Hardness at -14°C"];
+        let expected_vec = vec!["Freezing Point Depression", "Draw Temperature", "Serving Temperature"];
         let actual_vec: Vec<&'static str> = FpdKey::iter().map(|h| h.as_long_str()).collect();
         assert_eq!(actual_vec, expected_vec);
     }
@@ -951,9 +951,9 @@ mod tests {
         assert_true!(above_freezing.contains(FpdKey::ServingTemp.as_med_str()));
         assert_true!(above_freezing.contains("must be at most 0"));
 
-        let above_all_frozen = out_of_domain(FpdKey::HardnessAt14C.into(), 105.0);
-        assert_true!(above_all_frozen.contains(FpdKey::HardnessAt14C.as_med_str()));
-        assert_true!(above_all_frozen.contains("must be between 0 and 100"));
+        let above_whole = out_of_domain(CompKey::MSNF.into(), 150.0);
+        assert_true!(above_whole.contains(CompKey::MSNF.as_med_str()));
+        assert_true!(above_whole.contains("must be between 0 and 100"));
     }
 
     #[test]

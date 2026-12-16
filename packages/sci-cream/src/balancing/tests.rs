@@ -851,21 +851,17 @@ fn balance_fpd_target_round_trip() {
 }
 
 #[test]
+fn balance_draw_temp_target_round_trip() {
+    // `DrawTemp` translates to `AbsNetPAC` via the exact table inverse.
+    let mix = balanced_mix(SORBET_ING, &[(FpdKey::DrawTemp.into(), -6.0)]);
+    assert_eq_8dp!(FPD::compute_from_composition(mix).unwrap().draw_temp, -6.0);
+}
+
+#[test]
 fn balance_serving_temp_target_round_trip() {
     // `ServingTemp` translates to `AbsNetPAC` via the exact table inverse.
     let mix = balanced_mix(SORBET_ING, &[(FpdKey::ServingTemp.into(), -13.0)]);
     assert_eq_8dp!(FPD::compute_from_composition(mix).unwrap().serving_temp, -13.0);
-}
-
-#[test]
-fn balance_hardness_target_round_trip() {
-    // `HardnessAt14C` translates to `AbsNetPAC` via the exact table inverse. Integer targets
-    // are recovered exactly; non-integer targets may have non-zero linearization residuals.
-    let mix = balanced_mix(SORBET_ING, &[(FpdKey::HardnessAt14C.into(), 72.0)]);
-    assert_eq_8dp!(FPD::compute_from_composition(mix).unwrap().hardness_at_14c, 72.0);
-
-    let mix = balanced_mix(SORBET_ING, &[(FpdKey::HardnessAt14C.into(), 72.5)]);
-    assert_eq_flt!(FPD::compute_from_composition(mix).unwrap().hardness_at_14c, 72.5, epsilon = 0.01);
 }
 
 #[test]
@@ -906,25 +902,16 @@ fn proxy_target_clash_matrix() {
     let cases: &[(&[(BalanceKey, f64)], BalanceKey)] = &[
         (&[(CompKey::ABV.into(), 4.0), (CompKey::Alcohol.into(), abw)], CompKey::Alcohol.into()),
         (&[(FpdKey::FPD.into(), -2.5), (RatioKey::AbsPAC.into(), 40.0)], RatioKey::AbsPAC.into()),
-        (
-            &[
-                (FpdKey::ServingTemp.into(), -13.0),
-                (FpdKey::HardnessAt14C.into(), 72.0),
-            ],
-            RatioKey::AbsNetPAC.into(),
-        ),
+        (&[(FpdKey::DrawTemp.into(), -6.0), (FpdKey::ServingTemp.into(), -13.0)], RatioKey::AbsNetPAC.into()),
         (
             &[(FpdKey::ServingTemp.into(), -13.0), (RatioKey::AbsNetPAC.into(), 45.0)],
             RatioKey::AbsNetPAC.into(),
         ),
-        (
-            &[(FpdKey::HardnessAt14C.into(), 72.0), (RatioKey::AbsNetPAC.into(), 45.0)],
-            RatioKey::AbsNetPAC.into(),
-        ),
+        (&[(FpdKey::DrawTemp.into(), -6.0), (RatioKey::AbsNetPAC.into(), 45.0)], RatioKey::AbsNetPAC.into()),
         (
             &[
+                (FpdKey::DrawTemp.into(), -6.0),
                 (FpdKey::ServingTemp.into(), -13.0),
-                (FpdKey::HardnessAt14C.into(), 72.0),
                 (RatioKey::AbsNetPAC.into(), 45.0),
             ],
             RatioKey::AbsNetPAC.into(),
@@ -974,8 +961,8 @@ fn temperature_targets_admit_negative_values() {
 #[test]
 fn out_of_domain_target_values() {
     // A value outside its key's admissible domain is an error naming the original key and the
-    // violated bounds, whichever side it falls out on: positive temperatures, a hardness or mass
-    // fraction outside [0, 100], a negative `ABV`. A non-finite value falls to the non-finite
+    // violated bounds, whichever side it falls out on: positive temperatures, a mass fraction
+    // outside [0, 100], a negative `ABV`. A non-finite value falls to the non-finite
     // check instead, and the unbounded keys (`Energy`, `POD`, PAC family) admit any positive value.
     let comps = comps_from_names(SORBET_ING);
     let out_of_domain = |key: BalanceKey, value: f64| {
@@ -989,9 +976,8 @@ fn out_of_domain_target_values() {
     };
     let cases: &[((BalanceKey, f64), BalancingIssue)] = &[
         ((FpdKey::FPD.into(), 1.0), out_of_domain(FpdKey::FPD.into(), 1.0)),
+        ((FpdKey::DrawTemp.into(), 1.0), out_of_domain(FpdKey::DrawTemp.into(), 1.0)),
         ((FpdKey::ServingTemp.into(), 1.0), out_of_domain(FpdKey::ServingTemp.into(), 1.0)),
-        ((FpdKey::HardnessAt14C.into(), 105.0), out_of_domain(FpdKey::HardnessAt14C.into(), 105.0)),
-        ((FpdKey::HardnessAt14C.into(), -5.0), out_of_domain(FpdKey::HardnessAt14C.into(), -5.0)),
         ((CompKey::ABV.into(), -1.0), out_of_domain(CompKey::ABV.into(), -1.0)),
         ((CompKey::ABV.into(), 105.0), out_of_domain(CompKey::ABV.into(), 105.0)),
         ((CompKey::MSNF.into(), 150.0), out_of_domain(CompKey::MSNF.into(), 150.0)),
@@ -1022,7 +1008,7 @@ fn balancing_issues_report_proxy_clashes() {
         (CompKey::ABV.into(), 4.0),
         (CompKey::Alcohol.into(), 3.2),
         (FpdKey::ServingTemp.into(), -13.0),
-        (FpdKey::HardnessAt14C.into(), 72.0),
+        (FpdKey::DrawTemp.into(), -6.0),
     ];
     insta::assert_snapshot!(report_balancing_issues(&comps, &fuse_targets(&targets, &[]), Some(BOOZY_ING)));
 }
@@ -1389,15 +1375,12 @@ fn balance_key_extent_and_proxy_classification() {
                 assert_eq!(key.extent(), Extent::Intensive);
                 let expected = match fpd_key {
                     FpdKey::FPD => RatioKey::AbsPAC,
-                    FpdKey::ServingTemp | FpdKey::HardnessAt14C => RatioKey::AbsNetPAC,
+                    FpdKey::DrawTemp | FpdKey::ServingTemp => RatioKey::AbsNetPAC,
                 };
                 assert_eq!(key.proxy(), Some(BalanceKey::Ratio(expected)));
             }
         }
-        assert_eq!(
-            *key.target_domain().start() < 0.0,
-            matches!(key, BalanceKey::Fpd(FpdKey::FPD | FpdKey::ServingTemp))
-        );
+        assert_eq!(*key.target_domain().start() < 0.0, matches!(key, BalanceKey::Fpd(_)));
     }
 }
 
@@ -1411,10 +1394,10 @@ fn balance_key_serde_fpd_untagged() {
 
 #[test]
 fn balance_key_value_reads_fpd_keys() {
-    // An empty composition is all water: FPD 0°C, and hardness undefined (`NaN`)
+    // An empty composition is all water: FPD and draw temperature 0°C
     let comp = Composition::new();
     assert_eq!(BalanceKey::from(FpdKey::FPD).value(&comp), 0.0);
-    assert_true!(BalanceKey::from(FpdKey::HardnessAt14C).value(&comp).is_nan());
+    assert_eq!(BalanceKey::from(FpdKey::DrawTemp).value(&comp), 0.0);
 }
 
 #[test]

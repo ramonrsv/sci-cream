@@ -234,8 +234,8 @@ pub(crate) static MAIN_RECIPE_PROPERTIES: LazyLock<Vec<(PropKey, f64)>> = LazyLo
         (EmulsifiersPerFat.into(), 1.759_139),
         (StabilizersPerWater.into(), 0.345_885),
         (FPD.into(), -3.603_155),
+        (DrawTemp.into(), -6.180_817),
         (ServingTemp.into(), -13.598_028),
-        (HardnessAt14C.into(), 75.809_474),
     ]
 });
 
@@ -302,8 +302,8 @@ pub(crate) static REF_A_RECIPE_PROPERTIES: LazyLock<Vec<(PropKey, f64)>> = LazyL
         (EmulsifiersPerFat.into(), 3.322_528),
         (StabilizersPerWater.into(), 0.231_462),
         (FPD.into(), -2.634_317),
+        (DrawTemp.into(), -5.853_887),
         (ServingTemp.into(), -13.032_522),
-        (HardnessAt14C.into(), 76.961_689),
     ]
 });
 
@@ -377,8 +377,8 @@ pub(crate) static REF_B_RECIPE_PROPERTIES: LazyLock<Vec<(PropKey, f64)>> = LazyL
         (EmulsifiersPerFat.into(), 3.441_951),
         (StabilizersPerWater.into(), 0.23663),
         (FPD.into(), -3.96381),
+        (DrawTemp.into(), -9.165_830),
         (ServingTemp.into(), -18.044_193),
-        (HardnessAt14C.into(), 66.788_505),
     ]
 });
 

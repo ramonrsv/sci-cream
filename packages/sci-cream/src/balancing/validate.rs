@@ -65,7 +65,7 @@ pub enum BalancingIssue {
     },
     /// Multiple targets resolve to the same solver key, which is contradictory or ambiguous — e.g.
     /// `ABV` translates to an `Alcohol` target, so targeting both double-targets alcohol, and
-    /// `ServingTemp` and `HardnessAt14C` both translate to `AbsNetPAC`.
+    /// `DrawTemp` and `ServingTemp` both translate to `AbsNetPAC`.
     ///
     /// Severity: [`Severity::Error`].
     ProxyTargetClash {

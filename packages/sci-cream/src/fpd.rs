@@ -24,8 +24,8 @@ use crate::{
     constants::{
         fpd::{
             CORVITTO_AFP_PER_ALCOHOL, CORVITTO_AFP_SALT, CORVITTO_AFP_TO_SERVING_TEMP_TABLE, DEFAULT_FPD_METHOD,
-            FPD_CONST_FOR_MSNF_WS_SALTS, GOFF_HARTEL_SE_FACTOR_ALCOHOL, GOFF_HARTEL_SE_FACTOR_SALT,
-            PAC_TO_FPD_POLY_COEFFS, PAC_TO_FPD_TABLE, SERVING_TEMP_X_AXIS, TARGET_SERVING_TEMP_14C,
+            DRAW_TEMP_X_AXIS, FPD_CONST_FOR_MSNF_WS_SALTS, GOFF_HARTEL_SE_FACTOR_ALCOHOL, GOFF_HARTEL_SE_FACTOR_SALT,
+            PAC_TO_FPD_POLY_COEFFS, PAC_TO_FPD_TABLE, SERVING_TEMP_X_AXIS,
         },
         tolerances::COMPOSITION_EPSILON,
     },
@@ -51,29 +51,27 @@ pub enum FpdKey {
     /// point on the [frozen water curve](crate::docs#freezing-point-depression-curve) at which the
     /// x-axis is 0% frozen water; see [`CurvePoint`] and [`Curves::frozen_water`].
     FPD,
-    /// Temperature at which the mix reaches a desired serving hardness
+    /// Temperature in °C at which the mix is drawn from the freezer
     ///
-    /// This is the y-value (temperature) intersection of the [hardness](Curves::hardness) [FPD
-    /// curve](crate::docs#freezing-point-depression-curve) in [`Curves`] at a specific hardness
-    /// value, typically 70-75% - defined by [`SERVING_TEMP_X_AXIS`] in current calculations.
+    /// This is the y-value (temperature) of the [hardness](Curves::hardness) [FPD
+    /// curve](crate::docs#freezing-point-depression-curve) in [`Curves`] at the hardness of a mix
+    /// leaving the freezer, [`DRAW_TEMP_X_AXIS`].
+    DrawTemp,
+    /// Temperature in °C at which the mix reaches its serving hardness
+    ///
+    /// This is the y-value (temperature) of the [hardness](Curves::hardness) [FPD
+    /// curve](crate::docs#freezing-point-depression-curve) in [`Curves`] at the hardness of a mix
+    /// being served, [`SERVING_TEMP_X_AXIS`].
     ServingTemp,
-    /// Hardness of the mix at -14°C, a typical target serving temperature for ice cream
-    ///
-    /// This is the x-value (hardness) intersection of the [hardness](Curves::hardness) [FPD
-    /// curve](crate::docs#freezing-point-depression-curve) at the specific y-value (temperature)
-    /// of -14°C, a typical target serving temperature for ice cream.
-    HardnessAt14C,
 }
 
 impl FpdKey {
-    /// The admissible interval for a target value of this key: at most 0°C for a temperature,
-    /// [`FPD`](Self::FPD) or [`ServingTemp`](Self::ServingTemp), and `[0, 100]` for
-    /// [`HardnessAt14C`](Self::HardnessAt14C), a percent of frozen water
+    /// The admissible interval for a target value of this key: at most 0°C, as each is a
+    /// temperature
     #[must_use]
     pub const fn target_domain(self) -> RangeInclusive<f64> {
         match self {
-            Self::FPD | Self::ServingTemp => f64::NEG_INFINITY..=0.0,
-            Self::HardnessAt14C => 0.0..=100.0,
+            Self::FPD | Self::DrawTemp | Self::ServingTemp => f64::NEG_INFINITY..=0.0,
         }
     }
 }
@@ -94,10 +92,10 @@ pub enum CurveKey {
 pub struct FPD {
     /// [FPD](crate::docs#freezing-point-depression) in °C, maps to [`FpdKey::FPD`]
     pub fpd: f64,
+    /// Draw temperature in °C, maps to [`FpdKey::DrawTemp`]
+    pub draw_temp: f64,
     /// Serving temperature in °C, maps to [`FpdKey::ServingTemp`]
     pub serving_temp: f64,
-    /// Hardness at -14°C, maps to [`FpdKey::HardnessAt14C`]
-    pub hardness_at_14c: f64,
     /// [FPD curves](crate::docs#freezing-point-depression-curve) for the mix
     #[cfg_attr(feature = "wasm", wasm_bindgen(getter_with_clone))]
     pub curves: Curves,
@@ -109,8 +107,8 @@ impl FPD {
     pub fn empty() -> Self {
         Self {
             fpd: 0.0,
+            draw_temp: 0.0,
             serving_temp: 0.0,
-            hardness_at_14c: f64::NAN,
             curves: Curves::empty(),
         }
     }
@@ -118,8 +116,8 @@ impl FPD {
     /// Compute FPD properties from a given mix composition.
     ///
     /// A [`Composition::empty()`] is equivalent to a 100% water composition, and will result in an
-    /// [`FPD`](Self::fpd) of 0°C, [serving temperature](Self::serving_temp) of 0°C, [hardness at
-    /// -14°C](Self::hardness_at_14c) of [`f64::NAN`], and straight [curves](Self::curves) at 0°C.
+    /// [`FPD`](Self::fpd), [draw temperature](Self::draw_temp), and [serving
+    /// temperature](Self::serving_temp) of 0°C, and straight [curves](Self::curves) at 0°C.
     ///
     /// This uses [`DEFAULT_FPD_METHOD`]; see [`compute_with`](Self::compute_with) for the others.
     ///
@@ -133,7 +131,7 @@ impl FPD {
     /// Compute FPD properties from a given mix composition, using the specified method.
     ///
     /// [`FpdMethod::Corvitto`] gives only a serving temperature, from [`compute_afp_corvitto`]; the
-    /// FPD, the hardness at -14°C, and the curves are [`f64::NAN`] under it.
+    /// FPD, the draw temperature, and the curves are [`f64::NAN`] under it.
     ///
     /// # Errors
     ///
@@ -144,21 +142,21 @@ impl FPD {
             FpdMethod::Corvitto => {
                 return Ok(Self {
                     fpd: f64::NAN,
+                    draw_temp: f64::NAN,
                     serving_temp: compute_afp_corvitto(composition)?.serving_temp,
-                    hardness_at_14c: f64::NAN,
                     curves: Curves::flat(f64::NAN),
                 });
             }
         };
 
         let fpd = curves.frozen_water[0].temp;
+        let draw_temp = curves.temp_at_x_axis(CurveKey::Hardness, DRAW_TEMP_X_AXIS);
         let serving_temp = curves.temp_at_x_axis(CurveKey::Hardness, SERVING_TEMP_X_AXIS);
-        let hardness_at_14c = curves.x_axis_at_temp(CurveKey::Hardness, TARGET_SERVING_TEMP_14C);
 
         Ok(Self {
             fpd,
+            draw_temp,
             serving_temp,
-            hardness_at_14c,
             curves,
         })
     }
@@ -172,8 +170,8 @@ impl FPD {
     pub fn get(&self, key: FpdKey) -> f64 {
         match key {
             FpdKey::FPD => self.fpd,
+            FpdKey::DrawTemp => self.draw_temp,
             FpdKey::ServingTemp => self.serving_temp,
-            FpdKey::HardnessAt14C => self.hardness_at_14c,
         }
     }
 }
@@ -1058,33 +1056,25 @@ mod tests {
     }
 
     #[test]
-    fn compute_pac_from_fpd_curve_point_inverts_hardness_reading() {
+    fn compute_pac_from_fpd_curve_point_inverts_draw_temp_reading() {
         for comp in [
             *GOFF_HARTEL_REF_COMP,
             *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
             *GOFF_HARTEL_REF_COMP_WITH_HF,
         ] {
-            let hardness = FPD::compute_from_composition(comp).unwrap().get(FpdKey::HardnessAt14C);
-            assert_eq_flt!(
-                pac_from_curve_point_default(hardness, TARGET_SERVING_TEMP_14C).unwrap(),
-                pac_per_water(&comp).1,
-                epsilon = 0.012 // `x_axis_at_temp` residual; measured max ≈0.0106 (with alcohol)
-            );
+            let draw_temp = FPD::compute_from_composition(comp).unwrap().get(FpdKey::DrawTemp);
+            assert_eq_flt!(pac_from_curve_point_default(DRAW_TEMP_X_AXIS, draw_temp).unwrap(), pac_per_water(&comp).1);
         }
     }
 
-    /// Integer hardness targets round-trip exactly: the curve crosses -14°C at an integer-`x`
-    /// node, where `Curves::x_axis_at_temp`'s linearization is exact. 99 and 100 read back `NaN` —
-    /// past the last sampled segment (float noise at 99, outright at 100).
+    /// Draw temperature targets round-trip: the curve is read at its integer-`x` node, where no
+    /// linearization enters
     #[test]
-    fn compute_pac_from_fpd_curve_point_integer_hardness_round_trip() {
-        for hardness in 0..=98 {
-            let pac = pac_from_curve_point_default(f64::from(hardness), TARGET_SERVING_TEMP_14C).unwrap();
+    fn compute_pac_from_fpd_curve_point_draw_temp_round_trip() {
+        for draw_temp in (1..=20).map(|halves| -f64::from(halves) / 2.0) {
+            let pac = pac_from_curve_point_default(DRAW_TEMP_X_AXIS, draw_temp).unwrap();
             let comp = comp_with_sugars_pac(pac);
-            assert_eq_8dp!(
-                FPD::compute_from_composition(comp).unwrap().get(FpdKey::HardnessAt14C),
-                f64::from(hardness)
-            );
+            assert_eq_8dp!(FPD::compute_from_composition(comp).unwrap().get(FpdKey::DrawTemp), draw_temp);
         }
     }
 
@@ -1315,6 +1305,15 @@ mod tests {
             let epsilon = if ref_step.frozen_water <= 75.0 { 0.015 } else { 0.27 };
             assert_eq_flt!(step, ref_step, epsilon = epsilon);
         }
+    }
+
+    #[test]
+    fn fpd_draw_temp_goff_hartel_ref_comp() {
+        let method = FpdMethod::GoffHartel(PacToFpdMethod::Interpolation);
+        let fpd = FPD::compute_with(*GOFF_HARTEL_REF_COMP, method).unwrap();
+
+        // The book's 50% row, inside its -5 to -6°C draw (p. 281), within the bound for its rows
+        assert_eq_flt!(fpd.draw_temp, -5.87, epsilon = 0.015);
     }
 
     #[test]
@@ -2223,7 +2222,7 @@ mod tests {
 
         assert_eq!(fpd.serving_temp, compute_afp_corvitto(comp).unwrap().serving_temp);
         assert_true!(fpd.fpd.is_nan());
-        assert_true!(fpd.hardness_at_14c.is_nan());
+        assert_true!(fpd.draw_temp.is_nan());
 
         for key in CurveKey::iter() {
             let x_axes: Vec<f64> = fpd.curves.get(key).iter().map(|point| point.x_axis).collect();
@@ -2386,8 +2385,8 @@ mod tests {
             let curves = compute_fpd_curves(comp, method).unwrap();
 
             assert_eq!(fpd.fpd, curves.frozen_water[0].temp);
+            assert_eq!(fpd.draw_temp, curves.temp_at_x_axis(CurveKey::Hardness, DRAW_TEMP_X_AXIS));
             assert_eq!(fpd.serving_temp, curves.temp_at_x_axis(CurveKey::Hardness, SERVING_TEMP_X_AXIS));
-            assert_eq!(fpd.hardness_at_14c, curves.x_axis_at_temp(CurveKey::Hardness, TARGET_SERVING_TEMP_14C));
             assert_eq!(fpd.curves, curves);
         }
 
@@ -2399,8 +2398,8 @@ mod tests {
     fn fpd_compute_from_empty_composition() {
         let validate_empty_fpd = |fpd: &FPD| {
             assert_eq!(fpd.fpd, 0.0);
+            assert_eq!(fpd.draw_temp, 0.0);
             assert_eq!(fpd.serving_temp, 0.0);
-            assert_true!(fpd.hardness_at_14c.is_nan());
 
             for x_axis in 0..100 {
                 #[expect(clippy::cast_precision_loss)]

@@ -74,8 +74,8 @@ test("get_fpd_curve_*_at_* read a curve between its points, and past its ends", 
   expect(between).toBeLessThan(hardness[40]);
   expect(between).toBeGreaterThan(hardness[41]);
 
-  expect(mix.get_fpd_curve_x_axis_at_temp(CurveKey.Hardness, -14)).toBe(
-    mix.get_fpd(FpdKey.HardnessAt14C),
+  expect(mix.get_fpd_curve_temp_at_x_axis(CurveKey.Hardness, 50)).toBe(
+    mix.get_fpd(FpdKey.DrawTemp),
   );
   expect(mix.get_fpd_curve_temp_at_x_axis(CurveKey.Hardness, 75)).toBe(
     mix.get_fpd(FpdKey.ServingTemp),

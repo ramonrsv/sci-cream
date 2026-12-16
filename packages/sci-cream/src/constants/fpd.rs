@@ -12,15 +12,30 @@ use crate::fpd::{FPD, compute_pac_from_fpd_curve_point};
 /// values via [`compute_pac_from_fpd_curve_point`]; it must match the forward computation's method.
 pub const DEFAULT_FPD_METHOD: FpdMethod = FpdMethod::SciCream(PacToFpdMethod::Interpolation);
 
-/// Typical target serving temperature (in °C) for ice cream (Raphaelson, 2016, Hardness)[^7]
-#[doc = include_str!("../../docs/references/index/7.md")]
-pub const TARGET_SERVING_TEMP_14C: f64 = -14.0;
-
-/// Typical x-axis value ("hardness" or "frozen water") for the serving temperature of an ice
-/// cream mix in an FPD curve
+/// Typical x-axis value ("hardness" or "frozen water") of an FPD curve at the draw temperature of
+/// an ice cream mix, at which it leaves the freezer
 ///
-/// Corvitto (2005, p. 78)[^3] uses 70%, see [`CORVITTO_AFP_TO_SERVING_TEMP_TABLE`] for details.
+/// _Assuming a typical ice cream formulation, about 50% of the water is in the form of ice at draw
+/// temperature (-5 to -6°C)_ (Goff & Hartel, 2025, p. 281)[^20]. Goff (n.d., "7. Freezing/Whipping
+/// of Ice Cream")[^90], Tetra Pak (n.d., ch. 21)[^162], Gallagher (2024, p. 5)[^163], and Warren
+/// (2015, p. 6)[^164] also give about 50%.
+#[doc = include_str!("../../docs/references/index/20.md")]
+#[doc = include_str!("../../docs/references/index/90.md")]
+#[doc = include_str!("../../docs/references/index/162.md")]
+#[doc = include_str!("../../docs/references/index/163.md")]
+#[doc = include_str!("../../docs/references/index/164.md")]
+pub const DRAW_TEMP_X_AXIS: f64 = 50.0;
+
+/// Typical x-axis value ("hardness" or "frozen water") of an FPD curve at the serving temperature
+/// of an ice cream mix
+///
+/// _Whatever our serving temperature, they will be balanced so that, at this temperature, they
+/// have 75% of frozen water_ (Corvitto, 2005, p. 81)[^3], as on pp. 51 and 77. Clarke (2004,
+/// p. 143)[^4] also gives about 75%, and Goff (n.d., "30. Structure from the Ice crystals")[^90]
+/// about 72% at a typical serving temperature of -16°C.
 #[doc = include_str!("../../docs/references/index/3.md")]
+#[doc = include_str!("../../docs/references/index/4.md")]
+#[doc = include_str!("../../docs/references/index/90.md")]
 pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
 
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]

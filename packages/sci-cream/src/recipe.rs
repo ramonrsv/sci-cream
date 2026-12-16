@@ -496,8 +496,8 @@ mod tests {
         assert_eq_6dp!(mix_properties.get(CompKey::TotalPAC.into()), 33.446_262);
         assert_eq_6dp!(mix_properties.get(RatioKey::AbsPAC.into()), 56.616_497);
         assert_eq_6dp!(mix_properties.get(FpdKey::FPD.into()), -3.603_155);
+        assert_eq_6dp!(mix_properties.get(FpdKey::DrawTemp.into()), -6.180_817);
         assert_eq_6dp!(mix_properties.get(FpdKey::ServingTemp.into()), -13.598_028);
-        assert_eq_6dp!(mix_properties.get(FpdKey::HardnessAt14C.into()), 75.809_474);
     }
 
     #[test]
@@ -507,8 +507,8 @@ mod tests {
 
         assert_eq_flt!(mix_properties.get(CompKey::Water.into()), 0.0, epsilon = COMPOSITION_EPSILON);
         assert_true!(mix_properties.get(FpdKey::FPD.into()).is_nan());
+        assert_true!(mix_properties.get(FpdKey::DrawTemp.into()).is_nan());
         assert_true!(mix_properties.get(FpdKey::ServingTemp.into()).is_nan());
-        assert_true!(mix_properties.get(FpdKey::HardnessAt14C.into()).is_nan());
         assert_true!(mix_properties.fpd.curves.frozen_water[0].temp.is_nan());
         assert_true!(mix_properties.fpd.curves.hardness[0].temp.is_nan());
     }

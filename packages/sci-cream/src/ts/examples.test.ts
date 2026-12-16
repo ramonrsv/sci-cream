@@ -46,8 +46,8 @@ test("example, without using WasmBridge", () => {
   // ...
 
   expect(mix_properties.get_fpd(FpdKey.FPD)).toBeCloseTo(-3.603);
+  expect(mix_properties.get_fpd(FpdKey.DrawTemp)).toBeCloseTo(-6.181);
   expect(mix_properties.get_fpd(FpdKey.ServingTemp)).toBeCloseTo(-13.598);
-  expect(mix_properties.get_fpd(FpdKey.HardnessAt14C)).toBeCloseTo(75.81);
 
   // Via prop keys:
   expect(getMixProperty(mix_properties, PropKey.Energy)).toBeCloseTo(231.914);

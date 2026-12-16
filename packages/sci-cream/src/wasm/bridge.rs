@@ -954,10 +954,7 @@ pub(crate) mod tests {
     fn bridge_validate_recipe_targets_error_proxy_clash() {
         let bridge = Bridge::new(make_seeded_db());
         let recipe = light_recipe_to_owned(LIGHT_RECIPE);
-        let targets = [
-            (FpdKey::ServingTemp.into(), -13.0),
-            (FpdKey::HardnessAt14C.into(), 72.0),
-        ];
+        let targets = [(FpdKey::ServingTemp.into(), -13.0), (FpdKey::DrawTemp.into(), -6.0)];
         let report = bridge
             .validate_recipe_targets(&recipe, &unprioritized(&targets), None, None, &[], None)
             .unwrap();
@@ -965,7 +962,7 @@ pub(crate) mod tests {
         assert!(matches!(
             report.errors().next().unwrap(),
             BalancingIssue::ProxyTargetClash { keys, proxy: BalanceKey::Ratio(RatioKey::AbsNetPAC) }
-                if *keys == vec![BalanceKey::from(FpdKey::ServingTemp), BalanceKey::from(FpdKey::HardnessAt14C)]
+                if *keys == vec![BalanceKey::from(FpdKey::ServingTemp), BalanceKey::from(FpdKey::DrawTemp)]
         ));
     }
 

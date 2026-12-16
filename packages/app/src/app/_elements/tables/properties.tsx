@@ -59,8 +59,8 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
   PropKey.TotalPAC,
   PropKey.AbsPAC,
   PropKey.FPD,
+  PropKey.DrawTemp,
   PropKey.ServingTemp,
-  PropKey.HardnessAt14C,
 ] as PropKey[]);
 
 /**

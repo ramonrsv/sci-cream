@@ -312,17 +312,17 @@ test("Bridge.balance_recipe translates an ABV target to its Alcohol proxy", () =
 
 test("Bridge.validate_recipe_targets reports a proxy target clash", () => {
   const bridge = new Bridge(make_seeded_db());
-  // ServingTemp and HardnessAt14C both translate to an AbsNetPAC target, so together they clash.
+  // ServingTemp and DrawTemp both translate to an AbsNetPAC target, so together they clash.
   const targets: BalanceTargets = [
     [PropKey.ServingTemp, -13],
-    [PropKey.HardnessAt14C, 70],
+    [PropKey.DrawTemp, -6],
   ];
 
   const report = bridge.validate_recipe_targets(lightRecipe, targets) as BalancingReport;
   const errors = report.issues.filter((issue) => issue.severity === Severity.Error);
 
   expect(errors.length).toBe(1);
-  expect(errors[0].keys).toEqual([PropKey.ServingTemp, PropKey.HardnessAt14C]);
+  expect(errors[0].keys).toEqual([PropKey.ServingTemp, PropKey.DrawTemp]);
 });
 
 test("Bridge.validate_recipe_targets returns empty report for valid targets", () => {
