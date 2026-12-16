@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379366850,
+  "lastUpdate": 1797379408953,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -797353,6 +797353,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.21%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "68f7ddf59791bb95a6d06b38e8d96b70b4bc88db",
+          "message": "Read single composition values without copies\n\nThe JS getter of `composition`, on the wasm `MixProperties` and\n`Ingredient`, copies the whole `Composition` on every access. Copying\nit has genuine uses, so rather than deprecate the getter, note it in\nboth fields' docs, pointing to `get_comp` and `get_ratio`.\n\n`Ingredient` gains those two methods, as `MixProperties` has. The\ncomposition breakdown's cells and the auto heuristic read each\ningredient value through `get_comp`, and the JS example reads the\nmix's through it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:48:22-05:00",
+          "tree_id": "787b030414342c03a0ef6f7494b743b3bf812b1f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/68f7ddf59791bb95a6d06b38e8d96b70b4bc88db"
+        },
+        "date": 1797379292424,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 58260,
+            "range": "±1.19%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 568266,
+            "range": "±0.50%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 47432,
+            "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1125843,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
