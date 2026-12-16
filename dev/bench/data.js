@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797463093919,
+  "lastUpdate": 1797463164494,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -936602,6 +936602,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.44,
             "range": "0.47",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ff92409492e1380ae2cf6b6a4bc27119c9a4ec16",
+          "message": "Fit the freezing curves table on a phone\n\nAt phone width the readout's column didn't fit, so the table scrolled\nsideways and cut off the reading. Where the panel is narrower than\n24rem, the column now goes and each recipe's reading takes a line of\nits own under its row. The table's wrapper is a size container, so the\nswitch follows the panel's width, not the window's.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:38:10-05:00",
+          "tree_id": "677a1abd7aba960c1a18f7be1f22f87fbe8f2f01",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ff92409492e1380ae2cf6b6a4bc27119c9a4ec16"
+        },
+        "date": 1797462992228,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.43,
+            "range": "11.10",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.14,
+            "range": "6.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.05,
+            "range": "6.82",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 174.5,
+            "range": "16.73",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 174.5,
+            "range": "16.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.6,
+            "range": "10.53",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.21,
+            "range": "0.59",
             "unit": "ms"
           }
         ]
