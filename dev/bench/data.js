@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379636500,
+  "lastUpdate": 1797379669797,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -911272,6 +911272,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.71,
             "range": "0.45",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "68f7ddf59791bb95a6d06b38e8d96b70b4bc88db",
+          "message": "Read single composition values without copies\n\nThe JS getter of `composition`, on the wasm `MixProperties` and\n`Ingredient`, copies the whole `Composition` on every access. Copying\nit has genuine uses, so rather than deprecate the getter, note it in\nboth fields' docs, pointing to `get_comp` and `get_ratio`.\n\n`Ingredient` gains those two methods, as `MixProperties` has. The\ncomposition breakdown's cells and the auto heuristic read each\ningredient value through `get_comp`, and the JS example reads the\nmix's through it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:48:22-05:00",
+          "tree_id": "787b030414342c03a0ef6f7494b743b3bf812b1f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/68f7ddf59791bb95a6d06b38e8d96b70b4bc88db"
+        },
+        "date": 1797379588916,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 52.1,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.47,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.45,
+            "range": "4.46",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 133,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 133,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 48.55,
+            "range": "4.22",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.59,
+            "range": "1.11",
             "unit": "ms"
           }
         ]
