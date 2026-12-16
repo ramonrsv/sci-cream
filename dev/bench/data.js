@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797442687210,
+  "lastUpdate": 1797442752258,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -922232,6 +922232,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.58,
             "range": "0.57",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "936d6415c2b1f7da16ad921c6d6084a28f212de9",
+          "message": "Fix the hardness curve doc and cover Corvitto\n\nUnder Corvitto, which computes no curves, the hardness curve's\ntemperatures are NaN. Also fixes \"quantity\" for \"quantify\".\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T11:34:57-05:00",
+          "tree_id": "4702152c54f215798214703da912f8675e2fef5f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/936d6415c2b1f7da16ad921c6d6084a28f212de9"
+        },
+        "date": 1797442604402,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 84.47,
+            "range": "8.82",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 24.44,
+            "range": "7.90",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 24.38,
+            "range": "7.92",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 206,
+            "range": "12.65",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 36,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 206,
+            "range": "12.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.86,
+            "range": "7.57",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.27,
+            "range": "0.44",
             "unit": "ms"
           }
         ]
