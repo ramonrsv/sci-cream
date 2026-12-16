@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797465309178,
+  "lastUpdate": 1797465314832,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -954062,6 +954062,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ff92409492e1380ae2cf6b6a4bc27119c9a4ec16"
         },
         "date": 1797463092585,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd229ea7c0a71c5e1a564c9e7ebf9c5f4de01253",
+          "message": "Mark category groups in the Composition table\n\nThe ingredient page's Composition table gets the category bars the\nProperties table's group rows have: a short upright bar in the\ncategory's hue before a value one category stands behind, such as\nDairy for milk solids and Sweetener for sweeteners, through a new\ncompKeyCategory. Other labels keep a hidden bar, so they stay aligned.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:48:36-05:00",
+          "tree_id": "35e04273ccc15d4c8d4f780c60ced993891861bc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd229ea7c0a71c5e1a564c9e7ebf9c5f4de01253"
+        },
+        "date": 1797465313629,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
