@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797462423409,
+  "lastUpdate": 1797462448661,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -818563,6 +818563,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 950149,
             "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "32eb67348a2805d72678480a1ade4f7604904c63",
+          "message": "Add an ingredient picker\n\nIngredientPicker is a search over every ingredient, built-in and the\nuser's own, for the recipe editor's Add and Replace actions to come;\nnothing uses it yet. A query ranks exact names first, then names and\nwords that start with it, then names that hold it, then aliases and\ncategories, so \"stabilizer\" lists the stabilizers. With no query it\nlists the last 8 picks first, kept in localStorage, and tags names\nalready in the recipe. The list is virtual, as rendering all few\nhundred options was slow to open.\n\nThe test setup assigns its ResizeObserver mock rather than stubbing\nit, so vi.unstubAllGlobals() keeps it, and gives the picker's list\nand options their heights, as jsdom lays nothing out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:18:00-05:00",
+          "tree_id": "eef1bd5c5cc1170bfeceff4d6701b7c45cb9c083",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/32eb67348a2805d72678480a1ade4f7604904c63"
+        },
+        "date": 1797462302475,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48598,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 469940,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 39185,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 924368,
+            "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
