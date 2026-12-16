@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797460969628,
+  "lastUpdate": 1797461024829,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -932422,6 +932422,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.61,
             "range": "0.67",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ae35c0e6b69365ab05a07442de73dd421cbf6613",
+          "message": "Move the home figure to the new chart\n\nDraw the home page's figure with the SVG freezing curves chart over\nits full range, with a key to the line styles and the same readout\nas the calculator. Remove the chart.js FpdGraph, now unused, with\nits test and the color helper only it needed.\n\nSet the draw and first freezing labels below every line across\ntheir width, not just below the points, so they no longer cross a\nsteep frozen water line, and set the degrees title upright.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "56c4b743e77797ae25429f4c50bade1fca855d11",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ae35c0e6b69365ab05a07442de73dd421cbf6613"
+        },
+        "date": 1797460922268,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 57.15,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.01,
+            "range": "3.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.97,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.76,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.34,
+            "range": "0.32",
             "unit": "ms"
           }
         ]
