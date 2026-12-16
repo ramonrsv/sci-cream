@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797380098179,
+  "lastUpdate": 1797380293309,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -912359,6 +912359,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.26,
             "range": "0.61",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b0e920135a609f0210b2797d2b329668a3b25aab",
+          "message": "Cite Goff & Hartel's 8th edition for FPD\n\nThe FPD docs and test fixtures now cite the 8th edition (2025) in\nplace of the 7th (2013), whose method, tables, and constants it\nrepeats unchanged: the SE equation is on p. 157, the milk salts'\nconstant on p. 158, Tables 5.1 and 5.2 on p. 160, and Table 5.3's\npolynomial on p. 162.\n\nThe quotes follow its print: \"concentration of the salts\", \"0 °C\" and\n\"g/100 g water\" in Table 5.1's title, and \"and 60% water\" in the\nreference mix.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:50:47-05:00",
+          "tree_id": "709c503871fc535c134f43ebbb03689838bc6ea2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b0e920135a609f0210b2797d2b329668a3b25aab"
+        },
+        "date": 1797380185414,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.81,
+            "range": "3.68",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.24,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.2,
+            "range": "0.77",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 167,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 167,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.82,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.5,
+            "range": "0.45",
             "unit": "ms"
           }
         ]
