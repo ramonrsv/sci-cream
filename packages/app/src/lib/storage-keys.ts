@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   calculatorProfile: "calculator-profile",
   groupBy: "group-by",
   batchSize: "batch-size", // Set in the recipe editor, kept by Balance
+  recentIngredients: "recent-ingredients", // Names picked last in the recipe editor, newest first
 
   // ---- Balancing: targets, priorities, show toggles; keys via useKeyFilterState -----------------
   balancingTargets: `balancing-targets${SCKV}`,

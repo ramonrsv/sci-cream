@@ -100,6 +100,16 @@ export const TABLE_COL_HEADER_H_PX = 26;
 /** Rendered height (px) of a table's body or totals `<tr>` (their `h-6.25`). */
 export const TABLE_BODY_ROW_H_PX = 25;
 
+// ----  Ingredient picker list metrics ------------------------------------------------------------
+
+// The picker's list is virtual, so it sizes itself from these rather than measuring its options;
+// the jsdom test setup gives them the same heights, so tests render the options a browser would.
+
+/** Rendered height (px) of one ingredient picker option (its `select-option` padding and line). */
+export const INGREDIENT_PICKER_OPTION_HEIGHT_PX = 32;
+/** Most the ingredient picker's list grows to (px), nine options, before it scrolls. */
+export const INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX = 9 * INGREDIENT_PICKER_OPTION_HEIGHT_PX;
+
 // ----  Shared chart chrome (tooltip + layout) ----------------------------------------------------
 
 /** Tooltip corner radius (px). */
