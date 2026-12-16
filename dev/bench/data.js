@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379453406,
+  "lastUpdate": 1797379627141,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -743143,6 +743143,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 810.88,
             "range": "26.08",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd68365668b70bf8946e47cdae70b585389ae50f",
+          "message": "Lint the app with recommendedTypeChecked\n\nAdd typescript-eslint as a direct dev dependency and switch the app's\nESLint to its `recommendedTypeChecked`, after the assertion and promise\nfixes, and fix the `any` it finds:\n\n- Next ships its compiled `web-vitals` untyped, so `Metric` is a local\n  type of the fields the app reads.\n- `WasmResources.hasIngredient` is a function property, as\n  `makeWasmResources` builds it, not a method.\n- Spies and mocks are typed; JSON read back in tests and response\n  bodies are cast to what they hold.\n- The signup route rejects a non-string name or email as missing.\n- The unit bench's handlers move to `unit/util.ts`, as in the crate.\n\nThe config references Node's types, which TypeScript 6 no longer loads\nby default, and `allowDefaultProject` lists only `*.config.mjs`: the\n`*.config.ts` files are in the tsconfig, and listing them broke their\nparsing in the editor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:06:53-05:00",
+          "tree_id": "79edbe55e87a041f9e55e13ef98ce678b4cc2674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd68365668b70bf8946e47cdae70b585389ae50f"
+        },
+        "date": 1797379509548,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 49.5,
+            "range": "8.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 64,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2621.25,
+            "range": "38.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 310.63,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 324.38,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 605.75,
+            "range": "6.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 29606.38,
+            "range": "227.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 73.02,
+            "range": "2.01",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.9,
+            "range": "112.61",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 140.92,
+            "range": "54.57",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 795.63,
+            "range": "15.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 49.5,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.5,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.25,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 43.25,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 124.38,
+            "range": "7.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 104,
+            "range": "6.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.18,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.41,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 849.88,
+            "range": "28.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 879.13,
+            "range": "26.06",
             "unit": "ms"
           }
         ]
