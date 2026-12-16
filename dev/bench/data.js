@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797452946218,
+  "lastUpdate": 1797452952719,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -809887,6 +809887,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.27%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f",
+          "message": "Put the recipe name above Batch and Evap\n\nThe editor's toolbar now reads: the slot toggle with the copy, paste,\nshare and clear actions; the recipe's name with save-as and save; then\nBatch (g) with Scale and Evap with de-evaporate, still right-aligned,\nso their icons sit under the save icons. Nothing else moves.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T14:01:30-05:00",
+          "tree_id": "1da900eed2aa7ddb4b49884b25eb65de4243b2b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f6a83ad7867dc96bf4ad8a8bdc3fbe508082884f"
+        },
+        "date": 1797452801055,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48698,
+            "range": "±0.56%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 432251,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 39250,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 901974,
+            "range": "±0.41%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
