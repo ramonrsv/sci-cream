@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797379240589,
+  "lastUpdate": 1797379366850,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -952764,6 +952764,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2724.09,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "68f7ddf59791bb95a6d06b38e8d96b70b4bc88db",
+          "message": "Read single composition values without copies\n\nThe JS getter of `composition`, on the wasm `MixProperties` and\n`Ingredient`, copies the whole `Composition` on every access. Copying\nit has genuine uses, so rather than deprecate the getter, note it in\nboth fields' docs, pointing to `get_comp` and `get_ratio`.\n\n`Ingredient` gains those two methods, as `MixProperties` has. The\ncomposition breakdown's cells and the auto heuristic read each\ningredient value through `get_comp`, and the JS example reads the\nmix's through it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T15:48:22-05:00",
+          "tree_id": "787b030414342c03a0ef6f7494b743b3bf812b1f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/68f7ddf59791bb95a6d06b38e8d96b70b4bc88db"
+        },
+        "date": 1797379286095,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1384.61,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 418.58,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2167.59,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 671.98,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 115.99,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.14,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 806.13,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2724.3,
             "unit": "KB"
           }
         ]
