@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797396403856,
+  "lastUpdate": 1797397112473,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -749426,6 +749426,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 982.75,
             "range": "26.14",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881",
+          "message": "Replace HardnessAt14C with a sourced DrawTemp\n\nFpdKey::DrawTemp reads the hardness curve at DRAW_TEMP_X_AXIS, 50:\nabout half the water is frozen at draw (Goff & Hartel, 2025, p. 281),\nas Goff's e-book, Tetra Pak, Gallagher (2024) and Warren (2015) also\ngive. It replaces HardnessAt14C, a hardness at one style's temperature,\nwhich the app reads per profile from the curve. A temperature at a\nfixed fraction holds across styles. Under Corvitto, DrawTemp is NaN.\n\nSERVING_TEMP_X_AXIS stays at 75, now cited to Corvitto (p. 81), Clarke\n(2004, p. 143), and the e-book's 72% at -16°C. TARGET_SERVING_TEMP_14C\nis removed.\n\nAs a balancing target, DrawTemp translates to AbsNetPAC, as ServingTemp\ndoes. The properties table shows FPD, Draw Temp and Serving Temp by\ndefault. Tetra Pak, Gallagher, Warren and the Global Cold Chain\nFoundation join the bibliography.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T23:17:31-05:00",
+          "tree_id": "49dd4760e716db1d55851752adeb930f1cb32ed7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881"
+        },
+        "date": 1797397011810,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 34.63,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.38,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 53,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2179.63,
+            "range": "50.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 288.63,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 298.88,
+            "range": "3.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 562.75,
+            "range": "7.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27132,
+            "range": "40.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 70.16,
+            "range": "2.02",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 63.74,
+            "range": "13.40",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 4.86,
+            "range": "85.33",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 736.75,
+            "range": "18.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 42.25,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 40.13,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 34.88,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.75,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 116.88,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 97.25,
+            "range": "6.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 38.76,
+            "range": "1.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.68,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 762.13,
+            "range": "20.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 820.25,
+            "range": "15.16",
             "unit": "ms"
           }
         ]
