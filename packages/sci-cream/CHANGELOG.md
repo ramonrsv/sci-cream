@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `STANDARD_HARDNESS_X_AXIS` (70..80), hardness zone, 5 points either side of `SERVING_TEMP_X_AXIS`
 - WASM getters for the `*_X_AXIS` family of constants, for different hardness points and zones
+- `HOME_FREEZER_TEMP` (-18°C) and `STORAGE_FREEZER_TEMP` (-25°C) constants, with WASM getters
 
 ### Changed
 

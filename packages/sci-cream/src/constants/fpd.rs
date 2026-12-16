@@ -68,6 +68,30 @@ pub const SERVING_TEMP_X_AXIS: f64 = 75.0;
 #[doc = include_str!("../../docs/references/index/20.md")]
 pub const STANDARD_HARDNESS_X_AXIS: Range<f64> = 70.0..80.0;
 
+/// Temperature (°C) of a home freezer, at which ice cream is typically kept and served from
+///
+/// Underbelly takes ice cream _out of a normal freezer (0°F / -18°C)_ (Raphaelson, 2016)[^7], and
+/// Clarke (2004, p. 77)[^4] gives -18°C as _a typical serving temperature_. A restaurant's freezer
+/// runs at -18 to -20°C (Corvitto, 2005, p. 33)[^3], and _after hardening, ice cream is commonly
+/// stored at -18°C to -23°C_ (Warren, 2015)[^164].
+#[doc = include_str!("../../docs/references/index/7.md")]
+#[doc = include_str!("../../docs/references/index/4.md")]
+#[doc = include_str!("../../docs/references/index/3.md")]
+#[doc = include_str!("../../docs/references/index/164.md")]
+pub const HOME_FREEZER_TEMP: f64 = -18.0;
+
+/// Temperature (°C) of a storage freezer, colder than [`HOME_FREEZER_TEMP`], at which ice cream
+/// keeps for long periods
+///
+/// _Below about -25° C, ice cream is stable for indefinite periods without danger of ice crystal
+/// growth_ (Goff, n.d., "8. Hardening")[^90], and hardening takes it to -25 to -30°C (Goff &
+/// Hartel, 2013, ch. 1)[^2]. The cold chain has it _stored at -18°F (-27.8°C) or lower_ (Global
+/// Cold Chain Foundation, 2024)[^165].
+#[doc = include_str!("../../docs/references/index/90.md")]
+#[doc = include_str!("../../docs/references/index/2.md")]
+#[doc = include_str!("../../docs/references/index/165.md")]
+pub const STORAGE_FREEZER_TEMP: f64 = -25.0;
+
 /// PAC to FPD polynomial coefficients, a*x^2 + b*x + c => [a, b, c]
 ///
 /// _Polynomial equation with intercept through zero derived from regression model where g
@@ -220,6 +244,11 @@ mod tests {
     fn standard_hardness_starts_past_draw_and_brackets_serving() {
         assert_true!(DRAW_TEMP_X_AXIS < STANDARD_HARDNESS_X_AXIS.start);
         assert_true!(STANDARD_HARDNESS_X_AXIS.contains(&SERVING_TEMP_X_AXIS));
+    }
+
+    #[test]
+    fn storage_freezer_is_colder_than_home_freezer() {
+        assert_true!(STORAGE_FREEZER_TEMP < HOME_FREEZER_TEMP);
     }
 
     #[test]

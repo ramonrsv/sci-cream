@@ -1,8 +1,10 @@
-//! WASM getters for the FPD curve constants, as `wasm_bindgen` can't export a `const`
+//! WASM getters for the FPD constants, as `wasm_bindgen` can't export a `const`
 
 use wasm_bindgen::prelude::*;
 
-use crate::constants::fpd::{DRAW_TEMP_X_AXIS, SERVING_TEMP_X_AXIS, STANDARD_HARDNESS_X_AXIS};
+use crate::constants::fpd::{
+    DRAW_TEMP_X_AXIS, HOME_FREEZER_TEMP, SERVING_TEMP_X_AXIS, STANDARD_HARDNESS_X_AXIS, STORAGE_FREEZER_TEMP,
+};
 
 /// [`DRAW_TEMP_X_AXIS`]: the curve's x value in % at the draw temperature
 #[wasm_bindgen]
@@ -36,6 +38,22 @@ pub fn get_standard_hardness_x_axis_end() -> f64 {
     STANDARD_HARDNESS_X_AXIS.end
 }
 
+/// [`HOME_FREEZER_TEMP`]: the temperature in °C of a home freezer
+#[wasm_bindgen]
+#[must_use]
+#[allow(clippy::missing_const_for_fn)] // wasm_bindgen does not support const
+pub fn get_home_freezer_temp() -> f64 {
+    HOME_FREEZER_TEMP
+}
+
+/// [`STORAGE_FREEZER_TEMP`]: the temperature in °C of a storage freezer
+#[wasm_bindgen]
+#[must_use]
+#[allow(clippy::missing_const_for_fn)] // wasm_bindgen does not support const
+pub fn get_storage_freezer_temp() -> f64 {
+    STORAGE_FREEZER_TEMP
+}
+
 #[cfg(test)]
 #[cfg_attr(coverage, coverage(off))]
 #[expect(clippy::float_cmp)]
@@ -50,5 +68,7 @@ mod tests {
         assert_eq!(get_serving_temp_x_axis(), SERVING_TEMP_X_AXIS);
         assert_eq!(get_standard_hardness_x_axis_start(), STANDARD_HARDNESS_X_AXIS.start);
         assert_eq!(get_standard_hardness_x_axis_end(), STANDARD_HARDNESS_X_AXIS.end);
+        assert_eq!(get_home_freezer_temp(), HOME_FREEZER_TEMP);
+        assert_eq!(get_storage_freezer_temp(), STORAGE_FREEZER_TEMP);
     }
 }
