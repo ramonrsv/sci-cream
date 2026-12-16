@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797453638115,
+  "lastUpdate": 1797455552825,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -811529,6 +811529,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.17%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "af17136248c382651cacf4c0fc44d0014d442bc4",
+          "message": "Pull CI's Postgres image from the ECR mirror\n\nPull postgres:17 from AWS's public mirror of Docker Hub's official\nimages instead of Docker Hub, whose anonymous limit, shared by the\nrunners' IPs, failed jobs with 429s before any step ran. App CI's\nservices name it once, as a postgres-image anchor.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:07:09-05:00",
+          "tree_id": "f4cdeb41f2884e9978982c6f798b94c1588a0c93",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/af17136248c382651cacf4c0fc44d0014d442bc4"
+        },
+        "date": 1797455454166,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 64124,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 594477,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52833,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1233775,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
           }
         ]
       }
