@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797381817271,
+  "lastUpdate": 1797382002033,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -746885,6 +746885,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 993,
             "range": "43.06",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44f71327378621be932869a874d5219dd35a533d",
+          "message": "Follow Goff & Hartel's 8th edition in GoffHartel\n\nGoffHartel now follows the book (2025, pp. 157-160): its SE is the\nsugars' PAC plus salt and alcohol at the book's 342/MW factors, 5.9\nand 7.4 per gram (GOFF_HARTEL_SE_FACTOR_SALT and _ALCOHOL), read\nonce off the sucrose curve, plus the linear term for the milk salts.\nSalt and alcohol were separate readings of the crate's PACs; mixes\nwithout them give the same output as before.\n\nThe book has no hardness factors, so GoffHartel's hardness curve\ncopies the frozen-water curve in place of NaN. GoffHartelFpdCurveStep\ndrops its sa, alc, and fpd_alc fields. SciCream, the default, is\nunchanged.\n\nA mix built from the book's dairy ingredients meets Table 5.2 within\nthe bounds of its stated composition, and new tests cover SE's salt\nand alcohol factors and the ignored hardness factor. The REF_COMP\nfixtures are renamed GOFF_HARTEL_REF_COMP*, and the alcohol one takes\nthe crate's PAC for its 2 g, 14.86 rather than the book's 14.8, so\nthe SciCream alcohol test's bound is 0.31.\n\nThe GoffHartel benchmarks now read the curve once per step instead\nof three times, which shows as a step in their history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:51:11-05:00",
+          "tree_id": "70e70c5bf99887fbccc47ddcb128ad95902c4134",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44f71327378621be932869a874d5219dd35a533d"
+        },
+        "date": 1797381905648,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.75,
+            "range": "2.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.5,
+            "range": "2.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 60,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2267.38,
+            "range": "37.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 287.88,
+            "range": "4.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 298.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 566.38,
+            "range": "9.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27053.5,
+            "range": "88.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 68.4,
+            "range": "3.06",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 70.3,
+            "range": "46.84",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 13.92,
+            "range": "116.08",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 744,
+            "range": "18.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 42.75,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 39.88,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 35.38,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 115.63,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.75,
+            "range": "3.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 37.23,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.78,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 762.75,
+            "range": "17.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 778.25,
+            "range": "37.69",
             "unit": "ms"
           }
         ]
