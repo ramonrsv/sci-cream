@@ -151,11 +151,14 @@ pub const CORVITTO_AFP_PER_ALCOHOL: f64 = 9.0;
 /// The book gives 20-point ranges to a degree, from 241–260 points at -10°C to 401–420 at -18°C.
 /// The table takes the middle of each, so its line, rounded, reads every range back.
 ///
-/// For most standard ice cream mixes this roughly matches the FPD at ~70% frozen water calculated
-/// using the Goff & Hartel method (2025, p. 157)[^20] with [`PAC_TO_FPD_POLY_COEFFS`], adjusting
-/// [`PAC::sugars`](field@crate::composition::PAC::sugars) to a tenth of the AFP in this table, but
-/// ignoring the contributions to FPD by salts present in MSNF and WS - Corvitto seems to have
-/// ignored these.
+/// Corvitto balances his mixes for about 75% frozen water at the serving temperature (Corvitto,
+/// 2005, p. 81)[^3], the fraction [`SERVING_TEMP_X_AXIS`] uses. This table, however, doesn't
+/// explicitly take into account effects that vary per mix, such as the milk salts' anti-freezing
+/// effect and the mix's water content (Corvitto, 2005, pp. 76–78)[^3]. For his white creams, the
+/// Goff & Hartel method (2025, p. 157)[^20] reaches its temperatures at about 70% frozen water
+/// instead, or 67–69% counting the milk salts. This is the crate's own finding, reading the curve
+/// with [`PAC_TO_FPD_POLY_COEFFS`] and taking a tenth of the AFP as
+/// [`PAC::sugars`](field@crate::composition::PAC::sugars).
 #[doc = include_str!("../../docs/references/index/20.md")]
 #[doc = include_str!("../../docs/references/index/3.md")]
 pub const CORVITTO_AFP_TO_SERVING_TEMP_TABLE: [(f64, f64); 9] = [

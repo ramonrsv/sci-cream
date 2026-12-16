@@ -36,13 +36,14 @@ Corvitto provides two versions of each recipe, formulated for different serving 
 -11°C and -18°C. These are designed for _"serving in a classical ice-cream parlor cabinet, placed in
 an ice-cream tray, submited \[sic\] to a temperature of about -11°C"_, and for _"a restaurant that
 normally has a horizontal or vertical freezer, whose temperature ranges from -18 to -20°C"_,
-respectively (Corvitto, 2005, p. 33)[^3]. Note, however, that Corvitto's method for calculating the
-serving temperature differs from the Goff & Hartel method in several aspects. Most notably, Corvitto
-ignores the FPD contributions of milk salts, and appears to take the serving temperature at 70%
-frozen water, as opposed to 75% in Goff & Hartel (Goff & Hartel, 2013, p. 181)[^2], (Corvitto, 2005,
-p. 78)[^3]; see [`SERVING_TEMP_X_AXIS`] and [`CORVITTO_AFP_TO_SERVING_TEMP_TABLE`] for more details.
-This means that Corvitto's -11°C and -18°C roughly translate to -14°C and -20°C in the Goff & Hartel
-method, respectively.
+respectively (Corvitto, 2005, p. 33)[^3]. Note, however, that these temperatures don't match those
+given by either the Goff & Hartel or the Sci-Cream method. While Corvitto states the serving
+temperature at about 75% frozen water (Corvitto, 2005, p. 81)[^3], as does [`SERVING_TEMP_X_AXIS`],
+his method looks it up from his own table of anti-freezing power (AFP),
+[`CORVITTO_AFP_TO_SERVING_TEMP_TABLE`], without explicitly taking into account several effects that
+may vary per mix, such as the milk salts' anti-freezing effect and the mix's water content
+(Corvitto, 2005, pp. 76–78)[^3]. His table's temperatures fall closer to those the other methods
+give at about 70% frozen water, so -11°C and -18°C translate to about -14°C and -20°C, respectively.
 
 ## White Cream, -11°C
 
