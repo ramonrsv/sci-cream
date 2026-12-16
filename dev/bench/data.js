@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797398227338,
+  "lastUpdate": 1797398313316,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -919019,6 +919019,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.38,
             "range": "0.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c99f119188c2be6e74aee3a0e3a3435d80a2742",
+          "message": "Show what 100 g is made of on ingredient pages\n\nAn ingredient's detail view, on its own page and in the search panel,\nnow opens with a bar of its parts per 100 g: milk, cocoa, nut and egg\nsolids, sweeteners, stabilizers, emulsifiers, other solids, alcohol and\nwater, in the ingredient category colors. It sits above the JSON spec\nin place of the toolbar spacer, the way a recipe's category mix sits\nabove its table.\n\nSweeteners, stabilizers and emulsifiers take only the solids that the\nmilk, cocoa, nut and egg solids leave, so an egg's lecithin or a nut's\nown sugars are not counted twice, and the parts sum to 100 g.\n\nThe bar itself moves out of CategoryMix into ShareBar, in its own\nshare-bar.tsx with its tests, and CategoryMix and IngredientParts\nboth import it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:12:27-05:00",
+          "tree_id": "440dfadc3d3ecda363316f6a71f2a9e228412f8c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c99f119188c2be6e74aee3a0e3a3435d80a2742"
+        },
+        "date": 1797398212995,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 56.87,
+            "range": "1.68",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.92,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.85,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 145,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 145,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.09,
+            "range": "1.18",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.62,
+            "range": "0.43",
             "unit": "ms"
           }
         ]
