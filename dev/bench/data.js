@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797380541528,
+  "lastUpdate": 1797380864387,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -913923,6 +913923,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.5,
             "range": "0.45",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44f71327378621be932869a874d5219dd35a533d",
+          "message": "Follow Goff & Hartel's 8th edition in GoffHartel\n\nGoffHartel now follows the book (2025, pp. 157-160): its SE is the\nsugars' PAC plus salt and alcohol at the book's 342/MW factors, 5.9\nand 7.4 per gram (GOFF_HARTEL_SE_FACTOR_SALT and _ALCOHOL), read\nonce off the sucrose curve, plus the linear term for the milk salts.\nSalt and alcohol were separate readings of the crate's PACs; mixes\nwithout them give the same output as before.\n\nThe book has no hardness factors, so GoffHartel's hardness curve\ncopies the frozen-water curve in place of NaN. GoffHartelFpdCurveStep\ndrops its sa, alc, and fpd_alc fields. SciCream, the default, is\nunchanged.\n\nA mix built from the book's dairy ingredients meets Table 5.2 within\nthe bounds of its stated composition, and new tests cover SE's salt\nand alcohol factors and the ignored hardness factor. The REF_COMP\nfixtures are renamed GOFF_HARTEL_REF_COMP*, and the alcohol one takes\nthe crate's PAC for its 2 g, 14.86 rather than the book's 14.8, so\nthe SciCream alcohol test's bound is 0.31.\n\nThe GoffHartel benchmarks now read the curve once per step instead\nof three times, which shows as a step in their history.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-15T16:51:11-05:00",
+          "tree_id": "70e70c5bf99887fbccc47ddcb128ad95902c4134",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44f71327378621be932869a874d5219dd35a533d"
+        },
+        "date": 1797380765902,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.33,
+            "range": "4.20",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.31,
+            "range": "4.28",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.27,
+            "range": "4.30",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 154,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 154,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.55,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.65,
+            "range": "0.48",
             "unit": "ms"
           }
         ]
