@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797462267951,
+  "lastUpdate": 1797462275440,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -979842,6 +979842,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/adea7f40fb9b748fa36912ad708601a43216ada2"
         },
         "date": 1797461574767,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "32eb67348a2805d72678480a1ade4f7604904c63",
+          "message": "Add an ingredient picker\n\nIngredientPicker is a search over every ingredient, built-in and the\nuser's own, for the recipe editor's Add and Replace actions to come;\nnothing uses it yet. A query ranks exact names first, then names and\nwords that start with it, then names that hold it, then aliases and\ncategories, so \"stabilizer\" lists the stabilizers. With no query it\nlists the last 8 picks first, kept in localStorage, and tags names\nalready in the recipe. The list is virtual, as rendering all few\nhundred options was slow to open.\n\nThe test setup assigns its ResizeObserver mock rather than stubbing\nit, so vi.unstubAllGlobals() keeps it, and gives the picker's list\nand options their heights, as jsdom lays nothing out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T17:18:00-05:00",
+          "tree_id": "eef1bd5c5cc1170bfeceff4d6701b7c45cb9c083",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/32eb67348a2805d72678480a1ade4f7604904c63"
+        },
+        "date": 1797462152700,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
