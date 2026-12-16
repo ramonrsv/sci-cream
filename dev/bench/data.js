@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797460077588,
+  "lastUpdate": 1797460586438,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -760125,6 +760125,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 869.25,
             "range": "26.96",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ad3e5fb37e0bfa2580004f1c70e0815610557f4a",
+          "message": "Tie the chart's point labels to their recipe\n\nLead the Draw and Starts freezing labels to the main recipe's point\nwith a thin line and a dot in its color, as the serving labels are,\nso they no longer read as every recipe's. One PointLabel now draws\nall three kinds of label.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T16:41:18-05:00",
+          "tree_id": "62c3eea9f8d1d957262619c78e544974d50a029b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ad3e5fb37e0bfa2580004f1c70e0815610557f4a"
+        },
+        "date": 1797460443836,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.13,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.25,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 66.88,
+            "range": "7.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2377.38,
+            "range": "35.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 390.5,
+            "range": "6.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 414.38,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 784.25,
+            "range": "9.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 37712.88,
+            "range": "54.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.84,
+            "range": "1.41",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 43.65,
+            "range": "113.31",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 99.55,
+            "range": "22.85",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 832.38,
+            "range": "19.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 47.25,
+            "range": "3.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 51.13,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36,
+            "range": "3.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 48.38,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 148.38,
+            "range": "5.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 115.5,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 45.52,
+            "range": "1.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.82,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 881.13,
+            "range": "46.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 928.13,
+            "range": "17.73",
             "unit": "ms"
           }
         ]
