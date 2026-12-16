@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797400998561,
+  "lastUpdate": 1797401006183,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -963214,6 +963214,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8c99f119188c2be6e74aee3a0e3a3435d80a2742"
         },
         "date": 1797398082925,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.34,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.26,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2169.86,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 673.58,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 115.86,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.08,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 808.16,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2727.28,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73",
+          "message": "Center the hardness zones on the serving hardness\n\nThe overview's Standard zone now spans 70-80%, centered on the\ncrate's 75% hardness at the ideal serving temperature, in place of\n72-82%. Soft and Hard keep their outer bounds, and the built-in\nrecipes that span the range still mark where soft and hard lie.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:26:11-05:00",
+          "tree_id": "fd5d5556f69a0a847cad3b943d3a0426b024e6d6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a484ab528e229cbf54eeeaf5df1bb8ff01fc2d73"
+        },
+        "date": 1797400865354,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
