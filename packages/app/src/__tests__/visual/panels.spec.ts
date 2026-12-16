@@ -2,6 +2,7 @@ import { test, expect, Page, Locator } from "@playwright/test";
 
 import { Flavor, IceCreamTier, PropKey, Style } from "@workspace/sci-cream";
 
+import { ChartRange } from "@/app/_components/fpd-graph-panel";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import {
   DeltaToggle,
@@ -17,7 +18,11 @@ import { REACT_GRID_ROW_HEIGHT } from "@/lib/styles/sizes";
 import { verifyDefined } from "@/lib/util";
 
 import { RecipeID } from "@/__tests__/assets";
-import { makeRecipesTestName, makeRecipesScreenshotFilename } from "@/__tests__/visual/assets";
+import {
+  makeRecipesTestName,
+  makeRecipesScreenshotFilename,
+  VIEWPORT_MOBILE_SMALL_PORTRAIT,
+} from "@/__tests__/visual/assets";
 import {
   getIngredientNameInputAtIdx,
   getIngredientQtyInputAtIdx,
@@ -32,6 +37,7 @@ import {
   getGroupBySelectInput,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
+  parkCursor,
   presetBalancingTargets,
   showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
@@ -198,6 +204,106 @@ test.describe("Visual Regression: Panels, Main and Reference Recipes Populated",
     testFunc([RecipeID.RefB]);
     testFunc([RecipeID.RefA, RecipeID.RefB]);
   }
+});
+
+/** All three recipes, so each shot has every slot's lines, labels and readout dots */
+const FPD_RECIPES = [RecipeID.Main, RecipeID.RefA, RecipeID.RefB];
+
+/** The Freezing Curves panel's range toggle labels, for test names */
+const FPD_RANGE_LABELS: Record<ChartRange, string> = {
+  [ChartRange.Focus]: "Focus",
+  [ChartRange.Full]: "Full",
+};
+
+/** Paste the recipes, then locate the Freezing Curves panel and scroll it into view */
+async function goToFpdGraphPanel(page: Page, browserName: string, recipeIds: RecipeID[]) {
+  await goToPageAndPasteRecipes(page, browserName, recipeIds);
+  const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
+  await panel.scrollIntoViewIfNeeded();
+  return panel;
+}
+
+/** Pick the Freezing Curves chart's range with its toggle, then park the cursor off the toggle */
+async function setFpdGraphPanelRange(page: Page, panel: Locator, range: ChartRange) {
+  const option = panel.getByTestId(`fpd-range-${range}`);
+  await option.click();
+  await expect(option).toHaveAttribute("aria-checked", "true");
+  await parkCursor(page);
+}
+
+/**
+ * The Freezing Curves panel's states beyond the populated shots above, which show its default
+ * Focus range: the Full range, the readout, the dark theme and a phone's width.
+ *
+ * The chart is an SVG with no animation, so a shot needs no settling once its marks are in.
+ */
+test.describe("Visual Regression: Panels, Freezing Curves States", () => {
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    for (const range of [ChartRange.Focus, ChartRange.Full]) {
+      // Light Focus is the populated shot above, so it isn't taken twice
+      if (!dark && range === ChartRange.Focus) continue;
+
+      const name = `FpdGraphPanel ${FPD_RANGE_LABELS[range]} range, all recipes${theme}`;
+      test(name, async ({ page, browserName }) => {
+        if (dark) await page.emulateMedia({ colorScheme: "dark" });
+        const panel = await goToFpdGraphPanel(page, browserName, FPD_RECIPES);
+        await setFpdGraphPanelRange(page, panel, range);
+
+        // The storage freezer's line is drawn in the Full range only
+        const storage = panel.locator('[data-mark="storage-freezer"]');
+        await expect(storage).toHaveCount(range === ChartRange.Full ? 1 : 0);
+        await expect.soft(panel).toHaveScreenshot(`fpd-graph-panel-${range}${theme}.png`);
+      });
+    }
+  }
+
+  test("FpdGraphPanel Full range, Main only", async ({ page, browserName }) => {
+    const panel = await goToFpdGraphPanel(page, browserName, [RecipeID.Main]);
+    await setFpdGraphPanelRange(page, panel, ChartRange.Full);
+
+    await expect.soft(panel).toHaveScreenshot("fpd-graph-panel-full-main.png");
+  });
+
+  test("FpdGraphPanel readout from the arrow keys", async ({ page, browserName }) => {
+    const panel = await goToFpdGraphPanel(page, browserName, FPD_RECIPES);
+    const chart = panel.getByTestId("freezing-curves-chart");
+
+    // Four steps of 0.5°C up from the home freezer's -18°C, with the chart's focus ring
+    await chart.focus();
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowUp");
+    await expect(chart).toHaveAttribute("aria-valuenow", "-16");
+    await expect(panel.locator('[data-mark="readout"]')).toBeVisible();
+
+    await expect.soft(panel).toHaveScreenshot("fpd-graph-panel-readout-keys.png");
+  });
+
+  test("FpdGraphPanel readout from the pointer, Full range", async ({ page, browserName }) => {
+    const panel = await goToFpdGraphPanel(page, browserName, FPD_RECIPES);
+    await setFpdGraphPanelRange(page, panel, ChartRange.Full);
+    const chart = panel.getByTestId("freezing-curves-chart");
+
+    // Halfway down the chart, so the readout crosses every recipe's lines; no focus ring
+    const box = await chart.boundingBox();
+    verifyDefined(box, "No box for the freezing curves chart");
+    await chart.hover({ position: { x: box.width / 2, y: box.height / 2 } });
+    await expect(panel.locator('[data-mark="readout"]')).toBeVisible();
+
+    await expect.soft(panel).toHaveScreenshot("fpd-graph-panel-readout-pointer.png");
+  });
+
+  test.describe("mobile", () => {
+    test.use({ hasTouch: VIEWPORT_MOBILE_SMALL_PORTRAIT.hasTouch });
+
+    // A phone's width, where three recipes' serving labels crowd the most
+    test("FpdGraphPanel Focus range, all recipes, mobile", async ({ page, browserName }) => {
+      await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
+      const panel = await goToFpdGraphPanel(page, browserName, FPD_RECIPES);
+
+      await expect.soft(panel).toHaveScreenshot("fpd-graph-panel-focus-mobile.png");
+    });
+  });
 });
 
 test.describe("Visual Regression: Panels, Properties Group-by Modes", () => {
