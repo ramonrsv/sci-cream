@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797398222838,
+  "lastUpdate": 1797398227338,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -934730,6 +934730,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cfc6b3f2f19fac9f9f7008f79a3f71cec9dc2881"
         },
         "date": 1797396116885,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c99f119188c2be6e74aee3a0e3a3435d80a2742",
+          "message": "Show what 100 g is made of on ingredient pages\n\nAn ingredient's detail view, on its own page and in the search panel,\nnow opens with a bar of its parts per 100 g: milk, cocoa, nut and egg\nsolids, sweeteners, stabilizers, emulsifiers, other solids, alcohol and\nwater, in the ingredient category colors. It sits above the JSON spec\nin place of the toolbar spacer, the way a recipe's category mix sits\nabove its table.\n\nSweeteners, stabilizers and emulsifiers take only the solids that the\nmilk, cocoa, nut and egg solids leave, so an egg's lecithin or a nut's\nown sugars are not counted twice, and the parts sum to 100 g.\n\nThe bar itself moves out of CategoryMix into ShareBar, in its own\nshare-bar.tsx with its tests, and CategoryMix and IngredientParts\nboth import it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T00:12:27-05:00",
+          "tree_id": "440dfadc3d3ecda363316f6a71f2a9e228412f8c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c99f119188c2be6e74aee3a0e3a3435d80a2742"
+        },
+        "date": 1797398226408,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
