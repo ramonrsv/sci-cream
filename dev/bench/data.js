@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797453421295,
+  "lastUpdate": 1797453508673,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -755397,6 +755397,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 1000.5,
             "range": "34.13",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8dbff540985850c4c0734c45fdc880f0a2a6527e",
+          "message": "Add freezing curve readings for the new chart\n\nThe Freezing Curves panel is moving from chart.js to SVG, with\nsoft, scoopable and hard bands, labelled points and a Focus view\naround serving. Put the numbers it needs in plain functions first,\nso the chart and its foot table only draw them.\n\nreadFreezingCurves takes a mix's curves from get_fpd_curve as\nFloat64Arrays, plus its water, and reads between their points\nthrough the crate's x_axis_at_temp and temp_at_x_axis, so the marks\nmatch the crate's own FPD, DrawTemp and ServingTemp. On top sit the\nstandard hardness range, serving (75%) and draw (50%) on the\nhardness curve, the first freezing point, the hardness zone at a\ntemperature, and ice as a share of the mix. The zones split as the\nOverview's do, each starting at its lower edge. focusDomain frames\nthe recipes' draw, serving and the home freezer line, snapped to\n2°C, and falls back to the full chart when there is nothing to\nframe.\n\nThe crate gains HOME_FREEZER_TEMP (-18°C) and STORAGE_FREEZER_TEMP\n(-25°C), with their sources and WASM getters. The app reads every\nsuch value from the crate and leaves the sources there.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T13:34:32-05:00",
+          "tree_id": "de84e1882d7c1a446d6e577d35efa8b55ea128be",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8dbff540985850c4c0734c45fdc880f0a2a6527e"
+        },
+        "date": 1797453394817,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 45.13,
+            "range": "3.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47.38,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 68,
+            "range": "4.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2785.13,
+            "range": "49.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 337.38,
+            "range": "3.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 354.63,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 661.5,
+            "range": "6.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31988.63,
+            "range": "285.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 67.84,
+            "range": "0.76",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 58.99,
+            "range": "13.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 8.11,
+            "range": "87.85",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 840.63,
+            "range": "22.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 52.5,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 51,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 43.75,
+            "range": "10.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 123.13,
+            "range": "5.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 104.75,
+            "range": "6.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 45.4,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.66,
+            "range": "0.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 857.63,
+            "range": "16.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 888.38,
+            "range": "21.78",
             "unit": "ms"
           }
         ]
