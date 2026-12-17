@@ -14,7 +14,7 @@ use crate::{
         STABILIZER_STRENGTH_TARA_GUM, STABILIZER_STRENGTH_XANTHAN_GUM,
     },
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq, iter_fields_as},
+    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -131,8 +131,35 @@ impl Stabilizers {
 
     /// Calculates the total stabilizer content, in grams per 100g of mix, by summing all the fields
     #[must_use]
-    pub fn total(&self) -> f64 {
-        iter_fields_as::<f64, _>(self).sum()
+    pub const fn total(&self) -> f64 {
+        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
+        let Self {
+            cornstarch,
+            tapioca_starch,
+            pectin,
+            gelatin,
+            locust_bean_gum,
+            guar_gum,
+            carrageenans,
+            carboxymethyl_cellulose,
+            xanthan_gum,
+            sodium_alginate,
+            tara_gum,
+            other,
+        } = *self;
+
+        cornstarch
+            + tapioca_starch
+            + pectin
+            + gelatin
+            + locust_bean_gum
+            + guar_gum
+            + carrageenans
+            + carboxymethyl_cellulose
+            + xanthan_gum
+            + sodium_alginate
+            + tara_gum
+            + other
     }
 
     /// Converts the stabilizer breakdown into a contribution to the [`Texture`] of the composition,

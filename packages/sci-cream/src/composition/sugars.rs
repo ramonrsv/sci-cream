@@ -9,7 +9,7 @@ use crate::{
     composition::{ScaleComponents, field_update::field_update_methods},
     constants,
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq, iter_fields_as},
+    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -97,8 +97,20 @@ impl Sugars {
 
     /// Calculates the total sugar content, in grams per 100g of mix, by summing all the fields
     #[must_use]
-    pub fn total(&self) -> f64 {
-        iter_fields_as::<f64, _>(self).sum()
+    pub const fn total(&self) -> f64 {
+        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
+        let Self {
+            glucose,
+            fructose,
+            galactose,
+            sucrose,
+            lactose,
+            maltose,
+            trehalose,
+            other,
+        } = *self;
+
+        glucose + fructose + galactose + sucrose + lactose + maltose + trehalose + other
     }
 
     /// Calculates the total energy contributed by the sugars, in kcal per 100g of mix

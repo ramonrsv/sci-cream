@@ -12,7 +12,7 @@ use crate::{
         EMULSIFIER_STRENGTH_MONO_AND_DIGLYCERIDES, EMULSIFIER_STRENGTH_POLYSORBATE_80,
     },
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq, iter_fields_as},
+    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -96,8 +96,18 @@ impl Emulsifiers {
 
     /// Calculates the total emulsifier content, in grams per 100g of mix, by summing all the fields
     #[must_use]
-    pub fn total(&self) -> f64 {
-        iter_fields_as::<f64, _>(self).sum()
+    pub const fn total(&self) -> f64 {
+        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
+        let Self {
+            lecithin,
+            gum_arabic,
+            mono_and_diglycerides,
+            distilled_monoglycerides,
+            polysorbate_80,
+            other,
+        } = *self;
+
+        lecithin + gum_arabic + mono_and_diglycerides + distilled_monoglycerides + polysorbate_80 + other
     }
 
     /// Converts the emulsifier breakdown into a contribution to the [`Texture`] of the composition,
