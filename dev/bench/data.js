@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797530615889,
+  "lastUpdate": 1797530621367,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -959718,6 +959718,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/aec2201c2ed7c0a26549539a7bafd39071763523"
         },
         "date": 1797529212108,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "41a01b3e888256972c8d06734b350858bae59c07",
+          "message": "Run the guide shots before the visual tests\n\nThe guide's set is smaller, so its failures surface sooner.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:33:20-05:00",
+          "tree_id": "c196c4bdee1a8fadce97b21077d06fae06ffd33a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/41a01b3e888256972c8d06734b350858bae59c07"
+        },
+        "date": 1797530620284,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
