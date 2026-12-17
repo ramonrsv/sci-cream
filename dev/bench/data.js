@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550246498,
+  "lastUpdate": 1797550292587,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -900784,6 +900784,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1266.81,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.21,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f3b2fb735a9c6050b0254f443809aafa4e135cb",
+          "message": "Sum six composition totals without allocating\n\nSugars, Polyols, Fibers, ArtificialSweeteners, Emulsifiers, and\nStabilizers summed their fields through iter_fields_as, and\nstruct_iterable's derived iter() builds a Vec of every field on each\ncall. One Composition::get(Water) reaches about 20 of these, so the\nFPD curves, which read Water twice at each of 100 points, allocated\nthousands of times per mix. Only LTO at opt-level 3 inlines far\nenough to remove the allocations.\n\nEach total() now destructures its struct without `..` and adds the\nfields in their declared order, so a new field won't compile until\nit's summed. Each is also a const fn now.\n\nNatively, without LTO, FPD::compute_from_composition drops from 80\nto 9 µs on the benchmarks' chocolate mix, and with LTO at opt-level\n\"z\" from 141 to 11 µs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T17:10:24-05:00",
+          "tree_id": "2b299c9f567344409538a29ade7e9540d314c004",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f3b2fb735a9c6050b0254f443809aafa4e135cb"
+        },
+        "date": 1797550186080,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 851.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1018.71,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 824.47,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 991.68,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 875.77,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1042.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 803.4,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 970.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 805.03,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 972.24,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1263.31,
             "unit": "KB"
           },
           {
