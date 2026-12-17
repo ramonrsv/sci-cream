@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act, fireEvent } from "@testing-library/react";
 
 import { Color, ThemeColor, getCssColor, statusInkCss } from "@/lib/styles/colors";
 import { PropertiesBarChart, PropertiesChartView } from "@/app/_elements/charts/properties-chart";
@@ -87,6 +87,18 @@ function parts(propKey: PropKey, name: string): Element[] {
 function pctOf(el: Element | null, attr = "data-pct"): number {
   expect(el).not.toBeNull();
   return Number(el!.getAttribute(attr));
+}
+
+/** Each series the readout names, in order: the main recipe, the target, then each reference. */
+function readoutLabels(): string[] {
+  return screen
+    .getAllByTestId("properties-chart-readout-entry")
+    .map((entry) => entry.querySelector("[title]")!.textContent);
+}
+
+/** The value the readout shows for each series, in the order of {@link readoutLabels}. */
+function readoutValues(): string[] {
+  return screen.getAllByTestId("properties-chart-readout-value").map((v) => v.textContent);
 }
 
 /** The full name of each drawn property, in order. */
@@ -431,17 +443,17 @@ describe("PropertiesBarChart", () => {
       expect(pctOf(part(MSNF, "target"))).not.toBe(coarse);
     });
 
-    it("lists the target in the legend strip", () => {
+    it("lists the target in the readout", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
-      const entries = screen.getByTestId("properties-chart-legend").children;
+      const entries = screen.getAllByTestId("properties-chart-readout-entry");
       expect(entries).toHaveLength(2);
       expect(entries[1]).toHaveTextContent("Target");
-      expect(entries[1]).toHaveAttribute("data-swatch", "line");
+      expect(entries[1]).toHaveAttribute("data-swatch", "tick");
     });
 
-    it("leaves the target out of the legend when no displayed key has one", () => {
+    it("leaves the target out of the readout when no displayed key has one", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [SALT]: 0.2 });
-      expect(screen.getByTestId("properties-chart-legend").children).toHaveLength(1);
+      expect(screen.getAllByTestId("properties-chart-readout-entry")).toHaveLength(1);
     });
   });
 
@@ -547,24 +559,184 @@ describe("PropertiesBarChart", () => {
     });
   });
 
-  // ---- Legend ----------------------------------------------------------------------------------
+  // ---- Readout ---------------------------------------------------------------------------------
 
-  describe("Legend", () => {
+  describe("Readout", () => {
+    const MSNF = PropKey.MSNF;
+    const SALT = PropKey.Salt;
+
+    /** Puts the pointer over `propKey`'s column or row. */
+    function hover(propKey: PropKey) {
+      fireEvent.pointerOver(part(propKey, "hit")!);
+    }
+
     it("names only the main recipe without references or targets", () => {
       renderFromContext([]);
-      const entries = screen.getByTestId("properties-chart-legend").children;
+      const entries = screen.getAllByTestId("properties-chart-readout-entry");
       expect(entries).toHaveLength(1);
       expect(entries[0]).toHaveAttribute("data-swatch", "dot");
     });
 
-    it("lists each reference as a line, after the main recipe", () => {
+    it("lists each reference as a line, on the line under the main recipe", () => {
       renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-      const entries = screen.getByTestId("properties-chart-legend").children;
-      expect(Array.from(entries).map((entry) => entry.getAttribute("data-swatch"))).toEqual([
-        "dot",
-        "line",
-        "line",
+      expect(readoutLabels()).toEqual(["Recipe", "Ref A", "Ref B"]);
+      const swatches = screen
+        .getAllByTestId("properties-chart-readout-entry")
+        .map((entry) => entry.getAttribute("data-swatch"));
+      expect(swatches).toEqual(["dot", "line", "line"]);
+    });
+
+    it("keeps every name and shows dashes until a property is picked", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF], { [MSNF]: 10 });
+      expect(screen.getByTestId("properties-chart-readout-prop")).toHaveTextContent(
+        "Pick a property",
+      );
+      expect(readoutLabels()).toEqual(["Recipe", "Target", "Ref A"]);
+      expect(readoutValues()).toEqual(["–", "–", "–"]);
+      expect(document.querySelector('[data-part="focus"]')).toBeNull();
+    });
+
+    it("shows every value of the property under the pointer, and highlights it", () => {
+      const { active } = renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF, SALT], {
+        [MSNF]: 10.567,
+      });
+      hover(MSNF);
+
+      const fmt = (v: number | undefined) => formatCompositionValue(v).trim();
+      const [main, refA] = active.map((r) => truePropValue(r.mixProperties, r.mixTotal!, MSNF));
+      expect(screen.getByTestId("properties-chart-readout-prop")).toHaveTextContent("MSNF");
+      expect(readoutValues()).toEqual([fmt(main), "10.6", fmt(refA)]);
+      expect(group(MSNF)).toHaveAttribute("data-focused", "true");
+      expect(part(MSNF, "focus")).not.toBeNull();
+      expect(part(SALT, "focus")).toBeNull();
+    });
+
+    it("prints the main value in its status ink, as the chart does", () => {
+      renderFromContext([RecipeID.Main], [MSNF]);
+      hover(MSNF);
+      const value = screen.getAllByTestId("properties-chart-readout-value")[0];
+      const ink = part(MSNF, "value")!.getAttribute("fill")!;
+      if (ink === getCssColor(ThemeColor.TextPrimary)) {
+        expect(value.getAttribute("style")).toBeNull();
+      } else {
+        expect(value.getAttribute("style")).toContain(ink);
+      }
+    });
+
+    it("keeps the target's entry for a property without a target, showing a dash", () => {
+      renderFromContext([RecipeID.Main], [MSNF, SALT], { [MSNF]: 10 });
+      hover(SALT);
+      expect(readoutLabels()).toEqual(["Recipe", "Target"]);
+      expect(readoutValues()[1]).toBe("–");
+    });
+
+    it("keeps the same lines and entries between properties, so nothing shifts", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [MSNF, SALT], {
+        [MSNF]: 10,
+      });
+      const readout = screen.getByTestId("properties-chart-legend");
+      const shape = () =>
+        Array.from(readout.children).map((child) => [child.className, child.children.length]);
+      const before = shape();
+      hover(MSNF);
+      const picked = shape();
+      hover(SALT);
+      expect(shape()).toEqual(picked);
+      // Only the property's slot changes inside; the series keep their entries and classes.
+      expect(picked.slice(1)).toEqual(before.slice(1));
+      // Two columns of lines of fixed height under the property's line, which spans both, each
+      // cut short rather than wrapped, with a fixed slot for each value.
+      expect(readout).toHaveClass("grid-cols-2", "auto-rows-5", "overflow-hidden");
+      expect(screen.getByTestId("properties-chart-readout-prop")).toHaveClass(
+        "col-span-2",
+        "truncate",
+      );
+      for (const value of screen.getAllByTestId("properties-chart-readout-value")) {
+        expect(value).toHaveClass("min-w-[5ch]", "shrink-0");
+      }
+    });
+
+    it("puts the main recipe and the target on one line and the references on the next", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [MSNF], { [MSNF]: 10 });
+      const cells = Array.from(screen.getByTestId("properties-chart-legend").children);
+      expect(cells).toHaveLength(5);
+      expect(cells.slice(1).map((c) => c.querySelector("[title]")!.textContent)).toEqual([
+        "Recipe",
+        "Target",
+        "Ref A",
+        "Ref B",
       ]);
+    });
+
+    it("keeps the target's place on the main recipe's line when there is no target", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF]);
+      const cells = Array.from(screen.getByTestId("properties-chart-legend").children);
+      expect(cells).toHaveLength(4);
+      expect(cells[2]).toBeEmptyDOMElement();
+      expect(cells[3]).toHaveTextContent("Ref A");
+    });
+
+    it("keeps each name readable in a narrow panel, cut short with its full name on hover", () => {
+      mockSize = { width: 300, height: 200 };
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF]);
+      for (const entry of screen.getAllByTestId("properties-chart-readout-entry")) {
+        const name = entry.querySelector("[title]")!;
+        expect(name).not.toHaveClass("sr-only");
+        expect(name).toHaveClass("truncate", "min-w-0");
+        expect(name).toHaveAttribute("title", name.textContent);
+      }
+    });
+
+    it("clears the readout when the pointer leaves the chart", () => {
+      renderFromContext([RecipeID.Main], [MSNF]);
+      hover(MSNF);
+      fireEvent.pointerLeave(screen.getByRole("group"));
+      expect(readoutValues()).toEqual(["–"]);
+    });
+
+    it("picks a property on a tap", () => {
+      renderFromContext([RecipeID.Main], [MSNF, SALT]);
+      fireEvent.pointerDown(part(SALT, "hit")!);
+      expect(group(SALT)).toHaveAttribute("data-focused", "true");
+    });
+
+    it("steps through the properties with the arrow keys, Home and End", () => {
+      const keys = [MSNF, SALT, PropKey.AbsPAC];
+      renderFromContext([RecipeID.Main], keys);
+      const chart = screen.getByRole("group");
+      const focused = () =>
+        propGroups()
+          .filter((g) => g.hasAttribute("data-focused"))
+          .map((g) => g.getAttribute("data-key"));
+
+      fireEvent.keyDown(chart, { key: "ArrowRight" });
+      expect(focused()).toEqual([MSNF]);
+      fireEvent.keyDown(chart, { key: "ArrowDown" });
+      expect(focused()).toEqual([SALT]);
+      fireEvent.keyDown(chart, { key: "End" });
+      expect(focused()).toEqual([PropKey.AbsPAC]);
+      fireEvent.keyDown(chart, { key: "ArrowRight" });
+      expect(focused()).toEqual([PropKey.AbsPAC]);
+      fireEvent.keyDown(chart, { key: "ArrowLeft" });
+      expect(focused()).toEqual([SALT]);
+      fireEvent.keyDown(chart, { key: "Home" });
+      expect(focused()).toEqual([MSNF]);
+      fireEvent.keyDown(chart, { key: "ArrowUp" });
+      expect(focused()).toEqual([MSNF]);
+    });
+
+    it("is reachable by keyboard and clears its pick when focus leaves", () => {
+      renderFromContext([RecipeID.Main], [MSNF]);
+      const chart = screen.getByRole("group");
+      expect(chart).toHaveAttribute("tabindex", "0");
+      fireEvent.keyDown(chart, { key: "Home" });
+      fireEvent.blur(chart);
+      expect(group(MSNF)).not.toHaveAttribute("data-focused");
+    });
+
+    it("announces the readout's changes politely", () => {
+      renderFromContext([RecipeID.Main], [MSNF]);
+      expect(screen.getByTestId("properties-chart-legend")).toHaveAttribute("aria-live", "polite");
     });
   });
 });

@@ -859,6 +859,63 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
 
     await expect.soft(panel).toHaveScreenshot("properties-chart-panel-targets-horizontal.png");
   });
+
+  /** Points at Milk Fat's column or row, so the readout under the chart shows its values. */
+  async function hoverMilkFat(panel: Locator) {
+    await panel.locator(`[data-key="${PropKey.MilkFat}"] [data-part="hit"]`).hover();
+  }
+
+  test("PropertiesChartPanel readout, one property picked", async ({ page, browserName }) => {
+    await presetBalancingTargets(page, CHART_TARGETS);
+
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+    const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
+
+    await hoverMilkFat(panel);
+    await expect.soft(panel).toHaveScreenshot("properties-chart-panel-readout.png");
+  });
+
+  test("PropertiesChartPanel readout, dark theme", async ({ page, browserName }) => {
+    await presetBalancingTargets(page, CHART_TARGETS);
+    await page.emulateMedia({ colorScheme: "dark" });
+
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+    const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
+
+    await hoverMilkFat(panel);
+    await expect.soft(panel).toHaveScreenshot("properties-chart-panel-readout-dark.png");
+  });
+
+  test("PropertiesChartPanel readout, horizontal orientation", async ({ page, browserName }) => {
+    await presetBalancingTargets(page, CHART_TARGETS);
+    await presetPropertiesChartPanel(page, CHART_PANEL_ORIENTATION_SIZES.horizontal);
+
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+    const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
+
+    const chart = panel.getByTestId("properties-chart");
+    await expect(chart).toHaveAttribute("data-orientation", "horizontal");
+    // Pick by keyboard: the screenshot may scroll the tall panel under a resting pointer.
+    await parkCursor(page);
+    await chart.locator("svg").focus();
+    await page.keyboard.press("Home");
+    await expect.soft(panel).toHaveScreenshot("properties-chart-panel-readout-horizontal.png");
+  });
+
+  test("PropertiesChartPanel readout, nothing picked, narrow", async ({ page, browserName }) => {
+    await presetBalancingTargets(page, CHART_TARGETS);
+    await presetPropertiesChartPanel(page, CHART_PANEL_ORIENTATION_SIZES.horizontal);
+
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
+    const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
+
+    // Every name stays, cut to the narrow panel's columns, with a dash for each value
+    await parkCursor(page);
+    await expect(panel.getByTestId("properties-chart-readout-prop")).toHaveText("Pick a property");
+    await expect
+      .soft(panel.getByTestId("properties-chart-legend"))
+      .toHaveScreenshot("properties-chart-panel-readout-empty-narrow.png");
+  });
 });
 
 /** Normalization modes to visually verify. */
@@ -879,7 +936,7 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
       const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
       await setPropertiesChartPanelNormMode(page, NORM_MODE_SHORT_LABELS[mode]);
-      // Let the canvas redraw at the new normalization before capturing.
+      // Let the chart redraw at the new normalization before capturing.
       await page.waitForTimeout(300);
 
       await expect.soft(panel).toHaveScreenshot(`properties-chart-panel-norm-${suffix}.png`);

@@ -1,3 +1,5 @@
+import type { KeyboardEvent } from "react";
+
 import {
   Color,
   ThemeColor,
@@ -72,6 +74,9 @@ function tint(color: string, share: number): string {
 const TRACK_FILL = tint(getCssColor(ThemeColor.TextSecondary), 0.16);
 const ACCEPTABLE_FILL = tint(getCssColor(Color.GraphYellow), RANGE_BAND_ALPHA);
 const IDEAL_FILL = tint(getCssColor(Color.GraphGreen), RANGE_BAND_ALPHA);
+/** Fill behind the property the readout shows. */
+const FOCUS_FILL = tint(getCssColor(ThemeColor.TextSecondary), 0.1);
+
 /** Color of each reference recipe's line, in order: the first darker than the second. */
 const REF_COLORS = [
   getCssColor(ThemeColor.TextSecondary),
@@ -138,6 +143,8 @@ export function PropertiesPlot({
   width,
   height,
   horizontal,
+  focusKey,
+  onFocusKey,
 }: {
   meters: PropMeter[];
   /** The main recipe's name, then each reference's */
@@ -145,6 +152,9 @@ export function PropertiesPlot({
   width: number;
   height: number;
   horizontal: boolean;
+  /** The property the readout shows, highlighted here */
+  focusKey: PropKey | null;
+  onFocusKey: (key: PropKey | null) => void;
 }) {
   const count = Math.max(1, meters.length);
   const track = trackThickness(names.length - 1);
@@ -188,14 +198,49 @@ export function PropertiesPlot({
 
   const nameWidth = horizontal ? base - 8 : pitch - 4;
 
+  /** A property's whole column or row, for its highlight and for the pointer to land on. */
+  const cell = (i: number) =>
+    horizontal
+      ? { x: 0, y: center(i) - pitch / 2, width, height: pitch }
+      : { x: center(i) - pitch / 2, y: 0, width: pitch, height: svgHeight };
+
+  /** Steps the focused property with the arrow keys, Home and End. */
+  const onKeyDown = (e: KeyboardEvent<SVGSVGElement>) => {
+    if (meters.length === 0) return;
+    const at = meters.findIndex((m) => m.propKey === focusKey);
+    const last = meters.length - 1;
+    const next: Record<string, number> = {
+      ArrowRight: at < 0 ? 0 : Math.min(last, at + 1),
+      ArrowDown: at < 0 ? 0 : Math.min(last, at + 1),
+      ArrowLeft: at < 0 ? last : Math.max(0, at - 1),
+      ArrowUp: at < 0 ? last : Math.max(0, at - 1),
+      Home: 0,
+      End: last,
+    };
+    if (!(e.key in next)) return;
+    e.preventDefault();
+    onFocusKey(meters[next[e.key]].propKey);
+  };
+
   return (
     <svg
       width={width}
       height={svgHeight}
       viewBox={`0 0 ${String(width)} ${String(svgHeight)}`}
-      className="block"
-      role="img"
-      aria-label="Compare chart"
+      className="focus-visible:ring-foc block rounded-sm outline-none focus-visible:ring-2"
+      role="group"
+      aria-label="Compare chart. Use the arrow keys to read each property's values."
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onFocus={(e) => {
+        // Tabbing in starts on the first property; a click or tap has already picked one.
+        if (focusKey !== null || meters.length === 0) return;
+        if (e.currentTarget.matches(":focus-visible")) onFocusKey(meters[0].propKey);
+      }}
+      onBlur={() => onFocusKey(null)}
+      onPointerLeave={(e) => {
+        if (document.activeElement !== e.currentTarget) onFocusKey(null);
+      }}
     >
       {meters.map((m, i) => {
         const c = center(i);
@@ -211,8 +256,16 @@ export function PropertiesPlot({
         const nameInk = getCssColor(ThemeColor.TextSecondary);
 
         return (
-          <g key={m.propKey} data-testid="properties-chart-prop" data-key={m.propKey}>
+          <g
+            key={m.propKey}
+            data-testid="properties-chart-prop"
+            data-key={m.propKey}
+            data-focused={m.propKey === focusKey || undefined}
+          >
             <title>{describeMeter(m, names)}</title>
+            {m.propKey === focusKey && (
+              <rect {...cell(i)} rx={4} fill={FOCUS_FILL} data-part="focus" />
+            )}
             <rect
               {...span(at(0), at(100), trackStart, track)}
               rx={TRACK_RADIUS}
@@ -347,6 +400,13 @@ export function PropertiesPlot({
                 )}
               </>
             )}
+            <rect
+              {...cell(i)}
+              fill="transparent"
+              data-part="hit"
+              onPointerEnter={() => onFocusKey(m.propKey)}
+              onPointerDown={() => onFocusKey(m.propKey)}
+            />
           </g>
         );
       })}

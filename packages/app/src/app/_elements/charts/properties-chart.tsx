@@ -5,8 +5,8 @@ import { ReactNode, useState } from "react";
 import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { PanelHeader } from "@/app/_elements/panel-header";
-import { ChartLegend, type LegendEntry } from "@/app/_elements/charts/chart-legend";
-import { PropertiesPlot, type PropMeter, refColor } from "@/app/_elements/charts/properties-plot";
+import { PropertiesPlot, type PropMeter } from "@/app/_elements/charts/properties-plot";
+import { CompareReadout } from "@/app/_elements/charts/properties-readout";
 import {
   KeyFilter,
   KeyFilterSelect,
@@ -29,7 +29,6 @@ import { useOrderKeys } from "@/lib/group-by";
 import { applyQtyToggle, roundToCompositionValueFormat } from "@/lib/comp-value-format";
 import { useElementSize } from "@/lib/hooks/use-element-size";
 import { STATE_VAL } from "@/lib/util";
-import { Color, ThemeColor, getCssColor } from "@/lib/styles/colors";
 
 import { DEFAULT_SELECTED_PROPERTIES, makeAutoHeuristicFunction } from "@/lib/sci-cream/sci-cream";
 import { resolveMeterDomain, valueToMeterPct, isUsableNumber } from "@/app/_elements/range-meter";
@@ -65,7 +64,8 @@ const VERTICAL_ASPECT_RATIO = 1.15;
  * property, so there is no value axis.
  *
  * Columns run vertically, the main bar on the left; a portrait container turns them into rows, the
- * main bar on top. Under the plot, a {@link ChartLegend} names each series.
+ * main bar on top. Under the plot, a {@link CompareReadout} names each series and shows its value
+ * for the property under the pointer, or stepped to with the arrow keys.
  *
  * This component reads the values and lays out the panel; {@link PropertiesPlot} draws the SVG.
  *
@@ -93,6 +93,8 @@ export function PropertiesBarChart({
   // (the ratio gap is hysteresis). State is adjusted during render, not in an effect.
   const { ref: containerRef, size } = useElementSize<HTMLDivElement>();
   const [horizontal, setHorizontal] = useState(false);
+  /** The property whose values the readout shows, by pointer, tap or arrow keys. */
+  const [focusKey, setFocusKey] = useState<PropKey | null>(null);
 
   if (size && size.width > 0 && size.height > 0) {
     const ratio = size.width / size.height;
@@ -163,28 +165,19 @@ export function PropertiesBarChart({
   });
 
   const hasTarget = meters.some((m) => m.target !== undefined);
+  const names = [main.name || main.id, ...refs.map((ref) => ref.name || ref.id)];
+  const focused = meters.find((m) => m.propKey === focusKey);
   const plot = size ? (
     <PropertiesPlot
       meters={meters}
-      names={[main.name || main.id, ...refs.map((ref) => ref.name || ref.id)]}
+      names={names}
       width={size.width}
       height={size.height}
       horizontal={horizontal}
+      focusKey={focused?.propKey ?? null}
+      onFocusKey={setFocusKey}
     />
   ) : null;
-
-  /** Legend entries: the main recipe, each reference's line, and the target's tick. */
-  const legendEntries: LegendEntry[] = [
-    { label: main.name || main.id, color: getCssColor(Color.GraphGreen), swatch: "dot" },
-    ...refs.map((ref, i) => ({
-      label: ref.name || ref.id,
-      color: refColor(i),
-      swatch: "line" as const,
-    })),
-    ...(hasTarget
-      ? [{ label: "Target", color: getCssColor(ThemeColor.TextPrimary), swatch: "line" as const }]
-      : []),
-  ];
 
   return (
     <div className="flex h-full w-full flex-col">
@@ -198,7 +191,7 @@ export function PropertiesBarChart({
           {plot}
         </div>
       </div>
-      <ChartLegend entries={legendEntries} testId="properties-chart-legend" />
+      <CompareReadout meter={focused} names={names} hasTarget={hasTarget} />
     </div>
   );
 }

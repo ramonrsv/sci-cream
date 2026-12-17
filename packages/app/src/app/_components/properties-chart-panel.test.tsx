@@ -15,11 +15,11 @@ vi.mock("@/lib/hooks/use-element-size", () => ({
   useElementSize: () => ({ ref: { current: null }, size: { width: 800, height: 300 } }),
 }));
 
-/** The names in the chart's legend strip, in order. */
+/** The series named in the chart's readout, in order. */
 function legendLabels(): string[] {
-  return Array.from(screen.getByTestId("properties-chart-legend").children).map(
-    (entry) => entry.textContent,
-  );
+  return screen
+    .getAllByTestId("properties-chart-readout-entry")
+    .map((entry) => entry.querySelector("[title]")!.textContent);
 }
 
 describe("PropertiesChartPanel", () => {
