@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797523391571,
+  "lastUpdate": 1797526659550,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -767057,6 +767057,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 946.13,
             "range": "42.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "161aa3b1bf963e7e97444d1efcfc583f520f96dc",
+          "message": "Update browser tests for the new editor rows\n\nThe previous commit replaced the ingredient name inputs, which the\ne2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\n- Add ingredients through the new picker in the e2e helpers and specs,\n  and in the recipe responsiveness bench\n- Add visual tests for a hovered row, locked rows with lock-all, the\n  narrow icon-only details, the Undo offer, a full recipe and the\n  picker with recent picks first\n- Count the virtual picker's rows from its scroll height\n- Rename \"Invalid Ingredient\" to \"Unknown Food\" in the tests\n- Drop the old ingredient name input visual tests\n\n**Note:** The previous commit replaced the ingredient name inputs, which\nthe e2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T10:35:00-05:00",
+          "tree_id": "b6168199d7467ca049cd43f9e69acbc96c65899c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/161aa3b1bf963e7e97444d1efcfc583f520f96dc"
+        },
+        "date": 1797526556754,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 26,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 30.38,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 42.88,
+            "range": "3.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1594.75,
+            "range": "19.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 275.13,
+            "range": "4.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 291,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 549,
+            "range": "5.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 26363,
+            "range": "71.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 65.29,
+            "range": "0.39",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.41,
+            "range": "64.80",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 68.34,
+            "range": "32.26",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 688.38,
+            "range": "17.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 97.88,
+            "range": "7.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 53.13,
+            "range": "2.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30.13,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 30.88,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 203.38,
+            "range": "12.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 96.88,
+            "range": "8.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 30.37,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 20.32,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 674.75,
+            "range": "30.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 729.88,
+            "range": "14.19",
             "unit": "ms"
           }
         ]
