@@ -207,7 +207,7 @@ test.describe("Pages of built-in ingredients", () => {
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html).toContain(`<title>${INGREDIENT} | Sci-Cream</title>`);
-    expect(html).toContain(">Cocoa Butter</td>");
+    expect(html).toContain(">Cocoa Butter</div></td>");
   });
 
   test("an ingredient's page leads back to the search", async ({ page }) => {
