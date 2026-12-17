@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797529226452,
+  "lastUpdate": 1797529232138,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -824271,6 +824271,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aec2201c2ed7c0a26549539a7bafd39071763523",
+          "message": "Hold the freezing curves readout column still\n\nThe readout column sized to its content, so a reading gaining or\nlosing a digit, or changing band, shifted every column in the table.\nA table shares out its spare width by content widths, so give the\ncolumn a minimum width that fits its widest reading, \"99% of mix is\nice\": its share then holds still, and it still grows with the panel.\nAdd an e2e test that its width holds as the ice share goes from 0% to\ntwo digits.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:32:57-05:00",
+          "tree_id": "368d3a341449e332eb7a74abe3e543cce9f94b97",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aec2201c2ed7c0a26549539a7bafd39071763523"
+        },
+        "date": 1797529078183,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 48585,
+            "range": "±1.07%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 444209,
+            "range": "±1.15%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38454,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 902680,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
