@@ -119,19 +119,10 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
-    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
+    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero, field_modifiers};
 
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut Emulsifiers, f64); 6] = [
-        |m, v| m.lecithin += v,
-        |m, v| m.gum_arabic += v,
-        |m, v| m.mono_and_diglycerides += v,
-        |m, v| m.distilled_monoglycerides += v,
-        |m, v| m.polysorbate_80 += v,
-        |m, v| m.other += v,
-    ];
 
     #[test]
     fn emulsifiers_field_count() {
@@ -140,7 +131,7 @@ mod tests {
 
     #[test]
     fn emulsifiers_no_fields_missed() {
-        assert_eq!(Emulsifiers::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(Emulsifiers::new().iter().count(), Emulsifiers::FIELD_COUNT);
     }
 
     #[test]
@@ -247,7 +238,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Emulsifiers::to_array, Emulsifiers::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -280,7 +271,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Emulsifiers::to_array, Emulsifiers::from_array) {
             let mut emulsifiers = Emulsifiers::empty();
             field_modifier(&mut emulsifiers, -1.0);
             assert!(matches!(emulsifiers.validate(), Err(Error::CompositionNotPositive(_))));

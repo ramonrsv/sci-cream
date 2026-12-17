@@ -81,6 +81,23 @@ pub(crate) fn assert_f64_fields_ne_zero<T: Iterable>(iterable: &T) {
     }
 }
 
+/// Returns, for each field of an all-[`f64`] struct, a function adding a value to only that field
+///
+/// Pass the struct's `to_array` and `from_array`, which `f64_fields!` generates, so the functions
+/// cover every field in declared order, including any added later.
+pub(crate) fn field_modifiers<T, const N: usize>(
+    to_array: fn(&T) -> [f64; N],
+    from_array: fn([f64; N]) -> T,
+) -> impl Iterator<Item = impl Fn(&mut T, f64)> {
+    (0..N).map(move |index| {
+        move |value: &mut T, delta: f64| {
+            let mut values = to_array(value);
+            values[index] += delta;
+            *value = from_array(values);
+        }
+    })
+}
+
 /// Asserts keyed values against a table of `(key, value)` rows, reporting every mismatch at once.
 ///
 /// Rows follow the keys' declaration order, so every table reads the same way. A mismatch prints
@@ -467,8 +484,8 @@ mod tests {
     use super::{
         AssertKeys, EPSILON_6DP, FAT_SWAP_KCAL_PER_G, KeyCeiling, assert_comp_eq_percent,
         assert_compositions_consistent, assert_f64_fields_eq_zero, assert_f64_fields_ne_zero, compare_compositions,
-        literal, relative_diff_percent, relative_error_percent, root_mean_square, solids_denominator_for,
-        solids_fraction_diff_pp,
+        field_modifiers, literal, relative_diff_percent, relative_error_percent, root_mean_square,
+        solids_denominator_for, solids_fraction_diff_pp,
     };
     use crate::{
         composition::{CompKey, Composition, MilkProteins, RatioKey, Solids, SolidsBreakdown},
@@ -717,6 +734,27 @@ mod tests {
     #[should_panic(expected = "assertion failed")]
     fn assert_f64_fields_ne_zero_panics_on_zero_field() {
         assert_f64_fields_ne_zero(&TwoFields { a: 1.0, b: 0.0 });
+    }
+
+    // --- field_modifiers ---
+
+    #[test]
+    fn field_modifiers_add_to_their_own_field_only() {
+        let modified: Vec<MilkProteins> = field_modifiers(MilkProteins::to_array, MilkProteins::from_array)
+            .map(|field_modifier| {
+                let mut proteins = MilkProteins::new().casein(1.0).whey(2.0);
+                field_modifier(&mut proteins, 0.5);
+                proteins
+            })
+            .collect();
+
+        assert_eq!(
+            modified,
+            vec![
+                MilkProteins::new().casein(1.5).whey(2.0),
+                MilkProteins::new().casein(1.0).whey(2.5)
+            ]
+        );
     }
 
     // --- AssertKeys ---

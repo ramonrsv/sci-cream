@@ -79,16 +79,10 @@ mod tests {
         util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero},
     };
 
+    use crate::tests::util::field_modifiers;
+
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut PAC, f64); 5] = [
-        |s, v| s.sugars += v,
-        |s, v| s.salt += v,
-        |s, v| s.msnf_ws_salts += v,
-        |s, v| s.alcohol += v,
-        |s, v| s.hardness_factor += v,
-    ];
 
     #[test]
     fn pac_field_count() {
@@ -97,7 +91,7 @@ mod tests {
 
     #[test]
     fn pac_no_fields_missed() {
-        assert_eq!(PAC::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(PAC::new().iter().count(), PAC::FIELD_COUNT);
     }
 
     #[test]
@@ -232,7 +226,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(PAC::to_array, PAC::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -264,7 +258,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(PAC::to_array, PAC::from_array) {
             let mut pac = PAC::empty();
             field_modifier(&mut pac, -1.0);
             assert!(matches!(pac.validate(), Err(Error::CompositionNotPositive(_))));

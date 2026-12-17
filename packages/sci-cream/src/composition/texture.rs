@@ -78,12 +78,10 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
-    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
+    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero, field_modifiers};
 
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut Texture, f64); 2] = [|m, v| m.stabilization += v, |m, v| m.emulsification += v];
 
     #[test]
     fn texture_field_count() {
@@ -92,7 +90,7 @@ mod tests {
 
     #[test]
     fn texture_no_fields_missed() {
-        assert_eq!(Texture::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(Texture::new().iter().count(), Texture::FIELD_COUNT);
     }
 
     #[test]
@@ -152,7 +150,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Texture::to_array, Texture::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -175,7 +173,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Texture::to_array, Texture::from_array) {
             let mut texture = Texture::empty();
             field_modifier(&mut texture, -1.0);
             assert!(matches!(texture.validate(), Err(Error::CompositionNotPositive(_))));

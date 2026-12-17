@@ -56,11 +56,10 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
     use crate::tests::asserts::*;
 
+    use crate::tests::util::field_modifiers;
+
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut Fats, f64); 3] =
-        [|f, v| f.total += v, |f, v| f.saturated += v, |f, v| f.trans += v];
 
     #[test]
     fn fats_field_count() {
@@ -69,7 +68,7 @@ mod tests {
 
     #[test]
     fn fats_no_fields_missed() {
-        assert_eq!(Fats::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(Fats::new().iter().count(), Fats::FIELD_COUNT);
     }
 
     #[test]
@@ -137,7 +136,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Fats::to_array, Fats::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -172,7 +171,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Fats::to_array, Fats::from_array) {
             let mut fats = Fats::empty();
             field_modifier(&mut fats, -1.0);
             assert!(matches!(fats.validate(), Err(Error::CompositionNotPositive(_))));

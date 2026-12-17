@@ -154,25 +154,10 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
-    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
+    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero, field_modifiers};
 
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut Stabilizers, f64); 12] = [
-        |m, v| m.cornstarch += v,
-        |m, v| m.tapioca_starch += v,
-        |m, v| m.pectin += v,
-        |m, v| m.gelatin += v,
-        |m, v| m.locust_bean_gum += v,
-        |m, v| m.guar_gum += v,
-        |m, v| m.carrageenans += v,
-        |m, v| m.carboxymethyl_cellulose += v,
-        |m, v| m.xanthan_gum += v,
-        |m, v| m.sodium_alginate += v,
-        |m, v| m.tara_gum += v,
-        |m, v| m.other += v,
-    ];
 
     #[test]
     fn stabilizers_field_count() {
@@ -181,7 +166,7 @@ mod tests {
 
     #[test]
     fn stabilizers_no_fields_missed() {
-        assert_eq!(Stabilizers::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(Stabilizers::new().iter().count(), Stabilizers::FIELD_COUNT);
     }
 
     #[test]
@@ -342,7 +327,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Stabilizers::to_array, Stabilizers::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -372,6 +357,7 @@ mod tests {
         assert_f64_fields_ne_zero(&m);
 
         assert_eq!(m.to_array(), [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0]);
+        assert_eq!(Stabilizers::from_array(m.to_array()), m);
     }
 
     #[test]
@@ -393,7 +379,7 @@ mod tests {
 
         // `a`'s values in field order, each weighted alone
         let values = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0];
-        for (field_modifier, value) in FIELD_MODIFIERS.into_iter().zip(values) {
+        for (field_modifier, value) in field_modifiers(Stabilizers::to_array, Stabilizers::from_array).zip(values) {
             let mut weights = Stabilizers::empty();
             field_modifier(&mut weights, 2.0);
             assert_eq!(a.dot(&weights), 2.0 * value);
@@ -401,7 +387,7 @@ mod tests {
         }
 
         let mut ones = Stabilizers::empty();
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Stabilizers::to_array, Stabilizers::from_array) {
             field_modifier(&mut ones, 1.0);
         }
         assert_eq_flt!(a.dot(&ones), a.total());
@@ -424,9 +410,10 @@ mod tests {
         ];
 
         // Every field but `other`, which takes its strength as a parameter
-        assert_eq!(strengths.len(), FIELD_MODIFIERS.len() - 1);
+        assert_eq!(strengths.len(), Stabilizers::FIELD_COUNT - 1);
 
-        for (field_modifier, strength) in FIELD_MODIFIERS.into_iter().zip(strengths) {
+        let modifiers = field_modifiers(Stabilizers::to_array, Stabilizers::from_array);
+        for (field_modifier, strength) in modifiers.zip(strengths) {
             let mut stabilizers = Stabilizers::empty();
             field_modifier(&mut stabilizers, 0.5);
             assert_eq_flt!(stabilizers.to_texture(None).unwrap().stabilization, 0.5 * strength / 100.0);
@@ -461,7 +448,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Stabilizers::to_array, Stabilizers::from_array) {
             let mut stabilizers = Stabilizers::empty();
             field_modifier(&mut stabilizers, -1.0);
             assert!(matches!(stabilizers.validate(), Err(Error::CompositionNotPositive(_))));

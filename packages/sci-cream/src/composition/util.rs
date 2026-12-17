@@ -66,9 +66,10 @@ macro_rules! impl_scale_components {
 /// ```
 ///
 /// It generates `const fn` `empty` and `new`, a field-update method per field as
-/// [`field_update_methods!`] does, `FIELD_COUNT`, and `const fn` `to_array`; impls of
-/// [`ScaleComponents`] and [`AbsDiffEq`] as [`impl_scale_components!`] and [`impl_abs_diff_eq!`]
-/// do; and [`Default`]. Where the fields are parts of a whole, use [`f64_breakdown!`] instead.
+/// [`field_update_methods!`] does, `FIELD_COUNT`, and `const fn` `to_array` and `from_array`;
+/// impls of [`ScaleComponents`] and [`AbsDiffEq`] as [`impl_scale_components!`] and
+/// [`impl_abs_diff_eq!`] do; and [`Default`]. Where the fields are parts of a whole, use
+/// [`f64_breakdown!`] instead.
 ///
 /// [`ScaleComponents`]: crate::composition::ScaleComponents
 /// [`AbsDiffEq`]: approx::AbsDiffEq
@@ -100,6 +101,16 @@ macro_rules! f64_fields {
                 let Self { $first, $( $rest ),* } = *self;
 
                 [$first, $( $rest ),*]
+            }
+
+            #[doc = concat!(
+                "Creates a [`", stringify!($name), "`] from the values of all its fields, in declared order"
+            )]
+            #[must_use]
+            pub const fn from_array(values: [f64; Self::FIELD_COUNT]) -> Self {
+                let [$first, $( $rest ),*] = values;
+
+                Self { $first, $( $rest ),* }
             }
         }
 

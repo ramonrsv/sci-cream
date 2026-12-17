@@ -156,21 +156,10 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
-    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
+    use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero, field_modifiers};
 
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
-
-    const FIELD_MODIFIERS: [fn(&mut Sugars, f64); 8] = [
-        |v, ec| v.glucose += ec,
-        |v, ec| v.fructose += ec,
-        |v, ec| v.galactose += ec,
-        |v, ec| v.sucrose += ec,
-        |v, ec| v.lactose += ec,
-        |v, ec| v.maltose += ec,
-        |v, ec| v.trehalose += ec,
-        |v, ec| v.other += ec,
-    ];
 
     #[test]
     fn sugars_field_count() {
@@ -179,7 +168,7 @@ mod tests {
 
     #[test]
     fn sugars_no_fields_missed() {
-        assert_eq!(Sugars::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(Sugars::new().iter().count(), Sugars::FIELD_COUNT);
     }
 
     #[test]
@@ -371,7 +360,7 @@ mod tests {
         assert_abs_diff_eq!(a, b);
         assert_abs_diff_eq!(a, c);
 
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Sugars::to_array, Sugars::from_array) {
             assert_abs_diff_eq!(a, c);
             field_modifier(&mut c, 1e-10);
             assert_abs_diff_ne!(a, c);
@@ -406,7 +395,7 @@ mod tests {
 
     #[test]
     fn validate_err_for_each_negative_field() {
-        for field_modifier in FIELD_MODIFIERS {
+        for field_modifier in field_modifiers(Sugars::to_array, Sugars::from_array) {
             let mut sugars = Sugars::empty();
             field_modifier(&mut sugars, -1.0);
             assert!(matches!(sugars.validate(), Err(Error::CompositionNotPositive(_))));
