@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797522044176,
+  "lastUpdate": 1797522067334,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -891748,6 +891748,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 18.86,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "161aa3b1bf963e7e97444d1efcfc583f520f96dc",
+          "message": "Update browser tests for the new editor rows\n\nThe previous commit replaced the ingredient name inputs, which the\ne2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\n- Add ingredients through the new picker in the e2e helpers and specs,\n  and in the recipe responsiveness bench\n- Add visual tests for a hovered row, locked rows with lock-all, the\n  narrow icon-only details, the Undo offer, a full recipe and the\n  picker with recent picks first\n- Count the virtual picker's rows from its scroll height\n- Rename \"Invalid Ingredient\" to \"Unknown Food\" in the tests\n- Drop the old ingredient name input visual tests\n\n**Note:** The previous commit replaced the ingredient name inputs, which\nthe e2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T10:35:00-05:00",
+          "tree_id": "b6168199d7467ca049cd43f9e69acbc96c65899c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/161aa3b1bf963e7e97444d1efcfc583f520f96dc"
+        },
+        "date": 1797521952039,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 912.45,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1079.66,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 829.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 997.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 881.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1048.31,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 806.98,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 974.19,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 808.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 975.83,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1328.46,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.03,
             "unit": "KB"
           },
           {
