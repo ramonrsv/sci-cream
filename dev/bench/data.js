@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797542357208,
+  "lastUpdate": 1797543351017,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -773833,6 +773833,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 843.63,
             "range": "42.53",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c51e1f4e2b3e608a1e2a6335876bb46f5875f10b",
+          "message": "Remove chart.js from the app\n\nBoth the Compare chart and the FPD graph are now drawn as SVG, so\nnothing imports chart.js or react-chartjs-2 any more. Drop both\nfrom the app's dependencies, along with @kurkle/color in lockfile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:52-05:00",
+          "tree_id": "76aa9904f8c410009e933dc0b796050a56083369",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c51e1f4e2b3e608a1e2a6335876bb46f5875f10b"
+        },
+        "date": 1797543204098,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.5,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 37.38,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 59.5,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2152.38,
+            "range": "54.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 392.5,
+            "range": "9.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 408,
+            "range": "5.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 784,
+            "range": "12.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 37832.63,
+            "range": "82.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.78,
+            "range": "2.44",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.59,
+            "range": "2.62",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 23.92,
+            "range": "80.08",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 741.88,
+            "range": "15.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.25,
+            "range": "4.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 72.75,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 38.5,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 44.75,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 287.13,
+            "range": "9.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 111.13,
+            "range": "8.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.5,
+            "range": "1.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.54,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 839,
+            "range": "58.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 853,
+            "range": "37.83",
             "unit": "ms"
           }
         ]
