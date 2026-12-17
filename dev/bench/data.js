@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797551695282,
+  "lastUpdate": 1797551871620,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -776218,6 +776218,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 636.38,
             "range": "26.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7",
+          "message": "Generate f64 composition boilerplate by macro\n\nThe all-f64 composition structs each listed their fields by hand in\nempty(), field-update methods, total(), scale(), add(), and AbsDiffEq,\nand their weighted sums, such as to_pod(), to_pac(), energy(), and\nto_texture(), multiplied fields by constants by position, so a new\nfield compiled and was silently left out of them.\n\ncomposition/util.rs, which absorbs field_update.rs, now generates\nthese from one list of fields, which to_array() checks against the\nstruct by destructuring it without `..`:\n\n- f64_fields! generates empty(), new(), the field-update methods,\n  FIELD_COUNT, to_array(), and the ScaleComponents, AbsDiffEq, and\n  Default impls, for Fats, PAC, Texture, and Alcohol.\n- f64_breakdown! adds total() and dot(), for the structs whose fields\n  are parts of a whole: Sugars, Polyols, ArtificialSweeteners,\n  Emulsifiers, Fibers, Stabilizers, and MilkProteins.\n- impl_scale_components! and impl_abs_diff_eq! take any fields with\n  those impls of their own, as f64 now has ScaleComponents, and back\n  the two above; SimpleProteins uses them alone, as a field-update\n  method named after its `total` field would shadow ProteinComponents.\n\nEach weighted sum is now dot() against a weights constant, a struct\nliteral naming every field, with 0.0 and a note for those excluded.\nPAC::total() destructures to exclude hardness_factor explicitly.\nValidate reads to_array() instead of allocating a Vec, as AbsDiffEq\nno longer does either.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:04:38-05:00",
+          "tree_id": "1be7a673122ac2e59ceb6d4bc6fd9e4a29e2955e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7"
+        },
+        "date": 1797551691294,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32.13,
+            "range": "3.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 35.5,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 51,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2053,
+            "range": "74.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 407.75,
+            "range": "24.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 383.63,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 755.75,
+            "range": "7.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35805.13,
+            "range": "67.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.6,
+            "range": "1.34",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 26.31,
+            "range": "12.95",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 104.96,
+            "range": "35.82",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 724.88,
+            "range": "13.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 117.25,
+            "range": "6.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 67.25,
+            "range": "3.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.5,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 37.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 259.75,
+            "range": "16.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 106.63,
+            "range": "4.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 46.68,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.51,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 802.25,
+            "range": "41.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 764.75,
+            "range": "55.56",
             "unit": "ms"
           }
         ]
