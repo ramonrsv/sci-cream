@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797541456290,
+  "lastUpdate": 1797541972219,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -994155,6 +994155,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/1b14d0d6c62d4fb7af39a1b1c2fda9fcf37753e3"
         },
         "date": 1797540041132,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c51e1f4e2b3e608a1e2a6335876bb46f5875f10b",
+          "message": "Remove chart.js from the app\n\nBoth the Compare chart and the FPD graph are now drawn as SVG, so\nnothing imports chart.js or react-chartjs-2 any more. Drop both\nfrom the app's dependencies, along with @kurkle/color in lockfile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:52-05:00",
+          "tree_id": "76aa9904f8c410009e933dc0b796050a56083369",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c51e1f4e2b3e608a1e2a6335876bb46f5875f10b"
+        },
+        "date": 1797541854813,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
