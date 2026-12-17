@@ -55,43 +55,6 @@ macro_rules! impl_scale_components {
     };
 }
 
-/// Implements [`AbsDiffEq`], with an [`f64`] epsilon, for a struct, from a list of all its fields.
-///
-/// Two values are equal if each field is, by its own [`AbsDiffEq`], as nested structs and [`f64`]
-/// both implement it. The list is checked against the struct, which `abs_diff_eq` destructures
-/// without `..`:
-///
-/// ```text
-/// impl_abs_diff_eq! { Carbohydrates { fiber, sugars, polyols, others } }
-/// ```
-///
-/// A generic struct takes its impl's generic parameters in brackets first, as in
-/// [`impl_scale_components!`].
-///
-/// [`AbsDiffEq`]: approx::AbsDiffEq
-macro_rules! impl_abs_diff_eq {
-    ( $name:ident { $( $field:ident ),+ $(,)? } ) => {
-        $crate::composition::util::impl_abs_diff_eq! { [] $name { $( $field ),+ } }
-    };
-    ( [ $( $generics:tt )* ] $name:ty { $first:ident $(, $rest:ident )* $(,)? } ) => {
-        impl<$( $generics )*> ::approx::AbsDiffEq for $name {
-            type Epsilon = f64;
-
-            fn default_epsilon() -> Self::Epsilon {
-                f64::default_epsilon()
-            }
-
-            fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-                // Without `..`, so it checks the macro's field list against the struct
-                let Self { $first, $( $rest ),* } = self;
-
-                ::approx::AbsDiffEq::abs_diff_eq($first, &other.$first, epsilon)
-                    $( && ::approx::AbsDiffEq::abs_diff_eq($rest, &other.$rest, epsilon) )*
-            }
-        }
-    };
-}
-
 /// Generates the shared API of a struct whose fields are all [`f64`], from one list of its fields.
 ///
 /// The list is checked against the struct: `to_array` destructures it without `..`, so a field
@@ -109,6 +72,7 @@ macro_rules! impl_abs_diff_eq {
 ///
 /// [`ScaleComponents`]: crate::composition::ScaleComponents
 /// [`AbsDiffEq`]: approx::AbsDiffEq
+/// [`impl_abs_diff_eq!`]: crate::util::impl_abs_diff_eq
 macro_rules! f64_fields {
     ( $name:ident { $first:ident $(, $rest:ident )* $(,)? } ) => {
         impl $name {
@@ -140,7 +104,7 @@ macro_rules! f64_fields {
         }
 
         $crate::composition::util::impl_scale_components! { $name { $first, $( $rest ),* } }
-        $crate::composition::util::impl_abs_diff_eq! { $name { $first, $( $rest ),* } }
+        $crate::util::impl_abs_diff_eq! { $name { $first, $( $rest ),* } }
 
         impl Default for $name {
             fn default() -> Self {
@@ -181,4 +145,4 @@ macro_rules! f64_breakdown {
     };
 }
 
-pub(crate) use {f64_breakdown, f64_fields, field_update_methods, impl_abs_diff_eq, impl_scale_components};
+pub(crate) use {f64_breakdown, f64_fields, field_update_methods, impl_scale_components};

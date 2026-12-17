@@ -6,9 +6,10 @@ use struct_iterable::Iterable;
 use crate::{
     composition::{
         ScaleComponents, SimpleSolids, SolidsBreakdown,
-        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+        util::{field_update_methods, impl_scale_components},
     },
     error::Result,
+    util::impl_abs_diff_eq,
     validate::{Validate, verify_is_within_100_percent},
 };
 

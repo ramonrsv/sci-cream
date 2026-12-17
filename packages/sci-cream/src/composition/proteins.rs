@@ -13,9 +13,10 @@ use struct_iterable::Iterable;
 use crate::{
     composition::{
         ScaleComponents,
-        util::{f64_breakdown, impl_abs_diff_eq, impl_scale_components},
+        util::{f64_breakdown, impl_scale_components},
     },
     error::Result,
+    util::impl_abs_diff_eq,
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 

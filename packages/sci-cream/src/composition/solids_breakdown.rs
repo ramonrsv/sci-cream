@@ -6,10 +6,11 @@ use serde::{Deserialize, Serialize};
 use crate::{
     composition::{
         ArtificialSweeteners, Carbohydrates, Fats, ProteinComponents, SimpleProteins,
-        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+        util::{field_update_methods, impl_scale_components},
     },
     constants,
     error::Result,
+    util::impl_abs_diff_eq,
     validate::{Validate, verify_are_positive, verify_is_subset, verify_is_within_100_percent},
 };
 

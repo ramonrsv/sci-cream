@@ -11,7 +11,7 @@
 
 use std::ops::RangeInclusive;
 
-use approx::{AbsDiffEq, abs_diff_eq};
+use approx::abs_diff_eq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 use strum_macros::EnumIter;
@@ -30,7 +30,7 @@ use crate::{
         tolerances::COMPOSITION_EPSILON,
     },
     error::{Error, Result},
-    util::{fast_interpolate_pairs, interpolate_pairs, iter_all_abs_diff_eq},
+    util::{fast_interpolate_pairs, impl_abs_diff_eq, interpolate_pairs},
 };
 
 #[cfg(doc)]
@@ -757,29 +757,8 @@ impl Default for FPD {
     }
 }
 
-impl AbsDiffEq for GoffHartelFpdCurveStep {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl AbsDiffEq for SciCreamFpdCurveStep {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
+impl_abs_diff_eq! { GoffHartelFpdCurveStep { frozen_water, water, se, fpd_se, fpd_sa, fpd_total } }
+impl_abs_diff_eq! { SciCreamFpdCurveStep { frozen_water, water, pac_exc_hf, hf, fpd_exc_hf, fpd_inc_hf } }
 
 #[cfg(test)]
 #[cfg_attr(coverage, coverage(off))]

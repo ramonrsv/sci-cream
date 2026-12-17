@@ -180,6 +180,46 @@ pub fn fast_interpolate_pairs(table: &[(u32, f64)], x: f64) -> f64 {
     }
 }
 
+/// Implements [`AbsDiffEq`], with an [`f64`] epsilon, for a struct, from a list of all its fields.
+///
+/// Two values are equal if each field is, by its own [`AbsDiffEq`], as nested structs and [`f64`]
+/// both implement it. The list is checked against the struct, which `abs_diff_eq` destructures
+/// without `..`:
+///
+/// ```text
+/// impl_abs_diff_eq! { Carbohydrates { fiber, sugars, polyols, others } }
+/// ```
+///
+/// A generic struct takes its impl's generic parameters in brackets first:
+///
+/// ```text
+/// impl_abs_diff_eq! { [P: ProteinComponents] SolidsBreakdown<P> { fats, proteins, … } }
+/// ```
+macro_rules! impl_abs_diff_eq {
+    ( $name:ident { $( $field:ident ),+ $(,)? } ) => {
+        $crate::util::impl_abs_diff_eq! { [] $name { $( $field ),+ } }
+    };
+    ( [ $( $generics:tt )* ] $name:ty { $first:ident $(, $rest:ident )* $(,)? } ) => {
+        impl<$( $generics )*> ::approx::AbsDiffEq for $name {
+            type Epsilon = f64;
+
+            fn default_epsilon() -> Self::Epsilon {
+                f64::default_epsilon()
+            }
+
+            fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
+                // Without `..`, so it checks the macro's field list against the struct
+                let Self { $first, $( $rest ),* } = self;
+
+                ::approx::AbsDiffEq::abs_diff_eq($first, &other.$first, epsilon)
+                    $( && ::approx::AbsDiffEq::abs_diff_eq($rest, &other.$rest, epsilon) )*
+            }
+        }
+    };
+}
+
+pub(crate) use impl_abs_diff_eq;
+
 #[cfg(test)]
 #[cfg_attr(coverage, coverage(off))]
 #[allow(clippy::float_cmp, clippy::cast_precision_loss)]

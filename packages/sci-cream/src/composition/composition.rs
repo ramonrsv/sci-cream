@@ -13,11 +13,12 @@ use wasm_bindgen::prelude::*;
 use crate::{
     composition::{
         Alcohol, Micro, PAC, RatioKey, Solids, Texture,
-        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+        util::{field_update_methods, impl_scale_components},
     },
     constants::tolerances::COMPOSITION_EPSILON,
     error::{Error, Result},
     resolution::IngredientGetter,
+    util::impl_abs_diff_eq,
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
