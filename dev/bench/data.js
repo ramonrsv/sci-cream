@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797466191153,
+  "lastUpdate": 1797486296035,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -983523,6 +983523,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/bd229ea7c0a71c5e1a564c9e7ebf9c5f4de01253"
         },
         "date": 1797465088666,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ee94199b98e3d7629bee76d2c39826efb19b905e",
+          "message": "Match the Composition cell's new markup in e2e\n\nThe ingredient page's HTML test looked for \"Cocoa Butter\" closing its\ntable cell, but the label now sits in a div beside its category bar.\nMatch the div's close before the cell's.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T23:31:35-05:00",
+          "tree_id": "8d40466198659dee0b17364ffc2d8f637fcf13eb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ee94199b98e3d7629bee76d2c39826efb19b905e"
+        },
+        "date": 1797486180099,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
