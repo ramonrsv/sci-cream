@@ -42,7 +42,7 @@ export function visibleRowCount({
  *
  * Attach the returned `paneRef` to the scrolling container; its content-box height excludes
  * scrollbars, so a horizontal one shrinks the row count on its own. `minRows` is the content
- * floor: typically `lastFilledRowIndex` plus one, plus a blank row for tables edited in place.
+ * floor: typically `lastFilledRowIndex` plus one.
  *
  * `headHeight` is the caller's own sticky `<thead>`: {@link TABLE_COL_HEADER_H_PX} alone, or plus
  * {@link TABLE_BODY_ROW_H_PX} for a table that pins a totals row under its column headers.

@@ -9,7 +9,25 @@ import {
   useState,
   useEffect,
   useEffectEvent,
+  useMemo,
+  useRef,
 } from "react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type Announcements,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { restrictToParentElement, restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   ClipboardCopy,
   ClipboardPaste,
@@ -17,6 +35,7 @@ import {
   GitBranchPlus,
   Lock,
   LockOpen,
+  Plus,
   Save,
   Scaling,
   Trash,
@@ -25,22 +44,27 @@ import {
 import type { Category, LightRecipe } from "@workspace/sci-cream";
 
 import {
+  IngredientLine,
   IngredientRow,
   Recipe,
   RecipeContextState,
   RecipeUpdates,
   SavedRecipeRef,
   clearRecipeIdentity,
+  filledRows,
   isRecipeDirty,
+  isRecipeFull,
   isLockable,
   isRecipeEmpty,
   isRecipeRenamed,
   isRowFilled,
-  lastFilledRowIndex,
   makeBalanceLocks,
   makeBalancedRecipeUpdates,
+  makeInsertedRowUpdates,
   makeLightRecipe,
   makeLightRecipeAllRows,
+  makeMovedRowUpdates,
+  makeRemovedRowUpdates,
   makeResizedRecipeUpdates,
   makeUpdatedRecipe,
   makeUpdatedRecipeContext,
@@ -68,17 +92,28 @@ import type { SavedRecipeVersionJson } from "@/lib/data/recipes";
 import { displayVersionName, nextVersionName, validateVersionName } from "@/lib/recipe/version";
 import { RecipeSlotToggle, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
 import { EntryLink } from "@/app/_elements/entry-link";
-import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
+import { CategoryDot } from "@/app/_elements/category-dot";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
 import { formatCompositionValue } from "@/lib/comp-value-format";
-import { useVisibleRows } from "@/lib/hooks/use-visible-rows";
+import { builtInIngredientHref } from "@/lib/built-in-link";
+import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
+import {
+  IngredientPicker,
+  makePickerIngredients,
+  useRecentIngredients,
+} from "@/app/_elements/ingredient-picker";
+import {
+  RowIconButton,
+  SortableEditorRow,
+  rowDndId,
+  type EditorRowProps,
+} from "@/app/_elements/tables/recipe-editor-rows";
 import {
   COMPONENT_ACTION_ICON_SIZE,
+  RECIPE_EDITOR_ICON_SIZE,
   RECIPE_TOTAL_ROWS,
-  TABLE_BODY_ROW_H_PX,
-  TABLE_COL_HEADER_H_PX,
 } from "@/lib/styles/sizes";
 import { standardInputStepByPercent, verify } from "@/lib/util";
 
@@ -203,48 +238,91 @@ export function RecipeTable({
 }
 
 /**
- * Bare editable recipe table: a 3-column grid (Ingredient | Qty (g) | Qty (%)) with `<input>`
- * fields for the ingredient name and quantity, and a computed percentage cell. Renders every
- * `ingredientRow` in the recipe — including empty rows — so it preserves a fixed shape suitable
- * for direct entry.
+ * Drag announcements that say nothing. dnd-kit always announces drags, falling back to its own
+ * English lines that name rows by their internal ids; the app has no screen reader announcements
+ * yet, so the editor keeps quiet until they come to the whole app at once.
+ */
+const NO_DRAG_ANNOUNCEMENTS: Announcements = {
+  onDragStart: () => undefined,
+  onDragOver: () => undefined,
+  onDragEnd: () => undefined,
+  onDragCancel: () => undefined,
+};
+
+/**
+ * Editable recipe table: a header with Ingredient, Qty (g) and Qty (%) columns, a Total row with
+ * the lock-all toggle, and one {@link SortableEditorRow} per filled row, in order. Blank slots are
+ * not shown; ingredients come in through the editor's Add ingredient button instead.
  *
- * The caller owns the recipe state and supplies change handlers. The component renders a
- * `<datalist id="valid-ingredients">` for ingredient-name autocomplete.
+ * Rows reorder by dragging their grip, with a pointer, a finger, or the keyboard (Space, then the
+ * arrow keys). One row at a time can show its details. The caller owns the recipe state and
+ * supplies the handlers; positions count the filled rows.
  */
 export function RecipeEditorTable({
   recipe,
-  visibleRows,
-  validIngredients,
   hasIngredient,
-  onNameChange,
+  expandedKey,
+  onExpandedKeyChange,
   onQuantityChange,
+  onQuantityEnter,
   onLockToggle,
   onLockAllToggle,
+  onMove,
+  onRemove,
+  onReplace,
+  replacePicker,
+  ingredientHref,
 }: {
   recipe: Recipe;
-  /** Leading ingredient rows to render, sized to the pane by `useVisibleRows` */
-  visibleRows: number;
-  validIngredients: string[];
   hasIngredient: (name: string) => boolean;
-  onNameChange: (rowIdx: number, name: string) => void;
+  /** Drag-and-drop id ({@link rowDndId}) of the row whose details show, if any */
+  expandedKey: string | undefined;
+  onExpandedKeyChange: (key: string | undefined) => void;
   onQuantityChange: (rowIdx: number, qtyStr: string) => void;
+  /** Enter pressed in the grams field of the row at `position` */
+  onQuantityEnter: (position: number) => void;
   /** Toggle a row's balancing lock (whether the balancer holds it fixed at its current amount) */
   onLockToggle: (rowIdx: number) => void;
   /** Lock or unlock every lockable row at once (the balancing "select all" for the totals row) */
   onLockAllToggle: () => void;
+  /** Move the row at position `from` to position `to`, shifting those between */
+  onMove: (from: number, to: number) => void;
+  /** Remove the row at `position`, shifting the rows below it up */
+  onRemove: (position: number) => void;
+  /** Give the row at slot `rowIdx` the ingredient `name`, keeping its grams */
+  onReplace: (rowIdx: number, name: string) => void;
+  replacePicker: EditorRowProps["replacePicker"];
+  /** The page of the ingredient `name`, for a built-in that has one */
+  ingredientHref: (name: string) => string | undefined;
 }) {
   const mixTotal = recipe.mixTotal;
+  const canLock = recipe.index === 0;
 
-  const lockableRows = recipe.ingredientRows.filter((row) => isLockable(row, hasIngredient));
+  const rows = filledRows(recipe);
+  const ids = rows.map(rowDndId);
+
+  const lockableRows = rows.filter((row) => isLockable(row, hasIngredient));
   const allLocked = lockableRows.length > 0 && lockableRows.every((row) => row.locked);
 
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    onMove(ids.indexOf(String(active.id)), ids.indexOf(String(over.id)));
+  };
+
   return (
-    <>
-      <datalist id="valid-ingredients">
-        {validIngredients.map((name) => (
-          <option key={name} value={name} />
-        ))}
-      </datalist>
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      modifiers={[restrictToVerticalAxis, restrictToParentElement]}
+      onDragStart={() => onExpandedKeyChange(undefined)}
+      onDragEnd={handleDragEnd}
+      accessibility={{ announcements: NO_DRAG_ANNOUNCEMENTS }}
+    >
       <table className="w-full border-separate border-spacing-0">
         <thead className="table-sticky-head">
           <tr className="h-6.5 text-center">
@@ -255,10 +333,8 @@ export function RecipeEditorTable({
           </tr>
           <tr className="h-6.25">
             <td className="table-total px-1">
-              {/* Grid: equal 1fr tracks center "Total"; empty left balances lock-all button. */}
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-                <span aria-hidden />
-                <span className="text-center">
+              <div className="flex items-center">
+                <span className="flex-1 text-center">
                   Total
                   {/* Yield (final mix mass) shown inline once water is being evaporated */}
                   {mixTotal && recipe.evaporation ? (
@@ -270,28 +346,30 @@ export function RecipeEditorTable({
                     </span>
                   ) : null}
                 </span>
-                {/* Lock-all: pins every lockable row, or unlocks them once all are locked. */}
-                {recipe.index === 0 && lockableRows.length > 0 && (
-                  <button
-                    type="button"
-                    className={`action-button mr-0.5 flex items-center justify-self-end px-0.5 py-0 ${
-                      allLocked ? "" : "opacity-60"
-                    }`}
-                    onClick={onLockAllToggle}
-                    aria-pressed={allLocked}
-                    title={
-                      allLocked
-                        ? "All ingredients held while balancing (click to unlock all)"
-                        : "Hold every ingredient at its current amount while balancing (click to lock all)"
-                    }
-                    data-testid="recipe-lock-all"
-                  >
-                    {allLocked ? (
-                      <Lock size={COMPONENT_ACTION_ICON_SIZE - 4} />
-                    ) : (
-                      <LockOpen size={COMPONENT_ACTION_ICON_SIZE - 4} />
-                    )}
-                  </button>
+                {/* Lock-all: pins every lockable row, or unlocks them once all are locked. It sits
+                    over the rows' lock toggles, with a gap the width of their remove buttons. */}
+                {canLock && lockableRows.length > 0 && (
+                  <>
+                    <RowIconButton
+                      onClick={onLockAllToggle}
+                      ariaPressed={allLocked}
+                      title={
+                        allLocked
+                          ? "All ingredients held while balancing (click to unlock all)"
+                          : "Hold every ingredient at its current amount while balancing (click to lock all)"
+                      }
+                      ariaLabel={allLocked ? "Unlock all ingredients" : "Lock all ingredients"}
+                      testId="recipe-lock-all"
+                      className={allLocked ? "" : "opacity-60"}
+                    >
+                      {allLocked ? (
+                        <Lock size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
+                      ) : (
+                        <LockOpen size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
+                      )}
+                    </RowIconButton>
+                    <span className="mr-0.5 w-4.5 shrink-0" aria-hidden />
+                  </>
                 )}
               </div>
             </td>
@@ -300,86 +378,51 @@ export function RecipeEditorTable({
           </tr>
         </thead>
         <tbody>
-          {/* @todo The ingredient/input rows are not respecting < h-6/[25px]; not sure why yet */}
-          {recipe.ingredientRows.slice(0, visibleRows).map((row) => (
-            <tr key={row.index} className="group h-6.25">
-              <td className="table-inner-cell max-w-0">
-                <div className="flex items-center">
-                  <CategoryDot
-                    category={row.ingredient && ingredientCategory(row.ingredient)}
-                    className="ml-2"
-                  />
-                  <input
-                    type="search"
-                    value={row.name}
-                    onChange={(e) => onNameChange(row.index, e.target.value)}
-                    className={`table-fillable-input whitespace-nowrap ${
-                      row.name === "" || hasIngredient(row.name)
-                        ? "focus:ring-blue-400"
-                        : "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
-                    } min-w-0 flex-1 px-1.5`}
-                    placeholder=""
-                    list="valid-ingredients"
-                  />
-                  {/* Lock toggle, shown only for a resolved ingredient with an amount to hold.
-                      Unlocked, it reveals on row hover/focus; locked, it always shows. */}
-                  {recipe.index === 0 && isLockable(row, hasIngredient) && (
-                    <button
-                      type="button"
-                      className={`action-button mr-0.5 flex shrink-0 items-center px-0.5 py-0 ${
-                        row.locked
-                          ? ""
-                          : "opacity-0 group-hover:opacity-60 focus-visible:opacity-60"
-                      }`}
-                      onClick={() => onLockToggle(row.index)}
-                      aria-pressed={!!row.locked}
-                      title={
-                        row.locked
-                          ? "Locked — held at this amount while balancing (click to unlock)"
-                          : "Unlocked — the balancer may change this amount (click to lock)"
-                      }
-                      data-testid={`recipe-row-${row.index}-lock`}
-                    >
-                      {row.locked ? (
-                        <Lock size={COMPONENT_ACTION_ICON_SIZE - 4} />
-                      ) : (
-                        <LockOpen size={COMPONENT_ACTION_ICON_SIZE - 4} />
-                      )}
-                    </button>
-                  )}
-                </div>
-              </td>
-              <td className="table-inner-cell">
-                <input
-                  type="number"
-                  value={row.quantity?.toString() || ""}
-                  onChange={(e) => onQuantityChange(row.index, e.target.value)}
-                  placeholder=""
-                  step={standardInputStepByPercent(row.quantity, 2.5, 10)}
-                  min={0}
-                  className={`table-fillable-input w-full text-right font-mono ${
-                    row.quantity !== undefined && !(row.name !== "" && hasIngredient(row.name))
-                      ? "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
-                      : ""
-                  }`}
-                />
-              </td>
-              <td className="table-inner-cell comp-val px-1">
-                {row.name !== "" && hasIngredient(row.name) && row.quantity && mixTotal
-                  ? formatCompositionValue((row.quantity / mixTotal) * 100)
-                  : ""}
-              </td>
-            </tr>
-          ))}
+          <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+            {rows.map((row, position) => (
+              <SortableEditorRow
+                key={rowDndId(row)}
+                row={row}
+                position={position}
+                rowCount={rows.length}
+                mixTotal={mixTotal}
+                hasIngredient={hasIngredient}
+                canLock={canLock}
+                expanded={expandedKey === rowDndId(row)}
+                onToggleExpanded={() =>
+                  onExpandedKeyChange(expandedKey === rowDndId(row) ? undefined : rowDndId(row))
+                }
+                onQuantityChange={onQuantityChange}
+                onQuantityEnter={onQuantityEnter}
+                onLockToggle={onLockToggle}
+                onMove={onMove}
+                onRemove={onRemove}
+                replacePicker={replacePicker}
+                onReplace={onReplace}
+                ingredientHref={ingredientHref(row.name)}
+              />
+            ))}
+          </SortableContext>
         </tbody>
       </table>
-    </>
+    </DndContext>
   );
 }
 
 /** Classes of the small uppercase labels before the editor's amount inputs, Batch and Evap */
 const AMOUNT_LABEL_CLASSES =
   "text-secondary text-xs font-medium tracking-wide whitespace-nowrap uppercase";
+
+/** How long the editor offers to undo a removal, in milliseconds */
+const UNDO_REMOVE_TIMEOUT_MS = 8000;
+
+/** A row the editor removed, with what it takes to put it back where it was */
+interface RemovedRow {
+  recipeIdx: number;
+  /** Its place among the filled rows */
+  position: number;
+  line: IngredientLine;
+}
 
 /** Save status for the recipe editor */
 enum SaveStatus {
@@ -423,6 +466,7 @@ export function RecipeEditor({
     wasmResourcesState: [wasmResources],
     refreshUserRecipes,
     savedRecipes,
+    userIngredientSpecs,
   } = useSessionResources();
 
   const { recipes: allRecipes } = recipeContext;
@@ -432,12 +476,15 @@ export function RecipeEditor({
 
   const [batchSize, setBatchSize] = batchSizeState;
 
-  // Keep every filled row reachable, plus one blank row to type the next ingredient into.
-  const { paneRef, visibleRows } = useVisibleRows({
-    totalRows: RECIPE_TOTAL_ROWS,
-    minRows: lastFilledRowIndex(currentRecipe) + 2,
-    headHeight: TABLE_COL_HEADER_H_PX + TABLE_BODY_ROW_H_PX,
-  });
+  /** Drag-and-drop id of the row whose details show; one row's at a time */
+  const [expandedKey, setExpandedKey] = useState<string | undefined>(undefined);
+  /** The row removed last, which the Undo toast can put back until it times out */
+  const [removedRow, setRemovedRow] = useState<RemovedRow | undefined>(undefined);
+  /** Key of a row just added, whose grams field takes the focus once it renders */
+  const [focusRowKey, setFocusRowKey] = useState<number | undefined>(undefined);
+  const paneRef = useRef<HTMLDivElement>(null);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+  const [recentIngredients, recordIngredientPick] = useRecentIngredients();
 
   const [saveStatus, setSaveStatus] = useState<SaveStatus>(SaveStatus.Idle);
   /** Why the last save was refused, shown in place of the generic failure tooltip. */
@@ -558,6 +605,73 @@ export function RecipeEditor({
     updateRecipe(currentRecipeIdx, { rows: lockable.map((row) => ({ ...row, locked: lockNext })) });
   };
 
+  /** Move the current recipe's row at position `from` to position `to`, among its filled rows */
+  const moveCurrentIngredientRow = (from: number, to: number) => {
+    updateRecipe(currentRecipeIdx, makeMovedRowUpdates(currentRecipe, from, to));
+  };
+
+  /** Remove the current recipe's row at `position`, offering to undo it for a while */
+  const removeCurrentIngredientRow = (position: number) => {
+    userQuantityEdit();
+
+    const row = filledRows(currentRecipe)[position];
+    setRemovedRow({
+      recipeIdx: currentRecipeIdx,
+      position,
+      line: { name: row.name, quantity: row.quantity, locked: row.locked },
+    });
+    if (expandedKey === rowDndId(row)) setExpandedKey(undefined);
+    updateRecipe(currentRecipeIdx, makeRemovedRowUpdates(currentRecipe, position));
+  };
+
+  /** Put the row removed last back where it was; Undo shows only for one, with room for it */
+  const undoRemoveIngredientRow = () => {
+    verify(
+      removedRow !== undefined && !isRecipeFull(allRecipes[removedRow.recipeIdx]),
+      "undoRemoveIngredientRow invoked while the button should be hidden or disabled",
+    );
+
+    const { recipeIdx, position, line } = removedRow;
+    const recipe = allRecipes[recipeIdx];
+    setRemovedRow(undefined);
+
+    userQuantityEdit();
+    // A paste or clear drops the offer, but the recipe can still shrink under it: clearing the
+    // grams of a pasted row with no name leaves the row blank, and so no longer listed.
+    const at = Math.min(position, filledRows(recipe).length);
+    updateRecipe(recipeIdx, makeInsertedRowUpdates(recipe, at, line, wasmResources));
+  };
+
+  /** Stop offering to undo a removal from slot `recipeIdx`, whose rows are being replaced */
+  const dropUndoRemoveFor = (recipeIdx: number) => {
+    setRemovedRow((prev) => (prev?.recipeIdx === recipeIdx ? undefined : prev));
+  };
+
+  /** Append the ingredient `name` to the current recipe, then focus its grams field */
+  const addCurrentIngredientRow = (name: string) => {
+    verify(
+      !isRecipeFull(currentRecipe),
+      "addCurrentIngredientRow invoked while the button should be disabled",
+    );
+
+    recordIngredientPick(name);
+    const position = filledRows(currentRecipe).length;
+    const updates = makeInsertedRowUpdates(currentRecipe, position, { name }, wasmResources);
+    setFocusRowKey(updates.rows?.[position]?.key);
+    updateRecipe(currentRecipeIdx, updates);
+  };
+
+  /** Give the current recipe's row at slot `index` the ingredient `name`, keeping its grams */
+  const replaceCurrentIngredientRow = (index: number, name: string) => {
+    recordIngredientPick(name);
+    updateCurrentIngredientRowName(index, name);
+  };
+
+  /** Enter in a row's grams field: on the last row, open the picker to add the next ingredient */
+  const onQuantityEnter = (position: number) => {
+    if (position === filledRows(currentRecipe).length - 1) addButtonRef.current?.click();
+  };
+
   /**
    * Parse and apply a tab-separated recipe string (ingredient rows only) to the given recipe slot.
    *
@@ -566,6 +680,7 @@ export function RecipeEditor({
    */
   const pasteRecipe = (recipeIdx: number, serializedRows: string) => {
     userQuantityEdit();
+    dropUndoRemoveFor(recipeIdx);
 
     const current = allRecipes[recipeIdx];
     const pasted = makeUpdatedRecipeFromStore(
@@ -587,6 +702,8 @@ export function RecipeEditor({
    * saved-recipe identity so the slot returns to a clean "anonymous" state without a dirty flag.
    */
   const clearRecipe = (recipeIdx: number) => {
+    dropUndoRemoveFor(recipeIdx);
+
     const cleared = makeUpdatedRecipe(
       allRecipes[recipeIdx],
       {
@@ -777,7 +894,25 @@ export function RecipeEditor({
   const selectRecipeIdx: React.Dispatch<React.SetStateAction<number>> = (action) => {
     setCurrentRecipeIdx(action);
     setDeevaporateError(undefined);
+    setExpandedKey(undefined);
+    setRemovedRow(undefined);
   };
+
+  // Drop the Undo offer after a while, as a toast does
+  useEffect(() => {
+    if (removedRow === undefined) return;
+    const id = setTimeout(() => setRemovedRow(undefined), UNDO_REMOVE_TIMEOUT_MS);
+    return () => clearTimeout(id);
+  }, [removedRow]);
+
+  // Focus the grams field of a row just added, once it has rendered
+  useEffect(() => {
+    if (focusRowKey === undefined) return;
+    paneRef.current
+      ?.querySelector<HTMLInputElement>(`[data-row-key="${focusRowKey}"] input[type="number"]`)
+      ?.focus();
+    setFocusRowKey(undefined); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [focusRowKey]);
 
   // Clear the custom new-version input whenever the loaded version changes (slot switch or save).
   const savedRefKey = currentRecipe.savedRef
@@ -789,7 +924,27 @@ export function RecipeEditor({
     setNewVersionInput("");
   }
 
-  const validIngredients = wasmResources.wasmBridge.get_all_ingredient_names();
+  // What the pickers offer: every ingredient the bridge knows, the user's own included
+  const userDefinedNames = useMemo(
+    () => new Set(userIngredientSpecs.map(({ name }) => name)),
+    [userIngredientSpecs],
+  );
+  const pickerIngredients = useMemo(
+    () =>
+      makePickerIngredients(
+        wasmResources.wasmBridge.get_all_ingredient_names(),
+        userDefinedNames,
+        wasmResources.wasmBridge,
+      ),
+    [wasmResources, userDefinedNames],
+  );
+  const currentRows = filledRows(currentRecipe);
+  const replacePicker = {
+    ingredients: pickerIngredients,
+    recent: recentIngredients,
+    inRecipe: new Set(currentRows.map(({ name }) => name)),
+  };
+  const recipeFull = isRecipeFull(currentRecipe);
 
   const iconSize = COMPONENT_ACTION_ICON_SIZE;
 
@@ -1102,18 +1257,82 @@ export function RecipeEditor({
       <div
         ref={paneRef}
         data-testid="recipe-editor-table-pane"
-        className="min-h-0 flex-1 overflow-auto"
+        className="min-h-0 flex-1 scrollbar-gutter-stable overflow-auto"
       >
         <RecipeEditorTable
           recipe={currentRecipe}
-          visibleRows={visibleRows}
-          validIngredients={validIngredients}
           hasIngredient={wasmResources.hasIngredient}
-          onNameChange={updateCurrentIngredientRowName}
+          expandedKey={expandedKey}
+          onExpandedKeyChange={setExpandedKey}
           onQuantityChange={updateCurrentIngredientRowQuantity}
+          onQuantityEnter={onQuantityEnter}
           onLockToggle={toggleCurrentIngredientRowLock}
           onLockAllToggle={toggleAllIngredientRowLocks}
+          onMove={moveCurrentIngredientRow}
+          onRemove={removeCurrentIngredientRow}
+          onReplace={replaceCurrentIngredientRow}
+          replacePicker={replacePicker}
+          ingredientHref={(name) => builtInIngredientHref(name, userDefinedNames)}
         />
+      </div>
+      {/* Undo for the last removal, floating just above the Add ingredient footer */}
+      {removedRow !== undefined && removedRow.recipeIdx === currentRecipeIdx && (
+        <div className="relative">
+          <div
+            role="status"
+            className="popup absolute right-2 bottom-1.5 left-2 z-40 flex items-center gap-2 px-3 py-1.5"
+            data-testid="recipe-undo-remove"
+          >
+            <span className="min-w-0 flex-1 truncate">
+              Removed {removedRow.line.name || "a row"}
+            </span>
+            <button
+              type="button"
+              className="action-button border-brd shrink-0 px-2 py-0.5 text-xs"
+              onClick={undoRemoveIngredientRow}
+              disabled={isRecipeFull(allRecipes[removedRow.recipeIdx])}
+            >
+              Undo
+            </button>
+          </div>
+        </div>
+      )}
+      {/* Add ingredient: a search picker that opens above the button, pinned under the rows */}
+      <div className="border-brd flex items-center gap-2 border-t px-2 py-1.5">
+        <Popover className="flex min-w-0 flex-1">
+          <PopoverButton
+            ref={addButtonRef}
+            className="action-button border-brd flex flex-1 items-center justify-center gap-1.5 px-2 py-1 font-medium"
+            disabled={recipeFull}
+            title={
+              recipeFull
+                ? `The recipe holds ${RECIPE_TOTAL_ROWS} ingredients, the most it can`
+                : "Search for an ingredient to add"
+            }
+            data-testid="recipe-add-ingredient"
+          >
+            <Plus size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
+            {recipeFull ? "Recipe is full" : "Add ingredient"}
+          </PopoverButton>
+          <PopupPanel
+            anchor={{ to: "top start", gap: 6, padding: 8 }}
+            className="flex w-(--button-width) max-w-[calc(100vw-16px)] min-w-72 flex-col"
+          >
+            {({ close }) => (
+              <IngredientPicker
+                {...replacePicker}
+                placeholder="Add an ingredient…"
+                onPick={(name) => {
+                  addCurrentIngredientRow(name);
+                  close();
+                }}
+              />
+            )}
+          </PopupPanel>
+        </Popover>
+        <span className="text-secondary shrink-0 text-xs" data-testid="recipe-row-count">
+          {currentRows.length} of {RECIPE_TOTAL_ROWS}
+        </span>
       </div>
     </div>
   );

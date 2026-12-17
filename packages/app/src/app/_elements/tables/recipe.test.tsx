@@ -2,12 +2,12 @@ import "@testing-library/jest-dom/vitest";
 
 import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
-import { render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type SetStateAction, useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
-import { RECIPE_TOTAL_ROWS, TABLE_BODY_ROW_H_PX, TABLE_COL_HEADER_H_PX } from "@/lib/styles/sizes";
+import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import {
   makeEmptyRecipeContext,
   type RecipeContext,
@@ -53,19 +53,6 @@ vi.mock("next-auth/react", () => ({
 }));
 
 vi.mock("@/lib/resources/session", () => ({ useSessionResources: vi.fn() }));
-
-// Drive how many rows the editor renders by controlling the measured pane size. `null` (default)
-// leaves it unmeasured, matching production's first paint and jsdom's missing `ResizeObserver`.
-let mockSize: { width: number; height: number } | null = null;
-
-vi.mock("@/lib/hooks/use-element-size", () => ({
-  useElementSize: () => ({ ref: { current: null }, size: mockSize }),
-}));
-
-/** Pane height (px) that exactly fits `rows` body rows beneath the editor's head + totals row. */
-function paneFitting(rows: number): number {
-  return TABLE_COL_HEADER_H_PX + TABLE_BODY_ROW_H_PX + rows * TABLE_BODY_ROW_H_PX;
-}
 
 vi.mock("@/lib/data/recipes", () => ({
   createUserRecipe: vi
@@ -323,18 +310,35 @@ describe("RecipeEditor", () => {
     );
   }
 
-  /** Get the ingredient name search input element at the given row index within a container */
-  function getIngredientNameElement(container: HTMLElement, index: number) {
-    return container.querySelector(
-      `tbody tr:${index == 0 ? "first-child" : `nth-child(${index + 1})`} input[type="search"]`,
-    ) as HTMLInputElement;
+  /** The grams field of the ingredient at `position` among the shown rows, counting from 0 */
+  function getIngredientQuantityElement(container: HTMLElement, position: number) {
+    return container.querySelectorAll<HTMLInputElement>('tbody input[type="number"]')[position];
   }
 
-  /** Get the ingredient quantity number input element at the given row index within a container */
-  function getIngredientQuantityElement(container: HTMLElement, index: number) {
-    return container.querySelector(
-      `tbody tr:${index == 0 ? "first-child" : `nth-child(${index + 1})`} input[type="number"]`,
-    ) as HTMLInputElement;
+  /** The names the editor shows, in row order */
+  function getRowNames(container: HTMLElement): string[] {
+    return [...container.querySelectorAll('tbody [data-testid$="-name"]')].map(
+      (el) => el.textContent ?? "",
+    );
+  }
+
+  /**
+   * Open Add ingredient, paste `query` into its search, and pick the first match with Enter.
+   * Pasted, not typed: each keystroke re-renders the whole list, which is slow in jsdom.
+   */
+  async function addIngredient(user: ReturnType<typeof userEvent.setup>, query: string) {
+    await user.click(screen.getByTestId("recipe-add-ingredient"));
+    await user.click(await screen.findByTestId("ingredient-picker-input"));
+    await user.paste(query);
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(screen.queryByTestId("ingredient-picker-input")).toBeNull());
+  }
+
+  /** Add the ingredient `name` and type `grams` into its grams field, which has focus after Add */
+  async function addRow(user: ReturnType<typeof userEvent.setup>, name: string, grams: string) {
+    await addIngredient(user, name);
+    await waitFor(() => expect(document.activeElement).toHaveAttribute("type", "number"));
+    await user.keyboard(grams);
   }
 
   /** A minimal stand-in for a resolved WASM `Ingredient`; `free` is a no-op (no real pointer). */
@@ -345,7 +349,6 @@ describe("RecipeEditor", () => {
     vi.clearAllMocks();
     setupVitestCanvasMock();
     localStorage.clear();
-    mockSize = null;
 
     recipeContext = makeEmptyRecipeContext();
     wasmResources = makeWasmResourcesFromEmbeddedData();
@@ -378,13 +381,15 @@ describe("RecipeEditor", () => {
     recipeContext.recipes[0].mixTotal = 500;
   }
 
-  /** Fill the first `count` rows of slot 0 with a valid ingredient, for row-count sizing tests */
-  function populateRows(count: number) {
-    for (let rowIdx = 0; rowIdx < count; rowIdx++) {
-      recipeContext.recipes[0].ingredientRows[rowIdx].name = "Whole Milk";
-      recipeContext.recipes[0].ingredientRows[rowIdx].quantity = 100;
-    }
-    recipeContext.recipes[0].mixTotal = 100 * count;
+  /** Fill slot 0 with resolved rows of the given names and grams, in order from row 0 */
+  function populateRows(rows: [string, number][]) {
+    rows.forEach(([name, grams], rowIdx) => {
+      const row = recipeContext.recipes[0].ingredientRows[rowIdx];
+      row.name = name;
+      row.ingredient = stubIngredient(name);
+      row.quantity = grams;
+    });
+    recipeContext.recipes[0].mixTotal = rows.reduce((sum, [, grams]) => sum + grams, 0);
   }
 
   /** Mock useSession to return an authenticated session with `a@b.c` */
@@ -442,45 +447,22 @@ describe("RecipeEditor", () => {
     expect(screen.getByRole("button", { name: /clear/i })).toBeInTheDocument();
   });
 
-  it("should render every ingredient row while the pane is unmeasured", () => {
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    const tbody = container.querySelector("tbody");
-    const rows = tbody?.querySelectorAll("tr");
-    expect(rows).toHaveLength(RECIPE_TOTAL_ROWS);
-  });
-
-  it("should render only the rows that fit once the pane is measured", () => {
-    mockSize = { width: 400, height: paneFitting(8) };
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(8);
-  });
-
-  it("should keep every filled row plus a blank one reachable in a too-short pane", () => {
-    // Only 4 rows fit, but 10 are filled, so the pane scrolls rather than hiding row 9.
-    populateRows(10);
-    mockSize = { width: 400, height: paneFitting(4) };
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(11);
-  });
-
-  it("should look past gaps to the last filled row when sizing to content", () => {
-    // Rows 0 and 7 filled with 6 empty between: rows 0-7 plus a blank must stay reachable.
+  it("should render only the filled rows, in order, with no blank row to type into", () => {
+    // A stored recipe can have gaps between its rows; the editor shows the rows without them.
     recipeContext.recipes[0].ingredientRows[0].name = "Whole Milk";
-    recipeContext.recipes[0].ingredientRows[7].name = "Sucrose";
-    mockSize = { width: 400, height: paneFitting(3) };
+    recipeContext.recipes[0].ingredientRows[3].name = "Sucrose";
     const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
 
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(9);
+    expect(getRowNames(container)).toEqual(["Whole Milk", "Sucrose"]);
+    expect(container.querySelectorAll('tbody input[type="search"]')).toHaveLength(0);
   });
 
-  it("should never render more rows than the recipe has slots", () => {
-    mockSize = { width: 400, height: paneFitting(RECIPE_TOTAL_ROWS + 6) };
+  it("should show an empty table and the Add ingredient button for a new recipe", () => {
     const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
 
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(RECIPE_TOTAL_ROWS);
+    expect(getRowNames(container)).toEqual([]);
+    expect(screen.getByTestId("recipe-add-ingredient")).toHaveTextContent("Add ingredient");
+    expect(screen.getByTestId("recipe-row-count")).toHaveTextContent(`0 of ${RECIPE_TOTAL_ROWS}`);
   });
 
   it("should render table headers", () => {
@@ -492,88 +474,371 @@ describe("RecipeEditor", () => {
     expect(screen.getByText("Total")).toBeInTheDocument();
   });
 
-  // ---- Updates on input -------------------------------------------------------------------------
+  // ---- Add ingredient ---------------------------------------------------------------------------
 
-  it("should update ingredient name on input", async () => {
+  it("adds the picked ingredient as a new last row and focuses its grams", async () => {
     const user = userEvent.setup();
+    populateRows([["Whole Milk", 500]]);
     const { container } = render(<RecipeEditorWithSpy />);
 
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    expect(firstIngredientInput).toBeInTheDocument();
+    await addIngredient(user, "Sucrose");
 
-    await user.type(firstIngredientInput, "2% Milk");
-
-    await waitFor(() => {
-      expect(setRecipeContext).toHaveBeenCalled();
-      const updatedInput = getIngredientNameElement(container, 0);
-      expect(updatedInput.value).toBe("2% Milk");
-    });
+    expect(getRowNames(container)).toEqual(["Whole Milk", "Sucrose"]);
+    expect(recipeContext.recipes[0].ingredientRows[1].name).toBe("Sucrose");
+    await waitFor(() => expect(getIngredientQuantityElement(container, 1)).toHaveFocus());
+    expect(screen.getByTestId("recipe-row-count")).toHaveTextContent(`2 of ${RECIPE_TOTAL_ROWS}`);
   });
 
-  it("should mark a resolved ingredient row with its category dot", async () => {
+  it("picks the exact name over longer names that start with it", async () => {
     const user = userEvent.setup();
     const { container } = render(<RecipeEditorWithSpy />);
 
-    /** The category dot before the name input at the given row index */
-    const dotAt = (index: number) =>
-      getIngredientNameElement(container, index).previousElementSibling as HTMLElement;
+    await addIngredient(user, "Whole Milk");
 
-    expect(dotAt(0)).toHaveClass("invisible");
+    expect(getRowNames(container)).toEqual(["Whole Milk"]);
+  });
 
-    await user.type(getIngredientNameElement(container, 0), "2% Milk");
+  it("marks an added ingredient with its category dot", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<RecipeEditorWithSpy />);
 
-    await waitFor(() => {
-      expect(dotAt(0)).toHaveAttribute("data-category", Category.Dairy);
-    });
-    expect(dotAt(1)).toHaveClass("invisible");
+    await addIngredient(user, "2% Milk");
+
+    const dot = screen.getByTestId("recipe-row-0-name").previousElementSibling as HTMLElement;
+    await waitFor(() => expect(dot).toHaveAttribute("data-category", Category.Dairy));
+    expect(getRowNames(container)).toEqual(["2% Milk"]);
   });
 
   it("should update quantity on input", async () => {
     const user = userEvent.setup();
     const { container } = render(<RecipeEditorWithSpy />);
 
-    const firstQuantityInput = getIngredientQuantityElement(container, 0);
-    expect(firstQuantityInput).toBeInTheDocument();
-
-    await user.type(firstQuantityInput, "100");
+    await addRow(user, "2% Milk", "100");
 
     await waitFor(() => {
       expect(setRecipeContext).toHaveBeenCalled();
-      const updatedInput = getIngredientQuantityElement(container, 0);
-      expect(updatedInput.value).toBe("100");
+      expect(getIngredientQuantityElement(container, 0).value).toBe("100");
     });
+    expect(recipeContext.recipes[0].ingredientRows[0].quantity).toBe(100);
   });
 
-  it("should update ingredient name and quantity on input", async () => {
+  it("lists every ingredient in the picker, recent picks first", async () => {
     const user = userEvent.setup();
+    render(<RecipeEditorWithSpy />);
+    await addIngredient(user, "Sucrose");
+
+    await user.click(screen.getByTestId("recipe-add-ingredient"));
+    // The list is virtual, so only the options in view render; each says how many there are
+    const options = (await screen.findAllByTestId("ingredient-picker-option")).sort(
+      (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
+    );
+    expect(Number(options[0].getAttribute("aria-setsize"))).toBeGreaterThanOrEqual(91);
+    expect(options[0]).toHaveTextContent("Sucrose");
+    expect(options[0]).toHaveTextContent("in recipe");
+  });
+
+  it("finds an ingredient by its category", async () => {
+    const user = userEvent.setup();
+    render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-add-ingredient"));
+    await user.type(await screen.findByTestId("ingredient-picker-input"), "stabilizer");
+
+    const options = await screen.findAllByTestId("ingredient-picker-option");
+    expect(options.length).toBeGreaterThan(0);
+    for (const option of options) expect(option).toHaveTextContent(/stabilizer/i);
+  });
+
+  it("opens the picker on Enter in the last row's grams, but not in an earlier row's", async () => {
+    const user = userEvent.setup();
+    populateRows([
+      ["Whole Milk", 500],
+      ["Sucrose", 100],
+    ]);
     const { container } = render(<RecipeEditorWithSpy />);
 
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    const firstQuantityInput = getIngredientQuantityElement(container, 0);
-    expect(firstIngredientInput).toBeInTheDocument();
-    expect(firstQuantityInput).toBeInTheDocument();
+    await user.type(getIngredientQuantityElement(container, 0), "{Enter}");
+    expect(screen.queryByTestId("ingredient-picker-input")).toBeNull();
 
-    await user.type(firstIngredientInput, "2% Milk");
-    await user.type(firstQuantityInput, "100");
+    await user.type(getIngredientQuantityElement(container, 1), "{Enter}");
+    expect(await screen.findByTestId("ingredient-picker-input")).toHaveFocus();
+  });
+
+  it("disables Add ingredient once every row is filled", () => {
+    populateRows(Array.from({ length: RECIPE_TOTAL_ROWS }, () => ["Whole Milk", 10]));
+    render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
+
+    const add = screen.getByTestId("recipe-add-ingredient");
+    expect(add).toBeDisabled();
+    expect(add).toHaveTextContent("Recipe is full");
+  });
+
+  // ---- Remove, undo, move and replace -----------------------------------------------------------
+
+  /** Fill slot 0 with milk, cream and sucrose, a 700 g recipe */
+  function populateThreeRows() {
+    populateRows([
+      ["Whole Milk", 400],
+      ["Whipping Cream", 200],
+      ["Sucrose", 100],
+    ]);
+  }
+
+  it("shows a row's grip on hover or focus only, and faintly on touch, keeping its space", () => {
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    expect(screen.getByTestId("recipe-row-1-grip")).toHaveClass(
+      "opacity-0",
+      "group-hover:opacity-60",
+      "focus-visible:opacity-100",
+      "pointer-coarse:opacity-40",
+    );
+  });
+
+  it("keeps the scrollbar's space in the table pane, so opening details shifts nothing", () => {
+    render(<RecipeEditorWithSpy />);
+    expect(screen.getByTestId("recipe-editor-table-pane")).toHaveClass("scrollbar-gutter-stable");
+  });
+
+  it("removes a row with its remove button and shifts the rows below it up", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    // A trashcan, as in the details and the toolbar's clear
+    expect(screen.getByTestId("recipe-row-1-remove").querySelector("svg")).toHaveClass(
+      "lucide-trash-2",
+    );
+    await user.click(screen.getByTestId("recipe-row-1-remove"));
+
+    expect(getRowNames(container)).toEqual(["Whole Milk", "Sucrose"]);
+    const rows = recipeContext.recipes[0].ingredientRows;
+    expect(rows[1].name).toBe("Sucrose");
+    expect(rows[1].quantity).toBe(100);
+    expect(rows[2].name).toBe("");
+    expect(recipeContext.recipes[0].mixTotal).toBe(500);
+  });
+
+  it("puts a removed row back where it was on Undo", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    recipeContext.recipes[0].ingredientRows[1].locked = true;
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-1-remove"));
+    const undo = screen.getByTestId("recipe-undo-remove");
+    expect(undo).toHaveTextContent("Removed Whipping Cream");
+
+    await user.click(within(undo).getByRole("button", { name: "Undo" }));
+
+    expect(getRowNames(container)).toEqual(["Whole Milk", "Whipping Cream", "Sucrose"]);
+    const cream = recipeContext.recipes[0].ingredientRows[1];
+    expect(cream.quantity).toBe(200);
+    expect(cream.locked).toBe(true);
+    expect(screen.queryByTestId("recipe-undo-remove")).toBeNull();
+  });
+
+  it("stops offering Undo once the recipe is pasted over", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    vi.stubGlobal("navigator", {
+      clipboard: { readText: vi.fn(() => Promise.resolve("2% Milk\t100\nSucrose\t50")) },
+    });
+    render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-1-remove"));
+    expect(screen.getByTestId("recipe-undo-remove")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /paste/i }));
+    await waitFor(() => expect(screen.queryByTestId("recipe-undo-remove")).toBeNull());
+
+    vi.unstubAllGlobals();
+  });
+
+  it("stops offering Undo once the recipe is cleared", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-1-remove"));
+    expect(screen.getByTestId("recipe-undo-remove")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /clear/i }));
+    expect(screen.queryByTestId("recipe-undo-remove")).toBeNull();
+  });
+
+  it("stops offering Undo after a while", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      populateThreeRows();
+      render(<RecipeEditorWithSpy />);
+
+      await user.click(screen.getByTestId("recipe-row-0-remove"));
+      expect(screen.getByTestId("recipe-undo-remove")).toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(screen.queryByTestId("recipe-undo-remove")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("fires onUserQuantityEdit when a row is removed", async () => {
+    const user = userEvent.setup();
+    const onUserQuantityEdit = vi.fn();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
+
+    await user.click(screen.getByTestId("recipe-row-0-remove"));
+    expect(onUserQuantityEdit).toHaveBeenCalled();
+  });
+
+  it("shows a row's details on its toggle, and hides them on a second press", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    const toggle = screen.getByTestId("recipe-row-0-expand");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await user.click(toggle);
+
+    const details = screen.getByTestId("recipe-row-0-details");
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(toggle).toHaveAttribute("aria-controls", details.id);
+    expect(within(details).getByText("Dairy")).toBeInTheDocument();
+    expect(within(details).getByText("Per 100 g of the ingredient")).toBeInTheDocument();
+    expect(within(details).getByRole("link", { name: /Ingredient page/ })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+
+    await user.click(toggle);
+    expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+  });
+
+  it("opens a row's details from its name too, the chevron and name being one toggle", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    const toggle = screen.getByTestId("recipe-row-0-expand");
+    const name = screen.getByTestId("recipe-row-0-name");
+    expect(toggle).toContainElement(name);
+    // The chevron leads the toggle, in front of the name, with no column of its own
+    expect(toggle.firstElementChild?.tagName.toLowerCase()).toBe("svg");
+    expect(screen.getByTestId("recipe-row-0").children).toHaveLength(3);
+
+    await user.click(name);
+    expect(screen.getByTestId("recipe-row-0-details")).toBeInTheDocument();
+    await user.click(name);
+    expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+  });
+
+  it("lays a row's details out in two lines: Replace, then Lock, Up, Down and Remove last", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+    await user.click(screen.getByTestId("recipe-row-1-expand"));
+
+    const replace = screen.getByTestId("recipe-row-1-replace");
+    const buttons = screen.getByTestId("recipe-row-1-lock").parentElement!;
+    expect(buttons).not.toHaveClass("flex-wrap");
+    expect(replace).toHaveClass("w-full");
+    expect(buttons).not.toContainElement(replace);
+    expect([...buttons.children].map((el) => el.getAttribute("data-testid"))).toEqual([
+      "recipe-row-1-lock",
+      "recipe-row-1-up",
+      "recipe-row-1-down",
+      "recipe-row-1-details-remove",
+    ]);
+    // Remove is pinned to the far end, so it stays put whatever the others show
+    expect(screen.getByTestId("recipe-row-1-details-remove")).toHaveClass("ml-auto");
+    // The buttons keep a name when a narrow panel hides their text for the icon alone
+    expect(screen.getByTestId("recipe-row-1-up")).toHaveAccessibleName("Move Whipping Cream up");
+  });
+
+  it("moves a row down and up from its details", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-0-expand"));
+    expect(screen.getByTestId("recipe-row-0-up")).toBeDisabled();
+    await user.click(screen.getByTestId("recipe-row-0-down"));
+
+    expect(getRowNames(container)).toEqual(["Whipping Cream", "Whole Milk", "Sucrose"]);
+    expect(recipeContext.recipes[0].ingredientRows[1].name).toBe("Whole Milk");
+    expect(recipeContext.recipes[0].ingredientRows[1].quantity).toBe(400);
+
+    // The details follow the row to its new place.
+    await user.click(screen.getByTestId("recipe-row-1-up"));
+    expect(getRowNames(container)).toEqual(["Whole Milk", "Whipping Cream", "Sucrose"]);
+    expect(screen.getByTestId("recipe-row-0-details")).toBeInTheDocument();
+  });
+
+  it("disables Down on the last row", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-2-expand"));
+    expect(screen.getByTestId("recipe-row-2-down")).toBeDisabled();
+    expect(screen.getByTestId("recipe-row-2-up")).toBeEnabled();
+  });
+
+  it("removes a row from its details too", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-0-expand"));
+    await user.click(screen.getByTestId("recipe-row-0-details-remove"));
+
+    expect(getRowNames(container)).toEqual(["Whipping Cream", "Sucrose"]);
+    expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+  });
+
+  it("replaces a row's ingredient from its details, keeping its grams", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-2-expand"));
+    await user.click(screen.getByTestId("recipe-row-2-replace"));
+    await user.type(await screen.findByLabelText("Replace with…"), "Dextrose{Enter}");
 
     await waitFor(() => {
-      expect(setRecipeContext).toHaveBeenCalled();
-      const updatedNameInput = getIngredientNameElement(container, 0);
-      const updatedQuantityInput = getIngredientQuantityElement(container, 0);
-      expect(updatedNameInput.value).toBe("2% Milk");
-      expect(updatedQuantityInput.value).toBe("100");
+      expect(getRowNames(container)).toEqual(["Whole Milk", "Whipping Cream", "Dextrose"]);
     });
+    expect(recipeContext.recipes[0].ingredientRows[2].quantity).toBe(100);
+  });
+
+  it("flags a row whose name is not an ingredient, and says so in its details", async () => {
+    const user = userEvent.setup();
+    recipeContext.recipes[0].ingredientRows[0].name = "Invalid Ingredient";
+    recipeContext.recipes[0].ingredientRows[1].name = "2% Milk";
+    render(<RecipeEditorWithSpy />);
+
+    expect(screen.getByTestId("recipe-row-0-name")).toHaveClass("text-red-500");
+    expect(screen.getByTestId("recipe-row-1-name")).not.toHaveClass("text-red-500");
+
+    await user.click(screen.getByTestId("recipe-row-0-expand"));
+    expect(screen.getByTestId("recipe-row-0-details")).toHaveTextContent(
+      "No ingredient is named “Invalid Ingredient”",
+    );
   });
 
   // ---- Batch size and Scale ---------------------------------------------------------------------
 
   describe("Batch size", () => {
     /** Fill rows 0 and 1 with 300 g of milk and 100 g of sucrose, a 400 g recipe */
-    async function fillRecipe(user: ReturnType<typeof userEvent.setup>, container: HTMLElement) {
-      await user.type(getIngredientNameElement(container, 0), "2% Milk");
-      await user.type(getIngredientQuantityElement(container, 0), "300");
-      await user.type(getIngredientNameElement(container, 1), "Sucrose");
-      await user.type(getIngredientQuantityElement(container, 1), "100");
+    function fillRecipe() {
+      populateRows([
+        ["2% Milk", 300],
+        ["Sucrose", 100],
+      ]);
     }
 
     it("pairs Batch with Scale and Evap with de-evaporate, right-aligned below the name", () => {
@@ -604,10 +869,9 @@ describe("RecipeEditor", () => {
       expect(amounts).toContainElement(scale);
     });
 
-    it("shows the recipe's total as a hint until a batch size is entered", async () => {
-      const user = userEvent.setup();
-      const { container } = render(<RecipeEditorWithSpy />);
-      await fillRecipe(user, container);
+    it("shows the recipe's total as a hint until a batch size is entered", () => {
+      fillRecipe();
+      render(<RecipeEditorWithSpy />);
 
       const input = screen.getByTestId("recipe-batch-size");
       expect(input).toHaveValue(null);
@@ -617,8 +881,8 @@ describe("RecipeEditor", () => {
 
     it("rescales every amount and the evaporation to the batch size on Scale", async () => {
       const user = userEvent.setup();
+      fillRecipe();
       const { container } = render(<RecipeEditorWithSpy />);
-      await fillRecipe(user, container);
       await user.type(screen.getByTestId("recipe-evaporation-grams"), "20");
 
       await user.type(screen.getByTestId("recipe-batch-size"), "1000");
@@ -632,8 +896,8 @@ describe("RecipeEditor", () => {
 
     it("scales when Enter is pressed in the batch size field", async () => {
       const user = userEvent.setup();
+      fillRecipe();
       const { container } = render(<RecipeEditorWithSpy />);
-      await fillRecipe(user, container);
 
       await user.type(screen.getByTestId("recipe-batch-size"), "200{Enter}");
 
@@ -643,8 +907,8 @@ describe("RecipeEditor", () => {
 
     it("disables Scale once the recipe makes the batch size", async () => {
       const user = userEvent.setup();
-      const { container } = render(<RecipeEditorWithSpy />);
-      await fillRecipe(user, container);
+      fillRecipe();
+      render(<RecipeEditorWithSpy />);
 
       await user.type(screen.getByTestId("recipe-batch-size"), "400");
       expect(screen.getByTestId("recipe-scale-button")).toBeDisabled();
@@ -653,8 +917,8 @@ describe("RecipeEditor", () => {
     it("does not fire onUserQuantityEdit on Scale, as it only resizes the recipe", async () => {
       const user = userEvent.setup();
       const onUserQuantityEdit = vi.fn();
-      const { container } = render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
-      await fillRecipe(user, container);
+      fillRecipe();
+      render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
       onUserQuantityEdit.mockClear();
 
       await user.type(screen.getByTestId("recipe-batch-size"), "1000");
@@ -684,6 +948,7 @@ describe("RecipeEditor", () => {
   it("fires onUserQuantityEdit when a quantity is edited", async () => {
     const user = userEvent.setup();
     const onUserQuantityEdit = vi.fn();
+    populateRows([["Whole Milk", 500]]);
     const { container } = render(
       <RecipeEditor
         recipeCtxState={[recipeContext, setRecipeContext]}
@@ -696,18 +961,15 @@ describe("RecipeEditor", () => {
     expect(onUserQuantityEdit).toHaveBeenCalled();
   });
 
-  it("does not fire onUserQuantityEdit when an ingredient name is edited", async () => {
+  it("does not fire onUserQuantityEdit when an ingredient is added or moved", async () => {
     const user = userEvent.setup();
     const onUserQuantityEdit = vi.fn();
-    const { container } = render(
-      <RecipeEditor
-        recipeCtxState={[recipeContext, setRecipeContext]}
-        onUserQuantityEdit={onUserQuantityEdit}
-        batchSizeState={NO_BATCH_SIZE}
-      />,
-    );
+    populateRows([["Whole Milk", 500]]);
+    render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
 
-    await user.type(getIngredientNameElement(container, 0), "M");
+    await addIngredient(user, "Sucrose");
+    await user.click(screen.getByTestId("recipe-row-1-expand"));
+    await user.click(screen.getByTestId("recipe-row-1-up"));
     expect(onUserQuantityEdit).not.toHaveBeenCalled();
   });
 
@@ -769,35 +1031,27 @@ describe("RecipeEditor", () => {
 
   // ---- Lock toggle ------------------------------------------------------------------------------
 
-  /** Type a valid ingredient + quantity into row 0 so its lock control becomes available */
-  async function fillRowZero(user: ReturnType<typeof userEvent.setup>, container: HTMLElement) {
-    await user.type(getIngredientNameElement(container, 0), "Whole Milk");
-    await user.type(getIngredientQuantityElement(container, 0), "100");
+  /** Show the details of the row at slot `index`, where its lock toggle is */
+  async function expandRow(user: ReturnType<typeof userEvent.setup>, index: number) {
+    await user.click(screen.getByTestId(`recipe-row-${index}-expand`));
+    return screen.getByTestId(`recipe-row-${index}-lock`);
   }
 
-  /** Type a valid ingredient + quantity into the given row so its lock control becomes available */
-  async function fillRow(
-    user: ReturnType<typeof userEvent.setup>,
-    container: HTMLElement,
-    index: number,
-    name: string,
-  ) {
-    await user.type(getIngredientNameElement(container, index), name);
-    await user.type(getIngredientQuantityElement(container, index), "100");
-  }
+  it("offers no lock for a row with no amount, in its details or in the row", async () => {
+    const user = userEvent.setup();
+    render(<RecipeEditorWithSpy />);
+    await addIngredient(user, "Whole Milk");
 
-  it("shows no lock control on an empty row", () => {
-    const { container } = render(<RecipeEditorWithSpy />);
-    expect(container.querySelector('[data-testid="recipe-row-0-lock"]')).toBeNull();
+    expect(await expandRow(user, 0)).toBeDisabled();
+    expect(screen.queryByTestId("recipe-row-0-lock-toggle")).toBeNull();
   });
 
-  it("shows a lock control on a zero-amount row (locking pins it out of the balance)", async () => {
+  it("lets a zero-amount row be locked (locking pins it out of the balance)", async () => {
     const user = userEvent.setup();
-    const { container } = render(<RecipeEditorWithSpy />);
-    await user.type(getIngredientNameElement(container, 0), "Whole Milk");
-    await user.type(getIngredientQuantityElement(container, 0), "0");
+    render(<RecipeEditorWithSpy />);
+    await addRow(user, "Whole Milk", "0");
 
-    const lockButton = await screen.findByTestId("recipe-row-0-lock");
+    const lockButton = await expandRow(user, 0);
     expect(lockButton).toHaveAttribute("aria-pressed", "false");
     await user.click(lockButton);
     await waitFor(() => {
@@ -805,28 +1059,74 @@ describe("RecipeEditor", () => {
     });
   });
 
-  it("shows a lock control once a row has a valid ingredient and quantity, and toggles it", async () => {
+  it("locks a row from its details, shows the lock in the row, and unlocks from there", async () => {
     const user = userEvent.setup();
-    const { container } = render(<RecipeEditorWithSpy />);
-    await fillRowZero(user, container);
+    populateRows([["Whole Milk", 100]]);
+    render(<RecipeEditorWithSpy />);
 
-    const lockButton = await screen.findByTestId("recipe-row-0-lock");
+    const lockButton = await expandRow(user, 0);
     expect(lockButton).toHaveAttribute("aria-pressed", "false");
+    expect(lockButton).toHaveTextContent("Lock for balancing");
+    const rowLock = screen.getByTestId("recipe-row-0-lock-toggle");
+    expect(rowLock).toHaveAttribute("aria-pressed", "false");
+    expect(rowLock).toHaveClass("opacity-0", "group-hover:opacity-60", "pointer-coarse:hidden");
 
     await user.click(lockButton);
     await waitFor(() => {
       expect(screen.getByTestId("recipe-row-0-lock")).toHaveAttribute("aria-pressed", "true");
     });
+    expect(recipeContext.recipes[0].ingredientRows[0].locked).toBe(true);
+    // A locked row shows its lock whether hovered or not, touch included
+    expect(rowLock).toHaveAttribute("aria-pressed", "true");
+    expect(rowLock).not.toHaveClass("opacity-0");
+    expect(rowLock).not.toHaveClass("pointer-coarse:hidden");
+
+    await user.click(rowLock);
+    await waitFor(() => {
+      expect(screen.getByTestId("recipe-row-0-lock")).toHaveAttribute("aria-pressed", "false");
+    });
+    expect(rowLock).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("locks and unlocks a row from the lock toggle in the row, details closed", async () => {
+    const user = userEvent.setup();
+    populateRows([["Whole Milk", 100]]);
+    render(<RecipeEditorWithSpy />);
+
+    await user.click(screen.getByTestId("recipe-row-0-lock-toggle"));
+    await waitFor(() => {
+      expect(recipeContext.recipes[0].ingredientRows[0].locked).toBe(true);
+    });
+    expect(screen.getByTestId("recipe-row-0-lock-toggle")).toHaveAccessibleName(
+      "Unlock Whole Milk",
+    );
+    expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+
+    await user.click(screen.getByTestId("recipe-row-0-lock-toggle"));
+    await waitFor(() => {
+      expect(recipeContext.recipes[0].ingredientRows[0].locked).toBeFalsy();
+    });
+  });
+
+  it("offers no lock on a reference recipe's rows", async () => {
+    const user = userEvent.setup();
+    recipeContext.recipes[1].ingredientRows[0].name = "Whole Milk";
+    recipeContext.recipes[1].ingredientRows[0].quantity = 100;
+    const { container } = render(<RecipeEditorWithSpy />);
+    selectRecipeSlot(container, "Ref A");
+
+    await user.click(screen.getByTestId("recipe-row-0-expand"));
+    expect(screen.getByTestId("recipe-row-0-details")).toBeInTheDocument();
+    expect(screen.queryByTestId("recipe-row-0-lock")).toBeNull();
   });
 
   it("does not fire onUserQuantityEdit when a lock is toggled (keeps continuous-balance mode on)", async () => {
     const user = userEvent.setup();
     const onUserQuantityEdit = vi.fn();
-    const { container } = render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
-    await fillRowZero(user, container);
-    onUserQuantityEdit.mockClear(); // ignore the edits that set up the row
+    populateRows([["Whole Milk", 100]]);
+    render(<RecipeEditorWithSpy onUserQuantityEdit={onUserQuantityEdit} />);
 
-    await user.click(await screen.findByTestId("recipe-row-0-lock"));
+    await user.click(await expandRow(user, 0));
     expect(onUserQuantityEdit).not.toHaveBeenCalled();
   });
 
@@ -837,9 +1137,11 @@ describe("RecipeEditor", () => {
 
   it("lock-all pins every lockable row, then unlocks them all", async () => {
     const user = userEvent.setup();
-    const { container } = render(<RecipeEditorWithSpy />);
-    await fillRow(user, container, 0, "Whole Milk");
-    await fillRow(user, container, 1, "Whipping Cream");
+    populateRows([
+      ["Whole Milk", 100],
+      ["Whipping Cream", 100],
+    ]);
+    render(<RecipeEditorWithSpy />);
 
     const lockAll = await screen.findByTestId("recipe-lock-all");
     expect(lockAll).toHaveAttribute("aria-pressed", "false");
@@ -847,34 +1149,54 @@ describe("RecipeEditor", () => {
     await user.click(lockAll);
     await waitFor(() => {
       expect(screen.getByTestId("recipe-lock-all")).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByTestId("recipe-row-0-lock")).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByTestId("recipe-row-1-lock")).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByTestId("recipe-row-0-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(screen.getByTestId("recipe-row-1-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
     });
 
     await user.click(screen.getByTestId("recipe-lock-all"));
     await waitFor(() => {
       expect(screen.getByTestId("recipe-lock-all")).toHaveAttribute("aria-pressed", "false");
-      expect(screen.getByTestId("recipe-row-0-lock")).toHaveAttribute("aria-pressed", "false");
-      expect(screen.getByTestId("recipe-row-1-lock")).toHaveAttribute("aria-pressed", "false");
+      expect(screen.getByTestId("recipe-row-0-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
+      expect(screen.getByTestId("recipe-row-1-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
     });
   });
 
   it("lock-all reads unlocked while only some rows are locked, then locks the rest", async () => {
     const user = userEvent.setup();
-    const { container } = render(<RecipeEditorWithSpy />);
-    await fillRow(user, container, 0, "Whole Milk");
-    await fillRow(user, container, 1, "Whipping Cream");
+    populateRows([
+      ["Whole Milk", 100],
+      ["Whipping Cream", 100],
+    ]);
+    render(<RecipeEditorWithSpy />);
 
-    await user.click(await screen.findByTestId("recipe-row-0-lock")); // lock only row 0
+    await user.click(await expandRow(user, 0)); // lock only row 0
     await waitFor(() => {
-      expect(screen.getByTestId("recipe-row-0-lock")).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByTestId("recipe-row-0-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
     });
     // Not all rows are locked, so the totals toggle still reads unlocked.
     expect(screen.getByTestId("recipe-lock-all")).toHaveAttribute("aria-pressed", "false");
 
     await user.click(screen.getByTestId("recipe-lock-all"));
     await waitFor(() => {
-      expect(screen.getByTestId("recipe-row-1-lock")).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByTestId("recipe-row-1-lock-toggle")).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
       expect(screen.getByTestId("recipe-lock-all")).toHaveAttribute("aria-pressed", "true");
     });
   });
@@ -882,9 +1204,10 @@ describe("RecipeEditor", () => {
   // ---- Display ----------------------------------------------------------------------------------
 
   it("should display mix total when ingredients have quantities", () => {
-    recipeContext.recipes[0].ingredientRows[0].quantity = 50;
-    recipeContext.recipes[0].ingredientRows[1].quantity = 30;
-    recipeContext.recipes[0].mixTotal = 80;
+    populateRows([
+      ["Whole Milk", 50],
+      ["Sucrose", 30],
+    ]);
 
     render(<RecipeEditorWithSpy />);
 
@@ -913,15 +1236,13 @@ describe("RecipeEditor", () => {
     expect(secondRowPercent).toContain("37.5");
   });
 
-  it("outlines an orphan quantity (no valid ingredient) and shows no percentage for it", async () => {
-    const user = userEvent.setup();
+  it("outlines an orphan quantity (no valid ingredient) and shows no percentage for it", () => {
+    // A quantity on a row whose name is not an ingredient is an orphan: it isn't counted.
+    recipeContext.recipes[0].ingredientRows[0].name = "Invalid Ingredient";
+    recipeContext.recipes[0].ingredientRows[0].quantity = 50;
     const { container } = render(<RecipeEditorWithSpy />);
 
-    // A quantity typed on a row with no valid ingredient name is an orphan: it isn't counted.
-    await user.type(getIngredientQuantityElement(container, 0), "50");
-
-    const quantityInput = getIngredientQuantityElement(container, 0);
-    await waitFor(() => expect(quantityInput.className).toContain("outline-red-400"));
+    expect(getIngredientQuantityElement(container, 0).className).toContain("outline-red-400");
 
     const percentageCells = container.querySelectorAll("tbody td.comp-val");
     expect(percentageCells[0].textContent?.trim()).toBe("");
@@ -931,9 +1252,9 @@ describe("RecipeEditor", () => {
     const user = userEvent.setup();
     const { container } = render(<RecipeEditorWithSpy />);
 
-    // Name each row so its quantity resolves to a valid ingredient and counts toward the total.
-    await user.type(getIngredientNameElement(container, 0), "Whole Milk");
-    await user.type(getIngredientNameElement(container, 1), "Sucrose");
+    // Add each ingredient so its quantity resolves to a valid ingredient and counts in the total.
+    await addIngredient(user, "Whole Milk");
+    await addIngredient(user, "Sucrose");
 
     const firstQuantityInput = getIngredientQuantityElement(container, 0);
     const secondQuantityInput = getIngredientQuantityElement(container, 1);
@@ -970,31 +1291,17 @@ describe("RecipeEditor", () => {
 
     const { container } = render(<RecipeEditorWithSpy />);
 
-    /** Get the first ingredient name search input element within the container */
-    function getFirstSearchInputElement() {
-      return container.querySelector(
-        `tbody tr:first-child input[type="search"]`,
-      ) as HTMLInputElement;
-    }
-
-    /** Get the first ingredient quantity number input element within the container */
-    function getFirstQuantityInputElement() {
-      return container.querySelector(
-        `tbody tr:first-child input[type="number"]`,
-      ) as HTMLInputElement;
-    }
-
     expect(getCheckedRecipeSlotLabel(container)).toBe("Recipe");
     await waitFor(() => {
-      expect(getFirstSearchInputElement().value).toBe("Ingredient A");
-      expect(getFirstQuantityInputElement().value).toBe("10");
+      expect(getRowNames(container)).toEqual(["Ingredient A"]);
+      expect(getIngredientQuantityElement(container, 0).value).toBe("10");
     });
 
     selectRecipeSlot(container, "Ref A");
     expect(getCheckedRecipeSlotLabel(container)).toBe("Ref A");
     await waitFor(() => {
-      expect(getFirstSearchInputElement().value).toBe("Ingredient B");
-      expect(getFirstQuantityInputElement().value).toBe("20");
+      expect(getRowNames(container)).toEqual(["Ingredient B"]);
+      expect(getIngredientQuantityElement(container, 0).value).toBe("20");
     });
   });
 
@@ -1104,36 +1411,17 @@ describe("RecipeEditor", () => {
     expect(recipeContext.recipes[0].evaporation).toBe(0);
   });
 
-  // ---- Input validation elements ----------------------------------------------------------------
-
-  it("should show red outline for invalid ingredient names", () => {
-    recipeContext.recipes[0].ingredientRows[0].name = "Invalid Ingredient";
-
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    expect(getIngredientNameElement(container, 0).className).toContain("outline-red-400");
-  });
-
-  it("should show blue focus ring for valid ingredient names", () => {
-    recipeContext.recipes[0].ingredientRows[0].name = "2% Milk";
-
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    expect(firstIngredientInput.className).toContain("focus:ring-blue-400");
-    expect(firstIngredientInput.className).not.toContain("outline-red-400");
-  });
+  // ---- WASM interoperability --------------------------------------------------------------------
 
   const mockIngredient = new Ingredient("2% Milk", TsCategory.Dairy, new Composition());
 
-  it("should WasmBridge.get_ingredient_by_name when a valid ingredient is entered", async () => {
+  it("should WasmBridge.get_ingredient_by_name when an ingredient is added", async () => {
+    const user = userEvent.setup();
     const get_ingredient_by_name_spy = vi.spyOn(wasmResources.wasmBridge, "get_ingredient_by_name");
     get_ingredient_by_name_spy.mockReturnValue(mockIngredient);
 
-    const { container } = render(<RecipeEditorWithSpy />);
-
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    fireEvent.change(firstIngredientInput, { target: { value: "2% Milk" } });
+    render(<RecipeEditorWithSpy />);
+    await addIngredient(user, "2% Milk");
 
     await waitFor(() => {
       expect(get_ingredient_by_name_spy).toHaveBeenCalledWith("2% Milk");
@@ -1141,64 +1429,19 @@ describe("RecipeEditor", () => {
     });
   });
 
-  it("should not WasmBridge.get_ingredient_by_name for empty string or invalid ingredient", async () => {
-    const get_ingredient_by_name_spy = vi.spyOn(wasmResources.wasmBridge, "get_ingredient_by_name");
-
-    const user = userEvent.setup();
-
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    expect(firstIngredientInput).toBeInTheDocument();
-
-    await user.clear(firstIngredientInput);
-    await waitFor(() => {}, { timeout: 100 });
-    expect(get_ingredient_by_name_spy).not.toHaveBeenCalled();
-
-    await user.type(firstIngredientInput, "Invalid Ingredient");
-    await waitFor(() => {}, { timeout: 100 });
-    expect(get_ingredient_by_name_spy).not.toHaveBeenCalled();
-  });
-
-  it("should render datalist with valid ingredients", () => {
-    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
-
-    const datalist = container.querySelector("#valid-ingredients");
-    expect(datalist).toBeInTheDocument();
-
-    const options = datalist?.querySelectorAll("option");
-    expect(options?.length).toBeGreaterThanOrEqual(91);
-    expect(options?.values().find((opt) => opt.value === "2% Milk")).toBeDefined();
-    expect(options?.values().find((opt) => opt.value === "Sucrose")).toBeDefined();
-    expect(options?.values().find((opt) => opt.value === "Whipping Cream")).toBeDefined();
-  });
-
-  // ---- WASM interoperability --------------------------------------------------------------------
-
   it("should not set WASM object in context in a bad state", async () => {
     const user = userEvent.setup();
     vi.mocked(into_ingredient_from_spec).mockReturnValue(mockIngredient);
 
     const { container } = render(<RecipeEditorWithSpy />);
-
-    const firstIngredientInput = getIngredientNameElement(container, 0);
-    expect(firstIngredientInput).toBeInTheDocument();
-    await user.type(firstIngredientInput, "2% Milk");
-
-    await waitFor(() => {
-      expect(getIngredientNameElement(container, 0).value).toBe("2% Milk");
-    });
-
-    const firstQuantityInput = getIngredientQuantityElement(container, 0);
-    expect(firstQuantityInput).toBeInTheDocument();
-    await user.type(firstQuantityInput, "100");
+    await addRow(user, "2% Milk", "100");
 
     await waitFor(() => {
       expect(getIngredientQuantityElement(container, 0).value).toBe("100");
     });
 
     // If we got here without "null pointer passed to rust", the test passes
-    expect(getIngredientNameElement(container, 0).value).toBe("2% Milk");
+    expect(getRowNames(container)).toEqual(["2% Milk"]);
     expect(getIngredientQuantityElement(container, 0).value).toBe("100");
   });
 
