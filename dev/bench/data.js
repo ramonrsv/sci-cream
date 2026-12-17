@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797530621367,
+  "lastUpdate": 1797530628358,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -943340,6 +943340,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.74,
             "range": "0.63",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "41a01b3e888256972c8d06734b350858bae59c07",
+          "message": "Run the guide shots before the visual tests\n\nThe guide's set is smaller, so its failures surface sooner.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:33:20-05:00",
+          "tree_id": "c196c4bdee1a8fadce97b21077d06fae06ffd33a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/41a01b3e888256972c8d06734b350858bae59c07"
+        },
+        "date": 1797530512973,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.1,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.2,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.18,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 34,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.86,
+            "range": "5.58",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.58,
+            "range": "0.51",
             "unit": "ms"
           }
         ]
