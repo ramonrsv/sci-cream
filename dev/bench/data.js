@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797551342952,
+  "lastUpdate": 1797551347678,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -968362,6 +968362,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7"
         },
         "date": 1797550725981,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7e42e547d66b7460b8d3d205975bf7a9a8a03866",
+          "message": "Derive mixed composition structs' scale and eq\n\nSweeteners, Carbohydrates, EggSolids, Micro, Solids, Composition, and\nSolidsBreakdown each wrote ScaleComponents and AbsDiffEq by hand, and\neach abs_diff_eq() chained its fields with &&, so a new field would\ncompile and go uncompared.\n\nEach now uses impl_scale_components! and impl_abs_diff_eq!, which\ntake nested structs and f64 fields alike and fail to compile until a\nnew field is listed. Both macros now accept an impl's generic\nparameters in brackets, for SolidsBreakdown<P>.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:10:10-05:00",
+          "tree_id": "59406f8a7759238d972060666496e4b03e740764",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7e42e547d66b7460b8d3d205975bf7a9a8a03866"
+        },
+        "date": 1797551346761,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
