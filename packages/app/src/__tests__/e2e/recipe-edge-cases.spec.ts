@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 import {
   pasteToClipboard,
   getPasteButton,
-  getIngredientNameInputAtIdx,
+  getIngredientNameAtIdx,
   goToPageAndWaitFor,
 } from "@/__tests__/e2e/util";
 
@@ -23,12 +23,12 @@ test.describe("Recipe Edge Cases", () => {
     await pasteToClipboard(page, browserName, "Fructose\t100");
     await getPasteButton(page).click();
 
-    const ingNameInput = getIngredientNameInputAtIdx(page, 0);
-    await expect(ingNameInput).toHaveValue("Fructose");
+    const ingName = getIngredientNameAtIdx(page, 0);
+    await expect(ingName).toHaveText("Fructose");
 
     await pasteToClipboard(page, browserName, "Whole Milk\t100");
     await getPasteButton(page).click();
 
-    await expect(ingNameInput).toHaveValue("Whole Milk");
+    await expect(ingName).toHaveText("Whole Milk");
   });
 });

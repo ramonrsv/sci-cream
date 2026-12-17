@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import {
-  getIngredientNameInputAtIdx,
+  getIngredientNameAtIdx,
   getRecipeEditorSelectedSlot,
   goToPageAndWaitFor,
   navigateViaSidebar,
@@ -42,9 +42,7 @@ test.describe("Calculator recipe slot", () => {
 
     await expect(page).toHaveURL(/\/calculator$/);
     await expect.poll(() => editorSlot(page)).toBe("Ref B");
-    await expect(getIngredientNameInputAtIdx(page, 0)).not.toHaveValue("", {
-      timeout: EXPECT_TIMEOUT_MS,
-    });
+    await expect(getIngredientNameAtIdx(page, 0)).toHaveText(/\S/, { timeout: EXPECT_TIMEOUT_MS });
   });
 
   test("keeps the slot the user picked, not the one last loaded into, across Back and the sidebar", async ({
@@ -79,8 +77,6 @@ test.describe("Calculator recipe slot", () => {
 
     // Only the selection resets; the recipe itself is stored with the editor's other slots
     await selectRecipeEditorSlot(page, "Ref B");
-    await expect(getIngredientNameInputAtIdx(page, 0)).not.toHaveValue("", {
-      timeout: EXPECT_TIMEOUT_MS,
-    });
+    await expect(getIngredientNameAtIdx(page, 0)).toHaveText(/\S/, { timeout: EXPECT_TIMEOUT_MS });
   });
 });

@@ -7,7 +7,10 @@ import { CompKey, comp_key_as_med_str, PropKey } from "@workspace/sci-cream";
 import { RecipeID, getRecipeText, getLightRecipe } from "@/__tests__/assets";
 
 import {
-  getIngredientNameInputAtIdx,
+  addIngredientToEditor,
+  getAddIngredientButton,
+  getIngredientNameAtIdx,
+  getIngredientPickerInput,
   getIngredientQtyInputAtIdx,
   getRecipeEditorSlotButton,
   setPropertiesPanelQtyToggle,
@@ -73,11 +76,13 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     await doBenchmarkTimeMeasurements("Ingredient name input", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
-      const ingNameInput = getIngredientNameInputAtIdx(page, 0);
+      await getAddIngredientButton(page).click();
+      const pickerInput = getIngredientPickerInput(page);
 
       return timeExecution(async () => {
-        await ingNameInput.fill("2% Milk");
-        await expect(ingNameInput).toHaveValue("2% Milk");
+        await pickerInput.fill("2% Milk");
+        await pickerInput.press("Enter");
+        await expect(getIngredientNameAtIdx(page, 0)).toHaveText("2% Milk");
       });
     });
   });
@@ -91,11 +96,13 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
         QTY_TOGGLE_SHORT_LABELS[QtyToggle.Composition],
       );
 
-      const ingNameInput = getIngredientNameInputAtIdx(page, 0);
+      await getAddIngredientButton(page).click();
+      const pickerInput = getIngredientPickerInput(page);
       const milkFatStr = comp_key_as_med_str(CompKey.MilkFat);
 
       return timeExecution(async () => {
-        await ingNameInput.fill("2% Milk");
+        await pickerInput.fill("2% Milk");
+        await pickerInput.press("Enter");
         await page.getByRole("columnheader", { name: milkFatStr }).waitFor();
         const milkFatCompValue = await getCompositionBreakdownTableValueElement(
           page,
@@ -111,6 +118,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
     await doBenchmarkTimeMeasurements("Ingredient quantity input", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
+      await addIngredientToEditor(page, "2% Milk");
       const ingQtyInput = getIngredientQtyInputAtIdx(page, 0);
 
       return timeExecution(async () => {
@@ -126,9 +134,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
 
       await setPropertiesPanelQtyToggle(page, QTY_TOGGLE_SHORT_LABELS[QtyToggle.Quantity]);
 
-      const ingNameInput = getIngredientNameInputAtIdx(page, 0);
-      await ingNameInput.fill("2% Milk");
-      await expect(ingNameInput).toHaveValue("2% Milk");
+      await addIngredientToEditor(page, "2% Milk");
 
       const ingQtyInput = getIngredientQtyInputAtIdx(page, 0);
       const milkFatPropValue = getPropertiesPanelValueElement(page, PropKey.MilkFat);

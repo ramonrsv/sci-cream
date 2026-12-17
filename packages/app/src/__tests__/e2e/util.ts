@@ -111,9 +111,32 @@ export async function selectRecipeEditorSlot(page: Page, label: string) {
   await expect(button).toHaveAttribute("aria-checked", "true");
 }
 
-/** Get ingredient name search input element at the given index */
-export function getIngredientNameInputAtIdx(page: Page, index: number) {
-  return page.locator('input[type="search"]').nth(index);
+/** Get the name of the ingredient at the given position among the recipe editor's rows */
+export function getIngredientNameAtIdx(page: Page, index: number) {
+  return getIngredientNamesInEditor(page).nth(index);
+}
+
+/** Get the recipe editor's Add ingredient button, which opens a search for the ingredient to add */
+export function getAddIngredientButton(page: Page) {
+  return page.getByTestId("recipe-add-ingredient");
+}
+
+/** Get the search field of the open ingredient picker, from Add ingredient or a row's Replace */
+export function getIngredientPickerInput(page: Page) {
+  return page.getByTestId("ingredient-picker-input");
+}
+
+/**
+ * Add the ingredient `name` to the recipe editor's shown slot as its last row: open Add
+ * ingredient, search for the name, and pick it, which the picker lists first for an exact name.
+ */
+export async function addIngredientToEditor(page: Page, name: string) {
+  await getAddIngredientButton(page).click();
+  const input = getIngredientPickerInput(page);
+  await input.fill(name);
+  await expect(page.getByTestId("ingredient-picker-option").first()).toContainText(name);
+  await input.press("Enter");
+  await expect(input).toBeHidden();
 }
 
 /** Get ingredient quantity number input element at the given index */
@@ -406,7 +429,7 @@ export function getSignupButton(page: Page) {
 /** Elements used to verify recipe paste, so they can be set up outside of benchmark loops */
 export type RecipeUpdateCheckElements = {
   ingIdx: number;
-  ingNameInput: Locator;
+  ingName: Locator;
   ingQtyInput: Locator;
   propServingTemp: Locator;
   ingCompPac: Locator;
@@ -433,12 +456,12 @@ export async function getRecipeUpdateCheckElements(
 
   const servingTempPropKey = PropKey.ServingTemp;
 
-  const ingNameInput = getIngredientNameInputAtIdx(page, ingIdx);
+  const ingName = getIngredientNameAtIdx(page, ingIdx);
   const ingQtyInput = getIngredientQtyInputAtIdx(page, ingIdx);
   const propServingTemp = getPropertiesPanelValueElement(page, servingTempPropKey, recipeIdx);
   const ingCompPac = await getCompositionBreakdownTableValueElement(page, ingIdx, CompKey.TotalPAC);
 
-  return { ingIdx, ingNameInput, ingQtyInput, propServingTemp, ingCompPac };
+  return { ingIdx, ingName, ingQtyInput, propServingTemp, ingCompPac };
 }
 
 /** Helper function to set up components for recipe update checks */
@@ -516,7 +539,7 @@ export async function expectRecipeElementsToHaveExpected(
   expected: ExpectedRecipeUpdate,
   timeout?: number,
 ) {
-  await expect(elements.ingNameInput).toHaveValue(expected.ingName, { timeout });
+  await expect(elements.ingName).toHaveText(expected.ingName, { timeout });
   await expect(elements.ingQtyInput).toHaveValue(expected.ingQty, { timeout });
   await expect(elements.propServingTemp).toHaveText(expected.servingTemp, { timeout });
   await expect(elements.ingCompPac).toHaveText(expected.ingCompPac, { timeout });
@@ -616,10 +639,10 @@ export async function pasteRecipeAndWaitForUpdate(
 /**
  * Helper function to fill a recipe into a `RecipeEditor`, based on the recipe ID
  *
- * This function selects the recipe in `RecipeEditor`, fills each ingredient name and quantity input
- * based on the recipe, but does not wait for the recipe update to be reflected in the relevant
- * components. It is the responsibility of the caller to wait for the update completion if needed,
- * e.g. by calling `expectRecipePasteCompleted`.
+ * This function selects the recipe in `RecipeEditor`, adds each ingredient of the recipe after the
+ * slot's rows and fills in its quantity, but does not wait for the recipe update to be reflected in
+ * the relevant components. It is the responsibility of the caller to wait for the update completion
+ * if needed, e.g. by calling `expectRecipePasteCompleted`.
  *
  * **Note:** This function modifies selectors to fill recipes in corresponding `RecipeEditor` slots,
  * so it may not leave components in the same state that they were before the function call.
@@ -629,12 +652,10 @@ export async function fillRecipeIntoEditor(page: Page, recipeId: RecipeID) {
 
   await waitForRecipeEditorHydrationReady(page);
 
-  for (const [ingIdx, [name, qty]] of getLightRecipe(recipeId).entries()) {
-    const ingNameInput = getIngredientNameInputAtIdx(page, ingIdx);
-    const ingQtyInput = getIngredientQtyInputAtIdx(page, ingIdx);
-
-    await ingNameInput.fill(name);
-    await ingQtyInput.fill(String(qty));
+  const rowCount = await getIngredientNamesInEditor(page).count();
+  for (const [lineIdx, [name, qty]] of getLightRecipe(recipeId).entries()) {
+    await addIngredientToEditor(page, name);
+    await getIngredientQtyInputAtIdx(page, rowCount + lineIdx).fill(String(qty));
   }
 }
 
@@ -642,27 +663,35 @@ export async function fillRecipeIntoEditor(page: Page, recipeId: RecipeID) {
  * Wait until recipe-editor hydration from local storage has settled.
  *
  * `RecipeEditor` mounts with empty rows, then rehydrates from storage in a `useEffect`. If a test
- * starts typing during that window, the hydration update can overwrite user input and produce
- * flaky assertions. We treat hydration as "ready" once the first row's name/qty inputs stay
- * unchanged for a short stability window.
+ * starts editing during that window, the hydration update can overwrite user input and produce
+ * flaky assertions. We treat hydration as "ready" once the editor's rows (their names and the
+ * first row's quantity) stay unchanged for a short stability window.
  */
 export async function waitForRecipeEditorHydrationReady(page: Page) {
-  const nameInput = getIngredientNameInputAtIdx(page, 0);
-  const qtyInput = getIngredientQtyInputAtIdx(page, 0);
-
-  await expect(nameInput).toBeVisible();
-  await expect(qtyInput).toBeVisible();
+  await expect(getAddIngredientButton(page)).toBeVisible();
 
   const stableWindowMs = 300;
   const maxWaitMs = 5000;
 
+  /** The editor's row names, and the first row's quantity if it has rows */
+  const snapshot = async () => {
+    const names = await getIngredientNamesInEditor(page).allTextContents();
+    const qty = names.length > 0 ? await getIngredientQtyInputAtIdx(page, 0).inputValue() : "";
+    return [...names, qty];
+  };
+
   await expect(async () => {
-    const valuesBefore = await Promise.all([nameInput.inputValue(), qtyInput.inputValue()]);
+    const valuesBefore = await snapshot();
     await page.waitForTimeout(stableWindowMs);
-    const valuesAfter = await Promise.all([nameInput.inputValue(), qtyInput.inputValue()]);
+    const valuesAfter = await snapshot();
 
     expect(valuesBefore).toEqual(valuesAfter);
   }).toPass({ timeout: maxWaitMs });
+}
+
+/** Get the names of every ingredient row in the recipe editor, in order */
+export function getIngredientNamesInEditor(page: Page) {
+  return page.getByTestId("recipe-editor-table-pane").locator('tbody [data-testid$="-name"]');
 }
 
 /**
@@ -694,8 +723,8 @@ export async function clearRecipeAndWaitForUpdate(page: Page, recipeId: RecipeID
   await clearButton.click();
 
   const elements = await getRecipeUpdateCheckElements(page, recipeId, ingIdx);
-  await expect(elements.ingNameInput).toHaveValue("");
-  await expect(elements.ingQtyInput).toHaveValue("");
+  await expect(elements.ingName).toHaveCount(0);
+  await expect(elements.ingQtyInput).toHaveCount(0);
 }
 
 /* eslint-disable jsdoc/check-param-names */

@@ -14,18 +14,23 @@ import { LAYOUT_VERSION, layoutFingerprint } from "@/lib/calculator-layout";
 import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
 import type { ProfileSetting } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { REACT_GRID_ROW_HEIGHT } from "@/lib/styles/sizes";
+import { REACT_GRID_ROW_HEIGHT, RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import { verifyDefined } from "@/lib/util";
 
-import { RecipeID } from "@/__tests__/assets";
+import { RecipeID, getLightRecipe, lightRecipeToText } from "@/__tests__/assets";
 import {
   makeRecipesTestName,
   makeRecipesScreenshotFilename,
   VIEWPORT_MOBILE_SMALL_PORTRAIT,
 } from "@/__tests__/visual/assets";
 import {
-  getIngredientNameInputAtIdx,
+  addIngredientToEditor,
+  getAddIngredientButton,
+  getIngredientNameAtIdx,
+  getIngredientPickerInput,
   getIngredientQtyInputAtIdx,
+  getPasteButton,
+  pasteToClipboard,
   getEvaporationInput,
   setPropertiesPanelKeyFilter,
   setPropertiesPanelDeltaToggle,
@@ -40,6 +45,7 @@ import {
   parkCursor,
   presetBalancingTargets,
   showHeaderActionButtons,
+  waitForRecipeEditorHydrationReady,
 } from "@/__tests__/e2e/util";
 import { selectOption } from "@/__tests__/e2e/select";
 import { captureFullContent } from "@/__tests__/visual/util";
@@ -426,38 +432,132 @@ test.describe("Visual Regression: Panels, Table Headers and Settings", () => {
 });
 
 test.describe("Visual Regression: Panels, Interactive States", () => {
-  test("valid ingredient input focused", async ({ page }) => {
+  test("add ingredient picker, filtered", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const nameInput = getIngredientNameInputAtIdx(page, 0);
-    await nameInput.click();
-    await nameInput.fill("Whole Milk");
-    await expect(nameInput).toHaveValue("Whole Milk");
+    await getAddIngredientButton(page).click();
+    const input = getIngredientPickerInput(page);
+    await input.fill("whole milk");
+    await expect(page.getByTestId("ingredient-picker-option").first()).toContainText("Whole Milk");
 
-    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-valid-focused.png");
+    const picker = page.locator(".popup", { has: input });
+    await expect.soft(picker).toHaveScreenshot("ingredient-picker-filtered.png");
   });
 
-  test("invalid ingredient input focused", async ({ page }) => {
+  test("ingredient row with an unknown name", async ({ page, browserName }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const nameInput = getIngredientNameInputAtIdx(page, 0);
-    await nameInput.click();
-    await nameInput.fill("Invalid Ingredient");
-    await expect(nameInput).toHaveValue("Invalid Ingredient");
+    // A pasted name that is no ingredient keeps its row, flagged, for the user to replace. (A name
+    // holding "Ingredient" would read as the header line, which a paste drops.)
+    await pasteToClipboard(page, browserName, "Unknown Food\t100");
+    await waitForRecipeEditorHydrationReady(page);
+    await getPasteButton(page).click();
+    await expect(getIngredientNameAtIdx(page, 0)).toHaveText("Unknown Food");
 
-    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-invalid-focused.png");
+    const row = page.getByTestId("recipe-row-0");
+    await expect.soft(row).toHaveScreenshot("ingredient-row-invalid.png");
   });
 
-  test("invalid ingredient input unfocused", async ({ page }) => {
+  test("ingredient row details", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    await page.getByTestId("recipe-row-0-expand").click();
+    const details = page.getByTestId("recipe-row-0-details");
+    await expect(details).toBeVisible();
+
+    await expect.soft(details).toHaveScreenshot("ingredient-row-details.png");
+  });
+
+  test("ingredient row details, narrow panel", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+    const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
+
+    // Narrower than the details' @min-[18rem] container query, so their buttons are icons alone.
+    await panel.evaluate((el) => {
+      (el as HTMLElement).style.width = "260px";
+    });
+    await page.getByTestId("recipe-row-0-expand").click();
+    const details = page.getByTestId("recipe-row-0-details");
+    await expect(details).toBeVisible();
+
+    await expect.soft(details).toHaveScreenshot("ingredient-row-details-narrow.png");
+  });
+
+  test("ingredient row hovered", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    // Hovering a row shows its grip, its lock and its remove, which a mouse otherwise doesn't see.
+    const row = page.getByTestId("recipe-row-1");
+    await row.hover();
+    await expect(page.getByTestId("recipe-row-1-grip")).toHaveCSS("opacity", "0.6");
+
+    await expect.soft(row).toHaveScreenshot("ingredient-row-hovered.png");
+  });
+
+  test("ingredient rows locked", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    // A locked row keeps its lock in view, and the Total row's lock-all reads partly locked.
+    for (const idx of [1, 3]) {
+      await page.getByTestId(`recipe-row-${idx}`).hover();
+      await page.getByTestId(`recipe-row-${idx}-lock-toggle`).click();
+      await expect(page.getByTestId(`recipe-row-${idx}-lock-toggle`)).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    }
+    await parkCursor(page);
+
+    const pane = page.getByTestId("recipe-editor-table-pane");
+    await expect.soft(pane).toHaveScreenshot("recipe-editor-rows-locked.png");
+  });
+
+  test("undo after removing an ingredient row", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    await page.getByTestId("recipe-row-2").hover();
+    await page.getByTestId("recipe-row-2-remove").click();
+    await expect(page.getByTestId("recipe-undo-remove")).toBeVisible();
+    await parkCursor(page);
+
+    const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
+    await expect.soft(panel).toHaveScreenshot("recipe-editor-panel-undo-remove.png");
+  });
+
+  test("recipe full, Add ingredient disabled", async ({ page, browserName }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const nameInput = getIngredientNameInputAtIdx(page, 0);
-    await nameInput.click();
-    await nameInput.fill("Invalid Ingredient");
-    await page.click("body");
-    await expect(nameInput).toHaveValue("Invalid Ingredient");
+    // Main twice over fills all of the editor's rows.
+    const lines = [...getLightRecipe(RecipeID.Main), ...getLightRecipe(RecipeID.Main)];
+    expect(lines).toHaveLength(RECIPE_TOTAL_ROWS);
+    await pasteToClipboard(page, browserName, lightRecipeToText(lines));
+    await waitForRecipeEditorHydrationReady(page);
+    await getPasteButton(page).click();
+    await expect(page.getByTestId("recipe-row-count")).toHaveText(
+      `${RECIPE_TOTAL_ROWS} of ${RECIPE_TOTAL_ROWS}`,
+    );
+    await expect(getAddIngredientButton(page)).toBeDisabled();
+    await parkCursor(page);
 
-    await expect.soft(nameInput).toHaveScreenshot("ingredient-input-invalid-unfocused.png");
+    const panel = await locatePanelAndExpectVisible(page, "#recipe-editor-panel");
+    await expect.soft(panel).toHaveScreenshot("recipe-editor-panel-full.png");
+  });
+
+  test("add ingredient picker, recent picks first", async ({ page }) => {
+    await page.addInitScript(
+      ([k, names]) => {
+        localStorage.setItem(k, JSON.stringify(names));
+      },
+      [STORAGE_KEYS.recentIngredients, ["Egg Yolk", "Sucrose", "Whole Milk"]] as const,
+    );
+    await goToPageAndWaitFor(page, "/calculator");
+
+    await getAddIngredientButton(page).click();
+    const input = getIngredientPickerInput(page);
+    await expect(page.getByTestId("ingredient-picker-option").first()).toContainText("Egg Yolk");
+
+    const picker = page.locator(".popup", { has: input });
+    await expect.soft(picker).toHaveScreenshot("ingredient-picker-recent.png");
   });
 
   test("valid evaporation input focused", async ({ page, browserName }) => {
@@ -498,8 +598,7 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   test("valid quantity input focused", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const nameInput = getIngredientNameInputAtIdx(page, 0);
-    await nameInput.fill("Whole Milk");
+    await addIngredientToEditor(page, "Whole Milk");
 
     const qtyInput = getIngredientQtyInputAtIdx(page, 0);
     await qtyInput.click();
@@ -509,8 +608,17 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await expect.soft(qtyInput).toHaveScreenshot("quantity-input-valid-focused.png");
   });
 
-  test("orphan quantity input focused", async ({ page }) => {
+  /** Paste a row whose name is no ingredient, so its quantity is an orphan */
+  async function pasteOrphanRow(page: Page, browserName: string) {
     await goToPageAndWaitFor(page, "/calculator");
+    await pasteToClipboard(page, browserName, "Unknown Food\t50");
+    await waitForRecipeEditorHydrationReady(page);
+    await getPasteButton(page).click();
+    await expect(getIngredientNameAtIdx(page, 0)).toHaveText("Unknown Food");
+  }
+
+  test("orphan quantity input focused", async ({ page, browserName }) => {
+    await pasteOrphanRow(page, browserName);
 
     // A quantity on a row with no valid ingredient is an orphan: it isn't counted, so it's flagged.
     const qtyInput = getIngredientQtyInputAtIdx(page, 0);
@@ -521,8 +629,8 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await expect.soft(qtyInput).toHaveScreenshot("quantity-input-orphan-focused.png");
   });
 
-  test("orphan quantity input unfocused", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/calculator");
+  test("orphan quantity input unfocused", async ({ page, browserName }) => {
+    await pasteOrphanRow(page, browserName);
 
     const qtyInput = getIngredientQtyInputAtIdx(page, 0);
     await qtyInput.click();

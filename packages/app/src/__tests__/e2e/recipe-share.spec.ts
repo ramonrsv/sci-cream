@@ -5,7 +5,7 @@ import type { LightRecipe } from "@workspace/sci-cream";
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
 import {
   fillRecipeAndWaitForUpdate,
-  getIngredientNameInputAtIdx,
+  getIngredientNameAtIdx,
   getRecipeEditorSelectedSlot,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
@@ -101,7 +101,7 @@ test.describe("Recipe Share Links", () => {
     await expect(page).toHaveURL(/\/calculator$/);
     await expect.poll(() => getRecipeEditorSelectedSlot(page)).toBe("Recipe");
 
-    await expect(getIngredientNameInputAtIdx(page, 0)).toHaveValue(String(rows[0][0]), {
+    await expect(getIngredientNameAtIdx(page, 0)).toHaveText(String(rows[0][0]), {
       timeout: EXPECT_TIMEOUT_MS,
     });
     await expect(page.getByLabel("Recipe name")).toHaveValue("To Calculator");

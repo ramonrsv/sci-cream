@@ -17,8 +17,11 @@ import {
   waitForRecipeEditorHydrationReady,
   markWindow,
   appStayed,
+  getAddIngredientButton,
+  getIngredientPickerInput,
 } from "@/__tests__/e2e/util";
 
+import { INGREDIENT_PICKER_OPTION_HEIGHT_PX } from "@/lib/styles/sizes";
 import { sleep_ms } from "@/lib/util";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
@@ -32,12 +35,15 @@ test.describe("Session Resources", () => {
   // parallel test contention; mostly a concern when running locally, as CI runs serially already.
   test.describe.configure({ mode: "serial", timeout: 30000 });
 
-  test("valid-ingredients datalist is present and has options", async ({ page }) => {
+  test("Add ingredient lists the valid ingredients", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
 
-    const datalist = page.locator("#valid-ingredients");
-    await expect(datalist).toBeAttached();
-    const optionCount = await page.locator("#valid-ingredients option").count();
+    await getAddIngredientButton(page).click();
+    await expect(getIngredientPickerInput(page)).toBeFocused();
+    // The list is virtual, rendering only the options in view, so count them by its scroll height.
+    const list = page.getByTestId("ingredient-picker-options");
+    const listHeight = await list.evaluate((el) => el.scrollHeight);
+    const optionCount = Math.round(listHeight / INGREDIENT_PICKER_OPTION_HEIGHT_PX);
     expect(optionCount).toBeGreaterThanOrEqual(88);
   });
 
@@ -127,7 +133,7 @@ test.describe("Session Resources", () => {
 
       const expected = getExpectedRecipeUpdateValues(getLightRecipe(recipeId));
       const elements = await getRecipeUpdateCheckElements(page, recipeId);
-      await expect(elements.ingNameInput).toHaveValue(expected.ingName);
+      await expect(elements.ingName).toHaveText(expected.ingName);
       await expect(elements.ingQtyInput).toHaveValue(expected.ingQty);
       await expect(elements.propServingTemp).toBeVisible();
       await expect(elements.propServingTemp).not.toHaveText(expected.servingTemp);
