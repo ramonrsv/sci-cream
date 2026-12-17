@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797529232138,
+  "lastUpdate": 1797529248495,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -987424,6 +987424,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/00370baf09986f29afb0b6b14b0b1e35185313a8"
         },
         "date": 1797527107373,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aec2201c2ed7c0a26549539a7bafd39071763523",
+          "message": "Hold the freezing curves readout column still\n\nThe readout column sized to its content, so a reading gaining or\nlosing a digit, or changing band, shifted every column in the table.\nA table shares out its spare width by content widths, so give the\ncolumn a minimum width that fits its widest reading, \"99% of mix is\nice\": its share then holds still, and it still grows with the panel.\nAdd an e2e test that its width holds as the ice share goes from 0% to\ntwo digits.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:32:57-05:00",
+          "tree_id": "368d3a341449e332eb7a74abe3e543cce9f94b97",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aec2201c2ed7c0a26549539a7bafd39071763523"
+        },
+        "date": 1797529101679,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
