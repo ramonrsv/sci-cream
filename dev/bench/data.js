@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797527252797,
+  "lastUpdate": 1797527441544,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -941198,6 +941198,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.21,
             "range": "0.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "00370baf09986f29afb0b6b14b0b1e35185313a8",
+          "message": "Keep the make-recipe checklist from collapsing\n\nThe editor panel is height-bounded on desktop, and the checklist is\nits only scroll region, so flexbox shrank it to make room for long\nnotes, sometimes to nothing. Give it a floor there, and cap the notes\nbox so long notes scroll in place.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T11:39:25-05:00",
+          "tree_id": "66d172db00efd6427e5d02874d13b825cb1a121f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/00370baf09986f29afb0b6b14b0b1e35185313a8"
+        },
+        "date": 1797527296472,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 80.02,
+            "range": "6.58",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.84,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.8,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 177,
+            "range": "11.96",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 40,
+            "range": "8.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 177,
+            "range": "11.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.47,
+            "range": "6.58",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.81,
+            "range": "0.59",
             "unit": "ms"
           }
         ]
