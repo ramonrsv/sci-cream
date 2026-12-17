@@ -773,6 +773,14 @@ body {
     @apply bg-hov text-txt-sec;
   }
 
+  /* An ingredient's category, tinted with its hue (`--cat`) as the recipe badge is; the word wears
+     ink, so weak hues stay legible. The border takes the place of `.meta-tag`'s vertical padding */
+  .category-tag {
+    @apply text-txt-prim rounded border px-1.5 py-px text-xs;
+    background-color: color-mix(in oklab, var(--cat) 22%, transparent);
+    border-color: color-mix(in oklab, var(--cat) 55%, transparent);
+  }
+
   /* A link in a sentence, underlined as a prose link is: its hue alone barely sets it apart. */
   .inline-link {
     @apply text-link underline;

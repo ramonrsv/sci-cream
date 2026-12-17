@@ -20,6 +20,7 @@ import {
 } from "@/app/_elements/ingredient-detail-body";
 import { builtInIngredientPath } from "@/lib/entry-pages";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { CategoryTag } from "@/app/_elements/category-dot";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { Markdown } from "@/app/_elements/markdown";
 
@@ -84,7 +85,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
     const category = ingredientCategory(entry);
     return (
       <span className="text-secondary flex min-w-0 items-center gap-1 text-xs">
-        {category && <span className="truncate">{category}</span>}
+        {category && <CategoryTag name={category} className="min-w-0 truncate" />}
         {isSpecEntryAlias(entry) && <span className="meta-tag shrink-0">Alias</span>}
       </span>
     );

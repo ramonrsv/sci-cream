@@ -12,6 +12,7 @@ import {
   specEntryName,
 } from "@workspace/sci-cream";
 
+import { CategoryTag } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { CompositionView } from "@/app/_elements/tables/composition";
@@ -50,7 +51,7 @@ export function IngredientMetaTags({ entry }: { entry: SpecEntryJson }) {
   const category = ingredientCategory(entry);
   return (
     <>
-      {category && <span className="meta-tag">{category}</span>}
+      {category && <CategoryTag name={category} />}
       {isSpecEntryAlias(entry) && (
         <>
           <span className="meta-tag">Alias</span>
