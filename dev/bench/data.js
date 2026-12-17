@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550947924,
+  "lastUpdate": 1797551086245,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -775371,6 +775371,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 853,
             "range": "37.83",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f3b2fb735a9c6050b0254f443809aafa4e135cb",
+          "message": "Sum six composition totals without allocating\n\nSugars, Polyols, Fibers, ArtificialSweeteners, Emulsifiers, and\nStabilizers summed their fields through iter_fields_as, and\nstruct_iterable's derived iter() builds a Vec of every field on each\ncall. One Composition::get(Water) reaches about 20 of these, so the\nFPD curves, which read Water twice at each of 100 points, allocated\nthousands of times per mix. Only LTO at opt-level 3 inlines far\nenough to remove the allocations.\n\nEach total() now destructures its struct without `..` and adds the\nfields in their declared order, so a new field won't compile until\nit's summed. Each is also a const fn now.\n\nNatively, without LTO, FPD::compute_from_composition drops from 80\nto 9 µs on the benchmarks' chocolate mix, and with LTO at opt-level\n\"z\" from 141 to 11 µs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T17:10:24-05:00",
+          "tree_id": "2b299c9f567344409538a29ade7e9540d314c004",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f3b2fb735a9c6050b0254f443809aafa4e135cb"
+        },
+        "date": 1797551004891,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 20.75,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 26.13,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 39.63,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1396.38,
+            "range": "25.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 232,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 231.13,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 462.88,
+            "range": "7.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 21604.75,
+            "range": "184.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.6,
+            "range": "1.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.55,
+            "range": "68.78",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 65.66,
+            "range": "33.49",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 681.38,
+            "range": "16.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 97.13,
+            "range": "4.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.75,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 31.88,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 217.5,
+            "range": "8.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 103.88,
+            "range": "8.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 40.95,
+            "range": "1.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.61,
+            "range": "1.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 631,
+            "range": "16.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 636.38,
+            "range": "26.31",
             "unit": "ms"
           }
         ]
