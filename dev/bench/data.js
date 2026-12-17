@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797542003117,
+  "lastUpdate": 1797542092467,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -829663,6 +829663,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1052951,
             "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c51e1f4e2b3e608a1e2a6335876bb46f5875f10b",
+          "message": "Remove chart.js from the app\n\nBoth the Compare chart and the FPD graph are now drawn as SVG, so\nnothing imports chart.js or react-chartjs-2 any more. Drop both\nfrom the app's dependencies, along with @kurkle/color in lockfile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:52-05:00",
+          "tree_id": "76aa9904f8c410009e933dc0b796050a56083369",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c51e1f4e2b3e608a1e2a6335876bb46f5875f10b"
+        },
+        "date": 1797541933236,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 50038,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 414239,
+            "range": "±1.15%",
+            "unit": "ops/sec",
+            "extra": "84 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 37658,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 881531,
+            "range": "±0.40%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
