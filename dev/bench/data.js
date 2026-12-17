@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797522072788,
+  "lastUpdate": 1797522129544,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -939971,6 +939971,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.43,
             "range": "0.26",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "161aa3b1bf963e7e97444d1efcfc583f520f96dc",
+          "message": "Update browser tests for the new editor rows\n\nThe previous commit replaced the ingredient name inputs, which the\ne2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\n- Add ingredients through the new picker in the e2e helpers and specs,\n  and in the recipe responsiveness bench\n- Add visual tests for a hovered row, locked rows with lock-all, the\n  narrow icon-only details, the Undo offer, a full recipe and the\n  picker with recent picks first\n- Count the virtual picker's rows from its scroll height\n- Rename \"Invalid Ingredient\" to \"Unknown Food\" in the tests\n- Drop the old ingredient name input visual tests\n\n**Note:** The previous commit replaced the ingredient name inputs, which\nthe e2e helpers and visual tests typed into. This updates them so App CI\npasses again; land it together with that commit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T10:35:00-05:00",
+          "tree_id": "b6168199d7467ca049cd43f9e69acbc96c65899c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/161aa3b1bf963e7e97444d1efcfc583f520f96dc"
+        },
+        "date": 1797522013682,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.3,
+            "range": "1.14",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.89,
+            "range": "0.64",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.87,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 134,
+            "range": "4.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 38,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 134,
+            "range": "4.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.61,
+            "range": "1.21",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.21,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
