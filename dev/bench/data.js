@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797542092467,
+  "lastUpdate": 1797542147580,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -948695,6 +948695,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.66,
             "range": "0.51",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c51e1f4e2b3e608a1e2a6335876bb46f5875f10b",
+          "message": "Remove chart.js from the app\n\nBoth the Compare chart and the FPD graph are now drawn as SVG, so\nnothing imports chart.js or react-chartjs-2 any more. Drop both\nfrom the app's dependencies, along with @kurkle/color in lockfile.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:52-05:00",
+          "tree_id": "76aa9904f8c410009e933dc0b796050a56083369",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c51e1f4e2b3e608a1e2a6335876bb46f5875f10b"
+        },
+        "date": 1797541997788,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.15,
+            "range": "8.51",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.26,
+            "range": "7.23",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.23,
+            "range": "7.25",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 168.5,
+            "range": "16.18",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 168.5,
+            "range": "16.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.49,
+            "range": "8.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.74,
+            "range": "0.57",
             "unit": "ms"
           }
         ]
