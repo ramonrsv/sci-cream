@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797536936085,
+  "lastUpdate": 1797536984605,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -897649,6 +897649,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1328.7,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.16,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2ca184abce01eb7ea47218eb5b22f374403a425a",
+          "message": "Draw the Compare chart as SVG\n\nThe Compare chart drew each property on a chart.js canvas, with the\nreferences and the target as floating ticks that were hard to read\nwithout a bar to anchor them.\n\nDraw it as SVG in React instead, as a bullet graph per property. A\nneutral track spans the property's scale, shaded yellow over the\nacceptable range and green over the ideal one, behind every mark.\nFrom the track's base, the main recipe is a bar in its status color,\nand each reference a thin gray line ending in a tick, the first darker\nthan the second. The target is a short ink tick across the main bar.\nThe main value prints beside the track in its status ink, and each\nproperty's title names all its values for hover and screen readers.\nColumns run vertically with the main bar on the left; a portrait panel\nturns them into rows, as before.\n\nThe drawing lives in properties-plot.tsx as PropertiesPlot, with its\nsizes and colors. PropertiesBarChart and PropertiesChartView stay in\nproperties-chart.tsx, reading the values and laying out the panel.\n\nColors come from theme tokens, so a theme switch needs no repaint. The\nbar's status color sits behind one constant, so a dark bar is a\none-line change. Port the tests to the DOM, and drop the two color\nconstants only the canvas used. chart.js stays for the FPD graph.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T13:59:51-05:00",
+          "tree_id": "5e9673eb02d75802a6d2fdb9ff466d1c048ac9b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2ca184abce01eb7ea47218eb5b22f374403a425a"
+        },
+        "date": 1797536839141,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 854.33,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1021.54,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 827.95,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 995.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 879.26,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1046.47,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 806.88,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 974.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 808.52,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 975.73,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1266.15,
             "unit": "KB"
           },
           {
