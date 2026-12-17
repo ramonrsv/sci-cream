@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797532261757,
+  "lastUpdate": 1797532292257,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -989622,6 +989622,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/41a01b3e888256972c8d06734b350858bae59c07"
         },
         "date": 1797530415835,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c0df94c2553ff45544e4105faf20177d1bc8dfa1",
+          "message": "Draw the editor rows' grip over the category dot\n\nThe grip had a column of its own, which pushed every row's chevron,\ndot and name about 18px to the right even while it was hidden. The\ngrip now lies over the category dot and shows in its place, in the\ncategory's colour, on hover and on keyboard focus. Rows start at the\ncell's edge again, so names get the width back.\n\nThe grip stays a separate button before the disclosure, so Tab order\nand screen-reader labels are unchanged, and the disclosure keeps the\nchevron, dot and name as one button. On touch, with no hover, the dot\nstays shown and is the grip; Up and Down in the details still move\nthe row. The details lose their indent, which lined them up with the\nchevron after the grip's column.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:49:16-05:00",
+          "tree_id": "42cdfffffe2015d0748a3630aa003f25cba2630b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c0df94c2553ff45544e4105faf20177d1bc8dfa1"
+        },
+        "date": 1797532186021,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
