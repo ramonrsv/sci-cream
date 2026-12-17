@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797540166335,
+  "lastUpdate": 1797540188542,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -993043,6 +993043,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/2ca184abce01eb7ea47218eb5b22f374403a425a"
         },
         "date": 1797536748227,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1386.6,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 419.3,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2171.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 674.03,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 809.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2731.44,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1b14d0d6c62d4fb7af39a1b1c2fda9fcf37753e3",
+          "message": "Add a fixed-height readout to the Compare chart\n\nReplace the chart legend with a readout for the selected property.\nIt has three rows: the property name, the main recipe beside the\ntarget, and the two references. Hovering, tapping, the arrow keys\nand Home/End move between properties.\n\nThe readout keeps the same height whether or not a target or\nreferences are present, so the panel layout doesn't shift. Long\nrecipe names are truncated with the full name on hover, and an\nempty readout keeps the names with dashes for values.\n\nThe readout lives in properties-readout.tsx, beside the plot in\nproperties-plot.tsx. chart-legend.tsx is removed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:44-05:00",
+          "tree_id": "ffd0837b62068501554b55d6844b74904e9d498e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1b14d0d6c62d4fb7af39a1b1c2fda9fcf37753e3"
+        },
+        "date": 1797540041132,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
