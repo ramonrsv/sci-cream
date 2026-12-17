@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550726913,
+  "lastUpdate": 1797550799796,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -151488,6 +151488,204 @@ window.BENCHMARK_DATA = {
           {
             "name": "fast_interpolate_pairs(near_end)",
             "value": 14,
+            "range": "± 0",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7",
+          "message": "Generate f64 composition boilerplate by macro\n\nThe all-f64 composition structs each listed their fields by hand in\nempty(), field-update methods, total(), scale(), add(), and AbsDiffEq,\nand their weighted sums, such as to_pod(), to_pac(), energy(), and\nto_texture(), multiplied fields by constants by position, so a new\nfield compiled and was silently left out of them.\n\ncomposition/util.rs, which absorbs field_update.rs, now generates\nthese from one list of fields, which to_array() checks against the\nstruct by destructuring it without `..`:\n\n- f64_fields! generates empty(), new(), the field-update methods,\n  FIELD_COUNT, to_array(), and the ScaleComponents, AbsDiffEq, and\n  Default impls, for Fats, PAC, Texture, and Alcohol.\n- f64_breakdown! adds total() and dot(), for the structs whose fields\n  are parts of a whole: Sugars, Polyols, ArtificialSweeteners,\n  Emulsifiers, Fibers, Stabilizers, and MilkProteins.\n- impl_scale_components! and impl_abs_diff_eq! take any fields with\n  those impls of their own, as f64 now has ScaleComponents, and back\n  the two above; SimpleProteins uses them alone, as a field-update\n  method named after its `total` field would shadow ProteinComponents.\n\nEach weighted sum is now dot() against a weights constant, a struct\nliteral naming every field, with 0.0 and a note for those excluded.\nPAC::total() destructures to exclude hardness_factor explicitly.\nValidate reads to_array() instead of allocating a Vec, as AbsDiffEq\nno longer does either.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:04:38-05:00",
+          "tree_id": "1be7a673122ac2e59ceb6d4bc6fd9e4a29e2955e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7"
+        },
+        "date": 1797550693720,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "bridge.calculate_recipe_composition",
+            "value": 3293,
+            "range": "± 33",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "bridge.calculate_recipe_mix_properties",
+            "value": 14712,
+            "range": "± 114",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "recipe.calculate_composition",
+            "value": 2104,
+            "range": "± 24",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "recipe.calculate_mix_properties",
+            "value": 13574,
+            "range": "± 224",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "sweetener_spec_to_composition",
+            "value": 253,
+            "range": "± 1",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_simple_spec_to_composition(milk)",
+            "value": 272,
+            "range": "± 2",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(milk_g)",
+            "value": 332,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(milk_ml)",
+            "value": 366,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(sweet_g)",
+            "value": 329,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_label_spec_to_composition(sweet_ml)",
+            "value": 490,
+            "range": "± 4",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_sheet_spec_to_composition(milk)",
+            "value": 293,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "dairy_sheet_spec_to_composition(sweet)",
+            "value": 296,
+            "range": "± 4",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "balance_compositions_nalgebra(recipe...)",
+            "value": 29281,
+            "range": "± 265",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "balance_compositions_nnls(recipe...)",
+            "value": 29696,
+            "range": "± 229",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "validate_balancing_targets(native_keys)",
+            "value": 178723689,
+            "range": "± 516919",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "validate_balancing_targets(typical_keys)",
+            "value": 431724,
+            "range": "± 1772",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/get_sweep",
+            "value": 1578,
+            "range": "± 14",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/fast_get_sweep",
+            "value": 33,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_composition/build",
+            "value": 1275,
+            "range": "± 5",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Interpolation, Goff & Hartel)",
+            "value": 7376,
+            "range": "± 23",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Polynomial, Goff & Hartel)",
+            "value": 5844,
+            "range": "± 28",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Interpolation, Sci-Cream)",
+            "value": 10597,
+            "range": "± 69",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "compute_fpd_curves(Polynomial, Sci-Cream)",
+            "value": 8596,
+            "range": "± 93",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(sweep)",
+            "value": 212206,
+            "range": "± 696",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(sweep)",
+            "value": 11804,
+            "range": "± 28",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(near_start)",
+            "value": 2,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "interpolate_pairs(near_end)",
+            "value": 406,
+            "range": "± 1",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(near_start)",
+            "value": 11,
+            "range": "± 0",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "fast_interpolate_pairs(near_end)",
+            "value": 11,
             "range": "± 0",
             "unit": "ns/iter"
           }
