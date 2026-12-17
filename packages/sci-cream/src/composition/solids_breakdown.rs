@@ -108,12 +108,16 @@ impl<P: ProteinComponents> SolidsBreakdown<P> {
     /// Calculates the total solids content, by summing the solids content from all components
     #[must_use]
     pub fn total(&self) -> f64 {
-        self.fats.total
-            + self.carbohydrates.total()
-            + self.proteins.total()
-            + self.minerals
-            + self.artificial_sweeteners.total()
-            + self.others
+        let Self {
+            fats,
+            carbohydrates,
+            proteins,
+            minerals,
+            artificial_sweeteners,
+            others,
+        } = self;
+
+        fats.total + carbohydrates.total() + proteins.total() + *minerals + artificial_sweeteners.total() + *others
     }
 
     /// Converts to a [`SolidsBreakdown<SimpleProteins>`], reducing the source-specific protein
@@ -165,20 +169,38 @@ impl<P: ProteinComponents> SolidsBreakdown<P> {
     /// components, e.g. due to the presence of "other" polyols with unknown energy contributions.
     pub fn energy(&self) -> Result<f64> {
         // `minerals` carry no energy and `others` is intentionally omitted; see docs above
-        Ok(self.fats.energy()
-            + self.carbohydrates.energy()?
-            + (self.proteins.total() * constants::energy::PROTEINS)
-            + self.artificial_sweeteners.energy()?)
+        let Self {
+            fats,
+            carbohydrates,
+            proteins,
+            minerals: _,
+            artificial_sweeteners,
+            others: _,
+        } = self;
+
+        Ok(fats.energy()
+            + carbohydrates.energy()?
+            + (proteins.total() * constants::energy::PROTEINS)
+            + artificial_sweeteners.energy()?)
     }
 }
 
 impl<P: ProteinComponents> Validate for SolidsBreakdown<P> {
     fn validate(&self) -> Result<()> {
-        self.fats.validate()?;
-        self.carbohydrates.validate()?;
-        self.proteins.validate()?;
-        self.artificial_sweeteners.validate()?;
-        verify_are_positive(&[self.minerals, self.others])?;
+        let Self {
+            fats,
+            carbohydrates,
+            proteins,
+            minerals,
+            artificial_sweeteners,
+            others,
+        } = self;
+
+        fats.validate()?;
+        carbohydrates.validate()?;
+        proteins.validate()?;
+        artificial_sweeteners.validate()?;
+        verify_are_positive(&[*minerals, *others])?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
     }

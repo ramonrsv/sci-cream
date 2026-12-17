@@ -59,7 +59,13 @@ impl Sweeteners {
     /// It forwards to the `total` methods of the individual components and sums the results.
     #[must_use]
     pub fn total(&self) -> f64 {
-        self.sugars.total() + self.polyols.total() + self.artificial.total()
+        let Self {
+            sugars,
+            polyols,
+            artificial,
+        } = self;
+
+        sugars.total() + polyols.total() + artificial.total()
     }
 
     /// Calculates the [POD](crate::docs#pod) contributions of all the sweeteners in this struct
@@ -71,7 +77,13 @@ impl Sweeteners {
     /// Returns an [`Error::CannotComputePOD`] if POD calculations fail for any of the components,
     /// e.g. due to the presence of "other" sugars or polyols with unknown POD contributions.
     pub fn to_pod(&self) -> Result<f64> {
-        Ok(self.sugars.to_pod()? + self.polyols.to_pod()? + self.artificial.to_pod()?)
+        let Self {
+            sugars,
+            polyols,
+            artificial,
+        } = self;
+
+        Ok(sugars.to_pod()? + polyols.to_pod()? + artificial.to_pod()?)
     }
 
     /// Calculates the [PAC](crate::docs#pac-afp-fpdf-se) contributions of all the sweeteners in
@@ -84,15 +96,27 @@ impl Sweeteners {
     /// Returns an [`Error::CannotComputePAC`] if PAC calculations fail for any of the components,
     /// e.g. due to the presence of "other" sugars or polyols with unknown PAC contributions.
     pub fn to_pac(&self) -> Result<f64> {
-        Ok(self.sugars.to_pac()? + self.polyols.to_pac()? + self.artificial.to_pac()?)
+        let Self {
+            sugars,
+            polyols,
+            artificial,
+        } = self;
+
+        Ok(sugars.to_pac()? + polyols.to_pac()? + artificial.to_pac()?)
     }
 }
 
 impl Validate for Sweeteners {
     fn validate(&self) -> Result<()> {
-        self.sugars.validate()?;
-        self.polyols.validate()?;
-        self.artificial.validate()?;
+        let Self {
+            sugars,
+            polyols,
+            artificial,
+        } = self;
+
+        sugars.validate()?;
+        polyols.validate()?;
+        artificial.validate()?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
     }

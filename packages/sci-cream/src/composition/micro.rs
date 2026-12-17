@@ -64,10 +64,16 @@ impl Micro {
 
 impl Validate for Micro {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&[self.salt])?;
-        self.stabilizers.validate()?;
-        self.emulsifiers.validate()?;
-        verify_is_within_100_percent(self.salt + self.stabilizers.total() + self.emulsifiers.total())?;
+        let Self {
+            salt,
+            stabilizers,
+            emulsifiers,
+        } = self;
+
+        verify_are_positive(&[*salt])?;
+        stabilizers.validate()?;
+        emulsifiers.validate()?;
+        verify_is_within_100_percent(*salt + stabilizers.total() + emulsifiers.total())?;
         Ok(())
     }
 }

@@ -85,7 +85,15 @@ impl Solids {
     /// Calculates the total solids content of the mix, independent of ingredient category
     #[must_use]
     pub fn total(&self) -> f64 {
-        self.milk.total() + self.egg.total() + self.cocoa.total() + self.nut.total() + self.other.total()
+        let Self {
+            milk,
+            egg,
+            cocoa,
+            nut,
+            other,
+        } = self;
+
+        milk.total() + egg.total() + cocoa.total() + nut.total() + other.total()
     }
 
     /// Calculates the overall breakdown of solid components, independent of ingredient category
@@ -100,22 +108,37 @@ impl Solids {
     /// [`SolidsBreakdown::to_simple`]; the aggregate carries only the combined protein total.
     #[must_use]
     pub fn all(&self) -> SolidsBreakdown<SimpleProteins> {
-        self.milk
-            .to_simple()
-            .add(&self.egg.all())
-            .add(&self.cocoa.to_simple())
-            .add(&self.nut.to_simple())
-            .add(&self.other.to_simple())
+        let Self {
+            milk,
+            egg,
+            cocoa,
+            nut,
+            other,
+        } = self;
+
+        milk.to_simple()
+            .add(&egg.all())
+            .add(&cocoa.to_simple())
+            .add(&nut.to_simple())
+            .add(&other.to_simple())
     }
 }
 
 impl Validate for Solids {
     fn validate(&self) -> Result<()> {
-        self.milk.validate()?;
-        self.egg.validate()?;
-        self.cocoa.validate()?;
-        self.nut.validate()?;
-        self.other.validate()?;
+        let Self {
+            milk,
+            egg,
+            cocoa,
+            nut,
+            other,
+        } = self;
+
+        milk.validate()?;
+        egg.validate()?;
+        cocoa.validate()?;
+        nut.validate()?;
+        other.validate()?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
     }

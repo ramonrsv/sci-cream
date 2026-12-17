@@ -807,13 +807,23 @@ impl Composition {
 
 impl Validate for Composition {
     fn validate(&self) -> Result<()> {
-        self.solids.validate()?;
-        self.micro.validate()?;
-        self.alcohol.validate()?;
-        self.pac.validate()?;
-        self.texture.validate()?;
-        verify_are_positive(&[self.energy, self.pod])?;
-        verify_is_within_100_percent(self.solids.total() + self.alcohol.by_weight)?;
+        let Self {
+            energy,
+            solids,
+            micro,
+            alcohol,
+            pod,
+            pac,
+            texture,
+        } = self;
+
+        solids.validate()?;
+        micro.validate()?;
+        alcohol.validate()?;
+        pac.validate()?;
+        texture.validate()?;
+        verify_are_positive(&[*energy, *pod])?;
+        verify_is_within_100_percent(solids.total() + alcohol.by_weight)?;
         Ok(())
     }
 }

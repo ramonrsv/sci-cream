@@ -55,20 +55,26 @@ impl EggSolids {
     /// Total egg solids, white plus yolk
     #[must_use]
     pub fn total(&self) -> f64 {
-        self.white.total() + self.yolk.total()
+        let Self { white, yolk } = self;
+
+        white.total() + yolk.total()
     }
 
     /// Overall breakdown of the egg solids, the sum of both parts, as used by [`Solids::all`]
     #[must_use]
     pub fn all(&self) -> SimpleSolids {
-        self.white.add(&self.yolk)
+        let Self { white, yolk } = self;
+
+        white.add(yolk)
     }
 }
 
 impl Validate for EggSolids {
     fn validate(&self) -> Result<()> {
-        self.white.validate()?;
-        self.yolk.validate()?;
+        let Self { white, yolk } = self;
+
+        white.validate()?;
+        yolk.validate()?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
     }
