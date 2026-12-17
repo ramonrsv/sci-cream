@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550644129,
+  "lastUpdate": 1797550721806,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -901673,6 +901673,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1263.31,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.21,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7",
+          "message": "Generate f64 composition boilerplate by macro\n\nThe all-f64 composition structs each listed their fields by hand in\nempty(), field-update methods, total(), scale(), add(), and AbsDiffEq,\nand their weighted sums, such as to_pod(), to_pac(), energy(), and\nto_texture(), multiplied fields by constants by position, so a new\nfield compiled and was silently left out of them.\n\ncomposition/util.rs, which absorbs field_update.rs, now generates\nthese from one list of fields, which to_array() checks against the\nstruct by destructuring it without `..`:\n\n- f64_fields! generates empty(), new(), the field-update methods,\n  FIELD_COUNT, to_array(), and the ScaleComponents, AbsDiffEq, and\n  Default impls, for Fats, PAC, Texture, and Alcohol.\n- f64_breakdown! adds total() and dot(), for the structs whose fields\n  are parts of a whole: Sugars, Polyols, ArtificialSweeteners,\n  Emulsifiers, Fibers, Stabilizers, and MilkProteins.\n- impl_scale_components! and impl_abs_diff_eq! take any fields with\n  those impls of their own, as f64 now has ScaleComponents, and back\n  the two above; SimpleProteins uses them alone, as a field-update\n  method named after its `total` field would shadow ProteinComponents.\n\nEach weighted sum is now dot() against a weights constant, a struct\nliteral naming every field, with 0.0 and a note for those excluded.\nPAC::total() destructures to exclude hardness_factor explicitly.\nValidate reads to_array() instead of allocating a Vec, as AbsDiffEq\nno longer does either.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:04:38-05:00",
+          "tree_id": "1be7a673122ac2e59ceb6d4bc6fd9e4a29e2955e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8c410bea37c3e933ccf5b4e75ec242d5de3b3ce7"
+        },
+        "date": 1797550635579,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 859.02,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1026.23,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 831.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 999.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 883.3,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1050.51,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 810.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 978.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 812.56,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 979.78,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1270.85,
             "unit": "KB"
           },
           {
