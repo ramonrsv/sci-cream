@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797529531827,
+  "lastUpdate": 1797530143776,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -768751,6 +768751,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 949.25,
             "range": "36.75",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aec2201c2ed7c0a26549539a7bafd39071763523",
+          "message": "Hold the freezing curves readout column still\n\nThe readout column sized to its content, so a reading gaining or\nlosing a digit, or changing band, shifted every column in the table.\nA table shares out its spare width by content widths, so give the\ncolumn a minimum width that fits its widest reading, \"99% of mix is\nice\": its share then holds still, and it still grows with the panel.\nAdd an e2e test that its width holds as the ice share goes from 0% to\ntwo digits.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:32:57-05:00",
+          "tree_id": "368d3a341449e332eb7a74abe3e543cce9f94b97",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aec2201c2ed7c0a26549539a7bafd39071763523"
+        },
+        "date": 1797530040357,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 25.63,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 33.13,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 44.88,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1787.25,
+            "range": "28.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 277.75,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 293.38,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 549.88,
+            "range": "3.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 26753.38,
+            "range": "127.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63.47,
+            "range": "2.62",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.87,
+            "range": "74.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 74.25,
+            "range": "39.98",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 691.38,
+            "range": "22.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 97.5,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.25,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 34.13,
+            "range": "3.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 222.13,
+            "range": "17.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 95.25,
+            "range": "6.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 33.37,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.18,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 683.88,
+            "range": "18.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 717.75,
+            "range": "15.23",
             "unit": "ms"
           }
         ]
