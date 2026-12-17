@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797532426024,
+  "lastUpdate": 1797532553083,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -944411,6 +944411,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.58,
             "range": "0.51",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c0df94c2553ff45544e4105faf20177d1bc8dfa1",
+          "message": "Draw the editor rows' grip over the category dot\n\nThe grip had a column of its own, which pushed every row's chevron,\ndot and name about 18px to the right even while it was hidden. The\ngrip now lies over the category dot and shows in its place, in the\ncategory's colour, on hover and on keyboard focus. Rows start at the\ncell's edge again, so names get the width back.\n\nThe grip stays a separate button before the disclosure, so Tab order\nand screen-reader labels are unchanged, and the disclosure keeps the\nchevron, dot and name as one button. On touch, with no hover, the dot\nstays shown and is the grip; Up and Down in the details still move\nthe row. The details lose their indent, which lined them up with the\nchevron after the grip's column.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:49:16-05:00",
+          "tree_id": "42cdfffffe2015d0748a3630aa003f25cba2630b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c0df94c2553ff45544e4105faf20177d1bc8dfa1"
+        },
+        "date": 1797532399906,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.59,
+            "range": "4.71",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.99,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.93,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 166.5,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 32,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 166.5,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.08,
+            "range": "4.70",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.08,
+            "range": "0.50",
             "unit": "ms"
           }
         ]
