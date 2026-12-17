@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, SimpleSolids, SolidsBreakdown, field_update::field_update_methods},
+    composition::{ScaleComponents, SimpleSolids, SolidsBreakdown, util::field_update_methods},
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
 };

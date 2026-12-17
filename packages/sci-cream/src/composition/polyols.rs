@@ -1,15 +1,13 @@
 //! [`Polyols`] struct and related functionality, representing the breakdown of sugar alcohol
 //! (polyol) sweeteners in an ingredient or mix
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_breakdown,
     constants,
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -53,47 +51,49 @@ pub struct Polyols {
     pub other: f64,
 }
 
+f64_breakdown! {
+    Polyols {
+        erythritol,
+        maltitol,
+        sorbitol,
+        xylitol,
+        other,
+    }
+}
+
 impl Polyols {
-    /// Creates an empty `Polyols` struct with all fields set to zero (i.e. 0g of all polyols)
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            erythritol: 0.0,
-            maltitol: 0.0,
-            sorbitol: 0.0,
-            xylitol: 0.0,
-            other: 0.0,
-        }
-    }
+    /// Energy of each polyol, in kcal/g, for [`energy`](Self::energy)
+    ///
+    /// `other` is unknown, so `energy` returns an error for it
+    const ENERGY_WEIGHTS: Self = Self {
+        erythritol: constants::energy::ERYTHRITOL,
+        maltitol: constants::energy::MALTITOL,
+        sorbitol: constants::energy::SORBITOL,
+        xylitol: constants::energy::XYLITOL,
+        other: 0.0,
+    };
 
-    /// Creates a new empty `Polyols` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
+    /// [POD](crate::docs#pod) of each polyol, for [`to_pod`](Self::to_pod)
+    ///
+    /// `other` is unknown, so `to_pod` returns an error for it
+    const POD_WEIGHTS: Self = Self {
+        erythritol: constants::pod::ERYTHRITOL,
+        maltitol: constants::pod::MALTITOL,
+        sorbitol: constants::pod::SORBITOL,
+        xylitol: constants::pod::XYLITOL,
+        other: 0.0,
+    };
 
-    field_update_methods! {
-        erythritol: f64,
-        maltitol: f64,
-        sorbitol: f64,
-        xylitol: f64,
-        other: f64,
-    }
-
-    /// Calculates the total polyol content, in grams per 100g of mix, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            erythritol,
-            maltitol,
-            sorbitol,
-            xylitol,
-            other,
-        } = *self;
-
-        erythritol + maltitol + sorbitol + xylitol + other
-    }
+    /// [PAC](crate::docs#pac-afp-fpdf-se) of each polyol, for [`to_pac`](Self::to_pac)
+    ///
+    /// `other` is unknown, so `to_pac` returns an error for it
+    const PAC_WEIGHTS: Self = Self {
+        erythritol: constants::pac::ERYTHRITOL,
+        maltitol: constants::pac::MALTITOL,
+        sorbitol: constants::pac::SORBITOL,
+        xylitol: constants::pac::XYLITOL,
+        other: 0.0,
+    };
 
     /// Calculates the total energy contributed by the polyols, in kcal per 100g of mix
     ///
@@ -107,14 +107,7 @@ impl Polyols {
             return Err(Error::CannotComputeEnergy("Cannot compute energy with other polyols".to_string()));
         }
 
-        Ok([
-            self.erythritol * constants::energy::ERYTHRITOL,
-            self.maltitol * constants::energy::MALTITOL,
-            self.sorbitol * constants::energy::SORBITOL,
-            self.xylitol * constants::energy::XYLITOL,
-        ]
-        .into_iter()
-        .sum::<f64>())
+        Ok(self.dot(&Self::ENERGY_WEIGHTS))
     }
 
     /// Calculates the [POD](crate::docs#pod) contributions of the polyols, in terms of sucrose
@@ -130,15 +123,7 @@ impl Polyols {
             return Err(Error::CannotComputePOD("Cannot compute POD with other polyols".to_string()));
         }
 
-        Ok([
-            self.erythritol * constants::pod::ERYTHRITOL,
-            self.maltitol * constants::pod::MALTITOL,
-            self.sorbitol * constants::pod::SORBITOL,
-            self.xylitol * constants::pod::XYLITOL,
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::POD_WEIGHTS) / 100.0)
     }
 
     /// Calculates the [PAC](crate::docs#pac-afp-fpdf-se) contributions of the polyols, in terms of
@@ -154,63 +139,15 @@ impl Polyols {
             return Err(Error::CannotComputePAC("Cannot compute PAC with other polyols".to_string()));
         }
 
-        Ok([
-            self.erythritol * constants::pac::ERYTHRITOL,
-            self.maltitol * constants::pac::MALTITOL,
-            self.sorbitol * constants::pac::SORBITOL,
-            self.xylitol * constants::pac::XYLITOL,
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::PAC_WEIGHTS) / 100.0)
     }
 }
 
 impl Validate for Polyols {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Polyols {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            erythritol: self.erythritol * factor,
-            maltitol: self.maltitol * factor,
-            sorbitol: self.sorbitol * factor,
-            xylitol: self.xylitol * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            erythritol: self.erythritol + other.erythritol,
-            maltitol: self.maltitol + other.maltitol,
-            sorbitol: self.sorbitol + other.sorbitol,
-            xylitol: self.xylitol + other.xylitol,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for Polyols {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Polyols {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -224,7 +161,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Polyols, f64); 5] = [
         |v, ec| v.erythritol += ec,

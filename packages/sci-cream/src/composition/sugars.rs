@@ -1,15 +1,13 @@
 //! [`Sugars`] struct and related functionality, representing the sugars present in an ingredient or
 //! mix, including monosaccharides, disaccharides, and other sugars.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_breakdown,
     constants,
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -62,56 +60,47 @@ pub struct Sugars {
     pub other: f64,
 }
 
+f64_breakdown! {
+    Sugars {
+        glucose,
+        fructose,
+        galactose,
+        sucrose,
+        lactose,
+        maltose,
+        trehalose,
+        other,
+    }
+}
+
 impl Sugars {
-    /// Creates an empty `Sugars` struct with all fields set to zero (i.e. 0g of all sugars)
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            glucose: 0.0,
-            fructose: 0.0,
-            galactose: 0.0,
-            sucrose: 0.0,
-            lactose: 0.0,
-            maltose: 0.0,
-            trehalose: 0.0,
-            other: 0.0,
-        }
-    }
+    /// [POD](crate::docs#pod) of each sugar, for [`to_pod`](Self::to_pod)
+    ///
+    /// `other` is unknown, so `to_pod` returns an error for it
+    const POD_WEIGHTS: Self = Self {
+        glucose: constants::pod::GLUCOSE,
+        fructose: constants::pod::FRUCTOSE,
+        galactose: constants::pod::GALACTOSE,
+        sucrose: constants::pod::SUCROSE,
+        lactose: constants::pod::LACTOSE,
+        maltose: constants::pod::MALTOSE,
+        trehalose: constants::pod::TREHALOSE,
+        other: 0.0,
+    };
 
-    /// Creates a new empty `Sugars` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        glucose: f64,
-        fructose: f64,
-        galactose: f64,
-        sucrose: f64,
-        lactose: f64,
-        maltose: f64,
-        trehalose: f64,
-        other: f64,
-    }
-
-    /// Calculates the total sugar content, in grams per 100g of mix, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            glucose,
-            fructose,
-            galactose,
-            sucrose,
-            lactose,
-            maltose,
-            trehalose,
-            other,
-        } = *self;
-
-        glucose + fructose + galactose + sucrose + lactose + maltose + trehalose + other
-    }
+    /// [PAC](crate::docs#pac-afp-fpdf-se) of each sugar, for [`to_pac`](Self::to_pac)
+    ///
+    /// `other` is unknown, so `to_pac` returns an error for it
+    const PAC_WEIGHTS: Self = Self {
+        glucose: constants::pac::GLUCOSE,
+        fructose: constants::pac::FRUCTOSE,
+        galactose: constants::pac::GALACTOSE,
+        sucrose: constants::pac::SUCROSE,
+        lactose: constants::pac::LACTOSE,
+        maltose: constants::pac::MALTOSE,
+        trehalose: constants::pac::TREHALOSE,
+        other: 0.0,
+    };
 
     /// Calculates the total energy contributed by the sugars, in kcal per 100g of mix
     #[must_use]
@@ -132,18 +121,7 @@ impl Sugars {
             return Err(Error::CannotComputePOD("Other sugars should be zero".to_string()));
         }
 
-        Ok([
-            self.glucose * constants::pod::GLUCOSE,
-            self.fructose * constants::pod::FRUCTOSE,
-            self.galactose * constants::pod::GALACTOSE,
-            self.sucrose * constants::pod::SUCROSE,
-            self.lactose * constants::pod::LACTOSE,
-            self.maltose * constants::pod::MALTOSE,
-            self.trehalose * constants::pod::TREHALOSE,
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::POD_WEIGHTS) / 100.0)
     }
 
     /// Calculates the [PAC](crate::docs#pac-afp-fpdf-se) contributions of the sugars, in terms of
@@ -159,72 +137,15 @@ impl Sugars {
             return Err(Error::CannotComputePAC("Unspecified sugars should be zero".to_string()));
         }
 
-        Ok([
-            self.glucose * constants::pac::GLUCOSE,
-            self.fructose * constants::pac::FRUCTOSE,
-            self.galactose * constants::pac::GALACTOSE,
-            self.sucrose * constants::pac::SUCROSE,
-            self.lactose * constants::pac::LACTOSE,
-            self.maltose * constants::pac::MALTOSE,
-            self.trehalose * constants::pac::TREHALOSE,
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::PAC_WEIGHTS) / 100.0)
     }
 }
 
 impl Validate for Sugars {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Sugars {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            glucose: self.glucose * factor,
-            fructose: self.fructose * factor,
-            galactose: self.galactose * factor,
-            sucrose: self.sucrose * factor,
-            lactose: self.lactose * factor,
-            maltose: self.maltose * factor,
-            trehalose: self.trehalose * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            glucose: self.glucose + other.glucose,
-            fructose: self.fructose + other.fructose,
-            galactose: self.galactose + other.galactose,
-            sucrose: self.sucrose + other.sucrose,
-            lactose: self.lactose + other.lactose,
-            maltose: self.maltose + other.maltose,
-            trehalose: self.trehalose + other.trehalose,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for Sugars {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Sugars {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -238,7 +159,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Sugars, f64); 8] = [
         |v, ec| v.glucose += ec,

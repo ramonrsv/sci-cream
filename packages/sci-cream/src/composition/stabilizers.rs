@@ -1,12 +1,11 @@
 //! [`Stabilizers`] struct and related functionality, independently tracking stabilizer components
 //! of an ingredient or mix, which have an important effect on ice cream properties
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, Texture, field_update::field_update_methods},
+    composition::{Texture, util::f64_breakdown},
     constants::stabilization::{
         STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE, STABILIZER_STRENGTH_CARRAGEENANS, STABILIZER_STRENGTH_CORNSTARCH,
         STABILIZER_STRENGTH_GELATIN, STABILIZER_STRENGTH_GUAR_GUM, STABILIZER_STRENGTH_LOCUST_BEAN_GUM,
@@ -14,7 +13,6 @@ use crate::{
         STABILIZER_STRENGTH_TARA_GUM, STABILIZER_STRENGTH_XANTHAN_GUM,
     },
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -88,79 +86,41 @@ pub struct Stabilizers {
     pub other: f64,
 }
 
+f64_breakdown! {
+    Stabilizers {
+        cornstarch,
+        tapioca_starch,
+        pectin,
+        gelatin,
+        locust_bean_gum,
+        guar_gum,
+        carrageenans,
+        carboxymethyl_cellulose,
+        xanthan_gum,
+        sodium_alginate,
+        tara_gum,
+        other,
+    }
+}
+
 impl Stabilizers {
-    /// Creates an empty [`Stabilizers`] struct with all fields set to 0.
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            cornstarch: 0.0,
-            tapioca_starch: 0.0,
-            pectin: 0.0,
-            gelatin: 0.0,
-            locust_bean_gum: 0.0,
-            guar_gum: 0.0,
-            carrageenans: 0.0,
-            carboxymethyl_cellulose: 0.0,
-            xanthan_gum: 0.0,
-            sodium_alginate: 0.0,
-            tara_gum: 0.0,
-            other: 0.0,
-        }
-    }
-
-    /// Creates a new empty [`Stabilizers`] struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        cornstarch: f64,
-        tapioca_starch: f64,
-        pectin: f64,
-        gelatin: f64,
-        locust_bean_gum: f64,
-        guar_gum: f64,
-        carrageenans: f64,
-        carboxymethyl_cellulose: f64,
-        xanthan_gum: f64,
-        sodium_alginate: f64,
-        tara_gum: f64,
-        other: f64,
-    }
-
-    /// Calculates the total stabilizer content, in grams per 100g of mix, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            cornstarch,
-            tapioca_starch,
-            pectin,
-            gelatin,
-            locust_bean_gum,
-            guar_gum,
-            carrageenans,
-            carboxymethyl_cellulose,
-            xanthan_gum,
-            sodium_alginate,
-            tara_gum,
-            other,
-        } = *self;
-
-        cornstarch
-            + tapioca_starch
-            + pectin
-            + gelatin
-            + locust_bean_gum
-            + guar_gum
-            + carrageenans
-            + carboxymethyl_cellulose
-            + xanthan_gum
-            + sodium_alginate
-            + tara_gum
-            + other
-    }
+    /// Relative strength of each stabilizer component, for [`to_texture`](Self::to_texture)
+    ///
+    /// [`other`](field@Self::other) has none: `to_texture` takes its strength as a parameter.
+    const STRENGTHS: Self = Self {
+        cornstarch: STABILIZER_STRENGTH_CORNSTARCH,
+        tapioca_starch: STABILIZER_STRENGTH_TAPIOCA_STARCH,
+        pectin: STABILIZER_STRENGTH_PECTIN,
+        gelatin: STABILIZER_STRENGTH_GELATIN,
+        locust_bean_gum: STABILIZER_STRENGTH_LOCUST_BEAN_GUM,
+        guar_gum: STABILIZER_STRENGTH_GUAR_GUM,
+        carrageenans: STABILIZER_STRENGTH_CARRAGEENANS,
+        carboxymethyl_cellulose: STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE,
+        xanthan_gum: STABILIZER_STRENGTH_XANTHAN_GUM,
+        sodium_alginate: STABILIZER_STRENGTH_SODIUM_ALGINATE,
+        tara_gum: STABILIZER_STRENGTH_TARA_GUM,
+        other: 0.0,
+    };
 
     /// Converts the stabilizer breakdown into a contribution to the [`Texture`] of the composition,
     /// based on the relative strength of the constituent stabilizer components.
@@ -175,86 +135,15 @@ impl Stabilizers {
             return Err(Error::InvalidSpec("Strength must be provided if 'other' stabilizers are specified".into()));
         }
 
-        Ok(Texture::new().stabilization(strength.unwrap_or_else(|| {
-            [
-                self.cornstarch * STABILIZER_STRENGTH_CORNSTARCH,
-                self.tapioca_starch * STABILIZER_STRENGTH_TAPIOCA_STARCH,
-                self.pectin * STABILIZER_STRENGTH_PECTIN,
-                self.gelatin * STABILIZER_STRENGTH_GELATIN,
-                self.locust_bean_gum * STABILIZER_STRENGTH_LOCUST_BEAN_GUM,
-                self.guar_gum * STABILIZER_STRENGTH_GUAR_GUM,
-                self.carrageenans * STABILIZER_STRENGTH_CARRAGEENANS,
-                self.carboxymethyl_cellulose * STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE,
-                self.xanthan_gum * STABILIZER_STRENGTH_XANTHAN_GUM,
-                self.sodium_alginate * STABILIZER_STRENGTH_SODIUM_ALGINATE,
-                self.tara_gum * STABILIZER_STRENGTH_TARA_GUM,
-            ]
-            .iter()
-            .sum::<f64>()
-                / 100.0
-        })))
+        Ok(Texture::new().stabilization(strength.unwrap_or_else(|| self.dot(&Self::STRENGTHS) / 100.0)))
     }
 }
 
 impl Validate for Stabilizers {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Stabilizers {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            cornstarch: self.cornstarch * factor,
-            tapioca_starch: self.tapioca_starch * factor,
-            pectin: self.pectin * factor,
-            gelatin: self.gelatin * factor,
-            locust_bean_gum: self.locust_bean_gum * factor,
-            guar_gum: self.guar_gum * factor,
-            carrageenans: self.carrageenans * factor,
-            carboxymethyl_cellulose: self.carboxymethyl_cellulose * factor,
-            xanthan_gum: self.xanthan_gum * factor,
-            sodium_alginate: self.sodium_alginate * factor,
-            tara_gum: self.tara_gum * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            cornstarch: self.cornstarch + other.cornstarch,
-            tapioca_starch: self.tapioca_starch + other.tapioca_starch,
-            pectin: self.pectin + other.pectin,
-            gelatin: self.gelatin + other.gelatin,
-            locust_bean_gum: self.locust_bean_gum + other.locust_bean_gum,
-            guar_gum: self.guar_gum + other.guar_gum,
-            carrageenans: self.carrageenans + other.carrageenans,
-            carboxymethyl_cellulose: self.carboxymethyl_cellulose + other.carboxymethyl_cellulose,
-            xanthan_gum: self.xanthan_gum + other.xanthan_gum,
-            sodium_alginate: self.sodium_alginate + other.sodium_alginate,
-            tara_gum: self.tara_gum + other.tara_gum,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for Stabilizers {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Stabilizers {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -268,7 +157,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Stabilizers, f64); 12] = [
         |m, v| m.cornstarch += v,
@@ -460,6 +349,95 @@ mod tests {
             field_modifier(&mut c, -1e-10);
             assert_abs_diff_eq!(a, c);
         }
+    }
+
+    #[test]
+    fn stabilizers_to_array() {
+        assert_eq!(Stabilizers::FIELD_COUNT, Stabilizers::new().iter().count());
+        assert_eq!(Stabilizers::empty().to_array(), [0.0; 12]);
+
+        let m = Stabilizers::new()
+            .cornstarch(3.0)
+            .tapioca_starch(4.0)
+            .pectin(5.0)
+            .gelatin(6.0)
+            .locust_bean_gum(7.0)
+            .guar_gum(8.0)
+            .carrageenans(9.0)
+            .carboxymethyl_cellulose(10.0)
+            .xanthan_gum(11.0)
+            .sodium_alginate(12.0)
+            .tara_gum(13.0)
+            .other(14.0);
+        assert_f64_fields_ne_zero(&m);
+
+        assert_eq!(m.to_array(), [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0]);
+    }
+
+    #[test]
+    fn stabilizers_dot() {
+        let a = Stabilizers::new()
+            .cornstarch(3.0)
+            .tapioca_starch(4.0)
+            .pectin(5.0)
+            .gelatin(6.0)
+            .locust_bean_gum(7.0)
+            .guar_gum(8.0)
+            .carrageenans(9.0)
+            .carboxymethyl_cellulose(10.0)
+            .xanthan_gum(11.0)
+            .sodium_alginate(12.0)
+            .tara_gum(13.0)
+            .other(14.0);
+        assert_f64_fields_ne_zero(&a);
+
+        // `a`'s values in field order, each weighted alone
+        let values = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0];
+        for (field_modifier, value) in FIELD_MODIFIERS.into_iter().zip(values) {
+            let mut weights = Stabilizers::empty();
+            field_modifier(&mut weights, 2.0);
+            assert_eq!(a.dot(&weights), 2.0 * value);
+            assert_eq!(weights.dot(&a), 2.0 * value);
+        }
+
+        let mut ones = Stabilizers::empty();
+        for field_modifier in FIELD_MODIFIERS {
+            field_modifier(&mut ones, 1.0);
+        }
+        assert_eq_flt!(a.dot(&ones), a.total());
+    }
+
+    #[test]
+    fn stabilizers_to_texture() {
+        let strengths = [
+            STABILIZER_STRENGTH_CORNSTARCH,
+            STABILIZER_STRENGTH_TAPIOCA_STARCH,
+            STABILIZER_STRENGTH_PECTIN,
+            STABILIZER_STRENGTH_GELATIN,
+            STABILIZER_STRENGTH_LOCUST_BEAN_GUM,
+            STABILIZER_STRENGTH_GUAR_GUM,
+            STABILIZER_STRENGTH_CARRAGEENANS,
+            STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE,
+            STABILIZER_STRENGTH_XANTHAN_GUM,
+            STABILIZER_STRENGTH_SODIUM_ALGINATE,
+            STABILIZER_STRENGTH_TARA_GUM,
+        ];
+
+        // Every field but `other`, which takes its strength as a parameter
+        assert_eq!(strengths.len(), FIELD_MODIFIERS.len() - 1);
+
+        for (field_modifier, strength) in FIELD_MODIFIERS.into_iter().zip(strengths) {
+            let mut stabilizers = Stabilizers::empty();
+            field_modifier(&mut stabilizers, 0.5);
+            assert_eq_flt!(stabilizers.to_texture(None).unwrap().stabilization, 0.5 * strength / 100.0);
+        }
+    }
+
+    #[test]
+    fn stabilizers_to_texture_other() {
+        let stabilizers = Stabilizers::new().cornstarch(0.5).other(0.2);
+        assert!(matches!(stabilizers.to_texture(None), Err(Error::InvalidSpec(_))));
+        assert_eq!(stabilizers.to_texture(Some(1.5)).unwrap().stabilization, 1.5);
     }
 
     // --- Validate ---

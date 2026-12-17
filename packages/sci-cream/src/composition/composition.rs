@@ -12,9 +12,7 @@ use strum_macros::{EnumCount, EnumIter};
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    composition::{
-        Alcohol, Micro, PAC, ProteinComponents, RatioKey, Solids, Texture, field_update::field_update_methods,
-    },
+    composition::{Alcohol, Micro, PAC, RatioKey, Solids, Texture, util::field_update_methods},
     constants::tolerances::COMPOSITION_EPSILON,
     error::{Error, Result},
     resolution::IngredientGetter,
@@ -89,6 +87,17 @@ pub trait ScaleComponents {
     /// [`Composition::from_combination`] for more details about and implementations of this.
     #[must_use]
     fn add(&self, other: &Self) -> Self;
+}
+
+/// A single component value, so that structs scale and add each field the same way, nested or not
+impl ScaleComponents for f64 {
+    fn scale(&self, factor: f64) -> Self {
+        self * factor
+    }
+
+    fn add(&self, other: &Self) -> Self {
+        self + other
+    }
 }
 
 /// Composition of an ingredient or mix, mostly as grams of component per 100g of ingredient/mix
@@ -1358,6 +1367,12 @@ mod tests {
     fn composition_from_combination_error() {
         let c = Composition::new();
         assert!(matches!(Composition::from_combination(&[(c, -1.0)]), Err(Error::CompositionNotPositive(_))));
+    }
+
+    #[test]
+    fn f64_scale_components() {
+        assert_eq!(ScaleComponents::scale(&3.0, 0.5), 1.5);
+        assert_eq!(ScaleComponents::add(&3.0, &0.5), 3.5);
     }
 
     #[test]

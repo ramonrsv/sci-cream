@@ -1,15 +1,13 @@
 //! [`Fibers`] struct and related functionality to represent the dietary fiber composition of an
 //! ingredient or mix, including specific tracking of specific subgroups
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_breakdown,
     constants,
     error::Result,
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -37,41 +35,32 @@ pub struct Fibers {
     pub other: f64,
 }
 
+f64_breakdown! {
+    Fibers {
+        inulin,
+        oligofructose,
+        other,
+    }
+}
+
 impl Fibers {
-    /// Creates an empty `Fibers` struct with all fields set to zero (i.e. 0g of all fibers)
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            inulin: 0.0,
-            oligofructose: 0.0,
-            other: 0.0,
-        }
-    }
+    /// Energy of each fiber, in kcal/g, for [`energy`](Self::energy)
+    ///
+    /// `other` is omitted, as most types of fiber are indigestible
+    const ENERGY_WEIGHTS: Self = Self {
+        inulin: constants::energy::INULIN_AND_OLIGOFRUCTOSE,
+        oligofructose: constants::energy::INULIN_AND_OLIGOFRUCTOSE,
+        other: 0.0,
+    };
 
-    /// Creates a new empty `Fibers` struct, forwards to [`Fibers::empty`]
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        inulin: f64,
-        oligofructose: f64,
-        other: f64,
-    }
-
-    /// Calculates the total fiber content, in grams per 100g of mix, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            inulin,
-            oligofructose,
-            other,
-        } = *self;
-
-        inulin + oligofructose + other
-    }
+    /// [POD](crate::docs#pod) of each fiber, for [`to_pod`](Self::to_pod)
+    ///
+    /// `other` is omitted, as most types of fiber do not contribute to POD
+    const POD_WEIGHTS: Self = Self {
+        inulin: constants::pod::INULIN,
+        oligofructose: constants::pod::OLIGOFRUCTOSE,
+        other: 0.0,
+    };
 
     /// Calculates the total energy contributed by the fibers, in kcal per 100g of mix
     ///
@@ -79,8 +68,7 @@ impl Fibers {
     /// types of fiber are indigestible and therefore do not contribute to energy.
     #[must_use]
     pub fn energy(&self) -> f64 {
-        // `other` is intentionally omitted; see docs above
-        (self.inulin + self.oligofructose) * constants::energy::INULIN_AND_OLIGOFRUCTOSE
+        self.dot(&Self::ENERGY_WEIGHTS)
     }
 
     /// Calculates the [POD](crate::docs#pod) contributions of the fibers, in terms of sucrose
@@ -90,52 +78,15 @@ impl Fibers {
     /// types of fiber do not contribute to POD.
     #[must_use]
     pub fn to_pod(&self) -> f64 {
-        // `other` is intentionally omitted; see docs above
-        (self.inulin * constants::pod::INULIN + self.oligofructose * constants::pod::OLIGOFRUCTOSE) / 100.0
+        self.dot(&Self::POD_WEIGHTS) / 100.0
     }
 }
 
 impl Validate for Fibers {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Fibers {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            inulin: self.inulin * factor,
-            oligofructose: self.oligofructose * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            inulin: self.inulin + other.inulin,
-            oligofructose: self.oligofructose + other.oligofructose,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for Fibers {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Fibers {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -147,7 +98,7 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Fibers, f64); 3] =
         [|f, v| f.inulin += v, |f, v| f.oligofructose += v, |f, v| f.other += v];

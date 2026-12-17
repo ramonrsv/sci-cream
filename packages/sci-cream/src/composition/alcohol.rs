@@ -1,14 +1,12 @@
 //! [`Alcohol`] struct and associated trait implementations, for tracking alcohol content
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::ScaleComponents,
+    composition::util::f64_fields,
     constants,
     error::Result,
-    util::iter_all_abs_diff_eq,
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -24,25 +22,13 @@ pub struct Alcohol {
     pub by_weight: f64,
 }
 
+f64_fields! {
+    Alcohol {
+        by_weight,
+    }
+}
+
 impl Alcohol {
-    /// Creates an empty `Alcohol` struct with all fields set to zero (i.e. 0% alcohol by weight)
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self { by_weight: 0.0 }
-    }
-
-    /// Creates a new empty `Alcohol` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    /// Creates a new `Alcohol` struct with the specified alcohol content by weight
-    #[must_use]
-    pub const fn by_weight(self, by_weight: f64) -> Self {
-        Self { by_weight }
-    }
-
     /// Creates a new `Alcohol` struct with the specified alcohol content by volume (ABV)
     #[must_use]
     pub fn from_abv(abv: f64) -> Self {
@@ -72,41 +58,9 @@ impl Alcohol {
 
 impl Validate for Alcohol {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&[self.by_weight])?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.by_weight)?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Alcohol {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            by_weight: self.by_weight * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            by_weight: self.by_weight + other.by_weight,
-        }
-    }
-}
-
-impl AbsDiffEq for Alcohol {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Alcohol {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -118,7 +72,7 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     #[test]
     fn alcohol_field_count() {

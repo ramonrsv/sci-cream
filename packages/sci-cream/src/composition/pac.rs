@@ -1,14 +1,12 @@
 //! [`PAC`] and associated functionality to represent the overall [PAC](crate::docs#pac-afp-fpdf-se)
 //! of an ingredient or mix, and the breakdown of contributions by key ingredient categories
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_fields,
     error::Result,
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive},
 };
 
@@ -28,37 +26,29 @@ pub struct PAC {
     pub hardness_factor: f64,
 }
 
+f64_fields! {
+    PAC {
+        sugars,
+        salt,
+        msnf_ws_salts,
+        alcohol,
+        hardness_factor,
+    }
+}
+
 impl PAC {
-    /// Creates an empty [`PAC`] struct with all fields set to zero
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            sugars: 0.0,
-            salt: 0.0,
-            msnf_ws_salts: 0.0,
-            alcohol: 0.0,
-            hardness_factor: 0.0,
-        }
-    }
-
-    /// Creates a new empty `PAC` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        sugars: f64,
-        salt: f64,
-        msnf_ws_salts: f64,
-        alcohol: f64,
-        hardness_factor: f64,
-    }
-
     /// Calculates the total PAC contributions from all sources, excluding hardness factor
     #[must_use]
     pub fn total(&self) -> f64 {
-        self.sugars + self.salt + self.msnf_ws_salts + self.alcohol
+        let Self {
+            sugars,
+            salt,
+            msnf_ws_salts,
+            alcohol,
+            hardness_factor: _,
+        } = *self;
+
+        sugars + salt + msnf_ws_salts + alcohol
     }
 
     /// Calculates the total PAC contributions from all sources, subtracting hardness factor
@@ -72,48 +62,8 @@ impl PAC {
 
 impl Validate for PAC {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for PAC {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            sugars: self.sugars * factor,
-            salt: self.salt * factor,
-            msnf_ws_salts: self.msnf_ws_salts * factor,
-            alcohol: self.alcohol * factor,
-            hardness_factor: self.hardness_factor * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            sugars: self.sugars + other.sugars,
-            salt: self.salt + other.salt,
-            msnf_ws_salts: self.msnf_ws_salts + other.msnf_ws_salts,
-            alcohol: self.alcohol + other.alcohol,
-            hardness_factor: self.hardness_factor + other.hardness_factor,
-        }
-    }
-}
-
-impl AbsDiffEq for PAC {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for PAC {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -130,7 +80,7 @@ mod tests {
     };
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut PAC, f64); 5] = [
         |s, v| s.sugars += v,

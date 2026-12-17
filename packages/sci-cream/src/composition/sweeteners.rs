@@ -5,7 +5,7 @@ use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    composition::{ArtificialSweeteners, Polyols, ScaleComponents, Sugars, field_update::field_update_methods},
+    composition::{ArtificialSweeteners, Polyols, ScaleComponents, Sugars, util::field_update_methods},
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
 };

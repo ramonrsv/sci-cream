@@ -89,7 +89,7 @@
 #[allow(clippy::module_inception)]
 pub mod composition;
 
-mod field_update;
+mod util;
 
 pub mod alcohol;
 pub mod artificial_sweeteners;

@@ -7,7 +7,6 @@ use crate::{
         Carbohydrates, Composition, Fibers, Micro, SimpleProteins, SimpleSolids, Solids, Stabilizers, ToComposition,
     },
     error::{Error, Result},
-    util::collect_fields_copied_as,
     validate::{Validate, verify_are_positive, verify_is_100_percent},
 };
 
@@ -77,7 +76,7 @@ impl ToComposition for StabilizerSpec {
             ..
         } = self.stabilizers;
 
-        verify_are_positive(&collect_fields_copied_as::<f64, _>(&self.stabilizers))?;
+        verify_are_positive(&self.stabilizers.to_array())?;
         verify_is_100_percent(self.stabilizers.total())?;
         verify_are_positive(&[self.strength.unwrap_or(0.0)])?;
 

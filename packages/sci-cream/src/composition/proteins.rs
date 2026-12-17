@@ -11,9 +11,11 @@ use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::{
+        ScaleComponents,
+        util::{f64_breakdown, impl_abs_diff_eq, impl_scale_components},
+    },
     error::Result,
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -57,22 +59,10 @@ pub struct MilkProteins {
     pub whey: f64,
 }
 
-impl MilkProteins {
-    /// Creates an empty [`MilkProteins`] with all fields set to zero
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self { casein: 0.0, whey: 0.0 }
-    }
-
-    /// Creates a new empty `MilkProteins`, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        casein: f64,
-        whey: f64,
+f64_breakdown! {
+    MilkProteins {
+        casein,
+        whey,
     }
 }
 
@@ -80,49 +70,16 @@ impl ProteinComponents for MilkProteins {
     const EMPTY: Self = Self::empty();
 
     fn total(&self) -> f64 {
-        self.casein + self.whey
+        // Inherent methods take precedence: this calls f64_breakdown!'s total, it doesn't recurse
+        Self::total(self)
     }
 }
 
 impl Validate for MilkProteins {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for MilkProteins {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            casein: self.casein * factor,
-            whey: self.whey * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            casein: self.casein + other.casein,
-            whey: self.whey + other.whey,
-        }
-    }
-}
-
-impl AbsDiffEq for MilkProteins {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for MilkProteins {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -173,31 +130,8 @@ impl Validate for SimpleProteins {
     }
 }
 
-impl ScaleComponents for SimpleProteins {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            total: self.total * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            total: self.total + other.total,
-        }
-    }
-}
-
-impl AbsDiffEq for SimpleProteins {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.total.abs_diff_eq(&other.total, epsilon)
-    }
-}
+impl_scale_components! { SimpleProteins { total } }
+impl_abs_diff_eq! { SimpleProteins { total } }
 
 impl Default for SimpleProteins {
     fn default() -> Self {

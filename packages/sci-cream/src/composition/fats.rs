@@ -1,15 +1,13 @@
 //! [`Fats`] and associated functionality to represent the fat composition of an ingredient or mix,
 //! reflecting the breakdown in nutrition facts labels
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_fields,
     constants,
     error::Result,
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_subset, verify_is_within_100_percent},
 };
 
@@ -25,29 +23,15 @@ pub struct Fats {
     pub trans: f64,
 }
 
+f64_fields! {
+    Fats {
+        total,
+        saturated,
+        trans,
+    }
+}
+
 impl Fats {
-    /// Creates an empty [`Fats`] struct with all fields set to zero
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            total: 0.0,
-            saturated: 0.0,
-            trans: 0.0,
-        }
-    }
-
-    /// Creates a new empty `Fats` struct, forwards to [`Fats::empty`]
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        total: f64,
-        saturated: f64,
-        trans: f64,
-    }
-
     /// Calculates the total energy contributed by the fats, in kcal per 100g of mix
     #[must_use]
     pub fn energy(&self) -> f64 {
@@ -57,47 +41,11 @@ impl Fats {
 
 impl Validate for Fats {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total)?;
         verify_is_subset(self.saturated, self.total, "saturated <= total")?;
         verify_is_subset(self.trans, self.total, "trans <= total")?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Fats {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            total: self.total * factor,
-            saturated: self.saturated * factor,
-            trans: self.trans * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            total: self.total + other.total,
-            saturated: self.saturated + other.saturated,
-            trans: self.trans + other.trans,
-        }
-    }
-}
-
-impl AbsDiffEq for Fats {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Fats {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -109,7 +57,7 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Fats, f64); 3] =
         [|f, v| f.total += v, |f, v| f.saturated += v, |f, v| f.trans += v];

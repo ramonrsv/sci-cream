@@ -1,14 +1,12 @@
 //! [`Texture`] struct and related functionality, estimating and tracking the overall texture
 //! properties of an ice cream based on contributions from components, e.g. stabilizer content, etc.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_fields,
     error::Result,
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive},
 };
 
@@ -59,66 +57,17 @@ pub struct Texture {
     pub emulsification: f64,
 }
 
-impl Texture {
-    /// Creates an empty [`Texture`] struct with all fields set to 0.
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            stabilization: 0.0,
-            emulsification: 0.0,
-        }
-    }
-
-    /// Creates a new empty `Micro` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        stabilization: f64,
-        emulsification: f64,
+f64_fields! {
+    Texture {
+        stabilization,
+        emulsification,
     }
 }
 
 impl Validate for Texture {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Texture {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            stabilization: self.stabilization * factor,
-            emulsification: self.emulsification * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            stabilization: self.stabilization + other.stabilization,
-            emulsification: self.emulsification + other.emulsification,
-        }
-    }
-}
-
-impl AbsDiffEq for Texture {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Texture {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -132,7 +81,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Texture, f64); 2] = [|m, v| m.stabilization += v, |m, v| m.emulsification += v];
 

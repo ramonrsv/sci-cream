@@ -7,7 +7,7 @@ use struct_iterable::Iterable;
 
 use crate::{
     composition::{
-        EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown, field_update::field_update_methods,
+        EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown, util::field_update_methods,
     },
     error::Result,
     validate::{Validate, verify_is_within_100_percent},

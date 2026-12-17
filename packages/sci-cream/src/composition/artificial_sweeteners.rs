@@ -1,15 +1,13 @@
 //! [`ArtificialSweeteners`] struct and related functionality, to track non-saccharide artificial
 //! sweeteners in an ingredient or mix's composition, e.g. aspartame, sucralose, etc.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, field_update::field_update_methods},
+    composition::util::f64_breakdown,
     constants,
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -62,53 +60,58 @@ pub struct ArtificialSweeteners {
     pub other: f64,
 }
 
+f64_breakdown! {
+    ArtificialSweeteners {
+        aspartame,
+        cyclamate,
+        saccharin,
+        sucralose,
+        steviosides,
+        mogrosides,
+        other,
+    }
+}
+
 impl ArtificialSweeteners {
-    /// Creates an empty struct with all fields set to zero (i.e. no artificial sweeteners)
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            aspartame: 0.0,
-            cyclamate: 0.0,
-            saccharin: 0.0,
-            sucralose: 0.0,
-            steviosides: 0.0,
-            mogrosides: 0.0,
-            other: 0.0,
-        }
-    }
+    /// Energy of each sweetener, in kcal/g, for [`energy`](Self::energy)
+    ///
+    /// `other` is unknown, so `energy` returns an error for it
+    const ENERGY_WEIGHTS: Self = Self {
+        aspartame: constants::energy::ASPARTAME,
+        cyclamate: constants::energy::CYCLAMATE,
+        saccharin: constants::energy::SACCHARIN,
+        sucralose: constants::energy::SUCRALOSE,
+        steviosides: constants::energy::STEVIOSIDES,
+        mogrosides: constants::energy::MOGROSIDES,
+        other: 0.0,
+    };
 
-    /// Creates a new empty `ArtificialSweeteners` struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
+    /// [POD](crate::docs#pod) of each sweetener, for [`to_pod`](Self::to_pod)
+    ///
+    /// `other` is unknown, so `to_pod` returns an error for it
+    const POD_WEIGHTS: Self = Self {
+        aspartame: constants::pod::ASPARTAME,
+        cyclamate: constants::pod::CYCLAMATE,
+        saccharin: constants::pod::SACCHARIN,
+        sucralose: constants::pod::SUCRALOSE,
+        steviosides: constants::pod::STEVIOSIDES,
+        mogrosides: constants::pod::MOGROSIDES,
+        other: 0.0,
+    };
 
-    field_update_methods! {
-        aspartame: f64,
-        cyclamate: f64,
-        saccharin: f64,
-        sucralose: f64,
-        steviosides: f64,
-        mogrosides: f64,
-        other: f64,
-    }
-
-    /// Calculates the total artificial sweetener content by weight, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            aspartame,
-            cyclamate,
-            saccharin,
-            sucralose,
-            steviosides,
-            mogrosides,
-            other,
-        } = *self;
-
-        aspartame + cyclamate + saccharin + sucralose + steviosides + mogrosides + other
-    }
+    /// [PAC](crate::docs#pac-afp-fpdf-se) of each sweetener, for [`to_pac`](Self::to_pac)
+    ///
+    /// `other` is unknown, so `to_pac` returns an error for it
+    /// Steviosides and mogrosides, large molecules, count as 0
+    const PAC_WEIGHTS: Self = Self {
+        aspartame: constants::pac::ASPARTAME,
+        cyclamate: constants::pac::CYCLAMATE,
+        saccharin: constants::pac::SACCHARIN,
+        sucralose: constants::pac::SUCRALOSE,
+        steviosides: 0.0,
+        mogrosides: 0.0,
+        other: 0.0,
+    };
 
     /// Calculates the total energy contribution of the artificial sweeteners, in kcal per 100g
     ///
@@ -124,16 +127,7 @@ impl ArtificialSweeteners {
             ));
         }
 
-        Ok([
-            self.aspartame * constants::energy::ASPARTAME,
-            self.cyclamate * constants::energy::CYCLAMATE,
-            self.saccharin * constants::energy::SACCHARIN,
-            self.sucralose * constants::energy::SUCRALOSE,
-            self.steviosides * constants::energy::STEVIOSIDES,
-            self.mogrosides * constants::energy::MOGROSIDES,
-        ]
-        .into_iter()
-        .sum::<f64>())
+        Ok(self.dot(&Self::ENERGY_WEIGHTS))
     }
 
     /// Calculates the [POD](crate::docs#pod) contributions of the artificial sweeteners, in terms
@@ -149,17 +143,7 @@ impl ArtificialSweeteners {
             return Err(Error::CannotComputePOD("Cannot compute POD with other artificial sweeteners".to_string()));
         }
 
-        Ok([
-            self.aspartame * constants::pod::ASPARTAME,
-            self.cyclamate * constants::pod::CYCLAMATE,
-            self.saccharin * constants::pod::SACCHARIN,
-            self.sucralose * constants::pod::SUCRALOSE,
-            self.steviosides * constants::pod::STEVIOSIDES,
-            self.mogrosides * constants::pod::MOGROSIDES,
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::POD_WEIGHTS) / 100.0)
     }
 
     /// Calculates the [PAC](crate::docs#pac-afp-fpdf-se) contributions of the artificial
@@ -175,69 +159,15 @@ impl ArtificialSweeteners {
             return Err(Error::CannotComputePAC("Cannot compute PAC with other artificial sweeteners".to_string()));
         }
 
-        Ok([
-            self.aspartame * constants::pac::ASPARTAME,
-            self.cyclamate * constants::pac::CYCLAMATE,
-            self.saccharin * constants::pac::SACCHARIN,
-            self.sucralose * constants::pac::SUCRALOSE,
-            /* steviosides purposely ignored, they are large molecules */
-            /* mogrosides purposely ignored, they are large molecules */
-        ]
-        .into_iter()
-        .sum::<f64>()
-            / 100.0)
+        Ok(self.dot(&Self::PAC_WEIGHTS) / 100.0)
     }
 }
 
 impl Validate for ArtificialSweeteners {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for ArtificialSweeteners {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            aspartame: self.aspartame * factor,
-            cyclamate: self.cyclamate * factor,
-            saccharin: self.saccharin * factor,
-            sucralose: self.sucralose * factor,
-            steviosides: self.steviosides * factor,
-            mogrosides: self.mogrosides * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            aspartame: self.aspartame + other.aspartame,
-            cyclamate: self.cyclamate + other.cyclamate,
-            saccharin: self.saccharin + other.saccharin,
-            sucralose: self.sucralose + other.sucralose,
-            steviosides: self.steviosides + other.steviosides,
-            mogrosides: self.mogrosides + other.mogrosides,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for ArtificialSweeteners {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for ArtificialSweeteners {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -251,6 +181,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
+    use crate::composition::ScaleComponents;
 
     const FIELD_MODIFIERS: [fn(&mut ArtificialSweeteners, f64); 7] = [
         |v, ec| v.aspartame += ec,

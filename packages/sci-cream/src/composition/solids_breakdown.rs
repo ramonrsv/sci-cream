@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     composition::{
         ArtificialSweeteners, Carbohydrates, Fats, ProteinComponents, ScaleComponents, SimpleProteins,
-        field_update::field_update_methods,
+        util::field_update_methods,
     },
     constants,
     error::Result,

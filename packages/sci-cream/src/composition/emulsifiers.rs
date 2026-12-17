@@ -1,18 +1,16 @@
 //! [`Emulsifiers`] struct and related functionality, independently tracking emulsifier components
 //! of an ingredient or mix, which have an important effect on ice cream properties
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, Texture, field_update::field_update_methods},
+    composition::{Texture, util::f64_breakdown},
     constants::emulsification::{
         EMULSIFIER_STRENGTH_DISTILLED_MONOGLYCERIDES, EMULSIFIER_STRENGTH_GUM_ARABIC, EMULSIFIER_STRENGTH_LECITHIN,
         EMULSIFIER_STRENGTH_MONO_AND_DIGLYCERIDES, EMULSIFIER_STRENGTH_POLYSORBATE_80,
     },
     error::{Error, Result},
-    util::{collect_fields_copied_as, iter_all_abs_diff_eq},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
 
@@ -65,50 +63,29 @@ pub struct Emulsifiers {
     pub other: f64,
 }
 
+f64_breakdown! {
+    Emulsifiers {
+        lecithin,
+        gum_arabic,
+        mono_and_diglycerides,
+        distilled_monoglycerides,
+        polysorbate_80,
+        other,
+    }
+}
+
 impl Emulsifiers {
-    /// Creates an empty [`Emulsifiers`] struct with all fields set to 0.
-    #[must_use]
-    pub const fn empty() -> Self {
-        Self {
-            lecithin: 0.0,
-            gum_arabic: 0.0,
-            mono_and_diglycerides: 0.0,
-            distilled_monoglycerides: 0.0,
-            polysorbate_80: 0.0,
-            other: 0.0,
-        }
-    }
-
-    /// Creates a new empty [`Emulsifiers`] struct, forwards to [`empty`](Self::empty)
-    #[must_use]
-    pub const fn new() -> Self {
-        Self::empty()
-    }
-
-    field_update_methods! {
-        lecithin: f64,
-        gum_arabic: f64,
-        mono_and_diglycerides: f64,
-        distilled_monoglycerides: f64,
-        polysorbate_80: f64,
-        other: f64,
-    }
-
-    /// Calculates the total emulsifier content, in grams per 100g of mix, by summing all the fields
-    #[must_use]
-    pub const fn total(&self) -> f64 {
-        // Exhaustive, so a new field won't compile until summed; iter_fields_as allocates per call
-        let Self {
-            lecithin,
-            gum_arabic,
-            mono_and_diglycerides,
-            distilled_monoglycerides,
-            polysorbate_80,
-            other,
-        } = *self;
-
-        lecithin + gum_arabic + mono_and_diglycerides + distilled_monoglycerides + polysorbate_80 + other
-    }
+    /// Relative strength of each emulsifier component, for [`to_texture`](Self::to_texture)
+    ///
+    /// [`other`](field@Self::other) has none: `to_texture` takes its strength as a parameter.
+    const STRENGTHS: Self = Self {
+        lecithin: EMULSIFIER_STRENGTH_LECITHIN,
+        gum_arabic: EMULSIFIER_STRENGTH_GUM_ARABIC,
+        mono_and_diglycerides: EMULSIFIER_STRENGTH_MONO_AND_DIGLYCERIDES,
+        distilled_monoglycerides: EMULSIFIER_STRENGTH_DISTILLED_MONOGLYCERIDES,
+        polysorbate_80: EMULSIFIER_STRENGTH_POLYSORBATE_80,
+        other: 0.0,
+    };
 
     /// Converts the emulsifier breakdown into a contribution to the [`Texture`] of the composition,
     /// based on the relative strength of the constituent emulsifier components.
@@ -123,68 +100,15 @@ impl Emulsifiers {
             return Err(Error::InvalidSpec("Strength must be provided if 'other' emulsifiers are specified".into()));
         }
 
-        Ok(Texture::new().emulsification(strength.unwrap_or_else(|| {
-            [
-                self.lecithin * EMULSIFIER_STRENGTH_LECITHIN,
-                self.gum_arabic * EMULSIFIER_STRENGTH_GUM_ARABIC,
-                self.mono_and_diglycerides * EMULSIFIER_STRENGTH_MONO_AND_DIGLYCERIDES,
-                self.distilled_monoglycerides * EMULSIFIER_STRENGTH_DISTILLED_MONOGLYCERIDES,
-                self.polysorbate_80 * EMULSIFIER_STRENGTH_POLYSORBATE_80,
-            ]
-            .iter()
-            .sum::<f64>()
-                / 100.0
-        })))
+        Ok(Texture::new().emulsification(strength.unwrap_or_else(|| self.dot(&Self::STRENGTHS) / 100.0)))
     }
 }
 
 impl Validate for Emulsifiers {
     fn validate(&self) -> Result<()> {
-        verify_are_positive(&collect_fields_copied_as(self))?;
+        verify_are_positive(&self.to_array())?;
         verify_is_within_100_percent(self.total())?;
         Ok(())
-    }
-}
-
-impl ScaleComponents for Emulsifiers {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            lecithin: self.lecithin * factor,
-            gum_arabic: self.gum_arabic * factor,
-            mono_and_diglycerides: self.mono_and_diglycerides * factor,
-            distilled_monoglycerides: self.distilled_monoglycerides * factor,
-            polysorbate_80: self.polysorbate_80 * factor,
-            other: self.other * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            lecithin: self.lecithin + other.lecithin,
-            gum_arabic: self.gum_arabic + other.gum_arabic,
-            mono_and_diglycerides: self.mono_and_diglycerides + other.mono_and_diglycerides,
-            distilled_monoglycerides: self.distilled_monoglycerides + other.distilled_monoglycerides,
-            polysorbate_80: self.polysorbate_80 + other.polysorbate_80,
-            other: self.other + other.other,
-        }
-    }
-}
-
-impl AbsDiffEq for Emulsifiers {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        iter_all_abs_diff_eq::<f64, f64, Self>(self, other, epsilon)
-    }
-}
-
-impl Default for Emulsifiers {
-    fn default() -> Self {
-        Self::empty()
     }
 }
 
@@ -198,7 +122,7 @@ mod tests {
     use crate::tests::util::{assert_f64_fields_eq_zero, assert_f64_fields_ne_zero};
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Emulsifiers, f64); 6] = [
         |m, v| m.lecithin += v,
