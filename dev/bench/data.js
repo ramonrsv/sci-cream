@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550363188,
+  "lastUpdate": 1797550390981,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -949766,6 +949766,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.74,
             "range": "0.57",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f3b2fb735a9c6050b0254f443809aafa4e135cb",
+          "message": "Sum six composition totals without allocating\n\nSugars, Polyols, Fibers, ArtificialSweeteners, Emulsifiers, and\nStabilizers summed their fields through iter_fields_as, and\nstruct_iterable's derived iter() builds a Vec of every field on each\ncall. One Composition::get(Water) reaches about 20 of these, so the\nFPD curves, which read Water twice at each of 100 points, allocated\nthousands of times per mix. Only LTO at opt-level 3 inlines far\nenough to remove the allocations.\n\nEach total() now destructures its struct without `..` and adds the\nfields in their declared order, so a new field won't compile until\nit's summed. Each is also a const fn now.\n\nNatively, without LTO, FPD::compute_from_composition drops from 80\nto 9 µs on the benchmarks' chocolate mix, and with LTO at opt-level\n\"z\" from 141 to 11 µs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T17:10:24-05:00",
+          "tree_id": "2b299c9f567344409538a29ade7e9540d314c004",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f3b2fb735a9c6050b0254f443809aafa4e135cb"
+        },
+        "date": 1797550284481,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.27,
+            "range": "4.92",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.86,
+            "range": "5.11",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.85,
+            "range": "5.12",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 120.5,
+            "range": "7.05",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 120.5,
+            "range": "7.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.94,
+            "range": "4.95",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.67,
+            "range": "2.80",
             "unit": "ms"
           }
         ]
