@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797551347678,
+  "lastUpdate": 1797551382334,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -951752,6 +951752,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.51,
             "range": "0.40",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7e42e547d66b7460b8d3d205975bf7a9a8a03866",
+          "message": "Derive mixed composition structs' scale and eq\n\nSweeteners, Carbohydrates, EggSolids, Micro, Solids, Composition, and\nSolidsBreakdown each wrote ScaleComponents and AbsDiffEq by hand, and\neach abs_diff_eq() chained its fields with &&, so a new field would\ncompile and go uncompared.\n\nEach now uses impl_scale_components! and impl_abs_diff_eq!, which\ntake nested structs and f64 fields alike and fail to compile until a\nnew field is listed. Both macros now accept an impl's generic\nparameters in brackets, for SolidsBreakdown<P>.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:10:10-05:00",
+          "tree_id": "59406f8a7759238d972060666496e4b03e740764",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7e42e547d66b7460b8d3d205975bf7a9a8a03866"
+        },
+        "date": 1797551231812,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.69,
+            "range": "3.61",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.28,
+            "range": "4.40",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.23,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 165.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 165.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.48,
+            "range": "3.30",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.81,
+            "range": "0.58",
             "unit": "ms"
           }
         ]
