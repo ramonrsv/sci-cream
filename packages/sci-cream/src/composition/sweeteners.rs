@@ -1,11 +1,13 @@
 //! [`Sweeteners`] structure and related functionality, representing the composition of sweeteners
 //! present in an ingredient or mix, including sugars, polyols, and artificial sweeteners
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    composition::{ArtificialSweeteners, Polyols, ScaleComponents, Sugars, util::field_update_methods},
+    composition::{
+        ArtificialSweeteners, Polyols, Sugars,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+    },
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
 };
@@ -96,37 +98,8 @@ impl Validate for Sweeteners {
     }
 }
 
-impl ScaleComponents for Sweeteners {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            sugars: self.sugars.scale(factor),
-            polyols: self.polyols.scale(factor),
-            artificial: self.artificial.scale(factor),
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            sugars: self.sugars.add(&other.sugars),
-            polyols: self.polyols.add(&other.polyols),
-            artificial: self.artificial.add(&other.artificial),
-        }
-    }
-}
-
-impl AbsDiffEq for Sweeteners {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.sugars.abs_diff_eq(&other.sugars, epsilon)
-            && self.polyols.abs_diff_eq(&other.polyols, epsilon)
-            && self.artificial.abs_diff_eq(&other.artificial, epsilon)
-    }
-}
+impl_scale_components! { Sweeteners { sugars, polyols, artificial } }
+impl_abs_diff_eq! { Sweeteners { sugars, polyols, artificial } }
 
 impl Default for Sweeteners {
     fn default() -> Self {

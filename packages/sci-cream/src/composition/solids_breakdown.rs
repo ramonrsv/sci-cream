@@ -1,13 +1,12 @@
 //! [`SolidsBreakdown`] and associated functionality to represent the breakdown of solid components
 //! of an ingredient or mix, with regards to nutrition and ice cream science
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 
 use crate::{
     composition::{
-        ArtificialSweeteners, Carbohydrates, Fats, ProteinComponents, ScaleComponents, SimpleProteins,
-        util::field_update_methods,
+        ArtificialSweeteners, Carbohydrates, Fats, ProteinComponents, SimpleProteins,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
     },
     constants,
     error::Result,
@@ -185,47 +184,11 @@ impl<P: ProteinComponents> Validate for SolidsBreakdown<P> {
     }
 }
 
-impl<P: ProteinComponents> ScaleComponents for SolidsBreakdown<P> {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            fats: self.fats.scale(factor),
-            carbohydrates: self.carbohydrates.scale(factor),
-            proteins: self.proteins.scale(factor),
-            minerals: self.minerals * factor,
-            artificial_sweeteners: self.artificial_sweeteners.scale(factor),
-            others: self.others * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            fats: self.fats.add(&other.fats),
-            carbohydrates: self.carbohydrates.add(&other.carbohydrates),
-            proteins: self.proteins.add(&other.proteins),
-            minerals: self.minerals + other.minerals,
-            artificial_sweeteners: self.artificial_sweeteners.add(&other.artificial_sweeteners),
-            others: self.others + other.others,
-        }
-    }
+impl_scale_components! {
+    [P: ProteinComponents] SolidsBreakdown<P> { fats, carbohydrates, proteins, minerals, artificial_sweeteners, others }
 }
-
-impl<P: ProteinComponents> AbsDiffEq for SolidsBreakdown<P> {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.fats.abs_diff_eq(&other.fats, epsilon)
-            && self.carbohydrates.abs_diff_eq(&other.carbohydrates, epsilon)
-            && self.proteins.abs_diff_eq(&other.proteins, epsilon)
-            && self.minerals.abs_diff_eq(&other.minerals, epsilon)
-            && self
-                .artificial_sweeteners
-                .abs_diff_eq(&other.artificial_sweeteners, epsilon)
-            && self.others.abs_diff_eq(&other.others, epsilon)
-    }
+impl_abs_diff_eq! {
+    [P: ProteinComponents] SolidsBreakdown<P> { fats, carbohydrates, proteins, minerals, artificial_sweeteners, others }
 }
 
 impl<P: ProteinComponents> Default for SolidsBreakdown<P> {

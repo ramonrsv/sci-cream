@@ -1,12 +1,14 @@
 //! [`Micro`] struct and related functionality, representing the breakdown of micro components in an
 //! ice cream composition, such as salt, stabilizers, emulsifiers, etc.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{Emulsifiers, ScaleComponents, Stabilizers, util::field_update_methods},
+    composition::{
+        Emulsifiers, Stabilizers,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+    },
     error::Result,
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
 };
@@ -70,37 +72,8 @@ impl Validate for Micro {
     }
 }
 
-impl ScaleComponents for Micro {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            salt: self.salt * factor,
-            stabilizers: self.stabilizers.scale(factor),
-            emulsifiers: self.emulsifiers.scale(factor),
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            salt: self.salt + other.salt,
-            stabilizers: self.stabilizers.add(&other.stabilizers),
-            emulsifiers: self.emulsifiers.add(&other.emulsifiers),
-        }
-    }
-}
-
-impl AbsDiffEq for Micro {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.salt.abs_diff_eq(&other.salt, epsilon)
-            && self.stabilizers.abs_diff_eq(&other.stabilizers, epsilon)
-            && self.emulsifiers.abs_diff_eq(&other.emulsifiers, epsilon)
-    }
-}
+impl_scale_components! { Micro { salt, stabilizers, emulsifiers } }
+impl_abs_diff_eq! { Micro { salt, stabilizers, emulsifiers } }
 
 impl Default for Micro {
     fn default() -> Self {
@@ -116,7 +89,7 @@ mod tests {
     use crate::tests::asserts::*;
 
     use super::*;
-    use crate::error::Error;
+    use crate::{composition::ScaleComponents, error::Error};
 
     const FIELD_MODIFIERS: [fn(&mut Micro, f64); 3] = [
         |m, v| m.salt += v,

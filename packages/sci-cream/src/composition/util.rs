@@ -31,10 +31,19 @@ macro_rules! field_update_methods {
 /// impl_scale_components! { Carbohydrates { fiber, sugars, polyols, others } }
 /// ```
 ///
+/// A generic struct takes its impl's generic parameters in brackets first:
+///
+/// ```text
+/// impl_scale_components! { [P: ProteinComponents] SolidsBreakdown<P> { fats, proteins, … } }
+/// ```
+///
 /// [`ScaleComponents`]: crate::composition::ScaleComponents
 macro_rules! impl_scale_components {
     ( $name:ident { $( $field:ident ),+ $(,)? } ) => {
-        impl $crate::composition::ScaleComponents for $name {
+        $crate::composition::util::impl_scale_components! { [] $name { $( $field ),+ } }
+    };
+    ( [ $( $generics:tt )* ] $name:ty { $( $field:ident ),+ $(,)? } ) => {
+        impl<$( $generics )*> $crate::composition::ScaleComponents for $name {
             fn scale(&self, factor: f64) -> Self {
                 Self { $( $field: $crate::composition::ScaleComponents::scale(&self.$field, factor) ),+ }
             }
@@ -56,10 +65,16 @@ macro_rules! impl_scale_components {
 /// impl_abs_diff_eq! { Carbohydrates { fiber, sugars, polyols, others } }
 /// ```
 ///
+/// A generic struct takes its impl's generic parameters in brackets first, as in
+/// [`impl_scale_components!`].
+///
 /// [`AbsDiffEq`]: approx::AbsDiffEq
 macro_rules! impl_abs_diff_eq {
-    ( $name:ident { $first:ident $(, $rest:ident )* $(,)? } ) => {
-        impl ::approx::AbsDiffEq for $name {
+    ( $name:ident { $( $field:ident ),+ $(,)? } ) => {
+        $crate::composition::util::impl_abs_diff_eq! { [] $name { $( $field ),+ } }
+    };
+    ( [ $( $generics:tt )* ] $name:ty { $first:ident $(, $rest:ident )* $(,)? } ) => {
+        impl<$( $generics )*> ::approx::AbsDiffEq for $name {
             type Epsilon = f64;
 
             fn default_epsilon() -> Self::Epsilon {

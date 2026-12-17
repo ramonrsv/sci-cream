@@ -1,13 +1,13 @@
 //! [`Solids`] and associated functionality to represent the breakdown of solid components by key
 //! ingredient categories, e.g. milk solids, egg solids, cocoa solids, nut solids, and other solids.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
     composition::{
-        EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown, util::field_update_methods,
+        EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
     },
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
@@ -121,43 +121,8 @@ impl Validate for Solids {
     }
 }
 
-impl ScaleComponents for Solids {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            milk: self.milk.scale(factor),
-            egg: self.egg.scale(factor),
-            cocoa: self.cocoa.scale(factor),
-            nut: self.nut.scale(factor),
-            other: self.other.scale(factor),
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            milk: self.milk.add(&other.milk),
-            egg: self.egg.add(&other.egg),
-            cocoa: self.cocoa.add(&other.cocoa),
-            nut: self.nut.add(&other.nut),
-            other: self.other.add(&other.other),
-        }
-    }
-}
-
-impl AbsDiffEq for Solids {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.milk.abs_diff_eq(&other.milk, epsilon)
-            && self.egg.abs_diff_eq(&other.egg, epsilon)
-            && self.cocoa.abs_diff_eq(&other.cocoa, epsilon)
-            && self.nut.abs_diff_eq(&other.nut, epsilon)
-            && self.other.abs_diff_eq(&other.other, epsilon)
-    }
-}
+impl_scale_components! { Solids { milk, egg, cocoa, nut, other } }
+impl_abs_diff_eq! { Solids { milk, egg, cocoa, nut, other } }
 
 impl Default for Solids {
     fn default() -> Self {

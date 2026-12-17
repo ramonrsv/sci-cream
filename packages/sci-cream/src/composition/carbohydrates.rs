@@ -1,12 +1,14 @@
 //! [`Carbohydrates`] struct and associated functionality to track the carbohydrate composition of
 //! an ingredient or mix, including sugars, fibers, polyols, and other components.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{Fibers, Polyols, ScaleComponents, Sugars, util::field_update_methods},
+    composition::{
+        Fibers, Polyols, Sugars,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+    },
     constants,
     error::Result,
     validate::{Validate, verify_are_positive, verify_is_subset, verify_is_within_100_percent},
@@ -136,40 +138,8 @@ impl Validate for Carbohydrates {
     }
 }
 
-impl ScaleComponents for Carbohydrates {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            fiber: self.fiber.scale(factor),
-            sugars: self.sugars.scale(factor),
-            polyols: self.polyols.scale(factor),
-            others: self.others * factor,
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            fiber: self.fiber.add(&other.fiber),
-            sugars: self.sugars.add(&other.sugars),
-            polyols: self.polyols.add(&other.polyols),
-            others: self.others + other.others,
-        }
-    }
-}
-
-impl AbsDiffEq for Carbohydrates {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.fiber.abs_diff_eq(&other.fiber, epsilon)
-            && self.sugars.abs_diff_eq(&other.sugars, epsilon)
-            && self.polyols.abs_diff_eq(&other.polyols, epsilon)
-            && self.others.abs_diff_eq(&other.others, epsilon)
-    }
-}
+impl_scale_components! { Carbohydrates { fiber, sugars, polyols, others } }
+impl_abs_diff_eq! { Carbohydrates { fiber, sugars, polyols, others } }
 
 impl Default for Carbohydrates {
     fn default() -> Self {

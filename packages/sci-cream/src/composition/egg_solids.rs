@@ -1,11 +1,13 @@
 //! [`EggSolids`], the breakdown of egg solids by the part of the egg they come from.
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 
 use crate::{
-    composition::{ScaleComponents, SimpleSolids, SolidsBreakdown, util::field_update_methods},
+    composition::{
+        ScaleComponents, SimpleSolids, SolidsBreakdown,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+    },
     error::Result,
     validate::{Validate, verify_is_within_100_percent},
 };
@@ -72,33 +74,8 @@ impl Validate for EggSolids {
     }
 }
 
-impl ScaleComponents for EggSolids {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            white: self.white.scale(factor),
-            yolk: self.yolk.scale(factor),
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            white: self.white.add(&other.white),
-            yolk: self.yolk.add(&other.yolk),
-        }
-    }
-}
-
-impl AbsDiffEq for EggSolids {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.white.abs_diff_eq(&other.white, epsilon) && self.yolk.abs_diff_eq(&other.yolk, epsilon)
-    }
-}
+impl_scale_components! { EggSolids { white, yolk } }
+impl_abs_diff_eq! { EggSolids { white, yolk } }
 
 impl Default for EggSolids {
     fn default() -> Self {

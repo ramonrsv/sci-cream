@@ -3,7 +3,6 @@
 
 use std::ops::RangeInclusive;
 
-use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use struct_iterable::Iterable;
 use strum_macros::{EnumCount, EnumIter};
@@ -12,7 +11,10 @@ use strum_macros::{EnumCount, EnumIter};
 use wasm_bindgen::prelude::*;
 
 use crate::{
-    composition::{Alcohol, Micro, PAC, RatioKey, Solids, Texture, util::field_update_methods},
+    composition::{
+        Alcohol, Micro, PAC, RatioKey, Solids, Texture,
+        util::{field_update_methods, impl_abs_diff_eq, impl_scale_components},
+    },
     constants::tolerances::COMPOSITION_EPSILON,
     error::{Error, Result},
     resolution::IngredientGetter,
@@ -816,49 +818,8 @@ impl Validate for Composition {
     }
 }
 
-impl ScaleComponents for Composition {
-    fn scale(&self, factor: f64) -> Self {
-        Self {
-            energy: self.energy * factor,
-            solids: self.solids.scale(factor),
-            micro: self.micro.scale(factor),
-            alcohol: self.alcohol.scale(factor),
-            pod: self.pod * factor,
-            pac: self.pac.scale(factor),
-            texture: self.texture.scale(factor),
-        }
-    }
-
-    fn add(&self, other: &Self) -> Self {
-        Self {
-            energy: self.energy + other.energy,
-            solids: self.solids.add(&other.solids),
-            micro: self.micro.add(&other.micro),
-            alcohol: self.alcohol.add(&other.alcohol),
-            pod: self.pod + other.pod,
-            pac: self.pac.add(&other.pac),
-            texture: self.texture.add(&other.texture),
-        }
-    }
-}
-
-impl AbsDiffEq for Composition {
-    type Epsilon = f64;
-
-    fn default_epsilon() -> Self::Epsilon {
-        f64::default_epsilon()
-    }
-
-    fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.energy.abs_diff_eq(&other.energy, epsilon)
-            && self.solids.abs_diff_eq(&other.solids, epsilon)
-            && self.micro.abs_diff_eq(&other.micro, epsilon)
-            && self.alcohol.abs_diff_eq(&other.alcohol, epsilon)
-            && self.pod.abs_diff_eq(&other.pod, epsilon)
-            && self.pac.abs_diff_eq(&other.pac, epsilon)
-            && self.texture.abs_diff_eq(&other.texture, epsilon)
-    }
-}
+impl_scale_components! { Composition { energy, solids, micro, alcohol, pod, pac, texture } }
+impl_abs_diff_eq! { Composition { energy, solids, micro, alcohol, pod, pac, texture } }
 
 impl Default for Composition {
     fn default() -> Self {
