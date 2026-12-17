@@ -446,7 +446,7 @@ body {
 
   /* Soft acceptable-range band tint: green from `--ideal-from` to `--ideal-to` of its width, the
      ideal band, yellow outside it. The 25% alpha is mirrored by `RANGE_BAND_ALPHA` in
-     `lib/styles/colors.ts` for the canvas chart's matching band; keep the two in sync. */
+     `lib/styles/colors.ts` for the Compare chart's matching bands; keep the two in sync. */
   .range-meter-band {
     --band-ideal: color-mix(in oklab, var(--color-graph-green) 25%, transparent);
     --band-outer: color-mix(in oklab, var(--color-graph-yellow) 25%, transparent);

@@ -1,21 +1,18 @@
 import "@testing-library/jest-dom/vitest";
 
-import { setupVitestCanvasMock } from "vitest-canvas-mock";
-import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, waitFor, act } from "@testing-library/react";
 
-import {
-  Color,
-  ThemeColor,
-  getColor,
-  addOrUpdateAlpha,
-  NO_RANGE_GRAY_ALPHA,
-  REFERENCE_TICK_ALPHA,
-} from "@/lib/styles/colors";
+import { Color, ThemeColor, getCssColor, statusInkCss } from "@/lib/styles/colors";
 import { PropertiesBarChart, PropertiesChartView } from "@/app/_elements/charts/properties-chart";
-import { computeMeterDomain, valueToMeterPct } from "@/app/_elements/range-meter";
+import { refColor, trackThickness } from "@/app/_elements/charts/properties-plot";
+import {
+  computeMeterDomain,
+  resolveMeterDomain,
+  valueToMeterPct,
+} from "@/app/_elements/range-meter";
 import { NormMode, NORM_MODE_SHORT_LABELS } from "@/app/_elements/selects/normalize-toggle-select";
-import { ColorMode } from "@/app/_elements/selects/color-toggle-select";
+import { ColorMode, resolveStatusColor } from "@/app/_elements/selects/color-toggle-select";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { filterActiveSlots } from "@/lib/recipe/recipe";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
@@ -47,121 +44,62 @@ import {
   ICE_CREAM_RANGES,
   makeMockRecipeContext,
   getCompLabel,
-  getPropIndex,
   configCustomKeysAll,
   setKeyFilterSelect,
   setNormModeSelect,
   setColorModeSelect,
 } from "@/__tests__/unit/util";
 
-vi.mock("chart.js", () => ({
-  Chart: { register: vi.fn() },
-  CategoryScale: vi.fn(),
-  LinearScale: vi.fn(),
-  BarElement: vi.fn(),
-  PointElement: vi.fn(),
-  LineElement: vi.fn(),
-  Title: vi.fn(),
-  Tooltip: vi.fn(),
-  Legend: vi.fn(),
-  Filler: vi.fn(),
-}));
+/** A landscape container, so the chart draws vertical columns with room for their values. */
+const DEFAULT_SIZE = { width: 800, height: 300 };
 
-type ScriptableColor = (ctx: { dataIndex: number; chart: { chartArea?: unknown } }) => string;
-
-interface TickMarkerOpts {
-  label: string;
-  color: string;
-  dash: number[];
-  values: (number | null)[];
-  trueValues: (number | null)[];
-}
-
-interface RangeMeterOptions {
-  bands: { index: number; yMin: number; yMax: number; idealFrom: number; idealTo: number }[];
-  bandColor: string;
-  bandOuterColor: string;
-  tickMarkers: TickMarkerOpts[];
-  horizontal: boolean;
-}
-
-interface ScaleConfig {
-  beginAtZero?: boolean;
-  min?: number;
-  max?: number;
-  title?: { display: boolean; text: string };
-  grid?: { display?: boolean; color?: string };
-  ticks?: { display?: boolean; color?: string };
-}
-
-interface TooltipCtx {
-  datasetIndex: number;
-  dataIndex: number;
-  label?: string;
-}
-
-interface TooltipConfig {
-  filter?: (item: TooltipCtx) => boolean;
-  callbacks: {
-    title: (items: TooltipCtx[]) => string;
-    label: (item: TooltipCtx) => string;
-    labelColor: (item: TooltipCtx) => { backgroundColor: string; borderColor: string };
-    afterBody: (items: TooltipCtx[]) => string[];
-  };
-}
-
-interface ChartOptions {
-  responsive: boolean;
-  maintainAspectRatio: boolean;
-  indexAxis?: "x" | "y";
-  plugins: {
-    rangeMeter: RangeMeterOptions;
-    legend: { display: boolean };
-    title?: { display: boolean; text: string };
-    tooltip: TooltipConfig;
-  };
-  scales: { x: ScaleConfig; y: ScaleConfig };
-}
-
-interface CapturedChartProps {
-  data: {
-    labels: string[];
-    datasets: Array<{
-      id: string;
-      label: string;
-      data: number[];
-      backgroundColor: string | ScriptableColor;
-      maxBarThickness?: number;
-      categoryPercentage?: number;
-      barPercentage?: number;
-    }>;
-  };
-  options: ChartOptions;
-}
-
-let capturedBarProps: CapturedChartProps | null = null;
-
-vi.mock("react-chartjs-2", () => ({
-  Bar: ({ data, options }: CapturedChartProps) => {
-    capturedBarProps = { data, options };
-    return <div data-testid="bar-chart">Mocked Bar Chart</div>;
-  },
-}));
-
-// Drive the chart's orientation by controlling the measured container size. `null` (the default)
-// leaves the chart at its unmeasured vertical orientation, matching production's first paint.
-let mockSize: { width: number; height: number } | null = null;
+// Drive the chart's layout by controlling the measured container size. `null` leaves the chart
+// unmeasured, as on production's first paint, when it draws nothing yet.
+let mockSize: { width: number; height: number } | null = DEFAULT_SIZE;
 
 vi.mock("@/lib/hooks/use-element-size", () => ({
   useElementSize: () => ({ ref: { current: null }, size: mockSize }),
 }));
+
+/** Every property's `<g>`, in drawing order. */
+function propGroups(): Element[] {
+  return Array.from(document.querySelectorAll('[data-testid="properties-chart-prop"]'));
+}
+
+/** The `<g>` of `propKey`. */
+function group(propKey: PropKey): Element {
+  const g = document.querySelector(`[data-testid="properties-chart-prop"][data-key="${propKey}"]`);
+  expect(g).not.toBeNull();
+  return g!;
+}
+
+/** The first mark of `propKey` whose `data-part` is `name`, or `null`. */
+function part(propKey: PropKey, name: string): Element | null {
+  return group(propKey).querySelector(`[data-part="${name}"]`);
+}
+
+/** Every mark of `propKey` whose `data-part` is `name`. */
+function parts(propKey: PropKey, name: string): Element[] {
+  return Array.from(group(propKey).querySelectorAll(`[data-part="${name}"]`));
+}
+
+/** A mark's position on its 0–100 track. */
+function pctOf(el: Element | null, attr = "data-pct"): number {
+  expect(el).not.toBeNull();
+  return Number(el!.getAttribute(attr));
+}
+
+/** The full name of each drawn property, in order. */
+function shownLabels(): string[] {
+  return propGroups().map((g) => g.querySelector('[data-part="name"] > title')!.textContent);
+}
 
 /**
  * The qty-toggled true (unnormalized) value the chart uses before normalizing, or `undefined` when
  * the property is absent or zero (`applyQtyToggle` returns `undefined` for an exact-zero value).
  *
  * Mirrors the chart's own rounding to the displayed precision, so it is only a geometry mirror —
- * the precision itself is pinned independently by the tooltip and TargetCentered tests below.
+ * the precision itself is pinned independently by the TargetCentered test below.
  */
 function truePropValue(
   mixProps: MixProperties,
@@ -184,7 +122,7 @@ function acceptableRange(propKey: PropKey): Bounds | undefined {
   return ICE_CREAM_RANGES.get(propKey)?.acceptable;
 }
 
-/** Expected normalized (0–100) main bar height for a single-recipe render — mirrors the chart. */
+/** Expected normalized (0–100) main bar length for a single-recipe render — mirrors the chart. */
 function expectedMainNorm(mixProps: MixProperties, mixTotal: number, propKey: PropKey): number {
   const range = acceptableRange(propKey);
   const value = truePropValue(mixProps, mixTotal, propKey);
@@ -200,11 +138,13 @@ function renderFromContext(
   propKeys: PropKey[] = getMixScopePropKeys(),
   targets?: TargetsMap,
   normMode?: NormMode,
+  colorMode?: ColorMode,
 ) {
   const recipeCtx = makeMockRecipeContext(recipeIds);
   const active = filterActiveSlots(recipeCtx.recipes);
   return {
     recipeCtx,
+    active,
     ...render(
       <PropertiesBarChart
         main={active[0]}
@@ -213,9 +153,16 @@ function renderFromContext(
         propKeys={propKeys}
         targets={targets}
         normMode={normMode}
+        colorMode={colorMode}
       />,
     ),
   };
+}
+
+/** A rect's extent along the value axis in vertical columns: its top and bottom edges. */
+function verticalEdges(el: Element): { top: number; bottom: number } {
+  const y = Number(el.getAttribute("y"));
+  return { top: y, bottom: y + Number(el.getAttribute("height")) };
 }
 
 // ---------------------------------------------------------------------------
@@ -225,257 +172,293 @@ function renderFromContext(
 describe("PropertiesBarChart", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    capturedBarProps = null;
-    mockSize = null;
-    setupVitestCanvasMock();
+    mockSize = DEFAULT_SIZE;
   });
 
-  afterEach(async () => {
+  afterEach(() => {
     cleanup();
-    await vi.waitFor(() => {}, { timeout: 100 });
   });
 
-  // ---- Component Rendering --------------------------------------------------------------------
+  // ---- Rendering -------------------------------------------------------------------------------
 
-  describe("Component Rendering", () => {
-    it("should render the component", () => {
-      renderFromContext([]);
-      expect(screen.getByTestId("bar-chart")).toBeInTheDocument();
+  describe("Rendering", () => {
+    it("draws one group per property, in order, named by its short string", () => {
+      const propKeys: PropKey[] = [PropKey.AbsPAC, PropKey.FPD, PropKey.MSNF];
+      renderFromContext([RecipeID.Main], propKeys);
+      expect(propGroups().map((g) => g.getAttribute("data-key"))).toEqual(propKeys);
+      expect(shownLabels()).toEqual(propKeys.map(prop_key_as_short_str));
+    });
+
+    it("draws nothing until its container is measured", () => {
+      mockSize = null;
+      renderFromContext([RecipeID.Main]);
+      expect(screen.getByTestId("properties-chart").querySelector("svg")).toBeNull();
+      // The legend still reserves its strip, so the panel does not shift once the plot appears.
+      expect(screen.getByTestId("properties-chart-legend")).toBeInTheDocument();
+    });
+
+    it("gives every property a neutral track the full length of its scale", () => {
+      renderFromContext([RecipeID.Main], [PropKey.MSNF, PropKey.AbsPAC]);
+      for (const key of [PropKey.MSNF, PropKey.AbsPAC]) {
+        expect(parts(key, "track")).toHaveLength(1);
+      }
+    });
+
+    it("sizes each track to hold the main bar and one line per reference", () => {
+      expect(trackThickness(0)).toBe(14);
+      expect(trackThickness(1)).toBe(19);
+      expect(trackThickness(2)).toBe(24);
+      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [PropKey.MSNF]);
+      expect(Number(part(PropKey.MSNF, "track")!.getAttribute("width"))).toBe(trackThickness(2));
+    });
+
+    it("draws its colors from theme tokens, so a theme switch needs no repaint", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [PropKey.MSNF], { [PropKey.MSNF]: 10 });
+      for (const name of ["track", "acceptable", "ideal", "bar"]) {
+        expect(part(PropKey.MSNF, name)!.getAttribute("fill")).toContain("var(--");
+      }
+      expect(part(PropKey.MSNF, "value")!.getAttribute("fill")).toContain("var(--");
     });
   });
 
-  // ---- Dataset Composition --------------------------------------------------------------------
+  // ---- Main bar --------------------------------------------------------------------------------
 
-  describe("Dataset Composition", () => {
-    it("should produce a single dataset for the main recipe only", () => {
-      renderFromContext([]);
-      expect(capturedBarProps).not.toBeNull();
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-      expect(capturedBarProps!.data.datasets[0].label).toBe("Recipe");
-    });
-
-    it("should keep one main dataset and carry references as tick markers", () => {
-      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-      expect(capturedBarProps!.data.datasets[0].label).toBe("Recipe");
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers.map((r) => r.label)).toEqual(["Ref A", "Ref B"]);
-    });
-  });
-
-  // ---- Dataset Configuration ------------------------------------------------------------------
-
-  describe("Dataset Configuration", () => {
-    it("should configure datasets with correct bar styling", () => {
-      renderFromContext([]);
-      const dataset = capturedBarProps!.data.datasets[0];
-      expect(dataset.maxBarThickness).toBe(48);
-      expect(dataset.categoryPercentage).toBe(0.8);
-      expect(dataset.barPercentage).toBe(0.72);
-    });
-
-    it("should set dataset colors for main recipe and reference recipes", () => {
-      // Pick a range-bearing key and a range-less key to exercise both bar-color branches.
-      const keys = getMixScopePropKeys();
-      const rangeKey = keys.find((k) => acceptableRange(k))!;
-      const noRangeKey = keys.find((k) => !acceptableRange(k))!;
-      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [rangeKey, noRangeKey]);
-
-      const datasets = capturedBarProps!.data.datasets;
-      // Single dataset: the main recipe, with a scriptable per-bar color.
-      expect(datasets).toHaveLength(1);
-      const bg = datasets[0].backgroundColor;
-      expect(typeof bg).toBe("function");
-
-      // Without a chartArea the scriptable returns the flat bar color; in jsdom every var resolves
-      // to the same fallback, so we assert the applied alpha.
-      const colorAt = (i: number) =>
-        (bg as ScriptableColor)({ dataIndex: i, chart: { chartArea: undefined } });
-      expect(colorAt(0)).toBe(getColor(Color.GraphGreen));
-      expect(colorAt(1)).toBe(addOrUpdateAlpha(getColor(Color.GraphGray), NO_RANGE_GRAY_ALPHA));
-
-      // References are tick markers, not datasets; solid first, dashed second.
-      const expectedRefColor = addOrUpdateAlpha(
-        getColor(ThemeColor.TextPrimary),
-        REFERENCE_TICK_ALPHA,
-      );
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers).toHaveLength(2);
-      expect(tickMarkers[0].color).toBe(expectedRefColor);
-      expect(tickMarkers[0].dash).toEqual([]);
-      expect(tickMarkers[1].color).toBe(expectedRefColor);
-      expect(tickMarkers[1].dash).toEqual([4, 3]);
-    });
-
-    it("should normalize the main bar heights onto each property's own 0–100 track", () => {
+  describe("Main bar", () => {
+    it("normalizes the main bar onto each property's own 0–100 track", () => {
       const propKeys: PropKey[] = [PropKey.MSNF, PropKey.AbsPAC];
       const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
-      const data = capturedBarProps!.data.datasets[0].data;
 
-      expect(data).toHaveLength(propKeys.length);
-      propKeys.forEach((key, i) => {
-        const expected = expectedMainNorm(mixProperties, mixTotal!, key);
-        expect(data[i]).toBeCloseTo(expected);
-        // Every drawn bar lands within the fixed normalized axis.
-        expect(data[i]).toBeGreaterThanOrEqual(0);
-        expect(data[i]).toBeLessThanOrEqual(100);
-      });
+      for (const key of propKeys) {
+        const pct = pctOf(part(key, "bar"));
+        expect(pct).toBeCloseTo(expectedMainNorm(mixProperties, mixTotal!, key));
+        expect(pct).toBeGreaterThanOrEqual(0);
+        expect(pct).toBeLessThanOrEqual(100);
+      }
     });
 
-    it("should draw a normalized acceptable-range band only for keys that have a range", () => {
-      const rangeKey = PropKey.MSNF;
-      const noRangeKey = getMixScopePropKeys().find((k) => !acceptableRange(k))!;
-      const propKeys: PropKey[] = [rangeKey, noRangeKey];
-      const { recipeCtx } = renderFromContext([RecipeID.Main], propKeys);
+    it("colors the bar and its printed value by the main recipe's status", () => {
+      const { recipeCtx } = renderFromContext([RecipeID.Main], [PropKey.MSNF]);
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
+      const value = truePropValue(mixProperties, mixTotal!, PropKey.MSNF);
+      const status = resolveStatusColor(ColorMode.Auto, {
+        range: ICE_CREAM_RANGES.get(PropKey.MSNF),
+        value,
+        target: undefined,
+      });
 
-      // The range key has a band, and the range-less key none.
-      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
-      expect(bands.map((band) => band.index)).toEqual([0]);
-
-      // The range key's band is the acceptable range mapped into its normalized domain.
-      const range = acceptableRange(rangeKey)!;
-      const value = truePropValue(mixProperties, mixTotal!, rangeKey);
-      const domain = computeMeterDomain([range.min, range.max, value])!;
-      expect(bands[0].yMin).toBeCloseTo(valueToMeterPct(range.min, domain));
-      expect(bands[0].yMax).toBeCloseTo(valueToMeterPct(range.max, domain));
-      expect(bands[0].yMin).toBeLessThan(bands[0].yMax);
+      const bar = part(PropKey.MSNF, "bar")!;
+      expect(bar.getAttribute("data-status")).toBe(status);
+      expect(bar.getAttribute("fill")).toBe(getCssColor(status));
+      expect(part(PropKey.MSNF, "value")!.getAttribute("fill")).toBe(
+        statusInkCss(status) ?? getCssColor(ThemeColor.TextPrimary),
+      );
     });
 
-    it("should mark the ideal band within each band, or the whole band without one", () => {
-      // MSNF's ideal band, 10-12, runs from half to 70% of its acceptable range, 5-15.
+    it("draws a gray bar and no bands for a property without a range", () => {
+      const noRangeKey = getMixScopePropKeys().find(
+        (k) => !acceptableRange(k) && k !== PropKey.EmulsifiersPerFat,
+      )!;
+      renderFromContext([RecipeID.Main], [noRangeKey]);
+      expect(part(noRangeKey, "acceptable")).toBeNull();
+      expect(part(noRangeKey, "ideal")).toBeNull();
+      const bar = part(noRangeKey, "bar");
+      if (bar) expect(bar.getAttribute("fill")).toBe(getCssColor(Color.GraphGray));
+    });
+
+    it("grows from the base of the track, at the bottom of a vertical column", () => {
+      renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      const track = verticalEdges(part(PropKey.MSNF, "track")!);
+      const bar = verticalEdges(part(PropKey.MSNF, "bar")!);
+      expect(bar.bottom).toBeCloseTo(track.bottom);
+      expect(bar.top).toBeGreaterThan(track.top);
+    });
+
+    it("prints the main value as the composition panels format it", () => {
+      const { recipeCtx } = renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      const { mixProperties, mixTotal } = recipeCtx.recipes[0];
+      const value = truePropValue(mixProperties, mixTotal!, PropKey.MSNF)!;
+      expect(part(PropKey.MSNF, "value")).toHaveTextContent(formatCompositionValue(value).trim());
+    });
+
+    it("leaves the values out when the columns are too narrow to print them", () => {
+      mockSize = { width: 300, height: 200 };
+      renderFromContext([RecipeID.Main]);
+      expect(document.querySelectorAll('[data-part="value"]')).toHaveLength(0);
+    });
+  });
+
+  // ---- Ranges ----------------------------------------------------------------------------------
+
+  describe("Ranges", () => {
+    it("shades the acceptable range at its place on the normalized track", () => {
+      const { recipeCtx } = renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      const { mixProperties, mixTotal } = recipeCtx.recipes[0];
+      const range = acceptableRange(PropKey.MSNF)!;
+      const value = truePropValue(mixProperties, mixTotal!, PropKey.MSNF);
+      const domain = computeMeterDomain([range.min, range.max, value])!;
+
+      const band = part(PropKey.MSNF, "acceptable");
+      expect(pctOf(band, "data-from")).toBeCloseTo(valueToMeterPct(range.min, domain));
+      expect(pctOf(band, "data-to")).toBeCloseTo(valueToMeterPct(range.max, domain));
+    });
+
+    it("shades the ideal range green over a yellow acceptable one, else the range green", () => {
+      // MSNF has an ideal band, 10-12, inside its acceptable range, 5-15; MilkFat has none.
       expect(ICE_CREAM_RANGES.get(PropKey.MSNF)).toEqual({
         acceptable: { min: 5, max: 15 },
         ideal: { min: 10, max: 12 },
       });
       expect(ICE_CREAM_RANGES.get(PropKey.MilkFat)?.ideal).toBeNull();
-      renderFromContext([RecipeID.Main], [PropKey.MSNF, PropKey.MilkFat]);
+      renderFromContext(
+        [RecipeID.Main],
+        [PropKey.MSNF, PropKey.MilkFat],
+        undefined,
+        NormMode.FillRange,
+      );
 
-      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
-      expect(bands.map((band) => band.index)).toEqual([0, 1]);
-      expect(bands[0].idealFrom).toBeCloseTo(0.5);
-      expect(bands[0].idealTo).toBeCloseTo(0.7);
-      expect(bands[1].idealFrom).toBe(0);
-      expect(bands[1].idealTo).toBe(1);
+      const yellow = getCssColor(Color.GraphYellow);
+      const green = getCssColor(Color.GraphGreen);
+      expect(part(PropKey.MSNF, "acceptable")!.getAttribute("fill")).toContain(yellow);
+      const ideal = part(PropKey.MSNF, "ideal");
+      expect(ideal!.getAttribute("fill")).toContain(green);
+      // FillRange frames 5-15 over 1/7 to 6/7 of the track, so 10-12 lands at 50% to 70% of it.
+      expect(pctOf(ideal, "data-from")).toBeCloseTo(100 / 7 + (500 / 7) * 0.5);
+      expect(pctOf(ideal, "data-to")).toBeCloseTo(100 / 7 + (500 / 7) * 0.7);
+
+      expect(part(PropKey.MilkFat, "acceptable")!.getAttribute("fill")).toContain(green);
+      expect(part(PropKey.MilkFat, "ideal")).toBeNull();
+    });
+
+    it("spans the shading across the whole track, behind the bar and every reference", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB], [PropKey.MSNF]);
+      const track = part(PropKey.MSNF, "track")!;
+      const band = part(PropKey.MSNF, "acceptable")!;
+      expect(band.getAttribute("x")).toBe(track.getAttribute("x"));
+      expect(band.getAttribute("width")).toBe(track.getAttribute("width"));
     });
   });
 
-  // ---- Target Markers -------------------------------------------------------------------------
+  // ---- References ------------------------------------------------------------------------------
 
-  describe("Target Markers", () => {
+  describe("References", () => {
+    it("draws each reference as a line from the base, ending in a tick", () => {
+      const { active } = renderFromContext(
+        [RecipeID.Main, RecipeID.RefA, RecipeID.RefB],
+        [PropKey.MSNF],
+      );
+      const refs = parts(PropKey.MSNF, "ref");
+      expect(refs.map((r) => r.getAttribute("data-ref"))).toEqual(["0", "1"]);
+
+      const track = verticalEdges(part(PropKey.MSNF, "track")!);
+      const values = active.map((r) => truePropValue(r.mixProperties, r.mixTotal!, PropKey.MSNF));
+      const { domain, padFrac } = resolveMeterDomain(NormMode.FullSpread, {
+        range: acceptableRange(PropKey.MSNF),
+        mainValue: values[0],
+        refValues: values.slice(1),
+      });
+
+      refs.forEach((ref, j) => {
+        expect(pctOf(ref)).toBeCloseTo(valueToMeterPct(values[j + 1]!, domain!, padFrac));
+        const line = ref.querySelector("rect")!;
+        expect(line.getAttribute("fill")).toBe(refColor(j));
+        // Anchored to the base, like the main bar, so its length reads as its value.
+        expect(verticalEdges(line).bottom).toBeCloseTo(track.bottom);
+        expect(ref.querySelector("line")!.getAttribute("stroke")).toBe(refColor(j));
+      });
+    });
+
+    it("draws the first reference darker than the second", () => {
+      expect(refColor(0)).toBe(getCssColor(ThemeColor.TextSecondary));
+      expect(refColor(1)).not.toBe(refColor(0));
+      expect(refColor(5)).toBe(refColor(1));
+    });
+
+    it("places the main bar first, on the left, and the references beside it", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [PropKey.MSNF]);
+      const barX = Number(part(PropKey.MSNF, "bar")!.getAttribute("x"));
+      const refX = Number(part(PropKey.MSNF, "ref")!.querySelector("rect")!.getAttribute("x"));
+      expect(barX).toBeLessThan(refX);
+    });
+
+    it("draws no main bar for an empty main recipe, but still draws the references", () => {
+      renderFromContext([RecipeID.RefA], [PropKey.MSNF]);
+      expect(part(PropKey.MSNF, "bar")).toBeNull();
+    });
+  });
+
+  // ---- Targets ---------------------------------------------------------------------------------
+
+  describe("Targets", () => {
     const MSNF = PropKey.MSNF;
     const SALT = PropKey.Salt;
     const ABS_PAC = PropKey.AbsPAC;
 
-    it("should carry targets as a blue solid tick-marker series aligned to the labels", () => {
+    it("draws a target tick only on the properties that have a target", () => {
       renderFromContext([RecipeID.Main], [MSNF, SALT, ABS_PAC], { [MSNF]: 10, [SALT]: 0.2 });
-
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers.map((m) => m.label)).toEqual(["Target"]);
-      expect(tickMarkers[0].color).toBe(getColor(Color.GraphBlue));
-      expect(tickMarkers[0].dash).toEqual([]);
-      // trueValues carry the raw targets (no per-key scaling); keys without a target are null.
-      expect(tickMarkers[0].trueValues).toEqual([10, 0.2, null]);
-      // Drawn values are normalized: finite where a target exists, null otherwise.
-      const values = tickMarkers[0].values;
-      expect(values[0]).not.toBeNull();
-      expect(values[1]).not.toBeNull();
-      expect(values[2]).toBeNull();
-      values.forEach((v) => {
-        if (v !== null) {
-          expect(v).toBeGreaterThanOrEqual(0);
-          expect(v).toBeLessThanOrEqual(100);
-        }
-      });
+      expect(part(MSNF, "target")).not.toBeNull();
+      expect(part(SALT, "target")).not.toBeNull();
+      expect(part(ABS_PAC, "target")).toBeNull();
+      for (const key of [MSNF, SALT]) {
+        expect(pctOf(part(key, "target"))).toBeGreaterThanOrEqual(0);
+        expect(pctOf(part(key, "target"))).toBeLessThanOrEqual(100);
+      }
     });
 
-    it("should draw the target series after (on top of) reference series", () => {
-      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF], { [MSNF]: 10 });
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers.map((m) => m.label)).toEqual(["Ref A", "Target"]);
-    });
-
-    it("should keep a zero target and drop NaN targets", () => {
+    it("keeps a zero target and drops a NaN one", () => {
       renderFromContext([RecipeID.Main], [MSNF, SALT], { [MSNF]: 0, [SALT]: NaN });
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers.map((m) => m.label)).toEqual(["Target"]);
-      expect(tickMarkers[0].trueValues).toEqual([0, null]);
+      expect(part(MSNF, "target")).not.toBeNull();
+      expect(part(SALT, "target")).toBeNull();
     });
 
-    it("should not add a target series when no displayed key has a target", () => {
-      renderFromContext([RecipeID.Main], [MSNF], { [SALT]: 0.2 });
-      expect(capturedBarProps!.options.plugins.rangeMeter.tickMarkers).toHaveLength(0);
+    it("draws the target in ink over a gap of the panel color, on top of the references", () => {
+      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF], { [MSNF]: 10 });
+      const lines = part(MSNF, "target")!.querySelectorAll("line");
+      expect(lines[0].getAttribute("stroke")).toBe(getCssColor(ThemeColor.Surface));
+      expect(lines[1].getAttribute("stroke")).toBe(getCssColor(ThemeColor.TextPrimary));
+      const order = Array.from(group(MSNF).querySelectorAll("[data-part]")).map((el) =>
+        el.getAttribute("data-part"),
+      );
+      expect(order.indexOf("target")).toBeGreaterThan(order.indexOf("ref"));
     });
 
-    it("should list the target in the legend strip when there are no references", () => {
+    it("draws the target at the precision it was entered with", () => {
+      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10.6 });
+      const coarse = pctOf(part(MSNF, "target"));
+      cleanup();
+      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10.567 });
+      // A hand-entered target is what the balancer aims for, so its tick is not snapped to 10.6.
+      expect(pctOf(part(MSNF, "target"))).not.toBe(coarse);
+    });
+
+    it("lists the target in the legend strip", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
       const entries = screen.getByTestId("properties-chart-legend").children;
       expect(entries).toHaveLength(2);
       expect(entries[1]).toHaveTextContent("Target");
       expect(entries[1]).toHaveAttribute("data-swatch", "line");
     });
+
+    it("leaves the target out of the legend when no displayed key has one", () => {
+      renderFromContext([RecipeID.Main], [MSNF], { [SALT]: 0.2 });
+      expect(screen.getByTestId("properties-chart-legend").children).toHaveLength(1);
+    });
   });
 
-  // ---- Tooltip --------------------------------------------------------------------------------
+  // ---- Description -----------------------------------------------------------------------------
 
-  describe("Tooltip", () => {
-    const MSNF = PropKey.MSNF;
-
-    it("adds the target as an invisible overlay dataset, second after the main recipe", () => {
-      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
-      const datasets = capturedBarProps!.data.datasets;
-      expect(datasets).toHaveLength(2);
-      expect(datasets[0].label).toBe("Recipe");
-      expect(datasets[1].id).toBe("target");
-      // The overlay draws no bar; the visible tick is the rangeMeter plugin's job.
-      expect(datasets[1].backgroundColor).toBe("transparent");
-    });
-
-    it("omits the target overlay dataset when no displayed key has a target", () => {
-      renderFromContext([RecipeID.Main], [MSNF]);
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-    });
-
-    it("labels the target second with a blue color box, like the main recipe's box", () => {
-      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
-      const { callbacks } = capturedBarProps!.options.plugins.tooltip;
-
-      // Main recipe: body item 0, its own status-colored box.
-      expect(callbacks.label({ datasetIndex: 0, dataIndex: 0 })).toContain("Recipe:");
-      // Target: body item 1 (second), showing the true target value with a blue box.
-      expect(callbacks.label({ datasetIndex: 1, dataIndex: 0 })).toBe(
-        `Target: ${formatCompositionValue(10).trim()}`,
+  describe("Description", () => {
+    it("names every value of a property in its title, for hover and screen readers", () => {
+      const { recipeCtx } = renderFromContext([RecipeID.Main, RecipeID.RefA], [PropKey.MSNF], {
+        [PropKey.MSNF]: 10.567,
+      });
+      const [main, refA] = recipeCtx.recipes;
+      const fmt = (v: number | undefined) => formatCompositionValue(v).trim();
+      const mainValue = truePropValue(main.mixProperties, main.mixTotal!, PropKey.MSNF);
+      const refValue = truePropValue(refA.mixProperties, refA.mixTotal!, PropKey.MSNF);
+      expect(group(PropKey.MSNF).querySelector(":scope > title")).toHaveTextContent(
+        `MSNF: Recipe ${fmt(mainValue)}, Ref A ${fmt(refValue)}, Target 10.6`,
       );
-      expect(callbacks.labelColor({ datasetIndex: 1, dataIndex: 0 }).backgroundColor).toBe(
-        getColor(Color.GraphBlue),
-      );
-    });
-
-    it("keeps references in afterBody (below the target), not the target itself", () => {
-      renderFromContext([RecipeID.Main, RecipeID.RefA], [MSNF], { [MSNF]: 10 });
-      const { callbacks } = capturedBarProps!.options.plugins.tooltip;
-      const afterBody = callbacks.afterBody([{ datasetIndex: 0, dataIndex: 0 }]);
-      expect(afterBody.some((line) => line.startsWith("Ref A:"))).toBe(true);
-      expect(afterBody.some((line) => line.startsWith("Target:"))).toBe(false);
-    });
-
-    it("labels the target rounded, but draws it at the precision it was entered with", () => {
-      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10.6 });
-      const coarseTick = capturedBarProps!.data.datasets[1].data[0];
-
-      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10.567 });
-      const { callbacks } = capturedBarProps!.options.plugins.tooltip;
-      expect(callbacks.label({ datasetIndex: 1, dataIndex: 0 })).toBe("Target: 10.6");
-      // A hand-entered target is what the balancer aims for, so its tick is not snapped to 10.6.
-      expect(capturedBarProps!.data.datasets[1].data[0]).not.toBe(coarseTick);
-    });
-
-    it("filters out the empty target item for a key without a target", () => {
-      renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
-      const { filter } = capturedBarProps!.options.plugins.tooltip;
-      // A target exists at index 0, so the overlay item stays.
-      expect(filter!({ datasetIndex: 1, dataIndex: 0 })).toBe(true);
     });
   });
 
@@ -487,71 +470,94 @@ describe("PropertiesBarChart", () => {
     it("FullSpread (default) frames each property over the union of its points", () => {
       const { recipeCtx } = renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 });
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
-      // The default matches the union-domain mirror used elsewhere.
-      expect(capturedBarProps!.data.datasets[0].data[0]).toBeCloseTo(
+      expect(pctOf(part(MSNF, "bar"))).toBeCloseTo(
         expectedMainNorm(mixProperties, mixTotal!, MSNF),
       );
     });
 
     it("TargetCentered maps the target to the middle of the track (50%)", () => {
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: 10 }, NormMode.TargetCentered);
-      const target = capturedBarProps!.options.plugins.rangeMeter.tickMarkers.find(
-        (m) => m.label === "Target",
-      )!;
-      expect(target.values[0]).toBeCloseTo(50);
+      expect(pctOf(part(MSNF, "target"))).toBeCloseTo(50);
     });
 
     it("ValueCentered maps the main value to the middle of the track (50%)", () => {
       renderFromContext([RecipeID.Main], [MSNF], undefined, NormMode.ValueCentered);
-      expect(capturedBarProps!.data.datasets[0].data[0]).toBeCloseTo(50);
+      expect(pctOf(part(MSNF, "bar"))).toBeCloseTo(50);
     });
 
-    it("lands the bar on the target when the target is the value the tooltip shows", () => {
+    it("lands the bar on the target when the target is the value the chart prints", () => {
       // The number a user would type into the target box after reading it off the chart.
       renderFromContext([RecipeID.Main], [MSNF]);
-      const shown = capturedBarProps!.options.plugins.tooltip.callbacks.label({
-        datasetIndex: 0,
-        dataIndex: 0,
-      });
-      const typed = parseFloat(shown.slice(shown.indexOf(":") + 1));
+      const typed = parseFloat(part(MSNF, "value")!.textContent);
+      cleanup();
 
       // TargetCentered pins the target to 50%, so the bar must sit on the tick, not merely near it.
       renderFromContext([RecipeID.Main], [MSNF], { [MSNF]: typed }, NormMode.TargetCentered);
-      expect(capturedBarProps!.data.datasets[0].data[0]).toBeCloseTo(50, 12);
+      expect(pctOf(part(MSNF, "bar"))).toBeCloseTo(50, 12);
     });
 
     it("FillRange frames the acceptable range with symmetric padding on the track", () => {
       renderFromContext([RecipeID.Main], [MSNF], undefined, NormMode.FillRange);
-      const band = capturedBarProps!.options.plugins.rangeMeter.bands[0];
+      const band = part(MSNF, "acceptable");
       // domain === range, so the band sits at the padded range edges regardless of the values.
-      expect(band.yMin).toBeCloseTo(100 / 7);
-      expect(band.yMax).toBeCloseTo(600 / 7);
+      expect(pctOf(band, "data-from")).toBeCloseTo(100 / 7);
+      expect(pctOf(band, "data-to")).toBeCloseTo(600 / 7);
     });
   });
 
-  // ---- Chart Configuration --------------------------------------------------------------------
+  // ---- Orientation -----------------------------------------------------------------------------
 
-  describe("Chart Configuration", () => {
-    it("should not display a chart title", () => {
-      renderFromContext([]);
-      expect(capturedBarProps!.options.plugins.title).toBeUndefined();
+  describe("Orientation", () => {
+    it("draws vertical columns in a landscape container", () => {
+      renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      expect(screen.getByTestId("properties-chart")).toHaveAttribute(
+        "data-orientation",
+        "vertical",
+      );
+      expect(part(PropKey.MSNF, "bar")!.getAttribute("width")).toBe("6");
     });
 
-    it("should configure chart with responsive and maintainAspectRatio settings", () => {
-      renderFromContext([]);
-      expect(capturedBarProps!.options.responsive).toBe(true);
-      expect(capturedBarProps!.options.maintainAspectRatio).toBe(false);
+    it("rotates to horizontal rows, growing right from the base, in a portrait container", () => {
+      mockSize = { width: 320, height: 560 };
+      renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      expect(screen.getByTestId("properties-chart")).toHaveAttribute(
+        "data-orientation",
+        "horizontal",
+      );
+      const track = part(PropKey.MSNF, "track")!;
+      const bar = part(PropKey.MSNF, "bar")!;
+      expect(bar.getAttribute("height")).toBe("6");
+      expect(bar.getAttribute("x")).toBe(track.getAttribute("x"));
+      expect(part(PropKey.MSNF, "name")).toHaveAttribute("text-anchor", "end");
     });
 
-    it("should draw no legend on the canvas, and name only the main recipe in the strip", () => {
+    it("fits the rows' name column to the longest name, so the tracks take the rest", () => {
+      mockSize = { width: 360, height: 560 };
+      const trackX = () => Number(part(PropKey.MSNF, "track")!.getAttribute("x"));
+      renderFromContext([RecipeID.Main], [PropKey.MSNF]);
+      const short = trackX();
+      cleanup();
+      renderFromContext([RecipeID.Main], [PropKey.MSNF, PropKey.ServingTemp]);
+      const long = trackX();
+      expect(short).toBeLessThan(long);
+      // The longest name still prints whole, after its hover title.
+      expect(part(PropKey.ServingTemp, "name")!.lastChild!.textContent).toBe(
+        prop_key_as_short_str(PropKey.ServingTemp),
+      );
+    });
+  });
+
+  // ---- Legend ----------------------------------------------------------------------------------
+
+  describe("Legend", () => {
+    it("names only the main recipe without references or targets", () => {
       renderFromContext([]);
-      expect(capturedBarProps!.options.plugins.legend.display).toBe(false);
       const entries = screen.getByTestId("properties-chart-legend").children;
       expect(entries).toHaveLength(1);
       expect(entries[0]).toHaveAttribute("data-swatch", "dot");
     });
 
-    it("should list each reference as a line in the legend strip, after the main recipe", () => {
+    it("lists each reference as a line, after the main recipe", () => {
       renderFromContext([RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
       const entries = screen.getByTestId("properties-chart-legend").children;
       expect(Array.from(entries).map((entry) => entry.getAttribute("data-swatch"))).toEqual([
@@ -559,109 +565,6 @@ describe("PropertiesBarChart", () => {
         "line",
         "line",
       ]);
-    });
-
-    it("should span the fixed normalized 0–100 value axis with hidden, unlabeled ticks", () => {
-      renderFromContext([]);
-      const valueScale = capturedBarProps!.options.scales.y;
-      expect(valueScale.beginAtZero).toBe(true);
-      expect(valueScale.min).toBe(0);
-      expect(valueScale.max).toBe(100);
-      // The axis is per-property normalized, so its numbers are meaningless and left off.
-      expect(valueScale.title).toBeUndefined();
-      expect(valueScale.ticks!.display).toBe(false);
-    });
-  });
-
-  // ---- Orientation -----------------------------------------------------------------------------
-
-  describe("Orientation", () => {
-    it("defaults to vertical bars (value axis on y) when unmeasured", () => {
-      renderFromContext([RecipeID.Main]);
-      expect(capturedBarProps!.options.indexAxis).toBe("x");
-      expect(capturedBarProps!.options.plugins.rangeMeter.horizontal).toBe(false);
-      // Value scale (normalized 0–100) sits on y; category scale (no such config) on x.
-      expect(capturedBarProps!.options.scales.y.max).toBe(100);
-      expect(capturedBarProps!.options.scales.y.ticks!.display).toBe(false);
-      expect(capturedBarProps!.options.scales.x.max).toBeUndefined();
-    });
-
-    it("rotates to horizontal bars when the container is portrait", () => {
-      mockSize = { width: 320, height: 560 };
-      renderFromContext([RecipeID.Main]);
-      expect(capturedBarProps!.options.indexAxis).toBe("y");
-      expect(capturedBarProps!.options.plugins.rangeMeter.horizontal).toBe(true);
-      // Orientation swaps the axis roles: the value scale moves to x, the category scale to y.
-      expect(capturedBarProps!.options.scales.x.max).toBe(100);
-      expect(capturedBarProps!.options.scales.x.ticks!.display).toBe(false);
-      expect(capturedBarProps!.options.scales.y.max).toBeUndefined();
-    });
-  });
-
-  // ---- Labels ----------------------------------------------------------------------------------
-
-  describe("Labels", () => {
-    it("should render a plain short-string label per provided propKey (no scale suffix)", () => {
-      const propKeys: PropKey[] = [PropKey.AbsPAC, PropKey.FPD];
-      renderFromContext([], propKeys);
-      expect(capturedBarProps!.data.labels).toEqual(propKeys.map(prop_key_as_short_str));
-      // No normalization suffixes leak into the labels.
-      capturedBarProps!.data.labels.forEach((label) => {
-        expect(label).not.toMatch(/ [*/] \d/);
-      });
-    });
-  });
-});
-
-// ---------------------------------------------------------------------------
-// Theme repaint (regression: charts must re-read cascaded colors on theme flip)
-// ---------------------------------------------------------------------------
-
-describe("PropertiesBarChart theme repaint", () => {
-  const LIGHT_BORDER = "rgb(220, 220, 220)";
-  const DARK_BORDER = "rgb(40, 40, 40)";
-
-  let getComputedStyleSpy: MockInstance<typeof window.getComputedStyle>;
-
-  beforeEach(() => {
-    capturedBarProps = null;
-    mockSize = null;
-    // Resolve --color-border to a value that depends on the root theme class, mimicking the CSS
-    // cascade's `.dark` override so getColor reads a different value once the class flips.
-    getComputedStyleSpy = vi
-      .spyOn(window, "getComputedStyle")
-      .mockImplementation(
-        () =>
-          ({
-            getPropertyValue: (name: string) =>
-              name === (ThemeColor.Border as string)
-                ? document.documentElement.classList.contains("dark")
-                  ? DARK_BORDER
-                  : LIGHT_BORDER
-                : "",
-          }) as unknown as CSSStyleDeclaration,
-      );
-  });
-
-  afterEach(() => {
-    getComputedStyleSpy.mockRestore();
-    document.documentElement.classList.remove("dark");
-    cleanup();
-  });
-
-  // next-themes applies the `.dark` class in a post-commit effect, so the chart cannot rely on a
-  // resolvedTheme subscription (it re-renders before the class lands). It must re-render off the
-  // class mutation itself; here we flip the class directly and assert the grid color updates.
-  it("re-reads cascaded colors when the root theme class changes", async () => {
-    renderFromContext([]);
-    expect(capturedBarProps!.options.scales.y.grid!.color).toBe(LIGHT_BORDER);
-
-    act(() => {
-      document.documentElement.classList.add("dark");
-    });
-
-    await waitFor(() => {
-      expect(capturedBarProps!.options.scales.y.grid!.color).toBe(DARK_BORDER);
     });
   });
 });
@@ -673,9 +576,7 @@ describe("PropertiesBarChart theme repaint", () => {
 describe("PropertiesChartView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    capturedBarProps = null;
-    mockSize = null;
-    setupVitestCanvasMock();
+    mockSize = DEFAULT_SIZE;
   });
 
   afterEach(async () => {
@@ -723,9 +624,9 @@ describe("PropertiesChartView", () => {
       expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
-    it("should render the underlying bar chart", () => {
-      const { container } = renderViewFromContext([RecipeID.Main]);
-      expect(container.querySelector('[data-testid="bar-chart"]')).toBeInTheDocument();
+    it("should render the underlying chart", () => {
+      renderViewFromContext([RecipeID.Main]);
+      expect(screen.getByTestId("properties-chart").querySelector("svg")).toBeInTheDocument();
     });
 
     it("should render NormModeSelect defaulting to Full Spread", () => {
@@ -744,25 +645,25 @@ describe("PropertiesChartView", () => {
 
     it("should have some property keys selected by default", () => {
       renderViewFromContext([RecipeID.Main]);
-      const labels = capturedBarProps!.data.labels;
+      const labels = shownLabels();
       expect(labels.length).toBeGreaterThan(0);
       expect(labels).toContain(getCompLabel(CompKey.MilkFat));
     });
 
     it("should show all labels if explicitly selected", async () => {
       const { container } = renderViewFromContext([]);
-      expect(capturedBarProps!.data.labels.length).toBeGreaterThan(0);
+      expect(shownLabels().length).toBeGreaterThan(0);
 
       await configCustomKeysAll(container);
 
       await waitFor(() => {
-        expect(capturedBarProps!.data.labels.length).toBe(getMixScopePropKeys().length);
+        expect(shownLabels().length).toBe(getMixScopePropKeys().length);
       });
     });
 
     it("Auto filter hides default keys that are inactive in the recipe", () => {
       renderViewFromContext([RecipeID.Main]);
-      const labels = capturedBarProps!.data.labels;
+      const labels = shownLabels();
       expect(labels).toContain(prop_key_as_short_str(PropKey.MilkFat));
 
       // NutSNF is a default key but inactive (no nuts in the main recipe), so it is filtered out.
@@ -771,7 +672,7 @@ describe("PropertiesChartView", () => {
 
     it("Auto filter shows unconditional keys but no inactive keys for an empty recipe", () => {
       renderViewFromContext([]);
-      const labels = capturedBarProps!.data.labels;
+      const labels = shownLabels();
       for (const key of UNCONDITIONAL_AUTO_PROPERTIES) {
         expect(labels).toContain(prop_key_as_short_str(key));
       }
@@ -791,10 +692,9 @@ describe("PropertiesChartView", () => {
       const EmulsPerFatLabel = prop_key_as_short_str(EmulsPerFatPropKey);
       const AbsPACLabel = prop_key_as_short_str(AbsPACPropKey);
 
-      const data = capturedBarProps!.data;
-      await waitFor(() => expect(data.labels.length).toBe(getMixScopePropKeys().length));
-      expect(data.labels).toContain(EmulsPerFatLabel);
-      expect(data.labels).toContain(AbsPACLabel);
+      await waitFor(() => expect(shownLabels().length).toBe(getMixScopePropKeys().length));
+      expect(shownLabels()).toContain(EmulsPerFatLabel);
+      expect(shownLabels()).toContain(AbsPACLabel);
 
       const mixProps = recipeCtx.recipes[0].mixProperties;
       expect(mixProps.get_ratio(RatioKey.EmulsifiersPerFat)).toBeNaN();
@@ -803,18 +703,17 @@ describe("PropertiesChartView", () => {
       expect(getMixProperty(mixProps, AbsPACPropKey)).toBe(0);
 
       // Neither draws a bar on an empty recipe: a NaN value is not drawable, and a zero value is
-      // treated as absent (`undefined`) — both normalize to NaN, matching BalancingRow's meter.
-      expect(data.datasets[0].data[getPropIndex(data.labels, EmulsPerFatPropKey)]).toBeNaN();
-      expect(data.datasets[0].data[getPropIndex(data.labels, AbsPACPropKey)]).toBeNaN();
+      // treated as absent (`undefined`), matching BalancingRow's meter.
+      expect(part(EmulsPerFatPropKey, "bar")).toBeNull();
+      expect(part(AbsPACPropKey, "bar")).toBeNull();
     });
 
     it("draws no bars for an empty recipe, leaving only the acceptable-range bands", () => {
-      renderFromContext([]);
+      const { container } = renderFromContext([]);
       // Every property is absent or zero on an empty recipe, so no bar is drawn.
-      capturedBarProps!.data.datasets[0].data.forEach((v) => expect(v).toBeNaN());
+      expect(container.querySelectorAll('[data-part="bar"]')).toHaveLength(0);
       // Keys that carry an acceptable range still render their band.
-      const { bands } = capturedBarProps!.options.plugins.rangeMeter;
-      expect(bands.length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('[data-part="acceptable"]').length).toBeGreaterThan(0);
     });
 
     it("should normalize values and use plain (unscaled) labels", async () => {
@@ -822,8 +721,7 @@ describe("PropertiesChartView", () => {
 
       await configCustomKeysAll(container);
 
-      const data = capturedBarProps!.data;
-      await waitFor(() => expect(data.labels.length).toBe(getMixScopePropKeys().length));
+      await waitFor(() => expect(shownLabels().length).toBe(getMixScopePropKeys().length));
 
       const { mixProperties, mixTotal } = recipeCtx.recipes[0];
       for (const key of [
@@ -832,14 +730,13 @@ describe("PropertiesChartView", () => {
         PropKey.AbsPAC,
         PropKey.ServingTemp,
       ]) {
-        expect(data.labels).toContain(prop_key_as_short_str(key));
-        const actual = data.datasets[0].data[getPropIndex(data.labels, key)];
+        expect(shownLabels()).toContain(prop_key_as_short_str(key));
         const expected = expectedMainNorm(mixProperties, mixTotal!, key);
-        // An absent/zero property yields no bar (NaN); a real value normalizes onto its track.
+        // An absent/zero property yields no bar; a real value normalizes onto its track.
         if (Number.isNaN(expected)) {
-          expect(actual).toBeNaN();
+          expect(part(key, "bar")).toBeNull();
         } else {
-          expect(actual).toBeCloseTo(expected);
+          expect(pctOf(part(key, "bar"))).toBeCloseTo(expected);
         }
       }
     });

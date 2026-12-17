@@ -217,22 +217,16 @@ const SSR_DEFAULT_COLOR = "rgba(0, 0, 0, 1)";
 
 /**
  * Alpha for the soft range band tints drawn behind a chart bar, green over the ideal band and
- * yellow outside it. Mirrors the `.range-meter-band` 25% in `globals.css` so the canvas chart and
+ * yellow outside it. Mirrors the `.range-meter-band` 25% in `globals.css` so the Compare chart and
  * the DOM range meter read identically; keep the two in sync.
  */
 export const RANGE_BAND_ALPHA = 0.25;
-
-/** Alpha for a neutral gray fill where a property has no acceptable range (chart bar / status). */
-export const NO_RANGE_GRAY_ALPHA = 0.9;
 
 /**
  * Alpha for reference-recipe tick markers: the chart ticks drawn over bars and a range meter's
  * reference ticks. Applied as color alpha (chart) or element opacity (meter); same value.
  */
 export const REFERENCE_TICK_ALPHA = 0.7;
-
-/** Alpha at the top of a chart bar's vertical fill gradient (fades to full color at the base). */
-export const BAR_GRADIENT_TOP_ALPHA = 0.65;
 
 /**
  * Read a CSS custom color property value from the document root

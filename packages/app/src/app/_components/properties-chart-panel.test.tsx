@@ -1,8 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
-import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 
 import { PropertiesChartPanel } from "@/app/_components/properties-chart-panel";
 
@@ -11,39 +10,22 @@ import { PropKey } from "@workspace/sci-cream";
 import { RecipeID } from "@/__tests__/assets";
 import { ICE_CREAM_RANGES, makeMockRecipeContext } from "@/__tests__/unit/util";
 
-vi.mock("chart.js", () => ({
-  Chart: { register: vi.fn() },
-  CategoryScale: vi.fn(),
-  LinearScale: vi.fn(),
-  BarElement: vi.fn(),
-  PointElement: vi.fn(),
-  LineElement: vi.fn(),
-  Title: vi.fn(),
-  Tooltip: vi.fn(),
-  Legend: vi.fn(),
-  Filler: vi.fn(),
+// Measure the chart's container, as a browser would, so it draws its plot.
+vi.mock("@/lib/hooks/use-element-size", () => ({
+  useElementSize: () => ({ ref: { current: null }, size: { width: 800, height: 300 } }),
 }));
 
-interface CapturedChartProps {
-  data: { datasets: Array<{ label: string }> };
-  options: { plugins: { rangeMeter: { tickMarkers: Array<{ label: string }> } } };
+/** The names in the chart's legend strip, in order. */
+function legendLabels(): string[] {
+  return Array.from(screen.getByTestId("properties-chart-legend").children).map(
+    (entry) => entry.textContent,
+  );
 }
-
-let capturedBarProps: CapturedChartProps | null = null;
-
-vi.mock("react-chartjs-2", () => ({
-  Bar: ({ data, options }: CapturedChartProps) => {
-    capturedBarProps = { data, options };
-    return <div data-testid="bar-chart">Mocked Bar Chart</div>;
-  },
-}));
 
 describe("PropertiesChartPanel", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    capturedBarProps = null;
     localStorage.clear();
-    setupVitestCanvasMock();
   });
 
   afterEach(async () => {
@@ -85,37 +67,30 @@ describe("PropertiesChartPanel", () => {
     it("should display only the main recipe when all recipes are empty", () => {
       const recipeCtx = makeMockRecipeContext([]);
       render(<PropertiesChartPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-      expect(capturedBarProps!.data.datasets[0].label).toBe("Recipe");
-      expect(capturedBarProps!.options.plugins.rangeMeter.tickMarkers).toHaveLength(0);
+      expect(legendLabels()).toEqual(["Recipe"]);
+      expect(document.querySelectorAll('[data-part="ref"]')).toHaveLength(0);
     });
 
     it("should display main recipe and non-empty reference recipes", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.RefB]);
       render(<PropertiesChartPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
-      // The main recipe is the only bar dataset; references ride along as tick markers.
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-      expect(capturedBarProps!.data.datasets[0].label).toBe("Recipe");
-      const tickMarkers = capturedBarProps!.options.plugins.rangeMeter.tickMarkers;
-      expect(tickMarkers.map((r) => r.label)).toEqual(["Ref B"]);
+      // The main recipe is the bar; each reference is a line beside it.
+      expect(legendLabels()).toEqual(["Recipe", "Ref B"]);
+      expect(document.querySelectorAll('[data-part="ref"][data-ref="1"]')).toHaveLength(0);
     });
 
     it("should exclude empty reference recipes", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main, RecipeID.RefB]);
       render(<PropertiesChartPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
-      expect(capturedBarProps!.data.datasets).toHaveLength(1);
-      const refLabels = capturedBarProps!.options.plugins.rangeMeter.tickMarkers.map(
-        (r) => r.label,
-      );
-      expect(refLabels).not.toContain("Ref A");
-      expect(refLabels).toEqual(["Ref B"]);
+      expect(legendLabels()).not.toContain("Ref A");
+      expect(legendLabels()).toEqual(["Recipe", "Ref B"]);
     });
   });
 
   // ---- Target Threading -----------------------------------------------------------------------
 
   describe("Target Threading", () => {
-    it("should thread targets through to the chart as a tick-marker series", () => {
+    it("should thread targets through to the chart as target ticks", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       const targets = { [PropKey.MilkFat]: 10 };
       render(
@@ -125,19 +100,16 @@ describe("PropertiesChartPanel", () => {
           targets={targets}
         />,
       );
-      const markerLabels = capturedBarProps!.options.plugins.rangeMeter.tickMarkers.map(
-        (m) => m.label,
-      );
-      expect(markerLabels).toContain("Target");
+      expect(legendLabels()).toContain("Target");
+      const milkFat = document.querySelector(`[data-key="${PropKey.MilkFat}"]`)!;
+      expect(milkFat.querySelector('[data-part="target"]')).toBeInTheDocument();
     });
 
-    it("should not add a target series when no targets are given", () => {
+    it("should draw no target ticks when no targets are given", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
       render(<PropertiesChartPanel recipes={recipeCtx.recipes} ranges={ICE_CREAM_RANGES} />);
-      const markerLabels = capturedBarProps!.options.plugins.rangeMeter.tickMarkers.map(
-        (m) => m.label,
-      );
-      expect(markerLabels).not.toContain("Target");
+      expect(legendLabels()).not.toContain("Target");
+      expect(document.querySelectorAll('[data-part="target"]')).toHaveLength(0);
     });
   });
 });
