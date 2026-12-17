@@ -318,7 +318,13 @@ export function MakeRecipeView() {
         sources={sources}
         onChange={setSelection}
       />
-      <BatchChecklist batch={batch} checked={checked} onToggle={toggle} />
+      {/* The panel shrinks its one scroller, the checklist, to fit; this floor keeps it usable */}
+      <BatchChecklist
+        batch={batch}
+        checked={checked}
+        onToggle={toggle}
+        scrollClassName="md:min-h-50"
+      />
     </div>
   );
 

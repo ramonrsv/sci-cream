@@ -273,10 +273,13 @@ export function BatchChecklist({
   batch,
   checked,
   onToggle,
+  scrollClassName = "",
 }: {
   batch: Batch;
   checked: ReadonlySet<string>;
   onToggle: (key: string) => void;
+  /** Extra classes for the scroll region; a height-bounded parent sets its floor here. */
+  scrollClassName?: string;
 }) {
   const rows = mergeBatchRows(batch.recipes);
   const density = densityFor(batch.recipes.length);
@@ -293,7 +296,7 @@ export function BatchChecklist({
 
   return (
     // Height-bounded scroll region freezing header and first column; a lone `overflow-x` unsticks.
-    <div className="max-h-[70vh] overflow-auto" data-testid="checklist-scroll">
+    <div className={`max-h-[70vh] overflow-auto ${scrollClassName}`} data-testid="checklist-scroll">
       <table className="border-separate border-spacing-0" data-testid="batch-checklist">
         <ChecklistHeader recipes={batch.recipes} done={done} />
         <tbody>
