@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797532667878,
+  "lastUpdate": 1797533286988,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -770445,6 +770445,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 818.38,
             "range": "31.47",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c0df94c2553ff45544e4105faf20177d1bc8dfa1",
+          "message": "Draw the editor rows' grip over the category dot\n\nThe grip had a column of its own, which pushed every row's chevron,\ndot and name about 18px to the right even while it was hidden. The\ngrip now lies over the category dot and shows in its place, in the\ncategory's colour, on hover and on keyboard focus. Rows start at the\ncell's edge again, so names get the width back.\n\nThe grip stays a separate button before the disclosure, so Tab order\nand screen-reader labels are unchanged, and the disclosure keeps the\nchevron, dot and name as one button. On touch, with no hover, the dot\nstays shown and is the grip; Up and Down in the details still move\nthe row. The details lose their indent, which lined them up with the\nchevron after the grip's column.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T12:49:16-05:00",
+          "tree_id": "42cdfffffe2015d0748a3630aa003f25cba2630b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c0df94c2553ff45544e4105faf20177d1bc8dfa1"
+        },
+        "date": 1797533199718,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 34.5,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.63,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 54.5,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2386.88,
+            "range": "68.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 258.75,
+            "range": "5.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 272.13,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 514.25,
+            "range": "13.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24479.25,
+            "range": "422.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 64.79,
+            "range": "1.57",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.04,
+            "range": "15.90",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 98.25,
+            "range": "20.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 701.75,
+            "range": "25.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 93.75,
+            "range": "5.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50.13,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 28,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.63,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 209.38,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 96.25,
+            "range": "7.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 32.04,
+            "range": "0.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 22.59,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 682.63,
+            "range": "39.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 820,
+            "range": "36.12",
             "unit": "ms"
           }
         ]
