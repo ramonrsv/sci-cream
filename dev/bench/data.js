@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797550292587,
+  "lastUpdate": 1797550297218,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -966266,6 +966266,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c51e1f4e2b3e608a1e2a6335876bb46f5875f10b"
         },
         "date": 1797542002052,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f3b2fb735a9c6050b0254f443809aafa4e135cb",
+          "message": "Sum six composition totals without allocating\n\nSugars, Polyols, Fibers, ArtificialSweeteners, Emulsifiers, and\nStabilizers summed their fields through iter_fields_as, and\nstruct_iterable's derived iter() builds a Vec of every field on each\ncall. One Composition::get(Water) reaches about 20 of these, so the\nFPD curves, which read Water twice at each of 100 points, allocated\nthousands of times per mix. Only LTO at opt-level 3 inlines far\nenough to remove the allocations.\n\nEach total() now destructures its struct without `..` and adds the\nfields in their declared order, so a new field won't compile until\nit's summed. Each is also a const fn now.\n\nNatively, without LTO, FPD::compute_from_composition drops from 80\nto 9 µs on the benchmarks' chocolate mix, and with LTO at opt-level\n\"z\" from 141 to 11 µs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T17:10:24-05:00",
+          "tree_id": "2b299c9f567344409538a29ade7e9540d314c004",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f3b2fb735a9c6050b0254f443809aafa4e135cb"
+        },
+        "date": 1797550296261,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
