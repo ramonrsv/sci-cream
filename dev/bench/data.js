@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797537256689,
+  "lastUpdate": 1797537952883,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -772139,6 +772139,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 916.25,
             "range": "31.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2ca184abce01eb7ea47218eb5b22f374403a425a",
+          "message": "Draw the Compare chart as SVG\n\nThe Compare chart drew each property on a chart.js canvas, with the\nreferences and the target as floating ticks that were hard to read\nwithout a bar to anchor them.\n\nDraw it as SVG in React instead, as a bullet graph per property. A\nneutral track spans the property's scale, shaded yellow over the\nacceptable range and green over the ideal one, behind every mark.\nFrom the track's base, the main recipe is a bar in its status color,\nand each reference a thin gray line ending in a tick, the first darker\nthan the second. The target is a short ink tick across the main bar.\nThe main value prints beside the track in its status ink, and each\nproperty's title names all its values for hover and screen readers.\nColumns run vertically with the main bar on the left; a portrait panel\nturns them into rows, as before.\n\nThe drawing lives in properties-plot.tsx as PropertiesPlot, with its\nsizes and colors. PropertiesBarChart and PropertiesChartView stay in\nproperties-chart.tsx, reading the values and laying out the panel.\n\nColors come from theme tokens, so a theme switch needs no repaint. The\nbar's status color sits behind one constant, so a dark bar is a\none-line change. Port the tests to the DOM, and drop the two color\nconstants only the canvas used. chart.js stays for the FPD graph.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T13:59:51-05:00",
+          "tree_id": "5e9673eb02d75802a6d2fdb9ff466d1c048ac9b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2ca184abce01eb7ea47218eb5b22f374403a425a"
+        },
+        "date": 1797537836291,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 28.75,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 31.5,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 48.38,
+            "range": "4.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1752.13,
+            "range": "91.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 331.5,
+            "range": "8.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 334.38,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 645.13,
+            "range": "3.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31079.88,
+            "range": "67.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.24,
+            "range": "1.02",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 30.24,
+            "range": "115.28",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 45.28,
+            "range": "37.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 695.25,
+            "range": "13.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 98.88,
+            "range": "5.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 32,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 34.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 246.13,
+            "range": "8.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 94,
+            "range": "5.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.71,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.44,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 725.88,
+            "range": "26.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 720.5,
+            "range": "24.69",
             "unit": "ms"
           }
         ]
