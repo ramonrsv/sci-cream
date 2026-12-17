@@ -12,8 +12,8 @@ export const DRAG_HANDLE_ICON_SIZE = 17;
 /** Icon size (px) for component action buttons. */
 export const COMPONENT_ACTION_ICON_SIZE = 20;
 /**
- * Icon size (px) for the recipe editor's rows, its lock-all and its Add ingredient button: smaller
- * than the toolbar's, to leave the name room beside a row's grip, chevron, lock and remove.
+ * Icon size (px) for the recipe editor's rows, its lock-all and its Add ingredient button:
+ * smaller than the toolbar's, to leave the name room beside a row's chevron, lock and remove.
  */
 export const RECIPE_EDITOR_ICON_SIZE = COMPONENT_ACTION_ICON_SIZE - 6;
 /** Icon size (px) for action buttons inside an entity-search detail panel. */

@@ -486,10 +486,11 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
   test("ingredient row hovered", async ({ page, browserName }) => {
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
 
-    // Hovering a row shows its grip, its lock and its remove, which a mouse otherwise doesn't see.
+    // Hovering a row shows its lock and its remove, which a mouse otherwise doesn't see, and its
+    // grip in place of its category dot.
     const row = page.getByTestId("recipe-row-1");
     await row.hover();
-    await expect(page.getByTestId("recipe-row-1-grip")).toHaveCSS("opacity", "0.6");
+    await expect(page.getByTestId("recipe-row-1-grip").locator("svg")).toHaveCSS("opacity", "1");
 
     await expect.soft(row).toHaveScreenshot("ingredient-row-hovered.png");
   });

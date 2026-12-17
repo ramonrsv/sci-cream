@@ -584,15 +584,24 @@ describe("RecipeEditor", () => {
     ]);
   }
 
-  it("shows a row's grip on hover or focus only, and faintly on touch, keeping its space", () => {
+  it("draws a row's grip over its dot, on hover or focus, taking no space", () => {
     populateThreeRows();
     render(<RecipeEditorWithSpy />);
 
-    expect(screen.getByTestId("recipe-row-1-grip")).toHaveClass(
+    // Out of the row's flow, so the names start where they would with no grip
+    const grip = screen.getByTestId("recipe-row-1-grip");
+    expect(grip).toHaveClass("absolute");
+    expect(grip.querySelector("svg")).toHaveClass(
       "opacity-0",
-      "group-hover:opacity-60",
-      "focus-visible:opacity-100",
-      "pointer-coarse:opacity-40",
+      "group-hover:opacity-100",
+      "group-focus-visible/grip:opacity-100",
+    );
+
+    // The dot gives way to it; on touch, with no hover, the dot stays and is the grip
+    const dot = screen.getByTestId("recipe-row-1-expand").querySelector("svg + span");
+    expect(dot).toHaveClass(
+      "group-hover:invisible",
+      "group-has-[[data-row-grip]:focus-visible]:invisible",
     );
   });
 

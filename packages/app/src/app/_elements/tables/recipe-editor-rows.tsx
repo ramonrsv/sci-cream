@@ -22,8 +22,12 @@ import { IngredientPicker } from "@/app/_elements/ingredient-picker";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { formatCompositionValue } from "@/lib/comp-value-format";
 import { IngredientRow, isLockable } from "@/lib/recipe/recipe";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { RECIPE_EDITOR_ICON_SIZE } from "@/lib/styles/sizes";
 import { standardInputStepByPercent } from "@/lib/util";
+
+/** Size of a row's grip, a little larger than its other icons, as it stands in for a small dot */
+const GRIP_ICON_SIZE = RECIPE_EDITOR_ICON_SIZE + 2;
 
 /** Size of the icons on the buttons of a row's details */
 const DETAIL_ICON_SIZE = 13;
@@ -88,12 +92,13 @@ export interface EditorRowProps {
 type PickerProps = Parameters<typeof IngredientPicker>[0];
 
 /**
- * One ingredient row of the editor, sortable by its grip: the grip, then a chevron, category dot
- * and name that together toggle the row's details, then a lock and a remove button, the grams field
- * and the share of the mix. The grip, lock and remove show on hover where there is a pointer to
- * hover with, and on keyboard focus; the lock stays shown while the row is locked, and on touch the
- * grip stays faintly shown, there being no hover to find it by. With `expanded`, a second table
- * row holds the details: see {@link EditorRowDetails}.
+ * One ingredient row of the editor, sortable by its grip: a chevron, category dot and name that
+ * together toggle the row's details, then a lock and a remove button, the grams field and the share
+ * of the mix. The grip takes no space of its own: it lies over the category dot, and shows in the
+ * dot's place, in its colour, on hover where there is a pointer to hover with, and on keyboard
+ * focus. On touch the dot stays shown and is the grip. The lock and remove show on hover and on
+ * focus too, and the lock stays shown while the row is locked. With `expanded`, a second table row
+ * holds the details: see {@link EditorRowDetails}.
  */
 export function SortableEditorRow(props: EditorRowProps) {
   const { row, position, mixTotal, hasIngredient, canLock, expanded } = props;
@@ -109,6 +114,7 @@ export function SortableEditorRow(props: EditorRowProps) {
 
   const known = hasIngredient(row.name);
   const lockable = isLockable(row, hasIngredient);
+  const category = row.ingredient && ingredientCategory(row.ingredient);
   const percent =
     known && row.quantity && mixTotal
       ? formatCompositionValue((row.quantity / mixTotal) * 100)
@@ -124,23 +130,35 @@ export function SortableEditorRow(props: EditorRowProps) {
         data-row-key={row.key}
       >
         <td className="table-inner-cell max-w-0">
-          <div className="flex items-center">
+          <div className="relative flex items-center">
+            {/* Grip: over the dot, centered on it, before the disclosure for Tab. A click on it
+                drags rather than toggling details, so it is kept to a little more than the dot. */}
             <button
               type="button"
               ref={setActivatorNodeRef}
-              className="text-secondary flex shrink-0 cursor-grab touch-none items-center self-stretch px-0.5 opacity-0 group-hover:opacity-60 focus-visible:opacity-100 active:cursor-grabbing pointer-coarse:opacity-40"
+              className="group/grip absolute inset-y-0 left-4.5 z-10 flex w-3 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
+              style={{ color: category ? getCssColor(ingredientColor(category)) : undefined }}
               title="Drag to reorder"
               aria-label={`Reorder ${row.name || "row"}: drag, or press Space then the arrow keys`}
+              data-row-grip
               data-testid={`recipe-row-${row.index}-grip`}
               {...attributes}
               {...listeners}
             >
-              <GripVertical size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
+              <GripVertical
+                size={GRIP_ICON_SIZE}
+                strokeWidth={2.5}
+                fill="currentColor"
+                className={`shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible/grip:opacity-100 ${
+                  category ? "" : "text-secondary"
+                }`}
+                aria-hidden
+              />
             </button>
             {/* Disclosure: chevron, dot and name are one button, so the name opens details too */}
             <button
               type="button"
-              className="flex min-w-0 flex-1 cursor-pointer items-center self-stretch text-left"
+              className="flex min-w-0 flex-1 cursor-pointer items-center self-stretch pl-1 text-left"
               onClick={props.onToggleExpanded}
               aria-expanded={expanded}
               aria-controls={rowDetailsId(row)}
@@ -156,7 +174,11 @@ export function SortableEditorRow(props: EditorRowProps) {
                 }`}
                 aria-hidden
               />
-              <CategoryDot category={row.ingredient && ingredientCategory(row.ingredient)} />
+              {/* Gives way to the grip drawn over it */}
+              <CategoryDot
+                category={category}
+                className="group-hover:invisible group-has-[[data-row-grip]:focus-visible]:invisible"
+              />
               <span
                 className={`min-w-0 flex-1 truncate px-1.5 ${
                   known ? "text-txt-prim" : "text-red-500 underline decoration-dotted"
@@ -294,7 +316,7 @@ function EditorRowDetails({
   return (
     <tr id={rowDetailsId(row)} data-testid={`recipe-row-${row.index}-details`}>
       <td colSpan={3} className="table-inner-cell bg-page px-2 py-2">
-        <div className="@container flex flex-col gap-2 pl-4">
+        <div className="@container flex flex-col gap-2">
           <Popover className="flex">
             <PopoverButton
               className="boxed-input text-secondary flex w-full cursor-pointer items-center gap-1.5 px-2 py-1 text-left text-xs"
