@@ -128,7 +128,7 @@ export function FreezingCurvesTable({
             </th>
             <th
               scope="col"
-              className={`bg-page rounded-t-md text-right ${WIDE_ONLY}`}
+              className={`bg-page min-w-27 rounded-t-md text-right ${WIDE_ONLY}`}
               data-testid="freezing-curves-at"
             >
               At {formatTemp(readout)}
