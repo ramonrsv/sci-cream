@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797540202949,
+  "lastUpdate": 1797540358197,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -947624,6 +947624,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 2.93,
             "range": "0.18",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1b14d0d6c62d4fb7af39a1b1c2fda9fcf37753e3",
+          "message": "Add a fixed-height readout to the Compare chart\n\nReplace the chart legend with a readout for the selected property.\nIt has three rows: the property name, the main recipe beside the\ntarget, and the two references. Hovering, tapping, the arrow keys\nand Home/End move between properties.\n\nThe readout keeps the same height whether or not a target or\nreferences are present, so the panel layout doesn't shift. Long\nrecipe names are truncated with the full name on hover, and an\nempty readout keeps the names with dashes for values.\n\nThe readout lives in properties-readout.tsx, beside the plot in\nproperties-plot.tsx. chart-legend.tsx is removed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T15:18:44-05:00",
+          "tree_id": "ffd0837b62068501554b55d6844b74904e9d498e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1b14d0d6c62d4fb7af39a1b1c2fda9fcf37753e3"
+        },
+        "date": 1797540212011,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.69,
+            "range": "6.95",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.04,
+            "range": "7.17",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.99,
+            "range": "7.16",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.25,
+            "range": "7.06",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.66,
+            "range": "0.51",
             "unit": "ms"
           }
         ]
