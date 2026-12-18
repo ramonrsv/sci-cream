@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797571488752,
+  "lastUpdate": 1797571610128,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -958334,6 +958334,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.19,
             "range": "0.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0d71ddd82b505def540e28eda495e7b27622bc",
+          "message": "Read FPD curve inputs once per curve\n\ncompute_fpd_curves passed the Composition by value through\ncompute_fpd_curve_point into the step function at each of its 100\npoints, and the step read its keys from it again each time: about 400\nget() calls and 200 copies of the 1,680-byte struct per curve.\n\nThe step functions now take each method's values,\nGoffHartelFpdCurveInputs or SciCreamFpdCurveInputs, built from a\n&Composition, in place of the Composition. compute_fpd_curves builds\nthem once and runs a loop per method, since at opt-level \"z\" a match on\nthe method at each point stays inside the loop. compute_fpd_curve_point\nbuilds them for its one point.\n\nThe curves are bit-identical. Natively, FPD::compute_from_composition\ntakes 2.3, 2.0, and 2.0 µs by default, with LTO, and with LTO at \"z\",\nagainst 8.7, 5.9, and 10.7 µs before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T23:33:32-05:00",
+          "tree_id": "90560c51f751ec010b064dc2fc3510ed7a93c370",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0d71ddd82b505def540e28eda495e7b27622bc"
+        },
+        "date": 1797571458395,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.4,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.76,
+            "range": "6.52",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.76,
+            "range": "6.52",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.91,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.72,
+            "range": "0.67",
             "unit": "ms"
           }
         ]
