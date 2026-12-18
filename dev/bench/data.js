@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797620120261,
+  "lastUpdate": 1797620126002,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -840453,6 +840453,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.24%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02cdc14b387fd563eeee4312f53f49301e719f08",
+          "message": "Type an ingredient spec's category as Category\n\nIngredientSpecJson's category is now a Category rather than a string,\nso the app no longer narrows it back by name with categoryFromName,\nwhich is removed, and CategoryTag takes a Category, without the grey\nfallback for an unknown name.\n\nThe built-in JSON imports, which TS reads as strings, are cast once;\ngen:data resolves every category through the crate, and a test checks\neach is a Category name. A saved spec from the database whose category\nis no Category name is now dropped as malformed, like one missing a\nname. Fixtures and casts the type made wrong or redundant are fixed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T13:34:59-05:00",
+          "tree_id": "02e46fe19ce50937f6494830dfb513f11a207e98",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02cdc14b387fd563eeee4312f53f49301e719f08"
+        },
+        "date": 1797619966830,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45384,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 439468,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31711,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 815627,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
