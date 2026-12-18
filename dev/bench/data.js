@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797563663688,
+  "lastUpdate": 1797563730219,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -956727,6 +956727,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.76,
             "range": "0.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ce86f18223907771017d5ba869fd94b8c684e5b2",
+          "message": "Drop struct_iterable\n\nstruct_iterable's reflection was left with no work but tests: the\nfield-count tests, the zero/nonzero field asserts, and the\nreconciliation tests' Proximates::fields(), plus four util.rs helpers\nnothing called any more, which go with their tests.\n\nThe asserts now take a struct's to_array(), and the all-f64 structs'\ncount tests read FIELD_COUNT. The rest count with count_fields!, a\ntest macro that destructures a struct without `..` and so checks its\nlist. Proximates::fields() destructures too.\n\nThis also drops struct_iterable_derive, struct_iterable_internal, and\nerased-serde from the lockfile, and the public iter() the derive gave\nthe composition structs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T20:21:40-05:00",
+          "tree_id": "59b117539814eefe665dbce090035ed783f4d7a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ce86f18223907771017d5ba869fd94b8c684e5b2"
+        },
+        "date": 1797563587997,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 69.45,
+            "range": "6.84",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.1,
+            "range": "5.47",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.08,
+            "range": "5.49",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 142,
+            "range": "8.72",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 142,
+            "range": "8.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 65.55,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.9,
+            "range": "0.50",
             "unit": "ms"
           }
         ]
