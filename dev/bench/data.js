@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797562955773,
+  "lastUpdate": 1797562961164,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -971766,6 +971766,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8cce810b82c4ac56e0ac3922fc55ffad67de0255"
         },
         "date": 1797561547889,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7fad61ad819e784de54a96c87a17c93250d3f1d3",
+          "message": "Generate the all-f64 structs' field modifiers\n\nThe all-f64 composition structs' tests each listed a closure per\nfield in FIELD_MODIFIERS, which drove their per-field AbsDiffEq and\nValidate tests, so a new field went untested until added to it.\n\nf64_fields! now also generates from_array(), the inverse of\nto_array(), and the test helper field_modifiers() builds the same\nclosures from the pair, one per field in declared order. Nine test\nmodules drop their FIELD_MODIFIERS for it, and their\n*_no_fields_missed tests compare against FIELD_COUNT instead.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:25:12-05:00",
+          "tree_id": "8900de98f9f76408ba1d13bb2bc0851b23907695",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7fad61ad819e784de54a96c87a17c93250d3f1d3"
+        },
+        "date": 1797562960373,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
