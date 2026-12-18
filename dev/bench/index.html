@@ -145,6 +145,7 @@
           </select>
           <span id="smooth-fields" class="hidden">
             <label>Window <input id="smooth-window" type="number" min="2" step="1" value="5" /></label>
+            <label><input id="smooth-show-raw" type="checkbox" checked /> Show raw data</label>
           </span>
         </div>
         <div class="filter-row">
@@ -230,7 +231,7 @@
           const method = params.get('smooth');
           const window_ = parseInt(params.get('window'), 10);
           if (SMOOTH_METHODS[method] && window_ >= 2) {
-            return { method, window: window_ };
+            return { method, window: window_, showRaw: params.get('raw') !== '0' };
           }
           return { method: 'none' };
         }
@@ -260,6 +261,7 @@
           if (smoothing.method !== 'none') {
             params.set('smooth', smoothing.method);
             params.set('window', String(smoothing.window));
+            if (!smoothing.showRaw) params.set('raw', '0');
           }
           const query = params.toString();
           const url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
@@ -306,6 +308,14 @@
             reduce(values.slice(Math.max(0, i - before), i + after + 1)));
         }
 
+        // Mix a #rrggbb color toward black, so light colors (e.g. yellow)
+        // stay visible when drawn faintly on top of a fill.
+        function darken(color, amount) {
+          const n = parseInt(color.slice(1), 16);
+          const channel = shift => Math.round(((n >> shift) & 0xff) * (1 - amount));
+          return '#' + [16, 8, 0].map(shift => channel(shift).toString(16).padStart(2, '0')).join('');
+        }
+
         function formatNumber(value) {
           return String(Number(value.toPrecision(6)));
         }
@@ -343,11 +353,19 @@
             if (smoothing.method !== 'none') {
               // Fade the raw series into the background and draw the smoothed
               // series on top (Chart.js 2 draws the first dataset last).
+              // The raw series can be hidden entirely; it can still be toggled
+              // per chart by clicking its legend entry.
+              const rawColor = darken(color, 0.25);
               Object.assign(rawDataset, {
-                borderColor: color + '50',
-                backgroundColor: color + '50',
+                hidden: !smoothing.showRaw,
+                borderColor: rawColor + '38',
+                backgroundColor: rawColor + '60',
                 borderWidth: 1,
                 pointRadius: 2,
+                pointBorderWidth: 0,
+                pointBackgroundColor: rawColor + '80',
+                pointHoverRadius: 4,
+                pointHoverBackgroundColor: color,
                 fill: false,
               });
               datasets.unshift({
@@ -483,6 +501,7 @@
           const summaryElem = document.getElementById('filter-summary');
           const smoothMethodElem = document.getElementById('smooth-method');
           const smoothWindowElem = document.getElementById('smooth-window');
+          const smoothShowRawElem = document.getElementById('smooth-show-raw');
           const smoothFields = document.getElementById('smooth-fields');
 
           function updateVisibleFields() {
@@ -495,7 +514,7 @@
             const method = smoothMethodElem.value;
             const window_ = parseInt(smoothWindowElem.value, 10);
             return SMOOTH_METHODS[method] && window_ >= 2
-              ? { method, window: window_ }
+              ? { method, window: window_, showRaw: smoothShowRawElem.checked }
               : { method: 'none' };
           }
 
@@ -532,6 +551,7 @@
           smoothMethodElem.value = initialSmoothing.method;
           if (initialSmoothing.method !== 'none') {
             smoothWindowElem.value = initialSmoothing.window;
+            smoothShowRawElem.checked = initialSmoothing.showRaw;
           }
           updateVisibleFields();
 
