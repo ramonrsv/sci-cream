@@ -111,9 +111,13 @@ impl AbsDiffEq for Ingredient {
     }
 
     fn abs_diff_eq(&self, other: &Self, epsilon: Self::Epsilon) -> bool {
-        self.name.eq(&other.name)
-            && self.category.eq(&other.category)
-            && self.composition.abs_diff_eq(&other.composition, epsilon)
+        let Self {
+            name,
+            category,
+            composition,
+        } = self;
+
+        name.eq(&other.name) && category.eq(&other.category) && composition.abs_diff_eq(&other.composition, epsilon)
     }
 }
 
