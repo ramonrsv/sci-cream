@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797620416416,
+  "lastUpdate": 1797621225247,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -783997,6 +783997,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 707.13,
             "range": "11.36",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02cdc14b387fd563eeee4312f53f49301e719f08",
+          "message": "Type an ingredient spec's category as Category\n\nIngredientSpecJson's category is now a Category rather than a string,\nso the app no longer narrows it back by name with categoryFromName,\nwhich is removed, and CategoryTag takes a Category, without the grey\nfallback for an unknown name.\n\nThe built-in JSON imports, which TS reads as strings, are cast once;\ngen:data resolves every category through the crate, and a test checks\neach is a Category name. A saved spec from the database whose category\nis no Category name is now dropped as malformed, like one missing a\nname. Fixtures and casts the type made wrong or redundant are fixed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T13:34:59-05:00",
+          "tree_id": "02e46fe19ce50937f6494830dfb513f11a207e98",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02cdc14b387fd563eeee4312f53f49301e719f08"
+        },
+        "date": 1797621069233,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.63,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.75,
+            "range": "4.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 54.13,
+            "range": "2.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2030.13,
+            "range": "24.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 358.75,
+            "range": "8.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 376.63,
+            "range": "7.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 706.38,
+            "range": "10.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 33966.75,
+            "range": "92.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.94,
+            "range": "0.79",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 52.26,
+            "range": "57.88",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 72.95,
+            "range": "20.01",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 737,
+            "range": "18.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 116.75,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 69.13,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.13,
+            "range": "7.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 39.38,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 261.75,
+            "range": "9.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 105,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 46.3,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.19,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 761.25,
+            "range": "27.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 793.63,
+            "range": "28.94",
             "unit": "ms"
           }
         ]
