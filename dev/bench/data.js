@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797620112281,
+  "lastUpdate": 1797620120261,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -978366,6 +978366,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/2e1f309275c94e3c32288f8ce21059490f4f939f"
         },
         "date": 1797615218583,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02cdc14b387fd563eeee4312f53f49301e719f08",
+          "message": "Type an ingredient spec's category as Category\n\nIngredientSpecJson's category is now a Category rather than a string,\nso the app no longer narrows it back by name with categoryFromName,\nwhich is removed, and CategoryTag takes a Category, without the grey\nfallback for an unknown name.\n\nThe built-in JSON imports, which TS reads as strings, are cast once;\ngen:data resolves every category through the crate, and a test checks\neach is a Category name. A saved spec from the database whose category\nis no Category name is now dropped as malformed, like one missing a\nname. Fixtures and casts the type made wrong or redundant are fixed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T13:34:59-05:00",
+          "tree_id": "02e46fe19ce50937f6494830dfb513f11a207e98",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02cdc14b387fd563eeee4312f53f49301e719f08"
+        },
+        "date": 1797620119190,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
