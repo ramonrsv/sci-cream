@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797615607918,
+  "lastUpdate": 1797616041713,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -783150,6 +783150,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 687.38,
             "range": "21.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2e1f309275c94e3c32288f8ce21059490f4f939f",
+          "message": "Filter the ingredient list by category\n\nA chip per category under the search box narrows the ingredient list\nto the categories turned on. Each chip counts what the search and the\nAll, Built-in and Saved toggle let through, and one with nothing to\nshow is disabled. Chips that are on take their category's tint, Clear\nturns them all off, and the count heading the list follows them.\n\nThe chips sit in one row that scrolls sideways, with Clear and the\nchips that are on at its front. On a computer the row shows no\nscrollbar; when more chips than fit, an arrow at each end scrolls it,\ndimmed once it can go no further that way, and a mouse wheel over the\nrow scrolls it too. On a phone the row is swiped and fades where more\nchips hide.\n\nEntitySearch gains a filter row under the search bar, given the\nentries before the consumer's filters so that the row can count them.\nThe chip row's scrollbar rule sits outside the CSS layers, beside the\napp-wide thin scrollbar rule, which would otherwise win over it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T12:28:25-05:00",
+          "tree_id": "dbaf0d5c2d7be1031fb509ff7d09288df9f0797e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2e1f309275c94e3c32288f8ce21059490f4f939f"
+        },
+        "date": 1797615951136,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 24.5,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 28.38,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 38,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1570.38,
+            "range": "67.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 239.5,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 250.5,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 477.25,
+            "range": "9.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22636.75,
+            "range": "303.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.23,
+            "range": "2.00",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 44.34,
+            "range": "7.78",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 68.33,
+            "range": "74.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 678.25,
+            "range": "19.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 96.38,
+            "range": "8.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56.25,
+            "range": "3.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 32.38,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 221.5,
+            "range": "9.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 98.5,
+            "range": "8.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.61,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 723.88,
+            "range": "48.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 707.13,
+            "range": "11.36",
             "unit": "ms"
           }
         ]
