@@ -10,13 +10,6 @@ import {
 
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
-/** The `Category` named `name`, or `undefined` for an unknown or missing name */
-export function categoryFromName(name: string | undefined): Category | undefined {
-  return (Object.values(Category) as string[]).includes(name ?? "")
-    ? (name as Category)
-    : undefined;
-}
-
 /** Returns an ingredient's category by name, from the numeric `TsCategory` that WASM gives it */
 export function ingredientCategory(ingredient: Ingredient): Category {
   return TsCategory[ingredient.category] as Category;
@@ -103,19 +96,16 @@ export function CategoryBar({ category }: { category?: Category }) {
 
 /**
  * An ingredient's category as a tag tinted in its hue, in the search list and on the ingredient's
- * page. A name that is no known category gets the plain grey tag.
+ * page.
  */
-export function CategoryTag({ name, className }: { name: string; className?: string }) {
-  const category = categoryFromName(name);
-  const extra = className ? ` ${className}` : "";
-  if (category === undefined) return <span className={`meta-tag${extra}`}>{name}</span>;
+export function CategoryTag({ category, className }: { category: Category; className?: string }) {
   return (
     <span
-      className={`category-tag${extra}`}
+      className={`category-tag${className ? ` ${className}` : ""}`}
       style={{ "--cat": getCssColor(ingredientColor(category)) } as React.CSSProperties}
       data-category={category}
     >
-      {name}
+      {category}
     </span>
   );
 }

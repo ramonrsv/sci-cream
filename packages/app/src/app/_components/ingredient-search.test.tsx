@@ -125,10 +125,6 @@ describe("countByCategory", () => {
     ];
     expect(countByCategory(entries)).toEqual({ Dairy: 2, Sweetener: 1 });
   });
-
-  it("leaves out an entry with no known category", () => {
-    expect(countByCategory([{ name: "Odd", category: "Unknown" }])).toEqual({});
-  });
 });
 
 describe("IngredientSearch", () => {

@@ -12,7 +12,6 @@ import {
   Bridge as WasmBridge,
   new_ingredient_database_seeded_from_specs,
   into_ingredient_from_spec,
-  Category,
   TsCategory,
   Ingredient,
   Composition,
@@ -48,7 +47,7 @@ test("Create Ingredient from specs from DB", async () => {
         and(
           eq(ingredientsTable.name, spec.name),
           eq(ingredientsTable.user, user.id),
-          eq(ingredientsTable.category, spec.category as Category),
+          eq(ingredientsTable.category, spec.category),
         ),
       );
 
@@ -57,7 +56,7 @@ test("Create Ingredient from specs from DB", async () => {
     expect(ingDrizzle.user).toBe(user.id);
     expect(ingDrizzle.category).toBe(spec.category);
 
-    const expectedCategory = TsCategory[spec.category as Category];
+    const expectedCategory = TsCategory[spec.category];
 
     const ingParsed = (() => {
       if (isSpecEntryIndependent(spec)) {

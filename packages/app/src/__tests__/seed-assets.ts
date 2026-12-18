@@ -1,4 +1,5 @@
-import type { LightRecipe } from "@workspace/sci-cream";
+import type { IngredientSpecJson, LightRecipe } from "@workspace/sci-cream";
+import { Category } from "@workspace/sci-cream/enums";
 
 import type { BatchInput } from "@/lib/data/batches";
 import { Rating } from "@/lib/rating";
@@ -26,9 +27,9 @@ export const TEST_USER_B = {
 };
 
 /** Example user-defined fructose ingredient spec, used in seeding and integration tests. */
-export const USER_DEFINED_FRUCTOSE_SPEC = {
+export const USER_DEFINED_FRUCTOSE_SPEC: IngredientSpecJson = {
   name: "Fructose (User-Defined)",
-  category: "Sweetener",
+  category: Category.Sweetener,
   SweetenerSpec: { sweeteners: { sugars: { fructose: 100 } }, ByDryWeight: { solids: 100 } },
 };
 

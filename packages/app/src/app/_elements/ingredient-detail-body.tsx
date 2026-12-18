@@ -6,6 +6,7 @@ import { JsonView } from "react-json-view-lite";
 
 import {
   allSpecEntries,
+  Category,
   Ingredient,
   SpecEntryJson,
   isSpecEntryAlias,
@@ -25,7 +26,7 @@ import { JSON_VIEW_PROPS } from "@/lib/styles/json-view";
 import { specDocLinks } from "@/lib/sci-cream/spec-docs";
 
 /** Resolve an alias's target category from the embedded data, or `undefined` if not found */
-function aliasTargetCategory(target: string): string | undefined {
+function aliasTargetCategory(target: string): Category | undefined {
   for (const e of allSpecEntries) {
     if (!isSpecEntryAlias(e) && e.name === target) return e.category;
   }
@@ -33,7 +34,7 @@ function aliasTargetCategory(target: string): string | undefined {
 }
 
 /** The entry's category: a spec's own, an alias's target's, or `undefined` if not found */
-export function ingredientCategory(entry: SpecEntryJson): string | undefined {
+export function ingredientCategory(entry: SpecEntryJson): Category | undefined {
   return isSpecEntryAlias(entry) ? aliasTargetCategory(entry.for) : entry.category;
 }
 
@@ -51,7 +52,7 @@ export function IngredientMetaTags({ entry }: { entry: SpecEntryJson }) {
   const category = ingredientCategory(entry);
   return (
     <>
-      {category && <CategoryTag name={category} />}
+      {category && <CategoryTag category={category} />}
       {isSpecEntryAlias(entry) && (
         <>
           <span className="meta-tag">Alias</span>

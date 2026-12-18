@@ -25,6 +25,7 @@ import {
   getNonAliasIngredientSpecs,
   specEntryIntro,
 } from "./data.ingredients";
+import { Category } from "./enums";
 
 // Note: WASM functions like `get_all_spec_entries` may serialize missing optional fields as
 // `null`, while the JSON source files omit them entirely. Both forms deserialize to equivalent
@@ -67,7 +68,7 @@ test("Embedded spec entries", () => {
 });
 
 test("specEntryName returns name for ingredient/alias specs", () => {
-  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: "dairy" };
+  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: Category.Dairy };
   expect(specEntryName(ingredient)).toEqual("Test Ingredient");
 
   const alias: AliasSpecJson = { alias: "Whole Milk", for: "3.25% Milk" };
@@ -95,19 +96,19 @@ test("isSpecEntryAlias returns true for alias specs", () => {
 });
 
 test("isSpecEntryAlias returns false for non-alias specs", () => {
-  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: "dairy" };
+  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: Category.Dairy };
   expect(isSpecEntryAlias(ingredient)).toBe(false);
 
   const composite: IngredientSpecJson = {
     name: "Composite Ingredient",
-    category: "dairy",
+    category: Category.Dairy,
     CompositeSpec: { components: ["Part A", "Part B"] },
   };
   expect(isSpecEntryAlias(composite)).toBe(false);
 });
 
 test("isSpecEntryIndependent returns true for non-composite ingredient specs", () => {
-  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: "dairy" };
+  const ingredient: IngredientSpecJson = { name: "Test Ingredient", category: Category.Dairy };
   expect(isSpecEntryIndependent(ingredient)).toBe(true);
 });
 
@@ -117,10 +118,17 @@ test("isSpecEntryIndependent returns false for alias and composite specs", () =>
 
   const composite: IngredientSpecJson = {
     name: "Composite Ingredient",
-    category: "dairy",
+    category: Category.Dairy,
     CompositeSpec: { components: ["Part A", "Part B"] },
   };
   expect(isSpecEntryIndependent(composite)).toBe(false);
+});
+
+test("Every embedded spec's category is a Category name", () => {
+  const categories: string[] = Object.values(Category);
+  for (const spec of getNonAliasIngredientSpecs()) {
+    expect(categories, spec.name).toContain(spec.category);
+  }
 });
 
 test("getNonAliasIngredientSpecs excludes aliases", () => {

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import type { IngredientSpecJson } from "@workspace/sci-cream";
+import { Category, type IngredientSpecJson } from "@workspace/sci-cream";
 
 import { IngredientSearch } from "@/app/_components/ingredient-search";
 import { useSessionResources } from "@/lib/resources/session";
@@ -11,8 +11,8 @@ import { useSessionResources } from "@/lib/resources/session";
  * Coerce a DB row's `spec` field (JSON column) into an `IngredientSpecJson`.
  *
  * The seed code stores specs via `JSON.stringify(spec)` into a `json()` column, so depending on
- * how Drizzle/PG round-trips the value we may receive either a parsed object or a JSON-encoded
- * string. Accept both and return `undefined` for malformed data.
+ * how Drizzle/PG round-trips it we may get a parsed object or a JSON-encoded string. Accept both,
+ * returning `undefined` for malformed data, such as a category that is no `Category` name.
  */
 function toSpecJson(value: unknown): IngredientSpecJson | undefined {
   const candidate: unknown = typeof value === "string" ? safeJsonParse(value) : value;
@@ -20,7 +20,8 @@ function toSpecJson(value: unknown): IngredientSpecJson | undefined {
     typeof candidate === "object" &&
     candidate !== null &&
     "name" in candidate &&
-    "category" in candidate
+    "category" in candidate &&
+    (Object.values(Category) as unknown[]).includes(candidate.category)
   ) {
     return candidate as IngredientSpecJson;
   }

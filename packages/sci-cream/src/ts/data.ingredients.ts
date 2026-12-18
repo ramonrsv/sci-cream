@@ -14,7 +14,9 @@ import sweetenersJson from "../../data/ingredients/generated/full/sweeteners.jso
 
 import introsJson from "../../data/ingredients/generated/full/intros.json";
 
-export type IngredientSpecJson = { name: string; category: string; [key: string]: unknown };
+import { Category } from "./enums";
+
+export type IngredientSpecJson = { name: string; category: Category; [key: string]: unknown };
 export type AliasSpecJson = { alias: string; for: string };
 export type SpecEntryJson = IngredientSpecJson | AliasSpecJson;
 
@@ -26,8 +28,11 @@ function flattenLists(jsonLists: SpecEntryJson[][]): SpecEntryJson[] {
   return jsonLists.reduce((acc, list) => acc.concat(list), []);
 }
 
-/** Each ingredient category JSON file's entries, by the file's name, as `intros.json` keys it. */
-const ENTRIES_BY_FILE: Record<string, SpecEntryJson[]> = {
+/**
+ * Each ingredient category JSON file's entries, by the file's name, as `intros.json` keys it. TS
+ * reads a JSON `category` as a string; `gen:data` resolves each through the crate's `Category`.
+ */
+const ENTRIES_BY_FILE = {
   alcohol: alcoholJson,
   chocolates: chocolatesJson,
   dairy: dairyJson,
@@ -39,7 +44,7 @@ const ENTRIES_BY_FILE: Record<string, SpecEntryJson[]> = {
   nuts: nutsJson,
   stabilizers: stabilizersJson,
   sweeteners: sweetenersJson,
-};
+} as Record<string, SpecEntryJson[]>;
 
 /** All built-in spec entries aggregated from every ingredient category JSON file. */
 export const allSpecEntries = flattenLists(Object.values(ENTRIES_BY_FILE));

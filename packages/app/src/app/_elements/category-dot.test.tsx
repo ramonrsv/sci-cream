@@ -17,7 +17,6 @@ import {
   CategoryDot,
   CategoryTag,
   bridgeIngredientCategory,
-  categoryFromName,
   compKeyCategory,
   ingredientCategory,
   propKeyCategory,
@@ -118,23 +117,11 @@ describe("CategoryBar", () => {
   });
 });
 
-describe("categoryFromName", () => {
-  it("finds every category by its name", () => {
-    for (const category of Object.values(Category)) {
-      expect(categoryFromName(category)).toBe(category);
-    }
-  });
-
-  it("finds none for an unknown or missing name", () => {
-    expect(categoryFromName("dairy")).toBeUndefined();
-    expect(categoryFromName("Spice")).toBeUndefined();
-    expect(categoryFromName(undefined)).toBeUndefined();
-  });
-});
-
 describe("CategoryTag", () => {
   it("tints the tag with the category's hue", () => {
-    const { container } = render(<CategoryTag name="Chocolate" className="truncate" />);
+    const { container } = render(
+      <CategoryTag category={Category.Chocolate} className="truncate" />,
+    );
     const tag = container.firstElementChild as HTMLElement;
 
     expect(tag).toHaveTextContent("Chocolate");
@@ -143,14 +130,5 @@ describe("CategoryTag", () => {
     expect(tag.style.getPropertyValue("--cat")).toBe(
       getCssColor(ingredientColor(Category.Chocolate)),
     );
-  });
-
-  it("falls back to the plain tag for an unknown category", () => {
-    const { container } = render(<CategoryTag name="Spice" />);
-    const tag = container.firstElementChild as HTMLElement;
-
-    expect(tag).toHaveTextContent("Spice");
-    expect(tag).toHaveClass("meta-tag");
-    expect(tag).not.toHaveAttribute("data-category");
   });
 });

@@ -100,7 +100,13 @@ describe("IngredientsView", () => {
 
     it("filters out rows with malformed `spec` fields", () => {
       mockUserIngredientSpecs([
-        { name: "Good", user: 1, category: "Sweetener", spec: { name: "Good", category: "X" } },
+        {
+          name: "Good",
+          user: 1,
+          category: "Sweetener",
+          spec: { name: "Good", category: "Sweetener" },
+        },
+        { name: "BadCategory", user: 1, category: null, spec: { name: "Bad", category: "Spice" } },
         { name: "BadString", user: 1, category: null, spec: "not valid json" },
         { name: "BadNull", user: 1, category: null, spec: null },
         { name: "MissingFields", user: 1, category: null, spec: { foo: 1 } },

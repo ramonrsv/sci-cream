@@ -25,7 +25,7 @@ import {
 import { builtInIngredientPath } from "@/lib/entry-pages";
 import { STORAGE_KEYS, leafKey } from "@/lib/storage-keys";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
-import { CategoryTag, categoryFromName } from "@/app/_elements/category-dot";
+import { CategoryTag } from "@/app/_elements/category-dot";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { Markdown } from "@/app/_elements/markdown";
 
@@ -46,7 +46,7 @@ export function ingredientMatchesQuery(entry: SpecEntryJson, q: string): boolean
 export function countByCategory(entries: SpecEntryJson[]): Partial<Record<Category, number>> {
   const counts: Partial<Record<Category, number>> = {};
   for (const entry of entries) {
-    const category = categoryFromName(ingredientCategory(entry));
+    const category = ingredientCategory(entry);
     if (category !== undefined) counts[category] = (counts[category] ?? 0) + 1;
   }
   return counts;
@@ -99,7 +99,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
   const matchesFilters = useCallback(
     (entry: Tagged<SpecEntryJson>) => {
       if (categories.length === 0) return true;
-      const category = categoryFromName(ingredientCategory(entry));
+      const category = ingredientCategory(entry);
       return category !== undefined && categories.includes(category);
     },
     [categories],
@@ -122,7 +122,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
     const category = ingredientCategory(entry);
     return (
       <span className="text-secondary flex min-w-0 items-center gap-1 text-xs">
-        {category && <CategoryTag name={category} className="min-w-0 truncate" />}
+        {category && <CategoryTag category={category} className="min-w-0 truncate" />}
         {isSpecEntryAlias(entry) && <span className="meta-tag shrink-0">Alias</span>}
       </span>
     );

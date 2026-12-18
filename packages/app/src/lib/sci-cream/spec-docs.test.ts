@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { allSpecEntries, getSpecEntryByName } from "@workspace/sci-cream";
+import { Category, allSpecEntries, getSpecEntryByName } from "@workspace/sci-cream";
 
 import { resolveReferenceLink } from "@/__tests__/unit/reference";
 import { resolveRustdocLink } from "@/__tests__/unit/rustdoc";
@@ -25,7 +25,7 @@ describe("specKindOf", () => {
   });
 
   test("unrecognized shapes yield no links", () => {
-    expect(specDocLinks({ name: "x", category: "y" })).toEqual([]);
+    expect(specDocLinks({ name: "x", category: Category.Dairy })).toEqual([]);
   });
 });
 

@@ -37,13 +37,13 @@ export interface PickerIngredient {
 const BUILT_IN_INFO: ReadonlyMap<string, Omit<PickerIngredient, "name">> = (() => {
   const categories = new Map<string, Category>();
   for (const entry of allSpecEntries) {
-    if (!isSpecEntryAlias(entry)) categories.set(entry.name, entry.category as Category);
+    if (!isSpecEntryAlias(entry)) categories.set(entry.name, entry.category);
   }
   return new Map<string, Omit<PickerIngredient, "name">>(
     allSpecEntries.map((entry) =>
       isSpecEntryAlias(entry)
         ? [specEntryName(entry), { category: categories.get(entry.for), aliasFor: entry.for }]
-        : [specEntryName(entry), { category: entry.category as Category }],
+        : [specEntryName(entry), { category: entry.category }],
     ),
   );
 })();

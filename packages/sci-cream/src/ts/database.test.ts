@@ -64,7 +64,7 @@ test("IngredientDatabase.get_all_ingredients", () => {
 
     if (!isSpecEntryAlias(spec)) {
       expect(spec).toHaveProperty("category");
-      expect(ing.category).toEqual(TsCategory[spec.category as keyof typeof TsCategory]);
+      expect(ing.category).toEqual(TsCategory[spec.category]);
     }
   }
 });
@@ -92,7 +92,7 @@ test("IngredientDatabase.get_ingredient_by_name", () => {
 
     if (!isSpecEntryAlias(jsonSpec)) {
       expect(jsonSpec).toHaveProperty("category");
-      expect(ing.category).toBe(TsCategory[jsonSpec.category as keyof typeof TsCategory]);
+      expect(ing.category).toBe(TsCategory[jsonSpec.category]);
     }
   }
 });
