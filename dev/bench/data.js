@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797557522707,
+  "lastUpdate": 1797557529151,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -833261,6 +833261,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.31%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44be35f8a6486d110e43f48bdc277df7cdfa8bff",
+          "message": "Destructure mixed composition structs' field sums\n\nThe mixed composition structs' total(), Validate, and weighted sums\nread their fields one by one, so a new field compiled and was left\nout of them, skipping its validation or its share of a total.\n\nEach now opens with a `let Self { .. } = self;` naming every field,\nso a new one won't compile until it's used or excluded with `_`, as\nCarbohydrates' to_pod() and to_pac() and SolidsBreakdown's energy()\nnow exclude the fields they leave out by design. The arithmetic is\nunchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:12:55-05:00",
+          "tree_id": "63aae1c384366420b3a5b246dbbf65e4cc63f5c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44be35f8a6486d110e43f48bdc277df7cdfa8bff"
+        },
+        "date": 1797557435740,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 90878,
+            "range": "±1.20%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 672978,
+            "range": "±0.99%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 69878,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1418396,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
