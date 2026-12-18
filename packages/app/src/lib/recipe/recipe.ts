@@ -543,6 +543,32 @@ export function getRecipeStoresFromStorage(): RecipeStore[] {
   );
 }
 
+/** Where an ingredient stands with a stored recipe: not in it, in it, or not in it with no room */
+export type IngredientInStore = "absent" | "present" | "full";
+
+/** The `[name, quantityStr]` rows of `store`, none for an empty one */
+function storeRows(store: RecipeStore): [string, string][] {
+  return store.serializedRows.trim() === "" ? [] : parseRecipeString(store.serializedRows);
+}
+
+/** Whether `store` holds the ingredient `name`, or has no row left for it */
+export function ingredientInStore(store: RecipeStore, name: string): IngredientInStore {
+  const rows = storeRows(store);
+  if (rows.some(([rowName]) => rowName === name)) return "present";
+  return rows.length >= RECIPE_TOTAL_ROWS ? "full" : "absent";
+}
+
+/**
+ * Returns `store` with the ingredient `name` added as a row after its last, with no quantity yet,
+ * or `store` itself when it already holds the ingredient or has no row left for it.
+ */
+export function addIngredientToStore(store: RecipeStore, name: string): RecipeStore {
+  if (ingredientInStore(store, name) !== "absent") return store;
+  const rows = [...storeRows(store), [name, ""]];
+  const lines = rows.map(([rowName, qty]) => `${rowName}\t${qty}`).join("\n");
+  return { ...store, serializedRows: `Ingredient\tQty(g)\n${lines}` };
+}
+
 /** Represents updates to a `Recipe`, including optional name, row, and evaporation updates */
 export interface RecipeUpdates {
   name?: string;

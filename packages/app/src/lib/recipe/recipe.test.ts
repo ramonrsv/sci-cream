@@ -39,6 +39,10 @@ import {
   stringifyRecipeToStore,
   makeUpdatedRecipeFromStore,
   type Recipe,
+  addIngredientToStore,
+  parseRecipeString,
+  type RecipeStore,
+  ingredientInStore,
 } from "./recipe";
 
 import { makeWasmResourcesFromEmbeddedData, type WasmResources } from "@/lib/resources/wasm";
@@ -1626,5 +1630,50 @@ describe("Row order helpers", () => {
       recipe.ingredientRows.forEach((row) => (row.name ||= "Sucrose"));
       expect(() => makeInsertedRowUpdates(recipe, 0, { name: "Salt" }, resources)).toThrow();
     });
+  });
+});
+
+describe("ingredientInStore and addIngredientToStore", () => {
+  const empty: RecipeStore = { name: "", serializedRows: "" };
+  const fullRows = Array.from({ length: RECIPE_TOTAL_ROWS }, (_, idx) => `Ing ${idx}\t10`);
+
+  it("adds an ingredient to an empty recipe as a row with no quantity", () => {
+    const store = addIngredientToStore(empty, "Whole Milk");
+    expect(parseRecipeString(store.serializedRows)).toEqual([["Whole Milk", ""]]);
+    expect(ingredientInStore(store, "Whole Milk")).toBe("present");
+  });
+
+  it("adds after the last row, keeping the rows, name and the rest of the store", () => {
+    const store: RecipeStore = {
+      name: "Vanilla",
+      serializedRows: "Ingredient\tQty(g)\nWhole Milk\t500\nSucrose\t",
+      lockedRows: [0],
+      evaporation: 12,
+    };
+    const added = addIngredientToStore(store, "Salt");
+    expect(parseRecipeString(added.serializedRows)).toEqual([
+      ["Whole Milk", "500"],
+      ["Sucrose", ""],
+      ["Salt", ""],
+    ]);
+    expect(added).toMatchObject({ name: "Vanilla", lockedRows: [0], evaporation: 12 });
+  });
+
+  it("reads a store saved without the header row", () => {
+    const store: RecipeStore = { name: "", serializedRows: "Whole Milk\t500" };
+    expect(ingredientInStore(store, "Whole Milk")).toBe("present");
+    expect(ingredientInStore(store, "Salt")).toBe("absent");
+  });
+
+  it("leaves a store that already holds the ingredient as it is", () => {
+    const store: RecipeStore = { name: "", serializedRows: "Whole Milk\t500" };
+    expect(addIngredientToStore(store, "Whole Milk")).toBe(store);
+  });
+
+  it("leaves a store with every row filled as it is", () => {
+    const store: RecipeStore = { name: "", serializedRows: fullRows.join("\n") };
+    expect(ingredientInStore(store, "Salt")).toBe("full");
+    expect(addIngredientToStore(store, "Salt")).toBe(store);
+    expect(ingredientInStore(store, "Ing 3")).toBe("present");
   });
 });

@@ -15,6 +15,7 @@ import {
 import { EntitySearch, EntitySource, Tagged } from "@/app/_components/entity-search";
 import { CategoryFilter } from "@/app/_elements/category-filter";
 import { DetailPanelHeader, OpenPageAction } from "@/app/_components/detail-panel";
+import { AddToRecipeAction } from "@/app/_elements/add-to-recipe";
 import { ShareIngredientAction } from "@/app/_elements/ingredient-share-dialog";
 import {
   IngredientDetailBody,
@@ -64,6 +65,7 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
         source={entry._source}
         meta={<IngredientMetaTags entry={entry} />}
       >
+        <AddToRecipeAction name={specEntryName(entry)} />
         {entry._source === EntitySource.Embedded && (
           <>
             <OpenPageAction
