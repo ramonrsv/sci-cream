@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797572062624,
+  "lastUpdate": 1797572254152,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -781456,6 +781456,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 691.63,
             "range": "22.22",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0d71ddd82b505def540e28eda495e7b27622bc",
+          "message": "Read FPD curve inputs once per curve\n\ncompute_fpd_curves passed the Composition by value through\ncompute_fpd_curve_point into the step function at each of its 100\npoints, and the step read its keys from it again each time: about 400\nget() calls and 200 copies of the 1,680-byte struct per curve.\n\nThe step functions now take each method's values,\nGoffHartelFpdCurveInputs or SciCreamFpdCurveInputs, built from a\n&Composition, in place of the Composition. compute_fpd_curves builds\nthem once and runs a loop per method, since at opt-level \"z\" a match on\nthe method at each point stays inside the loop. compute_fpd_curve_point\nbuilds them for its one point.\n\nThe curves are bit-identical. Natively, FPD::compute_from_composition\ntakes 2.3, 2.0, and 2.0 µs by default, with LTO, and with LTO at \"z\",\nagainst 8.7, 5.9, and 10.7 µs before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T23:33:32-05:00",
+          "tree_id": "90560c51f751ec010b064dc2fc3510ed7a93c370",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0d71ddd82b505def540e28eda495e7b27622bc"
+        },
+        "date": 1797572171179,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 23.38,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 27,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 37.63,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1455.75,
+            "range": "38.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 231.88,
+            "range": "11.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 233.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 461.38,
+            "range": "9.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22224.63,
+            "range": "88.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63.51,
+            "range": "1.60",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.84,
+            "range": "96.54",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 70.74,
+            "range": "17.93",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 645.13,
+            "range": "17.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 80.13,
+            "range": "3.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 44.88,
+            "range": "2.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 26.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 27.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 196.63,
+            "range": "10.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 83.88,
+            "range": "4.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 31.77,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 20.24,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 613.75,
+            "range": "9.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 615.63,
+            "range": "23.79",
             "unit": "ms"
           }
         ]
