@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797571416565,
+  "lastUpdate": 1797571421468,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -975066,6 +975066,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e66e9c69d7a221fa53649be6361f83d781534288"
         },
         "date": 1797569119208,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0d71ddd82b505def540e28eda495e7b27622bc",
+          "message": "Read FPD curve inputs once per curve\n\ncompute_fpd_curves passed the Composition by value through\ncompute_fpd_curve_point into the step function at each of its 100\npoints, and the step read its keys from it again each time: about 400\nget() calls and 200 copies of the 1,680-byte struct per curve.\n\nThe step functions now take each method's values,\nGoffHartelFpdCurveInputs or SciCreamFpdCurveInputs, built from a\n&Composition, in place of the Composition. compute_fpd_curves builds\nthem once and runs a loop per method, since at opt-level \"z\" a match on\nthe method at each point stays inside the loop. compute_fpd_curve_point\nbuilds them for its one point.\n\nThe curves are bit-identical. Natively, FPD::compute_from_composition\ntakes 2.3, 2.0, and 2.0 µs by default, with LTO, and with LTO at \"z\",\nagainst 8.7, 5.9, and 10.7 µs before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T23:33:32-05:00",
+          "tree_id": "90560c51f751ec010b064dc2fc3510ed7a93c370",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0d71ddd82b505def540e28eda495e7b27622bc"
+        },
+        "date": 1797571420483,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
