@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797615242259,
+  "lastUpdate": 1797615333953,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -960476,6 +960476,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.8,
             "range": "0.79",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2e1f309275c94e3c32288f8ce21059490f4f939f",
+          "message": "Filter the ingredient list by category\n\nA chip per category under the search box narrows the ingredient list\nto the categories turned on. Each chip counts what the search and the\nAll, Built-in and Saved toggle let through, and one with nothing to\nshow is disabled. Chips that are on take their category's tint, Clear\nturns them all off, and the count heading the list follows them.\n\nThe chips sit in one row that scrolls sideways, with Clear and the\nchips that are on at its front. On a computer the row shows no\nscrollbar; when more chips than fit, an arrow at each end scrolls it,\ndimmed once it can go no further that way, and a mouse wheel over the\nrow scrolls it too. On a phone the row is swiped and fades where more\nchips hide.\n\nEntitySearch gains a filter row under the search bar, given the\nentries before the consumer's filters so that the row can count them.\nThe chip row's scrollbar rule sits outside the CSS layers, beside the\napp-wide thin scrollbar rule, which would otherwise win over it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T12:28:25-05:00",
+          "tree_id": "dbaf0d5c2d7be1031fb509ff7d09288df9f0797e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2e1f309275c94e3c32288f8ce21059490f4f939f"
+        },
+        "date": 1797615173472,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.44,
+            "range": "11.55",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 23.66,
+            "range": "9.20",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 23.61,
+            "range": "9.21",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 163,
+            "range": "11.27",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 163,
+            "range": "11.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 76.56,
+            "range": "10.92",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.01,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
