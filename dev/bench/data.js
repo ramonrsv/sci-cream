@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797561442089,
+  "lastUpdate": 1797561486781,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1000053,6 +1000053,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/44be35f8a6486d110e43f48bdc277df7cdfa8bff"
         },
         "date": 1797557496883,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1395.3,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2182.95,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.31,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 812.55,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2743.04,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8cce810b82c4ac56e0ac3922fc55ffad67de0255",
+          "message": "Compare FPD curve steps with impl_abs_diff_eq!\n\nGoffHartelFpdCurveStep and SciCreamFpdCurveStep compared their fields\nthrough iter_all_abs_diff_eq, which builds a Vec of every field per\ncall through struct_iterable.\n\nimpl_abs_diff_eq! moves from composition::util to the crate-level\nutil, beside the other comparison helpers, so fpd.rs can reach it,\nand both structs now use it. impl_scale_components! stays behind, as\nonly composition types implement ScaleComponents.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:18:19-05:00",
+          "tree_id": "e1ee1bfb13991386d1875e1ca9c3f78b2037d50f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8cce810b82c4ac56e0ac3922fc55ffad67de0255"
+        },
+        "date": 1797561335699,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
