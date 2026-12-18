@@ -338,12 +338,40 @@ pub enum FpdMethod {
 
 /// Compute FPD curves for a given mix composition using the specified method
 ///
+/// Returns the frozen water and hardness [`Curves`], using the specified `method`'s calculations;
+/// the hardness curve mirrors frozen water for methods without a separate hardness estimation,
+/// e.g. [`GoffHartel`](FpdMethod::GoffHartel).
+///
 /// # Errors
 ///
-/// Forwards any errors that may arise from [`compute_fpd_curve_point`], based on the specified
-/// `method`, e.g. an [`Error::UnsupportedFpdMethod`] for [`FpdMethod::Corvitto`], which has no
-/// curves.
+/// Returns an [`Error::UnsupportedFpdMethod`] for [`FpdMethod::Corvitto`], which has no curves, and
+/// an [`Error::NegativePacValue`] if the mix's PAC, or its SE for
+/// [`GoffHartel`](FpdMethod::GoffHartel), is negative.
 pub fn compute_fpd_curves(composition: Composition, method: FpdMethod) -> Result<Curves> {
+    // A loop per method, so the method is matched once rather than at every point
+    match method {
+        FpdMethod::GoffHartel(pac_to_fpd_method) => {
+            let inputs = GoffHartelFpdCurveInputs::from(&composition);
+            let get_fpd_from_pac = get_fpd_from_pac_fn(pac_to_fpd_method);
+            curves_from_points(|frozen_water| {
+                compute_fpd_curve_step_goff_hartel(inputs, frozen_water, &get_fpd_from_pac)
+                    .map(|step| (step.fpd_total, step.fpd_total))
+            })
+        }
+        FpdMethod::SciCream(pac_to_fpd_method) => {
+            let inputs = SciCreamFpdCurveInputs::from(&composition);
+            let get_fpd_from_pac = get_fpd_from_pac_fn(pac_to_fpd_method);
+            curves_from_points(|frozen_water| {
+                compute_fpd_curve_step_sci_cream(inputs, frozen_water, &get_fpd_from_pac)
+                    .map(|step| (step.fpd_exc_hf, step.fpd_inc_hf))
+            })
+        }
+        FpdMethod::Corvitto => Err(Error::UnsupportedFpdMethod(method)),
+    }
+}
+
+/// Builds the curves from `point`, which gives each point's `(fpd_frozen_water, hardness_fpd)` pair
+fn curves_from_points(point: impl Fn(f64) -> Result<(f64, f64)>) -> Result<Curves> {
     let mut curves = Curves {
         frozen_water: Vec::new(),
         hardness: Vec::new(),
@@ -351,7 +379,7 @@ pub fn compute_fpd_curves(composition: Composition, method: FpdMethod) -> Result
 
     for x_axis in 0..100 {
         let frozen_water = f64::from(x_axis);
-        let (fpd_fw, fpd_hardness) = compute_fpd_curve_point(composition, frozen_water, method)?;
+        let (fpd_fw, fpd_hardness) = point(frozen_water)?;
 
         curves.frozen_water.push(CurvePoint::new(frozen_water, fpd_fw));
         curves.hardness.push(CurvePoint::new(frozen_water, fpd_hardness));
@@ -366,6 +394,8 @@ pub fn compute_fpd_curves(composition: Composition, method: FpdMethod) -> Result
 /// specified `method`'s calculations; the hardness curve mirrors frozen water for methods without a
 /// separate hardness estimation, e.g. [`GoffHartel`](FpdMethod::GoffHartel).
 ///
+/// For multiple points, prefer [`compute_fpd_curves`], which reads the composition only once.
+///
 /// # Errors
 ///
 /// Returns an [`Error::FrozenWaterNotWithin100Percent`] if `frozen_water` is outside `[0, 100]`,
@@ -378,23 +408,26 @@ pub fn compute_fpd_curve_point(composition: Composition, frozen_water: f64, meth
         return Err(Error::FrozenWaterNotWithin100Percent(frozen_water));
     }
 
-    let get_fpd_from_pac = |pac_to_fpd_method: PacToFpdMethod| -> fn(f64) -> Result<f64> {
-        match pac_to_fpd_method {
-            PacToFpdMethod::Interpolation => get_fpd_from_pac_interpolation,
-            PacToFpdMethod::Polynomial => |pac| get_fpd_from_pac_polynomial(pac, None),
-        }
-    };
-
     match method {
         FpdMethod::GoffHartel(pac_to_fpd_method) => {
-            compute_fpd_curve_step_goff_hartel(composition, frozen_water, &get_fpd_from_pac(pac_to_fpd_method))
+            let inputs = GoffHartelFpdCurveInputs::from(&composition);
+            compute_fpd_curve_step_goff_hartel(inputs, frozen_water, &get_fpd_from_pac_fn(pac_to_fpd_method))
                 .map(|step| (step.fpd_total, step.fpd_total))
         }
         FpdMethod::SciCream(pac_to_fpd_method) => {
-            compute_fpd_curve_step_sci_cream(composition, frozen_water, &get_fpd_from_pac(pac_to_fpd_method))
+            let inputs = SciCreamFpdCurveInputs::from(&composition);
+            compute_fpd_curve_step_sci_cream(inputs, frozen_water, &get_fpd_from_pac_fn(pac_to_fpd_method))
                 .map(|step| (step.fpd_exc_hf, step.fpd_inc_hf))
         }
         FpdMethod::Corvitto => Err(Error::UnsupportedFpdMethod(method)),
+    }
+}
+
+/// The PAC-to-FPD conversion `pac_to_fpd_method` names, as the curve steps take it
+fn get_fpd_from_pac_fn(pac_to_fpd_method: PacToFpdMethod) -> fn(f64) -> Result<f64> {
+    match pac_to_fpd_method {
+        PacToFpdMethod::Interpolation => get_fpd_from_pac_interpolation,
+        PacToFpdMethod::Polynomial => |pac| get_fpd_from_pac_polynomial(pac, None),
     }
 }
 
@@ -596,25 +629,42 @@ impl GoffHartelFpdCurveStep {
 /// Forwards any errors that may arise from the provided `get_fpd_from_pac` function.
 #[doc = include_str!("../docs/references/index/20.md")]
 pub fn compute_fpd_curve_step_goff_hartel(
-    composition: Composition,
+    inputs: GoffHartelFpdCurveInputs,
     next_frozen_water: f64,
     get_fpd_from_pac: &impl Fn(f64) -> Result<f64>,
 ) -> Result<GoffHartelFpdCurveStep> {
     let mut next = GoffHartelFpdCurveStep::empty();
 
-    let se = composition.get(CompKey::PACsgr)
-        + composition.get(CompKey::Salt) * GOFF_HARTEL_SE_FACTOR_SALT
-        + composition.get(CompKey::Alcohol) * GOFF_HARTEL_SE_FACTOR_ALCOHOL;
-
     next.frozen_water = next_frozen_water;
-    next.water = (100.0 - next.frozen_water) / 100.0 * composition.get(CompKey::Water);
-    next.se = se / next.water * 100.0;
+    next.water = (100.0 - next.frozen_water) / 100.0 * inputs.water;
+    next.se = inputs.se / next.water * 100.0;
 
     next.fpd_se = get_fpd_from_pac(next.se)?;
-    next.fpd_sa = composition.get(CompKey::MSNF) * FPD_CONST_FOR_MSNF_WS_SALTS / next.water;
+    next.fpd_sa = inputs.msnf * FPD_CONST_FOR_MSNF_WS_SALTS / next.water;
     next.fpd_total = next.fpd_se + next.fpd_sa;
 
     Ok(next)
+}
+
+/// The values of a mix's [`Composition`] that [`compute_fpd_curve_step_goff_hartel`] reads
+#[derive(Copy, Clone, Debug)]
+pub struct GoffHartelFpdCurveInputs {
+    /// SE of the whole mix, g/100g of mix
+    se: f64,
+    water: f64,
+    msnf: f64,
+}
+
+impl From<&Composition> for GoffHartelFpdCurveInputs {
+    fn from(composition: &Composition) -> Self {
+        Self {
+            se: composition.get(CompKey::PACsgr)
+                + composition.get(CompKey::Salt) * GOFF_HARTEL_SE_FACTOR_SALT
+                + composition.get(CompKey::Alcohol) * GOFF_HARTEL_SE_FACTOR_ALCOHOL,
+            water: composition.get(CompKey::Water),
+            msnf: composition.get(CompKey::MSNF),
+        }
+    }
 }
 
 /// A mix's AFP by Corvitto's method, in points per kg of mix, as his recipe tables give it
@@ -721,23 +771,23 @@ impl SciCreamFpdCurveStep {
 #[doc = include_str!("../docs/references/index/20.md")]
 #[doc = include_str!("../docs/references/index/3.md")]
 pub fn compute_fpd_curve_step_sci_cream(
-    composition: Composition,
+    inputs: SciCreamFpdCurveInputs,
     next_frozen_water: f64,
     get_fpd_from_pac: &impl Fn(f64) -> Result<f64>,
 ) -> Result<SciCreamFpdCurveStep> {
     let mut next = SciCreamFpdCurveStep::empty();
 
-    if abs_diff_eq!(composition.get(CompKey::Water), 0.0, epsilon = COMPOSITION_EPSILON) {
+    if abs_diff_eq!(inputs.water, 0.0, epsilon = COMPOSITION_EPSILON) {
         return Ok(next);
     }
 
     next.frozen_water = next_frozen_water;
-    next.water = (100.0 - next.frozen_water) / 100.0 * composition.get(CompKey::Water);
+    next.water = (100.0 - next.frozen_water) / 100.0 * inputs.water;
 
     // It's important to sum the PAC values before computing FPD, rather than computing FPD for
     // each PAC value separately and summing the FPDs. See [`get_fpd_from_pac_polynomial`]'s docs.
-    next.pac_exc_hf = composition.get(CompKey::TotalPAC) / next.water * 100.0;
-    next.hf = composition.get(CompKey::HF) / next.water * 100.0;
+    next.pac_exc_hf = inputs.total_pac / next.water * 100.0;
+    next.hf = inputs.hf / next.water * 100.0;
     let pac_inc_hf = next.pac_exc_hf - next.hf;
 
     next.fpd_exc_hf = get_fpd_from_pac(next.pac_exc_hf)?;
@@ -748,6 +798,24 @@ pub fn compute_fpd_curve_step_sci_cream(
     };
 
     Ok(next)
+}
+
+/// The values of a mix's [`Composition`] that [`compute_fpd_curve_step_sci_cream`] reads
+#[derive(Copy, Clone, Debug)]
+pub struct SciCreamFpdCurveInputs {
+    water: f64,
+    total_pac: f64,
+    hf: f64,
+}
+
+impl From<&Composition> for SciCreamFpdCurveInputs {
+    fn from(composition: &Composition) -> Self {
+        Self {
+            water: composition.get(CompKey::Water),
+            total_pac: composition.get(CompKey::TotalPAC),
+            hf: composition.get(CompKey::HF),
+        }
+    }
 }
 
 impl Default for FPD {
@@ -1271,7 +1339,7 @@ mod tests {
     fn compute_fpd_curve_goff_hartel_interpolation() {
         for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
             let step = compute_fpd_curve_step_goff_hartel(
-                *GOFF_HARTEL_REF_COMP,
+                GoffHartelFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP),
                 ref_step.frozen_water,
                 &get_fpd_from_pac_inter,
             )
@@ -1298,7 +1366,7 @@ mod tests {
     fn compute_fpd_curve_goff_hartel_polynomial() {
         for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
             let step = compute_fpd_curve_step_goff_hartel(
-                *GOFF_HARTEL_REF_COMP,
+                GoffHartelFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP),
                 ref_step.frozen_water,
                 &get_fpd_from_pac_poly,
             )
@@ -1313,7 +1381,7 @@ mod tests {
     fn compute_fpd_curve_goff_hartel_polynomial_with_alcohol() {
         for ref_step in GOFF_HARTEL_REF_COMP_WITH_ALCOHOL_FREEZING_CURVE.iter() {
             let step = compute_fpd_curve_step_goff_hartel(
-                *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+                GoffHartelFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP_WITH_ALCOHOL),
                 ref_step.frozen_water,
                 &get_fpd_from_pac_poly,
             )
@@ -1339,7 +1407,12 @@ mod tests {
         let se = 22.18 + 5.9 * salt + 7.4 * alcohol;
 
         for frozen_water in [0.0, 50.0] {
-            let step = compute_fpd_curve_step_goff_hartel(comp, frozen_water, &get_fpd_from_pac_inter).unwrap();
+            let step = compute_fpd_curve_step_goff_hartel(
+                GoffHartelFpdCurveInputs::from(&comp),
+                frozen_water,
+                &get_fpd_from_pac_inter,
+            )
+            .unwrap();
             assert_eq_flt!(step.se, se / step.water * 100.0);
             assert_eq_flt!(step.fpd_se, get_fpd_from_pac_inter(step.se).unwrap());
         }
@@ -1389,8 +1462,12 @@ mod tests {
         }
 
         for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE.iter() {
-            let step =
-                compute_fpd_curve_step_goff_hartel(comp, ref_step.frozen_water, &get_fpd_from_pac_inter).unwrap();
+            let step = compute_fpd_curve_step_goff_hartel(
+                GoffHartelFpdCurveInputs::from(&comp),
+                ref_step.frozen_water,
+                &get_fpd_from_pac_inter,
+            )
+            .unwrap();
 
             // The bounds for the book's own composition, in the interpolation test above
             let epsilon = if ref_step.frozen_water <= 75.0 { 0.015 } else { 0.27 };
@@ -1480,9 +1557,12 @@ mod tests {
     #[test]
     fn compute_fpd_curve_sci_cream_polynomial() {
         for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
-            let step =
-                compute_fpd_curve_step_sci_cream(*GOFF_HARTEL_REF_COMP, ref_step.frozen_water, &get_fpd_from_pac_poly)
-                    .unwrap();
+            let step = compute_fpd_curve_step_sci_cream(
+                SciCreamFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP),
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
             // This divergence at higher PAC values is expected due to the different way of summing
             // PAC before calculating FPD, as explained in the docs [`get_fpd_from_pac_polynomial`]
@@ -1496,7 +1576,7 @@ mod tests {
     fn compute_fpd_curve_sci_cream_polynomial_with_alcohol() {
         for ref_step in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM_WITH_ALCOHOL.iter() {
             let step = compute_fpd_curve_step_sci_cream(
-                *GOFF_HARTEL_REF_COMP_WITH_ALCOHOL,
+                SciCreamFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP_WITH_ALCOHOL),
                 ref_step.frozen_water,
                 &get_fpd_from_pac_poly,
             )
@@ -1517,15 +1597,18 @@ mod tests {
 
         for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
             let step_with_hf = compute_fpd_curve_step_sci_cream(
-                *GOFF_HARTEL_REF_COMP_WITH_HF,
+                SciCreamFpdCurveInputs::from(&*GOFF_HARTEL_REF_COMP_WITH_HF),
                 ref_step.frozen_water,
                 &get_fpd_from_pac_poly,
             )
             .unwrap();
 
-            let step_pac_less_hf =
-                compute_fpd_curve_step_sci_cream(comp_pac_less_hf, ref_step.frozen_water, &get_fpd_from_pac_poly)
-                    .unwrap();
+            let step_pac_less_hf = compute_fpd_curve_step_sci_cream(
+                SciCreamFpdCurveInputs::from(&comp_pac_less_hf),
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
             assert_eq_flt!(step_with_hf.hf, (10.0 / ref_step.water) * 100.0);
             assert_eq_flt!(step_with_hf.pac_exc_hf, ref_step.pac_exc_hf, epsilon = 0.01);
@@ -1546,8 +1629,12 @@ mod tests {
         assert_eq_6dp!(comp.get(CompKey::TotalPAC) - comp.get(CompKey::HF), -3.411_151);
 
         for (ref_step, _) in GOFF_HARTEL_REF_COMP_FREEZING_CURVE_SCI_CREAM.iter() {
-            let step_with_hf =
-                compute_fpd_curve_step_sci_cream(comp, ref_step.frozen_water, &get_fpd_from_pac_poly).unwrap();
+            let step_with_hf = compute_fpd_curve_step_sci_cream(
+                SciCreamFpdCurveInputs::from(&comp),
+                ref_step.frozen_water,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
 
             assert_eq_flt!(step_with_hf.hf, (30.0 / ref_step.water) * 100.0);
             assert_eq_flt!(step_with_hf.pac_exc_hf, ref_step.pac_exc_hf, epsilon = 0.01);
@@ -2235,8 +2322,12 @@ mod tests {
                     .unwrap();
             comp.pac.sugars = afp / 10.0;
 
-            let fpd_curve_step_at_xx_fw =
-                compute_fpd_curve_step_goff_hartel(comp, 68.25, &get_fpd_from_pac_poly).unwrap();
+            let fpd_curve_step_at_xx_fw = compute_fpd_curve_step_goff_hartel(
+                GoffHartelFpdCurveInputs::from(&comp),
+                68.25,
+                &get_fpd_from_pac_poly,
+            )
+            .unwrap();
             assert_eq_flt!(fpd_curve_step_at_xx_fw.fpd_total, expected_serving_temp, epsilon = 0.4);
         }
     }
@@ -2249,7 +2340,9 @@ mod tests {
                     .unwrap();
             comp.pac.sugars = afp / 10.0;
 
-            let fpd_curve_step_at_xx_fw = compute_fpd_curve_step_sci_cream(comp, 70.0, &get_fpd_from_pac_poly).unwrap();
+            let fpd_curve_step_at_xx_fw =
+                compute_fpd_curve_step_sci_cream(SciCreamFpdCurveInputs::from(&comp), 70.0, &get_fpd_from_pac_poly)
+                    .unwrap();
             assert_eq_flt!(fpd_curve_step_at_xx_fw.fpd_exc_hf, expected_serving_temp, epsilon = 0.4);
         }
     }
@@ -2267,7 +2360,8 @@ mod tests {
             )
             .unwrap();
             let fpd_curve_step_at_xx_fw =
-                compute_fpd_curve_step_sci_cream(*ref_comp, 70.0, &get_fpd_from_pac_poly).unwrap();
+                compute_fpd_curve_step_sci_cream(SciCreamFpdCurveInputs::from(ref_comp), 70.0, &get_fpd_from_pac_poly)
+                    .unwrap();
 
             // @todo The composition with HF and -18C expected serving temp shows a large deviation.
             let is_hf_18st = ref_comp.get(CompKey::HF) > 0.0 && expected_serving_temp < -12.0;
