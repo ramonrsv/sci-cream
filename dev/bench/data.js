@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797561548800,
+  "lastUpdate": 1797561564526,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -834160,6 +834160,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.44%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8cce810b82c4ac56e0ac3922fc55ffad67de0255",
+          "message": "Compare FPD curve steps with impl_abs_diff_eq!\n\nGoffHartelFpdCurveStep and SciCreamFpdCurveStep compared their fields\nthrough iter_all_abs_diff_eq, which builds a Vec of every field per\ncall through struct_iterable.\n\nimpl_abs_diff_eq! moves from composition::util to the crate-level\nutil, beside the other comparison helpers, so fpd.rs can reach it,\nand both structs now use it. impl_scale_components! stays behind, as\nonly composition types implement ScaleComponents.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T18:18:19-05:00",
+          "tree_id": "e1ee1bfb13991386d1875e1ca9c3f78b2037d50f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8cce810b82c4ac56e0ac3922fc55ffad67de0255"
+        },
+        "date": 1797561410921,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43100,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 428671,
+            "range": "±0.98%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33826,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 801053,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
