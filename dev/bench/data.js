@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797622988231,
+  "lastUpdate": 1797623027962,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -962618,6 +962618,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.65,
             "range": "0.52",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7472025ad9213fd4588737658b857996e10e469b",
+          "message": "Add ingredients to the recipe from their pages\n\nAn ingredient's detail in the search, and its own page, gain an Add to\nrecipe button. It adds the ingredient to the calculator's recipe as a\nrow after the last, with no quantity yet, and stays on the page so\nseveral can be added in turn. Once the recipe holds it, the button\ngives way to an In recipe mark and an Open link to the calculator. A\nrecipe with no row left disables it. Recipes live in the browser, so\nit works signed in or out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T14:18:07-05:00",
+          "tree_id": "e38e72808e1a57146915069257b796f430464fe7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7472025ad9213fd4588737658b857996e10e469b"
+        },
+        "date": 1797622904271,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 68.1,
+            "range": "6.10",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.75,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.69,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 142.5,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 142.5,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 63.9,
+            "range": "5.99",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.50",
             "unit": "ms"
           }
         ]
