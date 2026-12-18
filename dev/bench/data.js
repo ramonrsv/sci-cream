@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797564551079,
+  "lastUpdate": 1797569042321,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1003467,6 +1003467,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ce86f18223907771017d5ba869fd94b8c684e5b2"
         },
         "date": 1797563172943,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1395.31,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2182.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.38,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 812.59,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2743.05,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e66e9c69d7a221fa53649be6361f83d781534288",
+          "message": "Destructure Ingredient's AbsDiffEq fields\n\nComparing through a destructure without `..` makes a field added to\nIngredient a compile error until it's compared too. impl_abs_diff_eq!\ndoesn't fit, since name and category compare exactly with ==.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T20:28:39-05:00",
+          "tree_id": "65b48abba765dd97bbe5d5f7716395d73c61057d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e66e9c69d7a221fa53649be6361f83d781534288"
+        },
+        "date": 1797568933901,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
