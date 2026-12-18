@@ -75,6 +75,11 @@ export interface EntitySearchProps<E> {
   matchesFilters?: (e: Tagged<E>) => boolean;
   /** Optional controls rendered left of the source tabs, for filters the consumer owns */
   toolbarExtra?: ReactNode;
+  /**
+   * Optional row under the search bar, for filters the consumer owns, such as category chips.
+   * Given the entries passing the source and query but not {@link matchesFilters}, for counts.
+   */
+  renderFilterRow?: (matching: Tagged<E>[]) => ReactNode;
   /** Optional placeholder text for the search input */
   searchPlaceholder?: string;
   /** Optional text shown in the right panel when no entry is selected */
@@ -118,6 +123,7 @@ export function EntitySearch<E>({
   matchesQuery,
   matchesFilters,
   toolbarExtra,
+  renderFilterRow,
   searchPlaceholder = "Search…",
   emptyDetailText = "Select an entry to see details",
   emptyResultsText = "No entries found.",
@@ -137,17 +143,14 @@ export function EntitySearch<E>({
   );
   const getEntryKey = useCallback((entry: Tagged<E>) => getTaggedEntryKey(entry, getId), [getId]);
 
+  // Filtered in two steps, so a filter row can count what the consumer's filters would let through
+  const matching = useMemo(
+    () => filterTaggedEntries(embeddedEntries, savedEntries, source, query, matchesQuery),
+    [embeddedEntries, savedEntries, source, query, matchesQuery],
+  );
   const filtered = useMemo(
-    () =>
-      filterTaggedEntries(
-        embeddedEntries,
-        savedEntries,
-        source,
-        query,
-        matchesQuery,
-        matchesFilters,
-      ),
-    [embeddedEntries, savedEntries, source, query, matchesQuery, matchesFilters],
+    () => (matchesFilters ? matching.filter((e) => matchesFilters(e)) : matching),
+    [matching, matchesFilters],
   );
 
   const savedShown = filtered.filter((e) => e._source === EntitySource.Saved).length;
@@ -216,6 +219,7 @@ export function EntitySearch<E>({
       onQueryChange={setQuery}
       searchPlaceholder={searchPlaceholder}
       toolbarRight={sourceFilter}
+      toolbarBelow={renderFilterRow?.(matching)}
       listHeader={
         <ListCount
           shown={filtered.length}

@@ -7,7 +7,7 @@ import { render, screen, fireEvent, cleanup, within, act } from "@testing-librar
 
 import type { IngredientSpecJson, SpecEntryJson } from "@workspace/sci-cream";
 import { makeWasmResources, useSeededWasmResources } from "@/lib/resources/wasm";
-import { IngredientSearch, ingredientMatchesQuery } from "./ingredient-search";
+import { IngredientSearch, countByCategory, ingredientMatchesQuery } from "./ingredient-search";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { setKeyFilterSelect } from "@/__tests__/unit/util";
@@ -115,6 +115,21 @@ describe("ingredientMatchesQuery", () => {
 // ---------------------------------------------------------------------------
 // IngredientSearch
 // ---------------------------------------------------------------------------
+
+describe("countByCategory", () => {
+  it("counts entries per category, an alias under its target's category", () => {
+    const entries: SpecEntryJson[] = [
+      { name: "1% Milk", category: "Dairy" },
+      { name: "Sucrose", category: "Sweetener" },
+      { alias: "Whole Milk", for: "3.25% Milk" },
+    ];
+    expect(countByCategory(entries)).toEqual({ Dairy: 2, Sweetener: 1 });
+  });
+
+  it("leaves out an entry with no known category", () => {
+    expect(countByCategory([{ name: "Odd", category: "Unknown" }])).toEqual({});
+  });
+});
 
 describe("IngredientSearch", () => {
   beforeEach(async () => {
@@ -504,6 +519,84 @@ describe("IngredientSearch", () => {
     });
   });
 
+  describe("list count", () => {
+    it("heads the list with the total, built-in and saved", () => {
+      render(<IngredientSearch savedSpecs={[savedFructose]} />);
+      expect(screen.getByTestId("list-count")).toHaveTextContent("8 total · 7 built-in, 1 saved");
+    });
+  });
+
+  describe("category filter", () => {
+    const listItem = (name: string) => screen.queryByRole("button", { name: new RegExp(name) });
+
+    it("counts each category's entries, aliases under their target's category", () => {
+      render(<IngredientSearch />);
+      expect(screen.getByRole("button", { name: "Dairy (4)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Sweetener (1)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Chocolate (2)" })).toBeInTheDocument();
+    });
+
+    it("narrows the list to the categories turned on", () => {
+      render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: "Sweetener (1)" }));
+      expect(listItem("Sucrose")).toBeInTheDocument();
+      expect(listItem("1% Milk")).not.toBeInTheDocument();
+      expect(screen.getByTestId("list-count")).toHaveTextContent("1 of 7 · 1 built-in, 0 saved");
+
+      fireEvent.click(screen.getByRole("button", { name: "Chocolate (2)" }));
+      expect(listItem("70% Dark Chocolate")).toBeInTheDocument();
+      expect(listItem("Sucrose")).toBeInTheDocument();
+      expect(screen.getByTestId("list-count")).toHaveTextContent("3 of 7 · 3 built-in, 0 saved");
+    });
+
+    it("shows an alias under its target's category", () => {
+      render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: "Dairy (4)" }));
+      expect(listItem("Whole Milk")).toBeInTheDocument();
+      expect(listItem("Sucrose")).not.toBeInTheDocument();
+    });
+
+    it("counts only what the query and the source let through", () => {
+      render(<IngredientSearch savedSpecs={[savedFructose]} />);
+      fireEvent.change(screen.getByPlaceholderText("Search by name or category…"), {
+        target: { value: "milk" },
+      });
+      expect(screen.getByRole("button", { name: "Dairy (4)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Sweetener (0)" })).toBeDisabled();
+
+      fireEvent.change(screen.getByPlaceholderText("Search by name or category…"), {
+        target: { value: "" },
+      });
+      fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
+      expect(screen.getByRole("button", { name: "Sweetener (1)" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Dairy (0)" })).toBeDisabled();
+    });
+
+    it("shows every entry again after Clear", () => {
+      render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: "Sweetener (1)" }));
+      fireEvent.click(screen.getByRole("button", { name: "Clear category filter" }));
+      expect(listItem("1% Milk")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Sweetener (1)" })).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      );
+    });
+
+    it("keeps the categories turned on after leaving and returning", () => {
+      const { leaveAndReturn } = renderWithRetainedState(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: "Sweetener (1)" }));
+
+      leaveAndReturn();
+
+      expect(screen.getByRole("button", { name: "Sweetener (1)" })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+      expect(listItem("1% Milk")).not.toBeInTheDocument();
+    });
+  });
+
   describe("Select persistence", () => {
     const FILTER_KEY = `${STORAGE_KEYS.ingredientSearchCompositionView}:filter`;
 
@@ -525,13 +618,6 @@ describe("IngredientSearch", () => {
       await act(async () => {});
 
       expect(getSelectedOptionLabel(container, "#key-filter-select")).toBe(KeyFilter.All);
-    });
-  });
-
-  describe("list count", () => {
-    it("heads the list with the total, built-in and saved", () => {
-      render(<IngredientSearch savedSpecs={[savedFructose]} />);
-      expect(screen.getByTestId("list-count")).toHaveTextContent("8 total · 7 built-in, 1 saved");
     });
   });
 

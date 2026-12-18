@@ -22,6 +22,10 @@ export const DETAIL_PANEL_ACTION_ICON_SIZE = 14;
 export const LIST_ITEM_MARKER_ICON_SIZE = 12;
 /** Icon size (px) for the mark naming a toolbar select, sized under its `text-sm` label. */
 export const SELECT_ICON_SIZE = 14;
+/** Icon size (px) for the check on a category filter chip and its Clear, matching `text-xs`. */
+export const CATEGORY_CHIP_ICON_SIZE = 12;
+/** Icon size (px) for the arrows at each end of the category filter's row. */
+export const CATEGORY_ARROW_ICON_SIZE = 14;
 /** Icon size (px) for a rail nav's disclosure chevron, under its `text-sm` label. */
 export const RAIL_NAV_ICON_SIZE = 14;
 /** Icon size (px) for a data file intro's disclosure chevron, under its `text-sm` label. */

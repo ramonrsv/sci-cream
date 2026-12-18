@@ -33,6 +33,8 @@
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A device whose main pointer can't hover, so touch: the test the sidebar's `useCanHover` makes */
+@custom-variant touch (@media (hover: none));
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
@@ -781,6 +783,88 @@ body {
     border-color: color-mix(in oklab, var(--cat) 55%, transparent);
   }
 
+  /* Category filter chips: one row that scrolls sideways with no scrollbar, with Clear and the
+     chips that are on first. With a mouse, once it overflows, an arrow sits at each end of the
+     row; on a touch screen there are no arrows, and the row fades at an end with more past it. */
+  .category-filter-wrap {
+    @apply flex items-center gap-1.5;
+  }
+
+  .category-filter {
+    --fade: 3rem;
+    @apply flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth;
+    @variant touch {
+      --fade: 2.5rem;
+      @apply -mx-1 px-1;
+    }
+  }
+
+  .category-filter[data-more-end] {
+    @variant touch {
+      mask-image: linear-gradient(to right, black calc(100% - var(--fade)), transparent);
+    }
+  }
+
+  .category-filter[data-more-start] {
+    @variant touch {
+      mask-image: linear-gradient(to right, transparent, black var(--fade));
+    }
+  }
+
+  .category-filter[data-more-start][data-more-end] {
+    @variant touch {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade),
+        black calc(100% - var(--fade)),
+        transparent
+      );
+    }
+  }
+
+  .category-filter-arrow {
+    @apply border-brd bg-surface text-txt-sec hover:bg-hov hover:text-txt-prim inline-flex size-6;
+    @apply shrink-0 items-center justify-center rounded-full border;
+    @apply disabled:hover:bg-surface disabled:hover:text-txt-sec disabled:cursor-default;
+    @apply disabled:opacity-40;
+    @variant touch {
+      @apply hidden;
+    }
+  }
+
+  .category-filter-chip {
+    @apply text-txt-sec border-brd bg-surface hover:bg-hov inline-flex h-6 shrink-0 items-center;
+    @apply gap-1.5 rounded-full border px-2 text-xs transition-colors;
+    @apply disabled:hover:bg-surface disabled:cursor-default disabled:opacity-45;
+    @variant touch {
+      @apply h-7 px-2.5;
+    }
+  }
+
+  .category-filter-chip[aria-pressed="true"] {
+    @apply text-txt-prim -order-1 font-medium;
+    background-color: color-mix(in oklab, var(--cat) 22%, transparent);
+    border-color: color-mix(in oklab, var(--cat) 55%, transparent);
+  }
+
+  .category-filter-dot {
+    @apply size-1.75 rounded-full;
+    background-color: var(--cat);
+  }
+
+  .category-filter-count {
+    @apply text-txt-sec font-normal opacity-80;
+  }
+
+  .category-filter-clear {
+    @apply -order-2 mr-1 shrink-0 text-xs text-blue-600 hover:underline dark:text-blue-400;
+    @variant max-md {
+      @apply border-brd bg-surface text-txt-sec mr-0 inline-flex size-7 items-center;
+      @apply justify-center rounded-full border hover:no-underline;
+    }
+  }
+
   /* The count heading a search list: how many show, of how many, and what they are */
   .list-count {
     @apply text-txt-sec shrink-0 truncate pl-0.5 text-xs;
@@ -1144,4 +1228,13 @@ body {
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-brd) var(--color-surface);
+}
+
+/* The category chip row scrolls with its arrows and no scrollbar. Set here, outside the layers,
+   since the thin rule above would beat any layered rule and Chrome then ignores the hidden one. */
+.category-filter {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }

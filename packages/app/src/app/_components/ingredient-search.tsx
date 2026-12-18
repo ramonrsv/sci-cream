@@ -1,6 +1,9 @@
 "use client";
 
+import { useCallback } from "react";
+
 import {
+  Category,
   allSpecEntries,
   IngredientSpecJson,
   SpecEntryJson,
@@ -10,6 +13,7 @@ import {
 } from "@workspace/sci-cream";
 
 import { EntitySearch, EntitySource, Tagged } from "@/app/_components/entity-search";
+import { CategoryFilter } from "@/app/_elements/category-filter";
 import { DetailPanelHeader, OpenPageAction } from "@/app/_components/detail-panel";
 import { ShareIngredientAction } from "@/app/_elements/ingredient-share-dialog";
 import {
@@ -19,8 +23,9 @@ import {
   ingredientComments,
 } from "@/app/_elements/ingredient-detail-body";
 import { builtInIngredientPath } from "@/lib/entry-pages";
-import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { CategoryTag } from "@/app/_elements/category-dot";
+import { STORAGE_KEYS, leafKey } from "@/lib/storage-keys";
+import { useRetainedState } from "@/lib/hooks/use-retained-state";
+import { CategoryTag, categoryFromName } from "@/app/_elements/category-dot";
 import { FileIntro } from "@/app/_elements/file-intro";
 import { Markdown } from "@/app/_elements/markdown";
 
@@ -35,6 +40,16 @@ export function ingredientMatchesQuery(entry: SpecEntryJson, q: string): boolean
   if (specEntryName(entry).toLowerCase().includes(q)) return true;
   if (isSpecEntryAlias(entry)) return entry.for.toLowerCase().includes(q);
   return entry.category.toLowerCase().includes(q);
+}
+
+/** How many of `entries` each category holds, an alias counted under its target's category */
+export function countByCategory(entries: SpecEntryJson[]): Partial<Record<Category, number>> {
+  const counts: Partial<Record<Category, number>> = {};
+  for (const entry of entries) {
+    const category = categoryFromName(ingredientCategory(entry));
+    if (category !== undefined) counts[category] = (counts[category] ?? 0) + 1;
+  }
+  return counts;
 }
 
 /** Full detail panel for an ingredient: header (category/alias meta), body, file intro, comments */
@@ -76,6 +91,28 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
  * Clicking an entry opens its raw JSON spec alongside its resolved composition in a side panel.
  */
 export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
+  const [categories, setCategories] = useRetainedState<Category[]>(
+    leafKey(STORAGE_KEYS.ingredientSearch, "categories"),
+    [],
+  );
+
+  const matchesFilters = useCallback(
+    (entry: Tagged<SpecEntryJson>) => {
+      if (categories.length === 0) return true;
+      const category = categoryFromName(ingredientCategory(entry));
+      return category !== undefined && categories.includes(category);
+    },
+    [categories],
+  );
+
+  const renderFilterRow = (matching: Tagged<SpecEntryJson>[]) => (
+    <CategoryFilter
+      counts={countByCategory(matching)}
+      selected={categories}
+      onChange={setCategories}
+    />
+  );
+
   /**
    * Subtitle line under each list-item title: the entry's category for specs, the resolved
    * target's category plus an "Alias" badge for aliases. Truncates the category text on overflow
@@ -98,6 +135,8 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       savedEntries={savedSpecs}
       getId={specEntryName}
       matchesQuery={ingredientMatchesQuery}
+      matchesFilters={matchesFilters}
+      renderFilterRow={renderFilterRow}
       searchPlaceholder="Search by name or category…"
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."

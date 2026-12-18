@@ -47,7 +47,7 @@ export const STORAGE_KEYS = {
 
   // ---- Search roots: ${root}:source; retained :query | :entry -----------------------------------
   recipeSearch: "recipe-search", // Also :favourites | :rating; retained :version
-  ingredientSearch: "ingredient-search",
+  ingredientSearch: "ingredient-search", // Also retained :categories
 
   // ---- Make-recipe ------------------------------------------------------------------------------
   // The owner's working batch; also the batch list's root: ${root}:favourites, retained :query

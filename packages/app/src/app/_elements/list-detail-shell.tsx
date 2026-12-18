@@ -13,6 +13,8 @@ export interface ListDetailShellProps {
   searchPlaceholder?: string;
   /** Content rendered to the right of the search input (e.g. source-filter tabs, a New button). */
   toolbarRight?: ReactNode;
+  /** Content rendered under the search bar, across the full width (e.g. filter chips). */
+  toolbarBelow?: ReactNode;
   /** Content rendered above the list, in its column, that stays put as the list scrolls. */
   listHeader?: ReactNode;
   /**
@@ -40,6 +42,7 @@ export function ListDetailShell({
   onQueryChange,
   searchPlaceholder = "Search…",
   toolbarRight,
+  toolbarBelow,
   listHeader,
   list,
   detail,
@@ -82,6 +85,7 @@ export function ListDetailShell({
           </div>
         )}
       </div>
+      {toolbarBelow}
 
       {/* Two-column layout */}
       <div className="flex flex-col gap-4 md:h-[75vh] md:flex-row">

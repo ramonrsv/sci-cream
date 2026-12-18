@@ -220,6 +220,18 @@ describe("EntitySearch", () => {
     });
   });
 
+  describe("filter row", () => {
+    it("is given the entries the source and query let through, before its own filters", () => {
+      const renderFilterRow = vi.fn((matching: { name: string }[]) => (
+        <p data-testid="row">{matching.map((e) => e.name).join(",")}</p>
+      ));
+      renderShell({ renderFilterRow, matchesFilters: (e) => e.name !== "Delta" });
+      fireEvent.change(screen.getByPlaceholderText("Search…"), { target: { value: "second" } });
+      expect(screen.getByTestId("row")).toHaveTextContent("Beta,Delta");
+      expect(screen.queryByRole("button", { name: /Delta/ })).not.toBeInTheDocument();
+    });
+  });
+
   describe("list count", () => {
     const count = () => screen.getByTestId("list-count");
 
