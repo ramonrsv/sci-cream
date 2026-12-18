@@ -2,7 +2,6 @@
 //! ingredient categories, e.g. milk solids, egg solids, cocoa solids, nut solids, and other solids.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{
@@ -41,7 +40,7 @@ pub type SimpleSolids = SolidsBreakdown<SimpleProteins>;
 /// Note that the values here are expressed as grams per 100g of _total_ ingredient/mix, not as a
 /// percentage of total solids, e.g. a 10g:90g sucrose:water mix would have `solids.total() == 10`
 /// and `solids.other.sweeteners.sucrose == 10`, in spite of sucrose being 100% of the solids.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Solids {
     /// Breakdown of solid components from milk, cream, and other dairy ingredients
@@ -161,12 +160,16 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
     use crate::tests::asserts::*;
 
+    use crate::tests::util::count_fields;
+
     use super::*;
     use crate::{composition::*, error::Error};
 
     fn egg_yolk_protein(protein: f64) -> EggSolids {
         EggSolids::new().yolk(SolidsBreakdown::new().proteins(SimpleProteins::from_total(protein)))
     }
+
+    const FIELD_COUNT: usize = count_fields! { Solids { milk, egg, cocoa, nut, other } };
 
     const FIELD_MODIFIERS: [fn(&mut Solids, f64); 5] = [
         |s, v| s.milk.fats.total += v,
@@ -178,12 +181,12 @@ mod tests {
 
     #[test]
     fn solids_field_count() {
-        assert_eq!(Solids::new().iter().count(), 5);
+        assert_eq!(FIELD_COUNT, 5);
     }
 
     #[test]
     fn solids_no_fields_missed() {
-        assert_eq!(Solids::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(FIELD_COUNT, FIELD_MODIFIERS.len());
     }
 
     #[test]

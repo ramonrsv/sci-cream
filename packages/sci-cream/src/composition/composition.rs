@@ -4,7 +4,6 @@
 use std::ops::RangeInclusive;
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 use strum_macros::{EnumCount, EnumIter};
 
 #[cfg(feature = "wasm")]
@@ -119,7 +118,7 @@ impl ScaleComponents for f64 {
 /// utilities to calculate their contributions to POD and PAC, the overall POD and PAC of a
 /// composition are independent values and are set during composition construction, taking all
 /// underlying contributions into account.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub struct Composition {
     /// Total energy content in kilocalories (kcal) per 100g of ingredient/mix
     pub energy: f64,
@@ -849,10 +848,12 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
     use crate::tests::asserts::*;
 
-    use crate::tests::assets::*;
+    use crate::tests::{assets::*, util::count_fields};
 
     use super::*;
     use crate::{composition::*, error::Error};
+
+    const FIELD_COUNT: usize = count_fields! { Composition { energy, solids, micro, alcohol, pod, pac, texture } };
 
     const FIELD_MODIFIERS: [fn(&mut Composition, f64); 7] = [
         |c, v| c.energy += v,
@@ -866,12 +867,12 @@ mod tests {
 
     #[test]
     fn composition_field_count() {
-        assert_eq!(Composition::new().iter().count(), 7);
+        assert_eq!(FIELD_COUNT, 7);
     }
 
     #[test]
     fn composition_no_fields_missed() {
-        assert_eq!(Composition::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(FIELD_COUNT, FIELD_MODIFIERS.len());
     }
 
     #[test]

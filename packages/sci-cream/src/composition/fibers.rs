@@ -2,7 +2,6 @@
 //! ingredient or mix, including specific tracking of specific subgroups
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_breakdown,
@@ -16,7 +15,7 @@ use crate::{
 ///
 /// See the [fibers documentation](crate::docs#fibers) for more information on the different types
 /// of fibers, their physical and sensory properties, and their effects in ice cream formulations.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Fibers {
     /// Inulin is a type of soluble fiber found in many plants, with useful functional properties
@@ -104,12 +103,12 @@ mod tests {
 
     #[test]
     fn fibers_field_count() {
-        assert_eq!(Fibers::new().iter().count(), 3);
+        assert_eq!(Fibers::FIELD_COUNT, 3);
     }
 
     #[test]
     fn fibers_no_fields_missed() {
-        assert_eq!(Fibers::new().iter().count(), Fibers::FIELD_COUNT);
+        assert_eq!(field_modifiers(Fibers::to_array, Fibers::from_array).count(), Fibers::FIELD_COUNT);
     }
 
     #[test]

@@ -8,7 +8,6 @@
 
 use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{
@@ -51,7 +50,7 @@ pub trait ProteinComponents: ScaleComponents + Validate + AbsDiffEq<Epsilon = f6
 /// As dairy sources list it, the total is [crude protein](crate::docs#crude-and-true-protein), so
 /// casein and whey also include its non-protein nitrogen, e.g. urea (Barbano & Lynch, n.d.)[^109].
 #[doc = include_str!("../../docs/references/index/109.md")]
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct MilkProteins {
     /// Casein protein content
@@ -88,7 +87,7 @@ impl Validate for MilkProteins {
 ///
 /// This is also the protein type produced by [`Solids::all`] when proteins from different sources
 /// are aggregated, where only the combined total is meaningful.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct SimpleProteins {
     /// Total protein content
@@ -147,6 +146,8 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
+    use crate::tests::util::count_fields;
+
     use super::*;
     use crate::error::Error;
 
@@ -154,7 +155,7 @@ mod tests {
 
     #[test]
     fn milk_proteins_field_count() {
-        assert_eq!(MilkProteins::new().iter().count(), 2);
+        assert_eq!(MilkProteins::FIELD_COUNT, 2);
     }
 
     #[test]
@@ -209,7 +210,7 @@ mod tests {
 
     #[test]
     fn simple_proteins_field_count() {
-        assert_eq!(SimpleProteins::new().iter().count(), 1);
+        assert_eq!(count_fields! { SimpleProteins { total } }, 1);
     }
 
     #[test]

@@ -2,7 +2,6 @@
 //! properties of an ice cream based on contributions from components, e.g. stabilizer content, etc.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_fields,
@@ -33,7 +32,7 @@ use crate::{
 /// This is an area of ongoing development and refinement, and so the specific properties tracked
 /// here, as well as the methods for estimating them from components, are subject to change as more
 /// research and experimentation is done in this area.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Texture {
     /// Estimation of "stabilization" effects, e.g. ice crystal control, viscosity, etc., based on
@@ -85,12 +84,12 @@ mod tests {
 
     #[test]
     fn texture_field_count() {
-        assert_eq!(Texture::new().iter().count(), 2);
+        assert_eq!(Texture::FIELD_COUNT, 2);
     }
 
     #[test]
     fn texture_no_fields_missed() {
-        assert_eq!(Texture::new().iter().count(), Texture::FIELD_COUNT);
+        assert_eq!(field_modifiers(Texture::to_array, Texture::from_array).count(), Texture::FIELD_COUNT);
     }
 
     #[test]
@@ -99,7 +98,7 @@ mod tests {
         assert_eq!(m, Texture::new());
         assert_eq!(m, Texture::default());
 
-        assert_f64_fields_eq_zero(&m);
+        assert_f64_fields_eq_zero(&m.to_array());
 
         assert_eq!(m.stabilization, 0.0);
         assert_eq!(m.emulsification, 0.0);
@@ -108,7 +107,7 @@ mod tests {
     #[test]
     fn texture_field_update_methods() {
         let m = Texture::new().stabilization(1.0).emulsification(2.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         assert_eq!(m.stabilization, 1.0);
         assert_eq!(m.emulsification, 2.0);
@@ -117,7 +116,7 @@ mod tests {
     #[test]
     fn texture_scale() {
         let m = Texture::new().stabilization(4.0).emulsification(2.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         let scaled = m.scale(0.5);
         assert_eq!(scaled.stabilization, 2.0);
@@ -128,13 +127,13 @@ mod tests {
     fn texture_add() {
         let a = Texture::new().stabilization(4.0).emulsification(2.0);
         let b = Texture::new().stabilization(2.0).emulsification(3.0);
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
 
         let sum = a.add(&b);
         assert_eq!(sum.stabilization, 6.0);
         assert_eq!(sum.emulsification, 5.0);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&sum.to_array());
     }
 
     #[test]
@@ -144,7 +143,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);

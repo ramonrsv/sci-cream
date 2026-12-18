@@ -2,7 +2,6 @@
 //! of an ingredient or mix, which have an important effect on ice cream properties
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{Texture, util::f64_breakdown},
@@ -33,7 +32,7 @@ use crate::composition::Solids;
 ///
 /// See the [stabilizers documentation](crate::docs#stabilizers) for more information on the role of
 /// stabilizers in ice cream, and the different types and their effects on ice cream properties.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Stabilizers {
     /// Cornstarch, a polysaccharide derived from corn, is a common and widely available stabilizer
@@ -161,12 +160,12 @@ mod tests {
 
     #[test]
     fn stabilizers_field_count() {
-        assert_eq!(Stabilizers::new().iter().count(), 12);
+        assert_eq!(Stabilizers::FIELD_COUNT, 12);
     }
 
     #[test]
     fn stabilizers_no_fields_missed() {
-        assert_eq!(Stabilizers::new().iter().count(), Stabilizers::FIELD_COUNT);
+        assert_eq!(field_modifiers(Stabilizers::to_array, Stabilizers::from_array).count(), Stabilizers::FIELD_COUNT);
     }
 
     #[test]
@@ -175,7 +174,7 @@ mod tests {
         assert_eq!(m, Stabilizers::new());
         assert_eq!(m, Stabilizers::default());
 
-        assert_f64_fields_eq_zero(&m);
+        assert_f64_fields_eq_zero(&m.to_array());
 
         assert_eq!(m.cornstarch, 0.0);
         assert_eq!(m.tapioca_starch, 0.0);
@@ -206,7 +205,7 @@ mod tests {
             .sodium_alginate(12.0)
             .tara_gum(13.0)
             .other(14.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         assert_eq!(m.cornstarch, 3.0);
         assert_eq!(m.tapioca_starch, 4.0);
@@ -237,7 +236,7 @@ mod tests {
             .sodium_alginate(12.0)
             .tara_gum(13.0)
             .other(14.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         let scaled = m.scale(0.5);
         assert_eq!(scaled.cornstarch, 1.5);
@@ -283,8 +282,8 @@ mod tests {
             .tara_gum(13.5)
             .other(14.5);
 
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
 
         let sum = a.add(&b);
         assert_eq!(sum.cornstarch, 6.5);
@@ -299,7 +298,7 @@ mod tests {
         assert_eq!(sum.sodium_alginate, 24.5);
         assert_eq!(sum.tara_gum, 26.5);
         assert_eq!(sum.other, 28.5);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&sum.to_array());
     }
 
     #[test]
@@ -321,7 +320,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);
@@ -338,7 +337,7 @@ mod tests {
 
     #[test]
     fn stabilizers_to_array() {
-        assert_eq!(Stabilizers::FIELD_COUNT, Stabilizers::new().iter().count());
+        assert_eq!(Stabilizers::FIELD_COUNT, 12);
         assert_eq!(Stabilizers::empty().to_array(), [0.0; 12]);
 
         let m = Stabilizers::new()
@@ -354,7 +353,7 @@ mod tests {
             .sodium_alginate(12.0)
             .tara_gum(13.0)
             .other(14.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         assert_eq!(m.to_array(), [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0]);
         assert_eq!(Stabilizers::from_array(m.to_array()), m);
@@ -375,7 +374,7 @@ mod tests {
             .sodium_alginate(12.0)
             .tara_gum(13.0)
             .other(14.0);
-        assert_f64_fields_ne_zero(&a);
+        assert_f64_fields_ne_zero(&a.to_array());
 
         // `a`'s values in field order, each weighted alone
         let values = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0];

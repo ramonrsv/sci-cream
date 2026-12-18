@@ -3,7 +3,6 @@
 use std::{any::type_name, fmt::Debug};
 
 use approx::AbsDiffEq;
-use struct_iterable::Iterable;
 use strum::IntoEnumIterator;
 
 use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
@@ -19,7 +18,6 @@ use crate::{
     fpd::FpdKey,
     properties::{MixProperties, PropKey},
     specs::{AliasSpec, SpecEntry},
-    util::iter_fields_as,
     validate::{verify_are_equal, verify_is_subset},
 };
 
@@ -65,21 +63,39 @@ pub(crate) fn assert_comp_eq_percent(lhs: &Composition, rhs: &Composition, key: 
     );
 }
 
-/// Asserts that all fields of an [`Iterable`] downcast to [`f64`] are equal to zero
-pub(crate) fn assert_f64_fields_eq_zero<T: Iterable>(iterable: &T) {
+/// Asserts that all fields, as an all-[`f64`] struct's `to_array` returns them, are equal to zero
+pub(crate) fn assert_f64_fields_eq_zero(fields: &[f64]) {
     #[allow(clippy::float_cmp)] // We want to check for exact equality after init
-    for field in iter_fields_as::<f64, _>(iterable) {
+    for field in fields {
         assert_eq!(field, &0.0);
     }
 }
 
-/// Asserts that all fields of an [`Iterable`] downcast to [`f64`] are not equal to zero
-pub(crate) fn assert_f64_fields_ne_zero<T: Iterable>(iterable: &T) {
+/// Asserts that all fields, as an all-[`f64`] struct's `to_array` returns them, are not zero
+pub(crate) fn assert_f64_fields_ne_zero(fields: &[f64]) {
     #[allow(clippy::float_cmp)] // We want to check for exact (in)equality after init
-    for field in iter_fields_as::<f64, _>(iterable) {
+    for field in fields {
         assert_ne!(field, &0.0);
     }
 }
+
+/// Counts a struct's fields from a list of all of them, which it checks against the struct
+///
+/// It destructures `Name::new()` without `..`, so a field missing from the list, or not in the
+/// struct, fails to compile. Usable in a `const`, as `Name::new()` is a `const fn`:
+///
+/// ```text
+/// const FIELD_COUNT: usize = count_fields! { Micro { salt, stabilizers, emulsifiers } };
+/// ```
+macro_rules! count_fields {
+    ( $name:ident { $( $field:ident ),+ $(,)? } ) => {{
+        let $name { $( $field: _ ),+ } = $name::new();
+
+        [$( stringify!($field) ),+].len()
+    }};
+}
+
+pub(crate) use count_fields;
 
 /// Returns, for each field of an all-[`f64`] struct, a function adding a value to only that field
 ///
@@ -476,8 +492,6 @@ pub(crate) fn is_alias_for(alias: &str, name: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use struct_iterable::Iterable;
-
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::{assert_eq_flt, assert_true};
 
@@ -488,15 +502,9 @@ mod tests {
         solids_denominator_for, solids_fraction_diff_pp,
     };
     use crate::{
-        composition::{CompKey, Composition, MilkProteins, RatioKey, Solids, SolidsBreakdown},
+        composition::{CompKey, Composition, Micro, MilkProteins, RatioKey, Solids, SolidsBreakdown},
         properties::MixProperties,
     };
-
-    #[derive(Iterable)]
-    struct TwoFields {
-        a: f64,
-        b: f64,
-    }
 
     /// Builds a stub composition with [`CompKey::TotalSolids`] equal to `ts`, all under
     /// `milk.proteins`. Used by the assertion tests below that compare [`CompKey::TotalSolids`]
@@ -716,24 +724,34 @@ mod tests {
 
     #[test]
     fn assert_f64_fields_eq_zero_passes_when_all_fields_zero() {
-        assert_f64_fields_eq_zero(&TwoFields { a: 0.0, b: 0.0 });
+        assert_f64_fields_eq_zero(&[0.0, 0.0]);
     }
 
     #[test]
     #[should_panic(expected = "assertion failed")]
     fn assert_f64_fields_eq_zero_panics_on_nonzero_field() {
-        assert_f64_fields_eq_zero(&TwoFields { a: 0.0, b: 1.0 });
+        assert_f64_fields_eq_zero(&[0.0, 1.0]);
     }
 
     #[test]
     fn assert_f64_fields_ne_zero_passes_when_all_fields_nonzero() {
-        assert_f64_fields_ne_zero(&TwoFields { a: 1.0, b: 2.0 });
+        assert_f64_fields_ne_zero(&[1.0, 2.0]);
     }
 
     #[test]
     #[should_panic(expected = "assertion failed")]
     fn assert_f64_fields_ne_zero_panics_on_zero_field() {
-        assert_f64_fields_ne_zero(&TwoFields { a: 1.0, b: 0.0 });
+        assert_f64_fields_ne_zero(&[1.0, 0.0]);
+    }
+
+    // --- count_fields ---
+
+    #[test]
+    fn count_fields_counts_the_listed_fields() {
+        const MICRO_FIELDS: usize = count_fields! { Micro { salt, stabilizers, emulsifiers } };
+
+        assert_eq!(MICRO_FIELDS, 3);
+        assert_eq!(count_fields! { MilkProteins { casein, whey } }, 2);
     }
 
     // --- field_modifiers ---

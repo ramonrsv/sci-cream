@@ -2,7 +2,6 @@
 //! an ingredient or mix, including sugars, fibers, polyols, and other components.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{
@@ -20,7 +19,7 @@ use crate::{constants::tolerances::COMPOSITION_EPSILON, error::Error};
 
 /// Struct representing the detailed carbohydrate composition of a mix, including sugars, fibers,
 /// polyols, and other carbohydrates.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Carbohydrates {
     /// The dietary fiber composition of the mix, including inulin, oligofructose, and other fibers
@@ -187,8 +186,12 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::{assert_eq, assert_ne};
     use crate::tests::asserts::*;
 
+    use crate::tests::util::count_fields;
+
     use super::*;
     use crate::{composition::*, error::Error};
+
+    const FIELD_COUNT: usize = count_fields! { Carbohydrates { fiber, sugars, polyols, others } };
 
     const FIELD_MODIFIERS: [fn(&mut Carbohydrates, f64); 4] = [
         |c, ec| c.fiber.inulin += ec,
@@ -199,12 +202,12 @@ mod tests {
 
     #[test]
     fn carbohydrates_field_count() {
-        assert_eq!(Carbohydrates::new().iter().count(), 4);
+        assert_eq!(FIELD_COUNT, 4);
     }
 
     #[test]
     fn artificial_sweetener_no_fields_missed() {
-        assert_eq!(Carbohydrates::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(FIELD_COUNT, FIELD_MODIFIERS.len());
     }
 
     #[test]

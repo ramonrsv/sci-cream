@@ -4,8 +4,6 @@
 
 use std::ops::Range;
 
-use struct_iterable::Iterable;
-
 use crate::tests::asserts::EPSILON_8DP;
 
 use crate::tests::{embedded::variants::get_embedded_or_variant_comp_by_name, util::relative_diff_percent};
@@ -27,7 +25,7 @@ pub(super) const EXACT_MATCH: f64 = EPSILON_8DP;
 /// carbohydrate subfractions its listings report alongside.
 #[doc = include_str!("../../../../docs/references/index/83.md")]
 #[expect(clippy::doc_markdown)] // _FoodData_ false positive
-#[derive(Iterable, Copy, Clone, Debug)]
+#[derive(Copy, Clone, Debug)]
 pub(super) struct Proximates {
     pub(super) water: f64,
     pub(super) protein: f64,
@@ -53,10 +51,28 @@ impl Proximates {
     }
 
     /// Field name and value pairs, in declaration order.
-    #[allow(clippy::unwrap_used)] // Every field is an `f64`
     fn fields(&self) -> impl Iterator<Item = (&'static str, f64)> {
-        self.iter()
-            .map(|(name, value)| (name, *value.downcast_ref::<f64>().unwrap()))
+        // Without `..`, so a new field won't compile until it's listed
+        let Self {
+            water,
+            protein,
+            fat,
+            carbohydrate,
+            fiber,
+            sugars,
+            ash,
+        } = *self;
+
+        [
+            ("water", water),
+            ("protein", protein),
+            ("fat", fat),
+            ("carbohydrate", carbohydrate),
+            ("fiber", fiber),
+            ("sugars", sugars),
+            ("ash", ash),
+        ]
+        .into_iter()
     }
 
     /// The modeled proximates of an embedded or test-only ingredient.

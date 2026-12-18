@@ -2,7 +2,6 @@
 //! reflecting the breakdown in nutrition facts labels
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_fields,
@@ -12,7 +11,7 @@ use crate::{
 };
 
 /// Breakdown of fat components, reflecting the standard nutrition facts labelling
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Fats {
     /// Total fat content
@@ -63,12 +62,12 @@ mod tests {
 
     #[test]
     fn fats_field_count() {
-        assert_eq!(Fats::new().iter().count(), 3);
+        assert_eq!(Fats::FIELD_COUNT, 3);
     }
 
     #[test]
     fn fats_no_fields_missed() {
-        assert_eq!(Fats::new().iter().count(), Fats::FIELD_COUNT);
+        assert_eq!(field_modifiers(Fats::to_array, Fats::from_array).count(), Fats::FIELD_COUNT);
     }
 
     #[test]

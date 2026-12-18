@@ -2,7 +2,6 @@
 //! of an ingredient or mix, and the breakdown of contributions by key ingredient categories
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_fields,
@@ -11,7 +10,7 @@ use crate::{
 };
 
 /// Overall [PAC](crate::docs#pac-afp-fpdf-se) and contributions by key ingredient categories
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct PAC {
     /// Contribution of sugars to the overall PAC
@@ -86,12 +85,12 @@ mod tests {
 
     #[test]
     fn pac_field_count() {
-        assert_eq!(PAC::new().iter().count(), 5);
+        assert_eq!(PAC::FIELD_COUNT, 5);
     }
 
     #[test]
     fn pac_no_fields_missed() {
-        assert_eq!(PAC::new().iter().count(), PAC::FIELD_COUNT);
+        assert_eq!(field_modifiers(PAC::to_array, PAC::from_array).count(), PAC::FIELD_COUNT);
     }
 
     #[test]
@@ -100,7 +99,7 @@ mod tests {
         assert_eq!(p, PAC::new());
         assert_eq!(p, PAC::default());
 
-        assert_f64_fields_eq_zero(&p);
+        assert_f64_fields_eq_zero(&p.to_array());
 
         assert_eq!(p.sugars, 0.0);
         assert_eq!(p.salt, 0.0);
@@ -119,7 +118,7 @@ mod tests {
             .alcohol(4.0)
             .hardness_factor(5.0);
 
-        assert_f64_fields_ne_zero(&p);
+        assert_f64_fields_ne_zero(&p.to_array());
 
         assert_eq!(p.sugars, 1.0);
         assert_eq!(p.salt, 2.0);
@@ -144,7 +143,7 @@ mod tests {
             .alcohol(4.0)
             .hardness_factor(100.0);
 
-        assert_f64_fields_ne_zero(&p);
+        assert_f64_fields_ne_zero(&p.to_array());
         assert_eq!(p.total(), 10.0);
     }
 
@@ -194,8 +193,8 @@ mod tests {
         assert_eq!(a.total(), 8.0);
         assert_eq!(b.total(), 6.5);
 
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
 
         let sum = a.add(&b);
         assert_eq!(sum.sugars, 6.0);
@@ -205,7 +204,7 @@ mod tests {
         assert_eq!(sum.hardness_factor, 4.0);
         assert_eq!(sum.total(), a.total() + b.total());
         assert_eq!(sum.total(), 14.5);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&sum.to_array());
     }
 
     #[test]
@@ -220,7 +219,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);

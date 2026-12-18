@@ -13,7 +13,6 @@ use std::ops::RangeInclusive;
 
 use approx::abs_diff_eq;
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 use strum_macros::EnumIter;
 
 #[cfg(feature = "wasm")]
@@ -554,7 +553,7 @@ pub fn get_serving_temp_from_afp_corvitto(afp: f64) -> Result<f64> {
 /// A step in an FPD curve using the Goff & Hartel method
 ///
 /// Maps to [`FpdMethod::GoffHartel`] and [`compute_fpd_curve_step_goff_hartel`].
-#[derive(Iterable, PartialEq, Copy, Clone, Debug)]
+#[derive(PartialEq, Copy, Clone, Debug)]
 pub struct GoffHartelFpdCurveStep {
     /// Percentage of total water in mix that's frozen at this step
     pub frozen_water: f64,
@@ -671,7 +670,7 @@ pub fn compute_afp_corvitto(composition: Composition) -> Result<CorvittoAfp> {
 ///
 /// Maps to [`FpdMethod::SciCream`] and
 /// [`compute_fpd_curve_step_sci_cream`].
-#[derive(Iterable, PartialEq, Copy, Clone, Debug)]
+#[derive(PartialEq, Copy, Clone, Debug)]
 pub struct SciCreamFpdCurveStep {
     /// Percentage of total water in mix that's frozen at this step
     pub frozen_water: f64,

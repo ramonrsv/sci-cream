@@ -2,7 +2,6 @@
 //! mix, including monosaccharides, disaccharides, and other sugars.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_breakdown,
@@ -19,7 +18,7 @@ use crate::{
 ///
 /// See the [sugars documentation](crate::docs#sugars) for more information on the different types
 /// of sugars, their physical and sensory properties, and their effects in ice cream formulations.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Sugars {
     /// Glucose, also known as dextrose, is one of the two monosaccharides present in sucrose, the
@@ -163,12 +162,12 @@ mod tests {
 
     #[test]
     fn sugars_field_count() {
-        assert_eq!(Sugars::new().iter().count(), 8);
+        assert_eq!(Sugars::FIELD_COUNT, 8);
     }
 
     #[test]
     fn sugars_no_fields_missed() {
-        assert_eq!(Sugars::new().iter().count(), Sugars::FIELD_COUNT);
+        assert_eq!(field_modifiers(Sugars::to_array, Sugars::from_array).count(), Sugars::FIELD_COUNT);
     }
 
     #[test]
@@ -177,7 +176,7 @@ mod tests {
         assert_eq!(sugars, Sugars::new());
         assert_eq!(sugars, Sugars::default());
 
-        assert_f64_fields_eq_zero(&sugars);
+        assert_f64_fields_eq_zero(&sugars.to_array());
 
         assert_eq!(sugars.total(), 0.0);
         assert_eq!(sugars.energy(), 0.0);
@@ -197,7 +196,7 @@ mod tests {
             .trehalose(7.0)
             .other(8.0);
 
-        assert_f64_fields_ne_zero(&sugars);
+        assert_f64_fields_ne_zero(&sugars.to_array());
 
         assert_eq!(sugars.glucose, 1.0);
         assert_eq!(sugars.fructose, 2.0);
@@ -285,8 +284,8 @@ mod tests {
 
         let scaled = sugars.scale(0.5);
 
-        assert_f64_fields_ne_zero(&sugars);
-        assert_f64_fields_ne_zero(&scaled);
+        assert_f64_fields_ne_zero(&sugars.to_array());
+        assert_f64_fields_ne_zero(&scaled.to_array());
 
         assert_eq!(scaled.glucose, 1.0);
         assert_eq!(scaled.fructose, 2.0);
@@ -324,9 +323,9 @@ mod tests {
 
         let sum = a.add(&b);
 
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
+        assert_f64_fields_ne_zero(&sum.to_array());
 
         assert_eq!(sum.glucose, 1.5);
         assert_eq!(sum.fructose, 3.0);
@@ -354,7 +353,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);

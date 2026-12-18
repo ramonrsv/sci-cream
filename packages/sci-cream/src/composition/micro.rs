@@ -2,7 +2,6 @@
 //! ice cream composition, such as salt, stabilizers, emulsifiers, etc.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{
@@ -25,7 +24,7 @@ use crate::composition::{CompKey, Solids};
 /// components do not meaningfully contribute to other macro properties of a mix, e.g. energy,
 /// [POD](crate::docs#pod), [PAC](crate::docs#pac-afp-fpdf-se), etc. Any such miniscule
 /// contributions are accounted for in the solids breakdown.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Micro {
     /// Total salt content from salt added as an ingredient
@@ -95,8 +94,12 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
+    use crate::tests::util::count_fields;
+
     use super::*;
     use crate::{composition::ScaleComponents, error::Error};
+
+    const FIELD_COUNT: usize = count_fields! { Micro { salt, stabilizers, emulsifiers } };
 
     const FIELD_MODIFIERS: [fn(&mut Micro, f64); 3] = [
         |m, v| m.salt += v,
@@ -106,12 +109,12 @@ mod tests {
 
     #[test]
     fn micro_field_count() {
-        assert_eq!(Micro::new().iter().count(), 3);
+        assert_eq!(FIELD_COUNT, 3);
     }
 
     #[test]
     fn micro_no_fields_missed() {
-        assert_eq!(Micro::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(FIELD_COUNT, FIELD_MODIFIERS.len());
     }
 
     #[test]

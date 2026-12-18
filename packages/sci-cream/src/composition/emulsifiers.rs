@@ -2,7 +2,6 @@
 //! of an ingredient or mix, which have an important effect on ice cream properties
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{Texture, util::f64_breakdown},
@@ -33,7 +32,7 @@ use crate::composition::{CompKey, Solids};
 ///
 /// See the [emulsifiers documentation](crate::docs#emulsifiers) for more information on the role of
 /// emulsifiers in ice cream, and the different types and their effects on ice cream properties.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Emulsifiers {
     /// Lecithin from any source, including as part of egg yolks, directly as soy lecithin, etc.
@@ -126,12 +125,12 @@ mod tests {
 
     #[test]
     fn emulsifiers_field_count() {
-        assert_eq!(Emulsifiers::new().iter().count(), 6);
+        assert_eq!(Emulsifiers::FIELD_COUNT, 6);
     }
 
     #[test]
     fn emulsifiers_no_fields_missed() {
-        assert_eq!(Emulsifiers::new().iter().count(), Emulsifiers::FIELD_COUNT);
+        assert_eq!(field_modifiers(Emulsifiers::to_array, Emulsifiers::from_array).count(), Emulsifiers::FIELD_COUNT);
     }
 
     #[test]
@@ -140,7 +139,7 @@ mod tests {
         assert_eq!(m, Emulsifiers::new());
         assert_eq!(m, Emulsifiers::default());
 
-        assert_f64_fields_eq_zero(&m);
+        assert_f64_fields_eq_zero(&m.to_array());
 
         assert_eq!(m.lecithin, 0.0);
         assert_eq!(m.gum_arabic, 0.0);
@@ -159,7 +158,7 @@ mod tests {
             .distilled_monoglycerides(4.0)
             .polysorbate_80(5.0)
             .other(6.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         assert_eq!(m.lecithin, 1.0);
         assert_eq!(m.gum_arabic, 2.0);
@@ -178,7 +177,7 @@ mod tests {
             .distilled_monoglycerides(8.0)
             .polysorbate_80(10.0)
             .other(12.0);
-        assert_f64_fields_ne_zero(&m);
+        assert_f64_fields_ne_zero(&m.to_array());
 
         let scaled = m.scale(0.5);
         assert_eq!(scaled.lecithin, 1.0);
@@ -206,8 +205,8 @@ mod tests {
             .polysorbate_80(5.0)
             .other(6.0);
 
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
 
         let sum = a.add(&b);
         assert_eq!(sum.lecithin, 3.0);
@@ -216,7 +215,7 @@ mod tests {
         assert_eq!(sum.distilled_monoglycerides, 12.0);
         assert_eq!(sum.polysorbate_80, 15.0);
         assert_eq!(sum.other, 18.0);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&sum.to_array());
     }
 
     #[test]
@@ -232,7 +231,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);

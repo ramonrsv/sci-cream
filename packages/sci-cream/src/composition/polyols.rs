@@ -2,7 +2,6 @@
 //! (polyol) sweeteners in an ingredient or mix
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_breakdown,
@@ -25,7 +24,7 @@ use crate::composition::ArtificialSweeteners;
 /// See the [polyols documentation](crate::docs#polyols) for more information on the different types
 /// of polyols, their physical and sensory properties, their effects in ice cream formulations, and
 /// their regulatory status and safety profiles.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Polyols {
     /// Erythritol is a sugar alcohol that occurs naturally in some fruits and fermented foods
@@ -165,12 +164,12 @@ mod tests {
 
     #[test]
     fn polyols_field_count() {
-        assert_eq!(Polyols::new().iter().count(), 5);
+        assert_eq!(Polyols::FIELD_COUNT, 5);
     }
 
     #[test]
     fn polyols_no_fields_missed() {
-        assert_eq!(Polyols::new().iter().count(), Polyols::FIELD_COUNT);
+        assert_eq!(field_modifiers(Polyols::to_array, Polyols::from_array).count(), Polyols::FIELD_COUNT);
     }
 
     #[test]
@@ -179,7 +178,7 @@ mod tests {
         assert_eq!(polyols, Polyols::new());
         assert_eq!(polyols, Polyols::default());
 
-        assert_f64_fields_eq_zero(&polyols);
+        assert_f64_fields_eq_zero(&polyols.to_array());
 
         assert_eq!(polyols.total(), 0.0);
         assert_eq!(polyols.energy().unwrap(), 0.0);
@@ -196,7 +195,7 @@ mod tests {
             .xylitol(4.0)
             .other(5.0);
 
-        assert_f64_fields_ne_zero(&polyols);
+        assert_f64_fields_ne_zero(&polyols.to_array());
 
         assert_eq!(polyols.erythritol, 1.0);
         assert_eq!(polyols.maltitol, 2.0);
@@ -270,8 +269,8 @@ mod tests {
 
         let scaled = polyols.scale(0.5);
 
-        assert_f64_fields_ne_zero(&polyols);
-        assert_f64_fields_ne_zero(&scaled);
+        assert_f64_fields_ne_zero(&polyols.to_array());
+        assert_f64_fields_ne_zero(&scaled.to_array());
 
         assert_eq!(scaled.erythritol, 1.0);
         assert_eq!(scaled.maltitol, 2.0);
@@ -298,9 +297,9 @@ mod tests {
 
         let sum = a.add(&b);
 
-        assert_f64_fields_ne_zero(&a);
-        assert_f64_fields_ne_zero(&b);
-        assert_f64_fields_ne_zero(&sum);
+        assert_f64_fields_ne_zero(&a.to_array());
+        assert_f64_fields_ne_zero(&b.to_array());
+        assert_f64_fields_ne_zero(&sum.to_array());
 
         assert_eq!(sum.erythritol, 1.5);
         assert_eq!(sum.maltitol, 3.0);
@@ -322,7 +321,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);

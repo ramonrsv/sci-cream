@@ -1,7 +1,6 @@
 //! [`EggSolids`], the breakdown of egg solids by the part of the egg they come from.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::{
@@ -23,7 +22,7 @@ use crate::composition::{CompKey, Solids};
 /// proteins. So each part carries its own breakdown; [`all`](Self::all) sums them. Note `EggSolids`
 /// shadows [`CompKey::EggSolids`] under a `use CompKey::*` plus `use composition::*` dual glob;
 /// qualify the key (`CompKey::EggSolids`) to disambiguate.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct EggSolids {
     /// Solids from egg whites (albumen), read as [`CompKey::WhiteSolids`]
@@ -97,11 +96,15 @@ mod tests {
     use crate::tests::asserts::shadow_asserts::assert_eq;
     use crate::tests::asserts::*;
 
+    use crate::tests::util::count_fields;
+
     use super::*;
     use crate::{
         composition::{Fats, SimpleProteins},
         error::Error,
     };
+
+    const FIELD_COUNT: usize = count_fields! { EggSolids { white, yolk } };
 
     const FIELD_MODIFIERS: [fn(&mut EggSolids, f64); 2] = [|e, v| e.white.others += v, |e, v| e.yolk.fats.total += v];
 
@@ -115,12 +118,12 @@ mod tests {
 
     #[test]
     fn egg_solids_field_count() {
-        assert_eq!(EggSolids::new().iter().count(), 2);
+        assert_eq!(FIELD_COUNT, 2);
     }
 
     #[test]
     fn egg_solids_no_fields_missed() {
-        assert_eq!(EggSolids::new().iter().count(), FIELD_MODIFIERS.len());
+        assert_eq!(FIELD_COUNT, FIELD_MODIFIERS.len());
     }
 
     #[test]

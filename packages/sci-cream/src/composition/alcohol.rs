@@ -1,7 +1,6 @@
 //! [`Alcohol`] struct and associated trait implementations, for tracking alcohol content
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_fields,
@@ -15,7 +14,7 @@ use crate::{
 /// It also provides methods to convert between alcohol by weight (ABW) and alcohol by volume (ABV)
 /// (2025)[^8], as well as to calculate the energy and PAC contributions of the alcohol content.
 #[doc = include_str!("../../docs/references/index/8.md")]
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Alcohol {
     /// Alcohol content by weight, in grams of alcohol per 100g of total ingredient/mix
@@ -76,7 +75,7 @@ mod tests {
 
     #[test]
     fn alcohol_field_count() {
-        assert_eq!(Alcohol::new().iter().count(), 1);
+        assert_eq!(Alcohol::FIELD_COUNT, 1);
     }
 
     #[test]

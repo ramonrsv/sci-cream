@@ -2,7 +2,6 @@
 //! sweeteners in an ingredient or mix's composition, e.g. aspartame, sucralose, etc.
 
 use serde::{Deserialize, Serialize};
-use struct_iterable::Iterable;
 
 use crate::{
     composition::util::f64_breakdown,
@@ -26,7 +25,7 @@ use crate::composition::Polyols;
 /// See the [artificial sweeteners documentation](crate::docs#artificial-sweeteners) for more
 /// information on the different types of sweeteners, their physical and sensory properties, their
 /// effects in ice cream formulations, and their regulatory status and safety profiles.
-#[derive(Iterable, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
+#[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct ArtificialSweeteners {
     /// Aspartame is a common non-saccharide high-intensity artificial sweetener
@@ -185,12 +184,15 @@ mod tests {
 
     #[test]
     fn artificial_sweetener_field_count() {
-        assert_eq!(ArtificialSweeteners::new().iter().count(), 7);
+        assert_eq!(ArtificialSweeteners::FIELD_COUNT, 7);
     }
 
     #[test]
     fn artificial_sweetener_no_fields_missed() {
-        assert_eq!(ArtificialSweeteners::new().iter().count(), ArtificialSweeteners::FIELD_COUNT);
+        assert_eq!(
+            field_modifiers(ArtificialSweeteners::to_array, ArtificialSweeteners::from_array).count(),
+            ArtificialSweeteners::FIELD_COUNT
+        );
     }
 
     #[test]
@@ -199,7 +201,7 @@ mod tests {
         assert_eq!(sweeteners, ArtificialSweeteners::new());
         assert_eq!(sweeteners, ArtificialSweeteners::default());
 
-        assert_f64_fields_eq_zero(&sweeteners);
+        assert_f64_fields_eq_zero(&sweeteners.to_array());
 
         assert_eq!(sweeteners.total(), 0.0);
         assert_eq!(sweeteners.energy().unwrap(), 0.0);
@@ -218,7 +220,7 @@ mod tests {
             .mogrosides(6.0)
             .other(7.0);
 
-        assert_f64_fields_ne_zero(&sweeteners);
+        assert_f64_fields_ne_zero(&sweeteners.to_array());
 
         assert_eq!(sweeteners.aspartame, 1.0);
         assert_eq!(sweeteners.cyclamate, 2.0);
@@ -240,7 +242,7 @@ mod tests {
             .mogrosides(6.0)
             .other(7.0);
 
-        assert_f64_fields_ne_zero(&sweeteners);
+        assert_f64_fields_ne_zero(&sweeteners.to_array());
         assert_eq!(sweeteners.total(), 28.0);
     }
 
@@ -306,8 +308,8 @@ mod tests {
 
         let scaled = sweeteners.scale(0.5);
 
-        assert_f64_fields_ne_zero(&sweeteners);
-        assert_f64_fields_ne_zero(&scaled);
+        assert_f64_fields_ne_zero(&sweeteners.to_array());
+        assert_f64_fields_ne_zero(&scaled.to_array());
 
         assert_eq!(scaled.aspartame, 0.5);
         assert_eq!(scaled.cyclamate, 1.0);
@@ -345,7 +347,7 @@ mod tests {
         let added = a.add(&b);
 
         for v in [a, b, added] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_eq!(added.aspartame, 1.5);
@@ -372,7 +374,7 @@ mod tests {
         let mut c = b;
 
         for v in [a, b, c] {
-            assert_f64_fields_ne_zero(&v);
+            assert_f64_fields_ne_zero(&v.to_array());
         }
 
         assert_abs_diff_eq!(a, b);
