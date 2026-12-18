@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797569120116,
+  "lastUpdate": 1797569332885,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -957263,6 +957263,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.9,
             "range": "0.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e66e9c69d7a221fa53649be6361f83d781534288",
+          "message": "Destructure Ingredient's AbsDiffEq fields\n\nComparing through a destructure without `..` makes a field added to\nIngredient a compile error until it's compared too. impl_abs_diff_eq!\ndoesn't fit, since name and category compare exactly with ==.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T20:28:39-05:00",
+          "tree_id": "65b48abba765dd97bbe5d5f7716395d73c61057d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e66e9c69d7a221fa53649be6361f83d781534288"
+        },
+        "date": 1797569152004,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.33,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.99,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.98,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 163,
+            "range": "10.34",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 163,
+            "range": "10.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.47,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.19,
+            "range": "0.66",
             "unit": "ms"
           }
         ]
