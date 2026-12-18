@@ -7,6 +7,7 @@ import { DeleteAction } from "@/app/_components/detail-panel";
 import { ShareBatchAction } from "@/app/_elements/batch-share-dialog";
 import { SaveBatchAction } from "@/app/_elements/batch-save-action";
 import { BatchList } from "@/app/_elements/batch-list";
+import { ListCount } from "@/app/_elements/list-count";
 import { FavouriteToggle } from "@/app/_elements/favourite-toggle";
 import { FavouritesFilter, useFavouritesFilterState } from "@/app/_elements/favourites-filter";
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
@@ -336,6 +337,16 @@ export function MakeRecipeView() {
         searchPlaceholder="Search saved batches…"
         toolbarRight={
           <FavouritesFilter favouritesFilterState={favouritesFilterState} iconSize={iconSize} />
+        }
+        listHeader={
+          signedIn &&
+          savedBatches.length > 0 && (
+            <ListCount
+              shown={filteredSavedBatches.length}
+              total={savedBatches.length}
+              noun={["saved batch", "saved batches"]}
+            />
+          )
         }
         list={
           <BatchList

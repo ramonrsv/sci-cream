@@ -867,6 +867,24 @@ describe("MakeRecipeView — searching saved batches", () => {
     expectOnlyStrawberryListed();
   });
 
+  it("heads the list with the count of saved batches, narrowed by the query", async () => {
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+    expect(screen.getByTestId("list-count")).toHaveTextContent("2 saved batches");
+
+    search("straw");
+
+    expect(screen.getByTestId("list-count")).toHaveTextContent("1 of 2 saved batches");
+  });
+
+  it("leaves the count out when signed out", async () => {
+    setSessionEmail(null);
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+
+    expect(screen.queryByTestId("list-count")).not.toBeInTheDocument();
+  });
+
   it("keeps the query after leaving and returning", async () => {
     const { leaveAndReturn } = renderWithRetainedState(<MakeRecipeView />);
     await screen.findByTestId("batch-editor");

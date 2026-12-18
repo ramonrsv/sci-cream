@@ -781,6 +781,11 @@ body {
     border-color: color-mix(in oklab, var(--cat) 55%, transparent);
   }
 
+  /* The count heading a search list: how many show, of how many, and what they are */
+  .list-count {
+    @apply text-txt-sec shrink-0 truncate pl-0.5 text-xs;
+  }
+
   /* A link in a sentence, underlined as a prose link is: its hue alone barely sets it apart. */
   .inline-link {
     @apply text-link underline;

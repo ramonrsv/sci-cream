@@ -13,6 +13,8 @@ export interface ListDetailShellProps {
   searchPlaceholder?: string;
   /** Content rendered to the right of the search input (e.g. source-filter tabs, a New button). */
   toolbarRight?: ReactNode;
+  /** Content rendered above the list, in its column, that stays put as the list scrolls. */
+  listHeader?: ReactNode;
   /**
    * Left-column content: the list items and its own empty state.
    * Mark the current item with `aria-current="true"` to keep it in view.
@@ -38,6 +40,7 @@ export function ListDetailShell({
   onQueryChange,
   searchPlaceholder = "Search…",
   toolbarRight,
+  listHeader,
   list,
   detail,
   id,
@@ -82,12 +85,15 @@ export function ListDetailShell({
 
       {/* Two-column layout */}
       <div className="flex flex-col gap-4 md:h-[75vh] md:flex-row">
-        {/* Left: list */}
-        <div
-          ref={listRef}
-          className="flex h-[20vh] shrink-0 scrollbar-gutter-stable flex-col gap-1.5 overflow-y-auto pr-1 md:h-auto md:w-60"
-        >
-          {list}
+        {/* Left: an optional header over the list */}
+        <div className="flex shrink-0 flex-col gap-1.5 md:min-h-0 md:w-60">
+          {listHeader}
+          <div
+            ref={listRef}
+            className="flex h-[20vh] scrollbar-gutter-stable flex-col gap-1.5 overflow-y-auto pr-1 md:min-h-0 md:flex-1"
+          >
+            {list}
+          </div>
         </div>
         {/* Right: detail panel */}
         {detail}

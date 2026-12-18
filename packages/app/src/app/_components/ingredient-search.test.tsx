@@ -528,6 +528,13 @@ describe("IngredientSearch", () => {
     });
   });
 
+  describe("list count", () => {
+    it("heads the list with the total, built-in and saved", () => {
+      render(<IngredientSearch savedSpecs={[savedFructose]} />);
+      expect(screen.getByTestId("list-count")).toHaveTextContent("8 total · 7 built-in, 1 saved");
+    });
+  });
+
   describe("Ingredient WASM lifetime (StrictMode)", () => {
     it("does not crash on re-render after a StrictMode mount cycle", () => {
       // StrictMode's setup → cleanup → setup mount cycle frees the live Ingredient under the old

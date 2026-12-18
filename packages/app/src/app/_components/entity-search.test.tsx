@@ -220,6 +220,32 @@ describe("EntitySearch", () => {
     });
   });
 
+  describe("list count", () => {
+    const count = () => screen.getByTestId("list-count");
+
+    it("gives the total, built-in and saved, with nothing narrowing the list", () => {
+      renderShell();
+      expect(count()).toHaveTextContent("4 total · 2 built-in, 2 saved");
+    });
+
+    it("gives how many show of the total once a query, source or filter narrows it", () => {
+      renderShell({ matchesFilters: (e) => e.name !== "Gamma" });
+      expect(count()).toHaveTextContent("3 of 4 · 2 built-in, 1 saved");
+
+      fireEvent.change(screen.getByPlaceholderText("Search…"), { target: { value: "second" } });
+      expect(count()).toHaveTextContent("2 of 4 · 1 built-in, 1 saved");
+
+      fireEvent.click(screen.getByRole("radio", { name: "Built-in" }));
+      expect(count()).toHaveTextContent("1 of 4 · 1 built-in, 0 saved");
+    });
+
+    it("stays when nothing matches", () => {
+      renderShell();
+      fireEvent.change(screen.getByPlaceholderText("Search…"), { target: { value: "zzz" } });
+      expect(count()).toHaveTextContent("0 of 4 · 0 built-in, 0 saved");
+    });
+  });
+
   describe("retained query", () => {
     const searchInput = () => screen.getByPlaceholderText("Search…");
     const typeQuery = (value: string) => fireEvent.change(searchInput(), { target: { value } });

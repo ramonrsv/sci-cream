@@ -5,6 +5,7 @@ import { ReactNode, useCallback, useMemo } from "react";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { leafKey } from "@/lib/storage-keys";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
+import { ListCount } from "@/app/_elements/list-count";
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
 import {
   SegmentedToggle,
@@ -98,9 +99,10 @@ export interface EntitySearchProps<E> {
 }
 
 /**
- * Generic searchable two-column list/detail shell. Owns the search input, source-filter tabs,
- * list selection, and the detail-panel container; the consumer renders the panel content via
- * {@link EntitySearchProps.renderDetailPanel} (typically composing the atoms in `detail-panel.tsx`)
+ * Generic searchable two-column list/detail shell. Owns the search input, source-filter tabs, the
+ * count heading the list, list selection, and the detail-panel container; the consumer renders the
+ * panel content via {@link EntitySearchProps.renderDetailPanel} (typically composing the atoms in
+ * `detail-panel.tsx`)
  *
  * The entry lists, `matchesQuery`, and `matchesFilters` key the filtered list's memo, so pass ones
  * that keep their identity across renders: module-level functions, or `useMemo` and `useCallback`
@@ -147,6 +149,8 @@ export function EntitySearch<E>({
       ),
     [embeddedEntries, savedEntries, source, query, matchesQuery, matchesFilters],
   );
+
+  const savedShown = filtered.filter((e) => e._source === EntitySource.Saved).length;
 
   // Looked up every render so it stays consistent with deleted entries/versions, updates, etc.
   const selectedEntry =
@@ -212,6 +216,13 @@ export function EntitySearch<E>({
       onQueryChange={setQuery}
       searchPlaceholder={searchPlaceholder}
       toolbarRight={sourceFilter}
+      listHeader={
+        <ListCount
+          shown={filtered.length}
+          total={embeddedEntries.length + savedEntries.length}
+          detail={`${filtered.length - savedShown} built-in, ${savedShown} saved`}
+        />
+      }
       list={list}
       detail={detail}
     />
