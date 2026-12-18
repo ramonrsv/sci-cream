@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797572016001,
+  "lastUpdate": 1797572030403,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -838499,6 +838499,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.38%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8de82b6e1d4a3bb327f3e838171a52851b75d2a9",
+          "message": "Head search lists with their count\n\nA line over each search list now says how many entries it holds. On\n/ingredients and /recipes it reads \"461 total\" until a search or the\nsource toggle narrows it, then \"271 of 461\", followed by how many shown\nare built-in and how many saved. On /make it counts the saved batches,\n\"12 saved batches\" or \"3 of 12 saved batches\", and is left out when\nsigned out or with nothing saved, where the list's own message says\nso.\n\nThe line is always there, so narrowing changes only its words and the\nlist below never moves. ListDetailShell takes a listHeader for it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T00:11:49-05:00",
+          "tree_id": "23cb7b644096e1c970495adf072b098c38b7c40a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8de82b6e1d4a3bb327f3e838171a52851b75d2a9"
+        },
+        "date": 1797571908876,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68453,
+            "range": "±1.16%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 537104,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53707,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1024182,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
