@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797564052011,
+  "lastUpdate": 1797564551079,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -779762,6 +779762,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 784.75,
             "range": "48.09",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ce86f18223907771017d5ba869fd94b8c684e5b2",
+          "message": "Drop struct_iterable\n\nstruct_iterable's reflection was left with no work but tests: the\nfield-count tests, the zero/nonzero field asserts, and the\nreconciliation tests' Proximates::fields(), plus four util.rs helpers\nnothing called any more, which go with their tests.\n\nThe asserts now take a struct's to_array(), and the all-f64 structs'\ncount tests read FIELD_COUNT. The rest count with count_fields!, a\ntest macro that destructures a struct without `..` and so checks its\nlist. Proximates::fields() destructures too.\n\nThis also drops struct_iterable_derive, struct_iterable_internal, and\nerased-serde from the lockfile, and the public iter() the derive gave\nthe composition structs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T20:21:40-05:00",
+          "tree_id": "59b117539814eefe665dbce090035ed783f4d7a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ce86f18223907771017d5ba869fd94b8c684e5b2"
+        },
+        "date": 1797564396316,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32.13,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 33,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 47.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1977.38,
+            "range": "91.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 362.38,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 368.13,
+            "range": "2.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 725.25,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 34065.75,
+            "range": "86.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.7,
+            "range": "1.73",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 25.31,
+            "range": "16.65",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 8.4,
+            "range": "60.57",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 729.38,
+            "range": "15.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 115.5,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 66.88,
+            "range": "3.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 34.75,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 36.75,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 260,
+            "range": "16.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 103.13,
+            "range": "6.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.28,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.88,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 770.75,
+            "range": "58.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 772,
+            "range": "39.61",
             "unit": "ms"
           }
         ]
