@@ -82,6 +82,22 @@
       .benchmark-chart {
         max-width: 1000px;
       }
+      #filter-form {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      #filter-form input[type="number"] {
+        width: 5em;
+      }
+      #filter-form .hidden {
+        display: none;
+      }
+      #filter-summary {
+        color: #7a7a7a;
+      }
     </style>
     <title>Benchmarks</title>
   </head>
@@ -96,6 +112,23 @@
         <strong class="header-label">Repository:</strong>
         <a id="repository-link" rel="noopener"></a>
       </div>
+      <form id="filter-form" class="header-item">
+        <strong class="header-label">Filter:</strong>
+        <select id="filter-mode">
+          <option value="all">All commits</option>
+          <option value="last">Last N commits</option>
+          <option value="date">Date range</option>
+        </select>
+        <span id="filter-last-fields" class="hidden">
+          <label>N <input id="filter-last" type="number" min="1" step="1" value="50" /></label>
+        </span>
+        <span id="filter-date-fields" class="hidden">
+          <label>From <input id="filter-from" type="date" /></label>
+          <label>To <input id="filter-to" type="date" /></label>
+        </span>
+        <button type="submit">Apply</button>
+        <span id="filter-summary" class="small"></span>
+      </form>
     </header>
     <main id="main"></main>
     <footer>
@@ -126,24 +159,24 @@
           _: '#333333'
         };
 
-        function init() {
-          function collectBenchesPerTestCase(entries) {
-            const map = new Map();
-            for (const entry of entries) {
-              const {commit, date, tool, benches} = entry;
-              for (const bench of benches) {
-                const result = { commit, date, tool, bench };
-                const arr = map.get(bench.name);
-                if (arr === undefined) {
-                  map.set(bench.name, [result]);
-                } else {
-                  arr.push(result);
-                }
+        function collectBenchesPerTestCase(entries) {
+          const map = new Map();
+          for (const entry of entries) {
+            const {commit, date, tool, benches} = entry;
+            for (const bench of benches) {
+              const result = { commit, date, tool, bench };
+              const arr = map.get(bench.name);
+              if (arr === undefined) {
+                map.set(bench.name, [result]);
+              } else {
+                arr.push(result);
               }
             }
-            return map;
           }
+          return map;
+        }
 
+        function init() {
           const data = window.BENCHMARK_DATA;
 
           // Render header
@@ -161,12 +194,73 @@
             a.click();
           };
 
-          // Prepare data points for charts
-          return Object.keys(data.entries).map(name => ({
-            name,
-            dataSet: collectBenchesPerTestCase(data.entries[name]),
-          }));
+          return data;
         }
+
+        // Filter state is kept in the URL query string so filtered views can
+        // be bookmarked and shared, e.g. ?last=50 or ?from=2026-06-01&to=2026-07-01
+        function readFilterFromUrl() {
+          const params = new URLSearchParams(window.location.search);
+          const last = parseInt(params.get('last'), 10);
+          if (last > 0) {
+            return { mode: 'last', last };
+          }
+          const from = params.get('from') || '';
+          const to = params.get('to') || '';
+          if (from || to) {
+            return { mode: 'date', from, to };
+          }
+          return { mode: 'all' };
+        }
+
+        function writeFilterToUrl(filter) {
+          const params = new URLSearchParams();
+          if (filter.mode === 'last') {
+            params.set('last', String(filter.last));
+          } else if (filter.mode === 'date') {
+            if (filter.from) params.set('from', filter.from);
+            if (filter.to) params.set('to', filter.to);
+          }
+          const query = params.toString();
+          const url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
+          window.history.replaceState(null, '', url);
+        }
+
+        // Parse a YYYY-MM-DD string from <input type="date"> as local time
+        function parseLocalDate(str, endOfDay) {
+          if (!str) return null;
+          const [y, m, d] = str.split('-').map(Number);
+          return endOfDay
+            ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
+            : new Date(y, m - 1, d).getTime();
+        }
+
+        function filterEntries(entries, filter) {
+          if (filter.mode === 'last') {
+            return entries.slice(-filter.last);
+          }
+          if (filter.mode === 'date') {
+            const from = parseLocalDate(filter.from, false);
+            const to = parseLocalDate(filter.to, true);
+            return entries.filter(e =>
+              (from === null || e.date >= from) && (to === null || e.date <= to));
+          }
+          return entries;
+        }
+
+        function prepareDataSets(data, filter) {
+          return Object.keys(data.entries).map(name => {
+            const entries = filterEntries(data.entries[name], filter);
+            return {
+              name,
+              total: data.entries[name].length,
+              shown: entries.length,
+              dataSet: collectBenchesPerTestCase(entries),
+            };
+          });
+        }
+
+        let charts = [];
 
         function renderAllChars(dataSets) {
 
@@ -242,11 +336,11 @@
               },
             };
 
-            new Chart(canvas, {
+            charts.push(new Chart(canvas, {
               type: 'line',
               data,
               options,
-            });
+            }));
           }
 
           function renderBenchSet(name, benchSet, main) {
@@ -259,6 +353,14 @@
             nameElem.textContent = name;
             setElem.appendChild(nameElem);
 
+            if (benchSet.size === 0) {
+              const emptyElem = document.createElement('p');
+              emptyElem.style.textAlign = 'center';
+              emptyElem.textContent = 'No results match the current filter.';
+              setElem.appendChild(emptyElem);
+              return;
+            }
+
             const graphsElem = document.createElement('div');
             graphsElem.className = 'benchmark-graphs';
             setElem.appendChild(graphsElem);
@@ -268,13 +370,76 @@
             }
           }
 
+          for (const chart of charts) {
+            chart.destroy();
+          }
+          charts = [];
+
           const main = document.getElementById('main');
+          main.textContent = '';
           for (const {name, dataSet} of dataSets) {
             renderBenchSet(name, dataSet, main);
           }
         }
 
-        renderAllChars(init()); // Start
+        function setupFilter(data) {
+          const form = document.getElementById('filter-form');
+          const modeElem = document.getElementById('filter-mode');
+          const lastElem = document.getElementById('filter-last');
+          const fromElem = document.getElementById('filter-from');
+          const toElem = document.getElementById('filter-to');
+          const lastFields = document.getElementById('filter-last-fields');
+          const dateFields = document.getElementById('filter-date-fields');
+          const summaryElem = document.getElementById('filter-summary');
+
+          function updateVisibleFields() {
+            lastFields.classList.toggle('hidden', modeElem.value !== 'last');
+            dateFields.classList.toggle('hidden', modeElem.value !== 'date');
+          }
+
+          function readForm() {
+            const mode = modeElem.value;
+            if (mode === 'last') {
+              const last = parseInt(lastElem.value, 10);
+              return last > 0 ? { mode, last } : { mode: 'all' };
+            }
+            if (mode === 'date') {
+              const from = fromElem.value;
+              const to = toElem.value;
+              return from || to ? { mode, from, to } : { mode: 'all' };
+            }
+            return { mode: 'all' };
+          }
+
+          function apply(filter) {
+            const dataSets = prepareDataSets(data, filter);
+            renderAllChars(dataSets);
+            const shown = dataSets.reduce((n, d) => n + d.shown, 0);
+            const total = dataSets.reduce((n, d) => n + d.total, 0);
+            summaryElem.textContent = 'Showing ' + shown + ' of ' + total + ' benchmark runs';
+          }
+
+          const initial = readFilterFromUrl();
+          modeElem.value = initial.mode;
+          if (initial.mode === 'last') lastElem.value = initial.last;
+          if (initial.mode === 'date') {
+            fromElem.value = initial.from;
+            toElem.value = initial.to;
+          }
+          updateVisibleFields();
+
+          modeElem.addEventListener('change', updateVisibleFields);
+          form.addEventListener('submit', event => {
+            event.preventDefault();
+            const filter = readForm();
+            writeFilterToUrl(filter);
+            apply(filter);
+          });
+
+          apply(initial);
+        }
+
+        setupFilter(init()); // Start
       })();
     </script>
   </body>
