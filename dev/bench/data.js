@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797563261430,
+  "lastUpdate": 1797563301600,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1001694,6 +1001694,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2743.04,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ce86f18223907771017d5ba869fd94b8c684e5b2",
+          "message": "Drop struct_iterable\n\nstruct_iterable's reflection was left with no work but tests: the\nfield-count tests, the zero/nonzero field asserts, and the\nreconciliation tests' Proximates::fields(), plus four util.rs helpers\nnothing called any more, which go with their tests.\n\nThe asserts now take a struct's to_array(), and the all-f64 structs'\ncount tests read FIELD_COUNT. The rest count with count_fields!, a\ntest macro that destructures a struct without `..` and so checks its\nlist. Proximates::fields() destructures too.\n\nThis also drops struct_iterable_derive, struct_iterable_internal, and\nerased-serde from the lockfile, and the public iter() the derive gave\nthe composition structs.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-17T20:21:40-05:00",
+          "tree_id": "59b117539814eefe665dbce090035ed783f4d7a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ce86f18223907771017d5ba869fd94b8c684e5b2"
+        },
+        "date": 1797563172943,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1395.31,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.45,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2182.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.38,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 812.59,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2743.05,
             "unit": "KB"
           }
         ]
