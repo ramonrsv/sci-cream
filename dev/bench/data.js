@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797571992392,
+  "lastUpdate": 1797572016001,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1005717,6 +1005717,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/bd0d71ddd82b505def540e28eda495e7b27622bc"
         },
         "date": 1797571337674,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1395.83,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 422.53,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2183.65,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.63,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.39,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 812.87,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2743.74,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8de82b6e1d4a3bb327f3e838171a52851b75d2a9",
+          "message": "Head search lists with their count\n\nA line over each search list now says how many entries it holds. On\n/ingredients and /recipes it reads \"461 total\" until a search or the\nsource toggle narrows it, then \"271 of 461\", followed by how many shown\nare built-in and how many saved. On /make it counts the saved batches,\n\"12 saved batches\" or \"3 of 12 saved batches\", and is left out when\nsigned out or with nothing saved, where the list's own message says\nso.\n\nThe line is always there, so narrowing changes only its words and the\nlist below never moves. ListDetailShell takes a listHeader for it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-18T00:11:49-05:00",
+          "tree_id": "23cb7b644096e1c970495adf072b098c38b7c40a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8de82b6e1d4a3bb327f3e838171a52851b75d2a9"
+        },
+        "date": 1797571908414,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
