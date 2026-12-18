@@ -85,9 +85,17 @@
       #filter-form {
         margin-top: 8px;
         display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .filter-row {
+        display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 8px;
+      }
+      .filter-row > .header-label {
+        min-width: 6em;
       }
       #filter-form input[type="number"] {
         width: 5em;
@@ -113,21 +121,36 @@
         <a id="repository-link" rel="noopener"></a>
       </div>
       <form id="filter-form" class="header-item">
-        <strong class="header-label">Filter:</strong>
-        <select id="filter-mode">
-          <option value="all">All commits</option>
-          <option value="last">Last N commits</option>
-          <option value="date">Date range</option>
-        </select>
-        <span id="filter-last-fields" class="hidden">
-          <label>N <input id="filter-last" type="number" min="1" step="1" value="50" /></label>
-        </span>
-        <span id="filter-date-fields" class="hidden">
-          <label>From <input id="filter-from" type="date" /></label>
-          <label>To <input id="filter-to" type="date" /></label>
-        </span>
-        <button type="submit">Apply</button>
-        <span id="filter-summary" class="small"></span>
+        <div class="filter-row">
+          <strong class="header-label">Filter:</strong>
+          <select id="filter-mode">
+            <option value="all">All commits</option>
+            <option value="last">Last N commits</option>
+            <option value="date">Date range</option>
+          </select>
+          <span id="filter-last-fields" class="hidden">
+            <label>N <input id="filter-last" type="number" min="1" step="1" value="50" /></label>
+          </span>
+          <span id="filter-date-fields" class="hidden">
+            <label>From <input id="filter-from" type="date" /></label>
+            <label>To <input id="filter-to" type="date" /></label>
+          </span>
+        </div>
+        <div class="filter-row">
+          <strong class="header-label">Smoothing:</strong>
+          <select id="smooth-method">
+            <option value="none">None</option>
+            <option value="mean">Moving average</option>
+            <option value="median">Moving median</option>
+          </select>
+          <span id="smooth-fields" class="hidden">
+            <label>Window <input id="smooth-window" type="number" min="2" step="1" value="5" /></label>
+          </span>
+        </div>
+        <div class="filter-row">
+          <button type="submit">Apply</button>
+          <span id="filter-summary" class="small"></span>
+        </div>
       </form>
     </header>
     <main id="main"></main>
@@ -197,8 +220,21 @@
           return data;
         }
 
-        // Filter state is kept in the URL query string so filtered views can
-        // be bookmarked and shared, e.g. ?last=50 or ?from=2026-06-01&to=2026-07-01
+        const SMOOTH_METHODS = { mean: 'moving average', median: 'moving median' };
+
+        // Filter and smoothing state is kept in the URL query string so views
+        // can be bookmarked and shared, e.g. ?last=50&smooth=median&window=5
+        // or ?from=2026-06-01&to=2026-07-01
+        function readSmoothingFromUrl() {
+          const params = new URLSearchParams(window.location.search);
+          const method = params.get('smooth');
+          const window_ = parseInt(params.get('window'), 10);
+          if (SMOOTH_METHODS[method] && window_ >= 2) {
+            return { method, window: window_ };
+          }
+          return { method: 'none' };
+        }
+
         function readFilterFromUrl() {
           const params = new URLSearchParams(window.location.search);
           const last = parseInt(params.get('last'), 10);
@@ -213,13 +249,17 @@
           return { mode: 'all' };
         }
 
-        function writeFilterToUrl(filter) {
+        function writeStateToUrl(filter, smoothing) {
           const params = new URLSearchParams();
           if (filter.mode === 'last') {
             params.set('last', String(filter.last));
           } else if (filter.mode === 'date') {
             if (filter.from) params.set('from', filter.from);
             if (filter.to) params.set('to', filter.to);
+          }
+          if (smoothing.method !== 'none') {
+            params.set('smooth', smoothing.method);
+            params.set('window', String(smoothing.window));
           }
           const query = params.toString();
           const url = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
@@ -248,6 +288,28 @@
           return entries;
         }
 
+        function median(values) {
+          const sorted = values.slice().sort((a, b) => a - b);
+          const mid = sorted.length >> 1;
+          return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+        }
+
+        // Centered moving window (so steps line up with the commit that
+        // caused them), shrinking at the ends of the series.
+        function smooth(values, smoothing) {
+          const reduce = smoothing.method === 'median'
+            ? median
+            : vs => vs.reduce((a, b) => a + b, 0) / vs.length;
+          const before = Math.floor((smoothing.window - 1) / 2);
+          const after = smoothing.window - 1 - before;
+          return values.map((_, i) =>
+            reduce(values.slice(Math.max(0, i - before), i + after + 1)));
+        }
+
+        function formatNumber(value) {
+          return String(Number(value.toPrecision(6)));
+        }
+
         function prepareDataSets(data, filter) {
           return Object.keys(data.entries).map(name => {
             const entries = filterEntries(data.entries[name], filter);
@@ -262,7 +324,7 @@
 
         let charts = [];
 
-        function renderAllChars(dataSets) {
+        function renderAllChars(dataSets, smoothing) {
 
           function renderGraph(parent, name, dataset) {
             const canvas = document.createElement('canvas');
@@ -270,16 +332,39 @@
             parent.appendChild(canvas);
 
             const color = toolColors[dataset.length > 0 ? dataset[0].tool : '_'];
+            const values = dataset.map(d => d.bench.value);
+            const rawDataset = {
+              label: name,
+              data: values,
+              borderColor: color,
+              backgroundColor: color + '60', // Add alpha for #rrggbbaa
+            };
+            const datasets = [rawDataset];
+            if (smoothing.method !== 'none') {
+              // Fade the raw series into the background and draw the smoothed
+              // series on top (Chart.js 2 draws the first dataset last).
+              Object.assign(rawDataset, {
+                borderColor: color + '50',
+                backgroundColor: color + '50',
+                borderWidth: 1,
+                pointRadius: 2,
+                fill: false,
+              });
+              datasets.unshift({
+                label: name + ' (' + SMOOTH_METHODS[smoothing.method] + ', window ' + smoothing.window + ')',
+                data: smooth(values, smoothing),
+                isSmoothed: true,
+                borderColor: color,
+                backgroundColor: color + '60',
+                borderWidth: 3,
+                pointRadius: 0,
+                pointHitRadius: 4,
+                lineTension: 0,
+              });
+            }
             const data = {
               labels: dataset.map(d => d.commit.id.slice(0, 7)),
-              datasets: [
-                {
-                  label: name,
-                  data: dataset.map(d => d.bench.value),
-                  borderColor: color,
-                  backgroundColor: color + '60', // Add alpha for #rrggbbaa
-                }
-              ],
+              datasets,
             };
             const options = {
               scales: {
@@ -310,16 +395,21 @@
                     const data = dataset[index];
                     return '\n' + data.commit.message + '\n\n' + data.commit.timestamp + ' committed by @' + data.commit.committer.username + '\n';
                   },
-                  label: item => {
-                    let label = item.value;
+                  label: (item, chartData) => {
                     const { range, unit } = dataset[item.index].bench;
-                    label += ' ' + unit;
+                    if (chartData.datasets[item.datasetIndex].isSmoothed) {
+                      return 'smoothed: ' + formatNumber(Number(item.value)) + ' ' + unit;
+                    }
+                    let label = item.value + ' ' + unit;
                     if (range) {
                       label += ' (' + range + ')';
                     }
                     return label;
                   },
-                  afterLabel: item => {
+                  afterLabel: (item, chartData) => {
+                    if (chartData.datasets[item.datasetIndex].isSmoothed) {
+                      return '';
+                    }
                     const { extra } = dataset[item.index].bench;
                     return extra ? '\n' + extra : '';
                   }
@@ -391,10 +481,22 @@
           const lastFields = document.getElementById('filter-last-fields');
           const dateFields = document.getElementById('filter-date-fields');
           const summaryElem = document.getElementById('filter-summary');
+          const smoothMethodElem = document.getElementById('smooth-method');
+          const smoothWindowElem = document.getElementById('smooth-window');
+          const smoothFields = document.getElementById('smooth-fields');
 
           function updateVisibleFields() {
             lastFields.classList.toggle('hidden', modeElem.value !== 'last');
             dateFields.classList.toggle('hidden', modeElem.value !== 'date');
+            smoothFields.classList.toggle('hidden', smoothMethodElem.value === 'none');
+          }
+
+          function readSmoothingForm() {
+            const method = smoothMethodElem.value;
+            const window_ = parseInt(smoothWindowElem.value, 10);
+            return SMOOTH_METHODS[method] && window_ >= 2
+              ? { method, window: window_ }
+              : { method: 'none' };
           }
 
           function readForm() {
@@ -411,9 +513,9 @@
             return { mode: 'all' };
           }
 
-          function apply(filter) {
+          function apply(filter, smoothing) {
             const dataSets = prepareDataSets(data, filter);
-            renderAllChars(dataSets);
+            renderAllChars(dataSets, smoothing);
             const shown = dataSets.reduce((n, d) => n + d.shown, 0);
             const total = dataSets.reduce((n, d) => n + d.total, 0);
             summaryElem.textContent = 'Showing ' + shown + ' of ' + total + ' benchmark runs';
@@ -426,17 +528,24 @@
             fromElem.value = initial.from;
             toElem.value = initial.to;
           }
+          const initialSmoothing = readSmoothingFromUrl();
+          smoothMethodElem.value = initialSmoothing.method;
+          if (initialSmoothing.method !== 'none') {
+            smoothWindowElem.value = initialSmoothing.window;
+          }
           updateVisibleFields();
 
           modeElem.addEventListener('change', updateVisibleFields);
+          smoothMethodElem.addEventListener('change', updateVisibleFields);
           form.addEventListener('submit', event => {
             event.preventDefault();
             const filter = readForm();
-            writeFilterToUrl(filter);
-            apply(filter);
+            const smoothing = readSmoothingForm();
+            writeStateToUrl(filter, smoothing);
+            apply(filter, smoothing);
           });
 
-          apply(initial);
+          apply(initial, initialSmoothing);
         }
 
         setupFilter(init()); // Start
