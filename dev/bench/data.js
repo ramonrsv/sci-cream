@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797670832302,
+  "lastUpdate": 1797670837536,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -981666,6 +981666,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/4e55f1fe2233b6e1d7ca286ce2a6105fd33c06cb"
         },
         "date": 1797669712636,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "98a26773f77f9e89fe931ac1c38483df8e301721",
+          "message": "Make the `2026-04-27-welcome.md` blog post public",
+          "timestamp": "2026-12-19T03:55:44-05:00",
+          "tree_id": "ba25b465b3fcbde3dd2de8fbcede892abbb838b7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/98a26773f77f9e89fe931ac1c38483df8e301721"
+        },
+        "date": 1797670836492,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
