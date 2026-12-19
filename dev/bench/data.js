@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797670837536,
+  "lastUpdate": 1797670852290,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -843150,6 +843150,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.04%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "98a26773f77f9e89fe931ac1c38483df8e301721",
+          "message": "Make the `2026-04-27-welcome.md` blog post public",
+          "timestamp": "2026-12-19T03:55:44-05:00",
+          "tree_id": "ba25b465b3fcbde3dd2de8fbcede892abbb838b7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/98a26773f77f9e89fe931ac1c38483df8e301721"
+        },
+        "date": 1797670728503,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 71156,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 512341,
+            "range": "±1.74%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53185,
+            "range": "±0.85%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1012367,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
