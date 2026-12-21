@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797877135354,
+  "lastUpdate": 1797877589384,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -788232,6 +788232,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 796.63,
             "range": "42.33",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "97ecc5fecb6c72eb9a51e66113bed9ef29bd824d",
+          "message": "Read the link-preview fonts when drawing the card\n\nEvery page imports opengraph-image.tsx for its og:image metadata, so\nits module-level reads ran on each page rendered per request. Vercel's\nfunction for such a page holds the fonts only at their pnpm store\npath, not through the packages/app/node_modules/geist symlink the code\nreads, so /admin/reports failed with ENOENT. Reading inside the image\nfunction keeps the reads out of page chunks; the card itself is still\ndrawn at build time.\n\nAdd a test that importing the module reads no files.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T12:33:18-05:00",
+          "tree_id": "3b68eb569c169df6014f2b57153e9754c5625302",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/97ecc5fecb6c72eb9a51e66113bed9ef29bd824d"
+        },
+        "date": 1797877479880,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 21.25,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 25,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 36.25,
+            "range": "4.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1431.75,
+            "range": "63.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 284.75,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 288.88,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 556.25,
+            "range": "7.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 26841.88,
+            "range": "52.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63.9,
+            "range": "2.81",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 23.77,
+            "range": "98.87",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 73.41,
+            "range": "17.14",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 661.25,
+            "range": "9.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 88.75,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 48.88,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 26.75,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 27.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 215.25,
+            "range": "18.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 87.75,
+            "range": "1.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 31.66,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 19.59,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 692,
+            "range": "47.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 687.38,
+            "range": "14.25",
             "unit": "ms"
           }
         ]
