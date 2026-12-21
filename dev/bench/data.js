@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797884749141,
+  "lastUpdate": 1797884793327,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -969959,6 +969959,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.72,
             "range": "0.60",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a91f057fc4a0af48befd216c3273d735fc707ef8",
+          "message": "Show the error behind the dashboard's screenshot\n\nVercel's deployment screenshots show Next's \"This page couldn't load\",\nthough the page loads in a regular browser. Temporary root error.tsx\nand global-error.tsx pages print the error's message, digest, and\nstack, the boundary that caught it, and the browser's user agent, so\nthe next screenshot names the exception and the screenshot browser.\nRemove both once the cause is known.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "ded45144fcd177f2eaea972099adab378b39d842",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a91f057fc4a0af48befd216c3273d735fc707ef8"
+        },
+        "date": 1797884683301,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.66,
+            "range": "4.40",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.04,
+            "range": "4.43",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.01,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 123.5,
+            "range": "7.86",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 123.5,
+            "range": "7.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.06,
+            "range": "5.43",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.95,
+            "range": "0.36",
             "unit": "ms"
           }
         ]
