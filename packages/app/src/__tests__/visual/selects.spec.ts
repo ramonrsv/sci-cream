@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
-import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
+import { GroupBy } from "@/lib/group-by";
 import { RecipeID, recipeIdToOption } from "@/__tests__/assets";
 import {
   goToPageAndWaitFor,
@@ -13,7 +13,11 @@ import {
   parkCursor,
   getPropertiesPanelKeyFilterSelectInput,
   getPropertiesPanelKeyFilterSelectBox,
-  getGroupBySelectInput,
+  getDisplaySettingsButton,
+  getDisplaySettingsPanel,
+  openDisplaySettings,
+  setGroupBy,
+  setTheme,
   getCompositionBreakdownPanelQtyToggleSelectInput,
   getCompositionBreakdownPanelQtyToggleSelectBox,
   getKeyFilterCustomPopup,
@@ -22,9 +26,8 @@ import {
   getBalancingPanelKeyFilterSelectInput,
   getBalancingPanelKeyFilterSelectBox,
   openBalancingPanelSettings,
-  showHeaderActionButtons,
 } from "@/__tests__/e2e/util";
-import { getSelectControl, getOpenSelectMenu, selectOption } from "@/__tests__/e2e/select";
+import { selectOption } from "@/__tests__/e2e/select";
 import { expandToFullHeight } from "@/__tests__/visual/util";
 
 // ---------------------------------------------------------------------------
@@ -157,7 +160,6 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
 
   test("Custom popup grouped by hierarchy", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
 
     await openPropertiesPanelSettings(page);
     const selector = getPropertiesPanelKeyFilterSelectInput(page);
@@ -171,7 +173,7 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
     ];
 
     for (const [mode, suffix] of modes) {
-      await selectOption(page, getGroupBySelectInput(page), GROUP_BY_LABELS[mode]);
+      await setGroupBy(page, mode);
 
       // Choosing the grouping closes the settings, so open them again for the custom keys
       await openPropertiesPanelSettings(page);
@@ -185,56 +187,6 @@ test.describe("Visual Regression: KeyFilterSelect", () => {
       // Close before switching modes so the next iteration re-opens the popup fresh.
       await page.keyboard.press("Escape");
     }
-  });
-});
-
-// ---------------------------------------------------------------------------
-// GroupBySelect
-// ---------------------------------------------------------------------------
-
-test.describe("Visual Regression: GroupBySelect", () => {
-  test("Select Flat, Grouped once, Grouped repeat", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
-
-    const selector = getGroupBySelectInput(page);
-    await expect(selector).toBeVisible();
-
-    await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.Ungrouped]);
-    await expect.soft(selector).toHaveScreenshot("group-by-select-ungrouped.png");
-
-    await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.GroupedOnce]);
-    await expect.soft(selector).toHaveScreenshot("group-by-select-grouped-once.png");
-
-    await selectOption(page, selector, GROUP_BY_LABELS[GroupBy.GroupedRepeat]);
-    await expect.soft(selector).toHaveScreenshot("group-by-select-grouped-repeat.png");
-  });
-
-  test("Popup open", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
-
-    const selector = getGroupBySelectInput(page);
-    await selector.click();
-
-    const menu = getOpenSelectMenu(page);
-    await expect(menu).toBeVisible();
-    await expect.soft(menu).toHaveScreenshot("group-by-select-popup.png");
-  });
-
-  test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
-
-    const selector = getGroupBySelectInput(page);
-    await expect(selector).toBeVisible();
-
-    await selector.click();
-    await expect.soft(selector).toHaveScreenshot("group-by-select-clicked.png");
-
-    await page.keyboard.press("Escape");
-    await selector.hover();
-    await expect.soft(selector).toHaveScreenshot("group-by-select-hovered.png");
   });
 });
 
@@ -279,49 +231,36 @@ test.describe("Visual Regression: RecipeSlotToggle", () => {
 });
 
 // ---------------------------------------------------------------------------
-// ThemeSelect
+// DisplaySettings
 // ---------------------------------------------------------------------------
 
-test.describe("Visual Regression: ThemeSelect", () => {
-  test("Select Light, Dark, System", async ({ page }) => {
+test.describe("Visual Regression: DisplaySettings", () => {
+  test("Panel open, light and dark", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
 
-    const selector = getSelectControl(page, "#theme-select");
+    await setTheme(page, "Light");
+    await setGroupBy(page, GroupBy.GroupedRepeat);
+    await openDisplaySettings(page);
+    await parkCursor(page);
+    await expect.soft(getDisplaySettingsPanel(page)).toHaveScreenshot("display-settings-light.png");
 
-    await selectOption(page, selector, "Light");
-    await expect.soft(selector).toHaveScreenshot("theme-select-light.png");
-
-    await selectOption(page, selector, "Dark");
-    await expect.soft(selector).toHaveScreenshot("theme-select-dark.png");
-
-    await selectOption(page, selector, "System");
-    await expect.soft(selector).toHaveScreenshot("theme-select-system.png");
+    await setTheme(page, "Dark");
+    await openDisplaySettings(page);
+    await parkCursor(page);
+    await expect.soft(getDisplaySettingsPanel(page)).toHaveScreenshot("display-settings-dark.png");
   });
 
-  test("Popup open", async ({ page }) => {
+  test("Button clicked, hovered", async ({ page }) => {
     await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
 
-    const selector = getSelectControl(page, "#theme-select");
-    await selector.click();
+    const button = getDisplaySettingsButton(page);
+    await expect(button).toBeVisible();
 
-    const menu = getOpenSelectMenu(page);
-    await expect(menu).toBeVisible();
-    await expect.soft(menu).toHaveScreenshot("theme-select-popup.png");
-  });
-
-  test("Clicked, hovered", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/calculator");
-    await showHeaderActionButtons(page);
-
-    const selector = getSelectControl(page, "#theme-select");
-
-    await selector.click();
-    await expect.soft(selector).toHaveScreenshot("theme-select-clicked.png");
+    await button.click();
+    await expect.soft(button).toHaveScreenshot("display-settings-button-clicked.png");
 
     await page.keyboard.press("Escape");
-    await selector.hover();
-    await expect.soft(selector).toHaveScreenshot("theme-select-hovered.png");
+    await button.hover();
+    await expect.soft(button).toHaveScreenshot("display-settings-button-hovered.png");
   });
 });

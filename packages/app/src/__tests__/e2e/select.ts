@@ -4,13 +4,13 @@ import { type Page, type Locator } from "@playwright/test";
 // Implementation-agnostic helpers for driving the app's `Select` widgets in Playwright tests.
 //
 // Spec call sites should only use these generic helpers, never the underlying widget's DOM. The
-// shared `Select` is a native `<select>`; `ThemeSelect` keeps a Headless UI listbox trigger, so
-// these helpers transparently handle both. Panel-specific locators (e.g.
+// shared `Select` is a native `<select>`; a Headless UI listbox trigger is handled too, so these
+// helpers transparently handle both. Panel-specific locators (e.g.
 // `getPropertiesPanelKeyFilterSelectInput`) live in `./util` and build on these.
 // ---------------------------------------------------------------------------
 
 /**
- * Get the currently open listbox menu, for the Headless UI selects (e.g. `ThemeSelect`).
+ * Get the currently open listbox menu, for a Headless UI listbox select.
  *
  * Native `<select>` dropdowns are rendered by the OS and never enter the DOM, so this only applies
  * to the listbox-based selects.
@@ -22,8 +22,8 @@ export function getOpenSelectMenu(page: Page) {
 /**
  * Get the interactive control of the `Select` scoped by `scopeSelector` (e.g. a panel + select id).
  *
- * Implementation detail: the shared `Select` is a native `<select>`; `ThemeSelect` is a Headless UI
- * listbox trigger (`aria-haspopup="listbox"`). Matching either — and taking the first — picks the
+ * Implementation detail: the shared `Select` is a native `<select>`; a listbox select is a Headless
+ * UI trigger (`aria-haspopup="listbox"`). Matching either — and taking the first — picks the
  * select while skipping sibling buttons (like KeyFilter's "customize" button). Only this function,
  * {@link getSelectedOptionLabel}, and {@link selectOption} know about the underlying widgets.
  */
@@ -60,7 +60,7 @@ export async function getSelectedOptionLabel(control: Locator): Promise<string> 
  * Choose the option labelled `optionLabel` from the `Select` whose control element is `control`.
  *
  * Uses the native `<select>` API for the shared selects, and the click-through listbox flow for the
- * Headless UI ones (`ThemeSelect`).
+ * Headless UI listbox ones.
  */
 export async function selectOption(
   page: Page,

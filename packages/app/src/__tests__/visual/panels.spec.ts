@@ -11,7 +11,7 @@ import {
 import { NormMode, NORM_MODE_SHORT_LABELS } from "@/app/_elements/selects/normalize-toggle-select";
 import { DEFAULT_GRID_LAYOUTS, GRID_COLS } from "@/lib/calculator-grid";
 import { LAYOUT_VERSION, layoutFingerprint } from "@/lib/calculator-layout";
-import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
+import { GroupBy } from "@/lib/group-by";
 import type { ProfileSetting } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { REACT_GRID_ROW_HEIGHT, RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
@@ -39,15 +39,13 @@ import {
   openPropertiesPanelSettings,
   openCompositionBreakdownPanelSettings,
   setPropertiesChartPanelNormMode,
-  getGroupBySelectInput,
+  setGroupBy,
   goToPageAndWaitFor,
   goToPageAndPasteRecipes,
   parkCursor,
   presetBalancingTargets,
-  showHeaderActionButtons,
   waitForRecipeEditorHydrationReady,
 } from "@/__tests__/e2e/util";
-import { selectOption } from "@/__tests__/e2e/select";
 import { captureFullContent } from "@/__tests__/visual/util";
 
 // The empty chart panels show run-to-run aliasing differences in their canvas text, so they don't
@@ -318,10 +316,8 @@ test.describe("Visual Regression: Panels, Properties Group-by Modes", () => {
       await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
       await locatePanelAndExpectVisible(page, "#properties-panel");
 
-      await showHeaderActionButtons(page);
-
       await setPropertiesPanelKeyFilter(page, keyFilter);
-      await selectOption(page, getGroupBySelectInput(page), GROUP_BY_LABELS[mode]);
+      await setGroupBy(page, mode);
 
       // captureFullContent crops to the pane's box, which overflows if it spills below the fold.
       const pane = page.getByTestId("properties-table-pane");

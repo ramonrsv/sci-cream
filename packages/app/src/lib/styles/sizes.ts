@@ -30,6 +30,8 @@ export const CATEGORY_ARROW_ICON_SIZE = 14;
 export const RAIL_NAV_ICON_SIZE = 14;
 /** Icon size (px) for a data file intro's disclosure chevron, under its `text-sm` label. */
 export const FILE_INTRO_ICON_SIZE = 14;
+/** Icon size (px) for the theme segmented toggle options. */
+export const THEME_ICON_SIZE = 14;
 
 /** Icon size (px) used in the header. */
 export const HEADER_ICON_SIZE = 20;

@@ -17,6 +17,7 @@ import { formatCompositionValue, applyQtyToggleAndFormat } from "@/lib/comp-valu
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { DeltaToggle } from "@/app/_elements/selects/delta-toggle-select";
+import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
 
 import { verify } from "@/lib/util";
 
@@ -259,9 +260,43 @@ export async function setPropertiesPanelDeltaToggle(page: Page, label: string) {
   await setPanelSetting(page, PROPERTIES_VIEW, "#delta-toggle-select", label);
 }
 
-/** Get the global `GroupBy` listbox control in the navbar `GroupBySelect`. */
-export function getGroupBySelectInput(page: Page) {
-  return getSelectControl(page, "#group-by-select");
+/** Get the header's Display settings button, which opens the theme and grouping panel */
+export function getDisplaySettingsButton(page: Page) {
+  return page.locator("#display-settings-button");
+}
+
+/** Get the header's Display settings panel; see {@link openDisplaySettings} */
+export function getDisplaySettingsPanel(page: Page) {
+  return page.getByTestId("display-settings-panel");
+}
+
+/** Open the header's Display settings panel, unless it is already open */
+export async function openDisplaySettings(page: Page) {
+  const panel = getDisplaySettingsPanel(page);
+  if (!(await panel.isVisible())) await getDisplaySettingsButton(page).click();
+  await expect(panel).toBeVisible();
+}
+
+/** Pick `label` in the Display settings toggle `toggleId`, then close the panel */
+async function setDisplaySetting(page: Page, toggleId: string, label: string) {
+  await openDisplaySettings(page);
+  const option = getDisplaySettingsPanel(page)
+    .locator(`#${toggleId}`)
+    .getByRole("radio", { name: label, exact: true });
+  await option.click();
+  await expect(option).toHaveAttribute("aria-checked", "true");
+  await page.keyboard.press("Escape");
+  await expect(getDisplaySettingsPanel(page)).toBeHidden();
+}
+
+/** Choose the theme by its label, "Light", "Dark" or "System", through Display settings */
+export async function setTheme(page: Page, label: "Light" | "Dark" | "System") {
+  await setDisplaySetting(page, "theme-toggle", label);
+}
+
+/** Choose the global `GroupBy` grouping, through Display settings */
+export async function setGroupBy(page: Page, groupBy: GroupBy) {
+  await setDisplaySetting(page, "group-by-toggle", GROUP_BY_LABELS[groupBy]);
 }
 
 /** Get `CompositionBreakdownPanel`'s recipe selector element, in its open settings */

@@ -5,11 +5,10 @@ import {
   goToPageAndWaitFor,
   markWindow,
   navigateViaSidebar,
-  showHeaderActionButtons,
+  setTheme,
   showSidebarItems,
   waitForHydration,
 } from "@/__tests__/e2e/util";
-import { getSelectControl, selectOption } from "@/__tests__/e2e/select";
 
 /**
  * The API docs: rustdoc's pages, served from `/rustdoc-files/` and shown in the app's frame at the
@@ -224,13 +223,10 @@ test.describe("API docs", () => {
 
   test("follows the app's theme", async ({ page }) => {
     await goToDocs(page, RECIPE);
-    await showHeaderActionButtons(page);
-    const theme = getSelectControl(page, "#theme-select");
-
-    await selectOption(page, theme, "Dark");
+    await setTheme(page, "Dark");
     await expect(docs(page).locator("html")).toHaveAttribute("data-theme", "dark");
 
-    await selectOption(page, theme, "Light");
+    await setTheme(page, "Light");
     await expect(docs(page).locator("html")).toHaveAttribute("data-theme", "light");
 
     // A page loaded afterwards starts in it

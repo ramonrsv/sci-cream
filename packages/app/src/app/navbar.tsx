@@ -34,15 +34,11 @@ import {
 } from "@/lib/styles/sizes";
 import { Logo } from "@/app/_elements/logo";
 import { APP_CONTENT_ID } from "@/lib/app-shell";
-import { ThemeSelect } from "@/app/_elements/selects/theme-select";
-import { GroupBySelect } from "@/app/_elements/selects/group-by-select";
+import { DisplaySettings } from "@/app/_elements/display-settings";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout";
 import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
 import { RUSTDOC_ROUTE } from "@/lib/rustdoc";
-
-/** Routes whose pages render groupable key lists, where the global Group-by control is shown. */
-const GROUP_BY_ROUTES = ["/calculator", "/recipes", "/ingredients"];
 
 /** Sidebar pinned/peek state, mount status, and viewport class, for descendants */
 const NavbarContext = createContext<{
@@ -168,7 +164,7 @@ export function Navbar({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Logo, collapse/expand button, `ThemeSelect` button, and account button to the right */
+/** Logo, peek and pin buttons, page title, and the display settings and account to the right */
 export function Header() {
   const pathname = usePathname();
   const { pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover } =
@@ -181,7 +177,6 @@ export function Header() {
   if (!mounted) return <header id="header" className={`navbar ${HEADER_H} shrink-0`} />;
 
   const onCalculator = pathname === "/calculator";
-  const showGroupBy = GROUP_BY_ROUTES.some((route) => pathname.startsWith(route));
 
   const spacerWidth = pinned ? HEADER_W_PINNED : HEADER_W_REST;
   const headerWidth = peek ? HEADER_W_PEEK : pinned ? HEADER_W_PINNED : HEADER_W_REST;
@@ -232,8 +227,6 @@ export function Header() {
                 <RotateCcw size={iconSize} />
               </button>
             )}
-            {showGroupBy && <GroupBySelect />}
-            <ThemeSelect />
             <button
               title={pinned ? "Unpin sidebar" : "Pin sidebar"}
               id="pin-sidebar-button"
@@ -248,12 +241,13 @@ export function Header() {
           </div>
         </div>
       </div>
-      {/* Page title and account button */}
+      {/* Page title, display settings and account button */}
       <div className="navbar flex w-full items-center justify-between">
         <h1 className={`${isNarrow && !pinned && !peek ? "" : "m-4"} text-lg font-bold`}>
           {pageTitle}
         </h1>
         <div className="flex items-center gap-1">
+          <DisplaySettings />
           <AccountButton iconSize={iconSize} />
         </div>
       </div>

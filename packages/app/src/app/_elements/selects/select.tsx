@@ -32,7 +32,7 @@ export interface SelectProps<T> {
  * A generic single-select dropdown rendered as a native `<select>`.
  *
  * Each `<option>` is keyed on its index and mapped back on change, so `T` need not be a string.
- * Backs the toolbar selects and recipe-search/detail-panel pickers; `ThemeSelect` doesn't use this.
+ * Backs the toolbar selects and recipe-search/detail-panel pickers.
  *
  * With an `icon`, a wrapper draws the box around the mark and a bare `<select>`, keeping the mark
  * on the control: `<option>`s hold only text, so prefixing labels repeats it down the open list.
