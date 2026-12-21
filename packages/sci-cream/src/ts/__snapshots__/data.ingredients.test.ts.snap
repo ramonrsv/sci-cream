@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Embedded spec entries 1`] = `
-"total: 458  (non-alias: 388, independent: 370)
+"total: 460  (non-alias: 389, independent: 371)
 
             0% Milk
             1% Milk
@@ -316,12 +316,14 @@ exports[`Embedded spec entries 1`] = `
 [alias]     Orange Extract
             Organic Valley Organic Whole Milk
             Overripe Banana
+[alias]     PGMS
             Palm Oil
             Pectin
 [alias]     Peppermint Essential Oil
 [alias]     Peppermint Extract
             Pistachio
             Polysorbate 80
+            Propylene Glycol Monostearate
             Purest Natural Cocoa Powder
 [alias]     Rapeseed Oil
 [composite] Rigoni di Asiago Nocciolata

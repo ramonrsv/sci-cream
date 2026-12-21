@@ -46,6 +46,7 @@ impl KeyAsStrings for CompKey {
             Self::CarboxymethylCellulose => "CMC",
             Self::MonoAndDiglycerides => "MDG",
             Self::DistilledMonoglycerides => "DMG",
+            Self::PropyleneGlycolEsters => "PGE",
             Self::SaturatedFat => "Sat. Fat",
             _ => self.as_med_str(),
         }
@@ -139,6 +140,7 @@ impl KeyAsStrings for CompKey {
             Self::XanthanGum => "Xanthan Gum",
             Self::SodiumAlginate => "Sodium Alginate",
             Self::TaraGum => "Tara Gum",
+            Self::PropyleneGlycolEsters => "Propylene Glycol Esters",
 
             Self::TotalEmulsifiers => "Emulsifiers",
             Self::Lecithin => "Lecithin",
@@ -689,6 +691,7 @@ mod tests {
             ("CMC", CompKey::CarboxymethylCellulose),
             ("MDG", CompKey::MonoAndDiglycerides),
             ("DMG", CompKey::DistilledMonoglycerides),
+            ("PGE", CompKey::PropyleneGlycolEsters),
             ("Sat. Fat", CompKey::SaturatedFat),
         ];
         for (expected, key) in some_expected {

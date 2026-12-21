@@ -441,6 +441,9 @@ pub enum CompKey {
     SodiumAlginate,
     /// Total tara gum content, a stabilizer tracked in [`field@Stabilizers::tara_gum`]
     TaraGum,
+    /// Total propylene glycol esters content, a stabilizer tracked in
+    /// [`field@Stabilizers::propylene_glycol_esters`]
+    PropyleneGlycolEsters,
 
     // Emulsifiers
     // -----------
@@ -785,6 +788,7 @@ impl Composition {
             CompKey::XanthanGum => self.micro.stabilizers.xanthan_gum,
             CompKey::SodiumAlginate => self.micro.stabilizers.sodium_alginate,
             CompKey::TaraGum => self.micro.stabilizers.tara_gum,
+            CompKey::PropyleneGlycolEsters => self.micro.stabilizers.propylene_glycol_esters,
 
             CompKey::Alcohol => self.alcohol.by_weight,
             CompKey::ABV => self.alcohol.to_abv(),
@@ -1173,7 +1177,8 @@ mod tests {
                             .carboxymethyl_cellulose(0.08)
                             .xanthan_gum(0.09)
                             .sodium_alginate(0.10)
-                            .tara_gum(0.11),
+                            .tara_gum(0.11)
+                            .propylene_glycol_esters(0.12),
                     ),
             )
             .alcohol(Alcohol::new().by_weight(2.5))
@@ -1277,7 +1282,8 @@ mod tests {
             (CompKey::XanthanGum,           0.09),
             (CompKey::SodiumAlginate,       0.10),
             (CompKey::TaraGum,              0.11),
-            (CompKey::TotalStabilizers,     0.66),  // 0.01+0.02+...+0.11
+            (CompKey::PropyleneGlycolEsters, 0.12),
+            (CompKey::TotalStabilizers,     0.78),  // 0.01+0.02+...+0.12
             // POD and PAC
             (CompKey::POD,                  5.0),
             (CompKey::PACsgr,               6.0),
@@ -1297,7 +1303,7 @@ mod tests {
 
         // Ratio keys are read via `get_ratio`, not `get`; assert them separately.
         assert_eq_flt!(c.get_ratio(RatioKey::EmulsifiersPerFat), 1.6 / 12.0 * 100.0);
-        assert_eq_flt!(c.get_ratio(RatioKey::StabilizersPerWater), 0.66 / 59.0 * 100.0);
+        assert_eq_flt!(c.get_ratio(RatioKey::StabilizersPerWater), 0.78 / 59.0 * 100.0);
         assert_eq_flt!(c.get_ratio(RatioKey::AbsPAC), 9.5 / 59.0 * 100.0);
     }
 

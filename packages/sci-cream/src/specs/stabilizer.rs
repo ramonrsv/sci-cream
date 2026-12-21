@@ -4,7 +4,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     composition::{
-        Carbohydrates, Composition, Fibers, Micro, SimpleProteins, SimpleSolids, Solids, Stabilizers, ToComposition,
+        Carbohydrates, Composition, Fats, Fibers, Micro, SimpleProteins, SimpleSolids, Solids, Stabilizers,
+        ToComposition,
     },
     error::{Error, Result},
     validate::{Validate, verify_are_positive, verify_is_100_percent},
@@ -72,6 +73,7 @@ impl ToComposition for StabilizerSpec {
             gelatin,
             cornstarch,
             tapioca_starch,
+            propylene_glycol_esters,
             other,
             ..
         } = self.stabilizers;
@@ -86,12 +88,14 @@ impl ToComposition for StabilizerSpec {
             ));
         }
 
+        let fats = propylene_glycol_esters;
         let proteins = gelatin;
         let starches = cornstarch + tapioca_starch;
         let other_snfs = other;
-        let fiber = self.stabilizers.total() - proteins - starches - other_snfs;
+        let fiber = self.stabilizers.total() - fats - proteins - starches - other_snfs;
 
         let solids = SimpleSolids::new()
+            .fats(Fats::new().total(fats))
             .proteins(SimpleProteins::from_total(proteins))
             .carbohydrates(Carbohydrates::new().others(starches).fiber(Fibers::new().other(fiber)))
             .others(other_snfs);
@@ -168,6 +172,29 @@ pub(crate) mod tests {
         LazyLock::new(|| {
             vec![(ING_SPEC_STABILIZER_LOCUST_BEAN_GUM_STR, ING_SPEC_STABILIZER_LOCUST_BEAN_GUM.clone(), None)]
         });
+
+    #[test]
+    fn to_composition_stabilizer_propylene_glycol_esters() {
+        let stabilizers = Stabilizers::new().propylene_glycol_esters(100.0);
+        let comp = StabilizerSpec {
+            stabilizers,
+            strength: None,
+        }
+        .to_composition()
+        .unwrap();
+
+        comp.assert_all_keys(&[
+            (CompKey::Energy, 900.0),
+            (CompKey::OtherFats, 100.0),
+            (CompKey::TotalSolids, 100.0),
+            (CompKey::TotalFats, 100.0),
+            (CompKey::TotalStabilizers, 100.0),
+            (CompKey::PropyleneGlycolEsters, 100.0),
+        ]);
+
+        assert_eq!(comp.micro.stabilizers, stabilizers);
+        assert_eq!(comp.texture.stabilization, 67.0);
+    }
 
     #[test]
     fn to_composition_err_on_negative_strength() {

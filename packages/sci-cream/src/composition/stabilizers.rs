@@ -8,8 +8,8 @@ use crate::{
     constants::stabilization::{
         STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE, STABILIZER_STRENGTH_CARRAGEENANS, STABILIZER_STRENGTH_CORNSTARCH,
         STABILIZER_STRENGTH_GELATIN, STABILIZER_STRENGTH_GUAR_GUM, STABILIZER_STRENGTH_LOCUST_BEAN_GUM,
-        STABILIZER_STRENGTH_PECTIN, STABILIZER_STRENGTH_SODIUM_ALGINATE, STABILIZER_STRENGTH_TAPIOCA_STARCH,
-        STABILIZER_STRENGTH_TARA_GUM, STABILIZER_STRENGTH_XANTHAN_GUM,
+        STABILIZER_STRENGTH_PECTIN, STABILIZER_STRENGTH_PROPYLENE_GLYCOL_ESTERS, STABILIZER_STRENGTH_SODIUM_ALGINATE,
+        STABILIZER_STRENGTH_TAPIOCA_STARCH, STABILIZER_STRENGTH_TARA_GUM, STABILIZER_STRENGTH_XANTHAN_GUM,
     },
     error::{Error, Result},
     validate::{Validate, verify_are_positive, verify_is_within_100_percent},
@@ -80,6 +80,11 @@ pub struct Stabilizers {
     ///
     /// See the [tara gum documentation](crate::docs#tara-gum) for more information.
     pub tara_gum: f64,
+    /// Propylene glycol esters, whose monostearate (PGMS) inhibits ice recrystallization
+    ///
+    /// See the [propylene glycol esters
+    /// documentation](crate::docs#propylene-glycol-esters) for more information.
+    pub propylene_glycol_esters: f64,
     /// Other unspecified stabilizers, which require the `strength` parameter to be provided in
     /// order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).
     pub other: f64,
@@ -98,6 +103,7 @@ f64_breakdown! {
         xanthan_gum,
         sodium_alginate,
         tara_gum,
+        propylene_glycol_esters,
         other,
     }
 }
@@ -118,6 +124,7 @@ impl Stabilizers {
         xanthan_gum: STABILIZER_STRENGTH_XANTHAN_GUM,
         sodium_alginate: STABILIZER_STRENGTH_SODIUM_ALGINATE,
         tara_gum: STABILIZER_STRENGTH_TARA_GUM,
+        propylene_glycol_esters: STABILIZER_STRENGTH_PROPYLENE_GLYCOL_ESTERS,
         other: 0.0,
     };
 
@@ -160,7 +167,7 @@ mod tests {
 
     #[test]
     fn stabilizers_field_count() {
-        assert_eq!(Stabilizers::FIELD_COUNT, 12);
+        assert_eq!(Stabilizers::FIELD_COUNT, 13);
     }
 
     #[test]
@@ -187,6 +194,7 @@ mod tests {
         assert_eq!(m.xanthan_gum, 0.0);
         assert_eq!(m.sodium_alginate, 0.0);
         assert_eq!(m.tara_gum, 0.0);
+        assert_eq!(m.propylene_glycol_esters, 0.0);
         assert_eq!(m.other, 0.0);
     }
 
@@ -204,7 +212,8 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         assert_f64_fields_ne_zero(&m.to_array());
 
         assert_eq!(m.cornstarch, 3.0);
@@ -218,7 +227,8 @@ mod tests {
         assert_eq!(m.xanthan_gum, 11.0);
         assert_eq!(m.sodium_alginate, 12.0);
         assert_eq!(m.tara_gum, 13.0);
-        assert_eq!(m.other, 14.0);
+        assert_eq!(m.propylene_glycol_esters, 14.0);
+        assert_eq!(m.other, 15.0);
     }
 
     #[test]
@@ -235,7 +245,8 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         assert_f64_fields_ne_zero(&m.to_array());
 
         let scaled = m.scale(0.5);
@@ -250,7 +261,8 @@ mod tests {
         assert_eq!(scaled.xanthan_gum, 5.5);
         assert_eq!(scaled.sodium_alginate, 6.0);
         assert_eq!(scaled.tara_gum, 6.5);
-        assert_eq!(scaled.other, 7.0);
+        assert_eq!(scaled.propylene_glycol_esters, 7.0);
+        assert_eq!(scaled.other, 7.5);
     }
 
     #[test]
@@ -267,7 +279,8 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         let b = Stabilizers::new()
             .cornstarch(3.5)
             .tapioca_starch(4.5)
@@ -280,7 +293,8 @@ mod tests {
             .xanthan_gum(11.5)
             .sodium_alginate(12.5)
             .tara_gum(13.5)
-            .other(14.5);
+            .propylene_glycol_esters(14.5)
+            .other(15.5);
 
         assert_f64_fields_ne_zero(&a.to_array());
         assert_f64_fields_ne_zero(&b.to_array());
@@ -297,7 +311,8 @@ mod tests {
         assert_eq!(sum.xanthan_gum, 22.5);
         assert_eq!(sum.sodium_alginate, 24.5);
         assert_eq!(sum.tara_gum, 26.5);
-        assert_eq!(sum.other, 28.5);
+        assert_eq!(sum.propylene_glycol_esters, 28.5);
+        assert_eq!(sum.other, 30.5);
         assert_f64_fields_ne_zero(&sum.to_array());
     }
 
@@ -315,7 +330,8 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         let b = a;
         let mut c = b;
 
@@ -337,8 +353,8 @@ mod tests {
 
     #[test]
     fn stabilizers_to_array() {
-        assert_eq!(Stabilizers::FIELD_COUNT, 12);
-        assert_eq!(Stabilizers::empty().to_array(), [0.0; 12]);
+        assert_eq!(Stabilizers::FIELD_COUNT, 13);
+        assert_eq!(Stabilizers::empty().to_array(), [0.0; 13]);
 
         let m = Stabilizers::new()
             .cornstarch(3.0)
@@ -352,10 +368,11 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         assert_f64_fields_ne_zero(&m.to_array());
 
-        assert_eq!(m.to_array(), [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0]);
+        assert_eq!(m.to_array(), [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0]);
         assert_eq!(Stabilizers::from_array(m.to_array()), m);
     }
 
@@ -373,11 +390,12 @@ mod tests {
             .xanthan_gum(11.0)
             .sodium_alginate(12.0)
             .tara_gum(13.0)
-            .other(14.0);
+            .propylene_glycol_esters(14.0)
+            .other(15.0);
         assert_f64_fields_ne_zero(&a.to_array());
 
         // `a`'s values in field order, each weighted alone
-        let values = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0];
+        let values = [3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0];
         for (field_modifier, value) in field_modifiers(Stabilizers::to_array, Stabilizers::from_array).zip(values) {
             let mut weights = Stabilizers::empty();
             field_modifier(&mut weights, 2.0);
@@ -406,6 +424,7 @@ mod tests {
             STABILIZER_STRENGTH_XANTHAN_GUM,
             STABILIZER_STRENGTH_SODIUM_ALGINATE,
             STABILIZER_STRENGTH_TARA_GUM,
+            STABILIZER_STRENGTH_PROPYLENE_GLYCOL_ESTERS,
         ];
 
         // Every field but `other`, which takes its strength as a parameter

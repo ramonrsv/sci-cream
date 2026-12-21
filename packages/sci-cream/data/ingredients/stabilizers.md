@@ -94,10 +94,30 @@ and fillers as separate ingredients.
 { "category": "Stabilizer", "StabilizerSpec": { "stabilizers": { "tara_gum": 100 } } }
 ```
 
+## Propylene Glycol Monostearate
+
+```json
+{
+  "category": "Stabilizer",
+  "StabilizerSpec": { "stabilizers": { "propylene_glycol_esters": 100 } }
+}
+```
+
+Propylene glycol monostearate (PGMS), one of the propylene glycol esters of fatty acids (E477), is
+used in ice cream stabilizer blends to control ice recrystallization (The European Commission, 2025,
+E477)[^10], (Goff & Hartel, 2025, p. 82)[^20]. It is classified here primarily as a stabilizer for
+that role, though it also has secondary emulsifying effects (Goff & Hartel, 2025, p. 82)[^20].
+
 ## CMC
 
 ```json
 { "for": "Carboxymethyl Cellulose" }
+```
+
+## PGMS
+
+```json
+{ "for": "Propylene Glycol Monostearate" }
 ```
 
 ## Underbelly Easy-to-find Stabilizer Blend

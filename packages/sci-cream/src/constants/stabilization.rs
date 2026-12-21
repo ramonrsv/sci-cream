@@ -121,3 +121,12 @@ pub const STABILIZER_STRENGTH_SODIUM_ALGINATE: f64 = 1.0;
 
 /// @todo...
 pub const STABILIZER_STRENGTH_TARA_GUM: f64 = 1.0;
+
+/// Stabilizer strength for propylene glycol esters, expressed as a reference-relative percentage
+///
+/// Propylene Glycol Monostearate (PGMS), which dramatically reduced ice crystal sizes in ice cream
+/// at 0.3% (Goff & Hartel, 2025, p. 82)[^20], has a stabilizer strength of ~67 at that dosage of
+/// 3g/kg, taken here for all propylene glycol esters. Its effect is on the ice crystals alone, as
+/// it does not affect mix viscosity (Goff & Hartel, 2025, p. 82)[^20].
+#[doc = include_str!("../../docs/references/index/20.md")]
+pub const STABILIZER_STRENGTH_PROPYLENE_GLYCOL_ESTERS: f64 = 67.0;

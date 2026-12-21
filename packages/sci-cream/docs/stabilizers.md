@@ -287,3 +287,19 @@ documented here can be found at [`constants::stabilization`](crate::constants::s
   p. 82)[^20], (Raphaelson, 2023, January)[^37].
 
   This component is tracked in [`field@Stabilizers::tara_gum`].
+
+- <a id="propylene-glycol-esters"></a>**Propylene Glycol Esters** of fatty acids (E477) are mixtures
+  of mono- and diesters of propylene glycol and fatty acids, used as emulsifiers and stabilizers.
+  Among them, Propylene Glycol Monostearate (PGMS), an emulsifier used in cake mixes and aerated
+  toppings, has been introduced into stabilizer blends for ice cream, specifically for the purpose
+  of controlling ice recrystallization. At 0.3%, it has been shown to significantly decrease ice
+  crystal sizes, both before and after heat shock, when added to ice cream mixes frozen in a
+  traditional scraped-surface freezer, but not in quiescently frozen systems. As an emulsifier,
+  PGMS also produces smaller fat globules and enhanced partial coalescence, albeit at a much lower
+  level than glycerol monostearate, despite their molecular similarity (The European Commission,
+  2025, E477)[^10], (Goff & Hartel, 2025, pp. 82, 362)[^20].
+
+  PGMS does not affect mix viscosity, so it would be complementary to hydrocolloid gums to provide
+  full stabilization, rather than a replacement (Goff & Hartel, 2025, p. 82)[^20].
+
+  This component is tracked in [`field@Stabilizers::propylene_glycol_esters`].

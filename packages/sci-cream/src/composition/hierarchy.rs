@@ -237,6 +237,7 @@ pub(crate) mod subtrees {
                 XanthanGum,
                 SodiumAlginate,
                 TaraGum,
+                PropyleneGlycolEsters,
             ]),
         )
     }
