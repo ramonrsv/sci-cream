@@ -42,9 +42,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </GroupByProvider>
             </ThemeProvider>
           </SessionResourcesProvider>
+          {process.env.VERCEL && <VercelInsights />}
         </SessionProvider>
         <WebVitals />
-        {process.env.VERCEL && <VercelInsights />}
       </body>
     </html>
   );

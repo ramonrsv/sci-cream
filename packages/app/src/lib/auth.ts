@@ -5,6 +5,13 @@ import { compare } from "bcryptjs";
 import authConfig from "@/../auth.config";
 import { findUserByEmail, insertUser } from "@/lib/data/support/users";
 
+declare module "next-auth" {
+  interface User {
+    /** `users.tracking_opt_out` as of sign-in, which the `session` callback sets */
+    trackingOptOut?: boolean;
+  }
+}
+
 /** NextAuth handlers and helpers for authentication, session management, and sign-in/sign-out. */
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -48,6 +55,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const dbUser = await findUserByEmail(user.email!);
         if (dbUser) {
           token.dbUserId = dbUser.id;
+          token.trackingOptOut = dbUser.trackingOptOut;
         }
       }
       return token;
@@ -58,6 +66,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (dbUserId) {
         session.user.id = String(dbUserId);
       }
+      // Absent from a token issued before the column, and typed `unknown` like `dbUserId`
+      session.user.trackingOptOut = token.trackingOptOut as boolean | undefined;
       return session;
     },
   },

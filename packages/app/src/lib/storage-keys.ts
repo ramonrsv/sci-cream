@@ -23,7 +23,7 @@ export const STORAGE_KEYS = {
   groupBy: "group-by",
   batchSize: "batch-size", // Set in the recipe editor, kept by Balance
   recentIngredients: "recent-ingredients", // Names picked last in the recipe editor, newest first
-  trackingOptOut: "tracking-opt-out", // `true` leaves this browser out of Vercel's analytics
+  trackingOptOut: "tracking-opt-out", // Caches the signed-in user's opt-out of Vercel's analytics
 
   // ---- Balancing: targets, priorities, show toggles; keys via useKeyFilterState -----------------
   balancingTargets: `balancing-targets${SCKV}`,

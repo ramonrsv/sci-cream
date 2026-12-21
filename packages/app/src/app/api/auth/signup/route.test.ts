@@ -74,6 +74,7 @@ describe("POST /api/auth/signup", () => {
       email: "a@b.com",
       passwordHash: null,
       isAdmin: false,
+      trackingOptOut: false,
       createdAt: new Date(),
     });
 
@@ -92,6 +93,7 @@ describe("POST /api/auth/signup", () => {
       email: "a@b.com",
       passwordHash: null,
       isAdmin: false,
+      trackingOptOut: false,
       createdAt: new Date(),
     });
 

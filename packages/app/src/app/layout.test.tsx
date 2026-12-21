@@ -17,10 +17,8 @@ vi.mock("@/app/_elements/web-vitals", () => ({
   WebVitals: () => <div data-testid="web-vitals" />,
 }));
 
-vi.mock("@vercel/analytics/next", () => ({ Analytics: () => <div data-testid="analytics" /> }));
-
-vi.mock("@vercel/speed-insights/next", () => ({
-  SpeedInsights: () => <div data-testid="speed-insights" />,
+vi.mock("@/app/_elements/vercel-insights", () => ({
+  VercelInsights: () => <div data-testid="vercel-insights" />,
 }));
 
 vi.mock("@/app/navbar", () => ({
@@ -75,7 +73,7 @@ describe("RootLayout", () => {
     expect(screen.getByTestId("web-vitals")).toBeInTheDocument();
   });
 
-  it("omits Analytics and SpeedInsights outside Vercel", () => {
+  it("omits VercelInsights outside Vercel", () => {
     render(
       <RootLayout>
         <div />
@@ -83,11 +81,10 @@ describe("RootLayout", () => {
       { container: document },
     );
 
-    expect(screen.queryByTestId("analytics")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("speed-insights")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("vercel-insights")).not.toBeInTheDocument();
   });
 
-  it("includes Analytics and SpeedInsights on Vercel", () => {
+  it("includes VercelInsights on Vercel", () => {
     vi.stubEnv("VERCEL", "1");
     render(
       <RootLayout>
@@ -97,8 +94,7 @@ describe("RootLayout", () => {
     );
     vi.unstubAllEnvs();
 
-    expect(screen.getByTestId("analytics")).toBeInTheDocument();
-    expect(screen.getByTestId("speed-insights")).toBeInTheDocument();
+    expect(screen.getByTestId("vercel-insights")).toBeInTheDocument();
   });
 
   it("sets lang=en on the html element", () => {

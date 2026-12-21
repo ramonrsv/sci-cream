@@ -35,6 +35,8 @@ export const usersTable = pgTable("users", {
   passwordHash: text("password_hash"),
   /** Grants the comment-moderation surface at `/admin/reports`; set by hand, never by the app. */
   isAdmin: boolean("is_admin").notNull().default(false),
+  /** Leaves signed-in visits out of Vercel's analytics; set by hand, never by the app. */
+  trackingOptOut: boolean("tracking_opt_out").notNull().default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

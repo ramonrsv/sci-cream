@@ -43,6 +43,13 @@
       "when": 1795416614602,
       "tag": "0005_rename_cacao_solids",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797879647959,
+      "tag": "0006_add_tracking_opt_out",
+      "breakpoints": true
     }
   ]
 }
