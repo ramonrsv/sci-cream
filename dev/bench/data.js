@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797884131669,
+  "lastUpdate": 1797884197134,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -918695,6 +918695,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/blog/[slug] first-load JS (gzip)",
             "value": 979.37,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 813.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 981,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1274.16,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.75,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc5348b21493a67ca5b2c43117fffe8294ba2df1",
+          "message": "Fix the causes of CI's flaky e2e tests\n\nEach lay in a test helper or spec, not the app:\n\n- In Firefox, fill() types as an IME composition, and Headless UI's\n  combobox ignores Enter until two animation frames after one ends, so\n  addIngredientToEditor's Enter often picked nothing. It now waits two\n  frames before pressing it.\n- navigateViaSidebar moves the pointer off the sidebar, but the peek\n  drawer closes 80 ms later and then animates its width, and a click\n  on content under it hovered it open again. It now waits for the\n  drawer to close and settle.\n- The sticky-table test that fills three recipes ran at 46-60 s in\n  WebKit, against its 60 s timeout; test.slow() triples it there.\n- The layout test measured the resized panel during the grid's snap\n  to whole columns, 30 px off its reloaded width. It now waits for the\n  transition to end.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "e4096dcbf87d695b39e6ea74932418bbfef12589",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc5348b21493a67ca5b2c43117fffe8294ba2df1"
+        },
+        "date": 1797884039748,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 860.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1027.55,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 835.29,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1002.5,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 884.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1052.07,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 812.15,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 979.36,
             "unit": "KB"
           },
           {
