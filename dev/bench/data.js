@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797886417546,
+  "lastUpdate": 1797886422901,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -988717,6 +988717,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7aeb0a7d6133e60d581548984699ebd14b889707"
         },
         "date": 1797886042012,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f29700a515f6b22c17ac5640589bdd56f09b7758",
+          "message": "Leave automated and opted-out visits untracked\n\nVercel's Web Analytics and Speed Insights now drop the events of a\nvisit from an automated browser, by navigator.webdriver, which\nPlaywright sets, so CI's checks against production go uncounted. A\nbrowser whose tracking-opt-out localStorage flag is true is left out\ntoo, for excluding one's own visits.\n\nBoth components share one beforeSend in the new VercelInsights client\ncomponent, since the root layout, a server component, can't pass it\na function.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "f1a45c3feaed879bbf640468549f3444c560b077",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f29700a515f6b22c17ac5640589bdd56f09b7758"
+        },
+        "date": 1797886421847,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
