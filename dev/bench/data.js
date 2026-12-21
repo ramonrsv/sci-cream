@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797884202837,
+  "lastUpdate": 1797884310417,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -969044,6 +969044,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.74,
             "range": "0.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc5348b21493a67ca5b2c43117fffe8294ba2df1",
+          "message": "Fix the causes of CI's flaky e2e tests\n\nEach lay in a test helper or spec, not the app:\n\n- In Firefox, fill() types as an IME composition, and Headless UI's\n  combobox ignores Enter until two animation frames after one ends, so\n  addIngredientToEditor's Enter often picked nothing. It now waits two\n  frames before pressing it.\n- navigateViaSidebar moves the pointer off the sidebar, but the peek\n  drawer closes 80 ms later and then animates its width, and a click\n  on content under it hovered it open again. It now waits for the\n  drawer to close and settle.\n- The sticky-table test that fills three recipes ran at 46-60 s in\n  WebKit, against its 60 s timeout; test.slow() triples it there.\n- The layout test measured the resized panel during the grid's snap\n  to whole columns, 30 px off its reloaded width. It now waits for the\n  transition to end.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "e4096dcbf87d695b39e6ea74932418bbfef12589",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc5348b21493a67ca5b2c43117fffe8294ba2df1"
+        },
+        "date": 1797884151434,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.72,
+            "range": "8.88",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.17,
+            "range": "5.68",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.11,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162.5,
+            "range": "9.99",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162.5,
+            "range": "9.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.24,
+            "range": "8.87",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.72,
+            "range": "0.60",
             "unit": "ms"
           }
         ]
