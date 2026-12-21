@@ -12,8 +12,7 @@ import { SessionResourcesProvider } from "@/app/_providers/session-resources-pro
 import { GroupByProvider } from "@/app/_providers/group-by-provider";
 import { RetainedStateProvider } from "@/app/_providers/retained-state-provider";
 import { WebVitals } from "@/app/_elements/web-vitals";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { VercelInsights } from "@/app/_elements/vercel-insights";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 /**
@@ -45,8 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </SessionResourcesProvider>
         </SessionProvider>
         <WebVitals />
-        {process.env.VERCEL && <Analytics />}
-        {process.env.VERCEL && <SpeedInsights />}
+        {process.env.VERCEL && <VercelInsights />}
       </body>
     </html>
   );
