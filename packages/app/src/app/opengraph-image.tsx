@@ -21,18 +21,20 @@ const COLORS = {
   textSecondary: "rgb(118, 116, 115)",
 };
 
-const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans");
-const [semiBold, regular, logo] = await Promise.all([
-  readFile(join(fontDir, "Geist-SemiBold.ttf")),
-  readFile(join(fontDir, "Geist-Regular.ttf")),
-  readFile(join(process.cwd(), "public/logo.svg"), "base64"),
-]);
-
 /**
  * The link-preview card: the logo and name over the home page's headline. Centered, as some apps
  * crop the card toward a square.
  */
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  // Read when drawn, not on import: every page imports this file for its metadata, and a page
+  // rendered per request runs in a function that lacks the `node_modules/geist` path.
+  const fontDir = join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans");
+  const [semiBold, regular, logo] = await Promise.all([
+    readFile(join(fontDir, "Geist-SemiBold.ttf")),
+    readFile(join(fontDir, "Geist-Regular.ttf")),
+    readFile(join(process.cwd(), "public/logo.svg"), "base64"),
+  ]);
+
   return new ImageResponse(
     <div
       style={{
