@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797889057497,
+  "lastUpdate": 1797889281523,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -793314,6 +793314,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 687.75,
             "range": "39.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "90829cf208c223ee72b78da17b705dd1c3e7e364",
+          "message": "Revert \"Show the error behind the dashboard's ...\"\n\nThis reverts commit a91f057fc.\n\nThe pages did their job: the screenshot named the error, \"WebAssembly\nis not defined\", caught at the root layout. Vercel's screenshot browser\nhas no WebAssembly, which the root layout loads on every page.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T16:14:37-05:00",
+          "tree_id": "c26c190b4a39e8e48b5b07099f7b9aa36ae508c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/90829cf208c223ee72b78da17b705dd1c3e7e364"
+        },
+        "date": 1797889125822,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.88,
+            "range": "2.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.38,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 59.63,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2348.38,
+            "range": "88.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 422.38,
+            "range": "9.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 437.63,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 838.25,
+            "range": "11.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 40563.25,
+            "range": "144.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.1,
+            "range": "1.63",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 32.5,
+            "range": "6.95",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 102.09,
+            "range": "32.35",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 761.5,
+            "range": "14.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 129,
+            "range": "5.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 79.13,
+            "range": "6.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 42.13,
+            "range": "2.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 43.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 282.38,
+            "range": "5.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 114.13,
+            "range": "6.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.72,
+            "range": "0.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.07,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 800.38,
+            "range": "29.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 805.75,
+            "range": "30.16",
             "unit": "ms"
           }
         ]
