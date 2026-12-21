@@ -64,7 +64,7 @@ export default defineConfig({
       name: "visual",
       testDir: "./src/__tests__/visual",
       use: { ...devices["Desktop Chrome"], contextOptions: { reducedMotion: "reduce" } },
-      expect: { toHaveScreenshot: { threshold: 0.1 } },
+      expect: { toHaveScreenshot: { threshold: 0.1 }, toMatchSnapshot: { threshold: 0.1 } },
     },
 
     /* The user guide's screenshots, written into `public/`, where the docs pages serve them from,
