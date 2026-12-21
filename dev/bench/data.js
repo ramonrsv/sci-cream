@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797874420887,
+  "lastUpdate": 1797874444916,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -844049,6 +844049,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.86%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7340d6decddc79e11fce370c442fe6e58579605c",
+          "message": "Add propylene glycol esters as a stabilizer\n\nStabilizers gains propylene_glycol_esters, for the propylene glycol\nesters of fatty acids (E477), with the CompKey PropyleneGlycolEsters,\nlabelled PGE. Their monostearate, PGMS, is used in ice cream stabilizer\nblends to control ice recrystallization, so they are tracked as a\nstabilizer, although they are emulsifiers too. StabilizerSpec counts\nthem as fat, rather than fiber.\n\nTheir strength, 67, is PGMS's: Goff & Hartel give 0.3% (3 g/kg) as\neffective, against locust bean gum's 100 at ~2 g/kg. It is taken for\nthe whole family, and their weaker emulsifying effect is left out.\n\nThe docs gain a section on them, and the data a Propylene Glycol\nMonostearate entry, with a PGMS alias.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T12:29:30-05:00",
+          "tree_id": "8942e1a1f7e65bf054d73a0962f5e14941a08e4d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7340d6decddc79e11fce370c442fe6e58579605c"
+        },
+        "date": 1797874334748,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68557,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 599832,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54042,
+            "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1199720,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
