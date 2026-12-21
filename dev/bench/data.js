@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797895343980,
+  "lastUpdate": 1797895351071,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -975470,6 +975470,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.17,
             "range": "2.51",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "14942b77f04df6c89d67946fef4e3719c019aa2c",
+          "message": "Wait out the picker's frames in Firefox only\n\nOnly Firefox types fill() as an IME composition, the reason for the\ntwo-frame wait before Enter in addIngredientToEditor. In WebKit on CI\nthose frames took 0.5 s or more per ingredient added, which pushed\nthe recipe fill tests past their 60 s timeout.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:19-05:00",
+          "tree_id": "d6d2a79761ab4d23d20671632b150462afdb0166",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/14942b77f04df6c89d67946fef4e3719c019aa2c"
+        },
+        "date": 1797895188427,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.78,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.14,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.08,
+            "range": "4.86",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160,
+            "range": "11.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160,
+            "range": "11.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.31,
+            "range": "6.49",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.4,
+            "range": "0.33",
             "unit": "ms"
           }
         ]
