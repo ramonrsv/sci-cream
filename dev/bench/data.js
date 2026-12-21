@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797874444916,
+  "lastUpdate": 1797874477877,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -965831,6 +965831,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.11,
             "range": "0.26",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7340d6decddc79e11fce370c442fe6e58579605c",
+          "message": "Add propylene glycol esters as a stabilizer\n\nStabilizers gains propylene_glycol_esters, for the propylene glycol\nesters of fatty acids (E477), with the CompKey PropyleneGlycolEsters,\nlabelled PGE. Their monostearate, PGMS, is used in ice cream stabilizer\nblends to control ice recrystallization, so they are tracked as a\nstabilizer, although they are emulsifiers too. StabilizerSpec counts\nthem as fat, rather than fiber.\n\nTheir strength, 67, is PGMS's: Goff & Hartel give 0.3% (3 g/kg) as\neffective, against locust bean gum's 100 at ~2 g/kg. It is taken for\nthe whole family, and their weaker emulsifying effect is left out.\n\nThe docs gain a section on them, and the data a Propylene Glycol\nMonostearate entry, with a PGMS alias.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T12:29:30-05:00",
+          "tree_id": "8942e1a1f7e65bf054d73a0962f5e14941a08e4d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7340d6decddc79e11fce370c442fe6e58579605c"
+        },
+        "date": 1797874387085,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 49.69,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.1,
+            "range": "4.41",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.08,
+            "range": "4.42",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 105,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 105,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 46.71,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.41,
+            "range": "0.88",
             "unit": "ms"
           }
         ]
