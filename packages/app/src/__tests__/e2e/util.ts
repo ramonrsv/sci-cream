@@ -82,6 +82,12 @@ export async function navigateViaSidebar(page: Page, path: string) {
   // collapses before the caller clicks content. No-op on mobile (no hover; rail already pinned).
   const size = page.viewportSize();
   if (size) await page.mouse.move(size.width / 2, size.height / 2);
+  // Wait out its close delay and width transition: a click on content under it reopens it on hover
+  const sidebar = page.locator("#sidebar");
+  await expect(sidebar).not.toHaveClass(/\bsidebar-drawer-peek\b/);
+  await sidebar.evaluate(async (el) => {
+    await Promise.all(el.getAnimations().map((animation) => animation.finished));
+  });
 }
 
 /** Get `RecipeEditorPanel`'s `RecipeSlotToggle`, the Recipe / Ref A / Ref B radio group */
@@ -135,6 +141,11 @@ export async function addIngredientToEditor(page: Page, name: string) {
   const input = getIngredientPickerInput(page);
   await input.fill(name);
   await expect(page.getByTestId("ingredient-picker-option").first()).toContainText(name);
+  // In Firefox, `fill` types as an IME composition, and Headless UI's combobox ignores Enter until
+  // two animation frames after the composition ends, so wait two frames before pressing it
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
   await input.press("Enter");
   await expect(input).toBeHidden();
 }

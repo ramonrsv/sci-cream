@@ -77,6 +77,11 @@ test.describe("Calculator Layout Persistence", () => {
     // The save fires from the layout-change callback; poll storage until it appears
     await expect.poll(() => readStoredLayout(page)).not.toBeNull();
 
+    // On release, the grid snaps the panel to whole columns through a width transition
+    await page.locator(".react-grid-item:has(#recipe-editor-panel)").evaluate(async (el) => {
+      await Promise.all(el.getAnimations().map((animation) => animation.finished));
+    });
+
     const widerBox = await panel.boundingBox();
     expect(widerBox).not.toBeNull();
     // Should be visibly wider — give some slack for column snapping (~50px per column at lg)

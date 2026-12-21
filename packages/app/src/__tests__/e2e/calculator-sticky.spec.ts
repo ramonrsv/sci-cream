@@ -91,7 +91,12 @@ test.describe("Calculator sticky tables", () => {
     expect(firstRowTopBefore - (await topOf(firstRowLabel))).toBeCloseTo(scrolled, 0);
   });
 
-  test("properties keeps the Property column pinned while scrolling right", async ({ page }) => {
+  test("properties keeps the Property column pinned while scrolling right", async ({
+    page,
+    browserName,
+  }) => {
+    test.slow(browserName === "webkit", "three recipe fills, about 5x slower in WebKit");
+
     // Multiple recipes plus a delta column give the table enough columns to overflow horizontally
     // (a single recipe's `w-full` Property column absorbs all slack and never scrolls sideways).
     await fillRecipeAndWaitForUpdate(page, RecipeID.RefA);
