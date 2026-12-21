@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797884793327,
+  "lastUpdate": 1797884803125,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1017532,6 +1017532,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/dc5348b21493a67ca5b2c43117fffe8294ba2df1"
         },
         "date": 1797883975643,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a91f057fc4a0af48befd216c3273d735fc707ef8",
+          "message": "Show the error behind the dashboard's screenshot\n\nVercel's deployment screenshots show Next's \"This page couldn't load\",\nthough the page loads in a regular browser. Temporary root error.tsx\nand global-error.tsx pages print the error's message, digest, and\nstack, the boundary that caught it, and the browser's user agent, so\nthe next screenshot names the exception and the screenshot browser.\nRemove both once the cause is known.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "ded45144fcd177f2eaea972099adab378b39d842",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a91f057fc4a0af48befd216c3273d735fc707ef8"
+        },
+        "date": 1797884646249,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
