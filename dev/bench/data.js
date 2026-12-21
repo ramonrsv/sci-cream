@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797895338324,
+  "lastUpdate": 1797895343980,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -992718,6 +992718,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/93d9806eaaa91f52cfe5b2001716159ea1677719"
         },
         "date": 1797889048340,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "14942b77f04df6c89d67946fef4e3719c019aa2c",
+          "message": "Wait out the picker's frames in Firefox only\n\nOnly Firefox types fill() as an IME composition, the reason for the\ntwo-frame wait before Enter in addIngredientToEditor. In WebKit on CI\nthose frames took 0.5 s or more per ingredient added, which pushed\nthe recipe fill tests past their 60 s timeout.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:19-05:00",
+          "tree_id": "d6d2a79761ab4d23d20671632b150462afdb0166",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/14942b77f04df6c89d67946fef4e3719c019aa2c"
+        },
+        "date": 1797895342669,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
