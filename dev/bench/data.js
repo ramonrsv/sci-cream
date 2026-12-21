@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797887945086,
+  "lastUpdate": 1797888003225,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -850342,6 +850342,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.11%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "90829cf208c223ee72b78da17b705dd1c3e7e364",
+          "message": "Revert \"Show the error behind the dashboard's ...\"\n\nThis reverts commit a91f057fc.\n\nThe pages did their job: the screenshot named the error, \"WebAssembly\nis not defined\", caught at the root layout. Vercel's screenshot browser\nhas no WebAssembly, which the root layout loads on every page.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T16:14:37-05:00",
+          "tree_id": "c26c190b4a39e8e48b5b07099f7b9aa36ae508c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/90829cf208c223ee72b78da17b705dd1c3e7e364"
+        },
+        "date": 1797887839819,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46328,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 410428,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 37581,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 767509,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
