@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797889049702,
+  "lastUpdate": 1797889057497,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -851085,6 +851085,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.48%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "93d9806eaaa91f52cfe5b2001716159ea1677719",
+          "message": "Keep the tracking opt-out on the user's row\n\nThe tracking-opt-out localStorage flag now caches a new\nusers.tracking_opt_out column, set by hand like is_admin, rather than\nbeing set by hand itself. The jwt callback reads the column at sign-in\nand the session exposes it. VercelInsights, now inside SessionProvider,\nsets the flag for a user who opts out and clears it otherwise, signed\nout included. While the session loads, the flag stays as last seen, so\na reload's first events still follow it.\n\nThe migration only adds the column, but the sign-in query names every\ncolumn of users, so it must run before the deploy: migrate: before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T16:14:37-05:00",
+          "tree_id": "0099cf3f97e221666175ae72b90f6060a3f8b831",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/93d9806eaaa91f52cfe5b2001716159ea1677719"
+        },
+        "date": 1797888894445,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43862,
+            "range": "±0.96%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 431944,
+            "range": "±0.69%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32272,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 801314,
+            "range": "±0.90%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
