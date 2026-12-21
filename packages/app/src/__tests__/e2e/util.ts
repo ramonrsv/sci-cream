@@ -143,9 +143,11 @@ export async function addIngredientToEditor(page: Page, name: string) {
   await expect(page.getByTestId("ingredient-picker-option").first()).toContainText(name);
   // In Firefox, `fill` types as an IME composition, and Headless UI's combobox ignores Enter until
   // two animation frames after the composition ends, so wait two frames before pressing it
-  await page.evaluate(
-    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-  );
+  if (page.context().browser()!.browserType().name() === "firefox") {
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+  }
   await input.press("Enter");
   await expect(input).toBeHidden();
 }
