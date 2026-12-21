@@ -108,6 +108,30 @@ export function trackThickness(refCount: number): number {
   return 2 * BAND_PAD + BAR_THICKNESS + lines;
 }
 
+/**
+ * Height (px) of the plot's SVG in a `height` px container: horizontal rows shrink to fit it down
+ * to a minimum pitch, past which the SVG grows taller than it and the container has to scroll.
+ */
+export function plotHeight({
+  height,
+  count,
+  refCount,
+  horizontal,
+}: {
+  height: number;
+  /** Properties plotted, at least one */
+  count: number;
+  refCount: number;
+  horizontal: boolean;
+}): number {
+  return horizontal ? Math.max(height, rowPitch(height, count, refCount) * count) : height;
+}
+
+/** Spacing (px) of horizontal rows in a `height` px container: up to {@link MAX_ROW}, to fit. */
+function rowPitch(height: number, count: number, refCount: number): number {
+  return Math.max(trackThickness(refCount) + 6, Math.min(MAX_ROW, height / count));
+}
+
 /** Text cut to fit `width` px at {@link FONT_SIZE}, with an ellipsis when cut. */
 function fitText(text: string, width: number): string {
   const max = Math.floor(width / (FONT_SIZE * CHAR_WIDTH));
@@ -171,9 +195,9 @@ export function PropertiesPlot({
     );
     base = nameWidth + 8;
     end = Math.max(base + 1, width - VALUE_COLUMN - 6);
-    pitch = Math.max(track + 6, Math.min(MAX_ROW, height / count));
+    pitch = rowPitch(height, count, names.length - 1);
     start = 0;
-    svgHeight = Math.max(height, pitch * count);
+    svgHeight = plotHeight({ height, count, refCount: names.length - 1, horizontal });
   } else {
     base = height - NAME_ROWS;
     end = VALUE_ROW + 4;

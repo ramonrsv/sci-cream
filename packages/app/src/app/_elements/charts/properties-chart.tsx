@@ -5,7 +5,7 @@ import { ReactNode, useState } from "react";
 import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { PanelHeader } from "@/app/_elements/panel-header";
-import { PropertiesPlot, type PropMeter } from "@/app/_elements/charts/properties-plot";
+import { PropertiesPlot, plotHeight, type PropMeter } from "@/app/_elements/charts/properties-plot";
 import { CompareReadout } from "@/app/_elements/charts/properties-readout";
 import {
   KeyFilter,
@@ -179,12 +179,26 @@ export function PropertiesBarChart({
     />
   ) : null;
 
+  // Scroll only when the rows can't shrink to fit. As the panel shrinks, the plot drawn for the old
+  // size overflows until the observer redraws it, and an `auto` container would show scrollbars for
+  // that moment, so it'd measure its size without them, then again with them gone, drawing twice.
+  const scrollsY =
+    size !== null &&
+    plotHeight({
+      height: size.height,
+      count: Math.max(1, meters.length),
+      refCount: refs.length,
+      horizontal,
+    }) > size.height;
+
   return (
     <div className="flex h-full w-full flex-col">
       <div className="min-h-0 flex-1 px-2 pb-2">
         <div
           ref={containerRef}
-          className="relative h-full w-full overflow-y-auto"
+          className={`relative h-full w-full overflow-x-hidden ${
+            scrollsY ? "overflow-y-auto" : "overflow-y-hidden"
+          }`}
           data-testid="properties-chart"
           data-orientation={horizontal ? "horizontal" : "vertical"}
         >

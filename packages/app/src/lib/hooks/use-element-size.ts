@@ -1,6 +1,7 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 /** Content-box size of an observed element, in integer pixels. */
 export interface ElementSize {
@@ -15,6 +16,10 @@ export interface ElementSize {
  * measured. SSR/test-safe: when `ResizeObserver` is unavailable (server, jsdom) the size stays
  * `null` and no observer is created. Updates are suppressed when the rounded dimensions are
  * unchanged, so consumers don't re-render on sub-pixel jitter.
+ *
+ * Each size renders in the frame it was measured in, so nothing sized from it is painted a frame
+ * stale: the observer starts in a layout effect, before the first paint, and renders each size
+ * synchronously in its callback, which the browser runs after layout and before paint.
  */
 export function useElementSize<T extends HTMLElement>(): {
   ref: RefObject<T | null>;
@@ -23,7 +28,7 @@ export function useElementSize<T extends HTMLElement>(): {
   const ref = useRef<T | null>(null);
   const [size, setSize] = useState<ElementSize | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!element || typeof ResizeObserver === "undefined") return;
 
@@ -31,8 +36,10 @@ export function useElementSize<T extends HTMLElement>(): {
       const rect = entries[0]?.contentRect;
       if (!rect) return;
       const next = { width: Math.round(rect.width), height: Math.round(rect.height) };
-      setSize((prev) =>
-        prev && prev.width === next.width && prev.height === next.height ? prev : next,
+      flushSync(() =>
+        setSize((prev) =>
+          prev && prev.width === next.width && prev.height === next.height ? prev : next,
+        ),
       );
     });
 

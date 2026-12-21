@@ -5,7 +5,7 @@ import { render, screen, cleanup, waitFor, act, fireEvent } from "@testing-libra
 
 import { Color, ThemeColor, getCssColor, statusInkCss } from "@/lib/styles/colors";
 import { PropertiesBarChart, PropertiesChartView } from "@/app/_elements/charts/properties-chart";
-import { refColor, trackThickness } from "@/app/_elements/charts/properties-plot";
+import { plotHeight, refColor, trackThickness } from "@/app/_elements/charts/properties-plot";
 import {
   computeMeterDomain,
   resolveMeterDomain,
@@ -1012,5 +1012,22 @@ describe("PropertiesChartView", () => {
 
       expect(localStorage.getItem(COLOR_KEY)).toBe(JSON.stringify(ColorMode.Range));
     });
+  });
+});
+
+describe("plotHeight", () => {
+  it("should fill the container in vertical columns, however many properties there are", () => {
+    expect(plotHeight({ height: 300, count: 200, refCount: 2, horizontal: false })).toBe(300);
+  });
+
+  it("should fit horizontal rows to the container while they can shrink", () => {
+    expect(plotHeight({ height: 300, count: 5, refCount: 2, horizontal: true })).toBe(300);
+  });
+
+  it("should grow past the container once rows reach their minimum pitch", () => {
+    const pitch = trackThickness(2) + 6;
+    expect(plotHeight({ height: 300, count: 100, refCount: 2, horizontal: true })).toBe(
+      pitch * 100,
+    );
   });
 });
