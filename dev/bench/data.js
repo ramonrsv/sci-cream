@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797889506965,
+  "lastUpdate": 1797890255086,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -794161,6 +794161,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 805.75,
             "range": "30.16",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "93d9806eaaa91f52cfe5b2001716159ea1677719",
+          "message": "Keep the tracking opt-out on the user's row\n\nThe tracking-opt-out localStorage flag now caches a new\nusers.tracking_opt_out column, set by hand like is_admin, rather than\nbeing set by hand itself. The jwt callback reads the column at sign-in\nand the session exposes it. VercelInsights, now inside SessionProvider,\nsets the flag for a user who opts out and clears it otherwise, signed\nout included. While the session loads, the flag stays as last seen, so\na reload's first events still follow it.\n\nThe migration only adds the column, but the sign-in query names every\ncolumn of users, so it must run before the deploy: migrate: before.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T16:14:37-05:00",
+          "tree_id": "0099cf3f97e221666175ae72b90f6060a3f8b831",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/93d9806eaaa91f52cfe5b2001716159ea1677719"
+        },
+        "date": 1797890096710,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 38.88,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 48,
+            "range": "12.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 64,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2130.5,
+            "range": "37.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 400.5,
+            "range": "8.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 416.75,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 803.75,
+            "range": "9.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38283.38,
+            "range": "73.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.68,
+            "range": "1.11",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.66,
+            "range": "14.05",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 83.57,
+            "range": "9.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 765.38,
+            "range": "20.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.25,
+            "range": "10.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 74.13,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 40.13,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 39.88,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 289.13,
+            "range": "11.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 116.88,
+            "range": "8.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.29,
+            "range": "0.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.49,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 801.63,
+            "range": "41.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 802.25,
+            "range": "39.39",
             "unit": "ms"
           }
         ]
