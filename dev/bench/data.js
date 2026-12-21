@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797886429370,
+  "lastUpdate": 1797886469940,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -972049,6 +972049,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.97,
             "range": "2.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f29700a515f6b22c17ac5640589bdd56f09b7758",
+          "message": "Leave automated and opted-out visits untracked\n\nVercel's Web Analytics and Speed Insights now drop the events of a\nvisit from an automated browser, by navigator.webdriver, which\nPlaywright sets, so CI's checks against production go uncounted. A\nbrowser whose tracking-opt-out localStorage flag is true is left out\ntoo, for excluding one's own visits.\n\nBoth components share one beforeSend in the new VercelInsights client\ncomponent, since the root layout, a server component, can't pass it\na function.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "f1a45c3feaed879bbf640468549f3444c560b077",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f29700a515f6b22c17ac5640589bdd56f09b7758"
+        },
+        "date": 1797886355809,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.21,
+            "range": "5.91",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.66,
+            "range": "4.77",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.64,
+            "range": "4.78",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.32,
+            "range": "5.80",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.26,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
