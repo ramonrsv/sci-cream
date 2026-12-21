@@ -88,6 +88,14 @@ jobs:
       - name: Run app end-to-end tests with Playwright
         run: PORT=3001 pnpm test:e2e
 
+      # Holds each failed test's error context, and the trace of its first retry
+      - name: Upload Playwright test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-test-results
+          path: packages/app/test-results/
+
   visual_tests:
     runs-on: ubuntu-latest
     services:
