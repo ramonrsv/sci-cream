@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797885034571,
+  "lastUpdate": 1797885042955,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -790617,6 +790617,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 767.5,
             "range": "34.92",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc5348b21493a67ca5b2c43117fffe8294ba2df1",
+          "message": "Fix the causes of CI's flaky e2e tests\n\nEach lay in a test helper or spec, not the app:\n\n- In Firefox, fill() types as an IME composition, and Headless UI's\n  combobox ignores Enter until two animation frames after one ends, so\n  addIngredientToEditor's Enter often picked nothing. It now waits two\n  frames before pressing it.\n- navigateViaSidebar moves the pointer off the sidebar, but the peek\n  drawer closes 80 ms later and then animates its width, and a click\n  on content under it hovered it open again. It now waits for the\n  drawer to close and settle.\n- The sticky-table test that fills three recipes ran at 46-60 s in\n  WebKit, against its 60 s timeout; test.slow() triples it there.\n- The layout test measured the resized panel during the grid's snap\n  to whole columns, 30 px off its reloaded width. It now waits for the\n  transition to end.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T15:10:40-05:00",
+          "tree_id": "e4096dcbf87d695b39e6ea74932418bbfef12589",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc5348b21493a67ca5b2c43117fffe8294ba2df1"
+        },
+        "date": 1797884944889,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 21.75,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.75,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 39.5,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1675,
+            "range": "87.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 246.38,
+            "range": "7.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 247.25,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 474.88,
+            "range": "7.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24217.63,
+            "range": "174.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.67,
+            "range": "1.06",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 26.59,
+            "range": "12.50",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 23.63,
+            "range": "83.77",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 691.13,
+            "range": "18.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 110.75,
+            "range": "11.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 74.25,
+            "range": "10.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 34.38,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 246.13,
+            "range": "10.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 100.25,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.44,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.78,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 625.25,
+            "range": "12.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 658.13,
+            "range": "23.21",
             "unit": "ms"
           }
         ]
