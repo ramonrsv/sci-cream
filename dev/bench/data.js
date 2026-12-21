@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797874844538,
+  "lastUpdate": 1797875727228,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -787385,6 +787385,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 855.88,
             "range": "28.87",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7340d6decddc79e11fce370c442fe6e58579605c",
+          "message": "Add propylene glycol esters as a stabilizer\n\nStabilizers gains propylene_glycol_esters, for the propylene glycol\nesters of fatty acids (E477), with the CompKey PropyleneGlycolEsters,\nlabelled PGE. Their monostearate, PGMS, is used in ice cream stabilizer\nblends to control ice recrystallization, so they are tracked as a\nstabilizer, although they are emulsifiers too. StabilizerSpec counts\nthem as fat, rather than fiber.\n\nTheir strength, 67, is PGMS's: Goff & Hartel give 0.3% (3 g/kg) as\neffective, against locust bean gum's 100 at ~2 g/kg. It is taken for\nthe whole family, and their weaker emulsifying effect is left out.\n\nThe docs gain a section on them, and the data a Propylene Glycol\nMonostearate entry, with a PGMS alias.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T12:29:30-05:00",
+          "tree_id": "8942e1a1f7e65bf054d73a0962f5e14941a08e4d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7340d6decddc79e11fce370c442fe6e58579605c"
+        },
+        "date": 1797875573493,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32.5,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 37.25,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 56.13,
+            "range": "6.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2089.13,
+            "range": "29.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 412.88,
+            "range": "9.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 412.38,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 846.5,
+            "range": "9.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38210.5,
+            "range": "68.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.9,
+            "range": "0.60",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 30.66,
+            "range": "11.03",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 32.34,
+            "range": "71.17",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 757.75,
+            "range": "20.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 125.75,
+            "range": "9.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 76.5,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 40,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42.13,
+            "range": "2.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 284.75,
+            "range": "14.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 118.63,
+            "range": "4.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.13,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.96,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 811.25,
+            "range": "47.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 796.63,
+            "range": "42.33",
             "unit": "ms"
           }
         ]
