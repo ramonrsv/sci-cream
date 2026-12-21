@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797878646106,
+  "lastUpdate": 1797878759878,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -967973,6 +967973,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 4.3,
             "range": "0.76",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2421633b5f0b849ee99b78d8a660f42f3349ebab",
+          "message": "Add a visual test for the link-preview card\n\nCompare the PNG served at the card's og:image URL against a snapshot,\nso a change to how it looks, or to its size, fails test:visual.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T13:09:28-05:00",
+          "tree_id": "3cc2641fcfd1c8c776f9668f7e8af14289e06674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2421633b5f0b849ee99b78d8a660f42f3349ebab"
+        },
+        "date": 1797878649211,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 57.43,
+            "range": "5.52",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.98,
+            "range": "4.55",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.96,
+            "range": "4.52",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 116,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 116,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.19,
+            "range": "5.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.74,
+            "range": "0.46",
             "unit": "ms"
           }
         ]
