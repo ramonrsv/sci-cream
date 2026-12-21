@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797888022471,
+  "lastUpdate": 1797888027737,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -990518,6 +990518,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f29700a515f6b22c17ac5640589bdd56f09b7758"
         },
         "date": 1797886421847,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "90829cf208c223ee72b78da17b705dd1c3e7e364",
+          "message": "Revert \"Show the error behind the dashboard's ...\"\n\nThis reverts commit a91f057fc.\n\nThe pages did their job: the screenshot named the error, \"WebAssembly\nis not defined\", caught at the root layout. Vercel's screenshot browser\nhas no WebAssembly, which the root layout loads on every page.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T16:14:37-05:00",
+          "tree_id": "c26c190b4a39e8e48b5b07099f7b9aa36ae508c4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/90829cf208c223ee72b78da17b705dd1c3e7e364"
+        },
+        "date": 1797888026669,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
