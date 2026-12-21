@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797672051089,
+  "lastUpdate": 1797874415413,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -915679,6 +915679,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1272.97,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 19.75,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7340d6decddc79e11fce370c442fe6e58579605c",
+          "message": "Add propylene glycol esters as a stabilizer\n\nStabilizers gains propylene_glycol_esters, for the propylene glycol\nesters of fatty acids (E477), with the CompKey PropyleneGlycolEsters,\nlabelled PGE. Their monostearate, PGMS, is used in ice cream stabilizer\nblends to control ice recrystallization, so they are tracked as a\nstabilizer, although they are emulsifiers too. StabilizerSpec counts\nthem as fat, rather than fiber.\n\nTheir strength, 67, is PGMS's: Goff & Hartel give 0.3% (3 g/kg) as\neffective, against locust bean gum's 100 at ~2 g/kg. It is taken for\nthe whole family, and their weaker emulsifying effect is left out.\n\nThe docs gain a section on them, and the data a Propylene Glycol\nMonostearate entry, with a PGMS alias.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T12:29:30-05:00",
+          "tree_id": "8942e1a1f7e65bf054d73a0962f5e14941a08e4d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7340d6decddc79e11fce370c442fe6e58579605c"
+        },
+        "date": 1797874323155,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 860.34,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1027.56,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 835.28,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1002.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 884.85,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1052.07,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 812.15,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 979.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 813.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 980.99,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1274.17,
             "unit": "KB"
           },
           {
