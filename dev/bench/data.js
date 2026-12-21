@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797878641163,
+  "lastUpdate": 1797878646106,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -985018,6 +985018,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/97ecc5fecb6c72eb9a51e66113bed9ef29bd824d"
         },
         "date": 1797876709171,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2421633b5f0b849ee99b78d8a660f42f3349ebab",
+          "message": "Add a visual test for the link-preview card\n\nCompare the PNG served at the card's og:image URL against a snapshot,\nso a change to how it looks, or to its size, fails test:visual.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T13:09:28-05:00",
+          "tree_id": "3cc2641fcfd1c8c776f9668f7e8af14289e06674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2421633b5f0b849ee99b78d8a660f42f3349ebab"
+        },
+        "date": 1797878645143,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
