@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797963853698,
+  "lastUpdate": 1797963930610,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -986324,6 +986324,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "13.60",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3b948e4f0e26ba4b3641975761fbd7a6d105ecd0",
+          "message": "Guard unsaved batch edits on /make\n\nOpening a saved batch from the list replaced the draft without a\nprompt, while New batch asked first. Both now share one confirm.\n\nOn reload, a draft bound to a saved batch showed unsaved changes\nuntil the saved batches were fetched, since its saved copy looked\nmissing. The session resources now say when the batches have\nloaded, and the status dot and Save tint wait for that.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:00:14-05:00",
+          "tree_id": "a30469554ad62d0a41fc7ac92158f2b93c06ad9f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3b948e4f0e26ba4b3641975761fbd7a6d105ecd0"
+        },
+        "date": 1797963799452,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.35,
+            "range": "6.45",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.04,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16,
+            "range": "4.81",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129.5,
+            "range": "9.15",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129.5,
+            "range": "9.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.09,
+            "range": "5.37",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.28,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6442.6,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1307.94,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6568,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6242.3,
+            "range": "3.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.22,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
