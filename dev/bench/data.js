@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797979180280,
+  "lastUpdate": 1797979211109,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1043491,6 +1043491,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6"
         },
         "date": 1797977295926,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8247650c6f1cdc1fff2fd6be48d6e3427f14fdc8",
+          "message": "Fill, not paste, in the recipe editor e2e tests\n\nBoth tests pasted their recipe, but the paste helper throws in WebKit,\nwhich has no Clipboard API there, so they failed in CI in webkit and\nmobile-safari on every attempt. Fill the recipe by typing instead of\nskipping WebKit: the arrows' styling targets Safari too, and the\nlock-all's alignment differs on touch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:35:55-05:00",
+          "tree_id": "2fa8d30cd0dca11f1791f59561f8bc815601db4f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8247650c6f1cdc1fff2fd6be48d6e3427f14fdc8"
+        },
+        "date": 1797979079815,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
