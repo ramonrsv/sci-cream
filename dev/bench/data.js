@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797980274632,
+  "lastUpdate": 1797980331999,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -995024,6 +995024,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "049ec4730d75a1a55708708e7de7321a004fc92d",
+          "message": "Fix flaky EditableComments test on a busy machine\n\nThe first test to render the rich editor waited for its whole import\nwithin findByRole's default 1000ms, which it overran with the CPU\nsaturated. Import the editor's module at the top of the file, so it\nloads before any test's timer starts, as a2433f805 did for\nMarkdownField's tests.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:46:36-05:00",
+          "tree_id": "71c81d6404c9030d4a791a1fd2119e94910eded5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/049ec4730d75a1a55708708e7de7321a004fc92d"
+        },
+        "date": 1797980166335,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 73.57,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.4,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.37,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 156,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 156,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.51,
+            "range": "5.25",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.75,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6489.7,
+            "range": "8.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.45,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6644,
+            "range": "14.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6267.2,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.74,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 832,
+            "range": "19.96",
             "unit": "ms"
           }
         ]
