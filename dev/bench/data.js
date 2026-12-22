@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797955759889,
+  "lastUpdate": 1797955803270,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -858433,6 +858433,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.16%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9c8c5db183083fd59026e6809125214c566be8d1",
+          "message": "Lock calculator panels until Edit layout\n\nCalculator panels could be dragged and resized at any time, so a stray\nclick could move them. They now stay put until the new Edit layout\nbutton on the right of the header is pressed. While editing, the header\nshows Reset and Done, panels get a dashed outline drawn just inside\ntheir edges and visible drag grips, and a hint explains how to move\nthem. Done, Esc or leaving the page ends editing. At rest the grips are\ninvisible but keep their space, so panel titles don't move. On phones,\nDone is an icon only so the header still fits.\n\nReset moves out of the left cluster into the editing controls, and\nLAYOUT_EDIT_ICON_SIZE joins the other sizes in sizes.ts. New visual\ntests cover the editing state in light and dark, on desktop and phone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T10:50:46-05:00",
+          "tree_id": "69c490379511ecd1b81bf686bc09be6336e06e4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9c8c5db183083fd59026e6809125214c566be8d1"
+        },
+        "date": 1797955638812,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 52911,
+            "range": "±0.85%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 410741,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 40552,
+            "range": "±1.03%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 773890,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
