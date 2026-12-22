@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797972902621,
+  "lastUpdate": 1797973683393,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -806019,6 +806019,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 737.75,
             "range": "24.34",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8908e90aa205509c707878801bbabe64c0f1cc26",
+          "message": "Put the editor's grams last, as a filled field\n\nThe grams field sat between the name and the share of the mix, and\nlooked like plain text until hovered, when it took the same grey as\nthe hovered row. On touch, with no hover, nothing marked it as a\nfield, and with a mouse the row's Remove button sat right against it.\n\nMove grams to the end of each row, after Qty (%), and draw it as a\nsoft well in the page's color, a new .filled-input class, so it reads\nas a field at rest without adding lines to the open list. The share\nnow sits between the hover buttons and the field. Batch and Evap take\nthe same fill, and the read-only recipe table follows the editor's\ncolumn order. The e2e helpers find the grams fields by test id.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T15:10:11-05:00",
+          "tree_id": "bc18080a544e0d11d8df4299bcd2d0635f880137",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8908e90aa205509c707878801bbabe64c0f1cc26"
+        },
+        "date": 1797973554500,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.25,
+            "range": "2.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 41.38,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 59.38,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2379,
+            "range": "50.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 341,
+            "range": "9.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 352.5,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 674,
+            "range": "4.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31940.88,
+            "range": "65.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.21,
+            "range": "1.11",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 85.28,
+            "range": "74.11",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 122.76,
+            "range": "72.88",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 721.13,
+            "range": "18.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 109.13,
+            "range": "8.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.63,
+            "range": "6.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.5,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41.88,
+            "range": "2.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 264.88,
+            "range": "15.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 119.88,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.46,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.84,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 717.13,
+            "range": "26.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 745.63,
+            "range": "11.15",
             "unit": "ms"
           }
         ]
