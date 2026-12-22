@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797912766276,
+  "lastUpdate": 1797912772398,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -855736,6 +855736,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.12%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e0a93ce416cbecc8c3fe988ba14f0dfbca81d990",
+          "message": "Turn the avatar into an account menu\n\nThe header's avatar now opens a menu with the user's name, email and\nhow they signed in, a Moderation queue link for admins, and Sign out.\nThe name no longer sits in the header. Signed-out visitors see a\nlabelled Sign in button in place of the bare icon.\n\nThe session now carries whether the user is an admin and which\nprovider they used, both read at sign-in. They only shape the menu;\n/admin/reports still checks the database on every visit.\n\nThe menu's avatar and icon sizes live in sizes.ts, and the Display\nsettings theme icon size moves there too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T22:57:19-05:00",
+          "tree_id": "27ecef0f9371781c7f539519cb2f19042868dd8f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e0a93ce416cbecc8c3fe988ba14f0dfbca81d990"
+        },
+        "date": 1797912575667,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46260,
+            "range": "±1.01%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 403367,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 35267,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 804149,
+            "range": "±0.55%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
