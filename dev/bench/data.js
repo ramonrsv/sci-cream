@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797903155835,
+  "lastUpdate": 1797903279414,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -976540,6 +976540,84 @@ window.BENCHMARK_DATA = {
           {
             "name": "TTFB",
             "value": 3.4,
+            "range": "0.33",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "97ad79d4db96cbf8921737476bada8655a7eaa92",
+          "message": "Upload e2e test results when the job fails\n\nPlaywright writes each failed test's error context, and the trace of\nits first retry, to packages/app/test-results/, which the e2e job\ndiscarded. A failed job now keeps them as the e2e-test-results\nartifact.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:19-05:00",
+          "tree_id": "66620eecfb18b5beb548e73f622775d10156edec",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/97ad79d4db96cbf8921737476bada8655a7eaa92"
+        },
+        "date": 1797903119510,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.06,
+            "range": "2.80",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.28,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.21,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.18,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.63,
             "range": "0.33",
             "unit": "ms"
           }
