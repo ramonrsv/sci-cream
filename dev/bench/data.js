@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797959384083,
+  "lastUpdate": 1797959442872,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1032691,6 +1032691,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9c8c5db183083fd59026e6809125214c566be8d1"
         },
         "date": 1797955585272,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc3545d37b66c1f5b685a4b4d7251c99377515ec",
+          "message": "Show the recipe tables as an open list\n\nThe recipe editor and the recipe page's ingredient table drop their\ngrid: rows with no lines between them, and the total under the\nheader, where the editor pins it with the lock-all button by the\nBatch and Evap inputs. Each row gets a thin line in its category's\ncolor as wide as its share of the mix. The headers keep the uppercase\nstyle the other tables use.\n\nThe look comes from new .list-* classes, so the other tables keep\ntheirs for now. The editor's total lines its grams up with the inputs\nunder it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T12:05:41-05:00",
+          "tree_id": "1aca0232e566c8a3fefa19646114806c6cbf4bd7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc3545d37b66c1f5b685a4b4d7251c99377515ec"
+        },
+        "date": 1797959314342,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
