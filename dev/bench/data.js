@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797977983673,
+  "lastUpdate": 1797978706438,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -808560,6 +808560,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 759.63,
             "range": "36.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6",
+          "message": "Line the Total's lock up with the rows' locks\n\nThe Total's lock-all sat 2px left of the rows' locks: its cell kept a\n4px right padding the rows' cells don't have, and the gap standing in\nfor the rows' remove buttons was 2px narrower than them. On touch,\nwhere the remove buttons are hidden, the gap stayed and put it 22px\nleft. Drop the padding, size the gap to match, and hide it on touch.\n\nAdd an e2e test that the lock-all lines up with a row's lock.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:47:05-05:00",
+          "tree_id": "b46c8d25be4e732e3385ccb7bb6bf20c3fdfb276",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6"
+        },
+        "date": 1797978536592,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.38,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 38.38,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 56.88,
+            "range": "4.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2324.5,
+            "range": "77.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 376.13,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 385.88,
+            "range": "2.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 742.63,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35411.63,
+            "range": "197.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 56.93,
+            "range": "1.26",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 90.26,
+            "range": "167.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 81.28,
+            "range": "17.36",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 723.75,
+            "range": "12.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.63,
+            "range": "6.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 69.25,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 44,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 257.38,
+            "range": "19.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120.13,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.94,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.02,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 747.63,
+            "range": "26.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 784.13,
+            "range": "29.59",
             "unit": "ms"
           }
         ]
