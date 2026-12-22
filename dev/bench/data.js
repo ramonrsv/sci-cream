@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797920544475,
+  "lastUpdate": 1797920550409,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -999318,6 +999318,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/271019ff11913fec2f20ac687da3f77b11feacfe"
         },
         "date": 1797916430669,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f9338621f73fb2f87a475f218cbad5bbd4a8825",
+          "message": "Benchmark cold page loads over a slow network\n\nThe page-load benches reuse a warm, unthrottled context, so none shows\nwhat a first visit waits for. The bundle bench counts only a route's\n.js and .css, so a .wasm shipped as its own file would leave its totals\nwhile still being downloaded.\n\nAdd a test to the web vitals bench that loads /calculator and a blog\npost with an empty cache, in a new context each time, over Lighthouse's\nslow 4G, throttled through Chromium's DevTools protocol. It tracks LCP,\nhydration, and the KB downloaded, any .wasm included. Three runs per\npage suffice, as they agree within about 2%.\n\nBoth tests write one results file, so they run in serial mode, where a\nretry reruns both. The CI job stays track-only, and takes about a\nminute longer.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:30:57-05:00",
+          "tree_id": "f6d10b59563fa590c318f070b88fd1ad2d3abfdc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f9338621f73fb2f87a475f218cbad5bbd4a8825"
+        },
+        "date": 1797920549210,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
