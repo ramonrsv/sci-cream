@@ -4,19 +4,9 @@ import { createContext, useContext, useState, useEffect, useRef } from "react";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { useCanHover } from "@/lib/hooks/use-can-hover";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSession, signIn, signOut } from "next-auth/react";
-import {
-  PanelLeftClose,
-  PanelLeftOpen,
-  CircleUserRound,
-  LogIn,
-  LogOut,
-  RotateCcw,
-  Menu,
-} from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, RotateCcw, Menu } from "lucide-react";
 
 import {
   HEADER_ICON_SIZE,
@@ -35,6 +25,7 @@ import {
 import { Logo } from "@/app/_elements/logo";
 import { APP_CONTENT_ID } from "@/lib/app-shell";
 import { DisplaySettings } from "@/app/_elements/display-settings";
+import { AccountMenu } from "@/app/_elements/account-menu";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout";
 import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
@@ -164,7 +155,7 @@ export function Navbar({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Logo, peek and pin buttons, page title, and the display settings and account to the right */
+/** Logo, peek and pin buttons, page title, and the display settings and account menu */
 export function Header() {
   const pathname = usePathname();
   const { pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover } =
@@ -241,14 +232,14 @@ export function Header() {
           </div>
         </div>
       </div>
-      {/* Page title, display settings and account button */}
+      {/* Page title, display settings and account menu */}
       <div className="navbar flex w-full items-center justify-between">
         <h1 className={`${isNarrow && !pinned && !peek ? "" : "m-4"} text-lg font-bold`}>
           {pageTitle}
         </h1>
         <div className="flex items-center gap-1">
           <DisplaySettings />
-          <AccountButton iconSize={iconSize} />
+          <AccountMenu />
         </div>
       </div>
     </header>
@@ -300,52 +291,5 @@ export function Sidebar() {
         </nav>
       </aside>
     </>
-  );
-}
-
-/** Account button: shows a signed-in user avatar + sign-out button, or a sign-in button */
-function AccountButton({ iconSize }: { iconSize: number }) {
-  const { data: session, status } = useSession();
-
-  if (status === "loading") {
-    return (
-      <button title="Account" className="header-button m-4" disabled>
-        <CircleUserRound size={iconSize} />
-      </button>
-    );
-  }
-
-  if (session?.user) {
-    return (
-      <div className="flex items-center gap-2 pr-2">
-        {session.user.image ? (
-          <Image
-            src={session.user.image}
-            alt={session.user.name ?? "User"}
-            width={iconSize + 4}
-            height={iconSize + 4}
-            className="rounded-full"
-          />
-        ) : (
-          <CircleUserRound size={iconSize} />
-        )}
-        <span id="user-name" className="hidden text-sm sm:inline">
-          {session.user.name}
-        </span>
-        <button title="Sign out" className="header-button ml-1" onClick={() => void signOut()}>
-          <LogOut size={iconSize} />
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <button
-      title="Sign in"
-      className="header-button m-4 flex items-center gap-1"
-      onClick={() => void signIn()}
-    >
-      <LogIn size={iconSize} />
-    </button>
   );
 }

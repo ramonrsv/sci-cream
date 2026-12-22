@@ -30,13 +30,21 @@ export const CATEGORY_ARROW_ICON_SIZE = 14;
 export const RAIL_NAV_ICON_SIZE = 14;
 /** Icon size (px) for a data file intro's disclosure chevron, under its `text-sm` label. */
 export const FILE_INTRO_ICON_SIZE = 14;
-/** Icon size (px) for the theme segmented toggle options. */
-export const THEME_ICON_SIZE = 14;
 
 /** Icon size (px) used in the header. */
 export const HEADER_ICON_SIZE = 20;
 /** Icon size (px) used in the navbar. */
 export const NAVBAR_ICON_SIZE = 20;
+/** Diameter (px) of the avatar on the header's account menu button. */
+export const AVATAR_SIZE = 28;
+/** Diameter (px) of the avatar at the top of the open account menu. */
+export const MENU_AVATAR_SIZE = 36;
+/** Icon size (px) beside the account menu's items and on the header's Sign in button. */
+export const ACCOUNT_MENU_ITEM_ICON_SIZE = 16;
+/** Icon size (px) for the account menu button's chevron, smaller than the avatar beside it. */
+export const ACCOUNT_MENU_CHEVRON_ICON_SIZE = 14;
+/** Icon size (px) for the marks on the Display settings theme options, under `text-sm`. */
+export const THEME_OPTION_ICON_SIZE = 14;
 
 /** Whether the sidebar is pinned open by default. */
 export const DEFAULT_SIDEBAR_PINNED = false;

@@ -3,7 +3,7 @@
 import { useTheme } from "next-themes";
 import { SlidersHorizontal, Sun, MoonStar, Monitor } from "lucide-react";
 
-import { HEADER_ICON_SIZE, THEME_ICON_SIZE } from "@/lib/styles/sizes";
+import { HEADER_ICON_SIZE, THEME_OPTION_ICON_SIZE } from "@/lib/styles/sizes";
 import { GroupBy, GROUP_BY_LABELS, useGroupBy } from "@/lib/group-by";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import {
@@ -13,9 +13,9 @@ import {
 
 /** The `next-themes` theme names, with the label and icon of each option */
 const THEME_OPTIONS: SegmentedToggleOption<string>[] = [
-  { value: "light", label: "Light", mark: <Sun size={THEME_ICON_SIZE} /> },
-  { value: "dark", label: "Dark", mark: <MoonStar size={THEME_ICON_SIZE} /> },
-  { value: "system", label: "System", mark: <Monitor size={THEME_ICON_SIZE} /> },
+  { value: "light", label: "Light", mark: <Sun size={THEME_OPTION_ICON_SIZE} /> },
+  { value: "dark", label: "Dark", mark: <MoonStar size={THEME_OPTION_ICON_SIZE} /> },
+  { value: "system", label: "System", mark: <Monitor size={THEME_OPTION_ICON_SIZE} /> },
 ];
 
 /** The global grouping options, in the order they read from flat to most grouped */

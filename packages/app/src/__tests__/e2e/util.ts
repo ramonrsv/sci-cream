@@ -299,6 +299,28 @@ export async function setGroupBy(page: Page, groupBy: GroupBy) {
   await setDisplaySetting(page, "group-by-toggle", GROUP_BY_LABELS[groupBy]);
 }
 
+/** Get the header's Sign in button, shown to signed-out visitors in place of the account menu */
+export function getSignInButton(page: Page) {
+  return page.locator("#sign-in-button");
+}
+
+/** Get the header's avatar button, which opens the account menu when signed in */
+export function getAccountMenuButton(page: Page) {
+  return page.locator("#account-menu-button");
+}
+
+/** Get the header's open account menu; see {@link openAccountMenu} */
+export function getAccountMenuPanel(page: Page) {
+  return page.getByTestId("account-menu-panel");
+}
+
+/** Open the header's account menu, unless it is already open */
+export async function openAccountMenu(page: Page) {
+  const panel = getAccountMenuPanel(page);
+  if (!(await panel.isVisible())) await getAccountMenuButton(page).click();
+  await expect(panel).toBeVisible();
+}
+
 /** Get `CompositionBreakdownPanel`'s recipe selector element, in its open settings */
 export function getCompositionBreakdownPanelRecipeSelector(page: Page) {
   return getSelectControl(page, `${OPEN_PANEL_SETTINGS} #recipe-selection`);

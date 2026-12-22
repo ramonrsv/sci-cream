@@ -521,6 +521,26 @@ body {
     @apply hover:border-brd hover:bg-surface text-txt-prim active:bg-act;
   }
 
+  /* The header's avatar button, which opens the account menu, highlighted while it is open. */
+  .account-menu-button {
+    @apply flex cursor-pointer items-center gap-0.5 rounded-full border border-transparent p-1;
+    @apply hover:border-brd hover:bg-surface text-txt-prim active:bg-act;
+    @apply data-open:border-brd data-open:bg-surface;
+  }
+
+  /* The header's Sign in button for signed-out visitors: a bordered pill with a label. */
+  .account-sign-in {
+    @apply flex cursor-pointer items-center gap-1.5 rounded-full border py-1.5 pr-3.5 pl-2.5;
+    @apply text-sm font-medium;
+    @apply border-brd bg-surface text-txt-prim hover:border-brd-hov active:bg-act;
+  }
+
+  /* One row of the account menu, a link or a button, highlighted on hover and keyboard focus. */
+  .account-menu-item {
+    @apply flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left;
+    @apply text-txt-prim hover:bg-hov data-focus:bg-hov;
+  }
+
   /* Sign-in Page */
   .signin-container {
     @apply rounded-xl border shadow-md;

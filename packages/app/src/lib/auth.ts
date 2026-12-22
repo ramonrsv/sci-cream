@@ -9,6 +9,10 @@ declare module "next-auth" {
   interface User {
     /** `users.tracking_opt_out` as of sign-in, which the `session` callback sets */
     trackingOptOut?: boolean;
+    /** Whether the user could open the moderation queue at sign-in, for the account menu */
+    isAdmin?: boolean;
+    /** The NextAuth provider id the user signed in with, e.g. `google` or `credentials` */
+    provider?: string;
   }
 }
 
@@ -50,14 +54,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) {
         const dbUser = await findUserByEmail(user.email!);
         if (dbUser) {
           token.dbUserId = dbUser.id;
           token.trackingOptOut = dbUser.trackingOptOut;
+          // Read once, at sign-in. `is_admin` is set by hand, so a new admin signs in again to
+          // see the moderation link; `/admin/reports` itself checks the database on each visit.
+          token.isAdmin = dbUser.isAdmin;
         }
       }
+      if (account) token.provider = account.provider;
       return token;
     },
     session({ session, token }) {
@@ -68,6 +76,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       // Absent from a token issued before the column, and typed `unknown` like `dbUserId`
       session.user.trackingOptOut = token.trackingOptOut as boolean | undefined;
+      // Both only shape the account menu; nothing on the server trusts them from the session
+      session.user.isAdmin = token.isAdmin === true;
+      if (typeof token.provider === "string") session.user.provider = token.provider;
       return session;
     },
   },
