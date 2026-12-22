@@ -65,7 +65,7 @@ function makeEmptySelection(): BatchSelection {
 /** Friendly failure state for an unusable link; no partial checklist is ever shown. */
 function BatchErrorNotice({ message }: { message: string }) {
   return (
-    <div className="page-gutters mx-auto mt-4 max-w-2xl">
+    <div className="page-gutters page-top mx-auto max-w-2xl">
       <p className="msg-error p-3" data-testid="make-recipe-error">
         {message}
       </p>
@@ -242,7 +242,7 @@ export function MakeRecipeView() {
   if (state.status === "link") {
     return (
       <div
-        className="page-gutters mx-auto mt-4 flex max-w-3xl flex-col gap-4"
+        className="page-gutters page-top mx-auto flex max-w-3xl flex-col gap-4"
         data-testid="make-recipe-view"
       >
         <div className="flex min-w-0 flex-col gap-1">
@@ -337,7 +337,7 @@ export function MakeRecipeView() {
   );
 
   return (
-    <div className="page-gutters mx-auto mt-4 max-w-5xl" data-testid="make-recipe-view">
+    <div className="page-gutters page-top mx-auto max-w-5xl" data-testid="make-recipe-view">
       <ListDetailShell
         query={batchQuery}
         onQueryChange={setBatchQuery}

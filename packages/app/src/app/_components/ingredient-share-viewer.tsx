@@ -30,7 +30,7 @@ export function IngredientShareViewer({ builtIn }: { builtIn: SpecEntryJson }) {
 
   return (
     <div
-      className="page-gutters mx-auto mt-4 flex max-w-3xl flex-col gap-4"
+      className="page-gutters page-top mx-auto flex max-w-3xl flex-col gap-4"
       data-testid="ingredient-share-viewer"
     >
       <Link href={NAV_ITEMS.ingredients.href} className="quiet-link w-fit">

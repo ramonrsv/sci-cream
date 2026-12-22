@@ -126,7 +126,7 @@ export function RecipesView() {
   const slots = Array.from({ length: MAX_RECIPES }, (_, idx) => idx);
 
   return (
-    <div className="page-gutters mx-auto mt-4 max-w-5xl">
+    <div className="page-gutters page-top mx-auto max-w-5xl">
       <ActionError error={actionError} messages={RECIPE_ERROR_MESSAGES} />
       <RecipeSearch
         onLoadRecipe={handleLoadRecipe}

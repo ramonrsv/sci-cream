@@ -265,6 +265,12 @@ body {
   @apply pr-4;
 }
 
+/* Gap from the header to a page that starts right under it, tuned along with `--header-h`.
+   Pages with a roomier top, like the home page, docs, and blog, set their own. */
+@utility page-top {
+  @apply mt-4;
+}
+
 /* Component skins. In `components`, the layer below `utilities`, so a call-site utility always
    wins the tie: the class carries the look, the `.tsx` carries size and position. */
 @layer components {
