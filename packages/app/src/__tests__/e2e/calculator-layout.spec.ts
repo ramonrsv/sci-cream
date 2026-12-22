@@ -1,20 +1,35 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { goToPageAndWaitFor, showHeaderActionButtons } from "@/__tests__/e2e/util";
+import {
+  getDoneEditingLayoutButton,
+  getEditLayoutButton,
+  goToPageAndWaitFor,
+  startEditingLayout,
+} from "@/__tests__/e2e/util";
 
 /** Read the persisted calculator-layouts payload from `localStorage` (raw string or `null`) */
 function readStoredLayout(page: Page) {
   return page.evaluate((key) => localStorage.getItem(key), STORAGE_KEYS.calculatorLayouts);
 }
 
-/** Drag the recipe panel's `axis` resize handle by (`dx`, `dy`) pixels. */
-async function resizeRecipePanel(page: Page, axis: "e" | "s", dx: number, dy: number) {
+/** The recipe panel's `axis` resize handle, present in the page but shown only while editing */
+function getRecipePanelResizeHandle(page: Page, axis: "e" | "s") {
   // The resize handle is a sibling of `#recipe-editor-panel` inside the `.react-grid-item`
   // wrapper, not a descendant — scope via `:has`
-  const handle = page.locator(
+  return page.locator(
     `.react-grid-item:has(#recipe-editor-panel) > .react-resizable-handle-${axis}`,
   );
+}
+
+/** The recipe panel's drag grip, shown only while editing */
+function getRecipePanelGrip(page: Page) {
+  return page.locator("#recipe-editor-panel .drag-handle");
+}
+
+/** Drag the recipe panel's `axis` resize handle by (`dx`, `dy`) pixels. */
+async function resizeRecipePanel(page: Page, axis: "e" | "s", dx: number, dy: number) {
+  const handle = getRecipePanelResizeHandle(page, axis);
   const box = await handle.boundingBox();
   if (!box) throw new Error(`${axis} resize handle has no bounding box`);
 
@@ -40,12 +55,48 @@ async function resizeRecipePanelSouth(page: Page, dy: number) {
 }
 
 test.describe("Calculator Layout Persistence", () => {
-  test("'Reset layout' button is only visible on the calculator route", async ({ page }) => {
+  test("'Edit layout' is only on the calculator route, and 'Reset layout' only while editing", async ({
+    page,
+  }) => {
     await goToPageAndWaitFor(page, "/recipes");
+    await expect(getEditLayoutButton(page)).toHaveCount(0);
     await expect(page.locator("#reset-layout-button")).toHaveCount(0);
 
     await goToPageAndWaitFor(page, "/calculator");
+    await expect(getEditLayoutButton(page)).toBeVisible();
+    await expect(page.locator("#reset-layout-button")).toHaveCount(0);
+
+    await startEditingLayout(page);
     await expect(page.locator("#reset-layout-button")).toBeVisible();
+    await expect(getEditLayoutButton(page)).toHaveCount(0);
+  });
+
+  test("panels show grips and resize handles only between 'Edit layout' and Done or Esc", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await goToPageAndWaitFor(page, "/calculator");
+
+    // Locked: no grip, no handle and no hint, so a stray drag can't move or resize a panel
+    await expect(getRecipePanelGrip(page)).toBeHidden();
+    await expect(getRecipePanelResizeHandle(page, "e")).toBeHidden();
+    await expect(page.locator("#layout-edit-hint")).toHaveCount(0);
+
+    await startEditingLayout(page);
+    await expect(getRecipePanelGrip(page)).toBeVisible();
+    await expect(getRecipePanelResizeHandle(page, "e")).toBeVisible();
+    await expect(page.locator("#layout-edit-hint")).toBeVisible();
+
+    await getDoneEditingLayoutButton(page).click();
+    await expect(getRecipePanelGrip(page)).toBeHidden();
+    await expect(getRecipePanelResizeHandle(page, "e")).toBeHidden();
+    await expect(getEditLayoutButton(page)).toBeVisible();
+
+    // Esc ends editing too
+    await startEditingLayout(page);
+    await page.keyboard.press("Escape");
+    await expect(getRecipePanelGrip(page)).toBeHidden();
+    await expect(getEditLayoutButton(page)).toBeVisible();
   });
 
   test("a custom layout persists across reloads and can be cleared via 'Reset layout'", async ({
@@ -55,15 +106,9 @@ test.describe("Calculator Layout Persistence", () => {
     // Resizing via Playwright's mouse API is timing-sensitive and unreliable in WebKit
     test.skip(browserName === "webkit", "resize-handle drag timing is unreliable in WebKit");
 
-    // Wide viewport keeps the calculator panel comfortably in `md`+ breakpoint with room for
-    // every header button (the test interacts with the header's `Reset layout` button later on)
+    // Wide viewport keeps the calculator panel comfortably in `md`+ breakpoint
     await page.setViewportSize({ width: 1600, height: 1000 });
     await goToPageAndWaitFor(page, "/calculator");
-
-    // Expand the sidebar up-front so the header has room for the reset button and the container
-    // width stays constant across the entire test (a sidebar toggle would change panel widths)
-    await showHeaderActionButtons(page);
-    await page.waitForTimeout(300);
 
     const panel = page.locator("#recipe-editor-panel");
     const defaultBox = await panel.boundingBox();
@@ -72,6 +117,7 @@ test.describe("Calculator Layout Persistence", () => {
     // Resize the recipe panel wider — resize is a deterministic, vertical-compaction-stable
     // change (drag-to-move would be reversed by react-grid-layout's compaction since the panel
     // is already in the topmost row)
+    await startEditingLayout(page);
     await resizeRecipePanelEast(page, 200);
 
     // The save fires from the layout-change callback; poll storage until it appears
@@ -98,7 +144,9 @@ test.describe("Calculator Layout Persistence", () => {
     expect(Math.abs(reloadedBox!.width - widerBox!.width)).toBeLessThan(30);
     expect(reloadedBox!.width).toBeGreaterThan(defaultBox!.width + 40);
 
-    // Stub `window.confirm` to auto-accept; cleaner than chasing the dialog event
+    // Editing is off again after the reload, so 'Reset layout' needs 'Edit layout' first. Stub
+    // `window.confirm` to auto-accept; cleaner than chasing the dialog event
+    await startEditingLayout(page);
     await page.evaluate(() => {
       window.confirm = () => true;
     });
@@ -131,6 +179,7 @@ test.describe("Calculator Layout Persistence", () => {
 
     // Drag the south handle down — vertical resize is new for the recipe panel (it was
     // horizontal-only before), so this exercises the newly-added `s` axis
+    await startEditingLayout(page);
     await resizeRecipePanelSouth(page, 150);
 
     // The save fires from the layout-change callback; poll storage until it appears

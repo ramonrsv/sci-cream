@@ -4,6 +4,7 @@ import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 import { CalculatorView } from "./calculator-view";
+import { LAYOUT_EDIT_HINT } from "@/app/_elements/layout-edit-controls";
 
 import { recipeIdxKey } from "@/app/_elements/selects/recipe-select";
 import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
@@ -60,7 +61,10 @@ vi.mock("next-auth/react", () => ({
   useSession: vi.fn().mockReturnValue({ data: null, status: "unauthenticated" }),
 }));
 
-vi.mock("@/app/navbar", () => ({ useNavbarContext: () => ({ theme: "Light" }) }));
+/** Whether the header's Edit layout is on, as the mocked navbar context reports it */
+let mockEditingLayout = false;
+
+vi.mock("@/app/navbar", () => ({ useNavbarContext: () => ({ editingLayout: mockEditingLayout }) }));
 
 // ---------------------------------------------------------------------------
 // CalculatorView
@@ -71,6 +75,7 @@ describe("CalculatorView", () => {
     vi.clearAllMocks();
     setupVitestCanvasMock();
     localStorage.clear();
+    mockEditingLayout = false;
 
     const { useSession } = await import("next-auth/react");
     vi.mocked(useSession).mockReturnValue({
@@ -175,6 +180,33 @@ describe("CalculatorView", () => {
   // ---------------------------------------------------------------------------
   // Balancing targets threading
   // ---------------------------------------------------------------------------
+
+  describe("layout editing", () => {
+    /** The wrapper of the recipe editor panel's grid item, which holds its resize handles */
+    const recipeGridItem = () =>
+      document.querySelector(".react-grid-item:has(#recipe-editor-panel)") as HTMLElement;
+
+    it("keeps panels in place, with resize handles hidden and no hint, until editing", async () => {
+      const { container } = render(<CalculatorView />);
+      await act(async () => {});
+
+      expect(container.firstElementChild).not.toHaveClass("layout-editing");
+      // The grid still renders each handle, but hides it under `react-resizable-hide`
+      expect(recipeGridItem()).toHaveClass("react-resizable-hide");
+      expect(screen.queryByText(LAYOUT_EDIT_HINT)).toBeNull();
+    });
+
+    it("while editing, shows resize handles, marks the grid and says how to edit", async () => {
+      mockEditingLayout = true;
+      const { container } = render(<CalculatorView />);
+      await act(async () => {});
+
+      expect(container.firstElementChild).toHaveClass("layout-editing");
+      expect(recipeGridItem()).not.toHaveClass("react-resizable-hide");
+      expect(recipeGridItem().querySelector(".react-resizable-handle")).not.toBeNull();
+      expect(screen.getByText(LAYOUT_EDIT_HINT)).toHaveAttribute("role", "status");
+    });
+  });
 
   describe("balancing targets", () => {
     // TotalSolids is unconditionally shown, so its balancing row exists even for empty recipes.

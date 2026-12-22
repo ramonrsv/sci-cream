@@ -321,6 +321,23 @@ export async function openAccountMenu(page: Page) {
   await expect(panel).toBeVisible();
 }
 
+/** The calculator header's Edit layout button, shown while the panels are locked in place */
+export function getEditLayoutButton(page: Page) {
+  return page.locator("#edit-layout-button");
+}
+
+/** The calculator header's Done button, shown while the layout is being edited */
+export function getDoneEditingLayoutButton(page: Page) {
+  return page.locator("#done-editing-layout-button");
+}
+
+/** Unlock the calculator's panels with the header's Edit layout, if they aren't unlocked yet */
+export async function startEditingLayout(page: Page) {
+  const done = getDoneEditingLayoutButton(page);
+  if (!(await done.isVisible())) await getEditLayoutButton(page).click();
+  await expect(done).toBeVisible();
+}
+
 /** Get `CompositionBreakdownPanel`'s recipe selector element, in its open settings */
 export function getCompositionBreakdownPanelRecipeSelector(page: Page) {
   return getSelectControl(page, `${OPEN_PANEL_SETTINGS} #recipe-selection`);

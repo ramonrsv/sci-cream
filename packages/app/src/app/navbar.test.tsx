@@ -45,52 +45,114 @@ function sampleStoredLayouts() {
 }
 
 // ---------------------------------------------------------------------------
-// Reset layout button
+// Edit layout, Reset and Done buttons
 // ---------------------------------------------------------------------------
 
-describe("Header — reset layout button", () => {
+/** Render the navbar, wait for its header to mount, and return the user-event instance */
+async function renderNavbar() {
+  const user = userEvent.setup();
+  const view = render(
+    <Navbar>
+      <div />
+    </Navbar>,
+  );
+  // Renders an empty header until `mounted` is set; the default unpinned toggle is "Pin sidebar"
+  await screen.findByRole("button", { name: /pin sidebar/i });
+  return { user, ...view };
+}
+
+/** Press the header's Edit layout button, so Reset and Done take its place */
+async function startEditing(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("button", { name: "Edit layout" }));
+  await screen.findByRole("button", { name: "Done" });
+}
+
+describe("Header — edit layout buttons", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
-    mockPathname = "/";
+    mockPathname = "/calculator";
   });
 
   afterEach(() => {
     cleanup();
   });
 
-  it("does not render the reset button on non-calculator routes", async () => {
+  it("shows no layout buttons on non-calculator routes", async () => {
     mockPathname = "/recipes";
+    await renderNavbar();
 
-    render(
-      <Navbar>
-        <div />
-      </Navbar>,
-    );
-
-    // Wait for the navbar to mount (renders an empty header until `mounted` is set).
-    // The default unpinned state titles the toggle "Pin sidebar".
-    await screen.findByRole("button", { name: /pin sidebar/i });
+    expect(screen.queryByRole("button", { name: "Edit layout" })).toBeNull();
     expect(screen.queryByRole("button", { name: /reset calculator layout/i })).toBeNull();
   });
 
-  it("renders the reset button on the /calculator route", async () => {
-    mockPathname = "/calculator";
+  it("shows Edit layout on the calculator, and Reset only once editing starts", async () => {
+    const { user } = await renderNavbar();
 
-    render(
+    expect(screen.getByRole("button", { name: "Edit layout" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /reset calculator layout/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Done" })).toBeNull();
+
+    await startEditing(user);
+
+    expect(screen.queryByRole("button", { name: "Edit layout" })).toBeNull();
+    expect(screen.getByRole("button", { name: /reset calculator layout/i })).toBeInTheDocument();
+    expect(screen.getByText("Editing layout")).toBeInTheDocument();
+  });
+
+  it("Done ends editing and brings Edit layout back", async () => {
+    const { user } = await renderNavbar();
+    await startEditing(user);
+
+    await user.click(screen.getByRole("button", { name: "Done" }));
+
+    expect(screen.getByRole("button", { name: "Edit layout" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /reset calculator layout/i })).toBeNull();
+  });
+
+  it("Esc ends editing", async () => {
+    const { user } = await renderNavbar();
+    await startEditing(user);
+
+    await user.keyboard("{Escape}");
+
+    expect(await screen.findByRole("button", { name: "Edit layout" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Done" })).toBeNull();
+  });
+
+  it("leaves editing on when something else has already taken the Esc", async () => {
+    const { user } = await renderNavbar();
+    await startEditing(user);
+
+    // As an open menu's own Esc handling does, so the press only closes that menu
+    const taken = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    taken.preventDefault();
+    fireEvent(document.body, taken);
+
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+  });
+
+  it("leaving the calculator ends editing, so it is off on return", async () => {
+    const { user, rerender } = await renderNavbar();
+    await startEditing(user);
+
+    mockPathname = "/recipes";
+    rerender(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+    mockPathname = "/calculator";
+    rerender(
       <Navbar>
         <div />
       </Navbar>,
     );
 
-    expect(
-      await screen.findByRole("button", { name: /reset calculator layout/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit layout" })).toBeInTheDocument();
   });
 
-  it("clears stored layouts and notifies subscribers when the user confirms", async () => {
-    mockPathname = "/calculator";
-    const user = userEvent.setup();
+  it("Reset clears stored layouts and notifies subscribers when the user confirms", async () => {
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(true);
     const resetHandler = vi.fn();
     const unsubscribe = onLayoutReset(resetHandler);
@@ -99,25 +161,21 @@ describe("Header — reset layout button", () => {
     saveLayouts(sampleStoredLayouts());
     expect(localStorage.getItem(STORAGE_KEYS.calculatorLayouts)).not.toBeNull();
 
-    render(
-      <Navbar>
-        <div />
-      </Navbar>,
-    );
-    const button = await screen.findByRole("button", { name: /reset calculator layout/i });
-    await user.click(button);
+    const { user } = await renderNavbar();
+    await startEditing(user);
+    await user.click(screen.getByRole("button", { name: /reset calculator layout/i }));
 
     expect(confirmSpy).toHaveBeenCalledOnce();
     expect(localStorage.getItem(STORAGE_KEYS.calculatorLayouts)).toBeNull();
     await waitFor(() => expect(resetHandler).toHaveBeenCalledOnce());
+    // Resetting keeps the layout open for editing, so it can be arranged again from the defaults
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
 
     unsubscribe();
     confirmSpy.mockRestore();
   });
 
-  it("leaves storage intact and does not notify subscribers when the user cancels", async () => {
-    mockPathname = "/calculator";
-    const user = userEvent.setup();
+  it("Reset leaves storage intact and notifies no one when the user cancels", async () => {
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
     const resetHandler = vi.fn();
     const unsubscribe = onLayoutReset(resetHandler);
@@ -125,13 +183,9 @@ describe("Header — reset layout button", () => {
     saveLayouts(sampleStoredLayouts());
     const before = localStorage.getItem(STORAGE_KEYS.calculatorLayouts);
 
-    render(
-      <Navbar>
-        <div />
-      </Navbar>,
-    );
-    const button = await screen.findByRole("button", { name: /reset calculator layout/i });
-    await user.click(button);
+    const { user } = await renderNavbar();
+    await startEditing(user);
+    await user.click(screen.getByRole("button", { name: /reset calculator layout/i }));
 
     expect(confirmSpy).toHaveBeenCalledOnce();
     expect(localStorage.getItem(STORAGE_KEYS.calculatorLayouts)).toBe(before);

@@ -45,6 +45,8 @@ export const ACCOUNT_MENU_ITEM_ICON_SIZE = 16;
 export const ACCOUNT_MENU_CHEVRON_ICON_SIZE = 14;
 /** Icon size (px) for the marks on the Display settings theme options, under `text-sm`. */
 export const THEME_OPTION_ICON_SIZE = 14;
+/** Icon size (px) on the header's Edit layout, Reset and Done buttons, beside a `text-sm` label. */
+export const LAYOUT_EDIT_ICON_SIZE = 16;
 
 /** Whether the sidebar is pinned open by default. */
 export const DEFAULT_SIDEBAR_PINNED = false;

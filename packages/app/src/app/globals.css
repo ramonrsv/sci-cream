@@ -423,6 +423,27 @@ body {
     }
   }
 
+  /* Panels stay put until the header's Edit layout is pressed, so their grips show only while
+     editing. A hidden grip keeps its space, so panel titles stay where they are; resize handles
+     come and go with the grid's own resize setting. */
+  .calculator-grid:not(.layout-editing) .drag-handle {
+    @apply invisible;
+  }
+
+  /* While editing, an outline marks every panel as one that can be moved and resized. It sits
+     just inside the panel's edge, so the header and the sidebar can't cover it. */
+  .layout-editing .grid-component {
+    @apply outline-2 -outline-offset-2 outline-blue-500/60 outline-dashed;
+  }
+
+  /* While editing, a pill at the foot of the screen says how to move and resize panels; on a
+     phone it wraps to a rounded box inside the screen. */
+  .layout-edit-hint {
+    @apply fixed inset-x-4 bottom-5 z-40 mx-auto w-fit;
+    @apply rounded-2xl border px-4 py-2 text-center text-sm shadow-lg sm:rounded-full;
+    @apply border-brd bg-surface text-txt-prim;
+  }
+
   /* The calculator's `?grid-debug` overlay: item labels and the breakpoint bar. */
   .grid-debug {
     @apply rounded bg-black/75 font-mono text-xs text-white;
@@ -530,9 +551,36 @@ body {
 
   /* The header's Sign in button for signed-out visitors: a bordered pill with a label. */
   .account-sign-in {
-    @apply flex cursor-pointer items-center gap-1.5 rounded-full border py-1.5 pr-3.5 pl-2.5;
+    @apply flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border whitespace-nowrap;
+    @apply py-1.5 pr-3.5 pl-2.5;
     @apply text-sm font-medium;
     @apply border-brd bg-surface text-txt-prim hover:border-brd-hov active:bg-act;
+  }
+
+  /* The header's Edit layout and Reset buttons: bordered pills with a label from `sm` up, and
+     round icon buttons on a phone, where the label is hidden. */
+  .layout-edit-button {
+    @apply flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border p-2;
+    @apply text-sm font-medium whitespace-nowrap sm:py-1.5 sm:pr-3 sm:pl-2.5;
+    @apply border-brd bg-surface text-txt-prim hover:border-brd-hov active:bg-act;
+  }
+
+  /* The header's Done button, which ends layout editing: a filled pill, the one primary action,
+     and a round check button on a phone. */
+  .layout-done-button {
+    @apply flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-transparent;
+    @apply p-2 text-sm font-semibold whitespace-nowrap sm:py-1.5 sm:pr-3 sm:pl-2.5;
+    @apply focus-visible:ring-foc bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800;
+    @apply focus-visible:ring-2 focus-visible:outline-none;
+    @variant dark {
+      @apply bg-blue-500 hover:bg-blue-400 active:bg-blue-600;
+    }
+  }
+
+  /* The thin rule between the layout buttons and the header's other right-hand buttons, from `sm`
+     up; a phone header has no room for it. */
+  .header-divider {
+    @apply bg-brd mx-1 hidden h-5 w-px sm:block;
   }
 
   /* One row of the account menu, a link or a button, highlighted on hover and keyboard focus. */

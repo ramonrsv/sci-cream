@@ -23,6 +23,8 @@ import {
   makeUpdatedRecipeContext,
 } from "@/lib/recipe/recipe";
 import { RecipeEditorPanel } from "@/app/_components/recipe-editor-panel";
+import { LAYOUT_EDIT_HINT } from "@/app/_elements/layout-edit-controls";
+import { useNavbarContext } from "@/app/navbar";
 import { GridDebugBar, GridDebugLabel } from "@/app/_elements/grid-debug";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { useSeededWasmResources } from "@/lib/resources/wasm";
@@ -52,7 +54,8 @@ import { STATE_VAL, STATE_SET } from "@/lib/util";
  * The layout is defined as a set of breakpoint-specific configurations, which are passed to
  * `ResponsiveGridLayout` to automatically switch between them based on the container width.
  *
- * All grid items can be resized horizontally and vertically.
+ * Panels stay put until the header's Edit layout is pressed. While editing, each can be moved
+ * by its grip and resized horizontally and vertically; Done or Esc ends it.
  *
  * `RecipeEditor`'s slot toggle opens on the slot retained for it, default 0 ('Recipe'). Loading
  * a recipe into a slot from another route sets it first, see `useOpenCalculator`.
@@ -66,6 +69,9 @@ export function CalculatorView() {
   const { width, containerRef, mounted } = useContainerWidth({ measureBeforeMount: true });
 
   const [wasmResources] = useSeededWasmResources();
+
+  // Moving and resizing is off until the header's Edit layout turns it on.
+  const { editingLayout: editing } = useNavbarContext();
 
   const recipeCtxState = useState(() => makeEmptyRecipeContext());
   const [recipeContext, setRecipeContext] = recipeCtxState;
@@ -166,7 +172,10 @@ export function CalculatorView() {
   };
 
   return (
-    <div ref={containerRef} className="page-gutters">
+    <div
+      ref={containerRef}
+      className={`page-gutters calculator-grid ${editing ? "layout-editing" : ""}`}
+    >
       {mounted && gridDebug && (
         <GridDebugBar
           breakpoint={breakpoint}
@@ -185,7 +194,8 @@ export function CalculatorView() {
           rowHeight={REACT_GRID_ROW_HEIGHT}
           margin={[20, 20]}
           containerPadding={[0, 0]}
-          dragConfig={{ handle: ".drag-handle" }}
+          dragConfig={{ enabled: editing, handle: ".drag-handle" }}
+          resizeConfig={{ enabled: editing }}
         >
           {(Object.entries(panels) as [GridPanelId, ReactNode][]).map(([i, panel]) => (
             <div key={i}>
@@ -194,6 +204,11 @@ export function CalculatorView() {
             </div>
           ))}
         </ResponsiveGridLayout>
+      )}
+      {editing && (
+        <div role="status" id="layout-edit-hint" className="layout-edit-hint">
+          {LAYOUT_EDIT_HINT}
+        </div>
       )}
     </div>
   );

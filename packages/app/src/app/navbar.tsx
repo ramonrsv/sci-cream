@@ -6,7 +6,7 @@ import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { useCanHover } from "@/lib/hooks/use-can-hover";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PanelLeftClose, PanelLeftOpen, RotateCcw, Menu } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Menu } from "lucide-react";
 
 import {
   HEADER_ICON_SIZE,
@@ -26,8 +26,8 @@ import { Logo } from "@/app/_elements/logo";
 import { APP_CONTENT_ID } from "@/lib/app-shell";
 import { DisplaySettings } from "@/app/_elements/display-settings";
 import { AccountMenu } from "@/app/_elements/account-menu";
+import { LayoutEditControls } from "@/app/_elements/layout-edit-controls";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout";
 import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
 import { RUSTDOC_ROUTE } from "@/lib/rustdoc";
 
@@ -44,6 +44,9 @@ const NavbarContext = createContext<{
   isNarrow: boolean;
   /** Primary pointer can hover (mouse/trackpad); drives hover-vs-tap peek interaction. */
   canHover: boolean;
+  /** Whether the calculator's panels can be moved and resized; off until Edit layout is pressed */
+  editingLayout: boolean;
+  setEditingLayout: (editing: boolean) => void;
 }>({
   pinned: false,
   setPinned: () => {},
@@ -53,6 +56,8 @@ const NavbarContext = createContext<{
   closePeek: () => {},
   isNarrow: true,
   canHover: false,
+  editingLayout: false,
+  setEditingLayout: () => {},
 });
 
 /** Hook to access the `NavbarContext` value from any descendant component */
@@ -74,6 +79,7 @@ export function Navbar({ children }: { children: React.ReactNode }) {
 
   const [mounted, setMounted] = useState(false);
   const [peek, setPeek] = useState(false);
+  const [editingLayout, setEditingLayout] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
   const isNarrow = useIsNarrow();
   const canHover = useCanHover();
@@ -119,10 +125,24 @@ export function Navbar({ children }: { children: React.ReactNode }) {
     };
   }, [peek, canHover]);
 
+  // Esc ends layout editing, unless something else open, such as a menu, has already taken it.
+  useEffect(() => {
+    if (!editingLayout) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) setEditingLayout(false);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [editingLayout]);
+
   // Touch devices: navigating dismisses the peek drawer so it doesn't linger over the new page.
+  // Leaving a page ends layout editing, so the calculator is never found unlocked on return.
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     if (!canHover) setPeek(false);
+    setEditingLayout(false);
   }
 
   if (CHROMELESS_ROUTES.some((route) => pathname.startsWith(route))) {
@@ -132,7 +152,18 @@ export function Navbar({ children }: { children: React.ReactNode }) {
 
   return (
     <NavbarContext
-      value={{ pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover }}
+      value={{
+        pinned,
+        setPinned,
+        mounted,
+        peek,
+        openPeek,
+        closePeek,
+        isNarrow,
+        canHover,
+        editingLayout,
+        setEditingLayout,
+      }}
     >
       <div className="flex h-screen flex-col">
         <Header />
@@ -155,11 +186,21 @@ export function Navbar({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Logo, peek and pin buttons, page title, and the display settings and account menu */
+/** Logo, peek and pin buttons, page title, layout buttons, display settings and account menu */
 export function Header() {
   const pathname = usePathname();
-  const { pinned, setPinned, mounted, peek, openPeek, closePeek, isNarrow, canHover } =
-    useContext(NavbarContext);
+  const {
+    pinned,
+    setPinned,
+    mounted,
+    peek,
+    openPeek,
+    closePeek,
+    isNarrow,
+    canHover,
+    editingLayout,
+    setEditingLayout,
+  } = useContext(NavbarContext);
 
   const pageTitle = NAV_ITEM_LIST.find((item) => isNavActive(pathname, item))?.label || "Sci-Cream";
   const iconSize = HEADER_ICON_SIZE;
@@ -172,12 +213,6 @@ export function Header() {
   const spacerWidth = pinned ? HEADER_W_PINNED : HEADER_W_REST;
   const headerWidth = peek ? HEADER_W_PEEK : pinned ? HEADER_W_PINNED : HEADER_W_REST;
   const hoverProps = canHover ? { onMouseEnter: openPeek, onMouseLeave: closePeek } : undefined;
-
-  const handleResetLayout = () => {
-    if (!window.confirm("Reset the calculator layout to its default arrangement?")) return;
-    clearStoredLayouts();
-    dispatchLayoutReset();
-  };
 
   return (
     <header id="header" className={`navbar flex ${HEADER_H} shrink-0 items-center justify-between`}>
@@ -206,18 +241,6 @@ export function Header() {
                 <Menu size={iconSize} />
               </button>
             )}
-            {onCalculator && (
-              <button
-                type="button"
-                title="Reset calculator layout"
-                aria-label="Reset calculator layout"
-                id="reset-layout-button"
-                className="header-button"
-                onClick={handleResetLayout}
-              >
-                <RotateCcw size={iconSize} />
-              </button>
-            )}
             <button
               title={pinned ? "Unpin sidebar" : "Pin sidebar"}
               id="pin-sidebar-button"
@@ -232,12 +255,15 @@ export function Header() {
           </div>
         </div>
       </div>
-      {/* Page title, display settings and account menu */}
+      {/* Page title, the calculator's layout buttons, display settings and account menu */}
       <div className="navbar flex w-full items-center justify-between">
         <h1 className={`${isNarrow && !pinned && !peek ? "" : "m-4"} text-lg font-bold`}>
           {pageTitle}
         </h1>
         <div className="flex items-center gap-1">
+          {onCalculator && (
+            <LayoutEditControls editing={editingLayout} onEditingChange={setEditingLayout} />
+          )}
           <DisplaySettings />
           <AccountMenu />
         </div>
