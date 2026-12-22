@@ -109,7 +109,7 @@ test.describe("Calculator sticky tables", () => {
 
     const pane = page.getByTestId("properties-table-pane");
     const propHead = pane.locator("thead th.table-pin-head"); // pinned "Property" column
-    const firstValueHead = pane.locator("thead th.table-col-header:not(.table-pin-head)").first();
+    const firstValueHead = pane.locator("thead th.list-head:not(.table-pin-head)").first();
 
     // Cap the width so the columns overflow and the pane can scroll horizontally.
     await pane.evaluate((el) => (el.style.maxWidth = "260px"));

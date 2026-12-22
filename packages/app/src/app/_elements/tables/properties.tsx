@@ -4,6 +4,8 @@ import { Fragment, ReactNode } from "react";
 
 import { CategoryBar, propKeyCategory } from "@/app/_elements/category-dot";
 import { PanelHeader } from "@/app/_elements/panel-header";
+import { ShareLine } from "@/app/_elements/share-bar";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
 import { RecipeSummary, effectiveMixTotal, isRecipeEmpty } from "@/lib/recipe/recipe";
 import {
@@ -72,8 +74,10 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
  * When `deltaToggle` is not `Off`, the first recipe (`recipes[0]`) is the baseline: every later
  * (reference) recipe gains an adjacent delta column showing `main - ref`, as absolute or relative.
  *
- * Grouped, a row that totals one source, such as milk solids, leads with a bar in the hue of the
- * ingredient category it comes from, and every other row keeps the bar's room so names line up.
+ * It is an open list: no lines between rows, and the column header over one rule. Grouped, the
+ * header sits left over the names, and a row that totals one source, such as milk solids, leads
+ * with a bar in its ingredient category's hue, every other row keeping the bar's room so names line
+ * up. Such a row also shows its share of the main recipe's mix as a {@link ShareLine} under it.
  */
 export function PropertiesTable({
   recipes,
@@ -123,29 +127,35 @@ export function PropertiesTable({
   const labelCell = (meta: { depth: number; isRollup: boolean } | undefined) => {
     if (meta === undefined) {
       return {
-        className: "table-emphasis table-pin-cell left-0 w-full px-1.25 text-center",
+        className: "list-cell table-pin-cell left-0 w-full px-1.25 text-center font-semibold",
         style: undefined,
       };
     }
     return {
-      className: "table-emphasis table-pin-cell left-0 w-full pr-1.25 text-left",
+      className: "list-cell table-pin-cell left-0 w-full pr-1.25 text-left font-semibold",
       style: {
-        paddingLeft: `${meta.depth * 1 + 0.5}rem`,
+        paddingLeft: `${meta.depth * 1 + 0.75}rem`,
         fontWeight: meta.isRollup ? undefined : "normal",
       },
     };
   };
 
   return (
-    <table className="border-separate border-spacing-0">
+    <table className="w-full border-separate border-spacing-0">
       <thead className="table-sticky-head">
-        <tr className="h-6.5">
-          <th className="table-col-header table-pin-head left-0 w-full px-1.25">Property</th>
+        <tr className="h-7">
+          <th
+            className={`list-head table-pin-head left-0 w-full border-b ${
+              rowMeta === undefined ? "px-1.25" : "px-3 text-left"
+            }`}
+          >
+            Property
+          </th>
           {recipes.map((recipe, i) => (
             <Fragment key={recipe.id}>
-              <th className="table-col-header px-1.25 text-center">{recipe.id}</th>
+              <th className="list-head border-b px-1.25 text-center">{recipe.id}</th>
               {showDelta && i > 0 && (
-                <th className="table-col-header px-1.25 text-center">
+                <th className="list-head border-b px-1.25 text-center">
                   {`${DELTA_GLYPH}${deltaToggle === DeltaToggle.Relative ? " %" : ""}`}
                 </th>
               )}
@@ -156,8 +166,9 @@ export function PropertiesTable({
       <tbody>
         {propKeys.map((propKey, i) => {
           const { className, style } = labelCell(rowMeta?.[i]);
+          const category = rowMeta?.[i]?.isRollup ? propKeyCategory(propKey) : undefined;
           return (
-            <tr key={`${String(propKey)}-${i}`} className="h-6.25">
+            <tr key={`${String(propKey)}-${i}`} className="h-6.5">
               <td className={className} style={style}>
                 {rowMeta === undefined ? (
                   prop_key_as_med_str(propKey)
@@ -167,14 +178,24 @@ export function PropertiesTable({
                     {prop_key_as_med_str(propKey)}
                   </div>
                 )}
+                {category &&
+                isPropKeyQuantity(propKey) &&
+                recipes.length > 0 &&
+                !isRecipeEmpty(main) ? (
+                  <ShareLine
+                    fraction={getMixProperty(main.mixProperties, propKey) / 100}
+                    color={getCssColor(ingredientColor(category))}
+                    className="bottom-px"
+                  />
+                ) : null}
               </td>
               {recipes.map((recipe, i) => (
                 <Fragment key={recipe.id}>
-                  <td className="table-inner-cell comp-val px-1.25">
+                  <td className="list-cell comp-val text-txt-sec px-1.25">
                     {formatCompCell(propKey, recipe.mixProperties, effectiveMixTotal(recipe)!)}
                   </td>
                   {showDelta && i > 0 && (
-                    <td className="table-inner-cell comp-val px-1.25">
+                    <td className="list-cell comp-val text-txt-sec px-1.25">
                       {formatDeltaCell(propKey, recipe)}
                     </td>
                   )}
@@ -325,7 +346,7 @@ export function PropertiesView({
       />
       <div
         data-testid="properties-table-pane"
-        className="min-h-0 flex-1 overflow-auto whitespace-nowrap"
+        className="@container min-h-0 flex-1 overflow-auto whitespace-nowrap"
       >
         <PropertiesTable
           recipes={recipes}

@@ -152,6 +152,64 @@ describe("PropertiesTable", () => {
       }
     });
 
+    it("should line a group row with its share of the main recipe's mix", () => {
+      const recipes = filterActiveSlots(makeMockRecipeContext([RecipeID.Main]).recipes);
+      const propKeys = [PropKey.TotalSolids, PropKey.MilkSolids, PropKey.MilkFat];
+      const { container } = render(
+        <PropertiesTable
+          recipes={recipes}
+          propKeys={propKeys}
+          qtyToggle={QtyToggle.Percentage}
+          rowMeta={[
+            { depth: 0, isRollup: true },
+            { depth: 1, isRollup: true },
+            { depth: 2, isRollup: false },
+          ]}
+        />,
+      );
+      const rows = container.querySelectorAll("tbody tr");
+      const lineOf = (row: Element) => row.querySelector(".share-line");
+
+      const share = getMixProperty(recipes[0].mixProperties, PropKey.MilkSolids) / 100;
+      expect(lineOf(rows[1])).toHaveAttribute("data-share", String(share));
+      // Total solids has no category, and milk fat is not a group row
+      expect(lineOf(rows[0])).toBeNull();
+      expect(lineOf(rows[2])).toBeNull();
+    });
+
+    it("should leave group rows without share lines when there is no recipe", () => {
+      const { container } = render(
+        <PropertiesTable
+          recipes={[]}
+          propKeys={[PropKey.MilkSolids]}
+          qtyToggle={QtyToggle.Percentage}
+          rowMeta={[{ depth: 0, isRollup: true }]}
+        />,
+      );
+      expect(container.querySelector(".share-line")).toBeNull();
+    });
+
+    it("should put the Property header over the names when grouped, centered when flat", () => {
+      const grouped = render(
+        <PropertiesTable
+          recipes={[]}
+          propKeys={[PropKey.MilkSolids]}
+          qtyToggle={QtyToggle.Percentage}
+          rowMeta={[{ depth: 0, isRollup: true }]}
+        />,
+      );
+      expect(grouped.getByRole("columnheader", { name: "Property" })).toHaveClass("text-left");
+      cleanup();
+      const flat = render(
+        <PropertiesTable
+          recipes={[]}
+          propKeys={[PropKey.MilkSolids]}
+          qtyToggle={QtyToggle.Percentage}
+        />,
+      );
+      expect(flat.getByRole("columnheader", { name: "Property" })).not.toHaveClass("text-left");
+    });
+
     it("should leave flat rows without category bars", () => {
       const { container } = render(
         <PropertiesTable
