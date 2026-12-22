@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797963259412,
+  "lastUpdate": 1797963745410,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1035039,6 +1035039,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/3e14ae9eab7930158c6abaa2a5661c64ef125d5d"
         },
         "date": 1797962154250,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3b948e4f0e26ba4b3641975761fbd7a6d105ecd0",
+          "message": "Guard unsaved batch edits on /make\n\nOpening a saved batch from the list replaced the draft without a\nprompt, while New batch asked first. Both now share one confirm.\n\nOn reload, a draft bound to a saved batch showed unsaved changes\nuntil the saved batches were fetched, since its saved copy looked\nmissing. The session resources now say when the batches have\nloaded, and the status dot and Save tint wait for that.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:00:14-05:00",
+          "tree_id": "a30469554ad62d0a41fc7ac92158f2b93c06ad9f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3b948e4f0e26ba4b3641975761fbd7a6d105ecd0"
+        },
+        "date": 1797963632006,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
