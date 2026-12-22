@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797977441023,
+  "lastUpdate": 1797977456827,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -866524,6 +866524,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.36%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6",
+          "message": "Line the Total's lock up with the rows' locks\n\nThe Total's lock-all sat 2px left of the rows' locks: its cell kept a\n4px right padding the rows' cells don't have, and the gap standing in\nfor the rows' remove buttons was 2px narrower than them. On touch,\nwhere the remove buttons are hidden, the gap stayed and put it 22px\nleft. Drop the padding, size the gap to match, and hide it on touch.\n\nAdd an e2e test that the lock-all lines up with a row's lock.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:47:05-05:00",
+          "tree_id": "b46c8d25be4e732e3385ccb7bb6bf20c3fdfb276",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6"
+        },
+        "date": 1797977340379,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68761,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 586403,
+            "range": "±1.03%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 55644,
+            "range": "±0.13%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1217619,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
