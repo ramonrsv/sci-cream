@@ -349,7 +349,7 @@ export function RecipeEditorTable({
             <th className="list-head w-16.5 px-1">Qty (g)</th>
           </tr>
           <tr className="h-7.75">
-            <td className="list-total pr-1 pl-3">
+            <td className="list-total pl-3">
               <div className="flex items-center">
                 <span className="flex-1">
                   Total
@@ -365,7 +365,7 @@ export function RecipeEditorTable({
                 </span>
                 {/* Lock-all: pins every lockable row, or unlocks them once all are locked. It
                     lines up with the rows' lock toggles, with a gap the width of their remove
-                    buttons after it. */}
+                    buttons after it, which goes on touch, as the remove buttons do. */}
                 {canLock && lockableRows.length > 0 && (
                   <>
                     <RowIconButton
@@ -386,7 +386,7 @@ export function RecipeEditorTable({
                         <LockOpen size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
                       )}
                     </RowIconButton>
-                    <span className="mr-0.5 w-4.5 shrink-0" aria-hidden />
+                    <span className="mr-0.5 w-5 shrink-0 pointer-coarse:hidden" aria-hidden />
                   </>
                 )}
               </div>

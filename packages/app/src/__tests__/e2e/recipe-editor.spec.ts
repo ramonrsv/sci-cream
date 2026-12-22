@@ -28,4 +28,16 @@ test.describe("Recipe Editor", () => {
       await expect(qty).not.toHaveValue(before);
     }
   });
+
+  test("the Total's lock-all lines up with the rows' locks", async ({ page, browserName }) => {
+    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+
+    // Locked rows show their locks on touch too, where the remove buttons beside them are hidden
+    await page.getByTestId("recipe-lock-all").click();
+    const lockAll = (await page.getByTestId("recipe-lock-all").boundingBox())!;
+    const rowLock = (await page.getByTestId("recipe-row-0-lock-toggle").boundingBox())!;
+
+    expect(lockAll.x).toBeCloseTo(rowLock.x, 0);
+    expect(lockAll.width).toBeCloseTo(rowLock.width, 0);
+  });
 });
