@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797972512939,
+  "lastUpdate": 1797972518418,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1007218,6 +1007218,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/628372dd010a3f6ad24ba9149501b19d6c372581"
         },
         "date": 1797971290549,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8908e90aa205509c707878801bbabe64c0f1cc26",
+          "message": "Put the editor's grams last, as a filled field\n\nThe grams field sat between the name and the share of the mix, and\nlooked like plain text until hovered, when it took the same grey as\nthe hovered row. On touch, with no hover, nothing marked it as a\nfield, and with a mouse the row's Remove button sat right against it.\n\nMove grams to the end of each row, after Qty (%), and draw it as a\nsoft well in the page's color, a new .filled-input class, so it reads\nas a field at rest without adding lines to the open list. The share\nnow sits between the hover buttons and the field. Batch and Evap take\nthe same fill, and the read-only recipe table follows the editor's\ncolumn order. The e2e helpers find the grams fields by test id.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T15:10:11-05:00",
+          "tree_id": "bc18080a544e0d11d8df4299bcd2d0635f880137",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8908e90aa205509c707878801bbabe64c0f1cc26"
+        },
+        "date": 1797972517435,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
