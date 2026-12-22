@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797910940461,
+  "lastUpdate": 1797910945435,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -995862,6 +995862,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ab2daed0462e5415c3803e7517c5ef43d1e4f124"
         },
         "date": 1797910392187,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "078e8c685e482545cf3bf38549fa58dd34ffee99",
+          "message": "Move theme and grouping into Display settings\n\nTheme and the global Group by were icon menus in the header's left\ncluster, hidden until the sidebar peeked or was pinned. Neither is\nsaved to the account, so they now share a Display settings panel\nbehind a sliders button beside the account button, shown to everyone,\nsigned in or not. The panel says that its settings are kept in this\nbrowser.\n\nThe panel uses SegmentedToggle for both settings, so ThemeSelect and\nGroupBySelect go, with their tests and their visual snapshots. The\ne2e helpers gain setTheme and setGroupBy, which drive the panel, and\nthe specs that reached the old menus use them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:20-05:00",
+          "tree_id": "308f8a07ab331b9f426b307178e8fce3cabaccfc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/078e8c685e482545cf3bf38549fa58dd34ffee99"
+        },
+        "date": 1797910944414,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
