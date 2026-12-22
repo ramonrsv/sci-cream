@@ -25,8 +25,14 @@ import {
 import { RecipeSelect, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
 import { PanelHeader } from "@/app/_elements/panel-header";
 import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
+import { CellLine } from "@/app/_elements/share-bar";
 import { useOrderKeys } from "@/lib/group-by";
-import { applyQtyToggleAndFormat, formatCompositionValue } from "@/lib/comp-value-format";
+import {
+  applyQtyToggle,
+  applyQtyToggleAndFormat,
+  formatCompositionValue,
+} from "@/lib/comp-value-format";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { groupEnabledCompKeys } from "@/lib/sci-cream/sci-cream";
 import { useVisibleRows } from "@/lib/hooks/use-visible-rows";
 import { RECIPE_TOTAL_ROWS, TABLE_BODY_ROW_H_PX, TABLE_COL_HEADER_H_PX } from "@/lib/styles/sizes";
@@ -54,6 +60,11 @@ const DEFAULT_SELECTED_COMPS: Set<CompKey> = new Set([
  * Renders one horizontally-scrollable table: pinned (sticky-left) Ingredient and Qty columns, then
  * a composition-per-ingredient column for each comp key, with a totals row beneath the header. The
  * caller owns the qty-toggle and comp-key selection; the breakdown just renders what it's told.
+ *
+ * It is an open list: no lines between rows, and the header with the total under it, over one rule.
+ * Each value has a {@link CellLine} under it in its ingredient's category hue, as wide as its share
+ * of its column's total, so a column's lines add up to its width. The share is of grams in the mix
+ * whatever the qtyToggle, so the lines stay put when the units change.
  */
 export function CompositionBreakdown({
   recipe,
@@ -84,28 +95,61 @@ export function CompositionBreakdown({
   };
 
   /**
-   * Formats a per-ingredient composition cell value, applying the current qtyToggle, or returns an
-   * empty string if the row has no ingredient.
+   * A per-ingredient composition value in `toggle`'s units (the current qtyToggle by default), or
+   * `undefined` if the row has no ingredient or no value for the comp key
    */
-  const formattedCompCell = (row: IngredientRow, compKey: CompKey) => {
+  const compValue = (row: IngredientRow, compKey: CompKey, toggle: QtyToggle = qtyToggle) => {
     return row.ingredient
-      ? applyQtyToggleAndFormat(
+      ? applyQtyToggle(
           row.ingredient.get_comp(compKey),
           row.quantity,
           recipe.mixTotal,
-          qtyToggle,
+          toggle,
           true,
         )
-      : "";
+      : undefined;
+  };
+
+  /** Formats a per-ingredient composition cell value, or an empty string if there's no ingredient */
+  const formattedCompCell = (row: IngredientRow, compKey: CompKey) => {
+    return row.ingredient ? formatCompositionValue(compValue(row, compKey)) : "";
+  };
+
+  /**
+   * Each comp key's total for the cell lines: the sum of the column's positive values, in grams. It
+   * is not the totals row, which can be less than the cells add up to: that is the mix after
+   * evaporation, which takes off Water, and `NetPAC` can go negative for an ingredient whose HF
+   * exceeds its PAC. Negative cells get no line, and the rest share the total of the positive ones.
+   */
+  const lineTotal = new Map(
+    compKeys.map((compKey) => [
+      compKey,
+      recipe.ingredientRows.reduce(
+        (sum, row) => sum + Math.max(0, compValue(row, compKey, QtyToggle.Quantity) ?? 0),
+        0,
+      ),
+    ]),
+  );
+
+  /**
+   * A line under a cell in its ingredient's category hue, sized by its share of its column's total
+   * in grams, so the lines stay put when the units change
+   */
+  const cellLine = (row: IngredientRow, compKey: CompKey) => {
+    const category = row.ingredient && ingredientCategory(row.ingredient);
+    const grams = compValue(row, compKey, QtyToggle.Quantity);
+    const total = lineTotal.get(compKey) ?? 0;
+    if (category === undefined || grams === undefined || !(grams > 0) || !(total > 0)) return null;
+    return <CellLine fraction={grams / total} color={getCssColor(ingredientColor(category))} />;
   };
 
   // Freeze both axes: `.table-sticky-head` sticks the `<thead>` (header + totals as one layer) and
-  // the pin classes stick Ingredient/Qty left. The Ingredient column is `w-48` (192px) plus its two
-  // 1px side borders, so Qty pins at 194px to stay flush.
+  // the pin classes stick Ingredient/Qty left. The Ingredient column is `w-48` (192px) with no side
+  // borders, so Qty pins at 192px to stay flush.
   const ingPinHead = "table-pin-head left-0";
-  const qtyPinHead = "table-pin-head left-[194px]";
+  const qtyPinHead = "table-pin-head left-48";
   const ingPinCell = "table-pin-cell left-0";
-  const qtyPinCell = "table-pin-cell left-[194px]";
+  const qtyPinCell = "table-pin-cell left-48";
 
   return (
     <div
@@ -116,27 +160,27 @@ export function CompositionBreakdown({
       <table className="border-separate border-spacing-0">
         <thead className="table-sticky-head">
           {/* Ingredient, Qty, and CompKey headers */}
-          <tr className="h-6.5">
-            <th className={`table-col-header ${ingPinHead}`}>
-              <div className="w-48 truncate px-2 text-center">Ingredient</div>
+          <tr className="h-7">
+            <th className={`list-head ${ingPinHead}`}>
+              <div className="w-48 truncate px-3 text-left">Ingredient</div>
             </th>
-            <th className={`table-col-header ${qtyPinHead} px-3`}>
+            <th className={`list-head ${qtyPinHead} px-3`}>
               {`Qty (${qtyToggle == QtyToggle.Percentage ? "%" : "g"})`}
             </th>
             {compKeys.map((compKey) => (
               <th
                 key={compKey}
                 data-comp-key={String(compKey)}
-                className="table-col-header px-1 text-center"
+                className="list-head px-1 text-center"
               >
                 {comp_key_as_med_str(compKey)}
               </th>
             ))}
           </tr>
           {/* Totals row */}
-          <tr className="h-6.25">
-            <td className={`table-total ${ingPinHead} px-1.25 text-center`}>Total</td>
-            <td className={`table-total comp-val ${qtyPinHead} px-1.25`}>
+          <tr className="h-6.5">
+            <td className={`list-total ${ingPinHead} px-3`}>Total</td>
+            <td className={`list-total comp-val ${qtyPinHead} px-1.25`}>
               {qtyToggle === QtyToggle.Percentage
                 ? "100   "
                 : recipe.mixTotal
@@ -147,7 +191,7 @@ export function CompositionBreakdown({
               <td
                 key={compKey}
                 data-comp-key={String(compKey)}
-                className="table-total comp-val px-1"
+                className="list-total comp-val px-1"
               >
                 {formattedTotalCell(compKey)}
               </td>
@@ -157,14 +201,14 @@ export function CompositionBreakdown({
         {/* Ingredients, quantities, and composition values */}
         <tbody>
           {recipe.ingredientRows.slice(0, visibleRows).map((row) => (
-            <tr key={row.index} className="h-6.25">
-              <td className={`table-inner-cell ${ingPinCell} p-0`}>
-                <div className="flex w-48 items-center gap-1.5 px-2" title={row.name}>
+            <tr key={row.index} className="h-6.5">
+              <td className={`list-cell ${ingPinCell} p-0`}>
+                <div className="flex w-48 items-center gap-2 px-3" title={row.name}>
                   <CategoryDot category={row.ingredient && ingredientCategory(row.ingredient)} />
                   <span className="truncate">{row.name}</span>
                 </div>
               </td>
-              <td className={`table-inner-cell comp-val ${qtyPinCell} px-2`}>
+              <td className={`list-cell comp-val ${qtyPinCell} px-2`}>
                 {row.quantity && recipe.mixTotal
                   ? qtyToggle === QtyToggle.Percentage
                     ? formatCompositionValue((row.quantity / recipe.mixTotal) * 100)
@@ -175,9 +219,10 @@ export function CompositionBreakdown({
                 <td
                   key={compKey}
                   data-comp-key={String(compKey)}
-                  className="table-inner-cell comp-val px-1"
+                  className="list-cell comp-val text-txt-sec relative px-1"
                 >
                   {formattedCompCell(row, compKey)}
+                  {cellLine(row, compKey)}
                 </td>
               ))}
             </tr>

@@ -74,6 +74,41 @@ describe("CompositionTable", () => {
     });
   });
 
+  describe("Open list", () => {
+    it("should line a group row with its share of the ingredient", () => {
+      const composition = WASM_BRIDGE.get_ingredient_by_name("Whole Milk").composition;
+      const { container } = render(
+        <CompositionTable
+          composition={composition}
+          compKeys={[CompKey.MilkSolids, CompKey.MilkFat]}
+          rowMeta={[
+            { depth: 0, isRollup: true },
+            { depth: 1, isRollup: false },
+          ]}
+        />,
+      );
+      const rows = container.querySelectorAll("tbody tr");
+      const share = composition.get(CompKey.MilkSolids) / 100;
+
+      expect(rows[0].querySelector(".share-line")).toHaveAttribute("data-share", String(share));
+      expect(rows[1].querySelector(".share-line")).toBeNull();
+    });
+
+    it("should put the Property header over the names when grouped, centered when flat", () => {
+      const grouped = render(
+        <CompositionTable
+          composition={new Composition()}
+          compKeys={[CompKey.MilkSolids]}
+          rowMeta={[{ depth: 0, isRollup: true }]}
+        />,
+      );
+      expect(grouped.getByRole("columnheader", { name: "Property" })).toHaveClass("text-left");
+      cleanup();
+      render(<CompositionTable composition={new Composition()} compKeys={[CompKey.MilkSolids]} />);
+      expect(screen.getByRole("columnheader", { name: "Property" })).not.toHaveClass("text-left");
+    });
+  });
+
   describe("Cell Values", () => {
     it("should display non-empty formatted values for a non-empty composition", () => {
       const composition = getWholeMilkComposition();

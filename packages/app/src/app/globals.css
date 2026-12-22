@@ -350,6 +350,13 @@ body {
     width: calc((100cqw - 1.5rem) * var(--share));
   }
 
+  /* A cell's share of its column's total, as a line under the cell: set `--share` (0 to 1) and a
+     background color. It sits in the cell, made `relative`, and grows from its left. */
+  .cell-line {
+    @apply pointer-events-none absolute bottom-px left-1 h-0.5 min-w-0.75 rounded-full;
+    width: calc((100% - 0.5rem) * var(--share));
+  }
+
   /* Typography */
   .comp-val {
     @apply text-center font-mono whitespace-pre;

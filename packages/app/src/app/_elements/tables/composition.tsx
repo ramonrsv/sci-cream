@@ -4,6 +4,8 @@ import { ReactNode } from "react";
 
 import { PanelHeader } from "@/app/_elements/panel-header";
 import { CategoryBar, compKeyCategory } from "@/app/_elements/category-dot";
+import { ShareLine } from "@/app/_elements/share-bar";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import {
@@ -25,7 +27,12 @@ import { CompKey, Composition, comp_key_as_med_str } from "@workspace/sci-cream"
  * Bare presentational table showing the composition values of a single ingredient.
  *
  * Rows are the provided `compKeys`, values are read from `composition` via `Composition.get` and
- * displayed as g/100g of ingredient. The caller owns key filtering and any scroll/size chrome.
+ * displayed as g/100g of ingredient. The caller owns key filtering and any scroll/size chrome; it
+ * puts the table in an `@container` as wide as the table, for the share lines.
+ *
+ * It is an open list: no lines between rows, and the column header over one rule. Grouped, the
+ * header sits left over the names, and a roll-up row with a category, such as milk solids, shows
+ * its share of the ingredient as a {@link ShareLine} under it.
  */
 export function CompositionTable({
   composition,
@@ -54,30 +61,37 @@ export function CompositionTable({
   /** Class + style for a property label cell, indenting/emphasizing grouped rows when grouped. */
   const labelCell = (meta: { depth: number; isRollup: boolean } | undefined) => {
     if (meta === undefined) {
-      return { className: "table-emphasis w-full px-1.25 text-center", style: undefined };
+      return { className: "list-cell w-full px-1.25 text-center font-semibold", style: undefined };
     }
     return {
-      className: "table-emphasis w-full pr-1.25 text-left",
+      className: "list-cell relative w-full pr-1.25 text-left font-semibold",
       style: {
-        paddingLeft: `${meta.depth * 1 + 0.5}rem`,
+        paddingLeft: `${meta.depth * 1 + 0.75}rem`,
         fontWeight: meta.isRollup ? undefined : "normal",
       },
     };
   };
 
   return (
-    <table className="border-separate border-spacing-0">
+    <table className="w-full border-separate border-spacing-0">
       <thead className="table-sticky-head">
-        <tr className="h-6.5">
-          <th className="table-col-header w-full px-1.25">Property</th>
-          <th className="table-col-header px-1.25 text-center">g / 100g</th>
+        <tr className="h-7">
+          <th
+            className={`list-head w-full border-b ${
+              rowMeta === undefined ? "px-1.25" : "px-3 text-left"
+            }`}
+          >
+            Property
+          </th>
+          <th className="list-head border-b px-1.25 text-center">g / 100g</th>
         </tr>
       </thead>
       <tbody>
         {compKeys.map((compKey, i) => {
           const { className, style } = labelCell(rowMeta?.[i]);
+          const category = rowMeta?.[i]?.isRollup ? compKeyCategory(compKey) : undefined;
           return (
-            <tr key={`${String(compKey)}-${i}`} className="h-6.25">
+            <tr key={`${String(compKey)}-${i}`} className="h-6.5">
               <td className={className} style={style}>
                 {rowMeta === undefined ? (
                   comp_key_as_med_str(compKey)
@@ -87,8 +101,15 @@ export function CompositionTable({
                     {comp_key_as_med_str(compKey)}
                   </div>
                 )}
+                {category && composition.get(compKey) > 0 ? (
+                  <ShareLine
+                    fraction={composition.get(compKey) / 100}
+                    color={getCssColor(ingredientColor(category))}
+                    className="bottom-px"
+                  />
+                ) : null}
               </td>
-              <td className="table-inner-cell comp-val px-1.25">{formattedCell(compKey)}</td>
+              <td className="list-cell comp-val text-txt-sec px-1.25">{formattedCell(compKey)}</td>
             </tr>
           );
         })}
@@ -170,7 +191,7 @@ export function CompositionView({
         toolbarPrefix={toolbarPrefix}
         settings={{ content: settings, changed: compsFilterState[STATE_VAL] !== KeyFilter.Active }}
       />
-      <div className="min-h-0 flex-1 overflow-y-auto whitespace-nowrap">
+      <div className="@container min-h-0 flex-1 overflow-y-auto whitespace-nowrap">
         <CompositionTable composition={composition} compKeys={compKeys} rowMeta={rowMeta} />
       </div>
     </div>

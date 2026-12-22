@@ -286,6 +286,83 @@ describe("CompositionBreakdown", () => {
     });
   });
 
+  // ---- Cell lines ------------------------------------------------------------------------------
+
+  describe("Cell lines", () => {
+    /** The `data-share` of each cell line in the breakdown's body */
+    const lineShares = (container: HTMLElement) =>
+      Array.from(
+        container.querySelectorAll<HTMLElement>("#composition-breakdown-table tbody .cell-line"),
+      ).map((line) => Number(line.dataset.share));
+
+    it("should line each value by its share of its column's total", () => {
+      const recipe = makeMockRecipeContext([RecipeID.Main]).recipes[0];
+      const { container } = render(
+        <CompositionBreakdown
+          recipe={recipe}
+          compKeys={[CompKey.TotalSolids]}
+          qtyToggle={QtyToggle.Quantity}
+        />,
+      );
+      const shares = lineShares(container);
+
+      expect(shares.length).toBeGreaterThan(1);
+      expect(shares.every((share) => share > 0 && share < 1)).toBe(true);
+      expect(shares.reduce((sum, share) => sum + share, 0)).toBeCloseTo(1, 6);
+    });
+
+    it("should keep the lines when the units change", () => {
+      const recipe = makeMockRecipeContext([RecipeID.Main]).recipes[0];
+      const sharesFor = (qtyToggle: QtyToggle) => {
+        const { container, unmount } = render(
+          <CompositionBreakdown
+            recipe={recipe}
+            compKeys={[CompKey.TotalSolids]}
+            qtyToggle={qtyToggle}
+          />,
+        );
+        const shares = lineShares(container);
+        unmount();
+        return shares;
+      };
+
+      const grams = sharesFor(QtyToggle.Quantity);
+      expect(sharesFor(QtyToggle.Composition)).toEqual(grams);
+      expect(sharesFor(QtyToggle.Percentage)).toEqual(grams);
+    });
+
+    it("should leave negative values without lines and share out the positive ones", () => {
+      const recipe = makeMockRecipeContext([RecipeID.Main]).recipes[0];
+      const netPac = recipe.ingredientRows
+        .filter((row) => row.ingredient && row.quantity)
+        .map((row) => row.ingredient!.get_comp(CompKey.NetPAC));
+      const { container } = render(
+        <CompositionBreakdown
+          recipe={recipe}
+          compKeys={[CompKey.NetPAC]}
+          qtyToggle={QtyToggle.Quantity}
+        />,
+      );
+      const shares = lineShares(container);
+
+      expect(netPac.some((value) => value < 0)).toBe(true);
+      expect(shares).toHaveLength(netPac.filter((value) => value > 0).length);
+      expect(shares.reduce((sum, share) => sum + share, 0)).toBeCloseTo(1, 6);
+    });
+
+    it("should leave the totals row without lines", () => {
+      const recipe = makeMockRecipeContext([RecipeID.Main]).recipes[0];
+      const { container } = render(
+        <CompositionBreakdown
+          recipe={recipe}
+          compKeys={[CompKey.TotalSolids]}
+          qtyToggle={QtyToggle.Quantity}
+        />,
+      );
+      expect(container.querySelector("#composition-breakdown-table thead .cell-line")).toBeNull();
+    });
+  });
+
   // ---- Composition Values --------------------------------------------------------------------
 
   describe("Composition Values", () => {

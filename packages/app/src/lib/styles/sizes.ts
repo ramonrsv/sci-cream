@@ -117,10 +117,10 @@ export const STD_COMPONENT_H_PX = 596;
 // be updated alongside those classes. Callers compose their own `<thead>` height from these;
 // `useVisibleRows` divides by them, so being a few px out only ever gains or loses a single row.
 
-/** Rendered height (px) of a table's column-header `<tr>` (its `h-6.5`). */
-export const TABLE_COL_HEADER_H_PX = 26;
-/** Rendered height (px) of a table's body or totals `<tr>` (their `h-6.25`). */
-export const TABLE_BODY_ROW_H_PX = 25;
+/** Rendered height (px) of a table's column-header `<tr>` (its `h-7`). */
+export const TABLE_COL_HEADER_H_PX = 28;
+/** Rendered height (px) of a table's body or totals `<tr>` (their `h-6.5`). */
+export const TABLE_BODY_ROW_H_PX = 26;
 
 // ----  Ingredient picker list metrics ------------------------------------------------------------
 
