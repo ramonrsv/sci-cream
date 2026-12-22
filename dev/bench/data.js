@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797975240564,
+  "lastUpdate": 1797975246616,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1008406,6 +1008406,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8908e90aa205509c707878801bbabe64c0f1cc26"
         },
         "date": 1797972517435,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b42756e0a0fcae7488cee39ef5feacdd88ee26c4",
+          "message": "Show editor grams arrows only once focused\n\nA click to edit a row's grams near the field's right end could land\non a step arrow, which shows on hover, and change the value. Hide the\narrows, and let clicks pass through them, until the field has focus,\nso the first click always puts the cursor in the text. Set them 5px\napart from the value, and move the Total's grams to match.\n\nChrome and Safari keep the arrows' room at rest, so the text holds\nstill. Firefox's arrows can't be styled or moved, so it shows none,\nand keeps the same room after the value.\n\nAdd an e2e test that a first click on the arrows only focuses.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:04:39-05:00",
+          "tree_id": "f10333fe7f0b003cd6385cf27e5f926a51d0cca5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b42756e0a0fcae7488cee39ef5feacdd88ee26c4"
+        },
+        "date": 1797975245506,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
