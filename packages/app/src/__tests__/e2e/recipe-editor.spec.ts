@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 
 import { RecipeID } from "@/__tests__/assets";
-import { getIngredientQtyInputAtIdx, goToPageAndPasteRecipes } from "@/__tests__/e2e/util";
+import {
+  fillRecipeAndWaitForUpdate,
+  getIngredientQtyInputAtIdx,
+  goToPageAndWaitFor,
+} from "@/__tests__/e2e/util";
 
 test.describe("Recipe Editor", () => {
   test("a click on a grams field's arrows first only focuses it, without stepping", async ({
@@ -9,7 +13,8 @@ test.describe("Recipe Editor", () => {
     browserName,
     isMobile,
   }) => {
-    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+    await goToPageAndWaitFor(page, "/calculator");
+    await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
 
     const qty = getIngredientQtyInputAtIdx(page, 2);
     const before = await qty.inputValue();
@@ -29,8 +34,9 @@ test.describe("Recipe Editor", () => {
     }
   });
 
-  test("the Total's lock-all lines up with the rows' locks", async ({ page, browserName }) => {
-    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+  test("the Total's lock-all lines up with the rows' locks", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+    await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
 
     // Locked rows show their locks on touch too, where the remove buttons beside them are hidden
     await page.getByTestId("recipe-lock-all").click();
