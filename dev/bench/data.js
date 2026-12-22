@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797971302888,
+  "lastUpdate": 1797971330148,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862772,6 +862772,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.77%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "628372dd010a3f6ad24ba9149501b19d6c372581",
+          "message": "Move composition tables to the open list\n\nRestyle the Breakdown panel and the ingredient Composition table to\nmatch Properties: 26px rows, an uppercase 28px list header, no row\nlines, and names lined up with the category bars.\n\nIn the Breakdown, each cell is underlined by its share of the\ncolumn's total, in the ingredient's category color, so a column's\nlines add up to its width. The share is of grams in the mix whatever\nthe units shown, from the same value the cell formats. Negative\nNetPAC cells get no line, and the rest share the total of the\npositive ones.\n\nIn the ingredient Composition table, category group rows get a share\nline for their g/100g, like the Properties group rows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T14:17:43-05:00",
+          "tree_id": "0cc40ce0b0e284185883cc6fac4e758111f4205a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/628372dd010a3f6ad24ba9149501b19d6c372581"
+        },
+        "date": 1797971212084,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70610,
+            "range": "±1.02%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 593018,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 55566,
+            "range": "±0.19%",
+            "unit": "ops/sec",
+            "extra": "101 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1178008,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
