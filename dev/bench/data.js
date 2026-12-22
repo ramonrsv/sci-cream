@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797920550409,
+  "lastUpdate": 1797920556747,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -981896,6 +981896,120 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.54,
             "range": "0.40",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f9338621f73fb2f87a475f218cbad5bbd4a8825",
+          "message": "Benchmark cold page loads over a slow network\n\nThe page-load benches reuse a warm, unthrottled context, so none shows\nwhat a first visit waits for. The bundle bench counts only a route's\n.js and .css, so a .wasm shipped as its own file would leave its totals\nwhile still being downloaded.\n\nAdd a test to the web vitals bench that loads /calculator and a blog\npost with an empty cache, in a new context each time, over Lighthouse's\nslow 4G, throttled through Chromium's DevTools protocol. It tracks LCP,\nhydration, and the KB downloaded, any .wasm included. Three runs per\npage suffice, as they agree within about 2%.\n\nBoth tests write one results file, so they run in serial mode, where a\nretry reruns both. The CI job stays track-only, and takes about a\nminute longer.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:30:57-05:00",
+          "tree_id": "f6d10b59563fa590c318f070b88fd1ad2d3abfdc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f9338621f73fb2f87a475f218cbad5bbd4a8825"
+        },
+        "date": 1797920454648,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 54.05,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.18,
+            "range": "5.59",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.12,
+            "range": "5.58",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 115,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 115,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 50.57,
+            "range": "5.71",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.39,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6401.2,
+            "range": "5.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1307.17,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6500,
+            "range": "11.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6199.2,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1318.46,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 800,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
