@@ -26,6 +26,7 @@ function mockUserIngredientSpecs(userIngredientSpecs: IngredientTransfer[]) {
     refreshUserRecipes: vi.fn().mockResolvedValue(undefined),
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
     savedBatches: [],
+    savedBatchesLoaded: true,
     refreshUserBatches: vi.fn().mockResolvedValue(undefined),
   } satisfies SessionResources);
 }

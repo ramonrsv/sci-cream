@@ -24,6 +24,11 @@ export interface SessionResources {
   savedRecipes: SavedRecipeJson[];
   /** The user's saved batches, fetched once per session and refreshed after mutations. */
   savedBatches: SavedBatchJson[];
+  /**
+   * Whether {@link savedBatches} has been fetched at least once. Until then an empty list means
+   * "not here yet", not "none", so nothing can be compared against a saved batch.
+   */
+  savedBatchesLoaded: boolean;
   /** Re-fetch and reseed the user's ingredient specs (call after an ingredient mutation). */
   refreshUserIngredients: () => Promise<void>;
   /** Re-fetch the user's saved recipes into the shared cache (call after a recipe mutation). */
@@ -53,6 +58,7 @@ export const SessionResourcesContext = createContext<SessionResources>({
   userIngredientSpecs: [],
   savedRecipes: [],
   savedBatches: [],
+  savedBatchesLoaded: false,
   refreshUserIngredients: () => Promise.resolve(),
   refreshUserRecipes: () => Promise.resolve(),
   refreshUserBatches: () => Promise.resolve(),

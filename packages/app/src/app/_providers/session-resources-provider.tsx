@@ -55,6 +55,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
   const [userIngredientSpecs, setUserIngredientSpecs] = useState<IngredientTransfer[]>([]);
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipeJson[]>([]);
   const [savedBatches, setSavedBatches] = useState<SavedBatchJson[]>([]);
+  const [savedBatchesLoaded, setSavedBatchesLoaded] = useState(false);
 
   /** Cache the user's specs, then rebuild the bridge: embedded baseline, their specs over it. */
   const applyUserIngredients = useCallback(
@@ -87,7 +88,10 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
 
   const refreshUserBatches = useCallback(async () => {
     if (!email) return;
-    await applyFetch("batches", fetchAllUserBatches, setSavedBatches);
+    await applyFetch("batches", fetchAllUserBatches, (rows) => {
+      setSavedBatches(rows);
+      setSavedBatchesLoaded(true);
+    });
   }, [email]);
 
   // Fetch once per session, keyed on email so a flickering `useSession` can't re-fire the effect.
@@ -107,6 +111,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
     wasmResourcesState,
     savedRecipes,
     savedBatches,
+    savedBatchesLoaded,
     userIngredientSpecs,
     refreshUserRecipes,
     refreshUserBatches,

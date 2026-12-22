@@ -31,6 +31,7 @@ import {
 import { getLocalStorage, setLocalStorage } from "@/lib/local-storage";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { CategoryColor } from "@/lib/styles/colors";
+import { selectionFromSavedBatch } from "@/lib/batch/builder";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
 
 vi.mock("next-auth/react", () => ({ useSession: vi.fn() }));
@@ -61,13 +62,21 @@ function setSessionEmail(email: string | null) {
   } as unknown as ReturnType<typeof useSession>);
 }
 
-/** Point `useSessionResources` at the given saved batches and recipes; the rest are stubs. */
-function setSavedBatches(savedBatches: SavedBatchJson[], savedRecipes: SavedRecipeJson[] = []) {
+/**
+ * Point `useSessionResources` at the given saved batches and recipes; the rest are stubs. The
+ * batches count as fetched unless `savedBatchesLoaded` says otherwise.
+ */
+function setSavedBatches(
+  savedBatches: SavedBatchJson[],
+  savedRecipes: SavedRecipeJson[] = [],
+  savedBatchesLoaded = true,
+) {
   vi.mocked(useSessionResources).mockReturnValue({
     wasmResourcesState: [] as unknown as SessionResources["wasmResourcesState"],
     userIngredientSpecs: [],
     savedRecipes,
     savedBatches,
+    savedBatchesLoaded,
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
     refreshUserRecipes: vi.fn().mockResolvedValue(undefined),
     refreshUserBatches: vi.fn().mockResolvedValue(undefined),
@@ -539,10 +548,10 @@ describe("MakeRecipeView — loading a saved batch", () => {
     updatedAt: "",
   };
 
-  /** Render signed-in with SAVED available, then load it into the editor via the list. */
-  async function renderAndLoad() {
+  /** Render signed-in with SAVED (and any others) available, then load it via the list. */
+  async function renderAndLoad(savedBatches: SavedBatchJson[] = [SAVED]) {
     setSessionEmail("owner@example.com");
-    setSavedBatches([SAVED]);
+    setSavedBatches(savedBatches);
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-editor");
     fireEvent.click(screen.getByTestId("batch-open-7"));
@@ -667,6 +676,78 @@ describe("MakeRecipeView — loading a saved batch", () => {
     fireEvent.click(screen.getByTestId("new-batch-button"));
     expect(confirmSpy).toHaveBeenCalled();
     expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toBeInTheDocument();
+  });
+
+  it("confirms before opening another batch over unsaved edits, keeping them on dismiss", async () => {
+    const other: SavedBatchJson = { ...SAVED, id: 8, title: "Other batch" };
+    await renderAndLoad([SAVED, other]);
+
+    fireEvent.change(screen.getByTestId("batch-title"), {
+      target: { value: "Loaded batch (edited)" },
+    });
+
+    // Dismissed: the edited draft survives, still bound to the batch it came from.
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    fireEvent.click(screen.getByTestId("batch-open-8"));
+    expect(confirmSpy).toHaveBeenCalledWith(expect.stringContaining('open "Other batch"'));
+    expect(screen.getByTestId("batch-title")).toHaveValue("Loaded batch (edited)");
+    expect(screen.getByTestId("batch-list-item-7")).toHaveAttribute("aria-current", "true");
+
+    // Confirmed: the other batch replaces the draft.
+    confirmSpy.mockReturnValue(true);
+    fireEvent.click(screen.getByTestId("batch-open-8"));
+    await waitFor(() =>
+      expect(screen.getByTestId("batch-list-item-8")).toHaveAttribute("aria-current", "true"),
+    );
+    expect(screen.getByTestId("batch-title")).toHaveValue("Other batch");
+  });
+
+  it("confirms before opening a batch over an unsaved, unbound draft", async () => {
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+    ]);
+    setSessionEmail("owner@example.com");
+    setSavedBatches([SAVED]);
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    fireEvent.click(screen.getByTestId("batch-open-7"));
+    expect(confirmSpy).toHaveBeenCalled();
+    expect(screen.getByTestId("batch-list-item-7")).not.toHaveAttribute("aria-current");
+  });
+
+  it("opens another batch without a prompt when the loaded one is unchanged", async () => {
+    const other: SavedBatchJson = { ...SAVED, id: 8, title: "Other batch" };
+    await renderAndLoad([SAVED, other]);
+
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    fireEvent.click(screen.getByTestId("batch-open-8"));
+    expect(confirmSpy).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.getByTestId("batch-list-item-8")).toHaveAttribute("aria-current", "true"),
+    );
+  });
+
+  it("shows no unsaved changes for a bound draft until the saved batches arrive", async () => {
+    // A reload restores the draft bound to batch 7 before the saved batches are fetched.
+    setLocalStorage(STORAGE_KEYS.makeRecipeBatch, selectionFromSavedBatch(SAVED));
+    setSessionEmail("owner@example.com");
+    setSavedBatches([], [], false);
+    const { rerender } = render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+
+    // Not known yet: the dot stays a hidden placeholder and the Save control is not amber.
+    expect(screen.getByTestId("batch-status-dot")).toHaveAttribute("aria-hidden", "true");
+    const save = screen.getByTestId("save-batch-button");
+    expect(save.querySelector(".text-amber-500")).toBeNull();
+
+    // Once they arrive, the draft compares equal to its saved copy and reads "Saved".
+    setSavedBatches([SAVED]);
+    rerender(<MakeRecipeView />);
+    expect(screen.getByTestId("batch-status-dot")).toHaveAttribute("aria-label", "Saved");
+    expect(save.querySelector(".text-amber-500")).toBeNull();
   });
 
   it("offers delete only once a batch is loaded", async () => {

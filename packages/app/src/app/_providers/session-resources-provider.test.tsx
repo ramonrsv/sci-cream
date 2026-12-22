@@ -10,6 +10,7 @@ import { fetchAllUserBatches } from "@/lib/data/batches";
 
 import { SessionResourcesProvider } from "./session-resources-provider";
 import { useSessionResources } from "@/lib/resources/session";
+import { DataError } from "@/lib/result";
 
 // ---------------------------------------------------------------------------
 // Mocks — the real WASM module is used so the provider builds a genuine bridge.
@@ -64,6 +65,16 @@ function Consumer() {
     <button type="button" onClick={() => void refreshUserRecipes()}>
       recipes:{savedRecipes.length}
     </button>
+  );
+}
+
+/** Test consumer that surfaces whether the saved batches have been fetched yet. */
+function BatchesConsumer() {
+  const { savedBatches, savedBatchesLoaded } = useSessionResources();
+  return (
+    <p>
+      batches:{savedBatches.length}:{savedBatchesLoaded ? "loaded" : "pending"}
+    </p>
   );
 }
 
@@ -122,6 +133,45 @@ describe("SessionResourcesProvider", () => {
       expect(fetchAllUserIngredientSpecs).toHaveBeenCalledWith();
       expect(fetchAllUserBatches).toHaveBeenCalledWith();
     });
+  });
+
+  it("marks the saved batches loaded only once their fetch has resolved", async () => {
+    mockSignedIn();
+    let resolveFetch: (value: Awaited<ReturnType<typeof fetchAllUserBatches>>) => void = () => {};
+    vi.mocked(fetchAllUserBatches).mockReturnValue(
+      new Promise((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    render(
+      <SessionResourcesProvider>
+        <BatchesConsumer />
+      </SessionResourcesProvider>,
+    );
+
+    // Fetch in flight: an empty list here means "not here yet", not "none".
+    await waitFor(() => expect(fetchAllUserBatches).toHaveBeenCalled());
+    expect(screen.getByText("batches:0:pending")).toBeInTheDocument();
+
+    resolveFetch({ ok: true, value: [] });
+    expect(await screen.findByText("batches:0:loaded")).toBeInTheDocument();
+  });
+
+  it("leaves the saved batches unloaded when their fetch is refused", async () => {
+    mockSignedIn();
+    vi.mocked(fetchAllUserBatches).mockResolvedValue({
+      ok: false,
+      error: DataError.Unauthenticated,
+    });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <SessionResourcesProvider>
+        <BatchesConsumer />
+      </SessionResourcesProvider>,
+    );
+
+    await waitFor(() => expect(fetchAllUserBatches).toHaveBeenCalled());
+    expect(screen.getByText("batches:0:pending")).toBeInTheDocument();
   });
 
   it("refreshUserRecipes re-fetches into the shared saved-recipes cache", async () => {

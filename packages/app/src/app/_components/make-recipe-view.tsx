@@ -83,7 +83,8 @@ function BatchErrorNotice({ message }: { message: string }) {
  */
 export function MakeRecipeView() {
   const [state, setState] = useState<ViewState>({ status: "decoding" });
-  const { savedRecipes, savedBatches, refreshUserBatches } = useSessionResources();
+  const { savedRecipes, savedBatches, savedBatchesLoaded, refreshUserBatches } =
+    useSessionResources();
   const signedIn = useSignedIn();
 
   /** Why the last batch action was refused; cleared as the next one starts. */
@@ -108,9 +109,6 @@ export function MakeRecipeView() {
   );
   const favouritesFilterState = useFavouritesFilterState(STORAGE_KEYS.makeRecipeBatch);
   const [favouritesOnly] = favouritesFilterState;
-
-  /** Seed the working draft from a saved batch, binding it for update-in-place on the next save. */
-  const loadBatch = (saved: SavedBatchJson) => setSelection(selectionFromSavedBatch(saved));
 
   // Read the fragment on mount and whenever it changes; an absent fragment means owner mode
   useEffect(() => {
@@ -150,23 +148,36 @@ export function MakeRecipeView() {
 
   const batch = state.status === "link" ? state.batch : ownerBatch;
 
+  // Whether a bound draft can be compared yet: before the saved batches arrive, its saved copy
+  // looks missing, which would read as unsaved changes on every reload.
+  const boundStateKnown = selection.savedBatchId !== undefined && savedBatchesLoaded;
+
   // A bound batch that has diverged from its saved copy — the Save control flags it amber.
   const batchDirty =
-    selection.savedBatchId !== undefined &&
-    batchHasUnsavedChanges(ownerBatch, selection.savedBatchId, savedBatches);
+    boundStateKnown && batchHasUnsavedChanges(ownerBatch, selection.savedBatchId, savedBatches);
 
   /**
-   * Discard the working selection and start an empty batch. Confirm first when that would lose
-   * unsaved work — an unbound draft with any content, or a bound one edited since it was loaded.
+   * Whether the working draft may be replaced: true when nothing would be lost, else the user's
+   * answer. Unsaved work is an unbound draft with any content, or a bound one edited since it was
+   * loaded. Before the saved batches arrive a bound draft with content counts, to be safe.
    */
+  const confirmDiscard = (next: string): boolean =>
+    !batchHasUnsavedChanges(ownerBatch, selection.savedBatchId, savedBatches) ||
+    window.confirm(`Discard unsaved changes and ${next}?`);
+
+  /** Discard the working selection and start an empty batch, confirming first if work is lost. */
   const handleNewBatch = () => {
-    if (
-      batchHasUnsavedChanges(ownerBatch, selection.savedBatchId, savedBatches) &&
-      !window.confirm("Discard unsaved changes and start a new batch?")
-    ) {
-      return;
-    }
+    if (!confirmDiscard("start a new batch")) return;
     setSelection(makeEmptySelection());
+  };
+
+  /**
+   * Seed the working draft from a saved batch, binding it for update-in-place on the next save.
+   * Confirms first like {@link handleNewBatch}, since loading replaces the draft just the same.
+   */
+  const loadBatch = (saved: SavedBatchJson) => {
+    if (!confirmDiscard(`open "${saved.title || "Untitled batch"}"`)) return;
+    setSelection(selectionFromSavedBatch(saved));
   };
 
   /** Delete the saved batch being edited; unbind the draft but keep its rows for re-saving. */
@@ -257,11 +268,7 @@ export function MakeRecipeView() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            <SaveStatusDot
-              bound={selection.savedBatchId !== undefined}
-              dirty={batchDirty}
-              testId="batch-status-dot"
-            />
+            <SaveStatusDot bound={boundStateKnown} dirty={batchDirty} testId="batch-status-dot" />
             <h2 className="text-primary text-base font-semibold">
               {batch.title || "Weighing checklist"}
             </h2>
