@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797916812873,
+  "lastUpdate": 1797917679999,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -799243,6 +799243,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 632,
             "range": "33.25",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "271019ff11913fec2f20ac687da3f77b11feacfe",
+          "message": "Test the admin's account menu\n\nThe Moderation queue item is the only part of the account menu that\ndepends on who is signed in, so nothing caught it going missing. A\nnew visual test signs in as seeded test user A, the one admin, opens\nthe menu in light and dark, checks that Moderation queue links to\n/admin/reports, and screenshots the open menu.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:27:50-05:00",
+          "tree_id": "492c9fc43d89e6abd738b3093013af73aaf755c2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/271019ff11913fec2f20ac687da3f77b11feacfe"
+        },
+        "date": 1797917487507,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.88,
+            "range": "3.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 37,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 59.5,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2348.63,
+            "range": "47.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 383,
+            "range": "8.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 398.25,
+            "range": "4.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 764.25,
+            "range": "9.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 36601.38,
+            "range": "79.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.82,
+            "range": "1.17",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.98,
+            "range": "0.72",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 86.89,
+            "range": "22.40",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 757.63,
+            "range": "27.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 125.13,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 74.75,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 43.88,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 286.63,
+            "range": "13.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120,
+            "range": "5.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.36,
+            "range": "0.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.95,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 787.88,
+            "range": "36.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 831,
+            "range": "48.81",
             "unit": "ms"
           }
         ]
