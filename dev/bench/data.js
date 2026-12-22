@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797910347636,
+  "lastUpdate": 1797910374666,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -853938,6 +853938,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.68%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ab2daed0462e5415c3803e7517c5ef43d1e4f124",
+          "message": "Fix panel flicker on page load and resize\n\nuseElementSize drew each new size a frame late: the first paint had\nno size, and each resize rendered on the frame after the observer\nfired. Render in a layout effect and flush the observer's update\nsynchronously, so every size is painted in the frame it was measured.\n\nThe Compare chart's box could also scroll. While shrinking, the plot\ndrawn for the old size overflowed it for a moment, and Chrome showed\nscrollbars, so the chart was measured too small and drawn twice. Only\nlet the box scroll when the rows can't shrink to fit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:20-05:00",
+          "tree_id": "52e90f73817c31470096d49b45579d0d28a6b676",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ab2daed0462e5415c3803e7517c5ef43d1e4f124"
+        },
+        "date": 1797910216849,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 42792,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 429638,
+            "range": "±0.93%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31940,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 803592,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
