@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797920925424,
+  "lastUpdate": 1797921529899,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -800090,6 +800090,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 831,
             "range": "48.81",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5f9338621f73fb2f87a475f218cbad5bbd4a8825",
+          "message": "Benchmark cold page loads over a slow network\n\nThe page-load benches reuse a warm, unthrottled context, so none shows\nwhat a first visit waits for. The bundle bench counts only a route's\n.js and .css, so a .wasm shipped as its own file would leave its totals\nwhile still being downloaded.\n\nAdd a test to the web vitals bench that loads /calculator and a blog\npost with an empty cache, in a new context each time, over Lighthouse's\nslow 4G, throttled through Chromium's DevTools protocol. It tracks LCP,\nhydration, and the KB downloaded, any .wasm included. Three runs per\npage suffice, as they agree within about 2%.\n\nBoth tests write one results file, so they run in serial mode, where a\nretry reruns both. The CI job stays track-only, and takes about a\nminute longer.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:30:57-05:00",
+          "tree_id": "f6d10b59563fa590c318f070b88fd1ad2d3abfdc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5f9338621f73fb2f87a475f218cbad5bbd4a8825"
+        },
+        "date": 1797921403831,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 26.75,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 31.38,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 47.63,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1788.13,
+            "range": "52.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 330.38,
+            "range": "10.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 339.75,
+            "range": "3.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 655.38,
+            "range": "10.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31413.63,
+            "range": "179.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.55,
+            "range": "1.60",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.15,
+            "range": "8.42",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 138.8,
+            "range": "138.37",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 688.5,
+            "range": "12.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 98.75,
+            "range": "4.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 32,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35,
+            "range": "5.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 258.25,
+            "range": "21.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 109.5,
+            "range": "4.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 41.13,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.66,
+            "range": "0.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 712.38,
+            "range": "34.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 737.75,
+            "range": "34.99",
             "unit": "ms"
           }
         ]
