@@ -4,6 +4,8 @@ import type { ComponentProps, ReactElement } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { act, render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
+// Loads the editor's chunk up front, so no test's `findBy` timeout has to cover its import
+import "@/app/_elements/markdown-editor";
 import {
   DeleteAction,
   DetailPanelHeader,
