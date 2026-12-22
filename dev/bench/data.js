@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797978706438,
+  "lastUpdate": 1797979180280,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -867423,6 +867423,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.14%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8247650c6f1cdc1fff2fd6be48d6e3427f14fdc8",
+          "message": "Fill, not paste, in the recipe editor e2e tests\n\nBoth tests pasted their recipe, but the paste helper throws in WebKit,\nwhich has no Clipboard API there, so they failed in CI in webkit and\nmobile-safari on every attempt. Fill the recipe by typing instead of\nskipping WebKit: the arrows' styling targets Safari too, and the\nlock-all's alignment differs on touch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:35:55-05:00",
+          "tree_id": "2fa8d30cd0dca11f1791f59561f8bc815601db4f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8247650c6f1cdc1fff2fd6be48d6e3427f14fdc8"
+        },
+        "date": 1797979084326,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 94487,
+            "range": "±3.06%",
+            "unit": "ops/sec",
+            "extra": "85 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 701774,
+            "range": "±3.00%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 70589,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1467499,
+            "range": "±0.47%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
