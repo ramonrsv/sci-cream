@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797903148964,
+  "lastUpdate": 1797903155835,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -853039,6 +853039,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.57%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "97ad79d4db96cbf8921737476bada8655a7eaa92",
+          "message": "Upload e2e test results when the job fails\n\nPlaywright writes each failed test's error context, and the trace of\nits first retry, to packages/app/test-results/, which the e2e job\ndiscarded. A failed job now keeps them as the e2e-test-results\nartifact.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:19-05:00",
+          "tree_id": "66620eecfb18b5beb548e73f622775d10156edec",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/97ad79d4db96cbf8921737476bada8655a7eaa92"
+        },
+        "date": 1797903029417,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 67503,
+            "range": "±1.08%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 514282,
+            "range": "±0.63%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50842,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1007656,
+            "range": "±0.68%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
