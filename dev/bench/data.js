@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797913435006,
+  "lastUpdate": 1797916418723,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1029075,6 +1029075,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e0a93ce416cbecc8c3fe988ba14f0dfbca81d990"
         },
         "date": 1797912454246,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "271019ff11913fec2f20ac687da3f77b11feacfe",
+          "message": "Test the admin's account menu\n\nThe Moderation queue item is the only part of the account menu that\ndepends on who is signed in, so nothing caught it going missing. A\nnew visual test signs in as seeded test user A, the one admin, opens\nthe menu in light and dark, checks that Moderation queue links to\n/admin/reports, and screenshots the open menu.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:27:50-05:00",
+          "tree_id": "492c9fc43d89e6abd738b3093013af73aaf755c2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/271019ff11913fec2f20ac687da3f77b11feacfe"
+        },
+        "date": 1797916294093,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
