@@ -21,3 +21,10 @@ export const APP_CONTENT_ID = "app-content";
  * instead. Approximate: streaming/RSC hydration is per-segment, not one global instant.
  */
 export const HYDRATION_MARK = "app-hydrated";
+
+/**
+ * The URL search param that keeps a page's visit out of Vercel's analytics, by
+ * `vercel-insights.tsx`: for a tool that loads production as a visitor would, such as PageSpeed
+ * Insights. It covers the page whose URL has it, not those the visit goes on to.
+ */
+export const UNTRACKED_PARAM = "untracked";

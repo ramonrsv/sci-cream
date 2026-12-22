@@ -5,16 +5,19 @@ import { useSession } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+import { UNTRACKED_PARAM } from "@/lib/app-shell";
 import { getLocalStorage, removeLocalStorage, setLocalStorage } from "@/lib/local-storage";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 /**
  * Drops an event, the `null` both packages' `beforeSend` cancels on, from an untracked visit:
- * by an automated browser, such as CI's checks against production, or by a user who opts out.
+ * by an automated browser, such as CI's checks against production, by a user who opts out, or to
+ * a URL with {@link UNTRACKED_PARAM}.
  */
-function skipUntracked<E>(event: E): E | null {
+function skipUntracked<E extends { url: string }>(event: E): E | null {
   const optedOut = getLocalStorage<boolean>(STORAGE_KEYS.trackingOptOut) === true;
-  return navigator.webdriver || optedOut ? null : event;
+  const hasParam = new URL(event.url).searchParams.has(UNTRACKED_PARAM);
+  return navigator.webdriver || optedOut || hasParam ? null : event;
 }
 
 /**

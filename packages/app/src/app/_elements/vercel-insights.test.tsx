@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 
+import { UNTRACKED_PARAM } from "@/lib/app-shell";
 import { getLocalStorage, setLocalStorage } from "@/lib/local-storage";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
@@ -31,10 +32,10 @@ const signedIn = (user: { trackingOptOut?: boolean }): SessionState => ({
   status: "authenticated",
 });
 
-/** What each package's `beforeSend` returns for {@link EVENT}, Web Analytics first */
-function sentEvents(): (Event | null)[] {
+/** What each package's `beforeSend` returns for `event`, Web Analytics first */
+function sentEvents(event: Event = EVENT): (Event | null)[] {
   render(<VercelInsights />);
-  return [mockAnalytics, mockSpeedInsights].map((mock) => mock.mock.calls[0][0].beforeSend(EVENT));
+  return [mockAnalytics, mockSpeedInsights].map((mock) => mock.mock.calls[0][0].beforeSend(event));
 }
 
 const cachedOptOut = () => getLocalStorage<boolean>(STORAGE_KEYS.trackingOptOut);
@@ -71,6 +72,20 @@ describe("VercelInsights", () => {
     Object.defineProperty(navigator, "webdriver", { value: true, configurable: true });
 
     expect(sentEvents()).toEqual([null, null]);
+  });
+
+  it.each([
+    `/calculator?${UNTRACKED_PARAM}`,
+    `/signin?registered=true&${UNTRACKED_PARAM}=1`,
+    `/share?${UNTRACKED_PARAM}#recipe`,
+  ])("drops the events of %s, a URL with the untracked param", (path) => {
+    expect(sentEvents({ url: `https://www.sci-cream.ca${path}` })).toEqual([null, null]);
+  });
+
+  it("sends the events of a URL naming the param only outside its query", () => {
+    const event = { url: `https://www.sci-cream.ca/${UNTRACKED_PARAM}#${UNTRACKED_PARAM}` };
+
+    expect(sentEvents(event)).toEqual([event, event]);
   });
 
   it("drops the events of a user who opts out, and caches the opt-out", () => {
