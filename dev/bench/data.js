@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797955699923,
+  "lastUpdate": 1797955754258,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -931572,6 +931572,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 19.95,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9c8c5db183083fd59026e6809125214c566be8d1",
+          "message": "Lock calculator panels until Edit layout\n\nCalculator panels could be dragged and resized at any time, so a stray\nclick could move them. They now stay put until the new Edit layout\nbutton on the right of the header is pressed. While editing, the header\nshows Reset and Done, panels get a dashed outline drawn just inside\ntheir edges and visible drag grips, and a hint explains how to move\nthem. Done, Esc or leaving the page ends editing. At rest the grips are\ninvisible but keep their space, so panel titles don't move. On phones,\nDone is an icon only so the header still fits.\n\nReset moves out of the left cluster into the editing controls, and\nLAYOUT_EDIT_ICON_SIZE joins the other sizes in sizes.ts. New visual\ntests cover the editing state in light and dark, on desktop and phone.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T10:50:46-05:00",
+          "tree_id": "69c490379511ecd1b81bf686bc09be6336e06e4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9c8c5db183083fd59026e6809125214c566be8d1"
+        },
+        "date": 1797955633652,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.21,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 859.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1027.18,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 833.43,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1000.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 883.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1050.67,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 811.15,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 978.36,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 812.75,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 979.97,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1272.02,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 20.32,
             "unit": "KB"
           },
           {
