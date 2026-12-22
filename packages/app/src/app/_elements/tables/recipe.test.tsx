@@ -100,13 +100,14 @@ describe("RecipeTable", () => {
       const headers = Array.from(container.querySelectorAll("thead tr:first-child th")).map(
         (th) => th.textContent,
       );
-      expect(headers).toEqual(["Ingredient", "Qty (g)", "Qty (%)"]);
+      // Grams last, as in the editor, where the grams field sits at the row's end
+      expect(headers).toEqual(["Ingredient", "Qty (%)", "Qty (g)"]);
     });
 
     it("should render the total under the header with the mix total in grams", () => {
       const recipe = makeMockRecipe(RecipeID.Main);
       const { container } = render(<RecipeTable recipe={recipe} />);
-      const totalQtyCell = container.querySelector("thead tr:nth-child(2) td.comp-val")!;
+      const totalQtyCell = container.querySelector("thead tr:nth-child(2) td:last-child")!;
       expect(totalQtyCell.textContent).toBe(recipe.mixTotal!.toFixed(0));
     });
   });
@@ -129,7 +130,7 @@ describe("RecipeTable", () => {
       bodyRows.forEach((row, idx) => {
         const cells = row.querySelectorAll("td");
         expect(cells[0].textContent).toBe(light[idx][0]);
-        expect(cells[1].textContent?.trim()).toBe(String(light[idx][1]));
+        expect(cells[cells.length - 1].textContent?.trim()).toBe(String(light[idx][1]));
       });
     });
   });
@@ -473,6 +474,26 @@ describe("RecipeEditor", () => {
     expect(screen.getByText("Qty (g)")).toBeInTheDocument();
     expect(screen.getByText("Qty (%)")).toBeInTheDocument();
     expect(screen.getByText("Total")).toBeInTheDocument();
+  });
+
+  it("puts the grams column last, after the share of the mix", () => {
+    const rows = recipeContext.recipes[0].ingredientRows;
+    rows[0].name = "Whole Milk";
+    rows[0].ingredient = stubIngredient("Whole Milk");
+    rows[0].quantity = 50;
+    recipeContext.recipes[0].mixTotal = 50;
+
+    const { container } = render(<RecipeEditor {...makeRecipeEditorProps([0])} />);
+
+    const headers = [...container.querySelectorAll("thead tr:first-child th")].map(
+      (th) => th.textContent,
+    );
+    expect(headers).toEqual(["Ingredient", "Qty (%)", "Qty (g)"]);
+    const total = container.querySelector("thead tr:nth-child(2)")!;
+    expect(total.querySelector("td:last-child")).toHaveTextContent("50");
+    const row = screen.getByTestId("recipe-row-0");
+    expect(row.querySelector("td:last-child input")).toBe(screen.getByTestId("recipe-row-0-qty"));
+    expect(screen.getByTestId("recipe-row-0-qty")).toHaveClass("filled-input");
   });
 
   // ---- Add ingredient ---------------------------------------------------------------------------
@@ -850,6 +871,13 @@ describe("RecipeEditor", () => {
         ["Sucrose", 100],
       ]);
     }
+
+    it("draws Batch and Evap as filled fields, like the rows' grams", () => {
+      render(<RecipeEditorWithSpy />);
+
+      expect(screen.getByTestId("recipe-batch-size")).toHaveClass("filled-input");
+      expect(screen.getByTestId("recipe-evaporation-grams")).toHaveClass("filled-input");
+    });
 
     it("pairs Batch with Scale and Evap with de-evaporate, right-aligned below the name", () => {
       render(<RecipeEditorWithSpy />);

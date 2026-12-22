@@ -129,9 +129,9 @@ function parseGramsInput(e: ChangeEvent<HTMLInputElement>): number | undefined {
 }
 
 /**
- * Bare read-only table of a recipe's ingredients, quantities (in grams), and per-row percentage
- * of the mix total. Empty ingredient rows are filtered out so the table is sized to its content,
- * suitable for embedding in recipe-search results or save dialogs.
+ * Bare read-only table of a recipe's ingredients, per-row percentage of the mix total, and
+ * quantities (grams), in the editor's column order. Empty ingredient rows are filtered out so the
+ * table is sized to its content, suitable for embedding in recipe-search results or save dialogs.
  *
  * An ingredient's name links where `ingredientHref` says, if it does; `linksInNewTab` opens the
  * links in a new tab, for a page that must stay put, such as an embed. With `ingredientCategory`,
@@ -172,8 +172,8 @@ export function RecipeTable({
             {/* Evaporation, if any, in a new column that only spans the header and the total */}
             {evaporation && <th className="list-head w-20 px-1">Evap (g)</th>}
             {/* w- (not min-w-) sizes the number columns to filled content, avoiding a shift. */}
-            <th className="list-head w-16.5 px-1">Qty (g)</th>
             <th className="list-head w-17 px-1 whitespace-nowrap">Qty (%)</th>
+            <th className="list-head w-16.5 px-1">Qty (g)</th>
           </tr>
           <tr className="h-7.75">
             <td className="list-total px-3">
@@ -201,8 +201,8 @@ export function RecipeTable({
                 {mixTotal && evaporation ? evaporation.toFixed(0) : null}
               </td>
             )}
-            <td className="list-total comp-val px-1">{mixTotal ? mixTotal.toFixed(0) : ""}</td>
             <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
+            <td className="list-total comp-val px-1">{mixTotal ? mixTotal.toFixed(0) : ""}</td>
           </tr>
         </thead>
         <tbody>
@@ -238,12 +238,12 @@ export function RecipeTable({
                     />
                   ) : null}
                 </td>
-                <td className="list-cell comp-val px-1">{row.quantity ?? ""}</td>
                 <td className="list-cell comp-val text-txt-sec px-1">
                   {row.quantity && mixTotal
                     ? formatCompositionValue((row.quantity / mixTotal) * 100)
                     : ""}
                 </td>
+                <td className="list-cell comp-val px-1">{row.quantity ?? ""}</td>
               </tr>
             );
           })}
@@ -266,7 +266,7 @@ const NO_DRAG_ANNOUNCEMENTS: Announcements = {
 };
 
 /**
- * Editable recipe table, an open list: a header with Ingredient, Qty (g) and Qty (%) columns,
+ * Editable recipe table, an open list: a header with Ingredient, Qty (%) and Qty (g) columns,
  * the total with the lock-all toggle pinned under it, by the Batch and Evap inputs, and one
  * {@link SortableEditorRow} per filled row, in order. Blank slots are not shown; ingredients come
  * in through the editor's Add ingredient button instead.
@@ -345,8 +345,8 @@ export function RecipeEditorTable({
           <tr className="h-7">
             <th className="list-head px-3 text-left">Ingredient</th>
             {/* w- (not min-w-) sizes the number columns to filled content, avoiding a shift. */}
-            <th className="list-head w-16.5 px-1">Qty (g)</th>
             <th className="list-head w-17 px-1 whitespace-nowrap">Qty (%)</th>
+            <th className="list-head w-16.5 px-1">Qty (g)</th>
           </tr>
           <tr className="h-7.75">
             <td className="list-total pr-1 pl-3">
@@ -391,11 +391,11 @@ export function RecipeEditorTable({
                 )}
               </div>
             </td>
-            {/* Right-aligned to end where the grams inputs above end their digits */}
+            <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
+            {/* Right-aligned to end where the grams inputs below end their digits */}
             <td className="list-total comp-val pr-3.75 pl-1 text-right">
               {mixTotal ? mixTotal.toFixed(0) : ""}
             </td>
-            <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
           </tr>
         </thead>
         <tbody>
@@ -1224,7 +1224,7 @@ export function RecipeEditor({
               type="number"
               min={0}
               step={standardInputStepByPercent(batchSize ?? currentRecipe.mixTotal)}
-              className="boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm"
+              className="filled-input comp-val my-1 w-14 px-0.5 py-0 text-sm"
               value={batchSize ?? ""}
               placeholder={currentRecipe.mixTotal ? currentRecipe.mixTotal.toFixed(0) : "—"}
               onChange={(e) => setBatchSize(parseGramsInput(e))}
@@ -1253,7 +1253,7 @@ export function RecipeEditor({
               type="number"
               min={0}
               step={standardInputStepByPercent(currentRecipe.evaporation)}
-              className={`boxed-input comp-val my-1 w-14 px-0.5 py-0 text-sm ${
+              className={`filled-input comp-val my-1 w-14 px-0.5 py-0 text-sm ${
                 evaporationError ? "outline-2 -outline-offset-2 outline-red-400 outline-solid" : ""
               }`}
               value={currentRecipe.evaporation || ""}

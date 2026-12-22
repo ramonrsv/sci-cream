@@ -368,6 +368,14 @@ body {
     @apply border-brd bg-surface text-txt-prim;
   }
 
+  /* An editable field drawn as a soft well in the page's color, with no border: it reads as a field
+     at rest, on touch too, without adding lines to an open list. Inside a hovered list row, whose
+     cells take the hover color, the well stays the page's color. */
+  .filled-input {
+    @apply bg-page text-txt-prim rounded-md;
+    @apply focus:ring-foc focus:ring-2 focus:outline-none focus:ring-inset;
+  }
+
   /* A standalone bordered, rounded editable input box (not inside a framed table cell). The inset
      is the shared default; margin is the gap to the neighbours, so each call site sets its own. */
   .boxed-input {

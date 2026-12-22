@@ -155,7 +155,7 @@ export async function addIngredientToEditor(page: Page, name: string) {
 
 /** Get ingredient quantity number input element at the given index */
 export function getIngredientQtyInputAtIdx(page: Page, index: number) {
-  return page.locator('input[type="number"].table-fillable-input').nth(index);
+  return page.locator('input[data-testid^="recipe-row-"][data-testid$="-qty"]').nth(index);
 }
 
 /** Get the recipe editor's evaporation (grams of water removed) number input element. */
@@ -1099,7 +1099,7 @@ export async function closePanelSettings(page: Page) {
 /** Concatenated values of the recipe editor's ingredient quantity inputs, as a change signal. */
 export async function getRecipeEditorQtyInputsSignature(page: Page): Promise<string> {
   return page
-    .locator('#recipe-editor-panel input[type="number"].table-fillable-input')
+    .locator('#recipe-editor-panel input[data-testid^="recipe-row-"][data-testid$="-qty"]')
     .evaluateAll((els) => els.map((el) => (el as HTMLInputElement).value).join(","));
 }
 

@@ -94,12 +94,14 @@ type PickerProps = Parameters<typeof IngredientPicker>[0];
 
 /**
  * One ingredient row of the editor, sortable by its grip: a chevron, category dot and name that
- * together toggle the row's details, then a lock and a remove button, the grams field and the share
- * of the mix, also drawn as a {@link ShareLine} in its category's colour under the row. The grip
- * takes no space of its own: it lies over the category dot, and shows in its place and colour on
- * keyboard focus and, where there is a pointer, on hover. On touch the dot stays shown and is the
- * grip. The lock and remove show on hover and on focus too, and the lock stays shown while the row
- * is locked. With `expanded`, a second table row holds the details: see {@link EditorRowDetails}.
+ * together toggle the row's details, then a lock and a remove button, the share of the mix, also
+ * drawn as a {@link ShareLine} in its category's colour under the row, and, at the row's end, the
+ * grams field, the one thing in the row to type into. The share sits between the buttons and the
+ * field, so a click meant for the field doesn't land on Remove. The grip takes no space of its own:
+ * it lies over the category dot, and shows in its place and colour on keyboard focus and, where
+ * there is a pointer, on hover. On touch the dot stays shown and is the grip. The lock and remove
+ * show on hover and on focus too, and the lock stays shown while the row is locked. With
+ * `expanded`, a second table row holds the details: see {@link EditorRowDetails}.
  */
 export function SortableEditorRow(props: EditorRowProps) {
   const { row, position, mixTotal, hasIngredient, canLock, expanded } = props;
@@ -236,6 +238,7 @@ export function SortableEditorRow(props: EditorRowProps) {
             />
           ) : null}
         </td>
+        <td className="list-cell comp-val text-txt-sec px-1">{percent}</td>
         <td className="list-cell">
           <input
             type="number"
@@ -248,14 +251,14 @@ export function SortableEditorRow(props: EditorRowProps) {
             step={standardInputStepByPercent(row.quantity, 2.5, 10)}
             min={0}
             aria-label={`${row.name || "Row"} grams`}
-            className={`table-fillable-input w-full rounded-md py-0.75 text-right font-mono ${
+            data-testid={`recipe-row-${row.index}-qty`}
+            className={`filled-input w-full py-0.75 text-right font-mono ${
               row.quantity !== undefined && !known
                 ? "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
                 : ""
             }`}
           />
         </td>
-        <td className="list-cell comp-val text-txt-sec px-1">{percent}</td>
       </tr>
       {expanded && !isDragging && <EditorRowDetails {...props} />}
     </>
