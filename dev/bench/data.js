@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797975522180,
+  "lastUpdate": 1797976319738,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1040883,6 +1040883,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b42756e0a0fcae7488cee39ef5feacdd88ee26c4"
         },
         "date": 1797975013861,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2433f8053c8b387fb3afa9493ac0196517155a5",
+          "message": "Fix flaky MarkdownField test on a busy machine\n\nThe file's first test waited for the rich editor's whole import within\nfindByRole's default 1000ms, which it overran with the CPU saturated,\nas a full parallel run can do. Import the editor's module at the top of\nthe file, so it loads before any test's timer starts. MarkdownField\nstill loads it through its own dynamic import.\n\nAdd a test for the loading state, which holds that import open to check\nthat the formatting buttons are disabled until the editor is up.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:29:20-05:00",
+          "tree_id": "4bcb8e66408f5d8e3118a3f9bccddc9ddda4989f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2433f8053c8b387fb3afa9493ac0196517155a5"
+        },
+        "date": 1797976191921,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
