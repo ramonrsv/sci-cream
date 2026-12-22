@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797965016035,
+  "lastUpdate": 1797970517476,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862027,6 +862027,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1192405,
             "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "259871063d19e10342583a7da1cb39f7dcd56ddd",
+          "message": "Add a URL param for untracked visits\n\nA page whose URL has ?untracked now sends nothing to Vercel's Web\nAnalytics or Speed Insights. It's for PageSpeed Insights, which visits\nproduction signed out, so the user opt-out never applies, and may not\nset navigator.webdriver.\n\nskipUntracked reads the param from each event's URL, so it covers the\npage that has it, not those the visit goes on to. Its name is in\napp-shell.ts, for scripts to import without the component.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:38:36-05:00",
+          "tree_id": "6ec468c3d8e2d008d66bc157d2999d9ddfd5322b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/259871063d19e10342583a7da1cb39f7dcd56ddd"
+        },
+        "date": 1797970417149,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 90102,
+            "range": "±1.28%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 634266,
+            "range": "±1.66%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 66576,
+            "range": "±1.45%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1354376,
+            "range": "±0.77%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
