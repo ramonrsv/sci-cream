@@ -17,7 +17,7 @@ import {
   openAccountMenu,
   setTheme,
 } from "@/__tests__/e2e/util";
-import { TEST_USER_B } from "@/__tests__/seed-assets";
+import { TEST_USER_A, TEST_USER_B } from "@/__tests__/seed-assets";
 
 test.describe("Visual Regression: Authentication Pages", () => {
   test("signin page", async ({ page }) => {
@@ -133,6 +133,25 @@ test.describe("Visual Regression: Header account controls", () => {
         .toHaveScreenshot(`account-menu-${theme.toLowerCase()}.png`);
       await page.keyboard.press("Escape");
       await expect(getAccountMenuPanel(page)).toBeHidden();
+    }
+  });
+
+  test("Admin's account menu, with the Moderation queue, light and dark", async ({ page }) => {
+    // The seed makes `TEST_USER_A` the one admin, so only its menu holds the Moderation queue
+    await goToPageAndWaitFor(page, "/");
+    await loginAsTestUserWithCredentials(page, TEST_USER_A);
+
+    for (const theme of ["Light", "Dark"] as const) {
+      await setTheme(page, theme);
+      await openAccountMenu(page);
+      const panel = getAccountMenuPanel(page);
+      await expect(panel.getByRole("menuitem", { name: "Moderation queue" })).toHaveAttribute(
+        "href",
+        "/admin/reports",
+      );
+      await expect.soft(panel).toHaveScreenshot(`account-menu-admin-${theme.toLowerCase()}.png`);
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeHidden();
     }
   });
 });
