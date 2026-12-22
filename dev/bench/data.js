@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797970574248,
+  "lastUpdate": 1797970580077,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1004998,6 +1004998,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/3b948e4f0e26ba4b3641975761fbd7a6d105ecd0"
         },
         "date": 1797963852549,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "259871063d19e10342583a7da1cb39f7dcd56ddd",
+          "message": "Add a URL param for untracked visits\n\nA page whose URL has ?untracked now sends nothing to Vercel's Web\nAnalytics or Speed Insights. It's for PageSpeed Insights, which visits\nproduction signed out, so the user opt-out never applies, and may not\nset navigator.webdriver.\n\nskipUntracked reads the param from each event's URL, so it covers the\npage that has it, not those the visit goes on to. Its name is in\napp-shell.ts, for scripts to import without the component.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:38:36-05:00",
+          "tree_id": "6ec468c3d8e2d008d66bc157d2999d9ddfd5322b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/259871063d19e10342583a7da1cb39f7dcd56ddd"
+        },
+        "date": 1797970578904,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
