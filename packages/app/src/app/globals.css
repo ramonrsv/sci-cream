@@ -159,7 +159,7 @@
 /* Layout metrics read across files. Plain `:root`, since `@theme` drops unreferenced tokens. */
 :root {
   /* App header height: the header and spacer in `navbar.tsx`, and the docs rail's max-height. */
-  --header-h: 3rem;
+  --header-h: 3.5rem;
 
   /* Top padding of the docs rail, and the equal gap left beneath it. */
   --doc-rail-pad: 2.5rem;
@@ -268,7 +268,7 @@ body {
 /* Gap from the header to a page that starts right under it, tuned along with `--header-h`.
    Pages with a roomier top, like the home page, docs, and blog, set their own. */
 @utility page-top {
-  @apply mt-4;
+  @apply mt-2;
 }
 
 /* Component skins. In `components`, the layer below `utilities`, so a call-site utility always
