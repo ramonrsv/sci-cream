@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797971462413,
+  "lastUpdate": 1797971526072,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -988538,6 +988538,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 840,
             "range": "7.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "628372dd010a3f6ad24ba9149501b19d6c372581",
+          "message": "Move composition tables to the open list\n\nRestyle the Breakdown panel and the ingredient Composition table to\nmatch Properties: 26px rows, an uppercase 28px list header, no row\nlines, and names lined up with the category bars.\n\nIn the Breakdown, each cell is underlined by its share of the\ncolumn's total, in the ingredient's category color, so a column's\nlines add up to its width. The share is of grams in the mix whatever\nthe units shown, from the same value the cell formats. Negative\nNetPAC cells get no line, and the rest share the total of the\npositive ones.\n\nIn the ingredient Composition table, category group rows get a share\nline for their g/100g, like the Properties group rows.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T14:17:43-05:00",
+          "tree_id": "0cc40ce0b0e284185883cc6fac4e758111f4205a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/628372dd010a3f6ad24ba9149501b19d6c372581"
+        },
+        "date": 1797971364740,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.28,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.96,
+            "range": "4.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.91,
+            "range": "4.70",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 157,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 15,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 157,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.9,
+            "range": "5.90",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.68,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6480.8,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.4,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6640,
+            "range": "7.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6270.5,
+            "range": "9.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.69,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 832,
+            "range": "9.98",
             "unit": "ms"
           }
         ]
