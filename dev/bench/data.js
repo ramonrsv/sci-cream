@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797911301147,
+  "lastUpdate": 1797911646129,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -797393,6 +797393,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 713.63,
             "range": "29.76",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ab2daed0462e5415c3803e7517c5ef43d1e4f124",
+          "message": "Fix panel flicker on page load and resize\n\nuseElementSize drew each new size a frame late: the first paint had\nno size, and each resize rendered on the frame after the observer\nfired. Render in a layout effect and flush the observer's update\nsynchronously, so every size is painted in the frame it was measured.\n\nThe Compare chart's box could also scroll. While shrinking, the plot\ndrawn for the old size overflowed it for a moment, and Chrome showed\nscrollbars, so the chart was measured too small and drawn twice. Only\nlet the box scroll when the rows can't shrink to fit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:20-05:00",
+          "tree_id": "52e90f73817c31470096d49b45579d0d28a6b676",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ab2daed0462e5415c3803e7517c5ef43d1e4f124"
+        },
+        "date": 1797911487180,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39.25,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.25,
+            "range": "3.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.38,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2442.13,
+            "range": "28.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 416.75,
+            "range": "10.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 430.38,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 815.5,
+            "range": "9.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38836.63,
+            "range": "109.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.96,
+            "range": "0.49",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 54.78,
+            "range": "105.36",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 77.68,
+            "range": "28.29",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 771.63,
+            "range": "10.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 129,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 76.75,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 42.75,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 44.38,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 290.13,
+            "range": "12.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 122.13,
+            "range": "3.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.9,
+            "range": "0.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.05,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 812.88,
+            "range": "25.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 863.63,
+            "range": "19.31",
             "unit": "ms"
           }
         ]
