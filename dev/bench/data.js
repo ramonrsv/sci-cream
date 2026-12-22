@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797962272516,
+  "lastUpdate": 1797962277559,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -860231,6 +860231,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.33%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3e14ae9eab7930158c6abaa2a5661c64ef125d5d",
+          "message": "Show the Properties table as an open list\n\nThe Properties table drops the lines between its rows and takes the\nopen list's uppercase 28px header over one rule. Its rows go from 25px\nto 26px. Grouped, the Property header sits left over the names, which\nmove 4px right so their category bars line up with it, as in the\nrecipe tables. Each group row with a category, such as milk solids,\nshows its share of the main recipe's mix as a share line under it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T12:53:35-05:00",
+          "tree_id": "4b0fa743e6e7d0d435ff64722208f567f21426c5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3e14ae9eab7930158c6abaa2a5661c64ef125d5d"
+        },
+        "date": 1797962157397,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70300,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 592199,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54495,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1220532,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "101 samples"
           }
         ]
       }
