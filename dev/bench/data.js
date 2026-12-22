@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797971330148,
+  "lastUpdate": 1797971462413,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -804325,6 +804325,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 876,
             "range": "29.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "259871063d19e10342583a7da1cb39f7dcd56ddd",
+          "message": "Add a URL param for untracked visits\n\nA page whose URL has ?untracked now sends nothing to Vercel's Web\nAnalytics or Speed Insights. It's for PageSpeed Insights, which visits\nproduction signed out, so the user opt-out never applies, and may not\nset navigator.webdriver.\n\nskipUntracked reads the param from each event's URL, so it covers the\npage that has it, not those the visit goes on to. Its name is in\napp-shell.ts, for scripts to import without the component.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:38:36-05:00",
+          "tree_id": "6ec468c3d8e2d008d66bc157d2999d9ddfd5322b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/259871063d19e10342583a7da1cb39f7dcd56ddd"
+        },
+        "date": 1797971348984,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 23.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 30.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.13,
+            "range": "4.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1648.13,
+            "range": "54.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 279.38,
+            "range": "6.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 295.38,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 564.25,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 26652,
+            "range": "82.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.99,
+            "range": "1.73",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.33,
+            "range": "4.34",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 77.89,
+            "range": "28.64",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 674.5,
+            "range": "14.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 91.75,
+            "range": "4.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 51.38,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 27.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 192.25,
+            "range": "8.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 85.5,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 32.34,
+            "range": "0.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 20.12,
+            "range": "0.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 668.5,
+            "range": "33.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 654.5,
+            "range": "25.57",
             "unit": "ms"
           }
         ]
