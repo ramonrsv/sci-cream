@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797975246616,
+  "lastUpdate": 1797975359520,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -990752,6 +990752,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b42756e0a0fcae7488cee39ef5feacdd88ee26c4",
+          "message": "Show editor grams arrows only once focused\n\nA click to edit a row's grams near the field's right end could land\non a step arrow, which shows on hover, and change the value. Hide the\narrows, and let clicks pass through them, until the field has focus,\nso the first click always puts the cursor in the text. Set them 5px\napart from the value, and move the Total's grams to match.\n\nChrome and Safari keep the arrows' room at rest, so the text holds\nstill. Firefox's arrows can't be styled or moved, so it shows none,\nand keeps the same room after the value.\n\nAdd an e2e test that a first click on the arrows only focuses.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:04:39-05:00",
+          "tree_id": "f10333fe7f0b003cd6385cf27e5f926a51d0cca5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b42756e0a0fcae7488cee39ef5feacdd88ee26c4"
+        },
+        "date": 1797975194979,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 92.55,
+            "range": "14.86",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 25.7,
+            "range": "5.95",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 25.69,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 178.5,
+            "range": "20.49",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 178.5,
+            "range": "20.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 80.85,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.27,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6478.8,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.46,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6644,
+            "range": "11.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6267.9,
+            "range": "5.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.74,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "15.08",
             "unit": "ms"
           }
         ]
