@@ -693,7 +693,8 @@ describe("RecipeSearch", () => {
       const toolbar = screen.getByTestId("recipe-toolbar");
       expect(toolbar).toContainElement(screen.getByLabelText("Recipe version"));
       expect(mix.nextElementSibling).toBe(toolbar);
-      expect(toolbar.nextElementSibling?.tagName).toBe("TABLE");
+      // The table sits in the `@container` its share lines measure against.
+      expect(toolbar.nextElementSibling?.firstElementChild?.tagName).toBe("TABLE");
     });
 
     it("does not show the version selector for a single-version entry", () => {

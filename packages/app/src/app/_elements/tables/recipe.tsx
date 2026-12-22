@@ -93,6 +93,8 @@ import { displayVersionName, nextVersionName, validateVersionName } from "@/lib/
 import { RecipeSlotToggle, useRecipeIdxState } from "@/app/_elements/selects/recipe-select";
 import { EntryLink } from "@/app/_elements/entry-link";
 import { CategoryDot } from "@/app/_elements/category-dot";
+import { ShareLine } from "@/app/_elements/share-bar";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
@@ -117,6 +119,9 @@ import {
 } from "@/lib/styles/sizes";
 import { standardInputStepByPercent, verify } from "@/lib/util";
 
+/** Classes that outline a cell red, for an ingredient name that resolves to no ingredient */
+const INVALID_OUTLINE = "-outline-offset-2 outline-red-400 outline-solid";
+
 /** Parse grams typed into an input, such as evaporation or the batch size (empty → undefined). */
 function parseGramsInput(e: ChangeEvent<HTMLInputElement>): number | undefined {
   const v = e.target.value;
@@ -132,8 +137,11 @@ function parseGramsInput(e: ChangeEvent<HTMLInputElement>): number | undefined {
  * links in a new tab, for a page that must stay put, such as an embed. With `ingredientCategory`,
  * each name is marked with a {@link CategoryDot} of the category it gives.
  *
- * When water is evaporated, the header and Totals row gain a real Evap (g) column; ingredient rows
- * have no figure of their own, so they merge it into Ingredient via `colSpan`. The Total row also
+ * An open list: rows without lines between them, each with a {@link ShareLine} in its category's
+ * color under it, and the total under the header.
+ *
+ * When water is evaporated, the header and total gain a real Evap (g) column; ingredient rows
+ * have no figure of their own, so they merge it into Ingredient via `colSpan`. The total also
  * shows the resulting yield inline; {@link Recipe.mixError} flags the evaporated amount red.
  *
  * Caller is responsible for sizing/scrolling.
@@ -156,84 +164,92 @@ export function RecipeTable({
   const rows = recipe.ingredientRows.filter(isRowFilled);
 
   return (
-    <table className="w-full border-separate border-spacing-0">
-      <thead>
-        <tr className="h-6.5 text-center">
-          <th className="table-col-header">Ingredient</th>
-          {/* Evaporation, if any, in a new column that only spans the header and Totals row */}
-          {evaporation && <th className="table-col-header w-17">Evap (g)</th>}
-          {/* w- (not min-w-) sizes Qty cols to filled content, avoiding a fill-time shift. */}
-          <th className="table-col-header w-16.5">Qty (g)</th>
-          <th className="table-col-header w-15 pr-1 pl-2 whitespace-nowrap">Qty (%)</th>
-        </tr>
-        <tr className="h-6.25">
-          <td className="table-total px-1 text-center">
-            Total
-            {mixTotal && evaporation ? (
-              <span
-                className="text-secondary ml-1 text-xs font-normal whitespace-nowrap"
-                title="Yield: final mix mass after evaporation"
-              >
-                → {(mixTotal - evaporation).toFixed(0)} g
-              </span>
-            ) : null}
-          </td>
-          {evaporation && (
-            <td
-              className={`table-total px-1 text-center whitespace-nowrap ${
-                recipe.mixError ? "outline-2 -outline-offset-3 outline-red-400 outline-solid" : ""
-              }`}
-              title={
-                mixTotal && evaporation
-                  ? (recipe.mixError ?? "Grams of water evaporated during preparation")
-                  : undefined
-              }
-            >
-              {mixTotal && evaporation ? evaporation.toFixed(0) : null}
+    <div className="@container">
+      <table className="w-full border-separate border-spacing-0">
+        <thead>
+          <tr className="h-7">
+            <th className="list-head px-3 text-left">Ingredient</th>
+            {/* Evaporation, if any, in a new column that only spans the header and the total */}
+            {evaporation && <th className="list-head w-20 px-1">Evap (g)</th>}
+            {/* w- (not min-w-) sizes the number columns to filled content, avoiding a shift. */}
+            <th className="list-head w-16.5 px-1">Qty (g)</th>
+            <th className="list-head w-17 px-1 whitespace-nowrap">Qty (%)</th>
+          </tr>
+          <tr className="h-7.75">
+            <td className="list-total px-3">
+              Total
+              {mixTotal && evaporation ? (
+                <span
+                  className="text-secondary ml-1 text-xs font-normal whitespace-nowrap"
+                  title="Yield: final mix mass after evaporation"
+                >
+                  → {(mixTotal - evaporation).toFixed(0)} g
+                </span>
+              ) : null}
             </td>
-          )}
-          <td className="table-total comp-val px-3.75">{mixTotal ? mixTotal.toFixed(0) : ""}</td>
-          <td className="table-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => {
-          const invalid =
-            isValidIngredient !== undefined && row.name !== "" && !isValidIngredient(row.name);
-          const href = ingredientHref?.(row.name);
-          return (
-            <tr key={row.index} className="h-6.25">
-              {/* If evap is present, snap the evap column that does not extend to these rows */}
+            {evaporation && (
               <td
-                colSpan={recipe.evaporation ? 2 : 1}
-                title={row.name}
-                className={`table-inner-cell max-w-0 truncate px-2 ${invalid ? "-outline-offset-2 outline-red-400 outline-solid" : ""}`}
+                className={`list-total comp-val px-1 ${
+                  recipe.mixError ? "outline-2 -outline-offset-3 outline-red-400 outline-solid" : ""
+                }`}
+                title={
+                  mixTotal && evaporation
+                    ? (recipe.mixError ?? "Grams of water evaporated during preparation")
+                    : undefined
+                }
               >
-                {categoryOf && (
-                  <CategoryDot
-                    category={categoryOf(row.name)}
-                    className="mr-1.5 inline-block align-middle"
-                  />
-                )}
-                {href === undefined ? (
-                  row.name
-                ) : (
-                  <EntryLink href={href} newTab={linksInNewTab}>
-                    {row.name}
-                  </EntryLink>
-                )}
+                {mixTotal && evaporation ? evaporation.toFixed(0) : null}
               </td>
-              <td className="table-inner-cell comp-val px-2 font-mono">{row.quantity ?? ""}</td>
-              <td className="table-inner-cell comp-val px-1">
-                {row.quantity && mixTotal
-                  ? formatCompositionValue((row.quantity / mixTotal) * 100)
-                  : ""}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+            )}
+            <td className="list-total comp-val px-1">{mixTotal ? mixTotal.toFixed(0) : ""}</td>
+            <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const invalid =
+              isValidIngredient !== undefined && row.name !== "" && !isValidIngredient(row.name);
+            const href = ingredientHref?.(row.name);
+            const category = categoryOf?.(row.name);
+            return (
+              <tr key={row.index} className="h-7.75">
+                {/* If evap is present, span the evap column that does not extend to these rows */}
+                <td
+                  colSpan={recipe.evaporation ? 2 : 1}
+                  title={row.name}
+                  className={`list-cell relative max-w-0 px-3 ${invalid ? INVALID_OUTLINE : ""}`}
+                >
+                  <div className="flex items-center">
+                    {categoryOf && <CategoryDot category={category} className="mr-2" />}
+                    <span className="truncate">
+                      {href === undefined ? (
+                        row.name
+                      ) : (
+                        <EntryLink href={href} newTab={linksInNewTab}>
+                          {row.name}
+                        </EntryLink>
+                      )}
+                    </span>
+                  </div>
+                  {category && row.quantity && mixTotal ? (
+                    <ShareLine
+                      fraction={row.quantity / mixTotal}
+                      color={getCssColor(ingredientColor(category))}
+                    />
+                  ) : null}
+                </td>
+                <td className="list-cell comp-val px-1">{row.quantity ?? ""}</td>
+                <td className="list-cell comp-val text-txt-sec px-1">
+                  {row.quantity && mixTotal
+                    ? formatCompositionValue((row.quantity / mixTotal) * 100)
+                    : ""}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -250,9 +266,10 @@ const NO_DRAG_ANNOUNCEMENTS: Announcements = {
 };
 
 /**
- * Editable recipe table: a header with Ingredient, Qty (g) and Qty (%) columns, a Total row with
- * the lock-all toggle, and one {@link SortableEditorRow} per filled row, in order. Blank slots are
- * not shown; ingredients come in through the editor's Add ingredient button instead.
+ * Editable recipe table, an open list: a header with Ingredient, Qty (g) and Qty (%) columns,
+ * the total with the lock-all toggle pinned under it, by the Batch and Evap inputs, and one
+ * {@link SortableEditorRow} per filled row, in order. Blank slots are not shown; ingredients come
+ * in through the editor's Add ingredient button instead.
  *
  * Rows reorder by dragging their grip, with a pointer, a finger, or the keyboard (Space, then the
  * arrow keys). One row at a time can show its details. The caller owns the recipe state and
@@ -325,16 +342,16 @@ export function RecipeEditorTable({
     >
       <table className="w-full border-separate border-spacing-0">
         <thead className="table-sticky-head">
-          <tr className="h-6.5 text-center">
-            <th className="table-col-header">Ingredient</th>
-            {/* w- (not min-w-) sizes Qty cols to filled content, avoiding a fill-time shift. */}
-            <th className="table-col-header w-16.5">Qty (g)</th>
-            <th className="table-col-header w-15 pr-1 pl-2 whitespace-nowrap">Qty (%)</th>
+          <tr className="h-7">
+            <th className="list-head px-3 text-left">Ingredient</th>
+            {/* w- (not min-w-) sizes the number columns to filled content, avoiding a shift. */}
+            <th className="list-head w-16.5 px-1">Qty (g)</th>
+            <th className="list-head w-17 px-1 whitespace-nowrap">Qty (%)</th>
           </tr>
-          <tr className="h-6.25">
-            <td className="table-total px-1">
+          <tr className="h-7.75">
+            <td className="list-total pr-1 pl-3">
               <div className="flex items-center">
-                <span className="flex-1 text-center">
+                <span className="flex-1">
                   Total
                   {/* Yield (final mix mass) shown inline once water is being evaporated */}
                   {mixTotal && recipe.evaporation ? (
@@ -346,8 +363,9 @@ export function RecipeEditorTable({
                     </span>
                   ) : null}
                 </span>
-                {/* Lock-all: pins every lockable row, or unlocks them once all are locked. It sits
-                    over the rows' lock toggles, with a gap the width of their remove buttons. */}
+                {/* Lock-all: pins every lockable row, or unlocks them once all are locked. It
+                    lines up with the rows' lock toggles, with a gap the width of their remove
+                    buttons after it. */}
                 {canLock && lockableRows.length > 0 && (
                   <>
                     <RowIconButton
@@ -373,8 +391,11 @@ export function RecipeEditorTable({
                 )}
               </div>
             </td>
-            <td className="table-total comp-val px-3.75">{mixTotal ? mixTotal.toFixed(0) : ""}</td>
-            <td className="table-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
+            {/* Right-aligned to end where the grams inputs above end their digits */}
+            <td className="list-total comp-val pr-3.75 pl-1 text-right">
+              {mixTotal ? mixTotal.toFixed(0) : ""}
+            </td>
+            <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
           </tr>
         </thead>
         <tbody>
@@ -1257,7 +1278,7 @@ export function RecipeEditor({
       <div
         ref={paneRef}
         data-testid="recipe-editor-table-pane"
-        className="min-h-0 flex-1 scrollbar-gutter-stable overflow-auto"
+        className="@container min-h-0 flex-1 scrollbar-gutter-stable overflow-auto"
       >
         <RecipeEditorTable
           recipe={currentRecipe}

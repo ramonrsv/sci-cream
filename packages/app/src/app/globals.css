@@ -324,6 +324,32 @@ body {
     @apply hover:bg-hov focus:ring-foc;
   }
 
+  /* Open list tables: no lines between rows, and the column header with the total under it, over
+     one rule. Rows show their share of the whole as a `.share-line`. */
+  .list-head {
+    @apply text-xs font-medium tracking-wide uppercase;
+    @apply border-brd bg-surface text-txt-sec;
+  }
+  .list-cell {
+    @apply text-sm;
+    @apply bg-surface text-txt-prim;
+  }
+  .list-total {
+    @apply border-b text-sm font-semibold;
+    @apply border-brd bg-surface text-txt-prim;
+  }
+  tbody tr:hover > .list-cell {
+    @apply bg-hov;
+  }
+
+  /* A row's share of the whole, as a line under the row's full width: set `--share` (0 to 1) and a
+     background color. It sits in the row's first cell, made `relative`; its width comes from the
+     nearest `@container`, which must be as wide as the table. A tiny share keeps a 3px sliver. */
+  .share-line {
+    @apply pointer-events-none absolute bottom-0.75 left-3 h-0.5 min-w-0.75 rounded-full;
+    width: calc((100cqw - 1.5rem) * var(--share));
+  }
+
   /* Typography */
   .comp-val {
     @apply text-center font-mono whitespace-pre;

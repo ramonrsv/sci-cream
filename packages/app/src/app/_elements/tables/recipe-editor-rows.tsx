@@ -22,6 +22,7 @@ import { IngredientPicker } from "@/app/_elements/ingredient-picker";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { formatCompositionValue } from "@/lib/comp-value-format";
 import { IngredientRow, isLockable } from "@/lib/recipe/recipe";
+import { ShareLine } from "@/app/_elements/share-bar";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { RECIPE_EDITOR_ICON_SIZE } from "@/lib/styles/sizes";
 import { standardInputStepByPercent } from "@/lib/util";
@@ -94,11 +95,11 @@ type PickerProps = Parameters<typeof IngredientPicker>[0];
 /**
  * One ingredient row of the editor, sortable by its grip: a chevron, category dot and name that
  * together toggle the row's details, then a lock and a remove button, the grams field and the share
- * of the mix. The grip takes no space of its own: it lies over the category dot, and shows in the
- * dot's place, in its colour, on hover where there is a pointer to hover with, and on keyboard
- * focus. On touch the dot stays shown and is the grip. The lock and remove show on hover and on
- * focus too, and the lock stays shown while the row is locked. With `expanded`, a second table row
- * holds the details: see {@link EditorRowDetails}.
+ * of the mix, also drawn as a {@link ShareLine} in its category's colour under the row. The grip
+ * takes no space of its own: it lies over the category dot, and shows in its place and colour on
+ * keyboard focus and, where there is a pointer, on hover. On touch the dot stays shown and is the
+ * grip. The lock and remove show on hover and on focus too, and the lock stays shown while the row
+ * is locked. With `expanded`, a second table row holds the details: see {@link EditorRowDetails}.
  */
 export function SortableEditorRow(props: EditorRowProps) {
   const { row, position, mixTotal, hasIngredient, canLock, expanded } = props;
@@ -124,12 +125,12 @@ export function SortableEditorRow(props: EditorRowProps) {
     <>
       <tr
         ref={setNodeRef}
-        className={`group h-6.25 ${isDragging ? "relative z-30 shadow-md" : ""}`}
+        className={`group h-7.75 ${isDragging ? "relative z-30 shadow-md" : ""}`}
         style={{ transform: CSS.Translate.toString(transform), transition }}
         data-testid={`recipe-row-${row.index}`}
         data-row-key={row.key}
       >
-        <td className="table-inner-cell max-w-0">
+        <td className="list-cell relative max-w-0">
           <div className="relative flex items-center">
             {/* Grip: over the dot, centered on it, before the disclosure for Tab. A click on it
                 drags rather than toggling details, so it is kept to a little more than the dot. */}
@@ -228,8 +229,14 @@ export function SortableEditorRow(props: EditorRowProps) {
               <Trash2 size={RECIPE_EDITOR_ICON_SIZE} aria-hidden />
             </RowIconButton>
           </div>
+          {known && category && row.quantity && mixTotal ? (
+            <ShareLine
+              fraction={row.quantity / mixTotal}
+              color={getCssColor(ingredientColor(category))}
+            />
+          ) : null}
         </td>
-        <td className="table-inner-cell">
+        <td className="list-cell">
           <input
             type="number"
             value={row.quantity?.toString() || ""}
@@ -241,14 +248,14 @@ export function SortableEditorRow(props: EditorRowProps) {
             step={standardInputStepByPercent(row.quantity, 2.5, 10)}
             min={0}
             aria-label={`${row.name || "Row"} grams`}
-            className={`table-fillable-input w-full text-right font-mono ${
+            className={`table-fillable-input w-full rounded-md py-0.75 text-right font-mono ${
               row.quantity !== undefined && !known
                 ? "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
                 : ""
             }`}
           />
         </td>
-        <td className="table-inner-cell comp-val px-1">{percent}</td>
+        <td className="list-cell comp-val text-txt-sec px-1">{percent}</td>
       </tr>
       {expanded && !isDragging && <EditorRowDetails {...props} />}
     </>
@@ -315,7 +322,7 @@ function EditorRowDetails({
 
   return (
     <tr id={rowDetailsId(row)} data-testid={`recipe-row-${row.index}-details`}>
-      <td colSpan={3} className="table-inner-cell bg-page px-2 py-2">
+      <td colSpan={3} className="list-cell bg-page px-2 py-2">
         <div className="@container flex flex-col gap-2">
           <Popover className="flex">
             <PopoverButton

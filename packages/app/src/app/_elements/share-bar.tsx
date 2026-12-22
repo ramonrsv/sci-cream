@@ -72,3 +72,21 @@ export function ShareBar({
     </div>
   );
 }
+
+/**
+ * A row's share of the whole as a thin line under the row, in `color`, drawn by `.share-line`. Put
+ * it in the row's first cell, made `relative`, inside an `@container` as wide as the table. Its
+ * width is `fraction` (0 to 1, clamped) of the row's; it is hidden from assistive technology, as
+ * the row states its share as a number too.
+ */
+export function ShareLine({ fraction, color }: { fraction: number; color: string }) {
+  const share = Math.min(Math.max(fraction, 0), 1);
+  return (
+    <span
+      className="share-line"
+      style={{ "--share": share, backgroundColor: color } as React.CSSProperties}
+      data-share={share}
+      aria-hidden
+    />
+  );
+}

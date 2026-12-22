@@ -103,7 +103,7 @@ describe("RecipeTable", () => {
       expect(headers).toEqual(["Ingredient", "Qty (g)", "Qty (%)"]);
     });
 
-    it("should render the totals row with the mix total in grams", () => {
+    it("should render the total under the header with the mix total in grams", () => {
       const recipe = makeMockRecipe(RecipeID.Main);
       const { container } = render(<RecipeTable recipe={recipe} />);
       const totalQtyCell = container.querySelector("thead tr:nth-child(2) td.comp-val")!;
@@ -209,7 +209,7 @@ describe("RecipeTable", () => {
       expect(screen.queryByTitle(/Yield/)).not.toBeInTheDocument();
     });
 
-    it("shows the resulting yield inline in the Total row when evaporation is set", () => {
+    it("shows the resulting yield inline in the total when evaporation is set", () => {
       const recipe = makeMockRecipe(RecipeID.Main);
       recipe.evaporation = recipe.mixTotal! * 0.1; // remove 10% of the ingredient mass as water
       render(<RecipeTable recipe={recipe} />);

@@ -42,8 +42,12 @@ test.describe("Calculator sticky tables", () => {
     const header = pane.locator("thead.table-sticky-head");
     const firstRowInput = pane.locator("tbody input[type='number']").first();
 
-    // Main's rows don't overflow the full-height pane, so cap it to create the vertical scroll.
-    await pane.evaluate((el) => (el.style.maxHeight = "120px"));
+    // Cap the pane to create a vertical scroll worth testing, starting from its top: main's rows
+    // can overflow the full-height pane by a few pixels, which leaves it scrolled a pixel down.
+    await pane.evaluate((el) => {
+      el.style.maxHeight = "120px";
+      el.scrollTop = 0;
+    });
     await expect
       .poll(() => pane.evaluate((el) => el.scrollHeight - el.clientHeight))
       .toBeGreaterThan(0);
