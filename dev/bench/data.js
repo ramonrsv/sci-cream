@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797911646129,
+  "lastUpdate": 1797911955256,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -797549,6 +797549,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 863.63,
             "range": "19.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "078e8c685e482545cf3bf38549fa58dd34ffee99",
+          "message": "Move theme and grouping into Display settings\n\nTheme and the global Group by were icon menus in the header's left\ncluster, hidden until the sidebar peeked or was pinned. Neither is\nsaved to the account, so they now share a Display settings panel\nbehind a sliders button beside the account button, shown to everyone,\nsigned in or not. The panel says that its settings are kept in this\nbrowser.\n\nThe panel uses SegmentedToggle for both settings, so ThemeSelect and\nGroupBySelect go, with their tests and their visual snapshots. The\ne2e helpers gain setTheme and setGroupBy, which drive the panel, and\nthe specs that reached the old menus use them.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:20-05:00",
+          "tree_id": "308f8a07ab331b9f426b307178e8fce3cabaccfc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/078e8c685e482545cf3bf38549fa58dd34ffee99"
+        },
+        "date": 1797911830539,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 27.38,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 31.25,
+            "range": "2.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 47,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1699.25,
+            "range": "41.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 327,
+            "range": "7.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 340.25,
+            "range": "3.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 655.13,
+            "range": "7.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31075.75,
+            "range": "79.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63.28,
+            "range": "2.82",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.17,
+            "range": "8.03",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 60.25,
+            "range": "61.47",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 684,
+            "range": "13.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 98.25,
+            "range": "6.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56.5,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.25,
+            "range": "7.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 34.38,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 243.75,
+            "range": "5.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.5,
+            "range": "7.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.01,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.46,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 706.88,
+            "range": "19.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 733.13,
+            "range": "23.89",
             "unit": "ms"
           }
         ]
