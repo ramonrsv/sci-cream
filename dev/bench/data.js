@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797970580077,
+  "lastUpdate": 1797970699276,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -987431,6 +987431,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "259871063d19e10342583a7da1cb39f7dcd56ddd",
+          "message": "Add a URL param for untracked visits\n\nA page whose URL has ?untracked now sends nothing to Vercel's Web\nAnalytics or Speed Insights. It's for PageSpeed Insights, which visits\nproduction signed out, so the user opt-out never applies, and may not\nset navigator.webdriver.\n\nskipUntracked reads the param from each event's URL, so it covers the\npage that has it, not those the visit goes on to. Its name is in\napp-shell.ts, for scripts to import without the component.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:38:36-05:00",
+          "tree_id": "6ec468c3d8e2d008d66bc157d2999d9ddfd5322b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/259871063d19e10342583a7da1cb39f7dcd56ddd"
+        },
+        "date": 1797970535444,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.39,
+            "range": "6.77",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.17,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.16,
+            "range": "4.39",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 15,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.45,
+            "range": "4.97",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.72,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6489.1,
+            "range": "12.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1307.99,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6656,
+            "range": "14.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6253.3,
+            "range": "8.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.27,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 840,
+            "range": "7.54",
             "unit": "ms"
           }
         ]
