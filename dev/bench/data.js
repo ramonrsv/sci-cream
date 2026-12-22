@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797976389259,
+  "lastUpdate": 1797976473813,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -991859,6 +991859,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "15.08",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2433f8053c8b387fb3afa9493ac0196517155a5",
+          "message": "Fix flaky MarkdownField test on a busy machine\n\nThe file's first test waited for the rich editor's whole import within\nfindByRole's default 1000ms, which it overran with the CPU saturated,\nas a full parallel run can do. Import the editor's module at the top of\nthe file, so it loads before any test's timer starts. MarkdownField\nstill loads it through its own dynamic import.\n\nAdd a test for the loading state, which holds that import open to check\nthat the formatting buttons are disabled until the editor is up.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:29:20-05:00",
+          "tree_id": "4bcb8e66408f5d8e3118a3f9bccddc9ddda4989f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2433f8053c8b387fb3afa9493ac0196517155a5"
+        },
+        "date": 1797976355826,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.67,
+            "range": "6.95",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.39,
+            "range": "6.59",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.37,
+            "range": "6.60",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 119,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 119,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.41,
+            "range": "7.11",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.29,
+            "range": "1.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6428.2,
+            "range": "2.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.46,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6536,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6217.9,
+            "range": "2.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.74,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
