@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797977391881,
+  "lastUpdate": 1797977441023,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -807713,6 +807713,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 733,
             "range": "24.94",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2433f8053c8b387fb3afa9493ac0196517155a5",
+          "message": "Fix flaky MarkdownField test on a busy machine\n\nThe file's first test waited for the rich editor's whole import within\nfindByRole's default 1000ms, which it overran with the CPU saturated,\nas a full parallel run can do. Import the editor's module at the top of\nthe file, so it loads before any test's timer starts. MarkdownField\nstill loads it through its own dynamic import.\n\nAdd a test for the loading state, which holds that import open to check\nthat the formatting buttons are disabled until the editor is up.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:29:20-05:00",
+          "tree_id": "4bcb8e66408f5d8e3118a3f9bccddc9ddda4989f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2433f8053c8b387fb3afa9493ac0196517155a5"
+        },
+        "date": 1797977308849,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 34.38,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 60.13,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2432.25,
+            "range": "65.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 326.5,
+            "range": "7.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 351,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 675.38,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31891.5,
+            "range": "67.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.4,
+            "range": "2.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 56.93,
+            "range": "17.59",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 94.07,
+            "range": "15.16",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 711.63,
+            "range": "17.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 105.63,
+            "range": "2.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 64.63,
+            "range": "6.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.13,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 38.5,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 231.5,
+            "range": "13.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 115.25,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.98,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.25,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 728.25,
+            "range": "33.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 759.63,
+            "range": "36.54",
             "unit": "ms"
           }
         ]
