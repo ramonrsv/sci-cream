@@ -393,7 +393,7 @@ export function RecipeEditorTable({
             </td>
             <td className="list-total comp-val px-1">{mixTotal ? "100   " : ""}</td>
             {/* Right-aligned to end where the grams inputs below end their digits */}
-            <td className="list-total comp-val pr-3.75 pl-1 text-right">
+            <td className="list-total comp-val pr-5 pl-1 text-right">
               {mixTotal ? mixTotal.toFixed(0) : ""}
             </td>
           </tr>

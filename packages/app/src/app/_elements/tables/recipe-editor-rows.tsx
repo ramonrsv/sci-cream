@@ -252,7 +252,7 @@ export function SortableEditorRow(props: EditorRowProps) {
             min={0}
             aria-label={`${row.name || "Row"} grams`}
             data-testid={`recipe-row-${row.index}-qty`}
-            className={`filled-input w-full py-0.75 text-right font-mono ${
+            className={`filled-input spin-on-focus w-full py-0.75 text-right font-mono ${
               row.quantity !== undefined && !known
                 ? "-outline-offset-2 outline-red-400 outline-solid focus:ring-red-400"
                 : ""

@@ -376,6 +376,23 @@ body {
     @apply focus:ring-foc focus:ring-2 focus:outline-none focus:ring-inset;
   }
 
+  /* A number field whose step arrows sit a little apart from the value, and show and take clicks
+     only once it has focus: a click to edit near its end lands in the text, not on an arrow that
+     steps the value. The arrows keep their room at rest, so the text holds still. Firefox's
+     arrows can't be styled or moved, so it shows none and keeps the same room after the value. */
+  .spin-on-focus::-webkit-inner-spin-button {
+    @apply ml-1.25;
+  }
+  .spin-on-focus:not(:focus)::-webkit-inner-spin-button {
+    @apply pointer-events-none opacity-0;
+  }
+  @supports (-moz-appearance: textfield) {
+    .spin-on-focus {
+      @apply pr-5;
+      appearance: textfield;
+    }
+  }
+
   /* A standalone bordered, rounded editable input box (not inside a framed table cell). The inset
      is the shared default; margin is the gap to the neighbours, so each call site sets its own. */
   .boxed-input {
