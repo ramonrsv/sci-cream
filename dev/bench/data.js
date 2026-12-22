@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797976379593,
+  "lastUpdate": 1797976389259,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -865625,6 +865625,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.15%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a2433f8053c8b387fb3afa9493ac0196517155a5",
+          "message": "Fix flaky MarkdownField test on a busy machine\n\nThe file's first test waited for the rich editor's whole import within\nfindByRole's default 1000ms, which it overran with the CPU saturated,\nas a full parallel run can do. Import the editor's module at the top of\nthe file, so it loads before any test's timer starts. MarkdownField\nstill loads it through its own dynamic import.\n\nAdd a test for the loading state, which holds that import open to check\nthat the formatting buttons are disabled until the editor is up.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:29:20-05:00",
+          "tree_id": "4bcb8e66408f5d8e3118a3f9bccddc9ddda4989f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a2433f8053c8b387fb3afa9493ac0196517155a5"
+        },
+        "date": 1797976191441,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46370,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 384680,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 35060,
+            "range": "±1.91%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 792115,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
