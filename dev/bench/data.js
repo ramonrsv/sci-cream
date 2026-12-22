@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797916473903,
+  "lastUpdate": 1797916481926,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -980825,6 +980825,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.34,
             "range": "0.41",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "271019ff11913fec2f20ac687da3f77b11feacfe",
+          "message": "Test the admin's account menu\n\nThe Moderation queue item is the only part of the account menu that\ndepends on who is signed in, so nothing caught it going missing. A\nnew visual test signs in as seeded test user A, the one admin, opens\nthe menu in light and dark, checks that Moderation queue links to\n/admin/reports, and screenshots the open menu.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T23:27:50-05:00",
+          "tree_id": "492c9fc43d89e6abd738b3093013af73aaf755c2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/271019ff11913fec2f20ac687da3f77b11feacfe"
+        },
+        "date": 1797916366257,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.09,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.01,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.98,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 125,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 125,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.6,
+            "range": "5.60",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.54,
+            "range": "0.40",
             "unit": "ms"
           }
         ]
