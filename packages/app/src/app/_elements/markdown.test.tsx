@@ -4,6 +4,8 @@ import { useState } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, act, fireEvent, waitFor } from "@testing-library/react";
 
+// Loads the editor's chunk up front, so no test's `findBy` timeout has to cover its import
+import "@/app/_elements/markdown-editor";
 import { Markdown, MarkdownField } from "@/app/_elements/markdown";
 
 describe("MarkdownField mode persistence", () => {
@@ -261,6 +263,52 @@ describe("MarkdownField rich mode", () => {
     press("Markdown source");
     const reloaded = await screen.findByRole("textbox", { name: "Comments" });
     await waitFor(() => expect(reloaded.querySelector("em")).toHaveTextContent("changed"));
+  });
+});
+
+describe("MarkdownField while its editor loads", () => {
+  const FORMAT_BUTTONS = [
+    "Bold",
+    "Italic",
+    "Inline code",
+    "Link",
+    "Bullet list",
+    "Numbered list",
+    "Quote",
+  ];
+
+  afterEach(() => {
+    cleanup();
+    vi.doUnmock("@/app/_elements/markdown-editor");
+    vi.resetModules();
+  });
+
+  it("enables the formatting buttons only once the editor is up", async () => {
+    // A fresh field, which hasn't loaded its editor yet, and an import that waits for `release`
+    vi.resetModules();
+    const editorModule = await vi.importActual("@/app/_elements/markdown-editor");
+    const { promise: released, resolve: release } = Promise.withResolvers<void>();
+    const importEditor = vi.fn(async () => {
+      await released;
+      return editorModule;
+    });
+    vi.doMock("@/app/_elements/markdown-editor", importEditor);
+    const { MarkdownField: FreshField } = await import("@/app/_elements/markdown");
+
+    render(<FreshField value="body" onChange={() => {}} />);
+    await waitFor(() => expect(importEditor).toHaveBeenCalled());
+    expect(screen.queryByRole("textbox", { name: "Comments" })).not.toBeInTheDocument();
+    for (const name of FORMAT_BUTTONS) {
+      expect(screen.getByRole("button", { name })).toBeDisabled();
+    }
+
+    release();
+    expect(await screen.findByRole("textbox", { name: "Comments" })).toHaveTextContent("body");
+    await waitFor(() => {
+      for (const name of FORMAT_BUTTONS) {
+        expect(screen.getByRole("button", { name })).toBeEnabled();
+      }
+    });
   });
 });
 
