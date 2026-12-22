@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797911955256,
+  "lastUpdate": 1797912544823,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1027911,6 +1027911,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/078e8c685e482545cf3bf38549fa58dd34ffee99"
         },
         "date": 1797910765503,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.79,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.06,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e0a93ce416cbecc8c3fe988ba14f0dfbca81d990",
+          "message": "Turn the avatar into an account menu\n\nThe header's avatar now opens a menu with the user's name, email and\nhow they signed in, a Moderation queue link for admins, and Sign out.\nThe name no longer sits in the header. Signed-out visitors see a\nlabelled Sign in button in place of the bare icon.\n\nThe session now carries whether the user is an admin and which\nprovider they used, both read at sign-in. They only shape the menu;\n/admin/reports still checks the database on every visit.\n\nThe menu's avatar and icon sizes live in sizes.ts, and the Display\nsettings theme icon size moves there too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T22:57:19-05:00",
+          "tree_id": "27ecef0f9371781c7f539519cb2f19042868dd8f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e0a93ce416cbecc8c3fe988ba14f0dfbca81d990"
+        },
+        "date": 1797912454246,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
