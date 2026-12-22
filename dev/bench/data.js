@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797977476654,
+  "lastUpdate": 1797977568618,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -992965,6 +992965,120 @@ window.BENCHMARK_DATA = {
           {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
+            "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6",
+          "message": "Line the Total's lock up with the rows' locks\n\nThe Total's lock-all sat 2px left of the rows' locks: its cell kept a\n4px right padding the rows' cells don't have, and the gap standing in\nfor the rows' remove buttons was 2px narrower than them. On touch,\nwhere the remove buttons are hidden, the gap stayed and put it 22px\nleft. Drop the padding, size the gap to match, and hide it on touch.\n\nAdd an e2e test that the lock-all lines up with a row's lock.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T16:47:05-05:00",
+          "tree_id": "b46c8d25be4e732e3385ccb7bb6bf20c3fdfb276",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a27482dfaa8d917a5285d5a0b1bfe29ef512c1c6"
+        },
+        "date": 1797977453644,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.86,
+            "range": "7.72",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.05,
+            "range": "5.05",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.01,
+            "range": "5.07",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126.5,
+            "range": "8.23",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126.5,
+            "range": "8.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.85,
+            "range": "6.04",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.08,
+            "range": "0.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6433.7,
+            "range": "10.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.47,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6556,
+            "range": "16.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6220.4,
+            "range": "5.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.75,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
             "range": "3.77",
             "unit": "ms"
           }
