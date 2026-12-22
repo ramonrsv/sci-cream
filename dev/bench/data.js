@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797910393534,
+  "lastUpdate": 1797910470951,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -977612,6 +977612,84 @@ window.BENCHMARK_DATA = {
             "name": "TTFB",
             "value": 3.63,
             "range": "0.33",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ab2daed0462e5415c3803e7517c5ef43d1e4f124",
+          "message": "Fix panel flicker on page load and resize\n\nuseElementSize drew each new size a frame late: the first paint had\nno size, and each resize rendered on the frame after the observer\nfired. Render in a layout effect and flush the observer's update\nsynchronously, so every size is painted in the frame it was measured.\n\nThe Compare chart's box could also scroll. While shrinking, the plot\ndrawn for the old size overflowed it for a moment, and Chrome showed\nscrollbars, so the chart was measured too small and drawn twice. Only\nlet the box scroll when the rows can't shrink to fit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-21T17:34:20-05:00",
+          "tree_id": "52e90f73817c31470096d49b45579d0d28a6b676",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ab2daed0462e5415c3803e7517c5ef43d1e4f124"
+        },
+        "date": 1797910302769,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.78,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.7,
+            "range": "4.79",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162,
+            "range": "11.14",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162,
+            "range": "11.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.3,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.1,
+            "range": "0.36",
             "unit": "ms"
           }
         ]
