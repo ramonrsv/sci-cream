@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797964203033,
+  "lastUpdate": 1797965016035,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -803478,6 +803478,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 658.13,
             "range": "26.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3b948e4f0e26ba4b3641975761fbd7a6d105ecd0",
+          "message": "Guard unsaved batch edits on /make\n\nOpening a saved batch from the list replaced the draft without a\nprompt, while New batch asked first. Both now share one confirm.\n\nOn reload, a draft bound to a saved batch showed unsaved changes\nuntil the saved batches were fetched, since its saved copy looked\nmissing. The session resources now say when the batches have\nloaded, and the status dot and Save tint wait for that.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T13:00:14-05:00",
+          "tree_id": "a30469554ad62d0a41fc7ac92158f2b93c06ad9f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3b948e4f0e26ba4b3641975761fbd7a6d105ecd0"
+        },
+        "date": 1797964854685,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39.63,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 49.63,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2113,
+            "range": "41.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 396,
+            "range": "7.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 410.88,
+            "range": "5.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 789.5,
+            "range": "8.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 37937.63,
+            "range": "92.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.31,
+            "range": "2.20",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.62,
+            "range": "12.50",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 96.47,
+            "range": "31.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 744.25,
+            "range": "25.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 119.13,
+            "range": "5.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 64.63,
+            "range": "4.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 40.5,
+            "range": "5.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 264.13,
+            "range": "18.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 108,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 45.33,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.02,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 756.75,
+            "range": "23.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 876,
+            "range": "29.78",
             "unit": "ms"
           }
         ]
