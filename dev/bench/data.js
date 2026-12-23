@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798019375163,
+  "lastUpdate": 1798019385400,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -878211,6 +878211,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.15%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5da6aa2bdb57de641dd09c588380179b124509ef",
+          "message": "Ask for a decimal keypad on Balancing targets\n\nGive the Balancing panel's target fields inputmode=\"decimal\", so a\nphone offers a keypad with a decimal point, as the editor's grams do.\n\nThe three temperature targets, the freezing point and the draw and\nserving temperatures, are at most 0°C, and an iPhone's decimal keypad\nhas no minus key, so those keep the full keyboard. Every other target\nis 0 or more. The fields stay number fields, for their arrows and\nchecks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:30:29-05:00",
+          "tree_id": "118fb6060eb29e63b4f93166083082330244b69c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5da6aa2bdb57de641dd09c588380179b124509ef"
+        },
+        "date": 1798019211035,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46577,
+            "range": "±0.95%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 412798,
+            "range": "±0.93%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33633,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 799126,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
