@@ -71,6 +71,11 @@
     --citation-color: rgb(152, 151, 146);
   }
 
+  /* Rustdoc's scrollbars as thin as the app's; its stylesheet thins only the sidebar's */
+  * {
+    scrollbar-width: thin;
+  }
+
   /* Citations as the app's pages show them, wrapped in this span by the app's copy of the docs */
   .citation {
     font-size: 0.85em;
