@@ -209,6 +209,17 @@ describe("BalancingRow", () => {
     ]);
   });
 
+  it("fills the target box like the editor's grams, with its arrows only once focused", () => {
+    renderRow({ target: 9 });
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${MSNF}-target`);
+    expect(input).toHaveClass("filled-input", "spin-on-focus");
+    expect(input).not.toHaveClass("boxed-input");
+    // A number field, but no decimal keypad: an iPhone's has no minus, and some targets, such as
+    // the serving temperature, are negative
+    expect(input.type).toBe("number");
+    expect(input.inputMode).toBe("");
+  });
+
   it("calls onTargetChange with a typed target, and with undefined when it's emptied", () => {
     const { onTargetChange } = renderRow({ target: 9 });
     const input = screen.getByTestId(`balancing-row-${MSNF}-target`);

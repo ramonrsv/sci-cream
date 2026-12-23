@@ -446,14 +446,15 @@ export function BalancingRow({
         {formatCompositionValue(value).trim()}
       </span>
 
-      {/* The clear button sits inside the box at its left, clear of the number spinners at its
-          right, and shows only while the box is hovered or focused and holds a target. */}
+      {/* The clear button sits at the box's left, away from the number spinners, and shows only
+          while the box is hovered or focused and holds a target. The spinners show only on focus;
+          the right inset is left to spin-on-focus, which keeps Firefox's room for them. */}
       <div className="group relative">
         <input
           type="number"
           step={getTargetStep(target, value)}
-          className={`boxed-input comp-val text-secondary w-full py-0.5 text-sm font-normal ${
-            isUsableNumber(target) ? "pr-1 pl-4" : "px-1"
+          className={`filled-input spin-on-focus comp-val text-secondary w-full py-0.75 text-sm font-normal ${
+            isUsableNumber(target) ? "pl-4" : "pl-1"
           }`}
           value={target ?? ""}
           placeholder="None"
