@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798012657093,
+  "lastUpdate": 1798012719507,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -871918,6 +871918,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.77%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3d83c6bcd384673b9479b1e4f20738d5030fce5e",
+          "message": "Rearrange the calculator's wide layouts\n\nThe property chart moves up to the first row at `xl` and `lg`, and\nBalancing takes the left of the second row at `xl`, `lg`, and `md`. The\n`lg` layout now fits in two rows, where Composition had a third.\n\nPanels can also be resized from their top edge, and each has a minimum\nheight. The two charts gain a minimum width too, and Balancing's and\nComposition's go up by a column.\n\nThe panel keys are unchanged, so saved layouts keep their arrangement,\nhandles, and limits; only those without one, or reset, take the new\ndefaults.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:46:24-05:00",
+          "tree_id": "1b40e488bb923cc065b892402046fd920c9a9749",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3d83c6bcd384673b9479b1e4f20738d5030fce5e"
+        },
+        "date": 1798012626336,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 101998,
+            "range": "±1.57%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 778573,
+            "range": "±2.03%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 78206,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1559723,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
           }
         ]
       }
