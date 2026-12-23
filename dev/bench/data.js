@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798023279051,
+  "lastUpdate": 1798023384708,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1010418,6 +1010418,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 832,
             "range": "14.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d1f648e54ef7897d204bc7b4fec2fbb06c338d1",
+          "message": "Fill the recipe in the Balancing arrows test\n\nThe test pasted its recipe, and the paste helper throws on WebKit,\nwhich has no clipboard API in Playwright, so it failed on webkit and\nmobile-safari. Filling the recipe runs it there too, where a first\ntap only focusing the field matters most.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T05:32:01-05:00",
+          "tree_id": "fca95fd7fca4e57bc5fd1bd4ba4cac19c17e6b06",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d1f648e54ef7897d204bc7b4fec2fbb06c338d1"
+        },
+        "date": 1798023211189,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.84,
+            "range": "5.91",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.12,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.09,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 156,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 156,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.6,
+            "range": "5.93",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.9,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6473.8,
+            "range": "3.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.7,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6636,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6267.2,
+            "range": "8.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.97,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
