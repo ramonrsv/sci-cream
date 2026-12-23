@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798017888360,
+  "lastUpdate": 1798017901088,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1005678,6 +1005678,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "12.36",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc43bdfb0a58c324adda4a16acf95df8ea276e45",
+          "message": "Fill Balancing targets, arrows once focused\n\nGive the Balancing panel's target fields the look and behavior of the\nrecipe editor's grams: a soft fill in place of the outlined box, and\nnumber arrows that show only once the field is focused, with the same\n5px gap, and none in Firefox with room kept for them.\n\nA click where the arrows sit now only focuses the field, so it can't\nstep the target by accident. The targets keep their number field but\ntake no decimal keypad, since an iPhone's has no minus key and some\ntargets, such as the serving temperature, are negative.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:25:43-05:00",
+          "tree_id": "c85b3adedf81bc74f19b982689f178e9979227e5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc43bdfb0a58c324adda4a16acf95df8ea276e45"
+        },
+        "date": 1798017719473,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.71,
+            "range": "7.89",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 24.24,
+            "range": "7.11",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 24.2,
+            "range": "7.09",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 168,
+            "range": "10.58",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 168,
+            "range": "10.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 78.61,
+            "range": "7.51",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 5.66,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6474,
+            "range": "5.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.64,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6636,
+            "range": "11.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6268.4,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.92,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "22.63",
             "unit": "ms"
           }
         ]
