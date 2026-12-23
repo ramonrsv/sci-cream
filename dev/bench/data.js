@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798012829821,
+  "lastUpdate": 1798012974679,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -999608,6 +999608,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3d83c6bcd384673b9479b1e4f20738d5030fce5e",
+          "message": "Rearrange the calculator's wide layouts\n\nThe property chart moves up to the first row at `xl` and `lg`, and\nBalancing takes the left of the second row at `xl`, `lg`, and `md`. The\n`lg` layout now fits in two rows, where Composition had a third.\n\nPanels can also be resized from their top edge, and each has a minimum\nheight. The two charts gain a minimum width too, and Balancing's and\nComposition's go up by a column.\n\nThe panel keys are unchanged, so saved layouts keep their arrangement,\nhandles, and limits; only those without one, or reset, take the new\ndefaults.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:46:24-05:00",
+          "tree_id": "1b40e488bb923cc065b892402046fd920c9a9749",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3d83c6bcd384673b9479b1e4f20738d5030fce5e"
+        },
+        "date": 1798012808655,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.7,
+            "range": "5.37",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.61,
+            "range": "3.35",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.58,
+            "range": "3.36",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 156.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 156.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.19,
+            "range": "5.50",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.73,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6479.4,
+            "range": "1.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.48,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6644,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6265.5,
+            "range": "15.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.75,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "16.11",
             "unit": "ms"
           }
         ]
