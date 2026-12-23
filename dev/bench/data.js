@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798001017368,
+  "lastUpdate": 1798001023020,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1015336,6 +1015336,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e9291d186421ee5e3a17d91f8855e7507439e75c"
         },
         "date": 1797988412612,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c7636742d3a238a60fc5c8427055912543deb61f",
+          "message": "Define the pages' top spacing once\n\nNine page wrappers each repeated the gap under the header, which has to\nbe tuned along with the header's height. Name it `page-top`, a margin on\nthe calculator too, where it was padding.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:46:37-05:00",
+          "tree_id": "d895cb2fc2d855172118d1d06f8a93d9d409feb8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c7636742d3a238a60fc5c8427055912543deb61f"
+        },
+        "date": 1798001021656,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
