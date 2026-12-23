@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798019356160,
+  "lastUpdate": 1798019375163,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -818724,6 +818724,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 893.38,
             "range": "38.61",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c",
+          "message": "Thin the API docs' scrollbars to match the app's\n\nRustdoc's stylesheet sets `scrollbar-width: initial` on everything but\nits sidebar, so the content's scrollbar was wider than the app's, which\nare all `thin`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:26:17-05:00",
+          "tree_id": "9b37b2c6331db8af90797523e1acc79262ad13b6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c"
+        },
+        "date": 1798019240561,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 37.13,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 56.5,
+            "range": "5.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2077.38,
+            "range": "43.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 333.13,
+            "range": "11.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 349.75,
+            "range": "7.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 664.38,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31602.38,
+            "range": "82.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.13,
+            "range": "1.74",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.77,
+            "range": "15.76",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 109.85,
+            "range": "59.21",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 692.88,
+            "range": "9.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 102.5,
+            "range": "7.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.63,
+            "range": "6.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 36.75,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 37.25,
+            "range": "4.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 228.25,
+            "range": "12.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 113.13,
+            "range": "7.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.51,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.58,
+            "range": "0.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 688.25,
+            "range": "31.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 705.25,
+            "range": "25.09",
             "unit": "ms"
           }
         ]
