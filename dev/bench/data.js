@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798018302965,
+  "lastUpdate": 1798018378981,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1056606,6 +1056606,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cc43bdfb0a58c324adda4a16acf95df8ea276e45"
         },
         "date": 1798017315764,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c",
+          "message": "Thin the API docs' scrollbars to match the app's\n\nRustdoc's stylesheet sets `scrollbar-width: initial` on everything but\nits sidebar, so the content's scrollbar was wider than the app's, which\nare all `thin`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:26:17-05:00",
+          "tree_id": "9b37b2c6331db8af90797523e1acc79262ad13b6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c"
+        },
+        "date": 1798018208695,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
