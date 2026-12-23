@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798002558494,
+  "lastUpdate": 1798002616018,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -998501,6 +998501,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 816,
             "range": "11.47",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cca2e39b864c5a287d8028f5254719a111b2e17b",
+          "message": "Make the header taller around its buttons\n\nThe buttons sat 7px from the top of the window but 23px above the page's\ncontent. Move 8px of that gap into the header, which leaves 11px above\nthem and 19px below, close to the 20px between the calculator's panels.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T18:12:51-05:00",
+          "tree_id": "80b1ae89e970bb016425e270776041008194a9d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cca2e39b864c5a287d8028f5254719a111b2e17b"
+        },
+        "date": 1798002481733,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 65.31,
+            "range": "5.73",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.06,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.01,
+            "range": "5.42",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 130,
+            "range": "9.38",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 130,
+            "range": "9.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 61.61,
+            "range": "5.75",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.19,
+            "range": "0.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6444.1,
+            "range": "7.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6572,
+            "range": "11.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6236.5,
+            "range": "5.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.78,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
