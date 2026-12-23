@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798018378981,
+  "lastUpdate": 1798018493192,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -877154,6 +877154,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1236217,
             "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c",
+          "message": "Thin the API docs' scrollbars to match the app's\n\nRustdoc's stylesheet sets `scrollbar-width: initial` on everything but\nits sidebar, so the content's scrollbar was wider than the app's, which\nare all `thin`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:26:17-05:00",
+          "tree_id": "9b37b2c6331db8af90797523e1acc79262ad13b6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c"
+        },
+        "date": 1798018324642,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43691,
+            "range": "±0.94%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 417575,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31926,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 791510,
+            "range": "±1.15%",
             "unit": "ops/sec",
             "extra": "94 samples"
           }
