@@ -544,6 +544,17 @@ describe("RecipeEditor", () => {
     expect(recipeContext.recipes[0].ingredientRows[0].quantity).toBe(100);
   });
 
+  it("asks a phone for a decimal keypad on the grams, keeping a number field", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<RecipeEditorWithSpy />);
+
+    await addRow(user, "2% Milk", "100");
+
+    const qty = getIngredientQuantityElement(container, 0);
+    expect(qty.type).toBe("number");
+    expect(qty.inputMode).toBe("decimal");
+  });
+
   it("lists every ingredient in the picker, recent picks first", async () => {
     const user = userEvent.setup();
     render(<RecipeEditorWithSpy />);

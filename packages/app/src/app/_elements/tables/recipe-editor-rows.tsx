@@ -240,8 +240,11 @@ export function SortableEditorRow(props: EditorRowProps) {
         </td>
         <td className="list-cell comp-val text-txt-sec px-1">{percent}</td>
         <td className="list-cell">
+          {/* A number field, for its arrows and checks, that asks a phone for a keypad with a
+              decimal point: some, such as an iPhone, show a full keyboard for a number field */}
           <input
             type="number"
+            inputMode="decimal"
             value={row.quantity?.toString() || ""}
             onChange={(e) => props.onQuantityChange(row.index, e.target.value)}
             onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
