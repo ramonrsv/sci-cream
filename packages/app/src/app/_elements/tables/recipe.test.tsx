@@ -343,9 +343,29 @@ describe("RecipeEditor", () => {
     await user.keyboard(grams);
   }
 
-  /** A minimal stand-in for a resolved WASM `Ingredient`; `free` is a no-op (no real pointer). */
-  const stubIngredient = (name: string) =>
-    ({ name, composition: new Composition(), free: () => {} }) as unknown as Ingredient;
+  /**
+   * A stand-in for a resolved WASM `Ingredient`, with the built-in `name`'s category, and a fresh
+   * copy of its composition on each read, as the real getter gives; `free` is a no-op.
+   */
+  const stubIngredient = (name: string) => {
+    /** Reads `field` of the built-in, freeing it after */
+    const read = <K extends "category" | "composition">(field: K): Ingredient[K] => {
+      const builtIn = wasmResources.wasmBridge.get_ingredient_by_name(name);
+      try {
+        return builtIn[field];
+      } finally {
+        builtIn.free();
+      }
+    };
+    return {
+      name,
+      category: read("category"),
+      get composition() {
+        return read("composition");
+      },
+      free: () => {},
+    } as unknown as Ingredient;
+  };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -758,6 +778,34 @@ describe("RecipeEditor", () => {
 
     await user.click(toggle);
     expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+  });
+
+  it("shows the figures that matter most for a row's ingredient category, named in full on hover", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+
+    /** Each figure's label, with its full name as its hover title */
+    const figuresOf = async (index: number) => {
+      await user.click(screen.getByTestId(`recipe-row-${index}-expand`));
+      const cells = [...screen.getByTestId(`recipe-row-${index}-figures`).children];
+      return cells.map((cell) => [cell.firstElementChild?.textContent, cell.getAttribute("title")]);
+    };
+
+    expect(await figuresOf(0)).toEqual([
+      ["Fats", "Total Fats"],
+      ["MSNF", "Milk Solids Non-Fat"],
+      ["Proteins", "Total Proteins"],
+      ["Sugars", "Total Sugars"],
+      ["PAC", "Total PAC"],
+    ]);
+    // A sugar has no fat or milk solids, and only its sugars among its sweeteners
+    expect(await figuresOf(2)).toEqual([
+      ["Solids", "Total Solids"],
+      ["Sugars", "Total Sugars"],
+      ["POD", "POD"],
+      ["PAC", "Total PAC"],
+    ]);
   });
 
   it("opens a row's details from its name too, the chevron and name being one toggle", async () => {

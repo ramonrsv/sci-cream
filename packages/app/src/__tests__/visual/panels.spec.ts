@@ -479,6 +479,37 @@ test.describe("Visual Regression: Panels, Interactive States", () => {
     await expect.soft(details).toHaveScreenshot("ingredient-row-details-narrow.png");
   });
 
+  // A row's figures depend on its ingredient's category: a chocolate's and a nut's end on their
+  // hardness factor, and a sweetener, stabilizer, or emulsifier names the parts it has, largest
+  // first, leaving the grid's cells empty past them where it has few.
+  for (const dark of [false, true]) {
+    const theme = dark ? "-dark" : "";
+
+    test(`ingredient row figures, by category${theme}`, async ({ page }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndWaitFor(page, "/calculator");
+
+      const ingredients = [
+        ["inulin", "Inulin Powder"],
+        ["dark-chocolate", "70% Dark Chocolate"],
+        ["pistachio-paste", "Shoei Pistachio Paste"],
+        ["stabilizer-blend", "Underbelly General Purpose Stabilizer Blend"],
+        ["lecithin", "Liquid Soy Lecithin"],
+      ] as const;
+      for (const [, name] of ingredients) await addIngredientToEditor(page, name);
+
+      for (const [idx, [slug]] of ingredients.entries()) {
+        const toggle = page.getByTestId(`recipe-row-${idx}-expand`);
+        await toggle.click();
+        const figures = page.getByTestId(`recipe-row-${idx}-figures`);
+        await expect(figures).toBeVisible();
+        await parkCursor(page);
+        await expect.soft(figures).toHaveScreenshot(`ingredient-row-figures-${slug}${theme}.png`);
+        await toggle.click();
+      }
+    });
+  }
+
   test("ingredient row hovered", async ({ page, browserName }) => {
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
 

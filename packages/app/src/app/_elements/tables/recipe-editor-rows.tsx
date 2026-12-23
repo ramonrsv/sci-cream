@@ -14,7 +14,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-import { CompKey, comp_key_as_short_str } from "@workspace/sci-cream";
+import { CompKey, comp_key_as_long_str, comp_key_as_short_str } from "@workspace/sci-cream";
 
 import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
@@ -22,6 +22,7 @@ import { IngredientPicker } from "@/app/_elements/ingredient-picker";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { formatCompositionValue } from "@/lib/comp-value-format";
 import { IngredientRow, isLockable } from "@/lib/recipe/recipe";
+import { rowDetailKeys } from "@/lib/recipe/row-detail-keys";
 import { ShareLine } from "@/app/_elements/share-bar";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { RECIPE_EDITOR_ICON_SIZE } from "@/lib/styles/sizes";
@@ -32,15 +33,6 @@ const GRIP_ICON_SIZE = RECIPE_EDITOR_ICON_SIZE + 2;
 
 /** Size of the icons on the buttons of a row's details */
 const DETAIL_ICON_SIZE = 13;
-
-/** The figures a row's details show per 100 g of its ingredient, in this order */
-export const ROW_DETAIL_COMP_KEYS = [
-  CompKey.TotalFats,
-  CompKey.MSNF,
-  CompKey.TotalSugars,
-  CompKey.TotalSolids,
-  CompKey.TotalPAC,
-] as const;
 
 /** Drag-and-drop id of a row: its stable key where it has one, else its slot */
 export function rowDndId(row: IngredientRow): string {
@@ -449,17 +441,23 @@ function EditorRowDetails({
   );
 }
 
-/** A few of the row ingredient's figures per 100 g, from its WASM `Composition` */
+/**
+ * A few of the row ingredient's figures per 100 g, from its WASM `Composition`, the figures that
+ * matter most for its category, see {@link rowDetailKeys}, each with its full name on hover.
+ */
 function RowDetailFigures({ row }: { row: IngredientRow }) {
   const [figures] = useState(() => {
     // The getter hands back a copy of the WASM object, so it is read once and freed.
-    const composition = row.ingredient?.composition;
-    if (composition === undefined) return [];
+    const ingredient = row.ingredient;
+    if (ingredient === undefined) return [];
+    const composition = ingredient.composition;
     try {
-      return ROW_DETAIL_COMP_KEYS.map((key) => ({
+      const get = (key: CompKey) => composition.get(key);
+      return rowDetailKeys(ingredientCategory(ingredient), get).map((key) => ({
         key,
         label: comp_key_as_short_str(key),
-        value: formatCompositionValue(composition.get(key)),
+        name: comp_key_as_long_str(key),
+        value: formatCompositionValue(get(key)),
       }));
     } finally {
       composition.free();
@@ -473,8 +471,8 @@ function RowDetailFigures({ row }: { row: IngredientRow }) {
         className="grid grid-cols-5 gap-1 text-xs"
         data-testid={`recipe-row-${row.index}-figures`}
       >
-        {figures.map(({ key, label, value }) => (
-          <div key={key} className="bg-surface rounded-md px-1.5 py-1">
+        {figures.map(({ key, label, name, value }) => (
+          <div key={key} className="bg-surface rounded-md px-1.5 py-1" title={name}>
             <div className="text-secondary truncate">{label}</div>
             <div className="text-txt-prim font-mono">{value.trim()}</div>
           </div>
