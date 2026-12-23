@@ -5,6 +5,7 @@ import { Check, Plus, Trash2 } from "lucide-react";
 import { RecipeBadge, categoryChipStyle } from "@/app/_elements/tables/batch-checklist";
 import { MarkdownField } from "@/app/_elements/markdown";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
+import { RecipePicker, useRecentRecipes } from "@/app/_elements/recipe-picker";
 import { Select, type SelectOption } from "@/app/_elements/selects/select";
 import { VersionBadge } from "@/app/_elements/version-badge";
 import {
@@ -24,8 +25,14 @@ import {
   type AddableRecipe,
   type VersionChoice,
   findVersionChoice,
+  sourceHoldsRecipe,
 } from "@/lib/batch/builder";
+import { BATCH_ADD_RECIPE_ICON_SIZE } from "@/lib/styles/sizes";
 import { verifyDefined } from "@/lib/util";
+
+/** Add recipe's button: outlined and full width, like the recipe editor's Add ingredient */
+const ADD_RECIPE_BUTTON_CLASS =
+  "action-button border-brd flex min-w-0 flex-1 items-center justify-center gap-1.5 px-2 py-1 font-medium";
 
 /** Color picker worn by the recipe's own badge, which already shows the color. */
 function ColorPicker({
@@ -189,10 +196,19 @@ export function BatchBuilder({
   onChange: (selection: BatchSelection) => void;
 }) {
   const full = selection.items.length >= MAX_BATCH_RECIPES;
+  const [recentRecipes, recordRecipePick] = useRecentRecipes();
+
+  /** The sources the batch already weighs, which the picker tags "in batch" */
+  const inBatch = new Set(
+    sources
+      .filter((source) => selection.items.some((item) => sourceHoldsRecipe(source, item.recipe)))
+      .map((source) => source.id),
+  );
 
   const addRecipeToSelection = (sourceId: string) => {
     const source = sources.find((s) => s.id === sourceId);
     if (full || source === undefined) return;
+    recordRecipePick(sourceId);
     const color = colorForPosition(selection.items.length);
     onChange({ ...selection, items: [...selection.items, { color, recipe: source.versions[0] }] });
   };
@@ -262,32 +278,46 @@ export function BatchBuilder({
             ))}
           </ul>
         )}
-        <div className="flex items-center gap-1">
-          <Plus size={14} className="text-secondary" aria-hidden />
-          <label className="flex-1">
-            <span className="sr-only">Add a recipe to the batch</span>
-            <select
-              value=""
-              disabled={full || sources.length === 0}
-              onChange={(e) => addRecipeToSelection(e.target.value)}
-              className="boxed-input w-full px-1 py-0.5 text-sm"
-              data-testid="batch-add-recipe"
-            >
-              <option value="" disabled>
-                {full
-                  ? `Batch is full (${String(MAX_BATCH_RECIPES)} recipes)`
-                  : sources.length === 0
-                    ? "No recipes available — build one in the calculator first"
-                    : "Add a recipe…"}
-              </option>
-              {sources.map((source) => (
-                <option key={source.id} value={source.id}>
-                  {source.detail === undefined ? source.name : `${source.name} (${source.detail})`}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
+        {/* Add recipe: a search picker like the recipe editor's Add ingredient, opening below */}
+        <Popover className="flex">
+          <PopoverButton
+            className={ADD_RECIPE_BUTTON_CLASS}
+            disabled={full || sources.length === 0}
+            title={
+              full
+                ? `The batch holds ${String(MAX_BATCH_RECIPES)} recipes, the most it can`
+                : sources.length === 0
+                  ? "Build a recipe in the calculator or save one first"
+                  : "Search for a recipe to add"
+            }
+            data-testid="batch-add-recipe"
+          >
+            <Plus size={BATCH_ADD_RECIPE_ICON_SIZE} className="shrink-0" aria-hidden />
+            <span className="truncate">
+              {full
+                ? `Batch is full (${String(MAX_BATCH_RECIPES)} recipes)`
+                : sources.length === 0
+                  ? "No recipes available — build one in the calculator first"
+                  : "Add recipe"}
+            </span>
+          </PopoverButton>
+          <PopupPanel
+            anchor={{ to: "bottom start", gap: 6, padding: 8 }}
+            className="flex w-(--button-width) max-w-[calc(100vw-16px)] min-w-72 flex-col"
+          >
+            {({ close }) => (
+              <RecipePicker
+                recipes={sources}
+                recent={recentRecipes}
+                inBatch={inBatch}
+                onPick={(id) => {
+                  addRecipeToSelection(id);
+                  close();
+                }}
+              />
+            )}
+          </PopupPanel>
+        </Popover>
       </div>
 
       <div className="flex flex-col gap-1">

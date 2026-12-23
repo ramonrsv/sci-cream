@@ -96,6 +96,23 @@ export function readSavedSources(savedRecipes: readonly SavedRecipeJson[]): Adda
   });
 }
 
+/**
+ * Whether the batch item `recipe` came from `source`: a saved recipe by its id, whatever version
+ * the item weighs; a calculator slot by the same name and rows, since a slot keeps no identity.
+ */
+export function sourceHoldsRecipe(source: AddableRecipe, recipe: RecipeSnapshot): boolean {
+  const ref = recipe.version?.ref;
+  if (ref !== undefined) {
+    return source.versions.some((entry) => entry.version?.ref?.recipeId === ref.recipeId);
+  }
+  const [slot] = source.versions;
+  return (
+    source.id.startsWith("slot:") &&
+    slot.name === recipe.name &&
+    JSON.stringify(slot.rows) === JSON.stringify(recipe.rows)
+  );
+}
+
 /** The versions a builder row can switch between, and the one it currently holds. */
 export interface VersionChoice {
   /** The live source's versions, newest first. Always more than one. */

@@ -1,9 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Combobox, ComboboxInput, ComboboxOption, ComboboxOptions } from "@headlessui/react";
-import { Search } from "lucide-react";
-
 import {
   allSpecEntries,
   isSpecEntryAlias,
@@ -13,12 +9,8 @@ import {
 } from "@workspace/sci-cream";
 
 import { CategoryDot, bridgeIngredientCategory } from "@/app/_elements/category-dot";
-import { usePersistedState } from "@/lib/hooks/use-persisted-state";
+import { SearchPicker, rankByName, useRecentPicks } from "@/app/_elements/search-picker";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import {
-  INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX,
-  INGREDIENT_PICKER_OPTION_HEIGHT_PX,
-} from "@/lib/styles/sizes";
 
 /** How many recently picked ingredients the picker remembers and lists first */
 export const RECENT_INGREDIENTS_MAX = 8;
@@ -74,27 +66,12 @@ export function matchPickerIngredients(
   ingredients: readonly PickerIngredient[],
   q: string,
 ): PickerIngredient[] {
-  const query = q.trim().toLowerCase();
-  if (query === "") return [...ingredients];
-
-  const rank = ({ name, aliasFor, category }: PickerIngredient): number | undefined => {
-    const lower = name.toLowerCase();
-    if (lower === query) return 0;
-    if (lower.startsWith(query)) return 1;
-    const at = lower.indexOf(query);
-    if (at > 0) return /[\s(,/-]/.test(lower[at - 1]) ? 2 : 3;
-    if (aliasFor?.toLowerCase().includes(query) || category?.toLowerCase().includes(query)) {
-      return 4;
-    }
-    return undefined;
-  };
-
-  const ranked: PickerIngredient[][] = [[], [], [], [], []];
-  for (const ingredient of ingredients) {
-    const r = rank(ingredient);
-    if (r !== undefined) ranked[r].push(ingredient);
-  }
-  return ranked.flat();
+  return rankByName(
+    ingredients,
+    q,
+    ({ name }) => name,
+    ({ aliasFor, category }) => [aliasFor, category],
+  );
 }
 
 /**
@@ -102,14 +79,7 @@ export function matchPickerIngredients(
  * function to record a pick. Shared by every picker, so a pick in one shows first in the next.
  */
 export function useRecentIngredients(): [string[], (name: string) => void] {
-  const [recent, setRecent] = usePersistedState<string[]>(STORAGE_KEYS.recentIngredients, [], {
-    isValid: (value) => Array.isArray(value) && value.every((v) => typeof v === "string"),
-  });
-
-  const recordPick = (name: string) =>
-    setRecent((prev) => [name, ...prev.filter((n) => n !== name)].slice(0, RECENT_INGREDIENTS_MAX));
-
-  return [recent, recordPick];
+  return useRecentPicks(STORAGE_KEYS.recentIngredients, RECENT_INGREDIENTS_MAX);
 }
 
 /**
@@ -134,87 +104,29 @@ export function IngredientPicker({
   onPick: (name: string) => void;
   placeholder: string;
 }) {
-  const [query, setQuery] = useState("");
-
-  const byName = useMemo(
-    () => new Map(ingredients.map((ingredient) => [ingredient.name, ingredient])),
-    [ingredients],
-  );
-
-  const recentIngredients = recent.flatMap((name) => byName.get(name) ?? []);
-  const options =
-    query.trim() === ""
-      ? [...recentIngredients, ...ingredients.filter(({ name }) => !recent.includes(name))]
-      : matchPickerIngredients(ingredients, query);
-
-  const label =
-    query.trim() !== "" ? "Matches" : recentIngredients.length > 0 ? "Recent, then all" : "All";
-
   return (
-    <Combobox<PickerIngredient | null>
-      value={null}
-      onChange={(ingredient) => ingredient && onPick(ingredient.name)}
-      by="name"
-      virtual={{ options }}
-    >
-      <div className="border-brd flex items-center gap-2 border-b px-2.5 py-2">
-        <Search size={15} className="text-secondary shrink-0" aria-hidden />
-        <ComboboxInput
-          autoFocus
-          className="min-w-0 flex-1 bg-transparent text-sm focus:outline-none"
-          placeholder={placeholder}
-          aria-label={placeholder}
-          autoComplete="off"
-          onChange={(e) => setQuery(e.target.value)}
-          data-testid="ingredient-picker-input"
-        />
-      </div>
-      <div className="text-secondary px-3 pt-1.5 text-xs font-medium tracking-wide uppercase">
-        {label}
-      </div>
-      {/*
-        Virtual: only the options in view are rendered, since rendering all few hundred ingredients
-        made the picker slow to open. The list needs its height up front to know how many fit. Keyed
-        by the query, so a pasted query activates its first match, not a stale position.
-      */}
-      <ComboboxOptions
-        key={query}
-        static
-        className="m-1 overflow-y-auto"
-        style={{
-          height: Math.min(
-            options.length * INGREDIENT_PICKER_OPTION_HEIGHT_PX,
-            INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX,
-          ),
-        }}
-        data-testid="ingredient-picker-options"
-      >
-        {({ option: ingredient }: { option: PickerIngredient }) => (
-          <ComboboxOption
-            value={ingredient}
-            className="select-option w-full rounded-md"
-            data-testid="ingredient-picker-option"
-          >
-            <CategoryDot category={ingredient.category} className="mr-1" />
-            <span className="min-w-0 flex-1 truncate">{ingredient.name}</span>
-            <span className="text-secondary shrink-0 text-xs">
-              {inRecipe.has(ingredient.name)
-                ? "in recipe"
-                : ingredient.userDefined
-                  ? "Yours"
-                  : ingredient.category}
-            </span>
-          </ComboboxOption>
-        )}
-      </ComboboxOptions>
-      {options.length === 0 && (
-        <div className="text-secondary px-3 py-2 text-sm">
-          No ingredients match. Try a category, such as “stabilizer”.
-        </div>
+    <SearchPicker
+      items={ingredients}
+      keyOf={({ name }) => name}
+      recent={recent}
+      match={matchPickerIngredients}
+      onPick={({ name }) => onPick(name)}
+      placeholder={placeholder}
+      emptyMessage="No ingredients match. Try a category, such as “stabilizer”."
+      testIdPrefix="ingredient-picker"
+      renderOption={(ingredient) => (
+        <>
+          <CategoryDot category={ingredient.category} className="mr-1" />
+          <span className="min-w-0 flex-1 truncate">{ingredient.name}</span>
+          <span className="text-secondary shrink-0 text-xs">
+            {inRecipe.has(ingredient.name)
+              ? "in recipe"
+              : ingredient.userDefined
+                ? "Yours"
+                : ingredient.category}
+          </span>
+        </>
       )}
-      <div className="border-brd text-secondary border-t px-3 py-1.5 text-xs">
-        ↑ ↓ to choose · Enter to pick · Esc to close
-      </div>
-    </Combobox>
+    />
   );
 }

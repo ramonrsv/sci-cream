@@ -13,6 +13,7 @@ import {
   readSavedSources,
   savedBatchToBatch,
   selectionFromSavedBatch,
+  sourceHoldsRecipe,
 } from "./builder";
 import { type Batch, displayVersion } from "@/lib/batch/batch";
 import type { SavedRecipeJson, SavedRecipeVersionJson } from "@/lib/data/recipes";
@@ -189,6 +190,38 @@ describe("findVersionChoice — when a builder row offers a version switch", () 
 
     expect(lone.version?.hasSiblings).toBe(false);
     expect(findVersionChoice(sources, lone)?.current.version?.ref?.versionNumber).toBe(1);
+  });
+});
+
+describe("sourceHoldsRecipe — which sources the batch already weighs", () => {
+  const [multi, single] = readSavedSources([
+    savedRecipe(1, "Multi", [1, 2, 3]),
+    savedRecipe(2, "Single", [1]),
+  ]);
+  const slot: AddableRecipe = {
+    id: "slot:0",
+    name: "My Gelato",
+    detail: "R1",
+    versions: [{ name: "My Gelato", rows: [["Sucrose", 100]] }],
+  };
+
+  it("matches a saved recipe by its id, whichever of its versions the batch weighs", () => {
+    expect(sourceHoldsRecipe(multi, versionByNumber([multi], 1))).toBe(true);
+    expect(sourceHoldsRecipe(multi, multi.versions[0])).toBe(true);
+    expect(sourceHoldsRecipe(single, multi.versions[0])).toBe(false);
+  });
+
+  it("matches a calculator slot by its name and rows, since a slot keeps no identity", () => {
+    expect(sourceHoldsRecipe(slot, { name: "My Gelato", rows: [["Sucrose", 100]] })).toBe(true);
+    expect(sourceHoldsRecipe(slot, { name: "My Gelato", rows: [["Sucrose", 120]] })).toBe(false);
+    expect(sourceHoldsRecipe(slot, { name: "Other", rows: [["Sucrose", 100]] })).toBe(false);
+  });
+
+  it("never matches a saved recipe to a slot's snapshot, nor a slot to a saved one", () => {
+    expect(sourceHoldsRecipe(single, { name: "Single", rows: single.versions[0].rows })).toBe(
+      false,
+    );
+    expect(sourceHoldsRecipe(slot, single.versions[0])).toBe(false);
   });
 });
 

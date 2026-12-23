@@ -134,6 +134,18 @@ export function getIngredientPickerInput(page: Page) {
 }
 
 /**
+ * Add the recipe behind `sourceId` (`slot:<n>` or `recipe:<id>`) to the make-recipe batch: open
+ * Add recipe and click its option, which is in view since a batch's sources are few.
+ */
+export async function addRecipeToBatch(page: Page, sourceId: string) {
+  await page.getByTestId("batch-add-recipe").click();
+  const input = page.getByTestId("recipe-picker-input");
+  await expect(input).toBeFocused();
+  await page.locator(`[data-testid="recipe-picker-option"][data-key="${sourceId}"]`).click();
+  await expect(input).toBeHidden();
+}
+
+/**
  * Add the ingredient `name` to the recipe editor's shown slot as its last row: open Add
  * ingredient, search for the name, and pick it, which the picker lists first for an exact name.
  */

@@ -1,8 +1,8 @@
 import { vi } from "vitest";
 
 import {
-  INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX,
-  INGREDIENT_PICKER_OPTION_HEIGHT_PX,
+  SEARCH_PICKER_LIST_MAX_HEIGHT_PX,
+  SEARCH_PICKER_OPTION_HEIGHT_PX,
 } from "@/lib/styles/sizes";
 
 /**
@@ -21,13 +21,15 @@ class ResizeObserverMock {
 globalThis.ResizeObserver = ResizeObserverMock;
 
 /**
- * jsdom lays nothing out, so every element is 0 px tall. The ingredient picker's list is virtual
- * and renders only the options that fit in its height, which would then go wrong. Give the list
- * and its options the heights they have in a browser, so the options in view render as there.
+ * jsdom lays nothing out, so every element is 0 px tall. A search picker's list is virtual and
+ * renders only the options that fit in its height, which would then go wrong. Give the lists and
+ * their options the heights they have in a browser, so the options in view render as there.
  */
 const heightsByTestId: Record<string, number> = {
-  "ingredient-picker-options": INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX,
-  "ingredient-picker-option": INGREDIENT_PICKER_OPTION_HEIGHT_PX,
+  "ingredient-picker-options": SEARCH_PICKER_LIST_MAX_HEIGHT_PX,
+  "ingredient-picker-option": SEARCH_PICKER_OPTION_HEIGHT_PX,
+  "recipe-picker-options": SEARCH_PICKER_LIST_MAX_HEIGHT_PX,
+  "recipe-picker-option": SEARCH_PICKER_OPTION_HEIGHT_PX,
 };
 
 for (const property of ["clientHeight", "offsetHeight"] as const) {

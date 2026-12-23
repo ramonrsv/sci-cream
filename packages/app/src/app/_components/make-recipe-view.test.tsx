@@ -2,10 +2,11 @@ import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { useSession } from "next-auth/react";
 
 import { MakeRecipeView } from "./make-recipe-view";
-import { type Batch, batchChecklistKey, cellKey } from "@/lib/batch/batch";
+import { type Batch, MAX_BATCH_RECIPES, batchChecklistKey, cellKey } from "@/lib/batch/batch";
 import {
   MAX_BATCH_ENCODED_CHARS,
   BATCH_PAYLOAD_VERSION,
@@ -86,6 +87,22 @@ function setSavedBatches(
     refreshUserRecipes: vi.fn().mockResolvedValue(undefined),
     refreshUserBatches: vi.fn().mockResolvedValue(undefined),
   });
+}
+
+/** The Add recipe picker's options, in list order: the list is virtual, ordered by `data-index` */
+async function openRecipePicker() {
+  await userEvent.setup().click(screen.getByTestId("batch-add-recipe"));
+  return (await screen.findAllByTestId("recipe-picker-option")).sort(
+    (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
+  );
+}
+
+/** Add the recipe behind `sourceId` (`slot:<n>` or `recipe:<id>`) through the Add recipe picker */
+async function addRecipe(sourceId: string) {
+  const option = (await openRecipePicker()).find((o) => o.dataset.key === sourceId);
+  expect(option, `no picker option for ${sourceId}`).toBeDefined();
+  await userEvent.setup().click(option!);
+  await waitFor(() => expect(screen.queryByTestId("recipe-picker-input")).toBeNull());
 }
 
 /** A two-recipe batch sharing "Sucrose", so merging is exercised by default. */
@@ -295,10 +312,9 @@ describe("MakeRecipeView — owner mode", () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    const picker = screen.getByTestId("batch-add-recipe");
-    expect(picker).toHaveTextContent("My Gelato");
+    const options = await openRecipePicker();
+    expect(options.map((option) => option.textContent)).toEqual(["My GelatoRecipe"]);
     // The empty slot contributes nothing to weigh, so it is not offered
-    expect(picker).not.toHaveTextContent("Ref A");
   });
 
   it("builds a checklist from a chosen slot and disables sharing until then", async () => {
@@ -310,11 +326,53 @@ describe("MakeRecipeView — owner mode", () => {
 
     expect(screen.getByTestId("share-batch-button")).toBeDisabled();
 
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     // One recipe, so there is no total column; the amount lives in that recipe's own cell
     expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toHaveTextContent(/^500$/);
     expect(screen.getByTestId("share-batch-button")).toBeEnabled();
+  });
+
+  it("lists the recipe added last first, tagged as already in the batch", async () => {
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+      { name: "Lemon Sorbet", serializedRows: "Lemon Juice\t200" },
+    ]);
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+
+    await addRecipe("slot:1");
+
+    const options = await openRecipePicker();
+    expect(options.map((option) => option.textContent)).toEqual([
+      "Lemon SorbetRef A · in batch",
+      "My GelatoRecipe",
+    ]);
+    expect(screen.getByText("Recent, then all")).toBeInTheDocument();
+    expect(getLocalStorage(STORAGE_KEYS.makeRecipeRecent)).toEqual(["slot:1"]);
+  });
+
+  it("disables Add recipe once the batch holds the most recipes it can", async () => {
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+    ]);
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+
+    for (let i = 0; i < MAX_BATCH_RECIPES; i++) await addRecipe("slot:0");
+
+    const add = screen.getByTestId("batch-add-recipe");
+    expect(add).toBeDisabled();
+    expect(add).toHaveTextContent(`Batch is full (${String(MAX_BATCH_RECIPES)} recipes)`);
+  });
+
+  it("disables Add recipe with a hint when there is nothing to add", async () => {
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+
+    const add = screen.getByTestId("batch-add-recipe");
+    expect(add).toBeDisabled();
+    expect(add).toHaveTextContent("No recipes available");
   });
 
   it("keeps weighing progress when the title or notes change", async () => {
@@ -324,7 +382,7 @@ describe("MakeRecipeView — owner mode", () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 
@@ -347,12 +405,12 @@ describe("MakeRecipeView — owner mode", () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 
     fireEvent.click(screen.getByTestId("builder-remove-0"));
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:1" } });
+    await addRecipe("slot:1");
     expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toHaveTextContent(/^1000$/);
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("0 of 1 weighed");
   });
@@ -366,7 +424,7 @@ describe("MakeRecipeView — owner mode", () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     expect(getLocalStorage(STORAGE_KEYS.makeRecipeBatch)).toMatchObject({
       items: [
@@ -382,7 +440,7 @@ describe("MakeRecipeView — owner mode", () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     expect(screen.getByTestId("builder-color-button").getAttribute("aria-label")).toContain("Blue");
 
     fireEvent.click(screen.getByTestId("builder-color-button"));
@@ -390,7 +448,7 @@ describe("MakeRecipeView — owner mode", () => {
 
     // Build the batch afresh: position 0 now starts on the color the owner moved there
     fireEvent.click(screen.getByTestId("builder-remove-0"));
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     const relabelled = screen.getByTestId("builder-color-button").getAttribute("aria-label");
     expect(relabelled).toContain("White");
   });
@@ -418,7 +476,7 @@ describe("MakeRecipeView — saving a batch", () => {
   it("disables save with a sign-in prompt while signed out", async () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     const save = screen.getByTestId("save-batch-button");
     expect(save).toBeDisabled();
@@ -435,7 +493,7 @@ describe("MakeRecipeView — saving a batch", () => {
 
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     fireEvent.click(screen.getByTestId("save-batch-button"));
     await waitFor(() => expect(createUserBatch).toHaveBeenCalledTimes(1));
@@ -454,7 +512,7 @@ describe("MakeRecipeView — saving a batch", () => {
   it("confirms before New batch discards an unsaved draft, keeping it on dismiss", async () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toBeInTheDocument();
 
     // Dismissed: the unsaved draft survives.
@@ -490,7 +548,7 @@ describe("MakeRecipeView — saving a batch", () => {
 
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     fireEvent.click(screen.getByTestId("save-batch-button"));
     await waitFor(() =>
@@ -506,7 +564,7 @@ describe("MakeRecipeView — saving a batch", () => {
     expect(screen.getByTestId("batch-status-dot")).toHaveAttribute("aria-hidden", "true");
 
     // A fresh recipe now saves as a new batch, not an update of the old one.
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
     fireEvent.click(screen.getByTestId("save-batch-button"));
     await waitFor(() => expect(createUserBatch).toHaveBeenCalledTimes(2));
     expect(updateUserBatch).not.toHaveBeenCalled();
@@ -526,7 +584,7 @@ describe("MakeRecipeView — saving a batch", () => {
 
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     // First save binds to id 7; only then does the "Save as new" control appear.
     expect(screen.queryByTestId("save-batch-as-new-button")).not.toBeInTheDocument();
@@ -715,7 +773,7 @@ describe("MakeRecipeView — loading a saved batch", () => {
     setSavedBatches([SAVED]);
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-editor");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: "slot:0" } });
+    await addRecipe("slot:0");
 
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
     fireEvent.click(screen.getByTestId("batch-open-7"));
@@ -820,18 +878,17 @@ describe("MakeRecipeView — adding a saved recipe", () => {
   async function renderAndAdd(sourceId: string) {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    fireEvent.change(screen.getByTestId("batch-add-recipe"), { target: { value: sourceId } });
+    await addRecipe(sourceId);
   }
 
   it("offers one line per recipe, qualified by its version count", async () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
 
-    const options = within(screen.getByTestId("batch-add-recipe")).getAllByRole("option");
+    const options = await openRecipePicker();
     expect(options.map((option) => option.textContent)).toEqual([
-      "Add a recipe…",
-      "My Gelato (3 versions)",
-      "Lone Sorbet",
+      "My Gelato3 versions",
+      "Lone SorbetSaved",
     ]);
   });
 

@@ -128,15 +128,21 @@ export const TABLE_BODY_ROW_H_PX = 26;
  */
 export const TABLE_VALUE_CELL_W = "w-[calc(1.5*(6ch+0.625rem))]";
 
-// ----  Ingredient picker list metrics ------------------------------------------------------------
+// ----  Search picker list metrics (ingredient and recipe pickers) --------------------------------
 
 // The picker's list is virtual, so it sizes itself from these rather than measuring its options;
 // the jsdom test setup gives them the same heights, so tests render the options a browser would.
 
-/** Rendered height (px) of one ingredient picker option (its `select-option` padding and line). */
-export const INGREDIENT_PICKER_OPTION_HEIGHT_PX = 32;
-/** Most the ingredient picker's list grows to (px), nine options, before it scrolls. */
-export const INGREDIENT_PICKER_LIST_MAX_HEIGHT_PX = 9 * INGREDIENT_PICKER_OPTION_HEIGHT_PX;
+/** Rendered height (px) of one search picker option (its `select-option` padding and line). */
+export const SEARCH_PICKER_OPTION_HEIGHT_PX = 32;
+/** Most a search picker's list grows to (px), nine options, before it scrolls. */
+export const SEARCH_PICKER_LIST_MAX_HEIGHT_PX = 9 * SEARCH_PICKER_OPTION_HEIGHT_PX;
+/** Icon size (px) for the search mark beside a search picker's `text-sm` input. */
+export const SEARCH_PICKER_ICON_SIZE = 15;
+/** Icon size (px) for the slot or saved mark before a recipe picker option's name. */
+export const RECIPE_PICKER_OPTION_ICON_SIZE = 14;
+/** Icon size (px) on the batch builder's Add recipe button, beside its `text-sm` label. */
+export const BATCH_ADD_RECIPE_ICON_SIZE = 14;
 
 // ----  Shared chart chrome (tooltip + layout) ----------------------------------------------------
 

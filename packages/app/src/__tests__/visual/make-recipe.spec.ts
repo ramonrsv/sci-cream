@@ -3,6 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 import type { Batch } from "@/lib/batch/batch";
 import type { RecipeStore } from "@/lib/recipe/recipe";
 import {
+  addRecipeToBatch,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   parkCursor,
@@ -68,7 +69,7 @@ async function openOwnerPage(
 
   await page.getByTestId("batch-date").fill(FIXED_DATE);
   for (let slot = 0; slot < recipes; slot++) {
-    await page.getByTestId("batch-add-recipe").selectOption(`slot:${String(slot)}`);
+    await addRecipeToBatch(page, `slot:${String(slot)}`);
   }
   if (recipes > 0) await expect(page.getByTestId("batch-checklist")).toBeVisible();
 }
@@ -300,6 +301,48 @@ test.describe("Visual Regression: Make Recipe", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await openOwnerPage(page, { recipes: 2 });
     await shootEditor(page, "make-recipe-recipes-dark.png");
+  });
+
+  /** Open the Add recipe picker over a batch holding the second slot, so it lists first */
+  async function openPickerWithRecent(page: Page) {
+    await openOwnerPage(page);
+    await addRecipeToBatch(page, "slot:1");
+    await page.getByTestId("batch-add-recipe").click();
+    await expect(page.getByTestId("recipe-picker-option").first()).toContainText("in batch");
+    await parkCursor(page);
+    return page.locator(".popup", { has: page.getByTestId("recipe-picker-input") });
+  }
+
+  test("make recipe - add recipe picker, recent first", async ({ page }) => {
+    const picker = await openPickerWithRecent(page);
+    await expect.soft(picker).toHaveScreenshot("recipe-picker-recent.png");
+  });
+
+  test("make recipe - add recipe picker, recent first - dark", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    const picker = await openPickerWithRecent(page);
+    await expect.soft(picker).toHaveScreenshot("recipe-picker-recent-dark.png");
+  });
+
+  test("make recipe - add recipe picker, searching", async ({ page }) => {
+    await openOwnerPage(page);
+    await page.getByTestId("batch-add-recipe").click();
+    await page.getByTestId("recipe-picker-input").fill("vanilla");
+    await expect(page.getByTestId("recipe-picker-option")).toHaveCount(1);
+    await parkCursor(page);
+    const picker = page.locator(".popup", { has: page.getByTestId("recipe-picker-input") });
+    await expect.soft(picker).toHaveScreenshot("recipe-picker-search.png");
+  });
+
+  // The popup takes the button's width, so on a phone it must still fit the screen beside it
+  test.describe("make recipe - add recipe picker - small phone", () => {
+    test.use({ hasTouch: VIEWPORT_MOBILE_SMALL_PORTRAIT.hasTouch });
+
+    test("picker open", async ({ page }) => {
+      await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
+      await openPickerWithRecent(page);
+      await expect.soft(page).toHaveScreenshot("recipe-picker-recent-mobile-small-portrait.png");
+    });
   });
 
   test("make recipe - some amounts checked off", async ({ page }) => {

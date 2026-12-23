@@ -57,6 +57,8 @@ export const STORAGE_KEYS = {
   makeRecipeChecklist: "make-recipe-checklist",
   // The owner's container colors, in the order recipes take them (see `batch-colors.ts`)
   makeRecipeColors: "make-recipe-colors",
+  // Source ids (`slot:<n>`, `recipe:<id>`) added to a batch last, newest first
+  makeRecipeRecent: "make-recipe-recent",
 } as const;
 
 /**

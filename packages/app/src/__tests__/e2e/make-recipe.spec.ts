@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { goToPageAndWaitFor } from "@/__tests__/e2e/util";
+import { addRecipeToBatch, goToPageAndWaitFor } from "@/__tests__/e2e/util";
 import type { Batch } from "@/lib/batch/batch";
 import { encodeBatchPayload, makeBatchPayload } from "@/lib/batch/share";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
@@ -67,8 +67,8 @@ test.describe("Make-Recipe Checklist", () => {
 
     await expect(page.getByTestId("share-batch-button")).toBeDisabled();
 
-    await page.getByTestId("batch-add-recipe").selectOption("slot:0");
-    await page.getByTestId("batch-add-recipe").selectOption("slot:1");
+    await addRecipeToBatch(page, "slot:0");
+    await addRecipeToBatch(page, "slot:1");
 
     // The shared ingredient merges into one row carrying the summed total and both recipes' cells
     await expect(page.getByTestId("checklist-total-Sucrose")).toHaveText("220");
@@ -86,7 +86,7 @@ test.describe("Make-Recipe Checklist", () => {
   test("a container color the owner picks rides the link to the recipient", async ({ page }) => {
     await seedCalculatorSlots(page);
     await goToPageAndWaitFor(page, "/make-recipe");
-    await page.getByTestId("batch-add-recipe").selectOption("slot:0");
+    await addRecipeToBatch(page, "slot:0");
 
     // White is the case that proves color is data: it is never assigned by position, and it is
     // painted solid rather than tinted, so both facts have to survive the round trip.
@@ -109,8 +109,8 @@ test.describe("Make-Recipe Checklist", () => {
   }) => {
     await seedCalculatorSlots(page);
     await goToPageAndWaitFor(page, "/make-recipe");
-    await page.getByTestId("batch-add-recipe").selectOption("slot:0");
-    await page.getByTestId("batch-add-recipe").selectOption("slot:1");
+    await addRecipeToBatch(page, "slot:0");
+    await addRecipeToBatch(page, "slot:1");
 
     await page.getByTestId("builder-color-button").first().click();
     await page.getByTestId("builder-color-White").click();
@@ -227,7 +227,7 @@ test.describe("Make-Recipe Checklist", () => {
   test("the share dialog exposes a copyable link that round-trips", async ({ page }) => {
     await seedCalculatorSlots(page);
     await goToPageAndWaitFor(page, "/make-recipe");
-    await page.getByTestId("batch-add-recipe").selectOption("slot:0");
+    await addRecipeToBatch(page, "slot:0");
 
     await page.getByTestId("share-batch-button").click();
     const link = page.getByTestId("batch-share-link");
