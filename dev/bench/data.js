@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798016517489,
+  "lastUpdate": 1798016934777,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -875358,6 +875358,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.11%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a5b6eb5ae45336ab4681f19545097bfb5bdeb2f",
+          "message": "Ask phones for a decimal keypad on editor grams\n\nA number field opens a full keyboard on some phones, such as an\niPhone, where a row's grams need only digits and a decimal point.\nMark the editor's grams fields as decimal input, so phones offer a\nkeypad with a decimal point. They stay number fields, so their step\narrows and what they accept are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T00:20:56-05:00",
+          "tree_id": "534d0e9f51df013abd017a09850c49d46726b879",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a5b6eb5ae45336ab4681f19545097bfb5bdeb2f"
+        },
+        "date": 1798016835886,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 91624,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 691136,
+            "range": "±1.22%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 68414,
+            "range": "±1.74%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1345746,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
