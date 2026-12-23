@@ -32,18 +32,18 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   /** Full-width `w`, resolved to each breakpoint's column count before returning */
   const FW = Infinity;
 
-  const horizVert = ["e", "w", "s"] as ResizeHandleAxis[];
+  const horizVert = ["n", "e", "s", "w"] as ResizeHandleAxis[];
 
   /** Base layout item configuration shared across all breakpoint layouts */
   // prettier-ignore
   const base = {
-    "recipe":      { i: "recipe",      h, resizeHandles: horizVert, minW: 5 },
-    "balancing":   { i: "balancing",   h, resizeHandles: horizVert, minW: 4 },
-    "props-chart": { i: "props-chart", h, resizeHandles: horizVert },
-    "properties":  { i: "properties",  h, resizeHandles: horizVert, minW: 4 },
-    "fpd-graph":   { i: "fpd-graph",   h, resizeHandles: horizVert },
-    "composition": { i: "composition", h, resizeHandles: horizVert, minW: 5 },
-    "overview":    { i: "overview",    h, resizeHandles: horizVert, minW: 4 },
+    "recipe":      { i: "recipe",      h, resizeHandles: horizVert, minW: 5, minH: 6 },
+    "overview":    { i: "overview",    h, resizeHandles: horizVert, minW: 4, minH: 6 },
+    "props-chart": { i: "props-chart", h, resizeHandles: horizVert, minW: 4, minH: 6 },
+    "balancing":   { i: "balancing",   h, resizeHandles: horizVert, minW: 5, minH: 6 },
+    "fpd-graph":   { i: "fpd-graph",   h, resizeHandles: horizVert, minW: 5, minH: 8 },
+    "properties":  { i: "properties",  h, resizeHandles: horizVert, minW: 4, minH: 6 },
+    "composition": { i: "composition", h, resizeHandles: horizVert, minW: 6, minH: 6 },
   } satisfies Record<GridPanelId, Partial<LayoutItem>>;
 
   /** Merge override properties into a base layout item, producing a fully-typed `LayoutItem` */
@@ -55,9 +55,9 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   const xlLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
     update("overview",    { x:  7, y:     0, w:   8 }),
-    update("balancing",   { x: 15, y:     0, w:  10 }),
+    update("props-chart", { x: 15, y:     0, w:  10 }),
     update("properties",  { x: 25, y:     0, w:   7 }),
-    update("props-chart", { x:  0, y:     h, w:  10 }),
+    update("balancing",   { x:  0, y:     h, w:  10 }),
     update("fpd-graph",   { x: 10, y:     h, w:  11 }),
     update("composition", { x: 21, y:     h, w:  11 }),
   ];
@@ -65,12 +65,12 @@ function makeDefaultLayouts(): ResponsiveLayouts {
   // prettier-ignore
   const lgLayout: LayoutItem[] = [
     update("recipe",      { x:  0, y:     0, w:   7 }),
-    update("overview",    { x:  7, y:     0, w:   7 }),
-    update("balancing",   { x: 14, y:     0, w:  10 }),
-    update("props-chart", { x:  0, y:     h, w:   9, h: 10 }),
-    update("fpd-graph",   { x:  9, y:     h, w:   9, h: 10 }),
-    update("properties",  { x: 18, y:     h, w:   6 }),
-    update("composition", { x:  0, y:    21, w:  18 }),
+    update("overview",    { x:  7, y:     0, w:   6 }),
+    update("props-chart", { x: 13, y:     0, w:   6 }),
+    update("properties",  { x: 19, y:     0, w:   5 }),
+    update("balancing",   { x:  0, y:     h, w:   8 }),
+    update("fpd-graph",   { x:  8, y:     h, w:   8 }),
+    update("composition", { x: 16, y:     h, w:   8 }),
   ];
 
   // prettier-ignore
@@ -78,8 +78,8 @@ function makeDefaultLayouts(): ResponsiveLayouts {
     update("recipe",      { x:  0, y:     0, w:   6 }),
     update("overview",    { x:  6, y:     0, w:   5 }),
     update("props-chart", { x: 11, y:     0, w:   5 }),
-    update("fpd-graph",   { x:  0, y:     h, w:   6, h: 10 }),
-    update("balancing",   { x:  6, y:     h, w:  10, h: 10 }),
+    update("balancing",   { x:  0, y:     h, w:   9, h: 10 }),
+    update("fpd-graph",   { x:  9, y:     h, w:   7, h: 10 }),
     update("properties",  { x:  0, y:    21, w:   6 }),
     update("composition", { x:  6, y:    21, w:  10 }),
   ];
