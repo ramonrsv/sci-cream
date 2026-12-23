@@ -863,10 +863,13 @@ export enum LoadState {
  * This function navigates to the given URL and waits for the specified load state to be reached.
  * By default, it waits for `LoadState::NetworkIdle`.
  *
- * It then parks the cursor: a browser may hover whatever loads beneath it, and on the sidebar's
+ * It waits for hydration too, which a busy machine can reach after network idle: a click on content
+ * still mounting retries as it moves, scrolling its target into view at a new alignment each time.
+ *
+ * It also parks the cursor: a browser may hover whatever loads beneath it, and on the sidebar's
  * hover zone that opens the peek drawer, which overlays the content until it finishes closing,
- * shortly after the cursor leaves. A click beneath it meanwhile retries, scrolling its target into
- * view at a new alignment each time, so this waits for the drawer to clear the content.
+ * shortly after the cursor leaves. A click beneath it meanwhile retries and scrolls likewise, so
+ * this waits for the drawer to clear the content.
  */
 export async function goToPageAndWaitFor(
   page: Page,
@@ -876,9 +879,10 @@ export async function goToPageAndWaitFor(
   await page.goto(url);
   await page.waitForLoadState(loadState);
   await parkCursor(page);
+  await waitForHydration(page);
   await page.waitForFunction((contentId) => {
     const sidebar = document.getElementById("sidebar");
-    if (!sidebar) return true; // No drawer: a chromeless route, or a shell not yet mounted
+    if (!sidebar) return true; // No drawer: a chromeless route
     const content = document.getElementById(contentId)!;
     return sidebar.getBoundingClientRect().right <= content.getBoundingClientRect().left;
   }, APP_CONTENT_ID);

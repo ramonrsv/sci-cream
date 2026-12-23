@@ -119,10 +119,9 @@ test.describe("Session Resources", () => {
 
     // Anchor timing to the stalled POST's issuance (stall start), not the reload, to exclude
     // page-load jitter. Arm after login so it matches the reload's POST, not the login's.
-    const userDataPost = page.waitForRequest(isUserDataServerAction);
+    const userDataPostTime = page.waitForRequest(isUserDataServerAction).then(() => Date.now());
     await goToPageAndWaitFor(page, "/calculator", LoadState.DomContentLoaded);
-    await userDataPost;
-    const stallStart = Date.now();
+    const stallStart = await userDataPostTime;
 
     for (const recipeId of [
       RecipeID.MainWithUserDefined,
