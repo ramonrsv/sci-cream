@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798019846741,
+  "lastUpdate": 1798019913580,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -878954,6 +878954,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.33%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eee1488598cc994e45cf2badba01b7d2bf4e6cb",
+          "message": "Cap table value columns with a CSS width\n\nThe Properties and ingredient Composition tables kept their value\ncolumns as narrow as their 6-character figures, and their w-full name\ncolumn took all the spare width. The value cells now take a width of\n1.5 times their figure and padding, from TABLE_VALUE_CELL_W in sizes.ts,\nand the name column has no width of its own. The table's own layout\nthen grows the value columns into width the names don't need, up to\nthat, and shrinks them back to their figures when the table is tight.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:51:57-05:00",
+          "tree_id": "a5689b79b601f52aca6d04e1a644602db590f254",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eee1488598cc994e45cf2badba01b7d2bf4e6cb"
+        },
+        "date": 1798019778606,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 67962,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 532951,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53638,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1007809,
+            "range": "±1.53%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
