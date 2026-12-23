@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797988407833,
+  "lastUpdate": 1797988413916,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1014086,6 +1014086,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/049ec4730d75a1a55708708e7de7321a004fc92d"
         },
         "date": 1797980273110,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e9291d186421ee5e3a17d91f8855e7507439e75c",
+          "message": "Pad the calculator above and below its panels\n\nThe grid has no container padding, so its panels sat close under the\nheader's buttons and flush with the bottom of the page. Start them 16px\nbelow the header, as the recipes and ingredients pages do, and leave the\nsame 20px below the last one as between panels.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:46:37-05:00",
+          "tree_id": "a9d28af96a7e59c0b2a45e50620931769fc197c1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e9291d186421ee5e3a17d91f8855e7507439e75c"
+        },
+        "date": 1797988412612,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
