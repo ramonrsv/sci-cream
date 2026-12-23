@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798018493192,
+  "lastUpdate": 1798018500901,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1006094,6 +1006094,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "22.63",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c",
+          "message": "Thin the API docs' scrollbars to match the app's\n\nRustdoc's stylesheet sets `scrollbar-width: initial` on everything but\nits sidebar, so the content's scrollbar was wider than the app's, which\nare all `thin`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:26:17-05:00",
+          "tree_id": "9b37b2c6331db8af90797523e1acc79262ad13b6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd15517db0bee1e7cf602a7d6e47d61ee40c1c2c"
+        },
+        "date": 1798018375927,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.11,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.8,
+            "range": "5.15",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.78,
+            "range": "5.17",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 121,
+            "range": "9.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 121,
+            "range": "9.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 52.68,
+            "range": "4.63",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.48,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6427.6,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.59,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6540,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6218.6,
+            "range": "7.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.87,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "13.20",
             "unit": "ms"
           }
         ]
