@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798016227815,
+  "lastUpdate": 1798016238348,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1053214,6 +1053214,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b84bae1c5322246ec88c03d0499cb70f9cbc988d"
         },
         "date": 1798014527717,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d",
+          "message": "Say when the saved batches are still loading\n\nOn /make, the empty saved-batch list told a signed-in user to sign\nin while the session loaded, then that there were no saved batches\nuntil they were fetched. It now says \"Loading saved batches…\" in\nboth phases, and asks only a signed-out user to sign in.\n\nThe signed-out visual tests wait for the sign-in text, so they\ncan't capture the loading message.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T23:42:15-05:00",
+          "tree_id": "3c5c18f976577f24b0e79f180f29260ae1eb9567",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d"
+        },
+        "date": 1798016067340,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
