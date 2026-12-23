@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798014021555,
+  "lastUpdate": 1798014059578,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -872817,6 +872817,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.34%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d5f59748a94c5ef38a762f37f272c7f10600ba72",
+          "message": "Type-check the crate's TypeScript in CI\n\nNothing failed on a type error in the crate: Vitest strips types without\nchecking them, ESLint doesn't report compiler errors, and the build's\n`vite-plugin-dts` only logs them. Add a `typecheck` script, over the\nsources, scripts, tests, and benches, and run it in the `eslint` job,\nwhich already builds the package it reads, and in the local test suite.\n\nThe app gets the script too, as a quick local check. Its CI needs no\nstep, since `next build` and `pnpm doc` already fail on type errors.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T22:52:41-05:00",
+          "tree_id": "de95b37582fccbf351c6c7301ad15bc7cf51c34e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d5f59748a94c5ef38a762f37f272c7f10600ba72"
+        },
+        "date": 1798013925998,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 71987,
+            "range": "±1.01%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 535978,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 56548,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1025496,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
