@@ -214,11 +214,24 @@ describe("BalancingRow", () => {
     const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${MSNF}-target`);
     expect(input).toHaveClass("filled-input", "spin-on-focus");
     expect(input).not.toHaveClass("boxed-input");
-    // A number field, but no decimal keypad: an iPhone's has no minus, and some targets, such as
-    // the serving temperature, are negative
-    expect(input.type).toBe("number");
-    expect(input.inputMode).toBe("");
   });
+
+  it("asks a phone for a decimal keypad on a target, keeping a number field", () => {
+    renderRow({ target: 9 });
+    const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${MSNF}-target`);
+    expect(input.type).toBe("number");
+    expect(input.inputMode).toBe("decimal");
+  });
+
+  it.each([PropKey.FPD, PropKey.DrawTemp, PropKey.ServingTemp])(
+    "keeps the full keyboard for the %s target, which is negative",
+    (propKey) => {
+      renderRow({ propKey, target: -11 });
+      const input = screen.getByTestId<HTMLInputElement>(`balancing-row-${propKey}-target`);
+      expect(input.type).toBe("number");
+      expect(input.inputMode).toBe("");
+    },
+  );
 
   it("calls onTargetChange with a typed target, and with undefined when it's emptied", () => {
     const { onTargetChange } = renderRow({ target: 9 });

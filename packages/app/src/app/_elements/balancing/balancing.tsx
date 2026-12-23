@@ -65,6 +65,7 @@ import {
   getMixProperty,
   getMixScopePropKeys,
   isPropKeyQuantity,
+  isFpdKey,
   groupEnabledKeys,
   prop_key_as_med_str,
   Bridge as WasmBridge,
@@ -448,10 +449,13 @@ export function BalancingRow({
 
       {/* The clear button sits at the box's left, away from the number spinners, and shows only
           while the box is hovered or focused and holds a target. The spinners show only on focus;
-          the right inset is left to spin-on-focus, which keeps Firefox's room for them. */}
+          the right inset is left to spin-on-focus, which keeps Firefox's room for them. A phone
+          gets a keypad with a decimal point, but the temperatures, whose targets are at most 0°C,
+          keep the full keyboard: an iPhone's decimal keypad has no minus. */}
       <div className="group relative">
         <input
           type="number"
+          inputMode={isFpdKey(propKey) ? undefined : "decimal"}
           step={getTargetStep(target, value)}
           className={`filled-input spin-on-focus comp-val text-secondary w-full py-0.75 text-sm font-normal ${
             isUsableNumber(target) ? "pl-4" : "pl-1"
