@@ -1,8 +1,8 @@
 # This workflow will install Rust toolchain dependencies, build the `packages/sci-cream` crate, run
 # tests, build docs, run clippy, run rustfmt, run benchmarks, and generate code coverage reports and
 # upload them to Codecov. It will also install `wasm-pack` and Node.js, build the WebAssembly/Wasm
-# `packages/sci-cream` package, run vitest tests, lint via ESLint, and run Prettier checks. This
-# workflow runs on push and pull requests to the `main` branch.
+# `packages/sci-cream` package, run vitest tests, type-check, lint via ESLint, and run Prettier
+# checks. This workflow runs on push and pull requests to the `main` branch.
 #
 # This workflow can be run locally using `act`, e.g. by running the following from the root:
 #   `act --reuse --workflows ./.github/workflows/crate.yml`
@@ -122,8 +122,11 @@ jobs:
       - uses: ./.github/actions/setup-node
         with:
           working-directory: "./packages/sci-cream"
-      # Type-aware rules read the built package: `wasm/`, and for the tests `dist/`
+      # `tsc` and type-aware rules read the built package: `wasm/`, and for the tests `dist/`
       - uses: ./.github/actions/sci-cream-package
+
+      - name: Run type check
+        run: pnpm run typecheck
 
       - name: Run ESLint check
         run: pnpm run lint:js

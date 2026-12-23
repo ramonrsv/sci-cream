@@ -42,6 +42,7 @@ pnpm test:js             # vitest run
 pnpm lint                # cargo clippy then ESLint (zero warnings on both)
 pnpm lint:rust           # cargo clippy --all-features --all-targets
 pnpm lint:js             # eslint src --max-warnings=0
+pnpm typecheck           # tsc over src/ts, scripts, and benches; needs the package built
 pnpm fmt:check           # cargo fmt --check then prettier --check
 pnpm coverage            # cargo-llvm-cov (Rust) + vitest --coverage (JS)
 pnpm bench               # cargo criterion + benches/ts/run-all.ts
@@ -69,6 +70,7 @@ pnpm test:guide          # Check the user guide's screenshots are current
 pnpm test:guide:update   # Recapture the user guide's screenshots
 pnpm lint                # ESLint over src/ and scripts/, --max-warnings=0
 pnpm lint:sql            # Squawk migration linter; config + rationale in .squawk.toml
+pnpm typecheck           # tsc --noEmit; CI has no step for it, since next build type-checks
 pnpm seed-db             # db:migrate + run scripts/seed.ts
 pnpm db:generate         # Write a migration from the current schema.ts
 pnpm db:migrate          # Apply pending migrations

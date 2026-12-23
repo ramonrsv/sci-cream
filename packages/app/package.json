@@ -22,6 +22,7 @@
     "test:guide:update": "pnpm test:guide --update-snapshots",
     "lint": "eslint ./src ./scripts --max-warnings=0",
     "lint:sql": "squawk drizzle/*.sql",
+    "typecheck": "tsc --noEmit",
     "prettier": "prettier --check ./src ./scripts",
     "coverage": "vitest run --coverage",
     "bench": "pnpm bench:unit && pnpm bench:bundle && pnpm bench:e2e && pnpm bench:web-vitals",

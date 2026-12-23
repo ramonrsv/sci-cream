@@ -57,6 +57,7 @@
     "lint": "pnpm lint:rust && pnpm lint:js",
     "lint:rust": "cargo clippy --all-features --all-targets",
     "lint:js": "eslint src benches --ext .ts --max-warnings=0",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "fmt:check": "pnpm rustfmt && pnpm prettier",
     "rustfmt": "cargo fmt --all -- --check",
     "prettier": "prettier --check ./src/ts ./benches",

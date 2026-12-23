@@ -43,6 +43,7 @@ execute pnpm gen:data:check
 execute pnpm gen:reference:check
 
 execute pnpm build:package
+execute pnpm typecheck
 execute pnpm fmt:check
 execute pnpm lint
 
