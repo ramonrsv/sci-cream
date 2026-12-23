@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798017467817,
+  "lastUpdate": 1798017509048,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -816874,6 +816874,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 720.88,
             "range": "24.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d",
+          "message": "Say when the saved batches are still loading\n\nOn /make, the empty saved-batch list told a signed-in user to sign\nin while the session loaded, then that there were no saved batches\nuntil they were fetched. It now says \"Loading saved batches…\" in\nboth phases, and asks only a signed-out user to sign in.\n\nThe signed-out visual tests wait for the sign-in text, so they\ncan't capture the loading message.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T23:42:15-05:00",
+          "tree_id": "3c5c18f976577f24b0e79f180f29260ae1eb9567",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d"
+        },
+        "date": 1798017331980,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 34.13,
+            "range": "3.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.13,
+            "range": "2.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.13,
+            "range": "2.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2530,
+            "range": "30.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 366.38,
+            "range": "11.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 385.13,
+            "range": "3.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 747.13,
+            "range": "12.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35112.5,
+            "range": "64.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.13,
+            "range": "2.78",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 25.04,
+            "range": "15.71",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 62.42,
+            "range": "5.86",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 730.25,
+            "range": "18.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 119.13,
+            "range": "4.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 74.63,
+            "range": "5.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.38,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 43,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 270.38,
+            "range": "17.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 119.38,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.81,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.33,
+            "range": "1.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 800.25,
+            "range": "21.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 847.13,
+            "range": "19.39",
             "unit": "ms"
           }
         ]
