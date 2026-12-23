@@ -76,7 +76,7 @@ function builtInState(entry: RecipeEntryJson): ViewerState {
 /** Error state of the share viewer: a friendly message shown in place of any recipe content. */
 function ShareErrorNotice({ message }: { message: string }) {
   return (
-    <div className="page-gutters page-top mx-auto max-w-2xl">
+    <div className="page-gutters page-margins mx-auto max-w-2xl">
       <p className="msg-error p-3" data-testid="share-error">
         {message}
       </p>
@@ -176,7 +176,7 @@ export function ShareViewer({
 
   return (
     <div
-      className={`flex flex-col gap-3 ${embed ? "p-2" : "page-gutters page-top mx-auto max-w-3xl gap-4"}`}
+      className={`flex flex-col gap-3 ${embed ? "p-2" : "page-gutters page-margins mx-auto max-w-3xl gap-4"}`}
       data-testid="share-viewer"
     >
       {isBuiltIn && !embed && (

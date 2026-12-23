@@ -50,7 +50,7 @@ export function IngredientsView() {
   );
 
   return (
-    <div className="page-gutters page-top mx-auto max-w-5xl">
+    <div className="page-gutters page-margins mx-auto max-w-5xl">
       <IngredientSearch savedSpecs={savedSpecs} />
     </div>
   );

@@ -161,8 +161,12 @@
   /* App header height: the header and spacer in `navbar.tsx`, and the docs rail's max-height. */
   --header-h: 3.5rem;
 
-  /* Top padding of the docs rail, and the equal gap left beneath it. */
-  --doc-rail-pad: 2.5rem;
+  /* Space above and below a reading page: the docs, blog, and recipe author pages. The docs rail
+     starts level with the page beside it, and leaves the same gap beneath. */
+  --article-pad: 1rem;
+  @variant sm {
+    --article-pad: 2.5rem;
+  }
 
   /* Room the docs scrollport leaves for the pinned contents bar below `md`.
      Has to exceed the bar's height, which is emergent rather than set: 53px as it stands. */
@@ -265,10 +269,11 @@ body {
   @apply pr-4;
 }
 
-/* Gap from the header to a page that starts right under it, tuned along with `--header-h`.
-   Pages with a roomier top, like the home page, docs, and blog, set their own. */
-@utility page-top {
-  @apply mt-2;
+/* Space above and below a tool page, which starts right under the header: the top is tuned along
+   with `--header-h`, the bottom matches the gap between the calculator's panels. Reading pages
+   use `--article-pad`; the home and not-found pages, each one of a kind, set their own. */
+@utility page-margins {
+  @apply mt-2 mb-5;
 }
 
 /* Component skins. In `components`, the layer below `utilities`, so a call-site utility always
@@ -774,7 +779,7 @@ body {
 
   /* Blog and Documentation pages, and the recipe author pages laid out as the docs */
   .blog-post {
-    @apply page-gutters mx-auto max-w-5xl py-2 sm:py-10;
+    @apply page-gutters mx-auto max-w-5xl py-(--article-pad);
   }
 
   /* Vertical padding belongs to the children, so sticky `.doc-toc` rests where `top-0` pins it. */
@@ -785,7 +790,7 @@ body {
   /* `min-w-0` so wide content shrinks here rather than squeezing the rail; a flex item otherwise
      floors at its intrinsic width. Top padding only at `md+`, where the rail sits beside it. */
   .doc-content {
-    @apply min-w-0 flex-1 pb-2 sm:pb-10 md:pt-10;
+    @apply min-w-0 flex-1 pb-(--article-pad) md:pt-(--article-pad);
   }
 
   /* A user guide screenshot. Its edges are captured page background, the same color as the page
@@ -799,9 +804,9 @@ body {
      inside the box, so scrolling never shifts it; compact below `md` to fit `--doc-bar-clearance`.
      `md:w-44` clears the widest entry, 147px across every route. */
   .doc-toc {
-    @apply border-brd bg-page sticky top-0 z-10 shrink-0 border-b py-2 md:pt-(--doc-rail-pad);
+    @apply border-brd bg-page sticky top-0 z-10 shrink-0 border-b py-2 md:pt-(--article-pad);
     @apply md:z-auto md:w-44 md:self-start md:overflow-y-auto md:border-b-0 md:pb-0;
-    @apply md:max-h-[calc(100vh-var(--header-h)-var(--doc-rail-pad))];
+    @apply md:max-h-[calc(100vh-var(--header-h)-var(--article-pad))];
   }
 
   /* The pinned bar would cover what the browser scrolls to: a fragment, or the new page when

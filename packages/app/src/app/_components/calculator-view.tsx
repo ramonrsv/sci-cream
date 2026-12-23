@@ -174,7 +174,7 @@ export function CalculatorView() {
   return (
     <div
       ref={containerRef}
-      className={`page-gutters page-top calculator-grid pb-5 ${editing ? "layout-editing" : ""}`}
+      className={`page-gutters page-margins calculator-grid ${editing ? "layout-editing" : ""}`}
     >
       {mounted && gridDebug && (
         <GridDebugBar

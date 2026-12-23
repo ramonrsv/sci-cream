@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default function BlogPage() {
   const posts = getMarkdownSummaries("blog");
   return (
-    <div className="page-gutters mx-auto max-w-2xl py-10">
+    <div className="page-gutters mx-auto max-w-2xl py-(--article-pad)">
       <h1 className="mb-6 text-2xl font-bold">Blog</h1>
       <ul className="space-y-5">
         {posts.map(({ slug, frontmatter }) => (
