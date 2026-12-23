@@ -348,14 +348,14 @@ test.describe("Visual Regression: Make Recipe", () => {
   test("make recipe - whole page, signed out", async ({ page }) => {
     // Owner mode's full layout: search bar, the sign-in list prompt, and the empty editor.
     await openOwnerPage(page);
-    await expect(page.getByTestId("batch-list-empty")).toBeVisible();
+    await expect(page.getByTestId("batch-list-empty")).toContainText("Sign in"); // Not "Loading…"
     await shootPage(page, "make-recipe-page.png");
   });
 
   test("make recipe - whole page, signed out - dark", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await openOwnerPage(page);
-    await expect(page.getByTestId("batch-list-empty")).toBeVisible();
+    await expect(page.getByTestId("batch-list-empty")).toContainText("Sign in"); // Not "Loading…"
     await shootPage(page, "make-recipe-page-dark.png");
   });
 

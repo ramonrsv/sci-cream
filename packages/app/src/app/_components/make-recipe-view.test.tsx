@@ -62,6 +62,11 @@ function setSessionEmail(email: string | null) {
   } as unknown as ReturnType<typeof useSession>);
 }
 
+/** Point `useSession` at a session still loading, as on every page load. */
+function setSessionLoading() {
+  vi.mocked(useSession).mockReturnValue({ data: null, status: "loading", update: vi.fn() });
+}
+
 /**
  * Point `useSessionResources` at the given saved batches and recipes; the rest are stubs. The
  * batches count as fetched unless `savedBatchesLoaded` says otherwise.
@@ -990,6 +995,40 @@ describe("MakeRecipeView — searching saved batches", () => {
     expect(screen.getByPlaceholderText(PLACEHOLDER)).toHaveValue("");
     expect(screen.getByTestId("batch-list-item-1")).toBeInTheDocument();
     expect(screen.getByTestId("batch-list-item-2")).toBeInTheDocument();
+  });
+});
+
+describe("MakeRecipeView — empty saved-batch list", () => {
+  /** Render the owner page and return the list's empty message, which later renders update. */
+  async function renderEmptyList() {
+    const { rerender } = render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+    return {
+      message: () => screen.getByTestId("batch-list-empty"),
+      rerender: () => rerender(<MakeRecipeView />),
+    };
+  }
+
+  it("says it is loading while the session loads, then asks a signed-out user in", async () => {
+    setSessionLoading();
+    setSavedBatches([], [], false);
+    const { message, rerender } = await renderEmptyList();
+    expect(message()).toHaveTextContent("Loading saved batches…");
+
+    setSessionEmail(null);
+    rerender();
+    expect(message()).toHaveTextContent("Sign in to save batches and load them here.");
+  });
+
+  it("says it is loading until the batches are fetched, then that there are none", async () => {
+    setSessionEmail("owner@example.com");
+    setSavedBatches([], [], false);
+    const { message, rerender } = await renderEmptyList();
+    expect(message()).toHaveTextContent("Loading saved batches…");
+
+    setSavedBatches([]);
+    rerender();
+    expect(message()).toHaveTextContent("No saved batches yet. Save the current one to start.");
   });
 });
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useSession } from "next-auth/react";
 import { FilePlus2 } from "lucide-react";
 
 import { DeleteAction } from "@/app/_components/detail-panel";
@@ -30,7 +31,6 @@ import { deleteUserBatch, setUserBatchFavourite, type SavedBatchJson } from "@/l
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
 import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 import { ActionError } from "@/app/_elements/action-error";
-import { useSignedIn } from "@/lib/hooks/use-signed-in";
 import { DATA_ERROR_MESSAGES, type DataError, type Result } from "@/lib/result";
 import { useSessionResources } from "@/lib/resources/session";
 import { useChecklistState } from "@/lib/hooks/use-checklist-state";
@@ -85,7 +85,8 @@ export function MakeRecipeView() {
   const [state, setState] = useState<ViewState>({ status: "decoding" });
   const { savedRecipes, savedBatches, savedBatchesLoaded, refreshUserBatches } =
     useSessionResources();
-  const signedIn = useSignedIn();
+  const { status: sessionStatus } = useSession();
+  const signedIn = sessionStatus === "authenticated";
 
   /** Why the last batch action was refused; cleared as the next one starts. */
   const [actionError, setActionError] = useState<DataError | undefined>(undefined);
@@ -213,6 +214,17 @@ export function MakeRecipeView() {
     const starred = favouritesOnly ? savedBatches.filter((b) => b.favourite) : savedBatches;
     return q === "" ? starred : starred.filter((b) => batchMatchesQuery(b, q));
   }, [savedBatches, batchQuery, favouritesOnly]);
+
+  /** Why the saved-batch list is empty, claiming nothing until the session and batches are known */
+  const emptyListMessage = (): string => {
+    // Not `!signedIn`: that would flash this prompt at a signed-in user while the session loads.
+    if (sessionStatus === "unauthenticated") return "Sign in to save batches and load them here.";
+    if (!savedBatchesLoaded) return "Loading saved batches…";
+    if (favouritesOnly && savedBatches.length > 0)
+      return "No favourite batches. Star one to find it here.";
+    if (batchQuery.trim() !== "") return "No batches match your search.";
+    return "No saved batches yet. Save the current one to start.";
+  };
 
   // Owner and recipient derive one key from the weighing content; progress stays per device.
   const checklistKey = useMemo(() => batchChecklistKey(batch), [batch]);
@@ -360,15 +372,7 @@ export function MakeRecipeView() {
             batches={filteredSavedBatches}
             selectedId={selection.savedBatchId}
             onLoad={loadBatch}
-            emptyMessage={
-              signedIn
-                ? favouritesOnly && savedBatches.length > 0
-                  ? "No favourite batches. Star one to find it here."
-                  : batchQuery.trim() === ""
-                    ? "No saved batches yet. Save the current one to start."
-                    : "No batches match your search."
-                : "Sign in to save batches and load them here."
-            }
+            emptyMessage={emptyListMessage()}
           />
         }
         detail={editor}
