@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 import { RecipeID } from "@/__tests__/assets";
-import { goToPageAndPasteRecipes } from "@/__tests__/e2e/util";
+import { fillRecipeAndWaitForUpdate, goToPageAndWaitFor } from "@/__tests__/e2e/util";
 
 test.describe("Balancing", () => {
   test("a click on a target's arrows first only focuses it, without stepping", async ({
@@ -9,7 +9,8 @@ test.describe("Balancing", () => {
     browserName,
     isMobile,
   }) => {
-    await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main]);
+    await goToPageAndWaitFor(page, "/calculator");
+    await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
 
     const target = page.locator('#balancing-panel input[data-testid$="-target"]').first();
     await target.scrollIntoViewIfNeeded();
