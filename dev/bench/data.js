@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798020008292,
+  "lastUpdate": 1798020014667,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1008308,6 +1008308,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 820,
             "range": "11.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eee1488598cc994e45cf2badba01b7d2bf4e6cb",
+          "message": "Cap table value columns with a CSS width\n\nThe Properties and ingredient Composition tables kept their value\ncolumns as narrow as their 6-character figures, and their w-full name\ncolumn took all the spare width. The value cells now take a width of\n1.5 times their figure and padding, from TABLE_VALUE_CELL_W in sizes.ts,\nand the name column has no width of its own. The table's own layout\nthen grows the value columns into width the names don't need, up to\nthat, and shrinks them back to their figures when the table is tight.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:51:57-05:00",
+          "tree_id": "a5689b79b601f52aca6d04e1a644602db590f254",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eee1488598cc994e45cf2badba01b7d2bf4e6cb"
+        },
+        "date": 1798019901143,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 53.1,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.7,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.66,
+            "range": "3.86",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 113,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 113,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.68,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.39,
+            "range": "2.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6419.2,
+            "range": "20.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.7,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6540,
+            "range": "20.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6210.5,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.97,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 832,
+            "range": "14.24",
             "unit": "ms"
           }
         ]
