@@ -8,7 +8,9 @@ import { type SetStateAction, useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
+import { STORAGE_KEYS } from "@/lib/storage-keys";
 import {
+  getRecipeStoresFromStorage,
   makeEmptyRecipeContext,
   type RecipeContext,
   RecipeContextState,
@@ -771,9 +773,9 @@ describe("RecipeEditor", () => {
     expect(toggle).toHaveAttribute("aria-controls", details.id);
     expect(within(details).getByText("Dairy")).toBeInTheDocument();
     expect(within(details).getByText("Per 100 g of the ingredient")).toBeInTheDocument();
-    expect(within(details).getByRole("link", { name: /Ingredient page/ })).toHaveAttribute(
+    // In place, as the app's other links to entry pages open
+    expect(within(details).getByRole("link", { name: "Ingredient page" })).not.toHaveAttribute(
       "target",
-      "_blank",
     );
 
     await user.click(toggle);
@@ -806,6 +808,22 @@ describe("RecipeEditor", () => {
       ["POD", "POD"],
       ["PAC", "Total PAC"],
     ]);
+  });
+
+  it("stores the recipes as a row's ingredient page is opened, ahead of the periodic store", async () => {
+    const user = userEvent.setup();
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+    expect(localStorage.getItem(STORAGE_KEYS.recipeStores)).toBeNull();
+
+    await user.click(screen.getByTestId("recipe-row-0-expand"));
+    const link = within(screen.getByTestId("recipe-row-0-details")).getByRole("link");
+    link.addEventListener("click", (event) => event.preventDefault());
+    await user.click(link);
+
+    const stored = getRecipeStoresFromStorage()[0].serializedRows;
+    expect(stored).toContain("Whole Milk");
+    expect(stored).toContain("Sucrose");
   });
 
   it("opens a row's details from its name too, the chevron and name being one toggle", async () => {

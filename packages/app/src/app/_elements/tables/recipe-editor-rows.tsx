@@ -79,6 +79,8 @@ export interface EditorRowProps {
   replacePicker: Omit<PickerProps, "onPick" | "placeholder">;
   onReplace: (rowIdx: number, name: string) => void;
   ingredientHref?: string;
+  /** Called as the row's ingredient page is opened, in place, before the editor is left */
+  onOpenIngredientPage?: () => void;
 }
 
 /** The parts of {@link IngredientPicker}'s props the editor provides */
@@ -296,10 +298,10 @@ export function RowIconButton({
 /**
  * A row's details, a table row across all columns under it. Its first line replaces the row's
  * ingredient, keeping the grams, and its second locks it for balancing, moves it up or down, and,
- * at the far end, removes it. Neither line wraps: in a narrow panel the buttons drop their text
- * for their icons, so Remove stays put. Then what the ingredient is, with a link to its page, and
- * a few figures per 100 g of it. Later per-ingredient controls, such as the balancer's bounds for
- * the row, belong here too.
+ * at the far end, removes it. Neither line wraps: in a narrow panel the buttons drop their text for
+ * their icons, so Remove stays put. Then what the ingredient is, with a link to its page, which
+ * opens in place, as the app's other links to entry pages do, and a few figures per 100 g of it.
+ * Later per-ingredient controls, such as the balancer's bounds for the row, belong here too.
  */
 function EditorRowDetails({
   row,
@@ -313,6 +315,7 @@ function EditorRowDetails({
   replacePicker,
   onReplace,
   ingredientHref,
+  onOpenIngredientPage,
 }: EditorRowProps) {
   const known = hasIngredient(row.name);
   const lockable = isLockable(row, hasIngredient);
@@ -421,8 +424,8 @@ function EditorRowDetails({
                 {info?.userDefined && <span className="text-secondary">Your ingredient</span>}
                 {ingredientHref && (
                   <span className="ml-auto">
-                    <EntryLink href={ingredientHref} newTab>
-                      Ingredient page ↗
+                    <EntryLink href={ingredientHref} onClick={onOpenIngredientPage}>
+                      Ingredient page
                     </EntryLink>
                   </span>
                 )}

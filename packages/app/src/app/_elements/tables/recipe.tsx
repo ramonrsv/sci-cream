@@ -289,6 +289,7 @@ export function RecipeEditorTable({
   onReplace,
   replacePicker,
   ingredientHref,
+  onOpenIngredientPage,
 }: {
   recipe: Recipe;
   hasIngredient: (name: string) => boolean;
@@ -311,6 +312,8 @@ export function RecipeEditorTable({
   replacePicker: EditorRowProps["replacePicker"];
   /** The page of the ingredient `name`, for a built-in that has one */
   ingredientHref: (name: string) => string | undefined;
+  /** Called as a row's ingredient page is opened, in place, before the editor is left */
+  onOpenIngredientPage?: () => void;
 }) {
   const mixTotal = recipe.mixTotal;
   const canLock = recipe.index === 0;
@@ -421,6 +424,7 @@ export function RecipeEditorTable({
                 replacePicker={replacePicker}
                 onReplace={onReplace}
                 ingredientHref={ingredientHref(row.name)}
+                onOpenIngredientPage={onOpenIngredientPage}
               />
             ))}
           </SortableContext>
@@ -895,10 +899,11 @@ export function RecipeEditor({
   });
   useEffect(() => restoreRecipes(), []);
 
-  // Periodically store recipes to local storage
-  const storeRecipes = useEffectEvent(() => {
+  // Periodically store recipes to local storage, and as a row's ingredient page is opened in
+  // place, so leaving for it keeps an edit made since the last store
+  const saveRecipes = () =>
     setRecipeStoresToStorage(allRecipes.map((recipe) => stringifyRecipeToStore(recipe)));
-  });
+  const storeRecipes = useEffectEvent(saveRecipes);
   useEffect(() => {
     const intervalID = setInterval(() => storeRecipes(), 2000);
     return () => clearInterval(intervalID);
@@ -1294,6 +1299,7 @@ export function RecipeEditor({
           onReplace={replaceCurrentIngredientRow}
           replacePicker={replacePicker}
           ingredientHref={(name) => builtInIngredientHref(name, userDefinedNames)}
+          onOpenIngredientPage={saveRecipes}
         />
       </div>
       {/* Undo for the last removal, floating just above the Add ingredient footer */}

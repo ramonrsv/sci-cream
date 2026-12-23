@@ -46,4 +46,23 @@ test.describe("Recipe Editor", () => {
     expect(lockAll.x).toBeCloseTo(rowLock.x, 0);
     expect(lockAll.width).toBeCloseTo(rowLock.width, 0);
   });
+
+  test("a row's ingredient page opens in place, and Back returns to the recipe", async ({
+    page,
+  }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+    await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
+
+    // An edit made just before leaving is kept too
+    const qty = getIngredientQtyInputAtIdx(page, 0);
+    await qty.fill("123");
+    await page.getByTestId("recipe-row-0-expand").click();
+    await page.getByTestId("recipe-row-0-details").getByRole("link").click();
+
+    await expect(page).toHaveURL(/\/ingredients\//);
+    expect(page.context().pages()).toHaveLength(1);
+
+    await page.goBack();
+    await expect(getIngredientQtyInputAtIdx(page, 0)).toHaveValue("123");
+  });
 });
