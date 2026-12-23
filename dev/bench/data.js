@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798023384708,
+  "lastUpdate": 1798069937365,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -880908,6 +880908,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.86%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "eae3ada5a5e5e9fa8ebdc1112dee6c2025488fef",
+          "message": "Tailor editor row figures to ingredient category\n\nA row's details showed one fixed set of figures for every ingredient:\nfats, MSNF, sugars, solids, and PAC. Most of those say little about a\nchocolate, a stabilizer, or a liqueur, so each category now has its own\nlist, in lib/recipe/row-detail-keys.ts. A chocolate's and a nut's end\non their hardness factor. A sweetener, stabilizer, or emulsifier names\nthe parts it has, largest first, as many as fit in the five cells, and\na stabilizer then shows what it is made of in the room left.\n\nEach figure's cell gives its full name on hover, since some labels,\nsuch as Cocoa Butter, no longer fit.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T05:32:01-05:00",
+          "tree_id": "96efd40d30628cbdcb8ed052b43978a34542d788",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/eae3ada5a5e5e9fa8ebdc1112dee6c2025488fef"
+        },
+        "date": 1798069834898,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 92972,
+            "range": "±2.09%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 662367,
+            "range": "±2.25%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 70052,
+            "range": "±1.36%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1404268,
+            "range": "±1.85%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
