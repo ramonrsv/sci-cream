@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798000920322,
+  "lastUpdate": 1798000934181,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -870118,6 +870118,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1019325,
             "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c7636742d3a238a60fc5c8427055912543deb61f",
+          "message": "Define the pages' top spacing once\n\nNine page wrappers each repeated the gap under the header, which has to\nbe tuned along with the header's height. Name it `page-top`, a margin on\nthe calculator too, where it was padding.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T17:46:37-05:00",
+          "tree_id": "d895cb2fc2d855172118d1d06f8a93d9d409feb8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c7636742d3a238a60fc5c8427055912543deb61f"
+        },
+        "date": 1798000803940,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66229,
+            "range": "±1.87%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 541873,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51914,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 975890,
+            "range": "±0.21%",
             "unit": "ops/sec",
             "extra": "96 samples"
           }
