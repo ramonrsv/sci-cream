@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798015612017,
+  "lastUpdate": 1798016207579,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -874615,6 +874615,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.19%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d",
+          "message": "Say when the saved batches are still loading\n\nOn /make, the empty saved-batch list told a signed-in user to sign\nin while the session loaded, then that there were no saved batches\nuntil they were fetched. It now says \"Loading saved batches…\" in\nboth phases, and asks only a signed-out user to sign in.\n\nThe signed-out visual tests wait for the sign-in text, so they\ncan't capture the loading message.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T23:42:15-05:00",
+          "tree_id": "3c5c18f976577f24b0e79f180f29260ae1eb9567",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d"
+        },
+        "date": 1798016090089,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70703,
+            "range": "±0.68%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 600070,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54500,
+            "range": "±0.17%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1229634,
+            "range": "±0.11%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
