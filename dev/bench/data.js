@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798017112142,
+  "lastUpdate": 1798017118019,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1021882,6 +1021882,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/0a88ebfc00f459a1b5a453e0068db6b6ad8ef35d"
         },
         "date": 1798016226361,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a5b6eb5ae45336ab4681f19545097bfb5bdeb2f",
+          "message": "Ask phones for a decimal keypad on editor grams\n\nA number field opens a full keyboard on some phones, such as an\niPhone, where a row's grams need only digits and a decimal point.\nMark the editor's grams fields as decimal input, so phones offer a\nkeypad with a decimal point. They stay number fields, so their step\narrows and what they accept are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T00:20:56-05:00",
+          "tree_id": "534d0e9f51df013abd017a09850c49d46726b879",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a5b6eb5ae45336ab4681f19545097bfb5bdeb2f"
+        },
+        "date": 1798017116900,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
