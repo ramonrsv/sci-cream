@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798014676031,
+  "lastUpdate": 1798014692640,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1051735,6 +1051735,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d5f59748a94c5ef38a762f37f272c7f10600ba72"
         },
         "date": 1798013816296,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b84bae1c5322246ec88c03d0499cb70f9cbc988d",
+          "message": "Define the pages' top and bottom spacing once\n\nReading pages, the docs, blog, and recipe author pages, share\n`--article-pad`: 16px on phones and 40px on wider screens. On phones,\nthe blog index had 40px, and posts and the docs' bottom 8px.\n\nTool pages share `page-margins`, which adds the calculator's 20px\nbottom gap to `page-top`. The others had none, so a page long enough to\nscroll ended flush with the window.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-22T23:37:17-05:00",
+          "tree_id": "215ed574e1f3b7620201368c2fda5596141936ff",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b84bae1c5322246ec88c03d0499cb70f9cbc988d"
+        },
+        "date": 1798014527717,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
