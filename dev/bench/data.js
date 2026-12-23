@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798019385400,
+  "lastUpdate": 1798019530708,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1007357,6 +1007357,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "13.20",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5da6aa2bdb57de641dd09c588380179b124509ef",
+          "message": "Ask for a decimal keypad on Balancing targets\n\nGive the Balancing panel's target fields inputmode=\"decimal\", so a\nphone offers a keypad with a decimal point, as the editor's grams do.\n\nThe three temperature targets, the freezing point and the draw and\nserving temperatures, are at most 0°C, and an iPhone's decimal keypad\nhas no minus key, so those keep the full keyboard. Every other target\nis 0 or more. The fields stay number fields, for their arrows and\nchecks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:30:29-05:00",
+          "tree_id": "118fb6060eb29e63b4f93166083082330244b69c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5da6aa2bdb57de641dd09c588380179b124509ef"
+        },
+        "date": 1798019359978,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 72.49,
+            "range": "6.94",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.26,
+            "range": "1.47",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.22,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 152.5,
+            "range": "18.49",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 152.5,
+            "range": "18.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 67.84,
+            "range": "6.41",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.06,
+            "range": "0.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6467.3,
+            "range": "6.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1308.63,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6620,
+            "range": "6.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6254.5,
+            "range": "8.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1319.9,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "11.78",
             "unit": "ms"
           }
         ]
