@@ -19,6 +19,7 @@ import { applyQtyToggleAndFormat } from "@/lib/comp-value-format";
 import { getCompKeys } from "@/app/_elements/tables/composition-breakdown";
 import { groupEnabledCompKeys } from "@/lib/sci-cream/sci-cream";
 import { useOrderKeys } from "@/lib/group-by";
+import { TABLE_VALUE_CELL_W } from "@/lib/styles/sizes";
 import { STATE_VAL } from "@/lib/util";
 
 import { CompKey, Composition, comp_key_as_med_str } from "@workspace/sci-cream";
@@ -32,7 +33,8 @@ import { CompKey, Composition, comp_key_as_med_str } from "@workspace/sci-cream"
  *
  * It is an open list: no lines between rows, and the column header over one rule. Grouped, the
  * header sits left over the names, and a roll-up row with a category, such as milk solids, shows
- * its share of the ingredient as a {@link ShareLine} under it.
+ * its share of the ingredient as a {@link ShareLine} under it. The value column grows into width
+ * the names don't need, up to {@link TABLE_VALUE_CELL_W}.
  */
 export function CompositionTable({
   composition,
@@ -61,10 +63,10 @@ export function CompositionTable({
   /** Class + style for a property label cell, indenting/emphasizing grouped rows when grouped. */
   const labelCell = (meta: { depth: number; isRollup: boolean } | undefined) => {
     if (meta === undefined) {
-      return { className: "list-cell w-full px-1.25 text-center font-semibold", style: undefined };
+      return { className: "list-cell px-1.25 text-center font-semibold", style: undefined };
     }
     return {
-      className: "list-cell relative w-full pr-1.25 text-left font-semibold",
+      className: "list-cell relative pr-1.25 text-left font-semibold",
       style: {
         paddingLeft: `${meta.depth * 1 + 0.75}rem`,
         fontWeight: meta.isRollup ? undefined : "normal",
@@ -77,9 +79,7 @@ export function CompositionTable({
       <thead className="table-sticky-head">
         <tr className="h-7">
           <th
-            className={`list-head w-full border-b ${
-              rowMeta === undefined ? "px-1.25" : "px-3 text-left"
-            }`}
+            className={`list-head border-b ${rowMeta === undefined ? "px-1.25" : "px-3 text-left"}`}
           >
             Property
           </th>
@@ -109,7 +109,9 @@ export function CompositionTable({
                   />
                 ) : null}
               </td>
-              <td className="list-cell comp-val text-txt-sec px-1.25">{formattedCell(compKey)}</td>
+              <td className={`list-cell comp-val text-txt-sec px-1.25 ${TABLE_VALUE_CELL_W}`}>
+                {formattedCell(compKey)}
+              </td>
             </tr>
           );
         })}

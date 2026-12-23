@@ -28,6 +28,7 @@ import {
 } from "@/app/_elements/selects/delta-toggle-select";
 import { useOrderKeys } from "@/lib/group-by";
 import { applyQtyToggleAndFormat, computeDeltaAndFormat } from "@/lib/comp-value-format";
+import { TABLE_VALUE_CELL_W } from "@/lib/styles/sizes";
 import { STATE_VAL } from "@/lib/util";
 
 import {
@@ -77,7 +78,8 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
  * It is an open list: no lines between rows, and the column header over one rule. Grouped, the
  * header sits left over the names, and a row that totals one source, such as milk solids, leads
  * with a bar in its ingredient category's hue, every other row keeping the bar's room so names line
- * up. Such a row also shows its share of the main recipe's mix as a {@link ShareLine} under it.
+ * up. Such a row also shows its share of the main recipe's mix as a {@link ShareLine} under it. The
+ * value columns grow into width the names don't need, up to {@link TABLE_VALUE_CELL_W}.
  */
 export function PropertiesTable({
   recipes,
@@ -127,12 +129,12 @@ export function PropertiesTable({
   const labelCell = (meta: { depth: number; isRollup: boolean } | undefined) => {
     if (meta === undefined) {
       return {
-        className: "list-cell table-pin-cell left-0 w-full px-1.25 text-center font-semibold",
+        className: "list-cell table-pin-cell left-0 px-1.25 text-center font-semibold",
         style: undefined,
       };
     }
     return {
-      className: "list-cell table-pin-cell left-0 w-full pr-1.25 text-left font-semibold",
+      className: "list-cell table-pin-cell left-0 pr-1.25 text-left font-semibold",
       style: {
         paddingLeft: `${meta.depth * 1 + 0.75}rem`,
         fontWeight: meta.isRollup ? undefined : "normal",
@@ -145,7 +147,7 @@ export function PropertiesTable({
       <thead className="table-sticky-head">
         <tr className="h-7">
           <th
-            className={`list-head table-pin-head left-0 w-full border-b ${
+            className={`list-head table-pin-head left-0 border-b ${
               rowMeta === undefined ? "px-1.25" : "px-3 text-left"
             }`}
           >
@@ -191,11 +193,11 @@ export function PropertiesTable({
               </td>
               {recipes.map((recipe, i) => (
                 <Fragment key={recipe.id}>
-                  <td className="list-cell comp-val text-txt-sec px-1.25">
+                  <td className={`list-cell comp-val text-txt-sec px-1.25 ${TABLE_VALUE_CELL_W}`}>
                     {formatCompCell(propKey, recipe.mixProperties, effectiveMixTotal(recipe)!)}
                   </td>
                   {showDelta && i > 0 && (
-                    <td className="list-cell comp-val text-txt-sec px-1.25">
+                    <td className={`list-cell comp-val text-txt-sec px-1.25 ${TABLE_VALUE_CELL_W}`}>
                       {formatDeltaCell(propKey, recipe)}
                     </td>
                   )}

@@ -121,6 +121,12 @@ export const STD_COMPONENT_H_PX = 596;
 export const TABLE_COL_HEADER_H_PX = 28;
 /** Rendered height (px) of a table's body or totals `<tr>` (their `h-6.5`). */
 export const TABLE_BODY_ROW_H_PX = 26;
+/**
+ * Width of a Properties or Composition value cell: 1.5x its 6-character figure and `px-1.25`
+ * padding. Their name column has no width of its own, so the value columns grow into width the
+ * names don't need up to this, and shrink back to their figures when the table is tight.
+ */
+export const TABLE_VALUE_CELL_W = "w-[calc(1.5*(6ch+0.625rem))]";
 
 // ----  Ingredient picker list metrics ------------------------------------------------------------
 
