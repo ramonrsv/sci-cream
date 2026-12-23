@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798017419231,
+  "lastUpdate": 1798017452719,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1055127,6 +1055127,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/0a5b6eb5ae45336ab4681f19545097bfb5bdeb2f"
         },
         "date": 1798016961613,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc43bdfb0a58c324adda4a16acf95df8ea276e45",
+          "message": "Fill Balancing targets, arrows once focused\n\nGive the Balancing panel's target fields the look and behavior of the\nrecipe editor's grams: a soft fill in place of the outlined box, and\nnumber arrows that show only once the field is focused, with the same\n5px gap, and none in Firefox with room kept for them.\n\nA click where the arrows sit now only focuses the field, so it can't\nstep the target by accident. The targets keep their number field but\ntake no decimal keypad, since an iPhone's has no minus key and some\ntargets, such as the serving temperature, are negative.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T03:25:43-05:00",
+          "tree_id": "c85b3adedf81bc74f19b982689f178e9979227e5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc43bdfb0a58c324adda4a16acf95df8ea276e45"
+        },
+        "date": 1798017315764,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
