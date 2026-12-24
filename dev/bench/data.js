@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798100236261,
+  "lastUpdate": 1798100244101,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -829735,6 +829735,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 824,
             "range": "35.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "13c5159a87d64db890e3b46f2f212236fb36eb68",
+          "message": "Cap the recipe picker's width on desktop\n\nOn wider screens the Add recipe picker took the button's full width,\nabout 700px in the panel, leaving a recipe's qualifier far from its\nname. Cap it at 400px there and center it under the button, whose\nlabel is centered. Phones keep the button's width.\n\nSet a width rather than a max-width, since the popup's anchoring\nwrites an inline max-width that would win over a class.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:59:56-05:00",
+          "tree_id": "c89bbedb7d5e7c661f439b3d04621973c7f2e967",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/13c5159a87d64db890e3b46f2f212236fb36eb68"
+        },
+        "date": 1798100105682,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 38,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.5,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 54.25,
+            "range": "3.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2189.38,
+            "range": "88.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 308.38,
+            "range": "7.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 301,
+            "range": "7.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 576.5,
+            "range": "8.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27672.38,
+            "range": "228.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 63.23,
+            "range": "3.95",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.18,
+            "range": "55.97",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 109.67,
+            "range": "4.88",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 727,
+            "range": "21.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 121.25,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 73,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 44.88,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 46.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 262.75,
+            "range": "13.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 121.25,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 55.57,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.79,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 804.63,
+            "range": "27.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 886.5,
+            "range": "40.62",
             "unit": "ms"
           }
         ]
