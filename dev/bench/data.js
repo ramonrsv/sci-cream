@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798081226114,
+  "lastUpdate": 1798081253697,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1065162,6 +1065162,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9f502dbe8f7d8fc9f2f975ea8e024d52e24f58af"
         },
         "date": 1798078191459,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "577258252863a41a43b9577ac57ab9b5c9a87994",
+          "message": "Search for recipes to add on the make page\n\nThe make page added recipes to a batch through a plain dropdown. It\nnow opens a search picker like the recipe editor's Add ingredient:\nrecipes added last come first, a query ranks recipes by name, and a\nrecipe the batch already holds is tagged \"in batch\".\n\nThe picker's list moves into a shared SearchPicker, with the name\nranking and the recent picks hook made generic. IngredientPicker and\nthe new RecipePicker are thin wrappers over it, so the ingredient\npicker looks and behaves as before. Recent recipes are kept per\ndevice under their own storage key.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:00:28-05:00",
+          "tree_id": "0d2d80c78c7941006a9f59713d5aff1ec049864e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/577258252863a41a43b9577ac57ab9b5c9a87994"
+        },
+        "date": 1798081114824,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
