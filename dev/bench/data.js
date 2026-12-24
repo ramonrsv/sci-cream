@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798155867183,
+  "lastUpdate": 1798155872899,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1049416,6 +1049416,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9c458e29cbbabe7e852d4d49cd963af35bf05c28"
         },
         "date": 1798121208567,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "64cd6a4a861112588272bcefcf7f6f1179f10025",
+          "message": "Link each report to the comment itself\n\nGive every comment's card an anchor, and end the report queue's links in\nit, so a report opens at the comment instead of at the top of its page.\n\nThe thread loads after the page, so the browser finds nothing to scroll\nto when a link opens. The thread scrolls to the comment itself once it\nhas loaded, and only then, so posting or editing leaves the reader where\nthey were.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T18:36:43-05:00",
+          "tree_id": "be52b68ae2177529292558999ee191c80b143321",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/64cd6a4a861112588272bcefcf7f6f1179f10025"
+        },
+        "date": 1798155871905,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
