@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798121203858,
+  "lastUpdate": 1798121210109,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1047153,6 +1047153,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9b3d7d66f0f2ddad010c19f95da1623cc1cc33cc"
         },
         "date": 1798120972536,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9c458e29cbbabe7e852d4d49cd963af35bf05c28",
+          "message": "Switch the layout at one breakpoint, `md`\n\nThe sidebar and header changed between their mobile and desktop\nlayouts at `sm`, 640px, while the list pages, the docs, and the recipe\nauthor pages split into columns at `md`, 768px. In between, the shell\nwas a desktop's around pages laid out for a phone, with 72px of a\nnarrow window spent on the icon rail.\n\nThe shell now switches at `md` too. `useIsNarrow`, the sidebar and\nheader width atoms, and the insets that place the logo, the buttons,\nand the nav items within those widths all move together. Spacing and\nlabels that only need some room, such as those on the header's right,\nstay at `sm`.\n\n`MD_MEDIA_QUERY` takes the place of `SM_BREAKPOINT_PX`. It is in `rem`,\nas Tailwind's own query is, so script and CSS switch at the same width\nwhen the browser's font size isn't 16px.\n\n`navbar.spec.ts` checks both layouts, one pixel either side of the\nbreakpoint.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T07:51:26-05:00",
+          "tree_id": "37787f17d56f1e50c71a21675c84390c351f6500",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9c458e29cbbabe7e852d4d49cd963af35bf05c28"
+        },
+        "date": 1798121208567,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
