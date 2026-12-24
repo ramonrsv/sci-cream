@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798088893511,
+  "lastUpdate": 1798095002494,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -885403,6 +885403,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "16efba0bf28fb24e31a1600b674d32dab8579672",
+          "message": "Show relative deltas by default in Properties\n\nThe Properties table compares each reference with the main recipe as a\n% change unless another delta mode is picked, and the gear's dot marks a\nchange from that default. With an empty main recipe there is nothing to\ncompare, and most deltas would read -100%, so the delta columns, their\ncaption, and the Delta setting are hidden.\n\nDelta cells carry `data-delta`, so the e2e helper that finds a recipe's\nvalue by column skips them. A visual test covers references with deltas\noff, which the default no longer shows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:48:17-05:00",
+          "tree_id": "cfd128516b1fae456a597d690346b7e89bb27df8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/16efba0bf28fb24e31a1600b674d32dab8579672"
+        },
+        "date": 1798094904798,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 99696,
+            "range": "±0.76%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 737971,
+            "range": "±0.68%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 75655,
+            "range": "±1.34%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1518630,
+            "range": "±1.42%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
