@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798078405711,
+  "lastUpdate": 1798078411413,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1031126,6 +1031126,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/560a63cb0ec5fada9059cb4a5316ffa997e1a1dd"
         },
         "date": 1798076734122,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9f502dbe8f7d8fc9f2f975ea8e024d52e24f58af",
+          "message": "Wait for hydration when tests open a page\n\nOn a busy machine, `goToPageAndWaitFor` could return before the\ncalculator mounted, as its drawer check passes with no sidebar. A click\non a button still moving into place then retried, scrolling the page to\na new alignment, which left the ingredient picker less room and cut off\nits last row in screenshots.\n\nTime the slow-fetch test's stall from the request itself, since the\nhelper can now return after the request is sent.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T20:34:21-05:00",
+          "tree_id": "99ae5b8397eaf0627b86a9e3ccac84484e53f283",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9f502dbe8f7d8fc9f2f975ea8e024d52e24f58af"
+        },
+        "date": 1798078410318,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
