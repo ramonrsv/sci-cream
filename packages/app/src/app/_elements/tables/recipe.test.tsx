@@ -4,7 +4,7 @@ import { setupVitestCanvasMock } from "vitest-canvas-mock";
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
 import { render, screen, cleanup, waitFor, fireEvent, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { type SetStateAction, useState, useEffect } from "react";
+import { type SetStateAction, StrictMode, useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
@@ -810,20 +810,44 @@ describe("RecipeEditor", () => {
     ]);
   });
 
-  it("stores the recipes as a row's ingredient page is opened, ahead of the periodic store", async () => {
-    const user = userEvent.setup();
+  it("stores the recipes as the editor is left, ahead of the periodic store", () => {
     populateThreeRows();
-    render(<RecipeEditorWithSpy />);
+    const { unmount } = render(<RecipeEditorWithSpy />);
     expect(localStorage.getItem(STORAGE_KEYS.recipeStores)).toBeNull();
 
-    await user.click(screen.getByTestId("recipe-row-0-expand"));
-    const link = within(screen.getByTestId("recipe-row-0-details")).getByRole("link");
-    link.addEventListener("click", (event) => event.preventDefault());
-    await user.click(link);
+    // As a link within the app leaves the calculator
+    unmount();
 
     const stored = getRecipeStoresFromStorage()[0].serializedRows;
     expect(stored).toContain("Whole Milk");
     expect(stored).toContain("Sucrose");
+  });
+
+  it("stores the recipes as the page is hidden, by a reload or a page loaded anew", () => {
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />);
+    expect(localStorage.getItem(STORAGE_KEYS.recipeStores)).toBeNull();
+
+    fireEvent(window, new Event("pagehide"));
+
+    expect(getRecipeStoresFromStorage()[0].serializedRows).toContain("Whole Milk");
+  });
+
+  it("stores nothing over the stored recipes before restoring them, as on StrictMode's remount", () => {
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />).unmount();
+    const stored = localStorage.getItem(STORAGE_KEYS.recipeStores);
+    expect(stored).toContain("Whole Milk");
+
+    // StrictMode unmounts and remounts the editor at once, before its restored recipes render
+    recipeContext = makeEmptyRecipeContext();
+    render(
+      <StrictMode>
+        <RecipeEditorWithSpy />
+      </StrictMode>,
+    );
+
+    expect(localStorage.getItem(STORAGE_KEYS.recipeStores)).toBe(stored);
   });
 
   it("opens a row's details from its name too, the chevron and name being one toggle", async () => {

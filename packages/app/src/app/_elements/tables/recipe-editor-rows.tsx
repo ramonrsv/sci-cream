@@ -79,8 +79,6 @@ export interface EditorRowProps {
   replacePicker: Omit<PickerProps, "onPick" | "placeholder">;
   onReplace: (rowIdx: number, name: string) => void;
   ingredientHref?: string;
-  /** Called as the row's ingredient page is opened, in place, before the editor is left */
-  onOpenIngredientPage?: () => void;
 }
 
 /** The parts of {@link IngredientPicker}'s props the editor provides */
@@ -315,7 +313,6 @@ function EditorRowDetails({
   replacePicker,
   onReplace,
   ingredientHref,
-  onOpenIngredientPage,
 }: EditorRowProps) {
   const known = hasIngredient(row.name);
   const lockable = isLockable(row, hasIngredient);
@@ -424,9 +421,7 @@ function EditorRowDetails({
                 {info?.userDefined && <span className="text-secondary">Your ingredient</span>}
                 {ingredientHref && (
                   <span className="ml-auto">
-                    <EntryLink href={ingredientHref} onClick={onOpenIngredientPage}>
-                      Ingredient page
-                    </EntryLink>
+                    <EntryLink href={ingredientHref}>Ingredient page</EntryLink>
                   </span>
                 )}
               </div>

@@ -289,7 +289,6 @@ export function RecipeEditorTable({
   onReplace,
   replacePicker,
   ingredientHref,
-  onOpenIngredientPage,
 }: {
   recipe: Recipe;
   hasIngredient: (name: string) => boolean;
@@ -312,8 +311,6 @@ export function RecipeEditorTable({
   replacePicker: EditorRowProps["replacePicker"];
   /** The page of the ingredient `name`, for a built-in that has one */
   ingredientHref: (name: string) => string | undefined;
-  /** Called as a row's ingredient page is opened, in place, before the editor is left */
-  onOpenIngredientPage?: () => void;
 }) {
   const mixTotal = recipe.mixTotal;
   const canLock = recipe.index === 0;
@@ -424,7 +421,6 @@ export function RecipeEditorTable({
                 replacePicker={replacePicker}
                 onReplace={onReplace}
                 ingredientHref={ingredientHref(row.name)}
-                onOpenIngredientPage={onOpenIngredientPage}
               />
             ))}
           </SortableContext>
@@ -889,6 +885,12 @@ export function RecipeEditor({
   });
   useEffect(() => refreshIngredients(), [wasmResources]);
 
+  /**
+   * Whether the recipes restored from local storage have rendered. Until then the editor holds
+   * the empty recipes it started with, which must not be stored over the user's.
+   */
+  const [recipesRestored, setRecipesRestored] = useState(false);
+
   // On initial load, populate recipes from local storage
   const restoreRecipes = useEffectEvent(() => {
     updateRecipes(
@@ -896,17 +898,27 @@ export function RecipeEditor({
         makeUpdatedRecipeFromStore(allRecipes[idx], recipeStore, wasmResources),
       ),
     );
+    setRecipesRestored(true);
   });
-  useEffect(() => restoreRecipes(), []);
+  // Restoring from local storage, outside React, is what an effect is for
+  useEffect(() => restoreRecipes(), []); // eslint-disable-line react-hooks/set-state-in-effect
 
-  // Periodically store recipes to local storage, and as a row's ingredient page is opened in
-  // place, so leaving for it keeps an edit made since the last store
-  const saveRecipes = () =>
+  // Store recipes to local storage every 2 seconds, and as the editor is left, so an edit made
+  // since the last store is kept: on unmount, which a link within the app causes, and on
+  // `pagehide`, which a reload, a link that loads a page anew, or closing the tab causes
+  const storeRecipes = useEffectEvent(() => {
+    if (!recipesRestored) return;
     setRecipeStoresToStorage(allRecipes.map((recipe) => stringifyRecipeToStore(recipe)));
-  const storeRecipes = useEffectEvent(saveRecipes);
+  });
   useEffect(() => {
     const intervalID = setInterval(() => storeRecipes(), 2000);
-    return () => clearInterval(intervalID);
+    const onPageHide = () => storeRecipes();
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      clearInterval(intervalID);
+      window.removeEventListener("pagehide", onPageHide);
+      storeRecipes();
+    };
   }, []);
 
   // Revert the save-status indicator back to idle after a short delay
@@ -1299,7 +1311,6 @@ export function RecipeEditor({
           onReplace={replaceCurrentIngredientRow}
           replacePicker={replacePicker}
           ingredientHref={(name) => builtInIngredientHref(name, userDefinedNames)}
-          onOpenIngredientPage={saveRecipes}
         />
       </div>
       {/* Undo for the last removal, floating just above the Add ingredient footer */}
