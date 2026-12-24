@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798088086420,
+  "lastUpdate": 1798088893511,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -825500,6 +825500,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 876.63,
             "range": "28.75",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd8818622aee295b944637a10e380933369b995c",
+          "message": "Wait for the active heading in docs visual tests\n\nThe docs visual tests grow the viewport to fit the page, which can\nbring a heading into the band the contents track. The contents mark it\nonly after an observer callback and a render, so a screenshot could be\ntaken first, and a page this tall leaves no time for Playwright to\nretry within its 5 s timeout.\n\nName the heading each such page ends up marking, and wait for its mark\nbefore the screenshot.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:01:28-05:00",
+          "tree_id": "4a64ec5dbdbfa8e6ee36aee10c3bc90bc3c9e769",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd8818622aee295b944637a10e380933369b995c"
+        },
+        "date": 1798088724060,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.13,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.25,
+            "range": "3.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 65.25,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2453.13,
+            "range": "43.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 397.38,
+            "range": "9.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 419.75,
+            "range": "2.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 795.88,
+            "range": "8.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38526.5,
+            "range": "47.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.2,
+            "range": "0.99",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.81,
+            "range": "18.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 119.73,
+            "range": "55.47",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 739.38,
+            "range": "21.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 116,
+            "range": "6.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 65.88,
+            "range": "5.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 41.88,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42.88,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 278.63,
+            "range": "9.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 118.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.88,
+            "range": "1.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.41,
+            "range": "0.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 754.75,
+            "range": "21.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 805.5,
+            "range": "31.05",
             "unit": "ms"
           }
         ]
