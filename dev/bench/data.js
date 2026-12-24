@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798078286713,
+  "lastUpdate": 1798078361595,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1063891,6 +1063891,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/560a63cb0ec5fada9059cb4a5316ffa997e1a1dd"
         },
         "date": 1798076519059,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9f502dbe8f7d8fc9f2f975ea8e024d52e24f58af",
+          "message": "Wait for hydration when tests open a page\n\nOn a busy machine, `goToPageAndWaitFor` could return before the\ncalculator mounted, as its drawer check passes with no sidebar. A click\non a button still moving into place then retried, scrolling the page to\na new alignment, which left the ingredient picker less room and cut off\nits last row in screenshots.\n\nTime the slow-fetch test's stall from the request itself, since the\nhelper can now return after the request is sent.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T20:34:21-05:00",
+          "tree_id": "99ae5b8397eaf0627b86a9e3ccac84484e53f283",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9f502dbe8f7d8fc9f2f975ea8e024d52e24f58af"
+        },
+        "date": 1798078191459,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
