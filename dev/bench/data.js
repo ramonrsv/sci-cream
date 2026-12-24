@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798096956109,
+  "lastUpdate": 1798097063663,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1018271,6 +1018271,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "14.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3e0bcf84460c8ddcd939f0bec32bb0b506ea1c35",
+          "message": "Require a verified email for OAuth sign-in\n\nOAuth sign-in opens the account with the provider's email, so an email\nthe provider hasn't verified could open someone else's account. Google\nsays in the profile whether it's verified. Auth.js drops GitHub's flag,\nso the `signIn` callback asks GitHub for the user's emails.\n\nA refused user returns to the sign-in form, which says to verify the\nemail, since trying again wouldn't help. An OAuth user without an email\nis refused too, where they were let in without an account.\n\nThe callback also throws if it's given no account, instead of allowing\nthe sign-in. Auth.js always passes one.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T23:42:07-05:00",
+          "tree_id": "1e2e625ac9f1768805e6ed30349dfc11cca62ab8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3e0bcf84460c8ddcd939f0bec32bb0b506ea1c35"
+        },
+        "date": 1798096889124,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.3,
+            "range": "7.13",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.29,
+            "range": "4.89",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.24,
+            "range": "4.89",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.93,
+            "range": "6.68",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.7,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6482.7,
+            "range": "1.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6636,
+            "range": "9.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6265.8,
+            "range": "4.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.36,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
+            "range": "16.97",
             "unit": "ms"
           }
         ]
