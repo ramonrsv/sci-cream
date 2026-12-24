@@ -31,14 +31,26 @@ interface DocsPageCase {
   screenshot: string;
   /** An index, generated from the nav manifest rather than a page's content: it has no thread. */
   index?: boolean;
+  /** The heading the contents mark as being read once the viewport is grown; omit if none is. */
+  activeHeading?: string;
 }
 
 const DOCS_PAGES: DocsPageCase[] = [
   { name: "docs index", url: DOCS_INDEX, screenshot: "docs-index", index: true },
   { name: "overview", url: "/docs/overview", screenshot: "docs-overview" },
   { name: "getting started", url: "/docs/getting-started", screenshot: "docs-getting-started" },
-  { name: "other resources", url: "/docs/other-resources", screenshot: "docs-other-resources" },
-  { name: "recipes", url: "/docs/other-resources/recipes", screenshot: "docs-recipes" },
+  {
+    name: "other resources",
+    url: "/docs/other-resources",
+    screenshot: "docs-other-resources",
+    activeHeading: "Sources",
+  },
+  {
+    name: "recipes",
+    url: "/docs/other-resources/recipes",
+    screenshot: "docs-recipes",
+    activeHeading: "Underbelly",
+  },
   {
     name: "reference index",
     url: "/docs/reference",
@@ -64,12 +76,18 @@ const DOCS_PAGES: DocsPageCase[] = [
  *
  * Every route but an index mounts a comment thread, which loads after mount; waiting for it before
  * measuring the content height keeps the viewport from being sized to a page that is about to grow.
+ *
+ * Growing the viewport can bring a heading into the band the contents track, which marks it only
+ * after an observer callback and a render, so a page with an `activeHeading` waits for its mark.
  */
 async function shootDocsPage(page: Page, doc: DocsPageCase, dark: boolean) {
   if (dark) await page.emulateMedia({ colorScheme: "dark" });
   await goToPageAndWaitFor(page, doc.url);
   if (!doc.index) await waitForCommentThread(page);
   await setViewportHeightForAllAppContentScreenshot(page);
+  if (doc.activeHeading) {
+    await expect(page.locator('[aria-current="location"]')).toHaveText(doc.activeHeading);
+  }
   await expect
     .soft(page)
     .toHaveScreenshot(`${doc.screenshot}${dark ? "-dark" : ""}.png`, {
