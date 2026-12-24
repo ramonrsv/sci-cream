@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798099480349,
+  "lastUpdate": 1798099614544,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -829579,6 +829579,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 705.75,
             "range": "12.59",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "534be18388673afb00b053b749d4eedddaa97f5a",
+          "message": "Hide sign-up, which doesn't verify emails\n\nPassword sign-up doesn't check that the email belongs to the person, and\nOAuth sign-in opens the account with the same email. So someone could\nregister another person's address and share the account its owner later\nopens with Google or GitHub.\n\nThe sign-in form no longer links to `/signup`. The page, its form, and\n`POST /api/auth/signup` stay, and still work for anyone who goes to them\ndirectly.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:45:36-05:00",
+          "tree_id": "a9d70d35492c62e0a34208b26905de56a206a1d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/534be18388673afb00b053b749d4eedddaa97f5a"
+        },
+        "date": 1798099440791,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.38,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.63,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 75,
+            "range": "7.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2474.88,
+            "range": "36.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 409.25,
+            "range": "12.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 430.25,
+            "range": "8.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 813,
+            "range": "7.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38773.63,
+            "range": "108.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 56.35,
+            "range": "0.99",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 21.79,
+            "range": "28.69",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 10.93,
+            "range": "73.87",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 748.38,
+            "range": "21.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 125,
+            "range": "8.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 76.5,
+            "range": "9.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.38,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 44.88,
+            "range": "2.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 262,
+            "range": "17.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120.25,
+            "range": "1.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.36,
+            "range": "1.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.06,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 769.88,
+            "range": "25.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 824,
+            "range": "35.50",
             "unit": "ms"
           }
         ]
