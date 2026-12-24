@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798103947633,
+  "lastUpdate": 1798104042593,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1024861,6 +1024861,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "14.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3ed86b2d8edf79ce5909cc4ed89dca9622eec1f8",
+          "message": "Open the editor's open row again on return\n\nLeaving the calculator, for a row's ingredient page say, and coming\nBack closed the row whose details showed, as the editor starts anew.\n\nRetain that row as the editor is left, alongside the selected slot,\nand open it again as the rows are restored. Their keys are new by\nthen, so the row is found by its place in the slot, and its name\nmust match, so a recipe loaded into the slot meanwhile opens with\nno row's details. As with the slot, a reload forgets it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T03:23:15-05:00",
+          "tree_id": "58cfe1f842d070974a3c47698b173dbc9f6f9673",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3ed86b2d8edf79ce5909cc4ed89dca9622eec1f8"
+        },
+        "date": 1798103867009,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.16,
+            "range": "4.34",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.74,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.66,
+            "range": "4.65",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159.5,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159.5,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.06,
+            "range": "3.96",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.63,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6476.2,
+            "range": "0.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.65,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6640,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6256,
+            "range": "8.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.92,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "13.60",
             "unit": "ms"
           }
         ]
