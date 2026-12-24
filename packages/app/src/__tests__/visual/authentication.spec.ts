@@ -136,8 +136,8 @@ test.describe("Visual Regression: Header account controls", () => {
     }
   });
 
-  test("Admin's account menu, with the Moderation queue, light and dark", async ({ page }) => {
-    // The seed makes `TEST_USER_A` the one admin, so only its menu holds the Moderation queue
+  test("Admin's account menu, with the Admin console link, light and dark", async ({ page }) => {
+    // The seed makes `TEST_USER_A` the one admin, so only its menu holds the Admin console link
     await goToPageAndWaitFor(page, "/");
     await loginAsTestUserWithCredentials(page, TEST_USER_A);
 
@@ -145,7 +145,7 @@ test.describe("Visual Regression: Header account controls", () => {
       await setTheme(page, theme);
       await openAccountMenu(page);
       const panel = getAccountMenuPanel(page);
-      await expect(panel.getByRole("menuitem", { name: "Moderation queue" })).toHaveAttribute(
+      await expect(panel.getByRole("menuitem", { name: "Admin console" })).toHaveAttribute(
         "href",
         "/admin/reports",
       );

@@ -202,6 +202,7 @@ test.describe("moderation", () => {
     await goToPageAndWaitFor(page, "/admin/reports");
 
     await expect(page.getByRole("heading", { name: "Reported comments" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Admin" })).toHaveCount(0);
   });
 
   test("lists the seeded open report for the admin", async ({ page }) => {
@@ -210,5 +211,6 @@ test.describe("moderation", () => {
 
     await expect(page.getByRole("heading", { name: "Reported comments" })).toBeVisible();
     await expect(page.getByText("Reason: Testing the report queue.")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Admin" })).toBeVisible();
   });
 });

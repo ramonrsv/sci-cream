@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "./nav";
+import { ADMIN_NAV_ITEM, ADMIN_PAGES, NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "./nav";
 
 describe("isNavActive", () => {
   it("marks Home active on the home page alone, though every path starts with its `/`", () => {
@@ -25,6 +25,15 @@ describe("isNavActive", () => {
     for (const { href } of NAV_ITEM_LIST) {
       const active = NAV_ITEM_LIST.filter((item) => isNavActive(href, item));
       expect(active.map((item) => item.href)).toEqual([href]);
+    }
+  });
+});
+
+describe("ADMIN_NAV_ITEM", () => {
+  it("is active on every page of the console, where no sidebar item is", () => {
+    for (const { href } of ADMIN_PAGES) {
+      expect(isNavActive(href, ADMIN_NAV_ITEM)).toBe(true);
+      expect(NAV_ITEM_LIST.filter((item) => isNavActive(href, item))).toEqual([]);
     }
   });
 });

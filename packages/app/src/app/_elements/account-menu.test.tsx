@@ -5,6 +5,8 @@ import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Session } from "next-auth";
 
+import { MODERATION_ROUTE } from "@/lib/nav";
+
 // ---------------------------------------------------------------------------
 // Test helpers, mocks, and setup
 // ---------------------------------------------------------------------------
@@ -32,7 +34,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-const { AccountMenu, MODERATION_ROUTE, initialsOf } = await import("./account-menu");
+const { AccountMenu, initialsOf } = await import("./account-menu");
 
 /** Has `useSession` report a signed-in user with the given fields */
 function signInAs(user: Partial<NonNullable<Session["user"]>>) {
@@ -158,13 +160,13 @@ describe("AccountMenu, signed in", () => {
     expect(within(menu).queryByText(/Signed in with/)).toBeNull();
   });
 
-  it("adds the moderation queue for an admin", async () => {
+  it("links an admin to the admin console", async () => {
     signInAs({ isAdmin: true });
     render(<AccountMenu />);
 
     const menu = await openMenu();
     const items = within(menu).getAllByRole("menuitem");
-    expect(items.map((item) => item.textContent)).toEqual(["Moderation queue", "Sign out"]);
+    expect(items.map((item) => item.textContent)).toEqual(["Admin console", "Sign out"]);
     expect(items[0]).toHaveAttribute("href", MODERATION_ROUTE);
   });
 

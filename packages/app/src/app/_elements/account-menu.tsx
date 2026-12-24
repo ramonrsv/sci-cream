@@ -6,6 +6,7 @@ import { useSession, signIn, signOut } from "next-auth/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { ChevronDown, CircleUserRound, LogIn, LogOut, ShieldCheck } from "lucide-react";
 
+import { MODERATION_ROUTE } from "@/lib/nav";
 import {
   ACCOUNT_MENU_CHEVRON_ICON_SIZE,
   ACCOUNT_MENU_ITEM_ICON_SIZE,
@@ -13,9 +14,6 @@ import {
   HEADER_ICON_SIZE,
   MENU_AVATAR_SIZE,
 } from "@/lib/styles/sizes";
-
-/** Route of the comment-moderation queue, shown only to admins */
-export const MODERATION_ROUTE = "/admin/reports";
 
 /** How each NextAuth provider id reads in the menu's "Signed in with …" line */
 const PROVIDER_LABELS: Record<string, string> = {
@@ -59,7 +57,7 @@ function Avatar({ name, image, size }: { name: string; image?: string | null; si
  * The header's account control: a menu behind the user's avatar when signed in, and a plain
  * Sign in button otherwise.
  *
- * The menu holds only what belongs to the account: who is signed in, the moderation queue for
+ * The menu holds only what belongs to the account: who is signed in, the admin console link for
  * admins, and Sign out. Settings saved in the browser live in the Display settings panel instead.
  */
 export function AccountMenu() {
@@ -127,7 +125,7 @@ export function AccountMenu() {
           <MenuItem>
             <Link href={MODERATION_ROUTE} className="account-menu-item">
               <ShieldCheck size={ACCOUNT_MENU_ITEM_ICON_SIZE} aria-hidden />
-              Moderation queue
+              Admin console
             </Link>
           </MenuItem>
         )}

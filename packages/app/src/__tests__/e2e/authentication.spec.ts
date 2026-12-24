@@ -33,7 +33,7 @@ test("signing out from the account menu brings back the Sign in button", async (
 
   await openAccountMenu(page);
   const menu = getAccountMenuPanel(page);
-  await expect(menu.getByRole("menuitem", { name: "Moderation queue" })).toHaveCount(0);
+  await expect(menu.getByRole("menuitem", { name: "Admin console" })).toHaveCount(0);
   await menu.getByRole("menuitem", { name: "Sign out" }).click();
 
   await expect(getSignInButton(page)).toBeVisible();

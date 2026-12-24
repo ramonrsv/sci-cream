@@ -11,7 +11,7 @@ declare module "next-auth" {
   interface User {
     /** `users.tracking_opt_out` as of sign-in, which the `session` callback sets */
     trackingOptOut?: boolean;
-    /** Whether the user could open the moderation queue at sign-in, for the account menu */
+    /** Whether the user could open the admin console at sign-in, for the account menu */
     isAdmin?: boolean;
     /** The NextAuth provider id the user signed in with, e.g. `google` or `credentials` */
     provider?: string;
@@ -68,7 +68,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.dbUserId = dbUser.id;
           token.trackingOptOut = dbUser.trackingOptOut;
           // Read once, at sign-in. `is_admin` is set by hand, so a new admin signs in again to
-          // see the moderation link; `/admin/reports` itself checks the database on each visit.
+          // see the admin console link; `/admin/reports` itself checks the database on each visit.
           token.isAdmin = dbUser.isAdmin;
         }
       }

@@ -561,6 +561,19 @@ describe("Header / Sidebar — home", () => {
     expect(screen.getByRole("link", { name: "Ingredients" })).toHaveClass("sidebar-item-active");
   });
 
+  it("titles the admin console's pages Admin, with no sidebar item for them", async () => {
+    mockPathname = "/admin/reports";
+    render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+
+    expect(await screen.findByRole("heading", { name: "Admin" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
+    expect(document.querySelector(".sidebar-item-active")).toBeNull();
+  });
+
   it("leaves its chrome off a built-in recipe's embed", async () => {
     mockPathname = "/share/embed/recipes/underbelly/standard-base";
     render(

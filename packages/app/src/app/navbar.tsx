@@ -28,7 +28,7 @@ import { DisplaySettings } from "@/app/_elements/display-settings";
 import { AccountMenu } from "@/app/_elements/account-menu";
 import { LayoutEditControls } from "@/app/_elements/layout-edit-controls";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
-import { NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
+import { ADMIN_NAV_ITEM, NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
 import { RUSTDOC_ROUTE } from "@/lib/rustdoc";
 
 /** Sidebar pinned/peek state, mount status, and viewport class, for descendants */
@@ -186,6 +186,9 @@ export function Navbar({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The pages the header can title: the sidebar's, and the admin console. */
+const TITLED_ITEMS = [...NAV_ITEM_LIST, ADMIN_NAV_ITEM];
+
 /** Logo, peek and pin buttons, page title, layout buttons, display settings and account menu */
 export function Header() {
   const pathname = usePathname();
@@ -202,7 +205,7 @@ export function Header() {
     setEditingLayout,
   } = useContext(NavbarContext);
 
-  const pageTitle = NAV_ITEM_LIST.find((item) => isNavActive(pathname, item))?.label || "Sci-Cream";
+  const pageTitle = TITLED_ITEMS.find((item) => isNavActive(pathname, item))?.label || "Sci-Cream";
   const iconSize = HEADER_ICON_SIZE;
   const logoSize = iconSize + 2;
 

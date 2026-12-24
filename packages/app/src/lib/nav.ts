@@ -35,7 +35,19 @@ export const NAV_ITEMS = {
 /** {@link NAV_ITEMS} in sidebar order. */
 export const NAV_ITEM_LIST: NavItem[] = Object.values(NAV_ITEMS);
 
+/** The admin console, which titles the header but has no sidebar link: only admins can open it. */
+export const ADMIN_NAV_ITEM = { href: "/admin", label: "Admin" };
+
+/** Route of the comment-moderation queue. */
+export const MODERATION_ROUTE = "/admin/reports";
+
+/** The admin console's pages, in the order its rail lists them. */
+export const ADMIN_PAGES = [{ href: MODERATION_ROUTE, label: "Reports" }];
+
 /** Whether `item` is the current page's: Home on `/` alone, which starts every path. */
-export function isNavActive(pathname: string, { href, section = href }: NavItem): boolean {
+export function isNavActive(
+  pathname: string,
+  { href, section = href }: Pick<NavItem, "href" | "section">,
+): boolean {
   return href === NAV_ITEMS.home.href ? pathname === href : pathname.startsWith(section);
 }

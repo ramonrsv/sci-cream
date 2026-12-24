@@ -20,9 +20,9 @@ export default async function AdminReportsPage() {
   if (!(await requireAdmin())) notFound();
 
   return (
-    <div className="blog-post">
+    <>
       <h1 className="text-txt-prim mb-4 text-2xl font-bold">Reported comments</h1>
       <ReportQueue />
-    </div>
+    </>
   );
 }
