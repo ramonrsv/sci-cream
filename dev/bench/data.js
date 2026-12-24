@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798081267589,
+  "lastUpdate": 1798081493508,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1013999,6 +1013999,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 836,
             "range": "10.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "577258252863a41a43b9577ac57ab9b5c9a87994",
+          "message": "Search for recipes to add on the make page\n\nThe make page added recipes to a batch through a plain dropdown. It\nnow opens a search picker like the recipe editor's Add ingredient:\nrecipes added last come first, a query ranks recipes by name, and a\nrecipe the batch already holds is tagged \"in batch\".\n\nThe picker's list moves into a shared SearchPicker, with the name\nranking and the recent picks hook made generic. IngredientPicker and\nthe new RecipePicker are thin wrappers over it, so the ingredient\npicker looks and behaves as before. Recent recipes are kept per\ndevice under their own storage key.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:00:28-05:00",
+          "tree_id": "0d2d80c78c7941006a9f59713d5aff1ec049864e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/577258252863a41a43b9577ac57ab9b5c9a87994"
+        },
+        "date": 1798081289512,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.63,
+            "range": "6.88",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.24,
+            "range": "6.07",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.18,
+            "range": "6.04",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 161.5,
+            "range": "9.37",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 15,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 161.5,
+            "range": "9.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.71,
+            "range": "6.78",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.99,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6479.6,
+            "range": "5.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.07,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6640,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6263.4,
+            "range": "6.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "8.22",
             "unit": "ms"
           }
         ]
