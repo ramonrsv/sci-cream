@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798099244626,
+  "lastUpdate": 1798099351753,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -888843,6 +888843,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.24%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "13c5159a87d64db890e3b46f2f212236fb36eb68",
+          "message": "Cap the recipe picker's width on desktop\n\nOn wider screens the Add recipe picker took the button's full width,\nabout 700px in the panel, leaving a recipe's qualifier far from its\nname. Cap it at 400px there and center it under the button, whose\nlabel is centered. Phones keep the button's width.\n\nSet a width rather than a max-width, since the popup's anchoring\nwrites an inline max-width that would win over a class.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:59:56-05:00",
+          "tree_id": "c89bbedb7d5e7c661f439b3d04621973c7f2e967",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/13c5159a87d64db890e3b46f2f212236fb36eb68"
+        },
+        "date": 1798099178339,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 52515,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 449574,
+            "range": "±1.29%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 41791,
+            "range": "±0.34%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 914157,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
