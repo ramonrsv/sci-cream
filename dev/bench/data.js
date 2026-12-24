@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798104972394,
+  "lastUpdate": 1798104982881,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -893588,6 +893588,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.15%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "454fc45321e0f5f955867deae83c8428c8bfda60",
+          "message": "Add an overview to the admin console\n\n/admin now opens the console on an overview: a line on the open reports,\nwith the age of the oldest and a link to the queue, then the totals of\nusers, recipes, versions, batches, saved ingredients and comments. Each\ntotal shows how many are from the last 30 days. Ingredients do not\nrecord when they were saved, so theirs shows how many users saved them.\n\nThe page is rendered on the server, and checks for an admin itself, as\nthe layout above it does not run again when moving between pages.\n\nIt is first in the console's rail, and the account menu's Admin console\nlink opens it instead of the report queue.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T04:09:50-05:00",
+          "tree_id": "e4d15f1858726cb7d3eaaf2f2c51bee747939753",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/454fc45321e0f5f955867deae83c8428c8bfda60"
+        },
+        "date": 1798104809145,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46233,
+            "range": "±1.53%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 442335,
+            "range": "±0.77%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 34283,
+            "range": "±0.39%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 805542,
+            "range": "±0.47%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
