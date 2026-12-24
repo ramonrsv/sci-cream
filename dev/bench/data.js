@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798103343092,
+  "lastUpdate": 1798103433602,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1023962,6 +1023962,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "6.80",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44e3c2f37142267b4c611efd7c74441eeb4be79a",
+          "message": "Store editor recipes as the calculator is left\n\nThe editor stores its recipes every 2 seconds, so leaving the\ncalculator by any link but a row's ingredient page could drop an\nedit made just before.\n\nStore them as the editor unmounts, which any link within the app\ncauses, and on pagehide, for a reload, a page loaded anew or a\nclosed tab. Neither stores before the recipes restored from local\nstorage have rendered, which StrictMode's remount would otherwise\ndo with the editor's empty ones.\n\nThis covers the ingredient page link too, so its own store on click\ngoes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T02:53:36-05:00",
+          "tree_id": "22093030daa50acad3cd8ecca6966ba8413e2c91",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44e3c2f37142267b4c611efd7c74441eeb4be79a"
+        },
+        "date": 1798103267317,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 72.7,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.48,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.43,
+            "range": "5.99",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 146.5,
+            "range": "9.79",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 146.5,
+            "range": "9.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 66.77,
+            "range": "6.42",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.74,
+            "range": "0.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6468.5,
+            "range": "31.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.48,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6608,
+            "range": "29.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6233.4,
+            "range": "6.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.75,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "14.24",
             "unit": "ms"
           }
         ]
