@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798096190458,
+  "lastUpdate": 1798096250720,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -886302,6 +886302,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.42%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c6668e23bcde1c0579e9dc92fe48af80cfa9e46f",
+          "message": "Normalize emails when looking up users\n\nNothing lowercased or trimmed `users.email`. Someone who signed up with\na password as `Alice@x.com` got a second account on signing in with\nGoogle, whose emails Auth.js lowercases, and could sign in with their\npassword only by typing the same casing.\n\n`findUserByEmail` and `insertUser` normalize it, and `requireUser` looks\nusers up through the former. Every stored email is already lowercase, so\nno rows need migrating.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T23:41:53-05:00",
+          "tree_id": "1c61ed7ec41c2a367b6a895ea0bf5196e2c0ee18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c6668e23bcde1c0579e9dc92fe48af80cfa9e46f"
+        },
+        "date": 1798096078919,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44754,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 441658,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31406,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 805110,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
           }
         ]
       }
