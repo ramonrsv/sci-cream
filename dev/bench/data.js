@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798104677232,
+  "lastUpdate": 1798104683204,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1044550,6 +1044550,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/3ed86b2d8edf79ce5909cc4ed89dca9622eec1f8"
         },
         "date": 1798103946651,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "047c37dd8b7880fdf46211a0e22a60877b11557e",
+          "message": "Count the totals for the admin console\n\nAdd fetchAdminTotals, for the overview page to come: how many users,\nrecipes, versions, batches, ingredients and comments there are, how many\nof each are from the last 30 days, and how many reports are open, with\nthe date of the oldest. Ingredients do not record when they were saved,\nso they come with how many users have saved any instead.\n\nA deleted comment does not count, even when its place in the thread is\nkept. Its row stays only if it had replies or was one, so counting it\nwould make the total depend on that.\n\nThe tests run in transactions that are rolled back, as the counts span\nevery user and other tests write to the same tables meanwhile.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T03:38:55-05:00",
+          "tree_id": "582044e999527d2896150cbd3b87d4c2f925d76e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/047c37dd8b7880fdf46211a0e22a60877b11557e"
+        },
+        "date": 1798104682218,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
