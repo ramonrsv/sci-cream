@@ -65,4 +65,17 @@ test.describe("Recipe Editor", () => {
     await page.goBack();
     await expect(getIngredientQtyInputAtIdx(page, 0)).toHaveValue("123");
   });
+
+  test("Back from a row's ingredient page opens that row's details again", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+    await fillRecipeAndWaitForUpdate(page, RecipeID.Main);
+
+    await page.getByTestId("recipe-row-1-expand").click();
+    await page.getByTestId("recipe-row-1-details").getByRole("link").click();
+    await expect(page).toHaveURL(/\/ingredients\//);
+
+    await page.goBack();
+    await expect(page.getByTestId("recipe-row-1-details")).toBeVisible();
+    await expect(page.getByTestId("recipe-row-1-expand")).toHaveAttribute("aria-expanded", "true");
+  });
 });

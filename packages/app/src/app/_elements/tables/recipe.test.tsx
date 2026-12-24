@@ -14,6 +14,8 @@ import {
   makeEmptyRecipeContext,
   type RecipeContext,
   RecipeContextState,
+  type RecipeStore,
+  setRecipeStoresToStorage,
 } from "@/lib/recipe/recipe";
 import { makeWasmResourcesFromEmbeddedData, WasmResources } from "@/lib/resources/wasm";
 import { useSessionResources, type SessionResources } from "@/lib/resources/session";
@@ -848,6 +850,65 @@ describe("RecipeEditor", () => {
     );
 
     expect(localStorage.getItem(STORAGE_KEYS.recipeStores)).toBe(stored);
+  });
+
+  /**
+   * The editor as the calculator mounts it, owning a recipe context of its own, which starts empty
+   * and is restored from local storage. With `loaded`, the stores a Load into wrote meanwhile.
+   */
+  function CalculatorEditor({ loaded }: { loaded?: RecipeStore[] }) {
+    useState(() => loaded && setRecipeStoresToStorage(loaded));
+    const recipeCtxState = useState(() => makeEmptyRecipeContext());
+    const batchSizeState = useState<number | undefined>(undefined);
+    return (
+      <RecipeEditor
+        recipeCtxState={recipeCtxState}
+        batchSizeState={batchSizeState}
+        persistKey="test-editor"
+      />
+    );
+  }
+
+  /** Store milk, cream and sucrose, then mount {@link CalculatorEditor} on them */
+  function renderCalculatorEditorWithThreeRows() {
+    populateThreeRows();
+    render(<RecipeEditorWithSpy />).unmount();
+    return renderWithRetainedState(<CalculatorEditor />);
+  }
+
+  it("opens the row whose details showed again on return, though its rows start anew", async () => {
+    const user = userEvent.setup();
+    const { leaveAndReturn } = renderCalculatorEditorWithThreeRows();
+    await user.click(await screen.findByTestId("recipe-row-1-expand"));
+
+    leaveAndReturn();
+
+    const details = await screen.findByTestId("recipe-row-1-details");
+    expect(within(details).getByText("Dairy")).toBeInTheDocument();
+    expect(screen.queryByTestId("recipe-row-0-details")).toBeNull();
+  });
+
+  it("opens no row's details on return when the slot's recipe changed meanwhile", async () => {
+    const user = userEvent.setup();
+    const { leaveAndReturn } = renderCalculatorEditorWithThreeRows();
+    await user.click(await screen.findByTestId("recipe-row-1-expand"));
+
+    const loaded = getRecipeStoresFromStorage();
+    loaded[0].serializedRows = loaded[0].serializedRows.replace("Whipping Cream", "Half and Half");
+    leaveAndReturn(<CalculatorEditor loaded={loaded} />);
+
+    expect(await screen.findByTestId("recipe-row-1-name")).toHaveTextContent("Half and Half");
+    expect(screen.queryByTestId("recipe-row-1-details")).toBeNull();
+  });
+
+  it("opens no row's details when none showed as it was left", async () => {
+    const { leaveAndReturn } = renderCalculatorEditorWithThreeRows();
+    await screen.findByTestId("recipe-row-1-expand");
+
+    leaveAndReturn();
+
+    await screen.findByTestId("recipe-row-1-expand");
+    expect(screen.queryAllByTestId(/^recipe-row-\d+-details$/)).toHaveLength(0);
   });
 
   it("opens a row's details from its name too, the chevron and name being one toggle", async () => {

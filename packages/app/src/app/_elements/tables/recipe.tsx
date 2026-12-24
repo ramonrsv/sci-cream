@@ -85,6 +85,8 @@ import {
 } from "@/lib/data/recipes";
 
 import { useSignedIn } from "@/lib/hooks/use-signed-in";
+import { useRetainedState, useRetainedStateSetter } from "@/lib/hooks/use-retained-state";
+import { leafKey } from "@/lib/storage-keys";
 import { mapOk, ok, type DataError, type Result } from "@/lib/result";
 import { RECIPE_ERROR_MESSAGES, RecipeError } from "@/lib/recipe/recipe";
 import { useSessionResources } from "@/lib/resources/session";
@@ -454,13 +456,25 @@ enum SaveStatus {
 }
 
 /**
+ * The row whose details showed as the editor was left, found again on return by its place in its
+ * slot: the editor starts anew with fresh row keys, restoring the rows from local storage. Its name
+ * must match too, so a recipe loaded into the slot meanwhile opens with no row's details.
+ */
+interface LeftExpandedRow {
+  recipeIdx: number;
+  position: number;
+  name: string;
+}
+
+/**
  * Recipe editor view: toolbar (slot toggle, copy/paste/share/clear buttons, recipe name, batch
  * size, evaporation) plus the {@link RecipeEditorTable}. Owns all editor state — recipe-context
  * updates, ingredient resolution, localStorage persistence, and clipboard interactions — and writes
  * through to the shared `RecipeContext` via the provided state setter.
  *
  * The selected slot is retained under `persistKey` (see `useRecipeIdxState`), surviving navigation
- * but not a reload, which starts on the main recipe. `toolbarPrefix` renders in the toolbar's
+ * but not a reload, which starts on the main recipe, and so is the row whose details show, which
+ * opens again on return (see {@link LeftExpandedRow}). `toolbarPrefix` renders in the toolbar's
  * left-aligned group, beside the slot toggle; the panel wrapper uses it to inject a drag handle.
  *
  * The batch size is the grams the recipe is meant to make: Scale resizes the shown slot to it
@@ -499,6 +513,14 @@ export function RecipeEditor({
 
   /** Drag-and-drop id of the row whose details show; one row's at a time */
   const [expandedKey, setExpandedKey] = useState<string | undefined>(undefined);
+  /** Retained-state key of the {@link LeftExpandedRow}, or `undefined` to not retain it */
+  const leftExpandedRowKey = leafKey(persistKey, "expandedRow");
+  /** The row whose details showed as the editor was last left, read as it mounts */
+  const [leftExpandedRow] = useRetainedState<LeftExpandedRow | undefined>(
+    leftExpandedRowKey,
+    undefined,
+  );
+  const setRetainedState = useRetainedStateSetter();
   /** The row removed last, which the Undo toast can put back until it times out */
   const [removedRow, setRemovedRow] = useState<RemovedRow | undefined>(undefined);
   /** Key of a row just added, whose grams field takes the focus once it renders */
@@ -891,14 +913,18 @@ export function RecipeEditor({
    */
   const [recipesRestored, setRecipesRestored] = useState(false);
 
-  // On initial load, populate recipes from local storage
+  // On initial load, populate recipes from local storage, and open the row whose details showed
+  // as the editor was left, if it is still there
   const restoreRecipes = useEffectEvent(() => {
-    updateRecipes(
-      getRecipeStoresFromStorage().map((recipeStore, idx) =>
-        makeUpdatedRecipeFromStore(allRecipes[idx], recipeStore, wasmResources),
-      ),
+    const restored = getRecipeStoresFromStorage().map((recipeStore, idx) =>
+      makeUpdatedRecipeFromStore(allRecipes[idx], recipeStore, wasmResources),
     );
+    updateRecipes(restored);
     setRecipesRestored(true);
+
+    if (leftExpandedRow?.recipeIdx !== currentRecipeIdx) return;
+    const row = restored[currentRecipeIdx]?.ingredientRows[leftExpandedRow.position];
+    if (row?.name === leftExpandedRow.name) setExpandedKey(rowDndId(row));
   });
   // Restoring from local storage, outside React, is what an effect is for
   useEffect(() => restoreRecipes(), []); // eslint-disable-line react-hooks/set-state-in-effect
@@ -910,6 +936,20 @@ export function RecipeEditor({
     if (!recipesRestored) return;
     setRecipeStoresToStorage(allRecipes.map((recipe) => stringifyRecipeToStore(recipe)));
   });
+
+  // As the editor is left, retain the row whose details show, to open it again on return
+  const retainExpandedRow = useEffectEvent(() => {
+    if (leftExpandedRowKey === undefined || !recipesRestored) return;
+    const rows = currentRecipe.ingredientRows;
+    const position = rows.findIndex((row) => rowDndId(row) === expandedKey);
+    const left: LeftExpandedRow | undefined =
+      position === -1
+        ? undefined
+        : { recipeIdx: currentRecipeIdx, position, name: rows[position].name };
+    setRetainedState(leftExpandedRowKey, left);
+  });
+  useEffect(() => () => retainExpandedRow(), []);
+
   useEffect(() => {
     const intervalID = setInterval(() => storeRecipes(), 2000);
     const onPageHide = () => storeRecipes();
