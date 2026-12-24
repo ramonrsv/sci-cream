@@ -1,8 +1,6 @@
-import { eq } from "drizzle-orm";
-
 import { auth } from "@/lib/auth";
-import { db } from "@/lib/database/client";
-import { usersTable, type UserSelect } from "@/lib/database/schema";
+import { findUserByEmail } from "@/lib/data/support/users";
+import type { UserSelect } from "@/lib/database/schema";
 
 /**
  * Session-derived identity for server actions.
@@ -18,10 +16,7 @@ import { usersTable, type UserSelect } from "@/lib/database/schema";
 export async function requireUser(): Promise<UserSelect | undefined> {
   const session = await auth();
   const email = session?.user?.email;
-  if (!email) return undefined;
-
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email));
-  return user;
+  return email ? findUserByEmail(email) : undefined;
 }
 
 /** The signed-in user's row when they are an admin; `undefined` otherwise. */

@@ -135,8 +135,6 @@
 - [ ] Stop `users.name` falling back to the email address: `lib/auth.ts` inserts OAuth users as
       `{ name: user.name ?? user.email }`, and comment threads render that publicly as the byline.
       Add a user-chosen display name, resolved for every payload by one `displayNameFor(user)`.
-- [ ] Normalize `users.email` at its four lookup sites (credentials, OAuth linking, signup,
-      `requireUser`); nothing lowercases or trims it, so casing alone splits one user in two.
 - [ ] Unify date handling: `batches.date` is `text` `YYYY-MM-DD` while nine `timestamp` columns
       carry no zone, and three sites convert differently (UTC midnight in `batch/share.ts`, local
       today in `batch/batch.ts`, `Z` in `comments/comments.ts`). Centralize and format via `Intl`.
@@ -165,6 +163,8 @@
 
 ## Completed
 
+- [x] Normalize `users.email` at its four lookup sites (credentials, OAuth linking, signup,
+      `requireUser`); nothing lowercases or trims it, so casing alone splits one user in two.
 - [x] Add a recipe summary panel showing only the key properties, simpler than `PropertiesTable`.
 - [x] Add scoopability and FPD properties component with visuals.
 - [x] Add a home page with a quick intro and overview, pointing to user guide, docs, etc.

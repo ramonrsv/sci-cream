@@ -18,11 +18,19 @@ import { log as baseLog } from "@/lib/log";
 
 const log = baseLog.child({ mod: "data/users" });
 
+/** The form `users.email` is stored and looked up in, so that casing can't split a user in two */
+function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
 /** Look up a user by email address; returns `undefined` if no matching user exists */
 export async function findUserByEmail(email: string): Promise<UserSelect | undefined> {
   log.debug({ action: "findUserByEmail" }, "start");
 
-  const [user] = await db.select().from(usersTable).where(eq(usersTable.email, email));
+  const [user] = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.email, normalizeEmail(email)));
   if (!user) {
     log.warn({ action: "findUserByEmail" }, "user not found");
     return undefined;
@@ -38,6 +46,9 @@ export async function insertUser(user: UserInsert): Promise<UserInsert> {
   const existing = await findUserByEmail(user.email);
   if (existing) throw new Error("User with this email already exists");
 
-  const [inserted] = await db.insert(usersTable).values(user).returning();
+  const [inserted] = await db
+    .insert(usersTable)
+    .values({ ...user, email: normalizeEmail(user.email) })
+    .returning();
   return inserted;
 }
