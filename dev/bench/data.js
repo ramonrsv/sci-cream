@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798097270493,
+  "lastUpdate": 1798097479359,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -827885,6 +827885,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 730.13,
             "range": "22.60",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c6668e23bcde1c0579e9dc92fe48af80cfa9e46f",
+          "message": "Normalize emails when looking up users\n\nNothing lowercased or trimmed `users.email`. Someone who signed up with\na password as `Alice@x.com` got a second account on signing in with\nGoogle, whose emails Auth.js lowercases, and could sign in with their\npassword only by typing the same casing.\n\n`findUserByEmail` and `insertUser` normalize it, and `requireUser` looks\nusers up through the former. Every stored email is already lowercase, so\nno rows need migrating.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T23:41:53-05:00",
+          "tree_id": "1c61ed7ec41c2a367b6a895ea0bf5196e2c0ee18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c6668e23bcde1c0579e9dc92fe48af80cfa9e46f"
+        },
+        "date": 1798097300140,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.25,
+            "range": "3.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.5,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2467.5,
+            "range": "43.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 377.13,
+            "range": "7.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 387.13,
+            "range": "2.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 741,
+            "range": "9.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35347,
+            "range": "92.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.37,
+            "range": "3.18",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 23.12,
+            "range": "84.69",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 12.48,
+            "range": "67.71",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 727.5,
+            "range": "7.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 120.38,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 72.88,
+            "range": "7.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 38.63,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 41,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 268.63,
+            "range": "15.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 119.5,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.15,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.88,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 791.63,
+            "range": "20.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 825.88,
+            "range": "35.02",
             "unit": "ms"
           }
         ]
