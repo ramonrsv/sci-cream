@@ -1,0 +1,202 @@
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { eq, sql, TransactionRollbackError } from "drizzle-orm";
+
+/**
+ * Integration tests for the admin console's actions, against a real Postgres.
+ *
+ * The totals span every user, and other test files write to the same tables while these run. So
+ * each test runs in a transaction that sees none of their writes, and that is rolled back, taking
+ * the test's own rows with it. The actions join it through `db.select`, which is all they call.
+ */
+
+/** Who `auth()` reports as signed in; `undefined` is an anonymous request. */
+const session = vi.hoisted(() => ({ email: undefined as string | undefined }));
+
+vi.mock("@/lib/auth", () => ({
+  auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
+}));
+
+const { fetchAdminTotals } = await import("@/lib/data/admin");
+const { NEW_WINDOW_DAYS } = await import("@/lib/admin");
+const { DataError } = await import("@/lib/result");
+const {
+  batchesTable,
+  commentReportsTable,
+  commentsTable,
+  ingredientsTable,
+  recipesTable,
+  recipeVersionsTable,
+  usersTable,
+} = await import("@/lib/database/schema");
+const { db } = await import("@/lib/database/client");
+
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+/** Domain of the users made here, none of whom outlive their test. */
+const EMAIL_DOMAIN = "admin-test.sci-cream.ca";
+
+/** A creation time on either side of the window that counts as new. */
+const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+const RECENT = daysAgo(NEW_WINDOW_DAYS - 1);
+const OLD = daysAgo(NEW_WINDOW_DAYS + 1);
+
+/** Run a test in a transaction of its own that the actions read through, then roll it back. */
+function inTransaction(run: (tx: Transaction) => Promise<void>) {
+  return async () => {
+    const rolledBack = db.transaction(
+      async (tx) => {
+        vi.spyOn(db, "select").mockImplementation(tx.select.bind(tx));
+        await run(tx);
+        tx.rollback();
+      },
+      { isolationLevel: "repeatable read" },
+    );
+    await expect(rolledBack).rejects.toThrow(TransactionRollbackError);
+  };
+}
+
+/** Insert a user, returning their id. */
+async function insertUser(tx: Transaction, name: string, createdAt: Date, isAdmin = false) {
+  const [user] = await tx
+    .insert(usersTable)
+    .values({ name, email: `${name}@${EMAIL_DOMAIN}`, isAdmin, createdAt })
+    .returning();
+  return user.id;
+}
+
+/** Insert a docs comment, returning its id. */
+async function insertComment(tx: Transaction, author: number, createdAt: Date) {
+  const [comment] = await tx
+    .insert(commentsTable)
+    .values({ subjectType: "docs", subjectKey: "overview", author, body: "text", createdAt })
+    .returning();
+  return comment.id;
+}
+
+/** Insert an admin and sign in as them, returning their id. */
+async function signInAsAdmin(tx: Transaction) {
+  const id = await insertUser(tx, "admin", OLD, true);
+  session.email = `admin@${EMAIL_DOMAIN}`;
+  return id;
+}
+
+/** The totals; fails the test naming the refusal if there is one. */
+async function fetchTotals() {
+  const result = await fetchAdminTotals();
+  if (!result.ok) throw new Error(`expected success, was refused with: ${String(result.error)}`);
+  return result.value;
+}
+
+/** `before` with some rows added, `recent` of them inside the window. */
+const plus = (before: { total: number; recent: number }, total: number, recent: number) => ({
+  total: before.total + total,
+  recent: before.recent + recent,
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  session.email = undefined;
+});
+
+describe("fetchAdminTotals", () => {
+  test("refuses an anonymous reader", async () => {
+    expect(await fetchAdminTotals()).toEqual({ ok: false, error: DataError.Forbidden });
+  });
+
+  test(
+    "refuses a signed-in non-admin",
+    inTransaction(async (tx) => {
+      await insertUser(tx, "someone", OLD);
+      session.email = `someone@${EMAIL_DOMAIN}`;
+      expect(await fetchAdminTotals()).toEqual({ ok: false, error: DataError.Forbidden });
+    }),
+  );
+
+  test(
+    "counts every user's rows, and those that are new",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const before = await fetchTotals();
+
+      const user = await insertUser(tx, "someone", RECENT);
+      const [recipe] = await tx
+        .insert(recipesTable)
+        .values([
+          { name: "New", user, createdAt: RECENT },
+          { name: "Old", user: admin, createdAt: OLD },
+        ])
+        .returning();
+      await tx.insert(recipeVersionsTable).values([
+        { recipeId: recipe.id, version: 1, recipe: [], createdAt: OLD },
+        { recipeId: recipe.id, version: 2, recipe: [], createdAt: RECENT },
+        { recipeId: recipe.id, version: 3, recipe: [], createdAt: RECENT },
+      ]);
+      await tx.insert(batchesTable).values([
+        { user, date: "2026-01-01", createdAt: OLD },
+        { user: admin, date: "2026-01-01", createdAt: RECENT },
+      ]);
+      await tx.insert(ingredientsTable).values([
+        { name: "Same name", user },
+        { name: "Same name", user: admin },
+        { name: "Another name", user: admin },
+      ]);
+      await insertComment(tx, user, RECENT);
+      await insertComment(tx, admin, OLD);
+
+      expect(await fetchTotals()).toEqual({
+        users: plus(before.users, 1, 1),
+        recipes: plus(before.recipes, 2, 1),
+        versions: plus(before.versions, 3, 2),
+        batches: plus(before.batches, 2, 1),
+        ingredients: { total: before.ingredients.total + 3, users: before.ingredients.users + 2 },
+        comments: plus(before.comments, 2, 1),
+        openReports: before.openReports,
+      });
+    }),
+  );
+
+  test(
+    "leaves out deleted comments",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const id = await insertComment(tx, admin, RECENT);
+      const before = await fetchTotals();
+
+      await tx
+        .update(commentsTable)
+        .set({ body: "", deletedAt: sql`now()`, deletedBy: admin })
+        .where(eq(commentsTable.id, id));
+
+      expect((await fetchTotals()).comments).toEqual(plus(before.comments, -1, -1));
+    }),
+  );
+
+  test(
+    "counts open reports, and dates the oldest",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const user = await insertUser(tx, "someone", OLD);
+      const commentId = await insertComment(tx, user, OLD);
+
+      // An empty table in front of the real one, so that the only reports are those made here.
+      // Deleting the others would clash with the comment tests, which file reports meanwhile.
+      await tx.execute(sql`CREATE TEMP TABLE comment_reports (LIKE comment_reports)`);
+      expect((await fetchTotals()).openReports).toEqual({ total: 0 });
+
+      await tx.insert(commentReportsTable).values([
+        { commentId, reporter: user, createdAt: RECENT },
+        { commentId, reporter: admin, createdAt: OLD },
+      ]);
+      expect((await fetchTotals()).openReports).toEqual({ total: 2, oldestAt: OLD.toISOString() });
+
+      await tx
+        .update(commentReportsTable)
+        .set({ resolvedAt: sql`now()` })
+        .where(eq(commentReportsTable.reporter, admin));
+      expect((await fetchTotals()).openReports).toEqual({
+        total: 1,
+        oldestAt: RECENT.toISOString(),
+      });
+    }),
+  );
+});
