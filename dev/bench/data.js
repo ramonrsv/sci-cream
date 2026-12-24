@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798105887054,
+  "lastUpdate": 1798117836518,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -834817,6 +834817,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 696.13,
             "range": "19.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "047c37dd8b7880fdf46211a0e22a60877b11557e",
+          "message": "Count the totals for the admin console\n\nAdd fetchAdminTotals, for the overview page to come: how many users,\nrecipes, versions, batches, ingredients and comments there are, how many\nof each are from the last 30 days, and how many reports are open, with\nthe date of the oldest. Ingredients do not record when they were saved,\nso they come with how many users have saved any instead.\n\nA deleted comment does not count, even when its place in the thread is\nkept. Its row stays only if it had replies or was one, so counting it\nwould make the total depend on that.\n\nThe tests run in transactions that are rolled back, as the counts span\nevery user and other tests write to the same tables meanwhile.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T03:38:55-05:00",
+          "tree_id": "582044e999527d2896150cbd3b87d4c2f925d76e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/047c37dd8b7880fdf46211a0e22a60877b11557e"
+        },
+        "date": 1798117696655,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32.63,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 56.5,
+            "range": "4.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2308.75,
+            "range": "113.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 332.75,
+            "range": "10.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 350.75,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 665.38,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31679.5,
+            "range": "76.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.36,
+            "range": "0.83",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 19.69,
+            "range": "34.38",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 81.94,
+            "range": "28.34",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 691.38,
+            "range": "9.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 102.88,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.25,
+            "range": "7.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 12,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.13,
+            "range": "2.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.63,
+            "range": "5.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 111.5,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 47.73,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.36,
+            "range": "0.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 726.5,
+            "range": "19.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 726.38,
+            "range": "19.93",
             "unit": "ms"
           }
         ]
