@@ -27,12 +27,15 @@ import {
   findVersionChoice,
   sourceHoldsRecipe,
 } from "@/lib/batch/builder";
-import { BATCH_ADD_RECIPE_ICON_SIZE } from "@/lib/styles/sizes";
+import { BATCH_ADD_RECIPE_ICON_SIZE, RECIPE_PICKER_POPUP_W } from "@/lib/styles/sizes";
 import { verifyDefined } from "@/lib/util";
 
 /** Add recipe's button: outlined and full width, like the recipe editor's Add ingredient */
 const ADD_RECIPE_BUTTON_CLASS =
   "action-button border-brd flex min-w-0 flex-1 items-center justify-center gap-1.5 px-2 py-1 font-medium";
+
+/** Add recipe's picker: the button's width, kept on screen; wider screens cap it as well */
+const ADD_RECIPE_POPUP_CLASS = "flex w-(--button-width) max-w-[calc(100vw-16px)] min-w-72 flex-col";
 
 /** Color picker worn by the recipe's own badge, which already shows the color. */
 function ColorPicker({
@@ -278,7 +281,7 @@ export function BatchBuilder({
             ))}
           </ul>
         )}
-        {/* Add recipe: a search picker like the recipe editor's Add ingredient, opening below */}
+        {/* Add recipe: a search picker like the recipe editor's Add ingredient, centered below */}
         <Popover className="flex">
           <PopoverButton
             className={ADD_RECIPE_BUTTON_CLASS}
@@ -302,8 +305,8 @@ export function BatchBuilder({
             </span>
           </PopoverButton>
           <PopupPanel
-            anchor={{ to: "bottom start", gap: 6, padding: 8 }}
-            className="flex w-(--button-width) max-w-[calc(100vw-16px)] min-w-72 flex-col"
+            anchor={{ to: "bottom", gap: 6, padding: 8 }}
+            className={`${ADD_RECIPE_POPUP_CLASS} ${RECIPE_PICKER_POPUP_W}`}
           >
             {({ close }) => (
               <RecipePicker
