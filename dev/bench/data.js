@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798121041452,
+  "lastUpdate": 1798121074096,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -895292,6 +895292,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.47%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9b3d7d66f0f2ddad010c19f95da1623cc1cc33cc",
+          "message": "Add visual tests for the admin console\n\nShoot the Overview and Reports pages in light, dark and on a phone, with\nthe seed's admin signed in.\n\nThe overview's figures and its open reports line are masked, as they\ndepend on what is in the database and on the time. So are the lines in\nthe queue that say when, as on the blog and docs pages. Each is a block\nwhose size stays the same whatever it says.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T04:29:59-05:00",
+          "tree_id": "c186469f6c2bd6c65205b3a079ed320cdcd59bd1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9b3d7d66f0f2ddad010c19f95da1623cc1cc33cc"
+        },
+        "date": 1798120897156,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45648,
+            "range": "±1.17%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 413815,
+            "range": "±2.89%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33933,
+            "range": "±0.38%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 802626,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
