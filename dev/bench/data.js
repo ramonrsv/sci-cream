@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798120967834,
+  "lastUpdate": 1798120973592,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1046978,6 +1046978,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/454fc45321e0f5f955867deae83c8428c8bfda60"
         },
         "date": 1798105040389,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9b3d7d66f0f2ddad010c19f95da1623cc1cc33cc",
+          "message": "Add visual tests for the admin console\n\nShoot the Overview and Reports pages in light, dark and on a phone, with\nthe seed's admin signed in.\n\nThe overview's figures and its open reports line are masked, as they\ndepend on what is in the database and on the time. So are the lines in\nthe queue that say when, as on the blog and docs pages. Each is a block\nwhose size stays the same whatever it says.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T04:29:59-05:00",
+          "tree_id": "c186469f6c2bd6c65205b3a079ed320cdcd59bd1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9b3d7d66f0f2ddad010c19f95da1623cc1cc33cc"
+        },
+        "date": 1798120972536,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
