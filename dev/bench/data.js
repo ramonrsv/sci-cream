@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798155852364,
+  "lastUpdate": 1798155859465,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1030510,6 +1030510,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "64cd6a4a861112588272bcefcf7f6f1179f10025",
+          "message": "Link each report to the comment itself\n\nGive every comment's card an anchor, and end the report queue's links in\nit, so a report opens at the comment instead of at the top of its page.\n\nThe thread loads after the page, so the browser finds nothing to scroll\nto when a link opens. The thread scrolls to the comment itself once it\nhas loaded, and only then, so posting or editing leaves the reader where\nthey were.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T18:36:43-05:00",
+          "tree_id": "be52b68ae2177529292558999ee191c80b143321",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/64cd6a4a861112588272bcefcf7f6f1179f10025"
+        },
+        "date": 1798155712300,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.19,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.7,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.66,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 123.5,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 123.5,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.58,
+            "range": "1.57",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.31,
+            "range": "0.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6442.6,
+            "range": "4.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.29,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6576,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6226.5,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.73,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "14.97",
             "unit": "ms"
           }
         ]
