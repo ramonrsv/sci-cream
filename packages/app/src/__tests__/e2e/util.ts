@@ -406,7 +406,10 @@ export async function setPropertiesChartPanelNormMode(page: Page, label: string)
   await setPanelSetting(page, "#properties-chart-panel", "#normalize-toggle-select", label);
 }
 
-/** Get `PropertiesPanel`'s value cell element for the given property key and recipe index */
+/**
+ * Get `PropertiesPanel`'s value cell element for the given property key and recipe index, which
+ * counts recipe columns only, not the delta columns between them.
+ */
 export function getPropertiesPanelValueElement(
   page: Page,
   propKey: PropKey,
@@ -415,7 +418,7 @@ export function getPropertiesPanelValueElement(
   return page
     .locator("#properties-panel table tbody tr")
     .filter({ has: page.locator("td", { hasText: prop_key_as_med_str(propKey) }) })
-    .locator("td.comp-val")
+    .locator("td.comp-val:not([data-delta])")
     .nth(recipeIdx);
 }
 

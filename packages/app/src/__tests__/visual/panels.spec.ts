@@ -354,6 +354,7 @@ test.describe("Visual Regression: Panels, Properties Delta Modes", () => {
     });
   };
 
+  testDeltaMode(DeltaToggle.Off, "off");
   testDeltaMode(DeltaToggle.Absolute, "absolute");
   testDeltaMode(DeltaToggle.Relative, "relative");
 });

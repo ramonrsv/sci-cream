@@ -66,6 +66,9 @@ export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set([
   PropKey.ServingTemp,
 ] as PropKey[]);
 
+/** How {@link PropertiesView} compares references until the user picks otherwise */
+const DEFAULT_DELTA_TOGGLE = DeltaToggle.Relative;
+
 /**
  * Bare presentational table showing mix property values across one or more recipes.
  *
@@ -197,7 +200,10 @@ export function PropertiesTable({
                     {formatCompCell(propKey, recipe.mixProperties, effectiveMixTotal(recipe)!)}
                   </td>
                   {showDelta && i > 0 && (
-                    <td className={`list-cell comp-val text-txt-sec px-1.25 ${TABLE_VALUE_CELL_W}`}>
+                    <td
+                      data-delta
+                      className={`list-cell comp-val text-txt-sec px-1.25 ${TABLE_VALUE_CELL_W}`}
+                    >
                       {formatDeltaCell(propKey, recipe)}
                     </td>
                   )}
@@ -227,9 +233,10 @@ export function propertiesCaption(qtyToggle: QtyToggle, deltaToggle: DeltaToggle
 
 /**
  * Properties table under a {@link PanelHeader} named "Properties", owning its settings: which
- * properties show (`Active` by default), the units, and, with references, their delta columns.
- * They sit behind the header's gear, and a caption at its right end says what the figures are.
- * Renders all provided recipes as columns; the caller is responsible for slot filtering.
+ * properties show (`Active` by default), the units, and the references' delta columns (`Relative`
+ * by default), which need a non-empty main recipe to compare against. They sit behind the header's
+ * gear, and a caption at its right end says what the figures are. Renders all provided recipes as
+ * columns; the caller is responsible for slot filtering.
  *
  * `toolbarPrefix` leads the header line; the panel wrapper passes its drag handle there.
  * `trailing` goes at its right end, such as a recipe page's toggle to the Overview.
@@ -252,7 +259,7 @@ export function PropertiesView({
     defaultValue: QtyToggle.Percentage,
   });
   const [deltaToggle, setDeltaToggle, supportedDeltaToggles] = useDeltaToggleState(persistKey, {
-    defaultValue: DeltaToggle.Off,
+    defaultValue: DEFAULT_DELTA_TOGGLE,
   });
   const {
     keyFilterState: propsFilterState,
@@ -301,12 +308,12 @@ export function PropertiesView({
   const propKeys = orderedProps ? orderedProps.map((row) => row.key) : enabledProps;
   const rowMeta = orderedProps?.map((row) => ({ depth: row.depth, isRollup: row.isRollup }));
 
-  const hasRefs = recipes.length > 1;
-  const shownDelta = hasRefs ? deltaToggle : DeltaToggle.Off;
+  const canCompare = recipes.length > 1 && !isRecipeEmpty(recipes[0]);
+  const shownDelta = canCompare ? deltaToggle : DeltaToggle.Off;
   const settingsChanged =
     propsFilterState[STATE_VAL] !== KeyFilter.Active ||
     qtyToggle !== QtyToggle.Percentage ||
-    shownDelta !== DeltaToggle.Off;
+    (canCompare && deltaToggle !== DEFAULT_DELTA_TOGGLE);
 
   const settings = (
     <div className="grid grid-cols-[auto_auto] items-center gap-x-2 gap-y-1.5">
@@ -325,7 +332,7 @@ export function PropertiesView({
         supportedQtyToggles={supportedQtyToggles}
         qtyToggleState={[qtyToggle, setQtyToggle]}
       />
-      {hasRefs && (
+      {canCompare && (
         <>
           <span className="text-secondary">Delta</span>
           <DeltaToggleSelect

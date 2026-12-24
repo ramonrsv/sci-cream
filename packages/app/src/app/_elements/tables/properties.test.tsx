@@ -448,15 +448,25 @@ describe("PropertiesView", () => {
       expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
     });
 
+    it("should mark the gear changed once the delta moves off Relative", async () => {
+      const recipes = filterActiveSlots(
+        makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
+      );
+      const { container } = render(<PropertiesView recipes={recipes} />);
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+      await setDeltaToggle(container, DeltaToggle.Off);
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
+    });
+
     it("should caption the units and how references compare", async () => {
       const recipes = filterActiveSlots(
         makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
       );
       const { container } = render(<PropertiesView recipes={recipes} />);
-      await setDeltaToggle(container, DeltaToggle.Relative);
-      expect(screen.getByTestId("panel-caption")).toHaveTextContent(
-        "% of mix, % change vs each reference",
-      );
+      const caption = screen.getByTestId("panel-caption");
+      expect(caption).toHaveTextContent("% of mix, % change vs each reference");
+      await setDeltaToggle(container, DeltaToggle.Absolute);
+      expect(caption).toHaveTextContent("% of mix, absolute difference vs each reference");
     });
 
     it("should render the underlying table", () => {
@@ -556,17 +566,29 @@ describe("PropertiesView", () => {
       expect(document.querySelector("#delta-toggle-select")).toBeInTheDocument();
     });
 
-    it("should default to DeltaToggle.Off", () => {
+    it("should not compare references against an empty main recipe", () => {
+      const recipes = filterActiveSlots(
+        makeMockRecipeContext([RecipeID.RefA, RecipeID.RefB]).recipes,
+      );
+      const { container } = render(<PropertiesView recipes={recipes} />);
+      expect(container.querySelectorAll("tbody tr").length).toBeGreaterThan(0);
+      expect(container.querySelector("td[data-delta]")).not.toBeInTheDocument();
+      expect(screen.getByTestId("panel-caption").textContent).toBe("% of mix");
+      expect(screen.queryByTestId("panel-settings-changed")).not.toBeInTheDocument();
+      expect(openPanelSettings(container)).not.toHaveTextContent("Delta");
+    });
+
+    it("should default to DeltaToggle.Relative", () => {
       const recipes = filterActiveSlots(
         makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
       );
       const { container } = render(<PropertiesView recipes={recipes} />);
       expect(getSelectedOptionLabel(container, "#delta-toggle-select")).toBe(
-        DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Off],
+        DELTA_TOGGLE_SHORT_LABELS[DeltaToggle.Relative],
       );
     });
 
-    it("should add a delta column when switched to Absolute", async () => {
+    it("should show a delta column unless switched to Off", async () => {
       const recipes = filterActiveSlots(
         makeMockRecipeContext([RecipeID.Main, RecipeID.RefA]).recipes,
       );
@@ -574,6 +596,11 @@ describe("PropertiesView", () => {
 
       const firstRowCellCount = () =>
         container.querySelector("tbody tr")!.querySelectorAll("td.comp-val").length;
+
+      // Relative: main value + ref value + ref delta.
+      expect(firstRowCellCount()).toBe(3);
+
+      await setDeltaToggle(container, DeltaToggle.Off);
 
       // Off: main value + ref value only.
       expect(firstRowCellCount()).toBe(2);
@@ -662,10 +689,10 @@ describe("PropertiesView", () => {
       );
       await act(async () => {});
 
-      await setDeltaToggle(container, DeltaToggle.Relative);
+      await setDeltaToggle(container, DeltaToggle.Absolute);
       await act(async () => {});
 
-      expect(localStorage.getItem(DELTA_KEY)).toBe(JSON.stringify(DeltaToggle.Relative));
+      expect(localStorage.getItem(DELTA_KEY)).toBe(JSON.stringify(DeltaToggle.Absolute));
     });
 
     it("writes the QtyToggle leaf key when the select changes", async () => {
