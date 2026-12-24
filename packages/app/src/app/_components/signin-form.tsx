@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { Logo } from "@/app/_elements/logo";
+import { UNVERIFIED_EMAIL_ERROR } from "@/lib/verified-email";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
@@ -39,7 +40,13 @@ export function SignInForm() {
           <div className="signin-success mb-4 p-3">Account created! Sign in below.</div>
         )}
 
-        {error && <div className="signin-failed mb-4 p-3">Sign in failed. Please try again.</div>}
+        {error && (
+          <div className="signin-failed mb-4 p-3">
+            {error === UNVERIFIED_EMAIL_ERROR
+              ? "Sign in failed. Verify your email address with the provider, then try again."
+              : "Sign in failed. Please try again."}
+          </div>
+        )}
 
         {/* OAuth providers */}
         <div className="flex flex-col gap-3">

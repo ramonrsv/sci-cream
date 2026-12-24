@@ -4,6 +4,8 @@ import { compare } from "bcryptjs";
 
 import authConfig from "@/../auth.config";
 import { findUserByEmail, insertUser } from "@/lib/data/support/users";
+import { verifyDefined } from "@/lib/util";
+import { isEmailVerified, UNVERIFIED_EMAIL_ERROR } from "@/lib/verified-email";
 
 declare module "next-auth" {
   interface User {
@@ -43,14 +45,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
-      if (!account || !user.email) return true;
+    async signIn({ user, account, profile }) {
+      // Auth.js passes an account for every kind of sign-in, though its type is optional
+      verifyDefined(account, "Sign-in without an account");
 
-      // OAuth sign-in: find or create user by email
-      if (account.provider !== "credentials") {
-        const existing = await findUserByEmail(user.email);
-        if (!existing) await insertUser({ name: user.name ?? user.email, email: user.email });
-      }
+      // `authorize` has already checked the password
+      if (account.provider === "credentials") return true;
+
+      // OAuth sign-in: find or create user by email, once the provider vouches for it
+      if (!user.email || !(await isEmailVerified(user.email, account, profile)))
+        return `/signin?error=${UNVERIFIED_EMAIL_ERROR}`;
+
+      const existing = await findUserByEmail(user.email);
+      if (!existing) await insertUser({ name: user.name ?? user.email, email: user.email });
 
       return true;
     },

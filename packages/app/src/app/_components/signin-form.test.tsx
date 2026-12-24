@@ -4,6 +4,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+import { UNVERIFIED_EMAIL_ERROR } from "@/lib/verified-email";
+
 const mockSignIn = vi.fn<(...args: unknown[]) => unknown>();
 
 // searchParams is module-level so individual tests can override it
@@ -115,6 +117,12 @@ describe("SignInForm", () => {
     mockSearchParams = new URLSearchParams("error=OAuthSignin");
     render(<SignInForm />);
     expect(await screen.findByText(/sign in failed/i)).toBeInTheDocument();
+  });
+
+  it("says to verify the email when the provider hasn't", async () => {
+    mockSearchParams = new URLSearchParams(`error=${UNVERIFIED_EMAIL_ERROR}`);
+    render(<SignInForm />);
+    expect(await screen.findByText(/verify your email address/i)).toBeInTheDocument();
   });
 
   it("shows neither banner when no params are present", async () => {
