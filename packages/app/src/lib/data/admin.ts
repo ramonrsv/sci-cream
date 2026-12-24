@@ -18,7 +18,7 @@ import {
 import { log } from "@/lib/log";
 import { DataError, ok, type Result } from "@/lib/result";
 
-/** Server actions for the admin console's overview. Admin only, and read only. */
+/** Server actions for the admin console's overview and rail. Admin only, and read only. */
 
 const action = makeAction(log.child({ mod: "data/admin" }));
 
@@ -119,4 +119,19 @@ export async function fetchAdminTotals(): Promise<Result<AdminTotalsJson>> {
       ...(open.oldestAt != null && { oldestAt: open.oldestAt.toISOString() }),
     },
   });
+}
+
+/** How many reports are open, for the admin console's rail, which every page of it shows. */
+export async function fetchOpenReportCount(): Promise<Result<number>> {
+  const act = action("fetchOpenReportCount");
+
+  const admin = await requireAdmin();
+  if (!admin) return act.refuse(DataError.Forbidden);
+
+  const [row] = await db
+    .select({ total: count() })
+    .from(commentReportsTable)
+    .where(isNull(commentReportsTable.resolvedAt));
+
+  return ok(row.total);
 }

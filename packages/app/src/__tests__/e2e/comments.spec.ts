@@ -231,7 +231,9 @@ test.describe("moderation", () => {
 
     await expect(page.getByRole("heading", { name: "Reported comments" })).toBeVisible();
     await expect(page.getByText("Reason: Testing the report queue.")).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Admin" })).toBeVisible();
+
+    const rail = page.getByRole("navigation", { name: "Admin" });
+    await expect(rail.getByRole("link", { name: "Reports" })).toHaveText(/^Reports\d+ unresolved$/);
   });
 
   test("opens the reported comment itself from the queue", async ({ page }) => {

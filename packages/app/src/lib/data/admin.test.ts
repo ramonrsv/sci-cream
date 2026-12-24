@@ -16,7 +16,7 @@ vi.mock("@/lib/auth", () => ({
   auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
-const { fetchAdminTotals } = await import("@/lib/data/admin");
+const { fetchAdminTotals, fetchOpenReportCount } = await import("@/lib/data/admin");
 const { NEW_WINDOW_DAYS } = await import("@/lib/admin");
 const { DataError } = await import("@/lib/result");
 const {
@@ -197,6 +197,39 @@ describe("fetchAdminTotals", () => {
         total: 1,
         oldestAt: RECENT.toISOString(),
       });
+    }),
+  );
+});
+
+describe("fetchOpenReportCount", () => {
+  test("refuses an anonymous reader", async () => {
+    expect(await fetchOpenReportCount()).toEqual({ ok: false, error: DataError.Forbidden });
+  });
+
+  test(
+    "refuses a signed-in non-admin",
+    inTransaction(async (tx) => {
+      await insertUser(tx, "someone", OLD);
+      session.email = `someone@${EMAIL_DOMAIN}`;
+      expect(await fetchOpenReportCount()).toEqual({ ok: false, error: DataError.Forbidden });
+    }),
+  );
+
+  test(
+    "counts the reports still open",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const user = await insertUser(tx, "someone", OLD);
+      const commentId = await insertComment(tx, user, OLD);
+      const before = await fetchOpenReportCount();
+      if (!before.ok) throw new Error(before.error);
+
+      await tx.insert(commentReportsTable).values([
+        { commentId, reporter: user },
+        { commentId, reporter: admin, resolvedAt: RECENT },
+      ]);
+
+      expect(await fetchOpenReportCount()).toEqual({ ok: true, value: before.value + 1 });
     }),
   );
 });

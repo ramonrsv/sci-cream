@@ -44,6 +44,17 @@ describe("RailNav", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("ends the toggle's row in what it is given", () => {
+    render(
+      <RailNav label="Things" toggleLabel="Show things" toggleEnd={<span>3</span>}>
+        <li>One</li>
+      </RailNav>,
+    );
+    expect(screen.getByRole("button", { name: /Show things/ })).toContainElement(
+      screen.getByText("3"),
+    );
+  });
+
   it("closes once a link is followed, not on a click elsewhere in the list", async () => {
     const user = userEvent.setup();
     const toggle = renderRail();

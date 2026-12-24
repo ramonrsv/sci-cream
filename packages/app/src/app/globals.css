@@ -606,6 +606,17 @@ body {
     @apply text-txt-prim bg-hov;
   }
 
+  /* How many things wait behind a nav entry, at the end of its row and no taller than its text.
+     `relative` contains the `sr-only` text saying what is counted, which is absolute. */
+  .nav-count {
+    @apply relative ml-auto h-4.5 min-w-4.5 shrink-0 rounded-full px-1.25;
+    @apply text-center text-[11px] leading-4.5 font-semibold;
+    @apply text-warn bg-amber-100;
+    @variant dark {
+      @apply bg-amber-950;
+    }
+  }
+
   .header-button {
     @apply rounded-full border border-transparent p-2 text-sm leading-tight;
     @apply hover:border-brd hover:bg-surface text-txt-prim active:bg-act;

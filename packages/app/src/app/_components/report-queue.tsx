@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { Markdown } from "@/app/_elements/markdown";
@@ -22,6 +23,7 @@ import type { OpenReportJson } from "@/lib/data/comments";
  * action re-checks the session server-side; this component would simply get an empty list.
  */
 export function ReportQueue() {
+  const router = useRouter();
   const [reports, setReports] = useState<OpenReportJson[] | undefined>(undefined);
   const [loading, setLoading] = useState(true);
 
@@ -40,15 +42,21 @@ export function ReportQueue() {
   }, [refresh]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
+  /** Show what an action changed: the queue here, and the rail's count of it, from the server. */
+  const refreshAll = async () => {
+    await refresh();
+    router.refresh();
+  };
+
   const handleResolve = async (report: OpenReportJson) => {
     await resolveReport(report.commentId, report.reporterId);
-    await refresh();
+    await refreshAll();
   };
 
   const handleDelete = async (commentId: number) => {
     if (!window.confirm("Delete this comment? This cannot be undone.")) return;
     await deleteComment(commentId);
-    await refresh();
+    await refreshAll();
   };
 
   const handlePurge = async (commentId: number) => {
@@ -57,7 +65,7 @@ export function ReportQueue() {
       "This cannot be undone.";
     if (!window.confirm(warning)) return;
     await purgeComment(commentId);
-    await refresh();
+    await refreshAll();
   };
 
   if (loading) return <p className="text-secondary text-sm">Loading reports…</p>;

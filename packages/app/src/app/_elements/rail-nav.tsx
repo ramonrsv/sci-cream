@@ -10,6 +10,8 @@ interface Props {
   label: string;
   /** The text of the toggle that opens the list below `md`. */
   toggleLabel: string;
+  /** What ends the toggle's row, such as a count from an entry the closed list hides. */
+  toggleEnd?: ReactNode;
   /** Box overrides for `.doc-toc`, such as a wider rail. */
   className?: string;
   /** The list's `<li>` entries. */
@@ -20,7 +22,7 @@ interface Props {
  * The navigation beside a `.doc-shell` page: a rail at `md+`, a collapsible bar above the page
  * below that, which closes once a link in it is followed.
  */
-export function RailNav({ label, toggleLabel, className = "", children }: Props) {
+export function RailNav({ label, toggleLabel, toggleEnd, className = "", children }: Props) {
   const [open, setOpen] = useState(false);
   const listId = useId();
 
@@ -44,6 +46,7 @@ export function RailNav({ label, toggleLabel, className = "", children }: Props)
           <ChevronRight size={RAIL_NAV_ICON_SIZE} />
         )}
         <span>{toggleLabel}</span>
+        {toggleEnd}
       </button>
       <ul
         id={listId}
