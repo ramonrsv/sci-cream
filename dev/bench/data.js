@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798100244101,
+  "lastUpdate": 1798100252631,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1021748,6 +1021748,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "11.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "45b6af9bdd36f30594805b4a3b616434bd8d0da3",
+          "message": "Test version counts, clear focus on /make\n\nAdd a visual test of the recipe picker signed in as test user B,\nwhose Chocolate Ice Cream has two versions, so the shot shows its\nversion count beside \"in batch\". The other picker shots run signed\nout and list only calculator recipes, which have no versions.\n\nDrop focus and hover before the batch editor and whole page shots,\nwhich showed the date input or the Add recipe button focused. Shots\nof the open picker keep its search focused.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T02:02:17-05:00",
+          "tree_id": "4b7cb29036c8a61de87f3860a18086489872dc1c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/45b6af9bdd36f30594805b4a3b616434bd8d0da3"
+        },
+        "date": 1798100119007,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.36,
+            "range": "4.94",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.79,
+            "range": "5.22",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.75,
+            "range": "5.25",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 119.5,
+            "range": "6.76",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 119.5,
+            "range": "6.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.86,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.64,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6434.1,
+            "range": "5.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.37,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6552,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6215.6,
+            "range": "3.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.65,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "14.73",
             "unit": "ms"
           }
         ]
