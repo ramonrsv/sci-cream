@@ -20,12 +20,6 @@ vi.mock("next/image", () => ({
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }));
 
-vi.mock("next/link", () => ({
-  default: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
-  ),
-}));
-
 const { SignInForm } = await import("./signin-form");
 
 describe("SignInForm", () => {
@@ -59,12 +53,11 @@ describe("SignInForm", () => {
     expect(await screen.findByText(/sign in with email/i)).toBeInTheDocument();
   });
 
-  it("renders a sign-up link", async () => {
+  it("doesn't link to sign-up, which doesn't verify the email", async () => {
     render(<SignInForm />);
-    expect(await screen.findByRole("link", { name: /sign up/i })).toHaveAttribute(
-      "href",
-      "/signup",
-    );
+    // Wait for the form to render before asserting the absence
+    await screen.findByPlaceholderText("Email");
+    expect(screen.queryByRole("link", { name: /sign up/i })).not.toBeInTheDocument();
   });
 
   // ---------------------------------------------------------------------------

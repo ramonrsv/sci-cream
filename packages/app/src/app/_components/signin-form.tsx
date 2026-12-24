@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { Logo } from "@/app/_elements/logo";
 import { UNVERIFIED_EMAIL_ERROR } from "@/lib/verified-email";
@@ -104,13 +103,6 @@ export function SignInForm() {
             Sign in with email
           </button>
         </form>
-
-        <p className="text-secondary mt-4 text-center text-sm">
-          Don&apos;t have an account?{" "}
-          <Link href="/signup" className="text-primary underline">
-            Sign up
-          </Link>
-        </p>
       </div>
     </div>
   );
