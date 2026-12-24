@@ -4,6 +4,7 @@ import type { Batch } from "@/lib/batch/batch";
 import type { RecipeStore } from "@/lib/recipe/recipe";
 import {
   addRecipeToBatch,
+  clearFocusAndHover,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   parkCursor,
@@ -215,15 +216,16 @@ async function weighOffSolidRecipes(page: Page) {
 
 /** Screenshot the whole checklist page, grown to fit its content. */
 async function shootPage(page: Page, name: string) {
-  // Park the cursor off the checklist, or it hover-tints whichever cell sits beneath it.
-  await parkCursor(page);
+  // Park the cursor off the checklist, or it hover-tints whichever cell sits beneath it, and drop
+  // the focus a filled date or the Add recipe button keeps once its picker closes.
+  await clearFocusAndHover(page);
   await setViewportHeightForAllAppContentScreenshot(page);
   await expect.soft(page.getByTestId("make-recipe-view")).toHaveScreenshot(name);
 }
 
 /** Screenshot just the batch editor (the detail panel), as it sits in a real viewport. */
 async function shootEditor(page: Page, name: string) {
-  await parkCursor(page);
+  await clearFocusAndHover(page);
   await expect.soft(page.getByTestId("batch-editor")).toHaveScreenshot(name);
 }
 
@@ -268,7 +270,7 @@ async function shootScrolledToLastColumn(page: Page, name: string) {
   await scroller.evaluate((el) => {
     el.scrollTo({ left: el.scrollWidth, behavior: "instant" as ScrollBehavior });
   });
-  await parkCursor(page);
+  await clearFocusAndHover(page);
   await expect.soft(scroller).toHaveScreenshot(name);
 }
 
@@ -332,6 +334,25 @@ test.describe("Visual Regression: Make Recipe", () => {
     await parkCursor(page);
     const picker = page.locator(".popup", { has: page.getByTestId("recipe-picker-input") });
     await expect.soft(picker).toHaveScreenshot("recipe-picker-search.png");
+  });
+
+  // A saved recipe keeps its version count beside "in batch" once the batch has it
+  test("make recipe - add recipe picker, saved recipe versions", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await expect(page.getByTestId("make-recipe-view")).toBeVisible();
+
+    const options = page.getByTestId("recipe-picker-option");
+    await page.getByTestId("batch-add-recipe").click();
+    await page.getByTestId("recipe-picker-input").fill("chocolate ice");
+    await options.filter({ hasText: "2 versions" }).click();
+    await page.getByTestId("batch-add-recipe").click();
+    await page.getByTestId("recipe-picker-input").fill("chocolate ice");
+    await expect(options).toHaveCount(2);
+    await expect(options.first()).toContainText("2 versions · in batch");
+    await parkCursor(page);
+    const picker = page.locator(".popup", { has: page.getByTestId("recipe-picker-input") });
+    await expect.soft(picker).toHaveScreenshot("recipe-picker-versions.png");
   });
 
   // The popup takes the button's width, so on a phone it must still fit the screen beside it
