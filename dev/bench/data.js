@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798099984496,
+  "lastUpdate": 1798100182843,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -889742,6 +889742,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.43%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "45b6af9bdd36f30594805b4a3b616434bd8d0da3",
+          "message": "Test version counts, clear focus on /make\n\nAdd a visual test of the recipe picker signed in as test user B,\nwhose Chocolate Ice Cream has two versions, so the shot shows its\nversion count beside \"in batch\". The other picker shots run signed\nout and list only calculator recipes, which have no versions.\n\nDrop focus and hover before the batch editor and whole page shots,\nwhich showed the date input or the Add recipe button focused. Shots\nof the open picker keep its search focused.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T02:02:17-05:00",
+          "tree_id": "4b7cb29036c8a61de87f3860a18086489872dc1c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/45b6af9bdd36f30594805b4a3b616434bd8d0da3"
+        },
+        "date": 1798100007880,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 51684,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 402209,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 36248,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 786860,
+            "range": "±0.39%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
