@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798121482403,
+  "lastUpdate": 1798121558128,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1029834,6 +1029834,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "8.22",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9c458e29cbbabe7e852d4d49cd963af35bf05c28",
+          "message": "Switch the layout at one breakpoint, `md`\n\nThe sidebar and header changed between their mobile and desktop\nlayouts at `sm`, 640px, while the list pages, the docs, and the recipe\nauthor pages split into columns at `md`, 768px. In between, the shell\nwas a desktop's around pages laid out for a phone, with 72px of a\nnarrow window spent on the icon rail.\n\nThe shell now switches at `md` too. `useIsNarrow`, the sidebar and\nheader width atoms, and the insets that place the logo, the buttons,\nand the nav items within those widths all move together. Spacing and\nlabels that only need some room, such as those on the header's right,\nstay at `sm`.\n\n`MD_MEDIA_QUERY` takes the place of `SM_BREAKPOINT_PX`. It is in `rem`,\nas Tailwind's own query is, so script and CSS switch at the same width\nwhen the browser's font size isn't 16px.\n\n`navbar.spec.ts` checks both layouts, one pixel either side of the\nbreakpoint.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T07:51:26-05:00",
+          "tree_id": "37787f17d56f1e50c71a21675c84390c351f6500",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9c458e29cbbabe7e852d4d49cd963af35bf05c28"
+        },
+        "date": 1798121431528,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 66,
+            "range": "6.37",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.57,
+            "range": "5.45",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.55,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129,
+            "range": "8.19",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129,
+            "range": "8.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 62.16,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.18,
+            "range": "0.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6437.5,
+            "range": "7.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.3,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6568,
+            "range": "13.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6214.2,
+            "range": "3.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.58,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
