@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798082622795,
+  "lastUpdate": 1798087566645,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -884504,6 +884504,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.81%",
             "unit": "ops/sec",
             "extra": "82 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd8818622aee295b944637a10e380933369b995c",
+          "message": "Wait for the active heading in docs visual tests\n\nThe docs visual tests grow the viewport to fit the page, which can\nbring a heading into the band the contents track. The contents mark it\nonly after an observer callback and a render, so a screenshot could be\ntaken first, and a page this tall leaves no time for Playwright to\nretry within its 5 s timeout.\n\nName the heading each such page ends up marking, and wait for its mark\nbefore the screenshot.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:01:28-05:00",
+          "tree_id": "4a64ec5dbdbfa8e6ee36aee10c3bc90bc3c9e769",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd8818622aee295b944637a10e380933369b995c"
+        },
+        "date": 1798087466767,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 93520,
+            "range": "±1.27%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 733153,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 67288,
+            "range": "±1.34%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1452725,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
