@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798122354454,
+  "lastUpdate": 1798155682847,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1083039,6 +1083039,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9c458e29cbbabe7e852d4d49cd963af35bf05c28"
         },
         "date": 1798121271565,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.92,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.25,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.32,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "64cd6a4a861112588272bcefcf7f6f1179f10025",
+          "message": "Link each report to the comment itself\n\nGive every comment's card an anchor, and end the report queue's links in\nit, so a report opens at the comment instead of at the top of its page.\n\nThe thread loads after the page, so the browser finds nothing to scroll\nto when a link opens. The thread scrolls to the comment itself once it\nhas loaded, and only then, so posting or editing leaves the reader where\nthey were.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T18:36:43-05:00",
+          "tree_id": "be52b68ae2177529292558999ee191c80b143321",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/64cd6a4a861112588272bcefcf7f6f1179f10025"
+        },
+        "date": 1798155557051,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
