@@ -1,14 +1,14 @@
 "use client";
 
-import { SM_BREAKPOINT_PX } from "@/lib/styles/sizes";
+import { MD_MEDIA_QUERY } from "@/lib/styles/sizes";
 import { useMediaQuery } from "./use-media-query";
 
 /**
- * Whether the viewport is narrower than Tailwind's `sm` breakpoint.
+ * Whether the viewport is narrower than Tailwind's `md` breakpoint.
  *
- * Complement of the `sm:` query; drives width-sensitive layout choices (drawer overlay, compact
+ * Complement of the `md:` query; drives width-sensitive layout choices (drawer overlay, compact
  * header margin); peek interaction keys on `useCanHover`. SSR/test-safe: `true` (mobile-first).
  */
 export function useIsNarrow(): boolean {
-  return !useMediaQuery(`(min-width: ${SM_BREAKPOINT_PX}px)`);
+  return !useMediaQuery(MD_MEDIA_QUERY);
 }

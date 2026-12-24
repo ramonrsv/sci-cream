@@ -53,8 +53,11 @@ export const LAYOUT_EDIT_ICON_SIZE = 16;
 /** Whether the sidebar is pinned open by default. */
 export const DEFAULT_SIDEBAR_PINNED = false;
 
-/** Tailwind's `sm` breakpoint (px); the width atoms below switch at this viewport width. */
-export const SM_BREAKPOINT_PX = 640;
+/**
+ * The media query Tailwind's `md:` compiles to, the one width at which the layout switches between
+ * mobile and desktop. In `rem`, so script and CSS agree whatever the browser's font size.
+ */
+export const MD_MEDIA_QUERY = "(width >= 48rem)";
 
 // ---- Width atoms (per breakpoint), composed into the state widths below ----------------------
 
@@ -63,15 +66,15 @@ export const SIDEBAR_W_HIDDEN_SM = "w-0";
 /** Mobile: icon-only rail. */
 export const SIDEBAR_W_RAIL_SM = "w-14";
 /** Desktop: icon-only rail. */
-export const SIDEBAR_W_RAIL_LG = "sm:w-18";
+export const SIDEBAR_W_RAIL_LG = "md:w-18";
 /** Mobile: full-width drawer. */
 export const SIDEBAR_W_EXPANDED_SM = "w-54";
 /** Desktop: full width. */
-export const SIDEBAR_W_EXPANDED_LG = "sm:w-58";
+export const SIDEBAR_W_EXPANDED_LG = "md:w-58";
 /** Mobile: in-flow gutter beside the hidden drawer. */
 export const SIDEBAR_W_SPACER_SM = "w-4";
 
-// ---- Composed state widths (mobile base + desktop `sm:`) -------------------------------------
+// ---- Composed state widths (mobile base + desktop `md:`) -------------------------------------
 
 /** Unpinned sidebar: hidden on mobile, rail on desktop. */
 export const SIDEBAR_W_REST = `${SIDEBAR_W_HIDDEN_SM} ${SIDEBAR_W_RAIL_LG}`;

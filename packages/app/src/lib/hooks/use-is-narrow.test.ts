@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 
+import { MD_MEDIA_QUERY } from "@/lib/styles/sizes";
 import { useIsNarrow } from "./use-is-narrow";
 
 /** Stub `matchMedia` so every query resolves to `matches`, returning the stub. */
@@ -29,14 +30,14 @@ describe("useIsNarrow", () => {
     Reflect.deleteProperty(window, "matchMedia");
   });
 
-  it("is the complement of the `sm` min-width query", () => {
-    const matchMedia = stubMatchMedia(true); // viewport is at least `sm`
+  it("is the complement of the `md` query", () => {
+    const matchMedia = stubMatchMedia(true); // viewport is at least `md`
     const { result } = renderHook(() => useIsNarrow());
     expect(result.current).toBe(false);
-    expect(matchMedia).toHaveBeenCalledWith("(min-width: 640px)");
+    expect(matchMedia).toHaveBeenCalledWith(MD_MEDIA_QUERY);
   });
 
-  it("is true when the viewport is below `sm`", () => {
+  it("is true when the viewport is below `md`", () => {
     stubMatchMedia(false);
     const { result } = renderHook(() => useIsNarrow());
     expect(result.current).toBe(true);

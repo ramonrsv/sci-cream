@@ -202,7 +202,7 @@ describe("Header — edit layout buttons", () => {
 
 /**
  * Stub `matchMedia` per query so a test can place the navbar in any width×pointer quadrant:
- * `(min-width: …)` reports `wide`, `(hover: …)` reports `hover`. Without a stub jsdom has no
+ * `(width …)` reports `wide`, `(hover: …)` reports `hover`. Without a stub jsdom has no
  * `matchMedia`, so both signals fall back to their mobile-first defaults (narrow + touch).
  */
 function stubViewport({ wide, hover }: { wide: boolean; hover: boolean }) {

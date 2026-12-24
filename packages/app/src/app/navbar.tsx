@@ -40,7 +40,7 @@ const NavbarContext = createContext<{
   peek: boolean;
   openPeek: () => void;
   closePeek: () => void;
-  /** Viewport narrower than `sm`; drives width-sensitive layout, not peek interaction. */
+  /** Viewport narrower than `md`; drives width-sensitive layout, not peek interaction. */
   isNarrow: boolean;
   /** Primary pointer can hover (mouse/trackpad); drives hover-vs-tap peek interaction. */
   canHover: boolean;
@@ -231,14 +231,14 @@ export function Header() {
           {/* Fixed width keeps the controls positioned; the clipper above reveals them. */}
           <div className={`flex h-full items-center ${HEADER_W_PEEK}`}>
             {canHover ? (
-              <Link href={NAV_ITEMS.home.href} className="mr-auto ml-4 flex sm:ml-6">
+              <Link href={NAV_ITEMS.home.href} className="mr-auto ml-4 flex md:ml-6">
                 <Logo size={logoSize} />
               </Link>
             ) : (
               <button
                 title={peek ? "Un-peek sidebar" : "Peek sidebar"}
                 id="peek-sidebar-button"
-                className="header-button mr-auto ml-2 sm:ml-4"
+                className="header-button mr-auto ml-2 md:ml-4"
                 onClick={() => (peek ? closePeek() : openPeek())}
               >
                 <Menu size={iconSize} />
@@ -247,7 +247,7 @@ export function Header() {
             <button
               title={pinned ? "Unpin sidebar" : "Pin sidebar"}
               id="pin-sidebar-button"
-              className={`header-button mr-2 sm:mr-4`}
+              className={`header-button mr-2 md:mr-4`}
               onClick={() => {
                 setPinned(!pinned);
                 if (!canHover && peek) closePeek();
@@ -310,7 +310,7 @@ export function Sidebar() {
                 key={href}
                 href={href}
                 title={pinned ? undefined : label}
-                className={`sidebar-item ${active ? "sidebar-item-active" : ""} mx-0.5 gap-2 px-2 sm:mx-2.25`}
+                className={`sidebar-item ${active ? "sidebar-item-active" : ""} mx-0.5 gap-2 px-2 md:mx-2.25`}
               >
                 <Icon size={iconSize} className="shrink-0" />
                 {<span className="overflow-hidden">{label}</span>}

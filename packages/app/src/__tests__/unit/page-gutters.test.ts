@@ -10,7 +10,7 @@ import { describe, it, expect } from "vitest";
 // persisted `pinned` state deciding gutter-vs-flush. Pages carry `page-gutters` (right gutter
 // only); the contract is spelled out in `globals.css`. Locked down here because it drifted twice:
 // an unprefixed left padding stacks on the spacer's gutter, which made `/recipes`, `/ingredients`
-// and `/make-recipe` left-heavy on a phone. Prefixed ones are fine — above `sm:` it's a rail.
+// and `/make-recipe` left-heavy on a phone. Prefixed ones are fine — above `md:` it's a rail.
 // ---------------------------------------------------------------------------
 
 const APP_ROOT = path.join(process.cwd(), "src", "app");
