@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798076735098,
+  "lastUpdate": 1798076878268,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1011785,6 +1011785,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 808,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "560a63cb0ec5fada9059cb4a5316ffa997e1a1dd",
+          "message": "Open an editor row's ingredient page in place\n\nThe link in a row's details opened the ingredient page in a new tab,\nso leaving the calculator could not drop an edit made since the\neditor last stored its recipes, which it does every 2 seconds.\n\nOpen it in place, as the app's other links to entry pages do, and\nstore the recipes as the link is followed, so Back returns to the\nrecipe as it was left.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T20:34:11-05:00",
+          "tree_id": "99d884cbb56d08a044975409f8d8c0e797f3d032",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/560a63cb0ec5fada9059cb4a5316ffa997e1a1dd"
+        },
+        "date": 1798076707183,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 73.88,
+            "range": "5.95",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.53,
+            "range": "4.08",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.48,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 157.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 157.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.39,
+            "range": "5.93",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.54,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6483.7,
+            "range": "3.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1309.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6648,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6253.1,
+            "range": "4.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1320.62,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 832,
+            "range": "14.24",
             "unit": "ms"
           }
         ]
