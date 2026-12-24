@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798087760414,
+  "lastUpdate": 1798087766396,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1033398,6 +1033398,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/577258252863a41a43b9577ac57ab9b5c9a87994"
         },
         "date": 1798081225069,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd8818622aee295b944637a10e380933369b995c",
+          "message": "Wait for the active heading in docs visual tests\n\nThe docs visual tests grow the viewport to fit the page, which can\nbring a heading into the band the contents track. The contents mark it\nonly after an observer callback and a render, so a screenshot could be\ntaken first, and a page this tall leaves no time for Playwright to\nretry within its 5 s timeout.\n\nName the heading each such page ends up marking, and wait for its mark\nbefore the screenshot.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:01:28-05:00",
+          "tree_id": "4a64ec5dbdbfa8e6ee36aee10c3bc90bc3c9e769",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd8818622aee295b944637a10e380933369b995c"
+        },
+        "date": 1798087765165,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
