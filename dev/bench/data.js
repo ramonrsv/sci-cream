@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798098331941,
+  "lastUpdate": 1798098421837,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1019440,6 +1019440,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 816,
             "range": "16.97",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "534be18388673afb00b053b749d4eedddaa97f5a",
+          "message": "Hide sign-up, which doesn't verify emails\n\nPassword sign-up doesn't check that the email belongs to the person, and\nOAuth sign-in opens the account with the same email. So someone could\nregister another person's address and share the account its owner later\nopens with Google or GitHub.\n\nThe sign-in form no longer links to `/signup`. The page, its form, and\n`POST /api/auth/signup` stay, and still work for anyone who goes to them\ndirectly.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:45:36-05:00",
+          "tree_id": "a9d70d35492c62e0a34208b26905de56a206a1d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/534be18388673afb00b053b749d4eedddaa97f5a"
+        },
+        "date": 1798098295527,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.36,
+            "range": "4.79",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.2,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.19,
+            "range": "4.19",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 134.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 134.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.76,
+            "range": "4.37",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.05,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6454.3,
+            "range": "8.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6592,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6224.5,
+            "range": "4.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.63,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "8.64",
             "unit": "ms"
           }
         ]
