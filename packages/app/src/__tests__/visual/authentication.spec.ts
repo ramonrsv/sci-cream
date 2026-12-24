@@ -147,7 +147,7 @@ test.describe("Visual Regression: Header account controls", () => {
       const panel = getAccountMenuPanel(page);
       await expect(panel.getByRole("menuitem", { name: "Admin console" })).toHaveAttribute(
         "href",
-        "/admin/reports",
+        "/admin",
       );
       await expect.soft(panel).toHaveScreenshot(`account-menu-admin-${theme.toLowerCase()}.png`);
       await page.keyboard.press("Escape");

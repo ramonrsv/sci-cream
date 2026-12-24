@@ -197,6 +197,26 @@ test.describe("signed in", () => {
 });
 
 test.describe("moderation", () => {
+  test("hides the admin overview from a non-admin", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    await goToPageAndWaitFor(page, "/admin");
+
+    await expect(page.getByRole("heading", { name: "Overview" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Admin" })).toHaveCount(0);
+  });
+
+  test("opens the report queue from the admin overview", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_A);
+    await goToPageAndWaitFor(page, "/admin");
+
+    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByText(/^\d+ open reports?$/)).toBeVisible();
+
+    await page.getByRole("link", { name: "Review" }).click();
+    await expect(page).toHaveURL(/\/admin\/reports$/);
+    await expect(page.getByRole("heading", { name: "Reported comments" })).toBeVisible();
+  });
+
   test("hides the report queue from a non-admin", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/admin/reports");

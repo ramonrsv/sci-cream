@@ -95,7 +95,14 @@ describe("sitemap", () => {
 
   it("leaves out the pages kept from search indexes", () => {
     const listed = urls();
-    for (const path of ["/share", "/share/embed", "/signin", "/signup", "/admin/reports"]) {
+    for (const path of [
+      "/share",
+      "/share/embed",
+      "/signin",
+      "/signup",
+      "/admin",
+      "/admin/reports",
+    ]) {
       expect(listed).not.toContain(`${SITE}${path}`);
     }
     expect(listed.filter((url) => url.startsWith(`${SITE}/share/`))).toEqual([]);

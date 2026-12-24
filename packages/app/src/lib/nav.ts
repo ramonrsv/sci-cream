@@ -42,7 +42,10 @@ export const ADMIN_NAV_ITEM = { href: "/admin", label: "Admin" };
 export const MODERATION_ROUTE = "/admin/reports";
 
 /** The admin console's pages, in the order its rail lists them. */
-export const ADMIN_PAGES = [{ href: MODERATION_ROUTE, label: "Reports" }];
+export const ADMIN_PAGES = [
+  { href: ADMIN_NAV_ITEM.href, label: "Overview" },
+  { href: MODERATION_ROUTE, label: "Reports" },
+];
 
 /** Whether `item` is the current page's: Home on `/` alone, which starts every path. */
 export function isNavActive(

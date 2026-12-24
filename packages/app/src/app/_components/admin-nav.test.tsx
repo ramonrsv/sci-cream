@@ -24,13 +24,22 @@ describe("AdminNav", () => {
     );
   });
 
-  it("marks only the page being read", () => {
-    mockPathname = "/admin/reports";
+  it("marks only the page being read, so not Overview on the pages under its path", () => {
     const { rerender } = render(<AdminNav />);
-    expect(screen.getByRole("link", { name: "Reports" })).toHaveAttribute("aria-current", "page");
+
+    for (const { href, label } of ADMIN_PAGES) {
+      mockPathname = href;
+      rerender(<AdminNav />);
+      const current = screen
+        .getAllByRole("link")
+        .filter((link) => link.hasAttribute("aria-current"));
+      expect(current.map((link) => link.textContent)).toEqual([label]);
+    }
 
     mockPathname = "/admin/elsewhere";
     rerender(<AdminNav />);
-    expect(screen.getByRole("link", { name: "Reports" })).not.toHaveAttribute("aria-current");
+    for (const link of screen.getAllByRole("link")) {
+      expect(link).not.toHaveAttribute("aria-current");
+    }
   });
 });

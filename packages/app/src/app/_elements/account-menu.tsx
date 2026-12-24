@@ -6,7 +6,7 @@ import { useSession, signIn, signOut } from "next-auth/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { ChevronDown, CircleUserRound, LogIn, LogOut, ShieldCheck } from "lucide-react";
 
-import { MODERATION_ROUTE } from "@/lib/nav";
+import { ADMIN_NAV_ITEM } from "@/lib/nav";
 import {
   ACCOUNT_MENU_CHEVRON_ICON_SIZE,
   ACCOUNT_MENU_ITEM_ICON_SIZE,
@@ -123,7 +123,7 @@ export function AccountMenu() {
         </div>
         {user.isAdmin && (
           <MenuItem>
-            <Link href={MODERATION_ROUTE} className="account-menu-item">
+            <Link href={ADMIN_NAV_ITEM.href} className="account-menu-item">
               <ShieldCheck size={ACCOUNT_MENU_ITEM_ICON_SIZE} aria-hidden />
               Admin console
             </Link>

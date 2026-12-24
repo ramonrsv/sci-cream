@@ -5,7 +5,7 @@ import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Session } from "next-auth";
 
-import { MODERATION_ROUTE } from "@/lib/nav";
+import { ADMIN_NAV_ITEM } from "@/lib/nav";
 
 // ---------------------------------------------------------------------------
 // Test helpers, mocks, and setup
@@ -167,7 +167,7 @@ describe("AccountMenu, signed in", () => {
     const menu = await openMenu();
     const items = within(menu).getAllByRole("menuitem");
     expect(items.map((item) => item.textContent)).toEqual(["Admin console", "Sign out"]);
-    expect(items[0]).toHaveAttribute("href", MODERATION_ROUTE);
+    expect(items[0]).toHaveAttribute("href", ADMIN_NAV_ITEM.href);
   });
 
   it("signs out from the menu", async () => {

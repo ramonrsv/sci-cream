@@ -68,7 +68,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.dbUserId = dbUser.id;
           token.trackingOptOut = dbUser.trackingOptOut;
           // Read once, at sign-in. `is_admin` is set by hand, so a new admin signs in again to
-          // see the admin console link; `/admin/reports` itself checks the database on each visit.
+          // see the admin console link; the console itself checks the database on each visit.
           token.isAdmin = dbUser.isAdmin;
         }
       }
