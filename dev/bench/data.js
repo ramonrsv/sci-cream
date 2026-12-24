@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798099204880,
+  "lastUpdate": 1798099244626,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1020339,6 +1020339,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "8.64",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "13c5159a87d64db890e3b46f2f212236fb36eb68",
+          "message": "Cap the recipe picker's width on desktop\n\nOn wider screens the Add recipe picker took the button's full width,\nabout 700px in the panel, leaving a recipe's qualifier far from its\nname. Cap it at 400px there and center it under the button, whose\nlabel is centered. Phones keep the button's width.\n\nSet a width rather than a max-width, since the popup's anchoring\nwrites an inline max-width that would win over a class.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:59:56-05:00",
+          "tree_id": "c89bbedb7d5e7c661f439b3d04621973c7f2e967",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/13c5159a87d64db890e3b46f2f212236fb36eb68"
+        },
+        "date": 1798099140884,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.41,
+            "range": "4.54",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.7,
+            "range": "4.88",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.66,
+            "range": "4.89",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 125,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 125,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.6,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.52,
+            "range": "2.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6422.6,
+            "range": "13.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.39,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6548,
+            "range": "14.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6204,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.66,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "11.31",
             "unit": "ms"
           }
         ]
