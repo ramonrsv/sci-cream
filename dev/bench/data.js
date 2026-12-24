@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798122309089,
+  "lastUpdate": 1798122354454,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -836511,6 +836511,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 800.25,
             "range": "14.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9c458e29cbbabe7e852d4d49cd963af35bf05c28",
+          "message": "Switch the layout at one breakpoint, `md`\n\nThe sidebar and header changed between their mobile and desktop\nlayouts at `sm`, 640px, while the list pages, the docs, and the recipe\nauthor pages split into columns at `md`, 768px. In between, the shell\nwas a desktop's around pages laid out for a phone, with 72px of a\nnarrow window spent on the icon rail.\n\nThe shell now switches at `md` too. `useIsNarrow`, the sidebar and\nheader width atoms, and the insets that place the logo, the buttons,\nand the nav items within those widths all move together. Spacing and\nlabels that only need some room, such as those on the header's right,\nstay at `sm`.\n\n`MD_MEDIA_QUERY` takes the place of `SM_BREAKPOINT_PX`. It is in `rem`,\nas Tailwind's own query is, so script and CSS switch at the same width\nwhen the browser's font size isn't 16px.\n\n`navbar.spec.ts` checks both layouts, one pixel either side of the\nbreakpoint.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T07:51:26-05:00",
+          "tree_id": "37787f17d56f1e50c71a21675c84390c351f6500",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9c458e29cbbabe7e852d4d49cd963af35bf05c28"
+        },
+        "date": 1798122228553,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 25.25,
+            "range": "2.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 30.13,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 45,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1937.75,
+            "range": "69.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 292.5,
+            "range": "6.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 301.63,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 567.5,
+            "range": "4.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27271,
+            "range": "43.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.24,
+            "range": "0.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 30.8,
+            "range": "18.08",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 77.96,
+            "range": "23.02",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 668.38,
+            "range": "15.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 94.5,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50.63,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 7,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.75,
+            "range": "1.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 106.38,
+            "range": "4.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.08,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 24.14,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 699.25,
+            "range": "22.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 690.25,
+            "range": "20.58",
             "unit": "ms"
           }
         ]
