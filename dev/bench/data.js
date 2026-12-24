@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798103337505,
+  "lastUpdate": 1798103343092,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1042486,6 +1042486,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b755c01f17eb8106d92cc8beb1b14d4c4b12659b"
         },
         "date": 1798100569554,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "44e3c2f37142267b4c611efd7c74441eeb4be79a",
+          "message": "Store editor recipes as the calculator is left\n\nThe editor stores its recipes every 2 seconds, so leaving the\ncalculator by any link but a row's ingredient page could drop an\nedit made just before.\n\nStore them as the editor unmounts, which any link within the app\ncauses, and on pagehide, for a reload, a page loaded anew or a\nclosed tab. Neither stores before the recipes restored from local\nstorage have rendered, which StrictMode's remount would otherwise\ndo with the editor's empty ones.\n\nThis covers the ingredient page link too, so its own store on click\ngoes.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T02:53:36-05:00",
+          "tree_id": "22093030daa50acad3cd8ecca6966ba8413e2c91",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/44e3c2f37142267b4c611efd7c74441eeb4be79a"
+        },
+        "date": 1798103341695,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
