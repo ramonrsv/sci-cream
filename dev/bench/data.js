@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798100484969,
+  "lastUpdate": 1798100537836,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -890641,6 +890641,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.39%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b755c01f17eb8106d92cc8beb1b14d4c4b12659b",
+          "message": "Put the report queue in an admin console\n\n/admin/reports stood alone, with only the account menu leading to it.\nGive /admin a layout of its own, with the docs' rail beside the page\nlisting the console's pages, so more can be added next to the queue.\nReports is the only one so far, and it keeps its address.\n\nThe layout checks for an admin before drawing the rail, so anyone else\nstill gets the plain 404. Each page keeps its own check, as moving\nbetween pages does not render the layout again.\n\nThe header now reads Admin on every address under /admin, whether or\nnot a page is there, in place of Sci-Cream. The account menu's link\nreads Admin console, in place of Moderation queue, and still opens the\nreports.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T02:53:16-05:00",
+          "tree_id": "8c49f2864541097ed6636fbc2f97ee97941237cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b755c01f17eb8106d92cc8beb1b14d4c4b12659b"
+        },
+        "date": 1798100362909,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45304,
+            "range": "±1.21%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 418175,
+            "range": "±1.35%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32473,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 801900,
+            "range": "±0.20%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
