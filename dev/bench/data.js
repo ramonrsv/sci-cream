@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798098324342,
+  "lastUpdate": 1798098331941,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -888098,6 +888098,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 913913,
             "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "534be18388673afb00b053b749d4eedddaa97f5a",
+          "message": "Hide sign-up, which doesn't verify emails\n\nPassword sign-up doesn't check that the email belongs to the person, and\nOAuth sign-in opens the account with the same email. So someone could\nregister another person's address and share the account its owner later\nopens with Google or GitHub.\n\nThe sign-in form no longer links to `/signup`. The page, its form, and\n`POST /api/auth/signup` stay, and still work for anyone who goes to them\ndirectly.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T01:45:36-05:00",
+          "tree_id": "a9d70d35492c62e0a34208b26905de56a206a1d8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/534be18388673afb00b053b749d4eedddaa97f5a"
+        },
+        "date": 1798098158757,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45905,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 401494,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32377,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 803366,
+            "range": "±0.24%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
