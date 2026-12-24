@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798096157824,
+  "lastUpdate": 1798096190458,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1068762,6 +1068762,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/16efba0bf28fb24e31a1600b674d32dab8579672"
         },
         "date": 1798094903414,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1406.13,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 425,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2198.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.85,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.83,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2761.11,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c6668e23bcde1c0579e9dc92fe48af80cfa9e46f",
+          "message": "Normalize emails when looking up users\n\nNothing lowercased or trimmed `users.email`. Someone who signed up with\na password as `Alice@x.com` got a second account on signing in with\nGoogle, whose emails Auth.js lowercases, and could sign in with their\npassword only by typing the same casing.\n\n`findUserByEmail` and `insertUser` normalize it, and `requireUser` looks\nusers up through the former. Every stored email is already lowercase, so\nno rows need migrating.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T23:41:53-05:00",
+          "tree_id": "1c61ed7ec41c2a367b6a895ea0bf5196e2c0ee18",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c6668e23bcde1c0579e9dc92fe48af80cfa9e46f"
+        },
+        "date": 1798096016236,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
