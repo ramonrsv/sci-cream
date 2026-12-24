@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798076730034,
+  "lastUpdate": 1798076735098,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1029990,6 +1029990,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/eae3ada5a5e5e9fa8ebdc1112dee6c2025488fef"
         },
         "date": 1798070021501,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "560a63cb0ec5fada9059cb4a5316ffa997e1a1dd",
+          "message": "Open an editor row's ingredient page in place\n\nThe link in a row's details opened the ingredient page in a new tab,\nso leaving the calculator could not drop an edit made since the\neditor last stored its recipes, which it does every 2 seconds.\n\nOpen it in place, as the app's other links to entry pages do, and\nstore the recipes as the link is followed, so Back returns to the\nrecipe as it was left.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T20:34:11-05:00",
+          "tree_id": "99d884cbb56d08a044975409f8d8c0e797f3d032",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/560a63cb0ec5fada9059cb4a5316ffa997e1a1dd"
+        },
+        "date": 1798076734122,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
