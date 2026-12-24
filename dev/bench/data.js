@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798104042593,
+  "lastUpdate": 1798104050993,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -892439,6 +892439,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.30%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3ed86b2d8edf79ce5909cc4ed89dca9622eec1f8",
+          "message": "Open the editor's open row again on return\n\nLeaving the calculator, for a row's ingredient page say, and coming\nBack closed the row whose details showed, as the editor starts anew.\n\nRetain that row as the editor is left, alongside the selected slot,\nand open it again as the rows are restored. Their keys are new by\nthen, so the row is found by its place in the slot, and its name\nmust match, so a recipe loaded into the slot meanwhile opens with\nno row's details. As with the slot, a reload forgets it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T03:23:15-05:00",
+          "tree_id": "58cfe1f842d070974a3c47698b173dbc9f6f9673",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3ed86b2d8edf79ce5909cc4ed89dca9622eec1f8"
+        },
+        "date": 1798103868776,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45355,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 416723,
+            "range": "±2.66%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33632,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 773861,
+            "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
