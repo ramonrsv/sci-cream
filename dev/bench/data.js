@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798095036837,
+  "lastUpdate": 1798095220886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1016213,6 +1016213,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 816,
             "range": "6.53",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "16efba0bf28fb24e31a1600b674d32dab8579672",
+          "message": "Show relative deltas by default in Properties\n\nThe Properties table compares each reference with the main recipe as a\n% change unless another delta mode is picked, and the gear's dot marks a\nchange from that default. With an empty main recipe there is nothing to\ncompare, and most deltas would read -100%, so the delta columns, their\ncaption, and the Delta setting are hidden.\n\nDelta cells carry `data-delta`, so the e2e helper that finds a recipe's\nvalue by column skips them. A visual test covers references with deltas\noff, which the default no longer shows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-23T21:48:17-05:00",
+          "tree_id": "cfd128516b1fae456a597d690346b7e89bb27df8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/16efba0bf28fb24e31a1600b674d32dab8579672"
+        },
+        "date": 1798095095542,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.58,
+            "range": "7.72",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.96,
+            "range": "7.53",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.94,
+            "range": "7.52",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 120.5,
+            "range": "7.60",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 120.5,
+            "range": "7.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.26,
+            "range": "7.74",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.74,
+            "range": "2.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6439.8,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.06,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6564,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6215.5,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.33,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 808,
+            "range": "8.64",
             "unit": "ms"
           }
         ]
