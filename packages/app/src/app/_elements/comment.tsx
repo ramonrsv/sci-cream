@@ -6,6 +6,7 @@ import {
   formatRelativeTime,
   type CommentJson,
 } from "@/lib/comments/comments";
+import { commentAnchor } from "@/lib/comments/subject";
 
 /** Which actions to offer on a comment; the thread decides, this element only renders. */
 export interface CommentActions {
@@ -17,8 +18,8 @@ export interface CommentActions {
 
 /**
  * One comment: author, relative timestamp, an edited marker, the rendered body, and whichever
- * actions the thread passed. Purely presentational — every decision about who may do what is made
- * upstream (and again on the server, which is what actually enforces it).
+ * actions the thread passed, on a card a link can point at. Purely presentational — every decision
+ * about who may do what is made upstream (and again on the server, which is what enforces it).
  *
  * A tombstone offers no actions and has no body to render, that text having been blanked at
  * deletion. It reads `[deleted]` where the author withdrew it, `[removed]` where a moderator did.
@@ -37,7 +38,11 @@ export function CommentItem({
   const hasActions = onReply ?? onEdit ?? onDelete ?? onReport;
 
   return (
-    <div className="comment-card" data-testid={`comment-${comment.id}`}>
+    <div
+      id={commentAnchor(comment.id)}
+      className="comment-card"
+      data-testid={`comment-${comment.id}`}
+    >
       <div className="comment-meta">
         <span className="text-txt-prim font-medium">{comment.authorDisplayName}</span>
         <time dateTime={comment.createdAt}>{formatRelativeTime(comment.createdAt)}</time>

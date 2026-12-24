@@ -120,4 +120,9 @@ describe("CommentItem", () => {
     render(<CommentItem comment={makeComment({ id: 42 })} />);
     expect(screen.getByTestId("comment-42")).toBeInTheDocument();
   });
+
+  it("anchors the card, so a link can point at the comment", () => {
+    render(<CommentItem comment={makeComment({ id: 42 })} />);
+    expect(screen.getByTestId("comment-42")).toHaveAttribute("id", "comment-42");
+  });
 });

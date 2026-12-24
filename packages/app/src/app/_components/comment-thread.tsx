@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
 
 import { ActionError } from "@/app/_elements/action-error";
@@ -58,6 +58,7 @@ export function CommentThread({ subject }: { subject: CommentSubject }) {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<DataError | CommentError | undefined>(undefined);
   const [pending, setPending] = useState(false);
+  const threadRef = useRef<HTMLElement>(null);
 
   // The one memoized callback here: the mount effect depends on it, and a fresh identity each
   // render would re-fire the effect, whose own setState would spin that into a fetch loop.
@@ -73,6 +74,15 @@ export function CommentThread({ subject }: { subject: CommentSubject }) {
     void refresh();
   }, [refresh]);
   /* eslint-enable react-hooks/set-state-in-effect */
+
+  // A link to a comment opens the page before the thread is there to scroll to, so scroll once it
+  // is, and only then: a later re-fetch would pull the reader back. A fragment outside the thread
+  // is a heading's, which the browser has already scrolled to.
+  useEffect(() => {
+    if (loading) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (threadRef.current?.contains(target)) target?.scrollIntoView();
+  }, [loading]);
 
   /** Close whatever composer is open and clear its draft and error. */
   const closeComposer = () => {
@@ -173,7 +183,7 @@ export function CommentThread({ subject }: { subject: CommentSubject }) {
   return (
     // No width of its own: both mounts sit in a centred `max-w-5xl` container, and `mx-auto` here
     // would shrink-wrap the section inside the docs page's flex column instead of stretching it.
-    <section className="comments" aria-label="Comments">
+    <section ref={threadRef} className="comments" aria-label="Comments">
       <h2 className="text-txt-prim mb-3 text-lg font-semibold">
         Comments{comments !== undefined && ` (${comments.length})`}
       </h2>

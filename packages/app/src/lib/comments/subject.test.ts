@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import {
   COMMENT_SUBJECT_TYPES,
+  commentPath,
   commentSubjectPath,
   isCommentSubject,
   isCommentSubjectType,
@@ -70,6 +71,14 @@ describe("commentSubjectPath", () => {
   it("keeps a nested docs key's slashes", () => {
     expect(commentSubjectPath({ type: "docs", key: "other-resources/science" })).toBe(
       "/docs/other-resources/science",
+    );
+  });
+});
+
+describe("commentPath", () => {
+  it("ends the page's path in the comment's anchor", () => {
+    expect(commentPath({ type: "docs", key: "other-resources/science" }, 42)).toBe(
+      "/docs/other-resources/science#comment-42",
     );
   });
 });

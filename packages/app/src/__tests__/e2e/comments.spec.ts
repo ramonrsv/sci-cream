@@ -233,4 +233,17 @@ test.describe("moderation", () => {
     await expect(page.getByText("Reason: Testing the report queue.")).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Admin" })).toBeVisible();
   });
+
+  test("opens the reported comment itself from the queue", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_A);
+    await goToPageAndWaitFor(page, "/admin/reports");
+
+    const report = page
+      .locator("[data-testid^='report-']")
+      .filter({ hasText: "Reason: Testing the report queue." });
+    await report.getByRole("link").click();
+
+    await expect(page).toHaveURL(/\/blog\/2026-04-27-welcome#comment-\d+$/);
+    await expect(cardFor(page, "Good to see this land.")).toBeInViewport();
+  });
 });

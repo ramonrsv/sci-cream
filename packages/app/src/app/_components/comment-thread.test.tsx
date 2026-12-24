@@ -134,6 +134,60 @@ describe("CommentThread rendering", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Links to a comment
+// ---------------------------------------------------------------------------
+
+describe("CommentThread opened at a link's fragment", () => {
+  /** Stands in for the browser's own, which jsdom lacks; its `this` is the element scrolled to. */
+  const scrollIntoView = vi.fn();
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.mocked(fetchComments).mockResolvedValue({
+      ok: true,
+      value: [makeComment({ id: 1 }), makeComment({ id: 2, parentId: 1 })],
+    });
+  });
+
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("scrolls to the comment once the thread has loaded", async () => {
+    window.history.replaceState(null, "", "#comment-2");
+    await renderThread();
+
+    expect(scrollIntoView.mock.contexts).toEqual([screen.getByTestId("comment-2")]);
+  });
+
+  it("does not scroll again when the thread is re-fetched", async () => {
+    window.history.replaceState(null, "", "#comment-2");
+    await renderThread();
+
+    fireEvent.click(screen.getByRole("button", { name: "Add a comment" }));
+    typeIntoComposer("Hello there");
+    fireEvent.click(screen.getByRole("button", { name: "Post" }));
+    await waitFor(() => expect(fetchComments).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByTestId("comment-input")).not.toBeInTheDocument());
+
+    expect(scrollIntoView).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ["no fragment", "/"],
+    ["a heading's", "#a-heading"],
+    ["a comment's that is gone", "#comment-99"],
+  ])("leaves the page where it is for %s", async (_label, url) => {
+    window.history.replaceState(null, "", url);
+    render(<h2 id="a-heading">A heading</h2>);
+    await renderThread();
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Signed-out
 // ---------------------------------------------------------------------------
 

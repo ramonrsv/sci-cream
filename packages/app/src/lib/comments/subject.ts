@@ -41,3 +41,13 @@ export function isCommentSubject(value: unknown): value is CommentSubject {
 export function commentSubjectPath(subject: CommentSubject): string {
   return `/${subject.type}/${subject.key}`;
 }
+
+/** The `id` of a comment's card in its thread, which a link to the comment ends in. */
+export function commentAnchor(id: number): string {
+  return `comment-${id}`;
+}
+
+/** The address of one comment: its subject's page, at the comment itself. */
+export function commentPath(subject: CommentSubject, id: number): string {
+  return `${commentSubjectPath(subject)}#${commentAnchor(id)}`;
+}

@@ -5,12 +5,14 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Markdown } from "@/app/_elements/markdown";
 import { COMMENT_DELETION_LABELS, formatRelativeTime } from "@/lib/comments/comments";
+import { commentPath } from "@/lib/comments/subject";
 import { deleteComment, fetchOpenReports, purgeComment, resolveReport } from "@/lib/data/comments";
 import type { OpenReportJson } from "@/lib/data/comments";
 
 /**
  * The open-report queue rendered at `/admin/reports`: who reported what, why, the reported body,
- * and the three ways to close it out — resolve the report, delete the comment, or purge it.
+ * a link to it in its thread, and the three ways to close it out — resolve the report, delete the
+ * comment, or purge it.
  *
  * Delete and purge are not degrees of the same thing. Delete is what the author could have done,
  * leaving a tombstone where the comment sat if anything replied to it; purge takes the row, its
@@ -91,7 +93,10 @@ export function ReportQueue() {
                   {report.comment.authorDisplayName}
                 </span>
                 <Link
-                  href={`/${report.comment.subjectType}/${report.comment.subjectKey}`}
+                  href={commentPath(
+                    { type: report.comment.subjectType, key: report.comment.subjectKey },
+                    report.commentId,
+                  )}
                   className="standalone-link"
                 >
                   {report.comment.subjectType}/{report.comment.subjectKey}

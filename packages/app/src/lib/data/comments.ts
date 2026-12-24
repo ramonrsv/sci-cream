@@ -49,7 +49,7 @@ export type OpenReportJson = {
   /** ISO 8601, stringified server-side so the payload stays serializable. */
   createdAt: string;
   /** The reported comment, or `undefined` if it has since been hard-deleted. */
-  comment?: CommentJson & { subjectType: string; subjectKey: string };
+  comment?: CommentJson & { subjectType: CommentSubjectType; subjectKey: string };
 };
 
 /** Convert a `comments` row to its wire shape. The author's email is never part of it. */
