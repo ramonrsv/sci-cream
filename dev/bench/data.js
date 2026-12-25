@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798157638451,
+  "lastUpdate": 1798158268936,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -838205,6 +838205,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 838.13,
             "range": "26.94",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7febfe97cc60ed9001fec4e825dca25cd0303a81",
+          "message": "Show the open report count in the admin rail\n\nThe rail shows how many reports are open beside Reports, on every page\nof the admin console. On a phone, the closed \"Admin sections\" bar ends\nin the same count, as it hides the entry. Nothing shows when no report\nis open.\n\nThe admin layout counts the reports, through a new admin only server\nfunction. Next keeps a layout as it was between pages, so the rail\nrefreshes the count on each page opened, and the queue does after a\nreport is resolved or its comment is deleted or purged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T19:01:56-05:00",
+          "tree_id": "35c9b39d5f7d5be552f8cba05c3cbe3ae9debe0f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7febfe97cc60ed9001fec4e825dca25cd0303a81"
+        },
+        "date": 1798158141736,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 25.63,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 42.88,
+            "range": "3.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1743.25,
+            "range": "48.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 288.25,
+            "range": "7.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 297.25,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 567.5,
+            "range": "9.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27161.38,
+            "range": "131.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.25,
+            "range": "0.90",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 23.78,
+            "range": "39.72",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 116.66,
+            "range": "64.23",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 671.25,
+            "range": "14.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 92.5,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 52.38,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.38,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10,
+            "range": "4.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 50.25,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 99.5,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.16,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 27.13,
+            "range": "1.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 689,
+            "range": "33.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 715.5,
+            "range": "45.09",
             "unit": "ms"
           }
         ]
