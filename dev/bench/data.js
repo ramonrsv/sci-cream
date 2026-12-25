@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798178327708,
+  "lastUpdate": 1798178714837,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -900374,6 +900374,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.57%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "732d62e786df0fe8cdafe001306b6976e5eeae56",
+          "message": "Update the API docs' shots for Rust 1.101\n\nRustdoc 1.101 changes the sidebar of Recipe's page: it lists the\nassociated functions alphabetically, where new came first, and adds\nForget to the auto trait implementations, which only the widescreen\nshots reach. Nothing outside the sidebar changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T01:00:32-05:00",
+          "tree_id": "7eadfd95cb91b0af77a71dbb7ef27595fcbe2669",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/732d62e786df0fe8cdafe001306b6976e5eeae56"
+        },
+        "date": 1798178587465,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 70314,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 573481,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52999,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1199278,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
           }
         ]
       }
