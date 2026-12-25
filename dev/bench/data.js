@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798201214695,
+  "lastUpdate": 1798201425268,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -905025,6 +905025,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "19912a435d20507d6f84dda16ca45b9704031cd7",
+          "message": "List the comments of every page for the admin\n\nAdd the server function the admin console's list of comments will read:\nevery comment on the blog and the docs, newest first, 25 at a time. Each\none names the page it is on, who it replies to, and whether a report on\nit is open. Admins only, like the report queue.\n\nA page picks up after the last comment of the one before it, rather than\nafter a number of rows, so comments posted or purged meanwhile neither\nrepeat nor hide another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:31:39-05:00",
+          "tree_id": "e0dbc41ca3d8c61e5dbca4491d8b0970e412e6fa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/19912a435d20507d6f84dda16ca45b9704031cd7"
+        },
+        "date": 1798201321800,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 96878,
+            "range": "±1.34%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 730096,
+            "range": "±2.37%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 71427,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1479211,
+            "range": "±2.18%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
