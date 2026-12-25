@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798176047452,
+  "lastUpdate": 1798176056000,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1032818,6 +1032818,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 832,
             "range": "16.44",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "74c7fb4af68442fd2863e83d09705cf744358967",
+          "message": "Open the admin bar on phones in the report test\n\nThe test for the seeded open report looks for the Reports link in the\nadmin rail, to check its count. On a phone, the closed \"Admin sections\"\nbar hides that link, so the test failed on both mobile projects.\n\nOn a phone, it now checks the count on the closed bar, then opens the\nbar before checking the link.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:14:18-05:00",
+          "tree_id": "8e03eefe7ce8c7c35108a072e9c9574805b510a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/74c7fb4af68442fd2863e83d09705cf744358967"
+        },
+        "date": 1798175927909,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.33,
+            "range": "8.14",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.7,
+            "range": "4.70",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.67,
+            "range": "4.71",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 120.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 120.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.51,
+            "range": "8.33",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.7,
+            "range": "1.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6429.2,
+            "range": "2.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.41,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6548,
+            "range": "6.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6210.7,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.85,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "11.78",
             "unit": "ms"
           }
         ]
