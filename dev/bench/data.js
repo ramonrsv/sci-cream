@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798157149286,
+  "lastUpdate": 1798157185601,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1084291,6 +1084291,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/64cd6a4a861112588272bcefcf7f6f1179f10025"
         },
         "date": 1798155557051,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.92,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.25,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.32,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7febfe97cc60ed9001fec4e825dca25cd0303a81",
+          "message": "Show the open report count in the admin rail\n\nThe rail shows how many reports are open beside Reports, on every page\nof the admin console. On a phone, the closed \"Admin sections\" bar ends\nin the same count, as it hides the entry. Nothing shows when no report\nis open.\n\nThe admin layout counts the reports, through a new admin only server\nfunction. Next keeps a layout as it was between pages, so the rail\nrefreshes the count on each page opened, and the queue does after a\nreport is resolved or its comment is deleted or purged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T19:01:56-05:00",
+          "tree_id": "35c9b39d5f7d5be552f8cba05c3cbe3ae9debe0f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7febfe97cc60ed9001fec4e825dca25cd0303a81"
+        },
+        "date": 1798157044740,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
