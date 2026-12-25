@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798198331168,
+  "lastUpdate": 1798198414314,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1037246,6 +1037246,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 820,
             "range": "11.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "75d91141e0c7dedeeb167e8dc18020e3dbe5e6be",
+          "message": "Move New batch above the saved batches list\n\nThe button sat in the open batch's header, beside Save, Share, and\nDelete, which act on that batch, while New batch leaves it for an\nempty one. It's now above the saved batches, the other way to switch\nbatches, with its name on it. It shows with no batches saved and when\nsigned out too.\n\nOn a phone, starting a new batch goes back to the editor, as loading a\nsaved one does. Keeping unsaved work instead stays on the list.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T05:33:55-05:00",
+          "tree_id": "49d83c389add37e3b6a729fea5a2ff9e0c20d561",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/75d91141e0c7dedeeb167e8dc18020e3dbe5e6be"
+        },
+        "date": 1798198282901,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.59,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.38,
+            "range": "4.79",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.31,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 121.5,
+            "range": "5.27",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 121.5,
+            "range": "5.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58,
+            "range": "5.18",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.83,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6432.6,
+            "range": "14.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1314.36,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6564,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6209.9,
+            "range": "7.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1325.8,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 808,
+            "range": "9.98",
             "unit": "ms"
           }
         ]
