@@ -138,6 +138,7 @@ export function getIngredientPickerInput(page: Page) {
  * Add recipe and click its option, which is in view since a batch's sources are few.
  */
 export async function addRecipeToBatch(page: Page, sourceId: string) {
+  await showBatchEditor(page);
   await page.getByTestId("batch-add-recipe").click();
   const input = page.getByTestId("recipe-picker-input");
   await expect(input).toBeFocused();
@@ -945,23 +946,23 @@ function searchListItemByName(page: Page, name: string) {
     });
 }
 
-/** Bring up a search page's list with `button`, which a phone shows in its place. */
-async function showListWith(page: Page, button: Locator) {
+/** On a search page, go back to the list from an entry, or Make's editor, a phone shows over it. */
+export async function showSearchList(page: Page) {
   const searchInput = page.locator('input[type="search"]');
+  const button = page.getByTestId("phone-back");
   // One or the other shows; waiting for it keeps an unhydrated page from passing for a wide one
   await expect(searchInput.or(button).filter({ visible: true })).toBeVisible();
   if (await button.isVisible()) await button.click();
   await expect(searchInput).toBeVisible();
 }
 
-/** On `/recipes` or `/ingredients`, go back to the list from an entry a phone shows over it. */
-export async function showSearchList(page: Page) {
-  await showListWith(page, page.getByTestId("phone-back"));
-}
-
-/** On `/make-recipe`, open the saved batches, which a phone keeps behind the editor. */
-export async function showSavedBatches(page: Page) {
-  await showListWith(page, page.getByTestId("open-batch-list"));
+/** On `/make-recipe`, open the editor on the current batch, which a phone keeps behind the list. */
+export async function showBatchEditor(page: Page) {
+  const editor = page.getByTestId("batch-editor");
+  const button = page.getByTestId("current-batch-open");
+  await expect(editor.or(button).filter({ visible: true })).toBeVisible();
+  if (await button.isVisible()) await button.click();
+  await expect(editor).toBeVisible();
 }
 
 /** On the `/recipes` page, select a recipe by its name and wait for the detail panel to appear */

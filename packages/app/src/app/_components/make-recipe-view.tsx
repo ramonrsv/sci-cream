@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
-import { FilePlus2, List } from "lucide-react";
+import { FilePlus2 } from "lucide-react";
 
 import { DeleteAction } from "@/app/_components/detail-panel";
 import { ShareBatchAction } from "@/app/_elements/batch-share-dialog";
 import { SaveBatchAction } from "@/app/_elements/batch-save-action";
-import { BatchList } from "@/app/_elements/batch-list";
+import { BatchList, CurrentBatch } from "@/app/_elements/batch-list";
 import { ListCount } from "@/app/_elements/list-count";
 import { FavouriteToggle } from "@/app/_elements/favourite-toggle";
 import { FavouritesFilter, useFavouritesFilterState } from "@/app/_elements/favourites-filter";
@@ -30,16 +30,13 @@ import {
 import { type Batch, batchChecklistKey, todayIsoDate, touchChecklist } from "@/lib/batch/batch";
 import { deleteUserBatch, setUserBatchFavourite, type SavedBatchJson } from "@/lib/data/batches";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
-import {
-  DETAIL_PANEL_ACTION_ICON_SIZE,
-  NEW_BATCH_ICON_SIZE,
-  PHONE_BAR_ICON_SIZE,
-} from "@/lib/styles/sizes";
+import { DETAIL_PANEL_ACTION_ICON_SIZE, NEW_BATCH_ICON_SIZE } from "@/lib/styles/sizes";
 import { ActionError } from "@/app/_elements/action-error";
 import { DATA_ERROR_MESSAGES, type DataError, type Result } from "@/lib/result";
 import { useSessionResources } from "@/lib/resources/session";
 import { useChecklistState } from "@/lib/hooks/use-checklist-state";
 import { useHistoryLayer } from "@/lib/hooks/use-history-layer";
+import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { verify } from "@/lib/util";
@@ -84,10 +81,10 @@ function BatchErrorNotice({ message }: { message: string }) {
  *
  * Owner mode (no fragment) pairs a saved-batch list with a batch editor built from slots and saved
  * recipes; selecting a saved batch loads it into the editor to weigh, re-save, or fork. On a phone
- * the editor fills the screen, and a button opens the list over it, until a batch loads or a new
- * one starts. Link mode decodes a batch from the fragment, which never reaches the server, and
- * shows the same checklist read-only. Both render the same checklist from one {@link Batch}. No
- * WASM: only names and grams.
+ * the list fills the screen, headed by the batch in the editor, and the editor opens over it. Link
+ * mode decodes a batch from the fragment, which never reaches the server, and shows the same
+ * checklist read-only. Both render the same checklist from one {@link Batch}. No WASM: only names
+ * and grams.
  */
 export function MakeRecipeView() {
   const [state, setState] = useState<ViewState>({ status: "decoding" });
@@ -117,8 +114,9 @@ export function MakeRecipeView() {
     "",
   );
   const favouritesFilterState = useFavouritesFilterState(STORAGE_KEYS.makeRecipeBatch);
-  /** The saved-batch list, which on a phone opens over the editor. */
-  const batchListLayer = useHistoryLayer("batch-list");
+  const isNarrow = useIsNarrow();
+  /** The editor, which on a phone opens over the saved-batch list. */
+  const editorLayer = useHistoryLayer("batch-editor");
   const [favouritesOnly] = favouritesFilterState;
 
   // Read the fragment on mount and whenever it changes; an absent fragment means owner mode
@@ -180,7 +178,7 @@ export function MakeRecipeView() {
   const handleNewBatch = () => {
     if (!confirmDiscard("start a new batch")) return;
     setSelection(makeEmptySelection());
-    batchListLayer.close();
+    if (isNarrow) editorLayer.open();
   };
 
   /**
@@ -190,7 +188,7 @@ export function MakeRecipeView() {
   const loadBatch = (saved: SavedBatchJson) => {
     if (!confirmDiscard(`open "${saved.title || "Untitled batch"}"`)) return;
     setSelection(selectionFromSavedBatch(saved));
-    batchListLayer.close();
+    if (isNarrow) editorLayer.open();
   };
 
   /** Delete the saved batch being edited; unbind the draft but keep its rows for re-saving. */
@@ -221,11 +219,19 @@ export function MakeRecipeView() {
     await refreshUserBatches();
   };
 
-  const filteredSavedBatches = useMemo(() => {
+  /** Whether a phone shows the bound batch above the list, which then holds only the others. */
+  const listsOthers = isNarrow && boundBatch !== undefined;
+
+  const listedBatches = useMemo(
+    () => (listsOthers ? savedBatches.filter((b) => b !== boundBatch) : savedBatches),
+    [savedBatches, boundBatch, listsOthers],
+  );
+
+  const filteredBatches = useMemo(() => {
     const q = batchQuery.trim().toLowerCase();
-    const starred = favouritesOnly ? savedBatches.filter((b) => b.favourite) : savedBatches;
+    const starred = favouritesOnly ? listedBatches.filter((b) => b.favourite) : listedBatches;
     return q === "" ? starred : starred.filter((b) => batchMatchesQuery(b, q));
-  }, [savedBatches, batchQuery, favouritesOnly]);
+  }, [listedBatches, batchQuery, favouritesOnly]);
 
   /** Why the saved-batch list is empty, claiming nothing until the session and batches are known */
   const emptyListMessage = (): string => {
@@ -233,9 +239,14 @@ export function MakeRecipeView() {
     if (sessionStatus === "unauthenticated") return "Sign in to save batches and load them here.";
     if (!savedBatchesLoaded) return "Loading saved batches…";
     if (favouritesOnly && savedBatches.length > 0)
-      return "No favourite batches. Star one to find it here.";
-    if (batchQuery.trim() !== "") return "No batches match your search.";
-    return "No saved batches yet. Save the current one to start.";
+      return listsOthers
+        ? "No other favourite batches."
+        : "No favourite batches. Star one to find it here.";
+    if (batchQuery.trim() !== "")
+      return `No ${listsOthers ? "other " : ""}batches match your search.`;
+    return listsOthers
+      ? "No other saved batches."
+      : "No saved batches yet. Save the current one to start.";
   };
 
   // Owner and recipient derive one key from the weighing content; progress stays per device.
@@ -254,9 +265,11 @@ export function MakeRecipeView() {
 
   const { done, total } = checklistProgress(batch, checked);
 
-  const progressTag = total > 0 && (
+  const progress = total > 0 ? `${String(done)} of ${String(total)} weighed` : undefined;
+
+  const progressTag = progress && (
     <span className="text-secondary text-xs tabular-nums" data-testid="batch-progress">
-      {done} of {total} weighed
+      {progress}
     </span>
   );
 
@@ -362,6 +375,15 @@ export function MakeRecipeView() {
         }
         listHeader={
           <>
+            {isNarrow && (
+              <CurrentBatch
+                batch={batch}
+                favourite={boundBatch?.favourite}
+                titleMark={boundStateKnown && <SaveStatusDot bound dirty={batchDirty} />}
+                progress={progress}
+                onOpen={editorLayer.open}
+              />
+            )}
             <button
               type="button"
               onClick={handleNewBatch}
@@ -371,18 +393,22 @@ export function MakeRecipeView() {
               <FilePlus2 size={NEW_BATCH_ICON_SIZE} aria-hidden />
               New batch
             </button>
-            {signedIn && savedBatches.length > 0 && (
+            {signedIn && listedBatches.length > 0 && (
               <ListCount
-                shown={filteredSavedBatches.length}
-                total={savedBatches.length}
-                noun={["saved batch", "saved batches"]}
+                shown={filteredBatches.length}
+                total={listedBatches.length}
+                noun={
+                  listsOthers
+                    ? ["other saved batch", "other saved batches"]
+                    : ["saved batch", "saved batches"]
+                }
               />
             )}
           </>
         }
         list={
           <BatchList
-            batches={filteredSavedBatches}
+            batches={filteredBatches}
             selectedId={selection.savedBatchId}
             onLoad={loadBatch}
             emptyMessage={emptyListMessage()}
@@ -390,28 +416,11 @@ export function MakeRecipeView() {
         }
         detail={editor}
         detailKey={selection.savedBatchId?.toString()}
-        phoneSide={batchListLayer.isOpen ? "list" : "detail"}
-        phoneListBar={
-          <div className="flex">
-            <PhoneBackButton
-              label={batch.title || "Weighing checklist"}
-              onClick={batchListLayer.close}
-            />
-          </div>
-        }
+        phoneSide={editorLayer.isOpen ? "detail" : "list"}
         phoneDetailBar={
-          <button
-            type="button"
-            onClick={batchListLayer.open}
-            className="action-button flex h-10 shrink-0 items-center gap-1.5 self-start px-2.5"
-            data-testid="open-batch-list"
-          >
-            <List size={PHONE_BAR_ICON_SIZE} />
-            Saved batches
-            {savedBatches.length > 0 && (
-              <span className="text-secondary tabular-nums">{savedBatches.length}</span>
-            )}
-          </button>
+          <div className="flex">
+            <PhoneBackButton label="Batches" onClick={editorLayer.close} />
+          </div>
         }
       />
     </div>

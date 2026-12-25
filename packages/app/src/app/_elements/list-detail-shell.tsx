@@ -33,8 +33,6 @@ export interface ListDetailShellProps {
   detailKey?: string;
   /** Which side fills a phone's screen; wider viewports always show both. */
   phoneSide: "list" | "detail";
-  /** Content rendered above the search bar on a phone only, e.g. a button back to the detail. */
-  phoneListBar?: ReactNode;
   /** Content rendered above the detail on a phone only, e.g. a button back to the list. */
   phoneDetailBar?: ReactNode;
   /** Optional id for the outermost wrapper, for tests/CSS targeting. */
@@ -65,7 +63,6 @@ export function ListDetailShell({
   detail,
   detailKey,
   phoneSide,
-  phoneListBar,
   phoneDetailBar,
   id,
 }: ListDetailShellProps) {
@@ -107,7 +104,6 @@ export function ListDetailShell({
       id={id}
       className={`max-md:page-fill flex flex-col gap-3 max-md:relative ${showsDetail ? "max-md:invisible" : ""}`}
     >
-      {phoneBar(isNarrow, phoneListBar)}
       {/* Search bar + optional toolbar; the toolbar wraps below rather than squeezing the input */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-50 flex-1">

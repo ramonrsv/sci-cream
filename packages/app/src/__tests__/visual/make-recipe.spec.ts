@@ -8,6 +8,7 @@ import {
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   parkCursor,
+  showBatchEditor,
 } from "@/__tests__/e2e/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
@@ -68,6 +69,7 @@ async function openOwnerPage(
   await goToPageAndWaitFor(page, "/make-recipe");
   await expect(page.getByTestId("make-recipe-view")).toBeVisible();
 
+  await showBatchEditor(page);
   await page.getByTestId("batch-date").fill(FIXED_DATE);
   for (let slot = 0; slot < recipes; slot++) {
     await addRecipeToBatch(page, `slot:${String(slot)}`);

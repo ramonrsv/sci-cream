@@ -3,7 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 
-import { BatchList } from "@/app/_elements/batch-list";
+import { BatchList, CurrentBatch } from "@/app/_elements/batch-list";
 import type { SavedBatchJson } from "@/lib/data/batches";
 
 afterEach(() => {
@@ -89,5 +89,40 @@ describe("BatchList", () => {
   it("leaves an unstarred batch unmarked", () => {
     render(<BatchList batches={[SAVED]} onLoad={() => undefined} />);
     expect(screen.queryByTestId("favourite-marker")).not.toBeInTheDocument();
+  });
+});
+
+describe("CurrentBatch", () => {
+  it("shows the batch as edited, with how much is weighed, and opens on a tap", () => {
+    const onOpen = vi.fn();
+    render(
+      <CurrentBatch
+        batch={{
+          title: "Edited",
+          date: SAVED.date,
+          recipes: [{ name: "Sorbet", rows: [["Sugar", 100]] }],
+        }}
+        titleMark={<span data-testid="mark" />}
+        progress="1 of 4 weighed"
+        onOpen={onOpen}
+      />,
+    );
+
+    const button = screen.getByTestId("current-batch-open");
+    expect(button).toHaveTextContent("Edited");
+    expect(button).toHaveTextContent("1 recipe");
+    expect(button).toHaveTextContent("1 of 4 weighed");
+    expect(button).toContainElement(screen.getByTestId("mark"));
+
+    fireEvent.click(button);
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+
+  it("shows an empty draft without a legend", () => {
+    render(<CurrentBatch batch={{ date: SAVED.date, recipes: [] }} onOpen={() => undefined} />);
+
+    expect(screen.getByTestId("current-batch-open")).toHaveTextContent("Untitled batch");
+    expect(screen.getByText("0 recipes")).toBeInTheDocument();
+    expect(screen.queryByTestId("batch-legend")).not.toBeInTheDocument();
   });
 });

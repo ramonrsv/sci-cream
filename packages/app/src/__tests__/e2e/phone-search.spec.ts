@@ -4,7 +4,8 @@ import {
   goToPageAndWaitFor,
   selectIngredientByName,
   selectRecipeByName,
-  showSavedBatches,
+  showBatchEditor,
+  showSearchList,
   waitForHydration,
 } from "@/__tests__/e2e/util";
 
@@ -89,26 +90,38 @@ test.describe("Search pages on a phone", () => {
     await expect(page.locator('.search-list-item[aria-current="true"]')).toContainText(name);
   });
 
-  test("Make opens on its editor, with the saved batches behind a button", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/make-recipe");
-    await waitForHydration(page);
-    await expect(page.getByTestId("batch-editor")).toBeVisible();
-    await expect(searchInput(page)).toBeHidden();
+  test("Make opens on its list, and on its editor from the current batch", async ({ page }) => {
+    await openSearch(page, "/make-recipe");
+    const editor = page.getByTestId("batch-editor");
+    await expect(editor).toBeHidden();
 
-    await showSavedBatches(page);
-    await expect(page.getByTestId("batch-editor")).toBeHidden();
+    await showBatchEditor(page);
+    await expect(searchInput(page)).toBeHidden();
+    await expect(page).toHaveURL(/\/make-recipe$/);
+    await page.getByTestId("batch-title").fill("Draft name");
 
     await page.goBack();
-    await expect(page.getByTestId("batch-editor")).toBeVisible();
-    await expect(page).toHaveURL(/\/make-recipe$/);
+    await expect(editor).toBeHidden();
+    await expect(page.getByTestId("current-batch")).toContainText("Draft name");
   });
 
-  test("New batch, above the saved batches, goes back to an empty editor", async ({ page }) => {
-    await goToPageAndWaitFor(page, "/make-recipe");
-    await waitForHydration(page);
+  test("a reload keeps Make's editor open, and one Back leaves it", async ({ page }) => {
+    await openSearch(page, "/make-recipe");
+    await showBatchEditor(page);
+
+    await page.reload();
+    await expect(page.getByTestId("batch-editor")).toBeVisible();
+
+    await page.getByTestId("phone-back").click();
+    await expect(searchInput(page)).toBeVisible();
+  });
+
+  test("New batch opens an empty editor, unless the draft is kept", async ({ page }) => {
+    await openSearch(page, "/make-recipe");
+    await showBatchEditor(page);
     const title = page.getByTestId("batch-title");
     await title.fill("Draft name");
-    await showSavedBatches(page);
+    await showSearchList(page);
 
     // Keeping the unsaved draft stays on the list
     page.once("dialog", (dialog) => void dialog.dismiss());

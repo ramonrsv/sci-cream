@@ -3,7 +3,6 @@ import { test, expect } from "@playwright/test";
 import {
   goToPageAndWaitFor,
   navigateViaSidebar,
-  showSavedBatches,
   showSidebarItems,
   waitForHydration,
 } from "@/__tests__/e2e/util";
@@ -27,7 +26,6 @@ test.describe("Search query retention", () => {
       await goToPageAndWaitFor(page, path);
       await waitForHydration(page);
       await showSidebarItems(page);
-      if (path === "/make-recipe") await showSavedBatches(page);
       await searchInput.fill(QUERY);
 
       await navigateViaSidebar(page, "/calculator");

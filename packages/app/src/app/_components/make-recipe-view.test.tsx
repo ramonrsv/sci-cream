@@ -34,6 +34,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { CategoryColor } from "@/lib/styles/colors";
 import { selectionFromSavedBatch } from "@/lib/batch/builder";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
+import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 
 vi.mock("next-auth/react", () => ({ useSession: vi.fn() }));
 vi.mock("@/lib/resources/session", () => ({ useSessionResources: vi.fn() }));
@@ -622,6 +623,10 @@ describe("MakeRecipeView — loading a saved batch", () => {
     updatedAt: "",
   };
 
+  // Wide, so the loaded batch keeps its row in the list; a phone moves it above, as tested below
+  beforeEach(stubWideViewport);
+  afterEach(unstubWideViewport);
+
   /** Render signed-in with SAVED (and any others) available, then load it via the list. */
   async function renderAndLoad(savedBatches: SavedBatchJson[] = [SAVED]) {
     setSessionEmail("owner@example.com");
@@ -989,78 +994,145 @@ describe("MakeRecipeView — on a phone", () => {
     title: "Loaded batch",
     date: "2026-07-01",
     recipes: [{ name: "Loaded", rows: [["Whole Milk", 500]] }],
+    favourite: true,
     createdAt: "",
     updatedAt: "",
   };
+  const OTHER: SavedBatchJson = { ...SAVED, id: 8, title: "Other batch", favourite: false };
 
   beforeEach(() => {
     setSessionEmail("owner@example.com");
-    setSavedBatches([SAVED]);
+    setSavedBatches([SAVED, OTHER]);
   });
 
-  /** Whether the saved batches fill the screen; the shell hides them behind the editor if not. */
+  /** Whether the list fills the screen; the shell hides it behind the editor if not. */
   const listShows = () =>
     !screen
       .getByTestId("make-recipe-view")
       .firstElementChild?.classList.contains("max-md:invisible");
 
-  /** Render the page and open its saved batches. */
-  async function openBatchList() {
-    render(<MakeRecipeView />);
-    const button = await screen.findByRole("button", { name: /^Saved batches/ });
-    expect(listShows()).toBe(false);
-    fireEvent.click(button);
+  /** Render the page, which opens on its list. */
+  async function renderList() {
+    const view = render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
     expect(listShows()).toBe(true);
+    return view;
   }
 
-  it("opens on the batch, and on its saved batches from a button counting them", async () => {
-    await openBatchList();
-    expect(screen.getByTestId("open-batch-list")).toHaveTextContent("Saved batches1");
+  /** Tap `button`, which opens the editor over the list. */
+  function openEditor(button: string) {
+    fireEvent.click(screen.getByTestId(button));
+    expect(listShows()).toBe(false);
+  }
 
-    fireEvent.click(screen.getByTestId("phone-back"));
+  /** Go back to the list from the editor. */
+  async function backToList() {
+    fireEvent.click(screen.getByRole("button", { name: "Back to Batches" }));
+    await waitFor(() => expect(listShows()).toBe(true));
+  }
 
-    await waitFor(() => expect(listShows()).toBe(false));
+  it("opens on the list, and on the editor from the current batch, draft and all", async () => {
+    const confirmSpy = vi.spyOn(window, "confirm");
+    await renderList();
+    openEditor("current-batch-open");
+    fireEvent.change(screen.getByTestId("batch-title"), { target: { value: "Draft" } });
+
+    await backToList();
+    expect(screen.getByTestId("current-batch-open")).toHaveTextContent("Draft");
+
+    openEditor("current-batch-open");
+    expect(screen.getByTestId("batch-title")).toHaveValue("Draft");
+    expect(confirmSpy).not.toHaveBeenCalled();
   });
 
-  it("goes back to the editor once a saved batch loads", async () => {
-    await openBatchList();
+  it("has the current batch and New batch alone when signed out", async () => {
+    setSessionEmail(null);
+    setSavedBatches([]);
+    await renderList();
 
-    fireEvent.click(screen.getByTestId("batch-open-7"));
-
-    await waitFor(() => expect(listShows()).toBe(false));
-    expect(screen.getByRole("heading", { name: "Loaded batch" })).toBeInTheDocument();
+    expect(screen.getByTestId("current-batch-open")).toHaveTextContent("Untitled batch");
+    expect(screen.getByTestId("new-batch-button")).toBeInTheDocument();
+    expect(screen.getByTestId("batch-list-empty")).toHaveTextContent("Sign in");
+    openEditor("current-batch-open");
   });
 
-  it("goes back to the editor once a new batch starts", async () => {
-    await openBatchList();
-    fireEvent.click(screen.getByTestId("batch-open-7"));
-    await waitFor(() => expect(listShows()).toBe(false));
-    fireEvent.click(screen.getByTestId("open-batch-list"));
+  it("shows how much of the current batch is weighed", async () => {
+    await renderList();
+    openEditor("batch-open-7");
+    fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
 
-    fireEvent.click(screen.getByTestId("new-batch-button"));
+    expect(screen.getByTestId("current-batch-open")).toHaveTextContent("1 of 1 weighed");
+  });
 
-    await waitFor(() => expect(listShows()).toBe(false));
+  it("opens a saved batch in the editor, moving it from the list to above it", async () => {
+    await renderList();
+    expect(screen.getByTestId("list-count")).toHaveTextContent("2 saved batches");
+
+    openEditor("batch-open-7");
+    expect(screen.getByTestId("batch-title")).toHaveValue("Loaded batch");
+
+    await backToList();
+    const current = within(screen.getByTestId("current-batch-open"));
+    expect(current.getByText("Loaded batch")).toBeInTheDocument();
+    expect(current.getByLabelText("Saved")).toBeInTheDocument();
+    expect(current.getByTestId("favourite-marker")).toBeInTheDocument();
+    expect(screen.queryByTestId("batch-open-7")).not.toBeInTheDocument();
+    expect(screen.getByTestId("batch-open-8")).toBeInTheDocument();
+    expect(screen.getByTestId("list-count")).toHaveTextContent("1 other saved batch");
+  });
+
+  it("says of an empty list that there are no others, with a saved batch above it", async () => {
+    setSavedBatches([SAVED]);
+    await renderList();
+    openEditor("batch-open-7");
+
+    const message = screen.getByTestId("batch-list-empty");
+    expect(message).toHaveTextContent("No other saved batches.");
+    expect(screen.queryByTestId("list-count")).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "loaded" } });
+    expect(message).toHaveTextContent("No other batches match your search.");
+
+    fireEvent.click(screen.getByTestId("favourites-filter"));
+    expect(message).toHaveTextContent("No other favourite batches.");
+  });
+
+  it("opens the editor on a new batch", async () => {
+    await renderList();
+    openEditor("batch-open-7");
+    await backToList();
+
+    openEditor("new-batch-button");
+
     expect(screen.getByTestId("checklist-empty")).toBeInTheDocument();
+    expect(screen.getByTestId("batch-open-7")).toBeInTheDocument();
+  });
+
+  it("comes back as it was left after a reload", async () => {
+    const first = await renderList();
+    openEditor("batch-open-7");
+    first.unmount();
+
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+    expect(listShows()).toBe(false);
+    expect(screen.getByTestId("batch-title")).toHaveValue("Loaded batch");
+
+    await backToList();
   });
 
   it.each([
     ["loading a batch", "batch-open-7"],
     ["starting a new batch", "new-batch-button"],
   ])("stays on the list when unsaved work is kept over %s", async (_, button) => {
-    setLocalStorage(STORAGE_KEYS.recipeStores, [
-      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
-    ]);
     const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
-    render(<MakeRecipeView />);
-    await screen.findByTestId("batch-editor");
-    await addRecipe("slot:0");
-    fireEvent.click(screen.getByTestId("open-batch-list"));
+    await renderList();
+    fireEvent.change(screen.getByTestId("batch-title"), { target: { value: "Draft" } });
 
     fireEvent.click(screen.getByTestId(button));
 
     expect(confirmSpy).toHaveBeenCalledOnce();
     expect(listShows()).toBe(true);
-    confirmSpy.mockRestore();
   });
 });
 

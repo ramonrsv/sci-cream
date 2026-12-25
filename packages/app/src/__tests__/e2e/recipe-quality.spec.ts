@@ -3,7 +3,7 @@ import { test, expect, Page } from "@playwright/test";
 import {
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
-  showSavedBatches,
+  showSearchList,
 } from "@/__tests__/e2e/util";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
@@ -203,12 +203,17 @@ test.describe("Batch quality signals", () => {
     await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/make-recipe");
-    await showSavedBatches(page);
+    await showSearchList(page);
   }
 
-  /** The saved-batch list entry whose title is `name`. */
+  /** The entry for the batch titled `name`, which a phone shows above the list while it's open. */
   function listItem(page: Page, name: string) {
-    return page.getByTestId("batch-list").locator("li").filter({ hasText: name }).first();
+    return page
+      .getByTestId("batch-list")
+      .locator("li")
+      .or(page.getByTestId("current-batch"))
+      .filter({ hasText: name })
+      .first();
   }
 
   test("shows the seeded star in the batch list", async ({ page }) => {
@@ -248,10 +253,10 @@ test.describe("Batch quality signals", () => {
 
     try {
       await page.reload();
-      await showSavedBatches(page);
+      await showSearchList(page);
       await expect(listItem(page, UNSTARRED).getByTestId("favourite-marker")).toBeVisible();
     } finally {
-      await showSavedBatches(page);
+      await showSearchList(page);
       await listItem(page, UNSTARRED).getByRole("button").click();
       await expect(page.getByTestId("favourite-toggle")).toBeVisible();
       await page.getByTestId("favourite-toggle").click();

@@ -126,7 +126,6 @@ describe("ListDetailShell on a phone", () => {
         list={<div data-testid="item-0">Item 0</div>}
         detail={<div data-testid="panel" />}
         phoneSide="list"
-        phoneListBar={<div data-testid="list-bar" />}
         phoneDetailBar={<div data-testid="detail-bar" />}
         {...props}
       />
@@ -154,16 +153,14 @@ describe("ListDetailShell on a phone", () => {
     expect(screen.getByTestId("item-0")).toBeInTheDocument();
   });
 
-  it("shows its bars on a phone alone", () => {
+  it("shows its bar on a phone alone", () => {
     render(phoneShell());
-    // The class keeps the served page from showing them on a wider viewport before it hydrates
-    expect(screen.getByTestId("list-bar").parentElement).toHaveClass("md:hidden");
+    // The class keeps the served page from showing it on a wider viewport before it hydrates
     expect(screen.getByTestId("detail-bar").parentElement).toHaveClass("md:hidden");
     cleanup();
 
     stubWideViewport();
     render(phoneShell());
-    expect(screen.queryByTestId("list-bar")).not.toBeInTheDocument();
     expect(screen.queryByTestId("detail-bar")).not.toBeInTheDocument();
   });
 
