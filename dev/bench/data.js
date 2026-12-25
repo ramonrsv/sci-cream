@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798175881600,
+  "lastUpdate": 1798175965884,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -898888,6 +898888,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.34%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "74c7fb4af68442fd2863e83d09705cf744358967",
+          "message": "Open the admin bar on phones in the report test\n\nThe test for the seeded open report looks for the Reports link in the\nadmin rail, to check its count. On a phone, the closed \"Admin sections\"\nbar hides that link, so the test failed on both mobile projects.\n\nOn a phone, it now checks the count on the closed bar, then opens the\nbar before checking the link.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:14:18-05:00",
+          "tree_id": "8e03eefe7ce8c7c35108a072e9c9574805b510a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/74c7fb4af68442fd2863e83d09705cf744358967"
+        },
+        "date": 1798175857813,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 89274,
+            "range": "±1.71%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 651172,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 67293,
+            "range": "±1.98%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1384188,
+            "range": "±2.24%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
