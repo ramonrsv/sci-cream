@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798199654443,
+  "lastUpdate": 1798199780879,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1038353,6 +1038353,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 808,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "543575a7c4d1ab0b32f5df9444d06d7ad86c299d",
+          "message": "Open Make on its batch list on phones\n\nOn a phone, Make opened on its editor, with the saved batches behind a\nbutton, while Recipes and Ingredients open on their list. It now opens\non its list too, and the editor opens over it, from the current batch,\na saved one, or New batch. Back returns to the list, and a reload\nleaves the page as it was.\n\nThe batch in the editor heads the list, with its save state and how\nmuch is weighed, so a draft is always a tap away. A saved batch open\nthere leaves the list, which then counts only the others, so it never\nshows twice. The wide layout is unchanged.\n\nListDetailShell loses phoneListBar, which only Make used.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:25:59-05:00",
+          "tree_id": "f08582840d343e8ed1ffc48932dada5b37d2da24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
+        },
+        "date": 1798199599862,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.19,
+            "range": "7.85",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.61,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.56,
+            "range": "6.15",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.19,
+            "range": "7.96",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.9,
+            "range": "0.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6473.9,
+            "range": "7.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1314.53,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6624,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6246.4,
+            "range": "7.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1325.96,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
