@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798199563384,
+  "lastUpdate": 1798199600915,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -903383,6 +903383,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.50%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "543575a7c4d1ab0b32f5df9444d06d7ad86c299d",
+          "message": "Open Make on its batch list on phones\n\nOn a phone, Make opened on its editor, with the saved batches behind a\nbutton, while Recipes and Ingredients open on their list. It now opens\non its list too, and the editor opens over it, from the current batch,\na saved one, or New batch. Back returns to the list, and a reload\nleaves the page as it was.\n\nThe batch in the editor heads the list, with its save state and how\nmuch is weighed, so a draft is always a tap away. A saved batch open\nthere leaves the list, which then counts only the others, so it never\nshows twice. The wide layout is unchanged.\n\nListDetailShell loses phoneListBar, which only Make used.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:25:59-05:00",
+          "tree_id": "f08582840d343e8ed1ffc48932dada5b37d2da24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
+        },
+        "date": 1798199421799,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45179,
+            "range": "±0.96%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 433141,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33705,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 808177,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
