@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798200843279,
+  "lastUpdate": 1798200892666,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -843287,6 +843287,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 737.38,
             "range": "27.58",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "543575a7c4d1ab0b32f5df9444d06d7ad86c299d",
+          "message": "Open Make on its batch list on phones\n\nOn a phone, Make opened on its editor, with the saved batches behind a\nbutton, while Recipes and Ingredients open on their list. It now opens\non its list too, and the editor opens over it, from the current batch,\na saved one, or New batch. Back returns to the list, and a reload\nleaves the page as it was.\n\nThe batch in the editor heads the list, with its save state and how\nmuch is weighed, so a draft is always a tap away. A saved batch open\nthere leaves the list, which then counts only the others, so it never\nshows twice. The wide layout is unchanged.\n\nListDetailShell loses phoneListBar, which only Make used.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:25:59-05:00",
+          "tree_id": "f08582840d343e8ed1ffc48932dada5b37d2da24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
+        },
+        "date": 1798200713166,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 40.63,
+            "range": "5.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.38,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.25,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2547.63,
+            "range": "68.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 407.63,
+            "range": "12.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 424,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 808.25,
+            "range": "13.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38856.25,
+            "range": "119.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.13,
+            "range": "1.10",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 58.3,
+            "range": "20.25",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 64.33,
+            "range": "27.34",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 750.63,
+            "range": "20.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 127.88,
+            "range": "3.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 74.38,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13.38,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 14,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 99.38,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 133.13,
+            "range": "7.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 56.45,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 37.32,
+            "range": "0.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 780.88,
+            "range": "21.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 832.88,
+            "range": "35.16",
             "unit": "ms"
           }
         ]
