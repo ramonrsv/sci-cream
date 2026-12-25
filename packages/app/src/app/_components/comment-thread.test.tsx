@@ -158,7 +158,10 @@ describe("CommentThread opened at a link's fragment", () => {
     window.history.replaceState(null, "", "#comment-2");
     await renderThread();
 
-    expect(scrollIntoView.mock.contexts).toEqual([screen.getByTestId("comment-2")]);
+    // The scroll is an effect of the thread's render, so it can land just after the thread shows
+    await waitFor(() =>
+      expect(scrollIntoView.mock.contexts).toEqual([screen.getByTestId("comment-2")]),
+    );
   });
 
   it("does not scroll again when the thread is re-fetched", async () => {
