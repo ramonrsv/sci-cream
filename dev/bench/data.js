@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798176041321,
+  "lastUpdate": 1798176047452,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1051574,6 +1051574,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7febfe97cc60ed9001fec4e825dca25cd0303a81"
         },
         "date": 1798157332648,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "74c7fb4af68442fd2863e83d09705cf744358967",
+          "message": "Open the admin bar on phones in the report test\n\nThe test for the seeded open report looks for the Reports link in the\nadmin rail, to check its count. On a phone, the closed \"Admin sections\"\nbar hides that link, so the test failed on both mobile projects.\n\nOn a phone, it now checks the count on the closed bar, then opens the\nbar before checking the link.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:14:18-05:00",
+          "tree_id": "8e03eefe7ce8c7c35108a072e9c9574805b510a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/74c7fb4af68442fd2863e83d09705cf744358967"
+        },
+        "date": 1798176046002,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
