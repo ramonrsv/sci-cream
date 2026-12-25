@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798180780162,
+  "lastUpdate": 1798180880301,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -901585,6 +901585,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.32%",
             "unit": "ops/sec",
             "extra": "86 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9",
+          "message": "Open search entries full screen on phones\n\nOn a phone, `/recipes`, `/ingredients`, and `/make-recipe` stacked the\nlist over the details, so the list showed about three entries and the\ndetails started halfway down the screen.\n\nBelow `md`, one side now fills the screen under the header at a time.\nOn the recipe and ingredient pages the list shows first, and a tapped\nentry opens over it, with a button back to the list, and buttons to\nthe previous and next entries, the next one by name. The make page\nopens on the batch editor, with a button to the saved batches, and\nreturns to the editor once one loads. Wider screens keep the two\ncolumns as they were.\n\n`ListDetailShell` hides the other side with CSS and stays one render\ntree, so the query, filters, and scroll position are there on going\nback, and a resize remounts nothing. The new `useHistoryLayer` hook\ngives the opened side a history entry, so the browser's Back closes\nit, and Forward opens it again. `useIsNarrow` decides what CSS can't,\nsuch as whether a tap opens the entry over the list.\n\nThe browser tests that use these lists go back to the list first on a\nphone, and `phone-search.spec.ts` covers the new steps.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T01:00:32-05:00",
+          "tree_id": "f36a0b722b520b1fa352c1bf1f5a3750db5ee312",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9"
+        },
+        "date": 1798180701073,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43016,
+            "range": "±0.99%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 428860,
+            "range": "±2.58%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32516,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 808051,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
