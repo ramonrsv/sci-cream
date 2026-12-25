@@ -17,6 +17,8 @@ import {
 } from "drizzle-orm/pg-core";
 
 import { COMMENT_SUBJECT_TYPES } from "@/lib/comments/subject";
+import { AnnouncementAudience } from "@/lib/notifications/announcement-audience";
+import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 import { Rating } from "@/lib/rating";
 
 import { Category } from "@workspace/sci-cream/enums";
@@ -278,3 +280,111 @@ export const commentReportsTable = pgTable(
 
 export type CommentReportInsert = typeof commentReportsTable.$inferInsert;
 export type CommentReportSelect = typeof commentReportsTable.$inferSelect;
+
+/** PostgreSQL enum type for why a user hears of a comment, from `CommentNotificationKind`. */
+export const commentNotificationKindEnum = pgEnum(
+  "comment_notification_kind",
+  CommentNotificationKind,
+);
+
+/**
+ * Drizzle ORM table definition for one user's notification about a comment.
+ *
+ * One row per recipient, written in the transaction that posts the comment or files the report, so
+ * a notification never names a comment that failed to land. The unique key holds one row per
+ * recipient, kind and comment: a second report on the same comment refreshes the admin's row
+ * rather than adding one. `actor` is whoever caused it — the comment's author, or the reporter.
+ *
+ * Deleting the comment takes its notifications with it; a tombstone keeps them, so readers filter
+ * on the comment's `deletedAt` rather than relying on the cascade.
+ */
+export const commentNotificationsTable = pgTable(
+  "comment_notifications",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    recipient: integer()
+      .notNull()
+      .references(() => usersTable.id),
+    kind: commentNotificationKindEnum().notNull(),
+    commentId: integer("comment_id")
+      .notNull()
+      .references(() => commentsTable.id, { onDelete: "cascade" }),
+    actor: integer()
+      .notNull()
+      .references(() => usersTable.id),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    /** Null until the recipient reads it, or until the report it is about is resolved. */
+    readAt: timestamp("read_at"),
+  },
+  (table) => [
+    unique("comment_notifications_recipient_kind_comment_key").on(
+      table.recipient,
+      table.kind,
+      table.commentId,
+    ),
+    index("comment_notifications_recipient_idx").on(table.recipient, table.createdAt),
+    index("comment_notifications_unread_idx")
+      .on(table.recipient)
+      .where(sql`${table.readAt} IS NULL`),
+    index("comment_notifications_comment_idx").on(table.commentId),
+  ],
+);
+
+export type CommentNotificationInsert = typeof commentNotificationsTable.$inferInsert;
+export type CommentNotificationSelect = typeof commentNotificationsTable.$inferSelect;
+
+/** PostgreSQL enum type for who an announcement is shown to, from `AnnouncementAudience`. */
+export const announcementAudienceEnum = pgEnum("announcement_audience", AnnouncementAudience);
+
+/**
+ * Drizzle ORM table definition for an announcement shown to many users at once.
+ *
+ * One row per announcement rather than one per recipient, so a send costs a single insert however
+ * many users there are. A user sees those made after their account was, so a new user does not
+ * open to a backlog. `sourceKey` makes an automatic announcement idempotent: a blog post is
+ * announced under `blog:<slug>`, and inserting it again does nothing. A manual send has none.
+ *
+ * `href` is an in-app path; the check keeps an announcement from sending anyone off-site.
+ */
+export const announcementsTable = pgTable(
+  "announcements",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    audience: announcementAudienceEnum().notNull().default(AnnouncementAudience.Everyone),
+    title: text().notNull(),
+    body: text(),
+    href: text(),
+    sourceKey: text("source_key").unique(),
+    /** The admin who sent it, or null for one the app made itself, such as a blog post's. */
+    createdBy: integer("created_by").references(() => usersTable.id),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("announcements_created_idx").on(table.createdAt),
+    check("announcements_title_len", sql`char_length(${table.title}) BETWEEN 1 AND 120`),
+    check("announcements_body_len", sql`char_length(${table.body}) <= 1000`),
+    // A path starting `//` or `/\` is read by browsers as another site's address.
+    check("announcements_href_in_app", sql`${table.href} ~ '^/(?![/\\\\])'`),
+  ],
+);
+
+export type AnnouncementInsert = typeof announcementsTable.$inferInsert;
+export type AnnouncementSelect = typeof announcementsTable.$inferSelect;
+
+/** Drizzle ORM table definition for a user having read an announcement. */
+export const announcementReadsTable = pgTable(
+  "announcement_reads",
+  {
+    announcementId: integer("announcement_id")
+      .notNull()
+      .references(() => announcementsTable.id, { onDelete: "cascade" }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => usersTable.id),
+    readAt: timestamp("read_at").defaultNow().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.announcementId, table.userId] })],
+);
+
+export type AnnouncementReadInsert = typeof announcementReadsTable.$inferInsert;
+export type AnnouncementReadSelect = typeof announcementReadsTable.$inferSelect;

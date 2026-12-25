@@ -50,6 +50,13 @@
       "when": 1797879647959,
       "tag": "0006_add_tracking_opt_out",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797964524515,
+      "tag": "0007_add_notifications",
+      "breakpoints": true
     }
   ]
 }
