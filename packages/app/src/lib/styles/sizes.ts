@@ -151,6 +151,8 @@ export const SEARCH_PICKER_ICON_SIZE = 15;
 export const RECIPE_PICKER_OPTION_ICON_SIZE = 14;
 /** Icon size (px) on the batch builder's Add recipe button, beside its `text-sm` label. */
 export const BATCH_ADD_RECIPE_ICON_SIZE = 14;
+/** Icon size (px) on the New batch button above the saved batches, beside its `text-sm` label. */
+export const NEW_BATCH_ICON_SIZE = 14;
 /**
  * Width of the Add recipe picker on wider screens: the button's, up to 400px, so a recipe's
  * qualifier stays near its name. A width, not a max-width, since the popup's anchoring sets an

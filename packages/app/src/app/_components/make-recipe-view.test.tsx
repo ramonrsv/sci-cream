@@ -509,6 +509,17 @@ describe("MakeRecipeView — saving a batch", () => {
     expect(createUserBatch).toHaveBeenCalledTimes(1);
   });
 
+  it("offers New batch above the list, not in the editor, signed out with none saved", async () => {
+    render(<MakeRecipeView />);
+    const editor = await screen.findByTestId("batch-editor");
+
+    const button = screen.getByRole("button", { name: "New batch" });
+    expect(editor).not.toContainElement(button);
+    expect(button.compareDocumentPosition(screen.getByTestId("batch-list-empty"))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
   it("confirms before New batch discards an unsaved draft, keeping it on dismiss", async () => {
     render(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
@@ -1020,7 +1031,22 @@ describe("MakeRecipeView — on a phone", () => {
     expect(screen.getByRole("heading", { name: "Loaded batch" })).toBeInTheDocument();
   });
 
-  it("stays on the list when unsaved work is kept over loading a batch", async () => {
+  it("goes back to the editor once a new batch starts", async () => {
+    await openBatchList();
+    fireEvent.click(screen.getByTestId("batch-open-7"));
+    await waitFor(() => expect(listShows()).toBe(false));
+    fireEvent.click(screen.getByTestId("open-batch-list"));
+
+    fireEvent.click(screen.getByTestId("new-batch-button"));
+
+    await waitFor(() => expect(listShows()).toBe(false));
+    expect(screen.getByTestId("checklist-empty")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["loading a batch", "batch-open-7"],
+    ["starting a new batch", "new-batch-button"],
+  ])("stays on the list when unsaved work is kept over %s", async (_, button) => {
     setLocalStorage(STORAGE_KEYS.recipeStores, [
       { name: "My Gelato", serializedRows: "Whole Milk\t500" },
     ]);
@@ -1030,7 +1056,7 @@ describe("MakeRecipeView — on a phone", () => {
     await addRecipe("slot:0");
     fireEvent.click(screen.getByTestId("open-batch-list"));
 
-    fireEvent.click(screen.getByTestId("batch-open-7"));
+    fireEvent.click(screen.getByTestId(button));
 
     expect(confirmSpy).toHaveBeenCalledOnce();
     expect(listShows()).toBe(true);

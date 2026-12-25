@@ -30,7 +30,11 @@ import {
 import { type Batch, batchChecklistKey, todayIsoDate, touchChecklist } from "@/lib/batch/batch";
 import { deleteUserBatch, setUserBatchFavourite, type SavedBatchJson } from "@/lib/data/batches";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
-import { DETAIL_PANEL_ACTION_ICON_SIZE, PHONE_BAR_ICON_SIZE } from "@/lib/styles/sizes";
+import {
+  DETAIL_PANEL_ACTION_ICON_SIZE,
+  NEW_BATCH_ICON_SIZE,
+  PHONE_BAR_ICON_SIZE,
+} from "@/lib/styles/sizes";
 import { ActionError } from "@/app/_elements/action-error";
 import { DATA_ERROR_MESSAGES, type DataError, type Result } from "@/lib/result";
 import { useSessionResources } from "@/lib/resources/session";
@@ -80,9 +84,10 @@ function BatchErrorNotice({ message }: { message: string }) {
  *
  * Owner mode (no fragment) pairs a saved-batch list with a batch editor built from slots and saved
  * recipes; selecting a saved batch loads it into the editor to weigh, re-save, or fork. On a phone
- * the editor fills the screen, and a button opens the list over it, until one loads. Link mode
- * decodes a batch from the fragment, which never reaches the server, and shows the same checklist
- * read-only. Both render the same checklist from one {@link Batch}. No WASM: only names and grams.
+ * the editor fills the screen, and a button opens the list over it, until a batch loads or a new
+ * one starts. Link mode decodes a batch from the fragment, which never reaches the server, and
+ * shows the same checklist read-only. Both render the same checklist from one {@link Batch}. No
+ * WASM: only names and grams.
  */
 export function MakeRecipeView() {
   const [state, setState] = useState<ViewState>({ status: "decoding" });
@@ -175,6 +180,7 @@ export function MakeRecipeView() {
   const handleNewBatch = () => {
     if (!confirmDiscard("start a new batch")) return;
     setSelection(makeEmptySelection());
+    batchListLayer.close();
   };
 
   /**
@@ -297,16 +303,6 @@ export function MakeRecipeView() {
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <button
-            type="button"
-            onClick={handleNewBatch}
-            className="action-button px-2 py-0.5 text-sm"
-            title="New batch"
-            aria-label="New batch"
-            data-testid="new-batch-button"
-          >
-            <FilePlus2 size={iconSize} />
-          </button>
           <SaveBatchAction
             batch={batch}
             signedIn={signedIn}
@@ -365,14 +361,24 @@ export function MakeRecipeView() {
           <FavouritesFilter favouritesFilterState={favouritesFilterState} iconSize={iconSize} />
         }
         listHeader={
-          signedIn &&
-          savedBatches.length > 0 && (
-            <ListCount
-              shown={filteredSavedBatches.length}
-              total={savedBatches.length}
-              noun={["saved batch", "saved batches"]}
-            />
-          )
+          <>
+            <button
+              type="button"
+              onClick={handleNewBatch}
+              className="action-button border-brd flex shrink-0 items-center justify-center gap-1.5 px-2 py-1 font-medium max-md:h-10"
+              data-testid="new-batch-button"
+            >
+              <FilePlus2 size={NEW_BATCH_ICON_SIZE} aria-hidden />
+              New batch
+            </button>
+            {signedIn && savedBatches.length > 0 && (
+              <ListCount
+                shown={filteredSavedBatches.length}
+                total={savedBatches.length}
+                noun={["saved batch", "saved batches"]}
+              />
+            )}
+          </>
         }
         list={
           <BatchList

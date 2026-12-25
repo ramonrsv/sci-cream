@@ -103,6 +103,25 @@ test.describe("Search pages on a phone", () => {
     await expect(page).toHaveURL(/\/make-recipe$/);
   });
 
+  test("New batch, above the saved batches, goes back to an empty editor", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await waitForHydration(page);
+    const title = page.getByTestId("batch-title");
+    await title.fill("Draft name");
+    await showSavedBatches(page);
+
+    // Keeping the unsaved draft stays on the list
+    page.once("dialog", (dialog) => void dialog.dismiss());
+    await page.getByTestId("new-batch-button").click();
+    await expect(searchInput(page)).toBeVisible();
+    await expect(page.getByTestId("batch-editor")).toBeHidden();
+
+    page.once("dialog", (dialog) => void dialog.accept());
+    await page.getByTestId("new-batch-button").click();
+    await expect(page.getByTestId("batch-editor")).toBeVisible();
+    await expect(title).toHaveValue("");
+  });
+
   test("turning the phone to a wider screen shows both sides, keeping the entry", async ({
     page,
   }) => {
