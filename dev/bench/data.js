@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798177866695,
+  "lastUpdate": 1798177914854,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1086570,6 +1086570,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (packed)",
             "value": 814.32,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44e4d27f956ed2751e1580df2d3f02ccf9b4f09",
+          "message": "Fix the clippy warnings new in Rust 1.101\n\n`unnecessary_lazy_evaluations` now also flags `map_or_else` where\n`map_or` would do, as in `row_weights` and `SweetenerSpec`. Both\ndefaults are trivial, so they now use `map_or`.\n\n`doc_markdown` takes \"FoodData\" for code. Until 1.101 it missed the\nword where several of an item's `include_str!` references contain it,\nas in the cocoa, whey, and nut constants, since the compiler couldn't\ntell which one to point at. `clippy.toml` now lists it as a proper\nname, which replaces the 19 suppressions that covered only that word.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:47:06-05:00",
+          "tree_id": "9ad2621846c0092940f89148585ea173f6836bd3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44e4d27f956ed2751e1580df2d3f02ccf9b4f09"
+        },
+        "date": 1798177771623,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.91,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.26,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.35,
             "unit": "KB"
           },
           {
