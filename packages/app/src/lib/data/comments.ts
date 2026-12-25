@@ -1,8 +1,9 @@
 "use server";
 
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, exists, isNull, lt, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
+import { COMMENTS_PAGE_SIZE } from "@/lib/admin";
 import {
   COMMENT_RATE_LIMIT,
   COMMENT_RATE_WINDOW_MINUTES,
@@ -40,6 +41,24 @@ import { log } from "@/lib/log";
 
 const action = makeAction(log.child({ mod: "data/comments" }));
 
+/** A comment read outside its thread, with the subject it was left on. */
+type CommentWithSubjectJson = CommentJson & { subjectType: CommentSubjectType; subjectKey: string };
+
+/** One comment of the admin console's list, which spans every subject. */
+export type ListedCommentJson = CommentWithSubjectJson & {
+  /** The byline of the comment this one replies to; absent for a root comment. */
+  replyTo?: string;
+  /** Whether a report on it is open. A withdrawn comment's reports stay open until resolved. */
+  reported: boolean;
+};
+
+/** One page of the admin console's list of comments. */
+export type CommentListJson = {
+  comments: ListedCommentJson[];
+  /** What to pass as `before` for the page after this one; absent on the last page. */
+  next?: number;
+};
+
 /** One open report joined to the comment it is about, for the moderation queue. */
 export type OpenReportJson = {
   commentId: number;
@@ -49,7 +68,7 @@ export type OpenReportJson = {
   /** ISO 8601, stringified server-side so the payload stays serializable. */
   createdAt: string;
   /** The reported comment, or `undefined` if it has since been hard-deleted. */
-  comment?: CommentJson & { subjectType: CommentSubjectType; subjectKey: string };
+  comment?: CommentWithSubjectJson;
 };
 
 /** Convert a `comments` row to its wire shape. The author's email is never part of it. */
@@ -375,6 +394,66 @@ export async function fetchOpenReports(): Promise<Result<OpenReportJson[]>> {
       }),
     })),
   );
+}
+
+/**
+ * One page of every comment on every subject, newest first, replies and tombstones included.
+ *
+ * Admin only. `before` is the `next` of the page above, and leaving it out reads the first page.
+ * It is a comment's id rather than a count to skip, so a comment posted or purged between two
+ * pages neither repeats nor hides another. Ids are handed out in posting order, so they sort by
+ * age as `createdAt` does, but without ties, and through the primary key's index.
+ */
+export async function fetchAllComments(before?: number): Promise<Result<CommentListJson>> {
+  const act = action("fetchAllComments");
+
+  const admin = await requireAdmin();
+  if (!admin) return act.refuse(DataError.Forbidden);
+
+  // The query joins each table twice: for the comment, and for the one it replies to.
+  const parents = alias(commentsTable, "parents");
+  const parentAuthors = alias(usersTable, "parent_authors");
+
+  const openReports = db
+    .select({ reporter: commentReportsTable.reporter })
+    .from(commentReportsTable)
+    .where(
+      and(
+        eq(commentReportsTable.commentId, commentsTable.id),
+        isNull(commentReportsTable.resolvedAt),
+      ),
+    );
+
+  // One row past the page tells whether another page follows.
+  const rows = await db
+    .select({
+      comment: commentsTable,
+      authorDisplayName: usersTable.name,
+      replyTo: parentAuthors.name,
+      reported: sql<boolean>`${exists(openReports)}`,
+    })
+    .from(commentsTable)
+    .innerJoin(usersTable, eq(usersTable.id, commentsTable.author))
+    .leftJoin(parents, eq(parents.id, commentsTable.parentId))
+    .leftJoin(parentAuthors, eq(parentAuthors.id, parents.author))
+    .where(before === undefined ? undefined : lt(commentsTable.id, before))
+    .orderBy(desc(commentsTable.id))
+    .limit(COMMENTS_PAGE_SIZE + 1);
+
+  const comments = rows
+    .slice(0, COMMENTS_PAGE_SIZE)
+    .map(({ comment, authorDisplayName, replyTo, reported }) => ({
+      ...toCommentJson(comment, authorDisplayName),
+      subjectType: comment.subjectType,
+      subjectKey: comment.subjectKey,
+      ...(replyTo != null && { replyTo }),
+      reported,
+    }));
+
+  return ok({
+    comments,
+    ...(rows.length > COMMENTS_PAGE_SIZE && { next: comments[comments.length - 1].id }),
+  });
 }
 
 /** Close one report, leaving the comment itself alone. Admin only. */

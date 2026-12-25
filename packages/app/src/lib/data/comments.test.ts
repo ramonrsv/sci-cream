@@ -1,5 +1,5 @@
 import { expect, test, describe, beforeAll, beforeEach, afterEach, vi } from "vitest";
-import { and, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
 
 /**
  * Integration tests for the comment actions, against a real Postgres.
@@ -28,11 +28,13 @@ const {
   purgeComment,
   reportComment,
   fetchOpenReports,
+  fetchAllComments,
   resolveReport,
 } = await import("@/lib/data/comments");
 
 const { COMMENT_RATE_LIMIT, MAX_COMMENT_BODY_CHARS, CommentDeletion, CommentError } =
   await import("@/lib/comments/comments");
+const { COMMENTS_PAGE_SIZE } = await import("@/lib/admin");
 const { DataError } = await import("@/lib/result");
 const { commentReportsTable, commentsTable, usersTable } = await import("@/lib/database/schema");
 const { db } = await import("@/lib/database/client");
@@ -748,7 +750,7 @@ describe("reportComment", () => {
 });
 
 // ---------------------------------------------------------------------------
-// fetchOpenReports / resolveReport
+// fetchOpenReports / fetchAllComments / resolveReport
 // ---------------------------------------------------------------------------
 
 describe("fetchOpenReports", () => {
@@ -797,6 +799,169 @@ describe("fetchOpenReports", () => {
 
     const reports = expectOk(await fetchOpenReports());
     expect(reports.some((r) => r.commentId === id)).toBe(false);
+  });
+});
+
+describe("fetchAllComments", () => {
+  /** Insert `count` comments, returning their ids newest first, as the list has them. */
+  async function insertMany(count: number): Promise<number[]> {
+    const author = await userId(TEST_USER_B.email);
+    const rows = await db
+      .insert(commentsTable)
+      .values(
+        Array.from({ length: count }, (_, i) => ({
+          subjectType: SUBJECT.type,
+          subjectKey: SUBJECT.key,
+          author,
+          body: `comment ${i}`,
+        })),
+      )
+      .returning();
+    return rows.map((row) => row.id).sort((a, b) => b - a);
+  }
+
+  /** One page of the list, as its ids and what the next page is asked for with. */
+  async function fetchIds(before?: number) {
+    const { comments, next } = expectOk(await fetchAllComments(before));
+    return { ids: comments.map((c) => c.id), next };
+  }
+
+  test("refuses an anonymous reader", async () => {
+    expectRefused(await fetchAllComments(), DataError.Forbidden);
+  });
+
+  test("refuses a signed-in non-admin", async () => {
+    signInAs(TEST_USER_B.email);
+    expectRefused(await fetchAllComments(), DataError.Forbidden);
+  });
+
+  test("lists every subject's comments newest first, naming what each is on", async () => {
+    await insertComment(SUBJECT, TEST_USER_A.email, "on overview");
+    await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, "on the blog");
+
+    signInAs(TEST_USER_A.email);
+    const { comments } = expectOk(await fetchAllComments());
+
+    expect(comments.slice(0, 2)).toMatchObject([
+      {
+        body: "on the blog",
+        authorDisplayName: TEST_USER_B.name,
+        subjectType: "blog",
+        subjectKey: "welcome",
+      },
+      {
+        body: "on overview",
+        authorDisplayName: TEST_USER_A.name,
+        subjectType: SUBJECT.type,
+        subjectKey: SUBJECT.key,
+      },
+    ]);
+  });
+
+  test("names who a reply answers, and no one for a root", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_A.email, "root");
+    await insertComment(SUBJECT, TEST_USER_B.email, "reply", root);
+
+    signInAs(TEST_USER_A.email);
+    const [reply, answered] = expectOk(await fetchAllComments()).comments;
+
+    expect(reply).toMatchObject({ parentId: root, replyTo: TEST_USER_A.name });
+    expect(answered.id).toBe(root);
+    expect(answered).not.toHaveProperty("replyTo");
+  });
+
+  test("keeps a tombstone in the list, with its deletion named", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+    const reply = await insertComment(SUBJECT, TEST_USER_B.email, "reply", root);
+
+    signInAs(TEST_USER_A.email);
+    await deleteComment(reply);
+
+    const [newest] = expectOk(await fetchAllComments()).comments;
+    expect(newest).toMatchObject({ id: reply, body: "", deletion: CommentDeletion.Moderator });
+  });
+
+  test("marks a comment as reported while a report on it is open", async () => {
+    const id = await insertComment(SUBJECT, TEST_USER_B.email, "reported twice");
+    const reporters = [await userId(TEST_USER_A.email), await userId(TEST_USER_B.email)];
+    await db
+      .insert(commentReportsTable)
+      .values(reporters.map((reporter) => ({ commentId: id, reporter })));
+    await insertComment(SUBJECT, TEST_USER_B.email, "never reported");
+
+    signInAs(TEST_USER_A.email);
+    const newestTwo = async () =>
+      expectOk(await fetchAllComments())
+        .comments.slice(0, 2)
+        .map(({ body, reported }) => ({ body, reported }));
+
+    const unreported = { body: "never reported", reported: false };
+    expect(await newestTwo()).toEqual([unreported, { body: "reported twice", reported: true }]);
+
+    await resolveReport(id, reporters[0]);
+    expect(await newestTwo()).toEqual([unreported, { body: "reported twice", reported: true }]);
+
+    await resolveReport(id, reporters[1]);
+    expect(await newestTwo()).toEqual([unreported, { body: "reported twice", reported: false }]);
+  });
+
+  test("never includes an email", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_A.email, "root");
+    await insertComment(SUBJECT, TEST_USER_B.email, "reply", root);
+
+    signInAs(TEST_USER_A.email);
+    const list = JSON.stringify(expectOk(await fetchAllComments()));
+    expect(list).not.toContain(TEST_USER_A.email);
+    expect(list).not.toContain(TEST_USER_B.email);
+  });
+
+  test("reaches every comment once, page by page", async () => {
+    await insertMany(2 * COMMENTS_PAGE_SIZE);
+    const all = await db
+      .select({ id: commentsTable.id })
+      .from(commentsTable)
+      .orderBy(desc(commentsTable.id));
+
+    signInAs(TEST_USER_A.email);
+    const pages = [await fetchIds()];
+    for (let next = pages[0].next; next !== undefined; next = pages[pages.length - 1].next) {
+      pages.push(await fetchIds(next));
+    }
+
+    expect(pages.flatMap((page) => page.ids)).toEqual(all.map((row) => row.id));
+    expect(pages.slice(0, -1).every((page) => page.ids.length === COMMENTS_PAGE_SIZE)).toBe(true);
+  });
+
+  test("offers no next page when the last one is exactly full", async () => {
+    // Asked for from just above the oldest page's worth of comments, whatever else is stored.
+    await insertMany(COMMENTS_PAGE_SIZE + 1);
+    const oldest = await db
+      .select({ id: commentsTable.id })
+      .from(commentsTable)
+      .orderBy(commentsTable.id)
+      .limit(COMMENTS_PAGE_SIZE + 1);
+
+    signInAs(TEST_USER_A.email);
+    const page = await fetchIds(oldest[COMMENTS_PAGE_SIZE].id);
+    expect(page.ids).toHaveLength(COMMENTS_PAGE_SIZE);
+    expect(page.next).toBeUndefined();
+  });
+
+  test("carries on from the same place as comments come and go", async () => {
+    const ids = await insertMany(COMMENTS_PAGE_SIZE + 2);
+    signInAs(TEST_USER_A.email);
+
+    const first = await fetchIds();
+    expect(first).toEqual({
+      ids: ids.slice(0, COMMENTS_PAGE_SIZE),
+      next: ids[COMMENTS_PAGE_SIZE - 1],
+    });
+
+    await insertComment(SUBJECT, TEST_USER_B.email, "posted meanwhile");
+    await purgeComment(first.next!);
+
+    const second = await fetchIds(first.next);
+    expect(second.ids.slice(0, 2)).toEqual(ids.slice(COMMENTS_PAGE_SIZE));
   });
 });
 
