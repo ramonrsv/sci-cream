@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798200905382,
+  "lastUpdate": 1798200910935,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1058390,6 +1058390,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
         },
         "date": 1798199653070,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "25aa749a04fdbac23633e5c9fe46921602e7ddbf",
+          "message": "Fix a race in the comment scroll test\n\nThe thread scrolls to a linked comment in an effect that can run just\nafter \"Loading comments…\" leaves the page, which is all the test waited\nfor, so it could check for the scroll too early on a busy machine. Wait\nfor the scroll itself.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:30:21-05:00",
+          "tree_id": "b96421502c102da86c4564e33b3ee059b2c4cc90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/25aa749a04fdbac23633e5c9fe46921602e7ddbf"
+        },
+        "date": 1798200909696,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
