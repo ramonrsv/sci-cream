@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798199362025,
+  "lastUpdate": 1798199563384,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1091439,6 +1091439,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/75d91141e0c7dedeeb167e8dc18020e3dbe5e6be"
         },
         "date": 1798198138009,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.91,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.26,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "543575a7c4d1ab0b32f5df9444d06d7ad86c299d",
+          "message": "Open Make on its batch list on phones\n\nOn a phone, Make opened on its editor, with the saved batches behind a\nbutton, while Recipes and Ingredients open on their list. It now opens\non its list too, and the editor opens over it, from the current batch,\na saved one, or New batch. Back returns to the list, and a reload\nleaves the page as it was.\n\nThe batch in the editor heads the list, with its save state and how\nmuch is weighed, so a draft is always a tap away. A saved batch open\nthere leaves the list, which then counts only the others, so it never\nshows twice. The wide layout is unchanged.\n\nListDetailShell loses phoneListBar, which only Make used.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:25:59-05:00",
+          "tree_id": "f08582840d343e8ed1ffc48932dada5b37d2da24",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
+        },
+        "date": 1798199420948,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
