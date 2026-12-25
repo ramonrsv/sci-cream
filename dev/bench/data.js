@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798202410245,
+  "lastUpdate": 1798202521779,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1042271,6 +1042271,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d7c7ca8d80611988ea136f2c58ef33f164106f6",
+          "message": "List every page's comments in the admin console\n\nA Comments page joins the console's rail at `/admin/comments`. It lists\nthe comments of every page, newest first and 25 at a time, each with its\nauthor and time, whether it is edited, a reply, or reported, and the\npage it is on, linked to the comment itself.\n\nDelete and Purge work as they do in the report queue, whose two buttons\nand confirmations move to a component both use. Either one re-reads the\ncomments shown so far, and refreshes the rail's count of open reports.\n\nPage titles are read on the server and handed to the list, as a comment\nstores only its page's key. A page that is gone shows as that key.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T07:19:47-05:00",
+          "tree_id": "8d795fda12a480ce35794b8ed95acf10bed9a118",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d7c7ca8d80611988ea136f2c58ef33f164106f6"
+        },
+        "date": 1798202376425,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.79,
+            "range": "6.49",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.56,
+            "range": "5.27",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.53,
+            "range": "5.27",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 128,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 128,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.11,
+            "range": "6.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.31,
+            "range": "0.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6438.9,
+            "range": "33.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1314.72,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6572,
+            "range": "30.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6225.4,
+            "range": "8.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1326.21,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
