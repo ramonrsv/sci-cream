@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798178009514,
+  "lastUpdate": 1798178152401,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1033769,6 +1033769,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "11.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44e4d27f956ed2751e1580df2d3f02ccf9b4f09",
+          "message": "Fix the clippy warnings new in Rust 1.101\n\n`unnecessary_lazy_evaluations` now also flags `map_or_else` where\n`map_or` would do, as in `row_weights` and `SweetenerSpec`. Both\ndefaults are trivial, so they now use `map_or`.\n\n`doc_markdown` takes \"FoodData\" for code. Until 1.101 it missed the\nword where several of an item's `include_str!` references contain it,\nas in the cocoa, whey, and nut constants, since the compiler couldn't\ntell which one to point at. `clippy.toml` now lists it as a proper\nname, which replaces the 19 suppressions that covered only that word.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:47:06-05:00",
+          "tree_id": "9ad2621846c0092940f89148585ea173f6836bd3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44e4d27f956ed2751e1580df2d3f02ccf9b4f09"
+        },
+        "date": 1798177958326,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 82.84,
+            "range": "6.22",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.89,
+            "range": "5.26",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.84,
+            "range": "5.28",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 169,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 169,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.35,
+            "range": "6.47",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.61,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6483.8,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.4,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6652,
+            "range": "9.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6261.3,
+            "range": "9.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.84,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "16.11",
             "unit": "ms"
           }
         ]
