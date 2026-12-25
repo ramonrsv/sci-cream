@@ -526,7 +526,7 @@ pub fn row_weights(
         let target = target.max(RELATIVE_WEIGHT_FLOOR);
 
         denominator_for(key)
-            .map_or_else(|| 1.0 / target, |denominator| 100.0 / (denominator.max(RATIO_DENOMINATOR_FLOOR) * target))
+            .map_or(1.0 / target, |denominator| 100.0 / (denominator.max(RATIO_DENOMINATOR_FLOOR) * target))
     };
 
     let mut weights: Vec<f64> = targets

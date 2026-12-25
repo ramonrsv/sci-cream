@@ -182,7 +182,6 @@ use crate::{
 #[doc = include_str!("../../docs/references/index/15.md")]
 #[doc = include_str!("../../docs/references/index/514.md")]
 #[doc = include_str!("../../docs/references/index/515.md")]
-#[allow(clippy::doc_markdown)] // false positive on 'FoodData'
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct SweetenerSpec {
@@ -250,12 +249,10 @@ impl ToComposition for SweetenerSpec {
             }
         }
 
-        let (sweeteners, fiber, other_carbohydrates, other_solids) = factor.map_or_else(
-            || (sweeteners, fiber, other_carbohydrates, other_solids),
-            |factor| {
+        let (sweeteners, fiber, other_carbohydrates, other_solids) =
+            factor.map_or((sweeteners, fiber, other_carbohydrates, other_solids), |factor| {
                 (sweeteners.scale(factor), fiber.scale(factor), other_carbohydrates * factor, other_solids * factor)
-            },
-        );
+            });
 
         let solids = SolidsBreakdown::new()
             .carbohydrates(

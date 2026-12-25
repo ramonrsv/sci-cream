@@ -80,7 +80,6 @@ pub enum EggSource {
 /// assert_eq!(comp.get(CompKey::TotalEmulsifiers), 9.31);
 /// # Ok(()) }
 /// ```
-#[allow(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../docs/references/index/2.md")]
 #[doc = include_str!("../../docs/references/index/4.md")]
 #[doc = include_str!("../../docs/references/index/500.md")]

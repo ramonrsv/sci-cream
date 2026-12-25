@@ -28,7 +28,6 @@
 //! solids before the minerals.
 
 #![cfg_attr(coverage, coverage(off))]
-#![expect(clippy::doc_markdown)] // _FoodData_ false positive
 
 use crate::tests::embedded::reconciliation::util::{EXACT_MATCH, Proximates, reconcile_proximates};
 

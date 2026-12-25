@@ -20,7 +20,6 @@ pub const STD_EGG_WHITES_IN_WHOLE_EGG: f64 = 0.65;
 ///
 /// (Clarke, 2004, p. 49)[^4], (Goff & Hartel, 2025, p. 48)[^20], (USDA, 2019,
 /// "Eggs, Grade A, Large, egg yolk")[^500].
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/4.md")]
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/500.md")]
@@ -29,21 +28,18 @@ pub const STD_PROTEIN_IN_EGG_YOLK: f64 = 0.16;
 /// Percentage of protein typically found in egg white
 ///
 /// (USDA, 2019, "Eggs, Grade A, Large, egg white")[^518]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/518.md")]
 pub const STD_PROTEIN_IN_EGG_WHITE: f64 = 0.11;
 
 /// Percentage of fat typically found in egg yolk
 ///
 /// (USDA, 2019, "Eggs, Grade A, Large, egg yolk")[^500]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/500.md")]
 pub const STD_FAT_IN_EGG_YOLK: f64 = 0.288;
 
 /// Percentage of fat typically found in egg white, where under 0.08% is recorded as none
 ///
 /// (USDA, 2019, "Eggs, Grade A, Large, egg white")[^518]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/518.md")]
 pub const STD_FAT_IN_EGG_WHITE: f64 = 0.0;
 
@@ -52,7 +48,6 @@ pub const STD_FAT_IN_EGG_WHITE: f64 = 0.0;
 /// Sources list the total solids content of egg yolks to be between 48-51% by weight; 50% is a
 /// reasonable average of these values (Clarke, 2004, p. 49)[^4], (Goff & Hartel, 2025, p.
 /// 48)[^20], (USDA, 2019, "Eggs, Grade A, Large, egg yolk")[^500].
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/4.md")]
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/500.md")]
@@ -61,7 +56,6 @@ pub const STD_SOLIDS_IN_EGG_YOLK: f64 = 0.50;
 /// Percentage of solids typically found in egg white
 ///
 /// (USDA, 2019, "Eggs, Grade A, Large, egg white")[^518]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/518.md")]
 pub const STD_SOLIDS_IN_EGG_WHITE: f64 = 0.14;
 
@@ -80,7 +74,6 @@ pub const STD_SOLIDS_IN_EGG_WHITE: f64 = 0.14;
 ///     STD_PROTEIN_IN_EGG_YOLK / STD_SOLIDS_IN_EGG_YOLK
 /// );
 /// ```
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/4.md")]
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/500.md")]
@@ -101,7 +94,6 @@ pub const STD_PROTEIN_IN_EGG_YOLK_SOLIDS: f64 = 0.32;
 ///     epsilon = 0.006
 /// );
 /// ```
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/518.md")]
 pub const STD_PROTEIN_IN_EGG_WHITE_SOLIDS: f64 = 0.78;
 
@@ -194,7 +186,6 @@ pub const STD_SATURATED_FAT_IN_EGG_FAT: f64 = 0.28;
 /// 49)[^4], (Goff & Hartel, 2025, p. 84)[^20], (Manley, 2000, 12.3.1 Lecithin)[^68], (Zhao, et
 /// al., 2023, 1. Introduction)[^69], (Palacios, et al., 2020)[^70], (USDA, 2019,
 /// "Eggs, Grade A, Large, egg yolk")[^500]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../docs/references/index/4.md")]
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/68.md")]

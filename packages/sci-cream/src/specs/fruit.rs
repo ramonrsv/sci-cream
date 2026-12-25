@@ -67,7 +67,6 @@ use crate::{
 /// assert_eq!(comp.get(CompKey::PACsgr), 8.887);
 /// # Ok(()) }
 /// ```
-#[allow(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../docs/references/index/501.md")]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]

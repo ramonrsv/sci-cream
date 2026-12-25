@@ -237,7 +237,6 @@ pub const STD_SATURATED_FAT_IN_MILK_FAT: f64 = 0.65;
 /// Percentage of trans fats typically found in milk fat
 ///
 /// (USDA, 2019, "Milk, whole, 3.25% milkfat, with added vitamin D")[^503]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../../../docs/references/index/503.md")]
 pub const STD_TRANS_FAT_IN_MILK_FAT: f64 = 0.035;
 

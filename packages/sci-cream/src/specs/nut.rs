@@ -68,7 +68,6 @@ use crate::composition::CompKey;
 /// assert_eq!(comp.get(CompKey::HF), 69.86);
 /// # Ok(()) }
 /// ```
-#[allow(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../docs/references/index/502.md")]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]

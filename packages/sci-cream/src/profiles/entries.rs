@@ -390,7 +390,6 @@ pub const TIER_FROZEN_YOGURT_REGULAR: &[RangeRule] = &[
 /// 43.9% solids
 ///
 /// (USDA, 2019, "Egg, yolk, raw, frozen, pasteurized")[^547]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[doc = include_str!("../../docs/references/index/547.md")]
 const LEANEST_YOLK_FAT_IN_YOLK_SOLIDS: f64 = 25.1 / (100.0 - 56.1);
 

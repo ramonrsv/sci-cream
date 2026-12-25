@@ -38,7 +38,6 @@
 //! cocoas on specific factors that discount fiber, landing near 220 where Atwater gives over 400.
 
 #![cfg_attr(coverage, coverage(off))]
-#![expect(clippy::doc_markdown)] // _FoodData_ false positive
 
 use std::collections::BTreeSet;
 

@@ -84,7 +84,6 @@ macro_rules! recipe_for_balancing {
 pub use main_recipe;
 pub use recipe_for_balancing;
 
-#[expect(clippy::doc_markdown)] // _FoodData_ false positives
 pub mod ingredients {
     #![doc = include_str!("../data/ingredients/alcohol.md")]
     #![doc = include_str!("../data/ingredients/chocolates.md")]

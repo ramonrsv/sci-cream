@@ -24,7 +24,6 @@ pub(super) const EXACT_MATCH: f64 = EPSILON_8DP;
 /// (USDA, 2024, "FoodData Central Foundation Foods Documentation")[^83]; fiber and sugars are the
 /// carbohydrate subfractions its listings report alongside.
 #[doc = include_str!("../../../../docs/references/index/83.md")]
-#[expect(clippy::doc_markdown)] // _FoodData_ false positive
 #[derive(Copy, Clone, Debug)]
 pub(super) struct Proximates {
     pub(super) water: f64,

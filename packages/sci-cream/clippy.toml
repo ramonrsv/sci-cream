@@ -1,2 +1,5 @@
 # These crates have duplicate versions purely from dependencies themselves
 allowed-duplicate-crates = ["glam", "syn"]
+
+# Proper names `doc_markdown` would take for code; `".."` keeps clippy's own list
+doc-valid-idents = ["FoodData", ".."]
