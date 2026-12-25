@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useCallback, useMemo } from "react";
+import { ReactNode, useCallback, useEffect, useMemo, useRef } from "react";
 
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { leafKey } from "@/lib/storage-keys";
@@ -151,6 +151,7 @@ export function EntitySearch<E>({
   );
   const isNarrow = useIsNarrow();
   const entryLayer = useHistoryLayer(id ?? "entry");
+  const { close: closeEntryLayer } = entryLayer;
   const getEntryKey = useCallback((entry: Tagged<E>) => getTaggedEntryKey(entry, getId), [getId]);
 
   // Filtered in two steps, so a filter row can count what the consumer's filters would let through
@@ -170,6 +171,15 @@ export function EntitySearch<E>({
     selectedEntryKey === null
       ? null
       : (filtered.find((e) => getEntryKey(e) === selectedEntryKey) ?? null);
+
+  // Once the open entry is gone, deleted or filtered out, go back to the list as Back would, or
+  // the next Back would seem to do nothing. One yet to load, on a return to the page, stays open.
+  const hasSelectedEntry = selectedEntry !== null;
+  const hadSelectedEntryRef = useRef(false);
+  useEffect(() => {
+    if (hadSelectedEntryRef.current && !hasSelectedEntry) closeEntryLayer();
+    hadSelectedEntryRef.current = hasSelectedEntry;
+  }, [hasSelectedEntry, closeEntryLayer]);
 
   const sourceOptions: SegmentedToggleOption<EntitySource>[] = [
     { value: EntitySource.All, label: "All" },

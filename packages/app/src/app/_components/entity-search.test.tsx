@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
+import { useState } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
@@ -389,6 +390,10 @@ describe("EntitySearch", () => {
   });
 
   describe("stale selection", () => {
+    // The two-column layout, where the empty detail shows; "on a phone" covers the other
+    beforeEach(stubWideViewport);
+    afterEach(unstubWideViewport);
+
     it("clears the selection once the selected entry drops out of the data (e.g. deleted)", () => {
       const { rerender } = renderShell();
       fireEvent.click(screen.getByRole("button", { name: /Gamma/ }));
@@ -484,13 +489,44 @@ describe("EntitySearch", () => {
       expect(window.history.length).toBe(length);
     });
 
-    it("shows the list again once the open entry is gone", () => {
+    it.each<[string, ShellOverrides]>([
+      ["deleted", { embeddedEntries: [builtinB] }],
+      ["filtered out, as by unstarring it", { matchesFilters: (e) => e.name !== "Alpha" }],
+    ])("goes back to the list once the open entry is %s", async (_, gone) => {
       const { rerender } = renderShell({ id: "test-search" });
       openAlpha();
+      expect(window.history.state).not.toBeNull();
 
-      rerender(shell({ id: "test-search", embeddedEntries: [builtinB] }));
+      rerender(shell({ id: "test-search", ...gone }));
 
       expect(shownSide()).toBe("list");
+      // On the page's own history entry, so the next Back leaves the page
+      await waitFor(() => expect(window.history.state).toBeNull());
+    });
+
+    it("keeps the entry open while returning to the page, until its data loads", () => {
+      /** The page as it was left, with its saved entries yet to load. */
+      function Returning() {
+        const [savedEntries, setSavedEntries] = useState<Entry[]>([]);
+        return (
+          <>
+            <button onClick={() => setSavedEntries([savedA])}>Load</button>
+            {shell({ id: "test-search", savedEntries })}
+          </>
+        );
+      }
+      const back = vi.spyOn(window.history, "back");
+      const { leaveAndReturn } = renderWithRetainedState(shell({ id: "test-search" }));
+      fireEvent.click(screen.getByRole("button", { name: /^Gamma/ }));
+
+      leaveAndReturn(<Returning />);
+      expect(shownSide()).toBe("list");
+      fireEvent.click(screen.getByRole("button", { name: "Load" }));
+
+      expect(shownSide()).toBe("detail");
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Gamma");
+      expect(back).not.toHaveBeenCalled();
+      back.mockRestore();
     });
 
     it("adds no history entry on a wider viewport", () => {

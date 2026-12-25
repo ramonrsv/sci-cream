@@ -1,4 +1,4 @@
-import { test, expect, Page } from "@playwright/test";
+import { devices, test, expect, Page } from "@playwright/test";
 
 import {
   goToPageAndWaitFor,
@@ -100,6 +100,35 @@ test.describe("Recipe quality signals", () => {
 
     await page.getByTestId("favourites-filter").click();
     await expect(listItem(page, UNSTARRED)).toBeVisible();
+  });
+
+  test("on a phone, unstarring among favourites returns to the list", async ({ page }) => {
+    await openRecipes(page);
+    await page.setViewportSize(devices["Pixel 5"].viewport);
+    const list = page.locator('input[type="search"]');
+
+    await page.getByTestId("favourites-filter").click();
+    await select(page, STARRED);
+    await page.getByTestId("favourite-toggle").click();
+
+    try {
+      await expect(list).toBeVisible();
+      await expect(listItem(page, STARRED)).toHaveCount(0);
+
+      // Back on the page's own history entry, so one Back leaves the page
+      const layer = () =>
+        page.evaluate(() => (history.state as { sciCreamLayer?: string }).sciCreamLayer);
+      await expect.poll(layer).toBeUndefined();
+      await page.goBack();
+      await expect(page).not.toHaveURL(/\/recipes$/);
+    } finally {
+      await goToPageAndWaitFor(page, "/recipes");
+      await expect(list).toBeVisible();
+      await page.getByTestId("favourites-filter").click();
+      await select(page, STARRED);
+      await page.getByTestId("favourite-toggle").click();
+      await expect(page.getByTestId("favourite-toggle")).toHaveAttribute("aria-pressed", "true");
+    }
   });
 
   test("keeps the favourites filter switched on across a reload", async ({ page }) => {
