@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798181230727,
+  "lastUpdate": 1798182063222,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -841593,6 +841593,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 712.88,
             "range": "32.57",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9",
+          "message": "Open search entries full screen on phones\n\nOn a phone, `/recipes`, `/ingredients`, and `/make-recipe` stacked the\nlist over the details, so the list showed about three entries and the\ndetails started halfway down the screen.\n\nBelow `md`, one side now fills the screen under the header at a time.\nOn the recipe and ingredient pages the list shows first, and a tapped\nentry opens over it, with a button back to the list, and buttons to\nthe previous and next entries, the next one by name. The make page\nopens on the batch editor, with a button to the saved batches, and\nreturns to the editor once one loads. Wider screens keep the two\ncolumns as they were.\n\n`ListDetailShell` hides the other side with CSS and stays one render\ntree, so the query, filters, and scroll position are there on going\nback, and a resize remounts nothing. The new `useHistoryLayer` hook\ngives the opened side a history entry, so the browser's Back closes\nit, and Forward opens it again. `useIsNarrow` decides what CSS can't,\nsuch as whether a tap opens the entry over the list.\n\nThe browser tests that use these lists go back to the list first on a\nphone, and `phone-search.spec.ts` covers the new steps.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T01:00:32-05:00",
+          "tree_id": "f36a0b722b520b1fa352c1bf1f5a3750db5ee312",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9"
+        },
+        "date": 1798181961488,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 27.88,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 41.63,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 49.75,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2152.13,
+            "range": "42.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 274.13,
+            "range": "7.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 267.5,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 518.38,
+            "range": "7.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22799.25,
+            "range": "152.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.83,
+            "range": "1.21",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 22.88,
+            "range": "31.77",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 90.77,
+            "range": "11.26",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 653.88,
+            "range": "15.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 84.75,
+            "range": "8.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43.75,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.25,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.5,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.5,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 96.5,
+            "range": "10.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 38.09,
+            "range": "1.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.77,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 646,
+            "range": "18.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 677.88,
+            "range": "17.65",
             "unit": "ms"
           }
         ]
