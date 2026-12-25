@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798202117453,
+  "lastUpdate": 1798202200288,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -844825,6 +844825,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 832.88,
             "range": "35.16",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "25aa749a04fdbac23633e5c9fe46921602e7ddbf",
+          "message": "Fix a race in the comment scroll test\n\nThe thread scrolls to a linked comment in an effect that can run just\nafter \"Loading comments…\" leaves the page, which is all the test waited\nfor, so it could check for the scroll too early on a busy machine. Wait\nfor the scroll itself.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:30:21-05:00",
+          "tree_id": "b96421502c102da86c4564e33b3ee059b2c4cc90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/25aa749a04fdbac23633e5c9fe46921602e7ddbf"
+        },
+        "date": 1798202015902,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 43.13,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47.88,
+            "range": "8.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 68.13,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2849.25,
+            "range": "70.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 414,
+            "range": "10.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 425.63,
+            "range": "5.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 823.88,
+            "range": "11.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38775.75,
+            "range": "137.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.13,
+            "range": "3.24",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 9.87,
+            "range": "35.12",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 63.43,
+            "range": "49.68",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 756.5,
+            "range": "12.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 124.5,
+            "range": "5.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 71.63,
+            "range": "3.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 15,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 97,
+            "range": "11.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 129.5,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 56.65,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 36.47,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 816.13,
+            "range": "26.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 887.63,
+            "range": "32.24",
             "unit": "ms"
           }
         ]
