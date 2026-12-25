@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798200892666,
+  "lastUpdate": 1798200898835,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1092691,6 +1092691,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/543575a7c4d1ab0b32f5df9444d06d7ad86c299d"
         },
         "date": 1798199420948,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.91,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.26,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "25aa749a04fdbac23633e5c9fe46921602e7ddbf",
+          "message": "Fix a race in the comment scroll test\n\nThe thread scrolls to a linked comment in an effect that can run just\nafter \"Loading comments…\" leaves the page, which is all the test waited\nfor, so it could check for the scroll too early on a busy machine. Wait\nfor the scroll itself.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:30:21-05:00",
+          "tree_id": "b96421502c102da86c4564e33b3ee059b2c4cc90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/25aa749a04fdbac23633e5c9fe46921602e7ddbf"
+        },
+        "date": 1798200708478,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
