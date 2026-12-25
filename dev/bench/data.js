@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798178003761,
+  "lastUpdate": 1798178009514,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1052554,6 +1052554,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/74c7fb4af68442fd2863e83d09705cf744358967"
         },
         "date": 1798176046002,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44e4d27f956ed2751e1580df2d3f02ccf9b4f09",
+          "message": "Fix the clippy warnings new in Rust 1.101\n\n`unnecessary_lazy_evaluations` now also flags `map_or_else` where\n`map_or` would do, as in `row_weights` and `SweetenerSpec`. Both\ndefaults are trivial, so they now use `map_or`.\n\n`doc_markdown` takes \"FoodData\" for code. Until 1.101 it missed the\nword where several of an item's `include_str!` references contain it,\nas in the cocoa, whey, and nut constants, since the compiler couldn't\ntell which one to point at. `clippy.toml` now lists it as a proper\nname, which replaces the 19 suppressions that covered only that word.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T00:47:06-05:00",
+          "tree_id": "9ad2621846c0092940f89148585ea173f6836bd3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44e4d27f956ed2751e1580df2d3f02ccf9b4f09"
+        },
+        "date": 1798178008516,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
