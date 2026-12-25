@@ -7,6 +7,7 @@ import {
   getReferenceDocsSlugs,
   getReferencePage,
   getReferencePages,
+  getReferenceSummaries,
   REFERENCE_FRONTMATTER,
   REFERENCE_SLUG,
 } from "@/lib/docs-reference";
@@ -43,6 +44,21 @@ describe("getReferenceDocsSlugs", () => {
     expect(getReferenceDocsSlugs()).toEqual(
       getReferenceChapterSlugs().map((slug) => `${REFERENCE_SLUG}/${slug}`),
     );
+  });
+});
+
+describe("getReferenceSummaries", () => {
+  it("titles every chapter, under its docs slug and without rendering it", () => {
+    const summaries = getReferenceSummaries();
+
+    expect(summaries.map(({ slug }) => slug)).toEqual(getReferenceDocsSlugs());
+    expect(summaries[1]).toEqual({
+      slug: "reference/sweeteners/sugars",
+      frontmatter: {
+        title: "Sugars",
+        description: referenceChapter("sweeteners/sugars")?.description,
+      },
+    });
   });
 });
 

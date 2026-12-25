@@ -48,6 +48,14 @@ export function getReferenceDocsSlugs(): string[] {
   return referenceChapters.map(({ slug }) => docsSlug(slug));
 }
 
+/** Each chapter as a page summary, as `getMarkdownSummaries` gives the markdown pages. */
+export function getReferenceSummaries(): MarkdownPage[] {
+  return referenceChapters.map(({ slug, title, description }) => ({
+    slug: docsSlug(slug),
+    frontmatter: { title, description },
+  }));
+}
+
 /** The chapter at `slug` within the Reference as a docs page, or `undefined` if there is none. */
 export async function getReferencePage(slug: string): Promise<ReferencePage | undefined> {
   const chapter = referenceChapter(slug);

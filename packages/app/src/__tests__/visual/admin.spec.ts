@@ -10,8 +10,9 @@ import { commentMetaMask, setViewportHeightForAllAppContentScreenshot } from "./
  * Visual coverage for the admin console, in both themes, and on a phone.
  *
  * `TEST_USER_A` is the one admin the seed makes. The queue holds the seed's one report, as no other
- * browser test files or resolves one, and the unit tests delete theirs. One filed by hand in a
- * local database shows until the next reseed.
+ * browser test files or resolves one, and the unit tests delete theirs. The list of comments holds
+ * the seed's, as every test that posts one deletes it. What was filed or posted by hand in a local
+ * database shows until the next reseed.
  */
 
 /** One page of the console, shot in both themes and on a phone. */
@@ -39,18 +40,20 @@ function overviewMask(page: Page): Locator[] {
 const ADMIN_PAGE_CASES: AdminPageCase[] = [
   { name: "overview", url: "/admin", screenshot: "admin-overview", mask: overviewMask },
   { name: "reports", url: "/admin/reports", screenshot: "admin-reports", mask: commentMetaMask },
+  { name: "comments", url: "/admin/comments", screenshot: "admin-comments", mask: commentMetaMask },
 ];
 
 /**
  * Sign in as the admin, then load a page of the console and screenshot all of it.
  *
- * The report queue fetches on mount, so the shot waits for its placeholder to go. The app shell is
- * `h-screen`, so `fullPage` would capture only the first screen: the viewport is grown instead.
+ * The report queue and the list of comments fetch on mount, so the shot waits for their
+ * placeholders to go. The app shell is `h-screen`, so `fullPage` would capture only the first
+ * screen: the viewport is grown instead.
  */
 async function shootAdminPage(page: Page, { url, mask }: AdminPageCase, screenshot: string) {
   await loginAsTestUserWithCredentials(page, TEST_USER_A);
   await goToPageAndWaitFor(page, url);
-  await page.getByText("Loading reports…").waitFor({ state: "detached" });
+  await page.getByText(/^Loading (reports|comments)…$/).waitFor({ state: "detached" });
   await setViewportHeightForAllAppContentScreenshot(page);
   await expect.soft(page).toHaveScreenshot(screenshot, { mask: mask(page) });
 }

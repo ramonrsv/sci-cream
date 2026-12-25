@@ -897,6 +897,14 @@ body {
     @apply text-txt-sec flex flex-wrap items-baseline gap-2 text-xs;
   }
 
+  /* Marks a comment with an open report, in the colours of the rail's count of them. */
+  .reported-tag {
+    @apply text-warn rounded bg-amber-100 px-1.5 text-[11px] font-medium;
+    @variant dark {
+      @apply bg-amber-950;
+    }
+  }
+
   /* Replies sit indented under their root, joined to it by the left rule. */
   .comment-replies {
     @apply border-brd ml-4 border-l pl-3 sm:ml-8;

@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import {
   COMMENT_SUBJECT_TYPES,
   commentPath,
+  commentSubjectLabel,
   commentSubjectPath,
   isCommentSubject,
   isCommentSubjectType,
@@ -72,6 +73,17 @@ describe("commentSubjectPath", () => {
     expect(commentSubjectPath({ type: "docs", key: "other-resources/science" })).toBe(
       "/docs/other-resources/science",
     );
+  });
+});
+
+describe("commentSubjectLabel", () => {
+  const titles = { blog: {}, docs: { "getting-started": "Getting Started" } };
+
+  it("names a page by its type and title, or by its key once it is gone", () => {
+    expect(commentSubjectLabel({ type: "docs", key: "getting-started" }, titles)).toBe(
+      "Docs: Getting Started",
+    );
+    expect(commentSubjectLabel({ type: "blog", key: "gone" }, titles)).toBe("Blog: gone");
   });
 });
 

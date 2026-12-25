@@ -20,6 +20,12 @@ export interface CommentSubject {
   key: string;
 }
 
+/** The titles of the pages with a thread, by type and then by key. */
+export type CommentSubjectTitles = Record<CommentSubjectType, Record<string, string>>;
+
+/** What each type's pages are called in front of a title. */
+const SUBJECT_TYPE_LABELS: Record<CommentSubjectType, string> = { blog: "Blog", docs: "Docs" };
+
 /** Type guard for a value off the wire; a forged type fails validation, not the insert. */
 export function isCommentSubjectType(value: unknown): value is CommentSubjectType {
   return typeof value === "string" && (COMMENT_SUBJECT_TYPES as readonly string[]).includes(value);
@@ -40,6 +46,14 @@ export function isCommentSubject(value: unknown): value is CommentSubject {
  */
 export function commentSubjectPath(subject: CommentSubject): string {
   return `/${subject.type}/${subject.key}`;
+}
+
+/** A subject as the admin console names it, `Docs: Getting Started`; by key if its page is gone. */
+export function commentSubjectLabel(
+  { type, key }: CommentSubject,
+  titles: CommentSubjectTitles,
+): string {
+  return `${SUBJECT_TYPE_LABELS[type]}: ${titles[type][key] ?? key}`;
 }
 
 /** The `id` of a comment's card in its thread, which a link to the comment ends in. */

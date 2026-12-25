@@ -41,10 +41,14 @@ export const ADMIN_NAV_ITEM = { href: "/admin", label: "Admin" };
 /** Route of the comment-moderation queue. */
 export const MODERATION_ROUTE = "/admin/reports";
 
+/** Route of the list of every page's comments. */
+export const ADMIN_COMMENTS_ROUTE = "/admin/comments";
+
 /** The admin console's pages, in the order its rail lists them. */
 export const ADMIN_PAGES = [
   { href: ADMIN_NAV_ITEM.href, label: "Overview" },
   { href: MODERATION_ROUTE, label: "Reports" },
+  { href: ADMIN_COMMENTS_ROUTE, label: "Comments" },
 ];
 
 /** Whether `item` is the current page's: Home on `/` alone, which starts every path. */

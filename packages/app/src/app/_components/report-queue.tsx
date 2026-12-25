@@ -4,20 +4,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
+import { CommentModerationButtons } from "@/app/_elements/comment-moderation-buttons";
 import { Markdown } from "@/app/_elements/markdown";
 import { COMMENT_DELETION_LABELS, formatRelativeTime } from "@/lib/comments/comments";
 import { commentPath } from "@/lib/comments/subject";
-import { deleteComment, fetchOpenReports, purgeComment, resolveReport } from "@/lib/data/comments";
+import { fetchOpenReports, resolveReport } from "@/lib/data/comments";
 import type { OpenReportJson } from "@/lib/data/comments";
 
 /**
  * The open-report queue rendered at `/admin/reports`: who reported what, why, the reported body,
  * a link to it in its thread, and the three ways to close it out — resolve the report, delete the
- * comment, or purge it.
- *
- * Delete and purge are not degrees of the same thing. Delete is what the author could have done,
- * leaving a tombstone where the comment sat if anything replied to it; purge takes the row, its
- * replies, and every report filed against them, and is the only way a thread ever fully goes.
+ * comment, or purge it. {@link CommentModerationButtons} tells those last two apart.
  *
  * Admin-ness is not decided here. The page 404s for non-admins before this mounts, and every
  * action re-checks the session server-side; this component would simply get an empty list.
@@ -50,21 +47,6 @@ export function ReportQueue() {
 
   const handleResolve = async (report: OpenReportJson) => {
     await resolveReport(report.commentId, report.reporterId);
-    await refreshAll();
-  };
-
-  const handleDelete = async (commentId: number) => {
-    if (!window.confirm("Delete this comment? This cannot be undone.")) return;
-    await deleteComment(commentId);
-    await refreshAll();
-  };
-
-  const handlePurge = async (commentId: number) => {
-    const warning =
-      "Purge this comment? Its replies and every report filed against them go too. " +
-      "This cannot be undone.";
-    if (!window.confirm(warning)) return;
-    await purgeComment(commentId);
     await refreshAll();
   };
 
@@ -129,24 +111,8 @@ export function ReportQueue() {
             >
               Resolve
             </button>
-            {report.comment !== undefined && report.comment.deletion === undefined && (
-              <button
-                type="button"
-                onClick={() => void handleDelete(report.commentId)}
-                className="comment-action"
-              >
-                Delete comment
-              </button>
-            )}
-            {/* Offered on a tombstone too — clearing those is the whole reason purging exists. */}
             {report.comment !== undefined && (
-              <button
-                type="button"
-                onClick={() => void handlePurge(report.commentId)}
-                className="comment-action"
-              >
-                Purge comment
-              </button>
+              <CommentModerationButtons comment={report.comment} onDone={refreshAll} />
             )}
           </div>
         </li>

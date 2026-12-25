@@ -225,6 +225,32 @@ test.describe("moderation", () => {
     await expect(page.getByRole("navigation", { name: "Admin" })).toHaveCount(0);
   });
 
+  test("hides the list of comments from a non-admin", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    await goToPageAndWaitFor(page, "/admin/comments");
+
+    await expect(page.getByRole("heading", { name: "Comments" })).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Admin" })).toHaveCount(0);
+  });
+
+  test("lists a new comment for the admin, links to it, and deletes it", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_A);
+    await openThread(page);
+    const body = await postComment(page, "listed");
+
+    await goToPageAndWaitFor(page, "/admin/comments");
+    await expect(page.getByRole("heading", { name: "Comments" })).toBeVisible();
+    await expect(cardFor(page, body)).toBeVisible();
+
+    await cardFor(page, body).getByRole("link", { name: "Blog: Welcome to Sci-Cream" }).click();
+    await expect(page).toHaveURL(/\/blog\/2026-04-27-welcome#comment-\d+$/);
+    await expect(cardFor(page, body)).toBeInViewport();
+
+    await goToPageAndWaitFor(page, "/admin/comments");
+    await deleteComment(page, body);
+    await expect(cardFor(page, body)).toHaveCount(0);
+  });
+
   test("lists the seeded open report for the admin", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_A);
     await goToPageAndWaitFor(page, "/admin/reports");
