@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798178819983,
+  "lastUpdate": 1798178864533,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1034720,6 +1034720,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "16.11",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "732d62e786df0fe8cdafe001306b6976e5eeae56",
+          "message": "Update the API docs' shots for Rust 1.101\n\nRustdoc 1.101 changes the sidebar of Recipe's page: it lists the\nassociated functions alphabetically, where new came first, and adds\nForget to the auto trait implementations, which only the widescreen\nshots reach. Nothing outside the sidebar changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T01:00:32-05:00",
+          "tree_id": "7eadfd95cb91b0af77a71dbb7ef27595fcbe2669",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/732d62e786df0fe8cdafe001306b6976e5eeae56"
+        },
+        "date": 1798178721088,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.24,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.89,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.85,
+            "range": "4.20",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.74,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.31,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6437.5,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1311.42,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6560,
+            "range": "7.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6224.3,
+            "range": "6.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1322.86,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
