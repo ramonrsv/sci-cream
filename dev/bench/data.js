@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798180880301,
+  "lastUpdate": 1798180909179,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -979288,6 +979288,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 20.73,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9",
+          "message": "Open search entries full screen on phones\n\nOn a phone, `/recipes`, `/ingredients`, and `/make-recipe` stacked the\nlist over the details, so the list showed about three entries and the\ndetails started halfway down the screen.\n\nBelow `md`, one side now fills the screen under the header at a time.\nOn the recipe and ingredient pages the list shows first, and a tapped\nentry opens over it, with a button back to the list, and buttons to\nthe previous and next entries, the next one by name. The make page\nopens on the batch editor, with a button to the saved batches, and\nreturns to the editor once one loads. Wider screens keep the two\ncolumns as they were.\n\n`ListDetailShell` hides the other side with CSS and stays one render\ntree, so the query, filters, and scroll position are there on going\nback, and a resize remounts nothing. The new `useHistoryLayer` hook\ngives the opened side a history entry, so the browser's Back closes\nit, and Forward opens it again. `useIsNarrow` decides what CSS can't,\nsuch as whether a tap opens the entry over the list.\n\nThe browser tests that use these lists go back to the list first on a\nphone, and `phone-search.spec.ts` covers the new steps.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T01:00:32-05:00",
+          "tree_id": "f36a0b722b520b1fa352c1bf1f5a3750db5ee312",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9"
+        },
+        "date": 1798180725501,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 862.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1030.39,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 834.62,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1002.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 886.78,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1054.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 811.44,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 978.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 813.05,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 980.53,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1279.57,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 20.84,
             "unit": "KB"
           },
           {
