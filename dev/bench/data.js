@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798202831258,
+  "lastUpdate": 1798202961207,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -846321,6 +846321,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 856.63,
             "range": "43.56",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8507a15bd5a0e0e26effa124060c2deaa4a214b3",
+          "message": "Close a phone's entry once it is gone\n\nOn a phone, an open recipe that was deleted, or unstarred while only\nfavourites show, gave way to the list but left its history entry, so\nthe next Back seemed to do nothing. The search now goes back itself,\nas the button to the list does.\n\nIt does so only for an entry that was there and went. One still\nloading, on a return to the page, stays open.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:37:53-05:00",
+          "tree_id": "4acb3f27a8a2ac504eeb2021f92f73dd8c0798e3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8507a15bd5a0e0e26effa124060c2deaa4a214b3"
+        },
+        "date": 1798202857858,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 21.38,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 32,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 43.25,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1652.38,
+            "range": "26.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 244.38,
+            "range": "8.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 246.63,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 484.25,
+            "range": "12.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22149.88,
+            "range": "52.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.68,
+            "range": "2.13",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 40.6,
+            "range": "7.31",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 56.95,
+            "range": "46.73",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 661.13,
+            "range": "16.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 90.13,
+            "range": "3.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 43.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 7.75,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 52.5,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 97.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.68,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 24.79,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 631.25,
+            "range": "17.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 656.13,
+            "range": "19.09",
             "unit": "ms"
           }
         ]
