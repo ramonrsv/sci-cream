@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798199985391,
+  "lastUpdate": 1798200843279,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -904126,6 +904126,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.28%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "25aa749a04fdbac23633e5c9fe46921602e7ddbf",
+          "message": "Fix a race in the comment scroll test\n\nThe thread scrolls to a linked comment in an effect that can run just\nafter \"Loading comments…\" leaves the page, which is all the test waited\nfor, so it could check for the scroll too early on a busy machine. Wait\nfor the scroll itself.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:30:21-05:00",
+          "tree_id": "b96421502c102da86c4564e33b3ee059b2c4cc90",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/25aa749a04fdbac23633e5c9fe46921602e7ddbf"
+        },
+        "date": 1798200716754,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 74603,
+            "range": "±1.21%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 537279,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 56122,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1105307,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
