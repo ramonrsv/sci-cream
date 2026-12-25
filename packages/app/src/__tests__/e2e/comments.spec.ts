@@ -233,6 +233,12 @@ test.describe("moderation", () => {
     await expect(page.getByText("Reason: Testing the report queue.")).toBeVisible();
 
     const rail = page.getByRole("navigation", { name: "Admin" });
+    // On a phone, a closed bar hides the links, and shows the count in their place
+    const toggle = rail.getByRole("button", { name: "Admin sections" });
+    if (await toggle.isVisible()) {
+      await expect(toggle).toHaveText(/^Admin sections\d+ unresolved$/);
+      await toggle.click();
+    }
     await expect(rail.getByRole("link", { name: "Reports" })).toHaveText(/^Reports\d+ unresolved$/);
   });
 
