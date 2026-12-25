@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798157005315,
+  "lastUpdate": 1798157149286,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -897989,6 +897989,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.43%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7febfe97cc60ed9001fec4e825dca25cd0303a81",
+          "message": "Show the open report count in the admin rail\n\nThe rail shows how many reports are open beside Reports, on every page\nof the admin console. On a phone, the closed \"Admin sections\" bar ends\nin the same count, as it hides the entry. Nothing shows when no report\nis open.\n\nThe admin layout counts the reports, through a new admin only server\nfunction. Next keeps a layout as it was between pages, so the rail\nrefreshes the count on each page opened, and the queue does after a\nreport is resolved or its comment is deleted or purged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-24T19:01:56-05:00",
+          "tree_id": "35c9b39d5f7d5be552f8cba05c3cbe3ae9debe0f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7febfe97cc60ed9001fec4e825dca25cd0303a81"
+        },
+        "date": 1798157048883,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 102874,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 768078,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 68326,
+            "range": "±1.28%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1516789,
+            "range": "±1.34%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
