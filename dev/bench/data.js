@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798202200288,
+  "lastUpdate": 1798202219968,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1041518,6 +1041518,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 812,
             "range": "17.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8507a15bd5a0e0e26effa124060c2deaa4a214b3",
+          "message": "Close a phone's entry once it is gone\n\nOn a phone, an open recipe that was deleted, or unstarred while only\nfavourites show, gave way to the list but left its history entry, so\nthe next Back seemed to do nothing. The search now goes back itself,\nas the button to the list does.\n\nIt does so only for an entry that was there and went. One still\nloading, on a return to the page, stays open.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:37:53-05:00",
+          "tree_id": "4acb3f27a8a2ac504eeb2021f92f73dd8c0798e3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8507a15bd5a0e0e26effa124060c2deaa4a214b3"
+        },
+        "date": 1798202073768,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.34,
+            "range": "6.64",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.26,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.19,
+            "range": "4.76",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127,
+            "range": "9.11",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127,
+            "range": "9.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.78,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.33,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6438.4,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1314.67,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6564,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6220,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1326.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "9.98",
             "unit": "ms"
           }
         ]
