@@ -503,6 +503,7 @@ export function RecipeSearch({
       matchesFilters={matchesFilters}
       toolbarExtra={toolbarExtra}
       searchPlaceholder="Search by name, author, or ingredient…"
+      listLabel="Recipes"
       emptyDetailText="Select a recipe to see details"
       emptyResultsText="No recipes found."
       renderListItemSubtitle={(entry) => {

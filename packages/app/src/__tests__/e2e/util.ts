@@ -945,14 +945,35 @@ function searchListItemByName(page: Page, name: string) {
     });
 }
 
+/** Bring up a search page's list with `button`, which a phone shows in its place. */
+async function showListWith(page: Page, button: Locator) {
+  const searchInput = page.locator('input[type="search"]');
+  // One or the other shows; waiting for it keeps an unhydrated page from passing for a wide one
+  await expect(searchInput.or(button).filter({ visible: true })).toBeVisible();
+  if (await button.isVisible()) await button.click();
+  await expect(searchInput).toBeVisible();
+}
+
+/** On `/recipes` or `/ingredients`, go back to the list from an entry a phone shows over it. */
+export async function showSearchList(page: Page) {
+  await showListWith(page, page.getByTestId("phone-back"));
+}
+
+/** On `/make-recipe`, open the saved batches, which a phone keeps behind the editor. */
+export async function showSavedBatches(page: Page) {
+  await showListWith(page, page.getByTestId("open-batch-list"));
+}
+
 /** On the `/recipes` page, select a recipe by its name and wait for the detail panel to appear */
 export async function selectRecipeByName(page: Page, name: string) {
+  await showSearchList(page);
   await searchListItemByName(page, name).first().click();
   await expect(page.locator(".search-detail-panel")).toBeVisible();
 }
 
 /** On the `/ingredients` page, select an entry by its name and wait for the detail panel */
 export async function selectIngredientByName(page: Page, name: string) {
+  await showSearchList(page);
   await searchListItemByName(page, name).first().click();
   await expect(page.locator(".search-detail-panel")).toBeVisible();
 }

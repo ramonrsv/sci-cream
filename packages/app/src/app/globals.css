@@ -276,6 +276,13 @@ body {
   @apply mt-2 mb-5;
 }
 
+/* Height that fills the screen below the header, less `page-margins`, for a tool page that scrolls
+   inside itself. `dvh` follows a phone's browser bars; the floor keeps a short window usable. */
+@utility page-fill {
+  height: calc(100dvh - var(--header-h) - 1.75rem);
+  min-height: 20rem;
+}
+
 /* Component skins. In `components`, the layer below `utilities`, so a call-site utility always
    wins the tie: the class carries the look, the `.tsx` carries size and position. */
 @layer components {

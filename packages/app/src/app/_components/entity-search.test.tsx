@@ -1,9 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
 import { EntitySearch, EntitySource, filterTaggedEntries } from "@/app/_components/entity-search";
+import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
 
 // ---------------------------------------------------------------------------
@@ -424,6 +425,84 @@ describe("EntitySearch", () => {
       );
 
       expect(screen.getByTestId("panel")).toHaveTextContent("panel for Gamma");
+    });
+  });
+
+  describe("on a phone", () => {
+    beforeEach(() => {
+      window.history.pushState(null, "", "/");
+    });
+
+    afterEach(unstubWideViewport);
+
+    /** The side filling the screen: the shell's root hides itself while the detail shows. */
+    const shownSide = () =>
+      document.getElementById("test-search")?.classList.contains("max-md:invisible")
+        ? "detail"
+        : "list";
+
+    const openAlpha = () => fireEvent.click(screen.getByRole("button", { name: /^Alpha/ }));
+
+    it("opens a tapped entry over the list, and goes back to the list as it was", async () => {
+      renderShell({ id: "test-search", listLabel: "Things" });
+      const search = screen.getByRole("searchbox");
+      fireEvent.change(search, { target: { value: "a" } });
+      expect(shownSide()).toBe("list");
+
+      openAlpha();
+      expect(shownSide()).toBe("detail");
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Alpha");
+
+      fireEvent.click(screen.getByRole("button", { name: "Back to Things" }));
+      await waitFor(() => expect(shownSide()).toBe("list"));
+      expect(search).toHaveValue("a");
+    });
+
+    it("goes back to the list on the browser's Back", async () => {
+      renderShell({ id: "test-search" });
+      openAlpha();
+
+      window.history.back();
+
+      await waitFor(() => expect(shownSide()).toBe("list"));
+    });
+
+    it("steps through the list as filtered, in one history entry", () => {
+      renderShell({ id: "test-search" });
+      // Leaves Beta and Delta, both tagged "second"
+      fireEvent.change(screen.getByRole("searchbox"), { target: { value: "second" } });
+      fireEvent.click(screen.getByRole("button", { name: /^Beta/ }));
+      const { length } = window.history;
+      expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
+
+      fireEvent.click(screen.getByRole("button", { name: "Next: Delta" }));
+
+      expect(shownSide()).toBe("detail");
+      expect(screen.getByTestId("panel")).toHaveTextContent("panel for Delta");
+      expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Previous: Beta" })).toBeEnabled();
+      expect(window.history.length).toBe(length);
+    });
+
+    it("shows the list again once the open entry is gone", () => {
+      const { rerender } = renderShell({ id: "test-search" });
+      openAlpha();
+
+      rerender(shell({ id: "test-search", embeddedEntries: [builtinB] }));
+
+      expect(shownSide()).toBe("list");
+    });
+
+    it("adds no history entry on a wider viewport", () => {
+      stubWideViewport();
+      renderShell({ id: "test-search" });
+      const { length } = window.history;
+
+      openAlpha();
+
+      expect(screen.getByTestId("panel")).toBeInTheDocument();
+      expect(window.history.length).toBe(length);
+      expect(screen.queryByTestId("phone-entry-bar")).not.toBeInTheDocument();
     });
   });
 });

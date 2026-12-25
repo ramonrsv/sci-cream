@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
-import { FilePlus2 } from "lucide-react";
+import { FilePlus2, List } from "lucide-react";
 
 import { DeleteAction } from "@/app/_components/detail-panel";
 import { ShareBatchAction } from "@/app/_elements/batch-share-dialog";
@@ -12,6 +12,7 @@ import { ListCount } from "@/app/_elements/list-count";
 import { FavouriteToggle } from "@/app/_elements/favourite-toggle";
 import { FavouritesFilter, useFavouritesFilterState } from "@/app/_elements/favourites-filter";
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
+import { PhoneBackButton } from "@/app/_elements/phone-bar";
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
 import { RecipeComments } from "@/app/_elements/recipe-detail-body";
 import {
@@ -29,11 +30,12 @@ import {
 import { type Batch, batchChecklistKey, todayIsoDate, touchChecklist } from "@/lib/batch/batch";
 import { deleteUserBatch, setUserBatchFavourite, type SavedBatchJson } from "@/lib/data/batches";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
-import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
+import { DETAIL_PANEL_ACTION_ICON_SIZE, PHONE_BAR_ICON_SIZE } from "@/lib/styles/sizes";
 import { ActionError } from "@/app/_elements/action-error";
 import { DATA_ERROR_MESSAGES, type DataError, type Result } from "@/lib/result";
 import { useSessionResources } from "@/lib/resources/session";
 import { useChecklistState } from "@/lib/hooks/use-checklist-state";
+import { useHistoryLayer } from "@/lib/hooks/use-history-layer";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { verify } from "@/lib/util";
@@ -77,7 +79,8 @@ function BatchErrorNotice({ message }: { message: string }) {
  * The make-recipe weighing checklist, in both of its modes.
  *
  * Owner mode (no fragment) pairs a saved-batch list with a batch editor built from slots and saved
- * recipes; selecting a saved batch loads it into the editor to weigh, re-save, or fork. Link mode
+ * recipes; selecting a saved batch loads it into the editor to weigh, re-save, or fork. On a phone
+ * the editor fills the screen, and a button opens the list over it, until one loads. Link mode
  * decodes a batch from the fragment, which never reaches the server, and shows the same checklist
  * read-only. Both render the same checklist from one {@link Batch}. No WASM: only names and grams.
  */
@@ -109,6 +112,8 @@ export function MakeRecipeView() {
     "",
   );
   const favouritesFilterState = useFavouritesFilterState(STORAGE_KEYS.makeRecipeBatch);
+  /** The saved-batch list, which on a phone opens over the editor. */
+  const batchListLayer = useHistoryLayer("batch-list");
   const [favouritesOnly] = favouritesFilterState;
 
   // Read the fragment on mount and whenever it changes; an absent fragment means owner mode
@@ -179,6 +184,7 @@ export function MakeRecipeView() {
   const loadBatch = (saved: SavedBatchJson) => {
     if (!confirmDiscard(`open "${saved.title || "Untitled batch"}"`)) return;
     setSelection(selectionFromSavedBatch(saved));
+    batchListLayer.close();
   };
 
   /** Delete the saved batch being edited; unbind the draft but keep its rows for re-saving. */
@@ -338,12 +344,13 @@ export function MakeRecipeView() {
         sources={sources}
         onChange={setSelection}
       />
-      {/* The panel shrinks its one scroller, the checklist, to fit; this floor keeps it usable */}
+      {/* The panel shrinks its one scroller, the checklist, to fit; this floor keeps it usable.
+          On a phone the panel itself scrolls, so there the checklist keeps its height. */}
       <BatchChecklist
         batch={batch}
         checked={checked}
         onToggle={toggle}
-        scrollClassName="md:min-h-50"
+        scrollClassName="max-md:shrink-0 md:min-h-50"
       />
     </div>
   );
@@ -376,6 +383,30 @@ export function MakeRecipeView() {
           />
         }
         detail={editor}
+        detailKey={selection.savedBatchId?.toString()}
+        phoneSide={batchListLayer.isOpen ? "list" : "detail"}
+        phoneListBar={
+          <div className="flex">
+            <PhoneBackButton
+              label={batch.title || "Weighing checklist"}
+              onClick={batchListLayer.close}
+            />
+          </div>
+        }
+        phoneDetailBar={
+          <button
+            type="button"
+            onClick={batchListLayer.open}
+            className="action-button flex h-10 shrink-0 items-center gap-1.5 self-start px-2.5"
+            data-testid="open-batch-list"
+          >
+            <List size={PHONE_BAR_ICON_SIZE} />
+            Saved batches
+            {savedBatches.length > 0 && (
+              <span className="text-secondary tabular-nums">{savedBatches.length}</span>
+            )}
+          </button>
+        }
       />
     </div>
   );

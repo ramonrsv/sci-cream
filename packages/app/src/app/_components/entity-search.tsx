@@ -4,9 +4,12 @@ import { ReactNode, useCallback, useMemo } from "react";
 
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { leafKey } from "@/lib/storage-keys";
+import { useHistoryLayer } from "@/lib/hooks/use-history-layer";
+import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { ListCount } from "@/app/_elements/list-count";
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
+import { type AdjacentEntry, PhoneEntryBar } from "@/app/_elements/phone-bar";
 import {
   SegmentedToggle,
   type SegmentedToggleOption,
@@ -82,6 +85,8 @@ export interface EntitySearchProps<E> {
   renderFilterRow?: (matching: Tagged<E>[]) => ReactNode;
   /** Optional placeholder text for the search input */
   searchPlaceholder?: string;
+  /** Optional name for the list, on a phone's button back to it from an open entry */
+  listLabel?: string;
   /** Optional text shown in the right panel when no entry is selected */
   emptyDetailText?: string;
   /** Optional text shown in the list when no entries match the current query/source */
@@ -113,6 +118,8 @@ export interface EntitySearchProps<E> {
  * that keep their identity across renders: module-level functions, or `useMemo` and `useCallback`
  * results. New ones each render cost a re-filter, not correctness.
  *
+ * On a phone the list fills the screen, and a tapped entry opens over it until the user goes back.
+ *
  * Used by {@link RecipeSearch} and {@link IngredientSearch}.
  */
 export function EntitySearch<E>({
@@ -125,6 +132,7 @@ export function EntitySearch<E>({
   toolbarExtra,
   renderFilterRow,
   searchPlaceholder = "Search…",
+  listLabel = "List",
   emptyDetailText = "Select an entry to see details",
   emptyResultsText = "No entries found.",
   renderListItemSubtitle,
@@ -141,6 +149,8 @@ export function EntitySearch<E>({
     leafKey(id, "entry"),
     null,
   );
+  const isNarrow = useIsNarrow();
+  const entryLayer = useHistoryLayer(id ?? "entry");
   const getEntryKey = useCallback((entry: Tagged<E>) => getTaggedEntryKey(entry, getId), [getId]);
 
   // Filtered in two steps, so a filter row can count what the consumer's filters would let through
@@ -167,6 +177,19 @@ export function EntitySearch<E>({
     { value: EntitySource.Saved, label: "Saved" },
   ];
 
+  /** Select an entry, which on a phone opens it over the list. */
+  const selectEntry = (entry: Tagged<E>) => {
+    setSelectedEntryKey(getEntryKey(entry));
+    if (isNarrow) entryLayer.open();
+  };
+
+  /** The entry `offset` places from the selected one in the list as filtered, if there is one. */
+  const adjacentEntry = (offset: number): AdjacentEntry | undefined => {
+    if (selectedEntry === null) return undefined;
+    const entry = filtered[filtered.indexOf(selectedEntry) + offset];
+    return entry && { name: getDisplayName(entry), onOpen: () => selectEntry(entry) };
+  };
+
   const isSelected = (entry: Tagged<E>) =>
     selectedEntry !== null && getEntryKey(entry) === getEntryKey(selectedEntry);
 
@@ -191,7 +214,7 @@ export function EntitySearch<E>({
       filtered.map((entry) => (
         <button
           key={getEntryKey(entry)}
-          onClick={() => setSelectedEntryKey(getEntryKey(entry))}
+          onClick={() => selectEntry(entry)}
           aria-current={isSelected(entry) ? "true" : undefined}
           className={`search-list-item ${isSelected(entry) ? "search-list-item-active" : ""}`}
         >
@@ -229,6 +252,17 @@ export function EntitySearch<E>({
       }
       list={list}
       detail={detail}
+      detailKey={selectedEntryKey ?? undefined}
+      // An open entry can be gone, deleted or after a reload, which leaves the list to show
+      phoneSide={entryLayer.isOpen && selectedEntry !== null ? "detail" : "list"}
+      phoneDetailBar={
+        <PhoneEntryBar
+          listLabel={listLabel}
+          onBack={entryLayer.close}
+          previous={adjacentEntry(-1)}
+          next={adjacentEntry(1)}
+        />
+      }
     />
   );
 }

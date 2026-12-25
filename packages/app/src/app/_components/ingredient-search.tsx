@@ -140,6 +140,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       matchesFilters={matchesFilters}
       renderFilterRow={renderFilterRow}
       searchPlaceholder="Search by name or category…"
+      listLabel="Ingredients"
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."
       renderListItemSubtitle={renderListItemSubtitle}

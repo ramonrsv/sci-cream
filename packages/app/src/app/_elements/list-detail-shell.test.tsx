@@ -1,9 +1,11 @@
 import "@testing-library/jest-dom/vitest";
 
+import type { ComponentProps } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
 import { ListDetailShell } from "@/app/_elements/list-detail-shell";
+import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 
 /** Height of the list column's view, and of each item, in the stubbed layout. */
 const VIEW_HEIGHT = 100;
@@ -57,6 +59,7 @@ function shell(current?: number) {
         </div>
       ))}
       detail={null}
+      phoneSide="list"
     />
   );
 }
@@ -107,5 +110,88 @@ describe("ListDetailShell current item", () => {
     rerender(shell(15));
 
     expect(listColumn().scrollTop).toBe(0);
+  });
+});
+
+describe("ListDetailShell on a phone", () => {
+  type ShellProps = ComponentProps<typeof ListDetailShell>;
+
+  /** The shell with a bar on each side, one list item, and a panel for the detail. */
+  function phoneShell(props: Partial<ShellProps> = {}) {
+    return (
+      <ListDetailShell
+        id="shell"
+        query=""
+        onQueryChange={() => undefined}
+        list={<div data-testid="item-0">Item 0</div>}
+        detail={<div data-testid="panel" />}
+        phoneSide="list"
+        phoneListBar={<div data-testid="list-bar" />}
+        phoneDetailBar={<div data-testid="detail-bar" />}
+        {...props}
+      />
+    );
+  }
+
+  /** The wrapper around the detail, which on a phone lies over the whole shell. */
+  const detailSide = () => screen.getByTestId("panel").parentElement;
+
+  afterEach(unstubWideViewport);
+
+  it("hides one side at a time by CSS, keeping both mounted", () => {
+    const { container, rerender } = render(phoneShell());
+    const root = container.firstElementChild;
+    const panel = screen.getByTestId("panel");
+
+    expect(root).not.toHaveClass("max-md:invisible");
+    expect(detailSide()).toHaveClass("max-md:invisible");
+
+    rerender(phoneShell({ phoneSide: "detail" }));
+
+    expect(root).toHaveClass("max-md:invisible");
+    expect(detailSide()).toHaveClass("max-md:visible");
+    expect(screen.getByTestId("panel")).toBe(panel);
+    expect(screen.getByTestId("item-0")).toBeInTheDocument();
+  });
+
+  it("shows its bars on a phone alone", () => {
+    render(phoneShell());
+    // The class keeps the served page from showing them on a wider viewport before it hydrates
+    expect(screen.getByTestId("list-bar").parentElement).toHaveClass("md:hidden");
+    expect(screen.getByTestId("detail-bar").parentElement).toHaveClass("md:hidden");
+    cleanup();
+
+    stubWideViewport();
+    render(phoneShell());
+    expect(screen.queryByTestId("list-bar")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("detail-bar")).not.toBeInTheDocument();
+  });
+
+  it("starts a new detail at its top, but leaves the scroll alone on a wider viewport", () => {
+    stubWideViewport();
+    const { rerender } = render(phoneShell({ detailKey: "a" }));
+    screen.getByTestId("panel").scrollTop = 50;
+    rerender(phoneShell({ detailKey: "b" }));
+    expect(screen.getByTestId("panel").scrollTop).toBe(50);
+    cleanup();
+
+    unstubWideViewport();
+    const phone = render(phoneShell({ detailKey: "a" }));
+    screen.getByTestId("panel").scrollTop = 50;
+    phone.rerender(phoneShell({ detailKey: "a" }));
+    expect(screen.getByTestId("panel").scrollTop).toBe(50);
+    phone.rerender(phoneShell({ detailKey: "b" }));
+    expect(screen.getByTestId("panel").scrollTop).toBe(0);
+  });
+
+  it("moves the focus to the side that comes up, not on mount", () => {
+    const { rerender } = render(phoneShell());
+    expect(document.body).toHaveFocus();
+
+    rerender(phoneShell({ phoneSide: "detail" }));
+    expect(detailSide()).toHaveFocus();
+
+    rerender(phoneShell());
+    expect(listColumn()).toHaveFocus();
   });
 });

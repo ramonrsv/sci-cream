@@ -1,6 +1,10 @@
 import { test, expect, Page } from "@playwright/test";
 
-import { goToPageAndWaitFor, loginAsTestUserWithCredentials } from "@/__tests__/e2e/util";
+import {
+  goToPageAndWaitFor,
+  loginAsTestUserWithCredentials,
+  showSavedBatches,
+} from "@/__tests__/e2e/util";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { RATING_GLYPHS, Rating } from "@/lib/rating";
@@ -194,12 +198,12 @@ test.describe("Batch quality signals", () => {
   const STARRED = "Friday tasting batch";
   const UNSTARRED = "Chocolate trial";
 
-  /** Sign in and land on the make-recipe page with its saved-batch list rendered. */
+  /** Sign in and land on the make-recipe page with its saved-batch list showing. */
   async function openBatches(page: Page) {
     await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
     await goToPageAndWaitFor(page, "/make-recipe");
-    await expect(page.getByTestId("batch-editor")).toBeVisible();
+    await showSavedBatches(page);
   }
 
   /** The saved-batch list entry whose title is `name`. */
@@ -244,8 +248,10 @@ test.describe("Batch quality signals", () => {
 
     try {
       await page.reload();
+      await showSavedBatches(page);
       await expect(listItem(page, UNSTARRED).getByTestId("favourite-marker")).toBeVisible();
     } finally {
+      await showSavedBatches(page);
       await listItem(page, UNSTARRED).getByRole("button").click();
       await expect(page.getByTestId("favourite-toggle")).toBeVisible();
       await page.getByTestId("favourite-toggle").click();

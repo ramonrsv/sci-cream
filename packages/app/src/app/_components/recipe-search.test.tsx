@@ -31,6 +31,7 @@ import {
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { setQtyToggle } from "@/__tests__/unit/util";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
+import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -210,6 +211,10 @@ describe("adaptEmbeddedToGrouped", () => {
 // ---------------------------------------------------------------------------
 
 describe("RecipeSearch", () => {
+  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search
+  beforeEach(stubWideViewport);
+  afterEach(unstubWideViewport);
+
   beforeEach(async () => {
     vi.clearAllMocks();
     localStorage.clear();

@@ -38,9 +38,10 @@ interface LayoutOptions {
  * The `fullContent` strategy controls how the full-content screenshot is captured:
  * - `"resize"` (default): grow the viewport to fit all content, then screenshot. Cheaper, but
  *   distorts layouts that adapt to viewport height.
- * - `"stitch"`: scroll the `#app-content` scroller in viewport-sized steps and stitch the frames
- *   together. Faithful to what a user sees while scrolling at the natural viewport size; required
- *   for pages with viewport-adaptive components.
+ * - `"stitch"`: scroll the page's scroller in viewport-sized steps and stitch the frames together.
+ *   Faithful to what a user sees while scrolling at the natural viewport size; required for pages
+ *   with viewport-adaptive components. The scroller is `#app-content`, or on a phone the open
+ *   entry's panel, which scrolls inside the page there (`ListDetailShell`).
  */
 async function takeViewportAndFullContentScreenshots(
   page: Page,
@@ -60,13 +61,16 @@ async function takeViewportAndFullContentScreenshots(
   const mask = [...commentMetaMask(page), ...(extraMask?.(page) ?? [])];
   await expect.soft(page).toHaveScreenshot(`${screenshot}.png`, { mask });
 
+  const phonePanel = page.locator(':has(> [data-testid="phone-entry-bar"]) + .search-detail-panel');
+  const scroller = (await phonePanel.count()) > 0 ? phonePanel : appContent(page);
+
   // Skip the all-content snapshot if the scroll container has no overflow — e.g. layouts that
   // fix the page to the viewport and rely on internal scrollers (`EntitySearch` at `md+`). The
   // viewport screenshot above already represents everything visible to the user.
-  if ((await getOverflow(appContent(page))) === 0) return;
+  if ((await getOverflow(scroller)) === 0) return;
 
   if (fullContent === "stitch") {
-    expect(await captureFullContent(page, appContent(page))).toMatchSnapshot(
+    expect(await captureFullContent(page, scroller)).toMatchSnapshot(
       `${screenshot}-all-content-stitched.png`,
     );
   } else {

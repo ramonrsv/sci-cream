@@ -13,6 +13,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { setKeyFilterSelect } from "@/__tests__/unit/util";
 import { getSelectedOptionLabel } from "@/__tests__/unit/select";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
+import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -128,6 +129,10 @@ describe("countByCategory", () => {
 });
 
 describe("IngredientSearch", () => {
+  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search
+  beforeEach(stubWideViewport);
+  afterEach(unstubWideViewport);
+
   beforeEach(async () => {
     vi.clearAllMocks();
     localStorage.clear();

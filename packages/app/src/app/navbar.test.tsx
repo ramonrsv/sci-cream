@@ -1,10 +1,19 @@
 import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { useHistoryLayer } from "@/lib/hooks/use-history-layer";
 import { onLayoutReset, saveLayouts } from "@/lib/calculator-layout";
 
 // ---------------------------------------------------------------------------
@@ -480,6 +489,25 @@ describe("Header / Sidebar — pin and peek", () => {
     expect(sidebar).toHaveClass("w-0");
     fireEvent.mouseEnter(sidebar);
     expect(sidebar).toHaveClass("w-54");
+  });
+
+  it("closes what is open over the current page from its own link, and the drawer", async () => {
+    window.history.pushState(null, "", "/recipes");
+    mockPathname = "/recipes";
+    const layer = renderHook(() => useHistoryLayer("entry"));
+    act(() => layer.result.current.open());
+    render(
+      <Navbar>
+        <div />
+      </Navbar>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Peek sidebar" }));
+
+    // `false` means the click was prevented, so the link doesn't navigate as well
+    expect(fireEvent.click(screen.getByRole("link", { name: "Recipes" }))).toBe(false);
+
+    await waitFor(() => expect(layer.result.current.isOpen).toBe(false));
+    await waitFor(() => expect(screen.getByRole("complementary")).toHaveClass("w-0"));
   });
 });
 

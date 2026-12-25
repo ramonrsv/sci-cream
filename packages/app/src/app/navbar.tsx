@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useEffect, useRef } from "react";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { useCanHover } from "@/lib/hooks/use-can-hover";
+import { closeHistoryLayer } from "@/lib/hooks/use-history-layer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftClose, PanelLeftOpen, Menu } from "lucide-react";
@@ -309,6 +310,14 @@ export function Sidebar() {
               <Link
                 key={href}
                 href={href}
+                // An open entry shares its list's URL: navigating there would wipe its layer state
+                // but leave its history entry, a dead Back, so close it by going back instead.
+                onClick={(e) => {
+                  if (href !== pathname || !closeHistoryLayer()) return;
+                  e.preventDefault();
+                  // The drawer closes itself only when the path changes, and here it doesn't
+                  if (!canHover) closePeek();
+                }}
                 title={pinned ? undefined : label}
                 className={`sidebar-item ${active ? "sidebar-item-active" : ""} mx-0.5 gap-2 px-2 md:mx-2.25`}
               >

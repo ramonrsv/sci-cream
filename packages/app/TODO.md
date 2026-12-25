@@ -36,9 +36,6 @@
 
 ## Up Next
 
-- [ ] Make the batch page (`/make-recipe`) list+editor responsive: list beside the editor on
-      desktop, a `Saved batches` / `Editor` toggle on mobile. Shared components, one render tree,
-      CSS-driven so nothing remounts on resize; opening a batch on mobile switches to the editor.
 - [ ] Add support for showing recipe diffs (ingredient, quantities) between versions of a recipe
       in `/recipes`. Comparing ingredient lines may be tricky, similar to a git diff.
 - [ ] Add support for starring built-in recipes, stored per user. They are embedded crate data
@@ -163,6 +160,9 @@
 
 ## Completed
 
+- [x] Make the batch page (`/make-recipe`) list+editor responsive: list beside the editor on
+      desktop, a `Saved batches` / `Editor` toggle on mobile. Shared components, one render tree,
+      CSS-driven so nothing remounts on resize; opening a batch on mobile switches to the editor.
 - [x] Normalize `users.email` at its four lookup sites (credentials, OAuth linking, signup,
       `requireUser`); nothing lowercases or trims it, so casing alone splits one user in two.
 - [x] Add a recipe summary panel showing only the key properties, simpler than `PropertiesTable`.

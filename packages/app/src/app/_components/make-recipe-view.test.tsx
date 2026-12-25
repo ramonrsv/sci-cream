@@ -972,6 +972,72 @@ describe("MakeRecipeView — adding a saved recipe", () => {
   });
 });
 
+describe("MakeRecipeView — on a phone", () => {
+  const SAVED: SavedBatchJson = {
+    id: 7,
+    title: "Loaded batch",
+    date: "2026-07-01",
+    recipes: [{ name: "Loaded", rows: [["Whole Milk", 500]] }],
+    createdAt: "",
+    updatedAt: "",
+  };
+
+  beforeEach(() => {
+    setSessionEmail("owner@example.com");
+    setSavedBatches([SAVED]);
+  });
+
+  /** Whether the saved batches fill the screen; the shell hides them behind the editor if not. */
+  const listShows = () =>
+    !screen
+      .getByTestId("make-recipe-view")
+      .firstElementChild?.classList.contains("max-md:invisible");
+
+  /** Render the page and open its saved batches. */
+  async function openBatchList() {
+    render(<MakeRecipeView />);
+    const button = await screen.findByRole("button", { name: /^Saved batches/ });
+    expect(listShows()).toBe(false);
+    fireEvent.click(button);
+    expect(listShows()).toBe(true);
+  }
+
+  it("opens on the batch, and on its saved batches from a button counting them", async () => {
+    await openBatchList();
+    expect(screen.getByTestId("open-batch-list")).toHaveTextContent("Saved batches1");
+
+    fireEvent.click(screen.getByTestId("phone-back"));
+
+    await waitFor(() => expect(listShows()).toBe(false));
+  });
+
+  it("goes back to the editor once a saved batch loads", async () => {
+    await openBatchList();
+
+    fireEvent.click(screen.getByTestId("batch-open-7"));
+
+    await waitFor(() => expect(listShows()).toBe(false));
+    expect(screen.getByRole("heading", { name: "Loaded batch" })).toBeInTheDocument();
+  });
+
+  it("stays on the list when unsaved work is kept over loading a batch", async () => {
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+    ]);
+    const confirmSpy = vi.spyOn(window, "confirm").mockReturnValue(false);
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-editor");
+    await addRecipe("slot:0");
+    fireEvent.click(screen.getByTestId("open-batch-list"));
+
+    fireEvent.click(screen.getByTestId("batch-open-7"));
+
+    expect(confirmSpy).toHaveBeenCalledOnce();
+    expect(listShows()).toBe(true);
+    confirmSpy.mockRestore();
+  });
+});
+
 describe("MakeRecipeView — searching saved batches", () => {
   const PLACEHOLDER = "Search saved batches…";
 

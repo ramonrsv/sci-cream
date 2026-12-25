@@ -31,6 +31,9 @@ export const RAIL_NAV_ICON_SIZE = 14;
 /** Icon size (px) for a data file intro's disclosure chevron, under its `text-sm` label. */
 export const FILE_INTRO_ICON_SIZE = 14;
 
+/** Icon size (px) for the arrows and marks in the bar over a phone's full-screen side. */
+export const PHONE_BAR_ICON_SIZE = 18;
+
 /** Icon size (px) used in the header. */
 export const HEADER_ICON_SIZE = 20;
 /** Icon size (px) used in the navbar. */

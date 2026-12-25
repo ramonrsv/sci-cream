@@ -37,6 +37,13 @@ function currentListItem(page: Page) {
   return page.locator('.search-list-item[aria-current="true"]');
 }
 
+/** On a phone a return to the page shows its list, so open the entry still current there. */
+async function reopenCurrentEntry(page: Page) {
+  await expect(currentListItem(page)).toBeAttached();
+  if (await page.locator(".search-detail-panel").isVisible()) return;
+  await currentListItem(page).click();
+}
+
 /** The recipe detail panel's version dropdown. */
 function versionSelect(page: Page) {
   return page.getByLabel("Recipe version");
@@ -65,9 +72,10 @@ test.describe("Search selection retention", () => {
     await selectIngredientByName(page, INGREDIENT);
 
     await visitCalculatorAndReturn(page, "/ingredients");
-    await expect(detailHeading(page, INGREDIENT)).toBeVisible();
     // Sweeteners list last, so this is in view only if the list scrolled back to it
     await expect(currentListItem(page)).toBeInViewport();
+    await reopenCurrentEntry(page);
+    await expect(detailHeading(page, INGREDIENT)).toBeVisible();
 
     await expectNoSelectionAfterReload(page);
   });
@@ -87,6 +95,7 @@ test.describe("Search selection retention", () => {
     await selectOption(page, versionSelect(page), FIRST_VERSION);
 
     await visitCalculatorAndReturn(page, "/recipes");
+    await reopenCurrentEntry(page);
     await expect(detailHeading(page, RECIPE)).toBeVisible();
     await expect.poll(() => getSelectedOptionLabel(versionSelect(page))).toMatch(/^v1\b/);
 
