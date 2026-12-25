@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798198325749,
+  "lastUpdate": 1798198331168,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1056118,6 +1056118,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7f7a94f5a4cd456bb3f4a3e0aeb2cf9e21f536d9"
         },
         "date": 1798180913551,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "75d91141e0c7dedeeb167e8dc18020e3dbe5e6be",
+          "message": "Move New batch above the saved batches list\n\nThe button sat in the open batch's header, beside Save, Share, and\nDelete, which act on that batch, while New batch leaves it for an\nempty one. It's now above the saved batches, the other way to switch\nbatches, with its name on it. It shows with no batches saved and when\nsigned out too.\n\nOn a phone, starting a new batch goes back to the editor, as loading a\nsaved one does. Keeping unsaved work instead stays on the list.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T05:33:55-05:00",
+          "tree_id": "49d83c389add37e3b6a729fea5a2ff9e0c20d561",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/75d91141e0c7dedeeb167e8dc18020e3dbe5e6be"
+        },
+        "date": 1798198330158,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
