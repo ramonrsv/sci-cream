@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798201425268,
+  "lastUpdate": 1798201456317,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1093735,6 +1093735,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/25aa749a04fdbac23633e5c9fe46921602e7ddbf"
         },
         "date": 1798200708478,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1399.82,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.91,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2189.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 678.26,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.6,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.48,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.35,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2752.69,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "19912a435d20507d6f84dda16ca45b9704031cd7",
+          "message": "List the comments of every page for the admin\n\nAdd the server function the admin console's list of comments will read:\nevery comment on the blog and the docs, newest first, 25 at a time. Each\none names the page it is on, who it replies to, and whether a report on\nit is open. Admins only, like the report queue.\n\nA page picks up after the last comment of the one before it, rather than\nafter a number of rows, so comments posted or purged meanwhile neither\nrepeat nor hide another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:31:39-05:00",
+          "tree_id": "e0dbc41ca3d8c61e5dbca4491d8b0970e412e6fa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/19912a435d20507d6f84dda16ca45b9704031cd7"
+        },
+        "date": 1798201312853,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
