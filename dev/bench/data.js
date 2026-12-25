@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798202091983,
+  "lastUpdate": 1798202117453,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -905768,6 +905768,58 @@ window.BENCHMARK_DATA = {
             "range": "±2.18%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8507a15bd5a0e0e26effa124060c2deaa4a214b3",
+          "message": "Close a phone's entry once it is gone\n\nOn a phone, an open recipe that was deleted, or unstarred while only\nfavourites show, gave way to the list but left its history entry, so\nthe next Back seemed to do nothing. The search now goes back itself,\nas the button to the list does.\n\nIt does so only for an entry that was there and went. One still\nloading, on a return to the page, stays open.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-25T06:37:53-05:00",
+          "tree_id": "4acb3f27a8a2ac504eeb2021f92f73dd8c0798e3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8507a15bd5a0e0e26effa124060c2deaa4a214b3"
+        },
+        "date": 1798201934342,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46507,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 436058,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "86 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33148,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 806726,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
