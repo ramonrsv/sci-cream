@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798315259633,
+  "lastUpdate": 1798315290164,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1102362,6 +1102362,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a678729a37a9291abf26845687963dd362163043"
         },
         "date": 1798280129080,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.27,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 676.83,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2773.29,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6f0afa70272b72ef060a76ef8941221bed18dab3",
+          "message": "Add announcements and announce new blog posts\n\nLet an admin send an announcement, such as a release note, to\neveryone or to admins only, with an optional body and a link. The\nlink must be a path on this site, checked in the action and again\nby the database, so an announcement can't send anyone off-site.\n\nAnnounce blog posts automatically. The first time a server instance\nis asked for notifications, it announces each published post that\nhasn't been announced, so publishing a post needs no extra step.\nEach post is announced under its slug, so it's announced once\nhowever many instances try.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T14:55:06-05:00",
+          "tree_id": "788b1f19ca67eabd506bb45b34535a54bf760d39",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6f0afa70272b72ef060a76ef8941221bed18dab3"
+        },
+        "date": 1798315094849,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
