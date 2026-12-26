@@ -369,6 +369,9 @@ pub enum CompKey {
     /// Total xylitol content, as tracked in
     /// [`Carbohydrates::polyols::xylitol`](field@Polyols::xylitol)
     Xylitol,
+    /// Total glycerin content, as tracked in
+    /// [`Carbohydrates::polyols::glycerin`](field@Polyols::glycerin)
+    Glycerin,
 
     // Artificial Sweeteners
     // ---------------------
@@ -752,6 +755,7 @@ impl Composition {
             CompKey::Maltitol => self.solids.all().carbohydrates.polyols.maltitol,
             CompKey::Sorbitol => self.solids.all().carbohydrates.polyols.sorbitol,
             CompKey::Xylitol => self.solids.all().carbohydrates.polyols.xylitol,
+            CompKey::Glycerin => self.solids.all().carbohydrates.polyols.glycerin,
 
             CompKey::TotalArtificial => self.solids.all().artificial_sweeteners.total(),
             CompKey::Aspartame => self.solids.all().artificial_sweeteners.aspartame,
@@ -1135,7 +1139,14 @@ mod tests {
                             .maltose(1.0)
                             .trehalose(1.0),
                     )
-                    .polyols(Polyols::new().erythritol(0.2).maltitol(0.4).sorbitol(0.6).xylitol(0.8))
+                    .polyols(
+                        Polyols::new()
+                            .erythritol(0.2)
+                            .maltitol(0.3)
+                            .sorbitol(0.4)
+                            .xylitol(0.5)
+                            .glycerin(0.6),
+                    )
                     .fiber(Fibers::new().inulin(0.4).oligofructose(0.6)),
             )
             .artificial_sweeteners(
@@ -1248,10 +1259,11 @@ mod tests {
             (CompKey::Trehalose,            1.0),
             (CompKey::TotalSugars,         12.0),  // 1+1+1+2+5+1+1
             (CompKey::Erythritol,           0.2),
-            (CompKey::Maltitol,             0.4),
-            (CompKey::Sorbitol,             0.6),
-            (CompKey::Xylitol,              0.8),
-            (CompKey::TotalPolyols,         2.0),   // 0.2+0.4+0.6+0.8
+            (CompKey::Maltitol,             0.3),
+            (CompKey::Sorbitol,             0.4),
+            (CompKey::Xylitol,              0.5),
+            (CompKey::Glycerin,             0.6),
+            (CompKey::TotalPolyols,         2.0),   // 0.2+0.3+0.4+0.5+0.6
             (CompKey::TotalCarbohydrates,  15.0),  // 12 (sugars) + 2 (polyols) + 1 (fiber)
             (CompKey::Aspartame,            0.05),
             (CompKey::Cyclamate,            0.06),

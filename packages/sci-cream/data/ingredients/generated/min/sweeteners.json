@@ -9,6 +9,7 @@
 {"name":"Maltitol","category":"Sweetener","SweetenerSpec":{"sweeteners":{"polyols":{"maltitol":100}},"ByDryWeight":{"solids":100}}},
 {"name":"Sorbitol","category":"Sweetener","SweetenerSpec":{"sweeteners":{"polyols":{"sorbitol":100}},"ByDryWeight":{"solids":100}}},
 {"name":"Xylitol","category":"Sweetener","SweetenerSpec":{"sweeteners":{"polyols":{"xylitol":100}},"ByDryWeight":{"solids":100}}},
+{"name":"Glycerin","category":"Sweetener","SweetenerSpec":{"sweeteners":{"polyols":{"glycerin":100}},"ByDryWeight":{"solids":99.7}}},
 {"name":"Invert Sugar","category":"Sweetener","SweetenerSpec":{"sweeteners":{"sugars":{"glucose":42.5,"fructose":42.5,"sucrose":15}},"ByDryWeight":{"solids":80}}},
 {"name":"Honey","category":"Sweetener","SweetenerSpec":{"sweeteners":{"sugars":{"glucose":36,"fructose":41,"sucrose":2,"galactose":1.5,"maltose":1.5}},"other_solids":1,"ByTotalWeight":{"water":17}}},
 {"name":"Maple Syrup","category":"Sweetener","SweetenerSpec":{"sweeteners":{"sugars":{"glucose":0.65,"fructose":0.35,"sucrose":59}},"other_carbohydrates":7.5,"other_solids":0.5,"ByTotalWeight":{"water":32}}},

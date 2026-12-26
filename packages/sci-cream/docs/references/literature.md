@@ -331,3 +331,19 @@
 [^164]: Warren, M. M. (2015). [_Understanding Melt Behavior of Ice Cream: Influence of the Microstructure and Composition on Drip-Through Rate of Ice Cream Products_](https://asset.library.wisc.edu/1711.dl/YXGSBY5CAAGZG8K/R/file-ed9d1.pdf) (Doctoral dissertation). University of Wisconsin-Madison.
 
 [^165]: Global Cold Chain Foundation. (2024). [_Ice Cream and Frozen Desserts_](https://www.gcca.org/wp-content/uploads/2024/07/Ice-Cream-and-Frozen-Desserts-2024.pdf). Commodity Storage & Handling Manual. Global Cold Chain Alliance.
+
+[^174]: The Soap and Detergent Association. (1990). [_Glycerine: An Overview_](https://web.archive.org/web/20190601153919/http://www.aciscience.org/docs/glycerine_-_an_overview.pdf).
+
+[^175]: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS), et al. (2017, March). [_Re-evaluation of glycerol (E 422) as a food additive_](https://doi.org/10.2903/j.efsa.2017.4720). EFSA Journal, 15(3), e04720.
+
+[^176]: Canadian Food Inspection Agency. (2025, June). [_Elements within the Nutrition Facts table_](https://inspection.canada.ca/en/food-labels/labelling/industry/nutrition-labelling/elements-within-nutrition-facts-table).
+
+[^177]: International Food Information Council. (2025, July). [_What Is Glycerin?_](https://ific.org/resources/articles/what-is-glycerin/)
+
+[^178]: Joint FAO/WHO Expert Committee on Food Additives. (2006). [_Glycerol_](https://www.fao.org/fileadmin/user_upload/jecfa_additives/docs/Monograph1/Additive-211.pdf). Combined Compendium of Food Additive Specifications, FAO JECFA Monographs 1.
+
+[^179]: Moskowitz, H. R. (1970, September). [_Ratio scales of sugar sweetness_](https://doi.org/10.3758/bf03210175). Perception & Psychophysics, 7(5), 315-320.
+
+[^180]: Food Standards Agency. (2026, December). [_Glycerol_](https://www.gov.uk/government/publications/glycerol/glycerol).
+
+[^181]: EFSA Panel on Food Additives and Flavourings (FAF), et al. (2026, May). [_Safety of acute exposure to the food additive glycerol (E 422) from beverages_](https://doi.org/10.2903/j.efsa.2026.10057). EFSA Journal, 24(5), e10057.

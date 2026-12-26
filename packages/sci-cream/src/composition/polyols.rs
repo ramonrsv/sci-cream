@@ -43,6 +43,13 @@ pub struct Polyols {
     ///
     /// See the [xylitol documentation](crate::docs#xylitol) for more information.
     pub xylitol: f64,
+    /// Glycerin, or glycerol, is a three-carbon sugar alcohol, a syrupy liquid
+    ///
+    /// Although a liquid, it's tracked as solids, like the other polyols, since it's non-volatile:
+    /// unlike water and alcohol, it doesn't evaporate out of a mix during normal processing.
+    ///
+    /// See the [glycerin documentation](crate::docs#glycerin) for more information.
+    pub glycerin: f64,
     /// Any other polyols not explicitly tracked by the other fields
     ///
     /// **Note**: If this field is used, energy, POD, and PAC calculations will not be possible,
@@ -56,6 +63,7 @@ f64_breakdown! {
         maltitol,
         sorbitol,
         xylitol,
+        glycerin,
         other,
     }
 }
@@ -69,6 +77,7 @@ impl Polyols {
         maltitol: constants::energy::MALTITOL,
         sorbitol: constants::energy::SORBITOL,
         xylitol: constants::energy::XYLITOL,
+        glycerin: constants::energy::GLYCERIN,
         other: 0.0,
     };
 
@@ -80,6 +89,7 @@ impl Polyols {
         maltitol: constants::pod::MALTITOL,
         sorbitol: constants::pod::SORBITOL,
         xylitol: constants::pod::XYLITOL,
+        glycerin: constants::pod::GLYCERIN,
         other: 0.0,
     };
 
@@ -91,6 +101,7 @@ impl Polyols {
         maltitol: constants::pac::MALTITOL,
         sorbitol: constants::pac::SORBITOL,
         xylitol: constants::pac::XYLITOL,
+        glycerin: constants::pac::GLYCERIN,
         other: 0.0,
     };
 
@@ -164,7 +175,7 @@ mod tests {
 
     #[test]
     fn polyols_field_count() {
-        assert_eq!(Polyols::FIELD_COUNT, 5);
+        assert_eq!(Polyols::FIELD_COUNT, 6);
     }
 
     #[test]
@@ -193,7 +204,8 @@ mod tests {
             .maltitol(2.0)
             .sorbitol(3.0)
             .xylitol(4.0)
-            .other(5.0);
+            .glycerin(5.0)
+            .other(6.0);
 
         assert_f64_fields_ne_zero(&polyols.to_array());
 
@@ -201,7 +213,8 @@ mod tests {
         assert_eq!(polyols.maltitol, 2.0);
         assert_eq!(polyols.sorbitol, 3.0);
         assert_eq!(polyols.xylitol, 4.0);
-        assert_eq!(polyols.other, 5.0);
+        assert_eq!(polyols.glycerin, 5.0);
+        assert_eq!(polyols.other, 6.0);
     }
 
     #[test]
@@ -211,8 +224,9 @@ mod tests {
             .maltitol(2.0)
             .sorbitol(3.0)
             .xylitol(4.0)
-            .other(5.0);
-        assert_eq!(polyols.total(), 15.0);
+            .glycerin(5.0)
+            .other(6.0);
+        assert_eq!(polyols.total(), 21.0);
     }
 
     #[test]
@@ -222,6 +236,7 @@ mod tests {
         assert_eq!(new().maltitol(1.0).energy().unwrap(), 2.5);
         assert_eq!(new().sorbitol(1.0).energy().unwrap(), 2.8);
         assert_eq!(new().xylitol(1.0).energy().unwrap(), 2.7);
+        assert_eq!(new().glycerin(1.0).energy().unwrap(), 4.32);
     }
 
     #[test]
@@ -236,6 +251,7 @@ mod tests {
         assert_eq!(new().maltitol(100.0).to_pod().unwrap(), 90.0);
         assert_eq!(new().sorbitol(100.0).to_pod().unwrap(), 55.0);
         assert_eq!(new().xylitol(100.0).to_pod().unwrap(), 95.0);
+        assert_eq!(new().glycerin(100.0).to_pod().unwrap(), 65.0);
     }
 
     #[test]
@@ -250,6 +266,7 @@ mod tests {
         assert_eq!(new().maltitol(100.0).to_pac().unwrap(), 99.0);
         assert_eq!(new().sorbitol(100.0).to_pac().unwrap(), 187.0);
         assert_eq!(new().xylitol(100.0).to_pac().unwrap(), 224.0);
+        assert_eq!(new().glycerin(100.0).to_pac().unwrap(), 371.0);
     }
 
     #[test]
@@ -264,8 +281,9 @@ mod tests {
             .maltitol(4.0)
             .sorbitol(6.0)
             .xylitol(8.0)
-            .other(10.0);
-        assert_eq!(polyols.total(), 30.0);
+            .glycerin(10.0)
+            .other(12.0);
+        assert_eq!(polyols.total(), 42.0);
 
         let scaled = polyols.scale(0.5);
 
@@ -276,8 +294,9 @@ mod tests {
         assert_eq!(scaled.maltitol, 2.0);
         assert_eq!(scaled.sorbitol, 3.0);
         assert_eq!(scaled.xylitol, 4.0);
-        assert_eq!(scaled.other, 5.0);
-        assert_eq!(scaled.total(), 15.0);
+        assert_eq!(scaled.glycerin, 5.0);
+        assert_eq!(scaled.other, 6.0);
+        assert_eq!(scaled.total(), 21.0);
     }
 
     #[test]
@@ -287,13 +306,15 @@ mod tests {
             .maltitol(2.0)
             .sorbitol(3.0)
             .xylitol(4.0)
-            .other(5.0);
+            .glycerin(5.0)
+            .other(6.0);
         let b = Polyols::new()
             .erythritol(0.5)
             .maltitol(1.0)
             .sorbitol(1.5)
             .xylitol(2.0)
-            .other(2.5);
+            .glycerin(2.5)
+            .other(3.0);
 
         let sum = a.add(&b);
 
@@ -305,7 +326,8 @@ mod tests {
         assert_eq!(sum.maltitol, 3.0);
         assert_eq!(sum.sorbitol, 4.5);
         assert_eq!(sum.xylitol, 6.0);
-        assert_eq!(sum.other, 7.5);
+        assert_eq!(sum.glycerin, 7.5);
+        assert_eq!(sum.other, 9.0);
         assert_eq!(sum.total(), a.total() + b.total());
     }
 
@@ -316,7 +338,8 @@ mod tests {
             .maltitol(2.0)
             .sorbitol(3.0)
             .xylitol(4.0)
-            .other(5.0);
+            .glycerin(5.0)
+            .other(6.0);
         let b = a;
         let mut c = b;
 
@@ -351,7 +374,8 @@ mod tests {
                 .maltitol(20.0)
                 .sorbitol(20.0)
                 .xylitol(20.0)
-                .other(20.0)
+                .glycerin(10.0)
+                .other(10.0)
                 .validate()
                 .is_ok()
         );
@@ -365,7 +389,8 @@ mod tests {
                 .maltitol(20.0)
                 .sorbitol(20.0)
                 .xylitol(20.0)
-                .other(20.0)
+                .glycerin(10.0)
+                .other(10.0)
                 .validate()
                 .is_ok()
         );

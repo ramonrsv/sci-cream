@@ -97,3 +97,7 @@
 [^546]: [_Green & Black's Organic Milk Chocolate Bar_](https://www.ocado.com/products/green-black-s-organic-milk-chocolate-bar/15055011). (2026). Ocado.
 
 [^547]: U.S. Department of Agriculture. (2019). [_Egg, yolk, raw, frozen, pasteurized_](https://fdc.nal.usda.gov/food-details/329596/nutrients). FoodData Central - Foundation.
+
+[^548]: Acme-Hardesty. (2017, June). [_Glycerine USP 99.7% Kosher, Product Data Sheet_](https://www.acme-hardesty.com/wp-content/uploads/Glycerine-USP-99.7-Kosher-Spec.pdf).
+
+[^549]: [_Vegetable Glycerine_](https://wildlyorganic.com/products/vegetable-glycerine). (2026). Wildly Organic.

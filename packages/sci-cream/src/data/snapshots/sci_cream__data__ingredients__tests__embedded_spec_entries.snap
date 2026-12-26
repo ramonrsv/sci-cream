@@ -2,7 +2,7 @@
 source: packages/sci-cream/src/data/ingredients.rs
 expression: embedded_spec_entries_report()
 ---
-total: 460  (non-alias: 389, independent: 371)
+total: 461  (non-alias: 390, independent: 372)
 
             0% Milk
             1% Milk
@@ -147,6 +147,7 @@ total: 460  (non-alias: 389, independent: 371)
             Glucose Syrup 49 DE
             Glucose Syrup 55 DE
             Glucose Syrup 63 DE
+            Glycerin
             Glycerol Monostearate
             Goff & Hartel 10% Condensed Milk
             Goff & Hartel 18% Cream

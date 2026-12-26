@@ -107,6 +107,8 @@ pub mod ingredients {
     #![doc = include_str!("../docs/references/index/526.md")]
     #![doc = include_str!("../docs/references/index/539.md")]
     #![doc = include_str!("../docs/references/index/540.md")]
+    #![doc = include_str!("../docs/references/index/548.md")]
+    #![doc = include_str!("../docs/references/index/549.md")]
 
     #[cfg(doc)]
     use crate::{

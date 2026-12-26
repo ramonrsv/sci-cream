@@ -772,6 +772,69 @@ pub(crate) mod tests {
         ]);
     }
 
+    pub(crate) const ING_SPEC_SWEETENER_GLYCERIN_STR: &str = r#"{
+      "name": "Glycerin",
+      "category": "Sweetener",
+      "SweetenerSpec": {
+        "sweeteners": {
+          "polyols": {
+            "glycerin": 100
+          }
+        },
+        "ByDryWeight": {
+          "solids": 99.7
+        }
+      }
+    }"#;
+
+    pub(crate) static ING_SPEC_SWEETENER_GLYCERIN: LazyLock<IngredientSpec> = LazyLock::new(|| IngredientSpec {
+        name: "Glycerin".to_string(),
+        category: Category::Sweetener,
+        spec: SweetenerSpec {
+            sweeteners: Sweeteners::new().polyols(Polyols::new().glycerin(100.0)),
+            fiber: None,
+            other_carbohydrates: None,
+            other_solids: None,
+            basis: CompositionBasis::ByDryWeight { solids: 99.7 },
+            pod: None,
+            pac: None,
+        }
+        .into(),
+    });
+
+    pub(crate) static COMP_GLYCERIN: LazyLock<Composition> = LazyLock::new(|| {
+        Composition::new()
+            .energy(430.704)
+            .solids(Solids::new().other(
+                SolidsBreakdown::new().carbohydrates(Carbohydrates::new().polyols(Polyols::new().glycerin(99.7))),
+            ))
+            .pod(64.805)
+            .pac(PAC::new().sugars(369.887))
+    });
+
+    #[test]
+    fn to_composition_sweetener_spec_glycerin() {
+        let comp = asset_composition(&ING_SPEC_SWEETENER_GLYCERIN);
+
+        // A liquid, but only its 0.3% water counts as such
+        comp.assert_all_keys(&[
+            (CompKey::Energy, 430.704),
+            (CompKey::OtherSNFS, 99.7),
+            (CompKey::TotalSolids, 99.7),
+            (CompKey::TotalSNF, 99.7),
+            (CompKey::TotalSNFS, 99.7),
+            (CompKey::Water, 0.3),
+            (CompKey::TotalCarbohydrates, 99.7),
+            (CompKey::TotalPolyols, 99.7),
+            (CompKey::Glycerin, 99.7),
+            (CompKey::TotalSweeteners, 99.7),
+            (CompKey::POD, 64.805),
+            (CompKey::NetPAC, 369.887),
+            (CompKey::TotalPAC, 369.887),
+            (CompKey::PACsgr, 369.887),
+        ]);
+    }
+
     pub(crate) const ING_SPEC_SWEETENER_INVERT_SUGAR_STR: &str = r#"{
       "name": "Invert Sugar",
       "category": "Sweetener",
@@ -2234,6 +2297,7 @@ pub(crate) mod tests {
                 (ING_SPEC_SWEETENER_MALTOSE_STR, ING_SPEC_SWEETENER_MALTOSE.clone(), Some(*COMP_MALTOSE)),
                 (ING_SPEC_SWEETENER_TREHALOSE_STR, ING_SPEC_SWEETENER_TREHALOSE.clone(), Some(*COMP_TREHALOSE)),
                 (ING_SPEC_SWEETENER_ERYTHRITOL_STR, ING_SPEC_SWEETENER_ERYTHRITOL.clone(), Some(*COMP_ERYTHRITOL)),
+                (ING_SPEC_SWEETENER_GLYCERIN_STR, ING_SPEC_SWEETENER_GLYCERIN.clone(), Some(*COMP_GLYCERIN)),
                 (ING_SPEC_SWEETENER_INVERT_SUGAR_STR, ING_SPEC_SWEETENER_INVERT_SUGAR.clone(), None),
                 (ING_SPEC_SWEETENER_HONEY_STR, ING_SPEC_SWEETENER_HONEY.clone(), None),
                 (ING_SPEC_SWEETENER_MAPLE_SYRUP_STR, ING_SPEC_SWEETENER_MAPLE_SYRUP.clone(), Some(*COMP_MAPLE_SYRUP)),

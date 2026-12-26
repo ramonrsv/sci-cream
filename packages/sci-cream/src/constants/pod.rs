@@ -52,6 +52,21 @@ pub const SORBITOL: f64 = 55.0;
 #[doc = include_str!("../../docs/references/index/9.md")]
 #[doc = include_str!("../../docs/references/index/15.md")]
 pub const XYLITOL: f64 = 95.0;
+/// The middle of the 60-70% that Goff & Hartel cites for frozen desserts, and of the 55-75% from
+/// studies at different concentrations. Hull cites 80, above every other source.
+///
+/// 65 is also what Moskowitz's sweetness functions, `0.40 * C^1.13` for glycerin and
+/// `0.43 * C^1.35` for sucrose, give for a 10% solution, which tastes as sweet as 6.5% sucrose.
+///
+/// (Goff & Hartel, 2025, Table 3.7, p. 70)[^20], (The Soap and Detergent Association, 1990,
+/// p. 17)[^174], (IFIC, 2025)[^177], (Moskowitz, 1970, Table 3, p. 317)[^179], (Hull, 2010,
+/// Appendix C.3, p. 324)[^15]
+#[doc = include_str!("../../docs/references/index/15.md")]
+#[doc = include_str!("../../docs/references/index/20.md")]
+#[doc = include_str!("../../docs/references/index/174.md")]
+#[doc = include_str!("../../docs/references/index/177.md")]
+#[doc = include_str!("../../docs/references/index/179.md")]
+pub const GLYCERIN: f64 = 65.0;
 
 /// (The European Commission, 2025, E951)[^10]
 #[doc = include_str!("../../docs/references/index/10.md")]

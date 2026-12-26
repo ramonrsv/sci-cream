@@ -115,6 +115,7 @@ impl KeyAsStrings for CompKey {
             Self::Maltitol => "Maltitol",
             Self::Sorbitol => "Sorbitol",
             Self::Xylitol => "Xylitol",
+            Self::Glycerin => "Glycerin",
 
             Self::TotalArtificial => "Artificial",
             Self::Aspartame => "Aspartame",

@@ -60,3 +60,26 @@ sugars documented here can be found at [`constants::pac`] and [`constants::pod`]
   Xylitol")[^19].
 
   This component is tracked in [`field@Polyols::xylitol`].
+
+- <a id="glycerin"></a>**Glycerin**, also called glycerol or glycerine, is a three-carbon sugar
+  alcohol, and the backbone of triglycerides, from which most of it is produced (IFIC, 2025)[^177],
+  (Goff & Hartel, 2025, p. 419)[^20]. It is a clear, syrupy liquid at room temperature, but
+  practically non-volatile, boiling at 290°C (554°F), so it does not evaporate out of a mix as water
+  and alcohol do (The Soap and Detergent Association, 1990, p. 6, 8-9)[^174]. It is about 65% as
+  sweet as sucrose, and relatively sweeter at lower concentrations, but its use is limited by an
+  astringent taste and an aftertaste (Goff & Hartel, 2025, Table 3.7, p. 70)[^20], (Moskowitz, 1970,
+  Table 3, p. 317)[^179], (Nabors, 2012, p. 517)[^48], (Hull, 2010, p. 67)[^15]. It is approved for
+  general use in many countries, including in the US and EU (E422) (U.S. FDA, CFR 21,
+  182.1320)[^52], (The European Commission, 2025, E422)[^10], (EFSA et al., 2017)[^175].
+
+  In ice cream, it is mostly used to lower the freezing point, in soft scoop and no-sugar-added
+  formulations (Goff & Hartel, 2025, p. 419)[^20], (Hull, 2010, p. 189-191)[^15]. By weight, it does
+  so about 3.7 times as much as sucrose, so a little goes a long way. Unlike most polyols, it is
+  almost completely absorbed (EFSA et al., 2017, 3.5.1.4 Excretion)[^175], and is not low-calorie,
+  at 4.32 kcal/g (CFIA, 2025)[^176].
+
+  It is generally of low toxicity, but a large amount at once can cause headaches and nausea, and
+  low blood sugar in young children (FSA, 2026)[^180]. As a precaution, EFSA puts the limit at 125
+  mg per kg of body weight at a time, in an opinion on drinks (EFSA et al., 2026)[^181].
+
+  This component is tracked in [`field@Polyols::glycerin`].

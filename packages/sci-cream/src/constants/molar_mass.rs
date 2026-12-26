@@ -26,6 +26,7 @@ pub const ERYTHRITOL: f64 = 122.12;
 pub const MALTITOL: f64 = 344.313;
 pub const SORBITOL: f64 = 182.17;
 pub const XYLITOL: f64 = 152.146;
+pub const GLYCERIN: f64 = 92.094;
 
 pub const ASPARTAME: f64 = 294.307;
 pub const CYCLAMATE: f64 = 201.22;

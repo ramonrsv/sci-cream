@@ -19,6 +19,7 @@ pub const ERYTHRITOL: f64 = pac_from_molar_mass(molar_mass::ERYTHRITOL);
 pub const MALTITOL: f64 = pac_from_molar_mass(molar_mass::MALTITOL);
 pub const SORBITOL: f64 = pac_from_molar_mass(molar_mass::SORBITOL);
 pub const XYLITOL: f64 = pac_from_molar_mass(molar_mass::XYLITOL);
+pub const GLYCERIN: f64 = pac_from_molar_mass(molar_mass::GLYCERIN);
 
 pub const ASPARTAME: f64 = pac_from_molar_mass(molar_mass::ASPARTAME);
 pub const CYCLAMATE: f64 = pac_from_molar_mass(molar_mass::CYCLAMATE);
@@ -66,6 +67,7 @@ mod tests {
         assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::MALTITOL), 99.0);
         assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SORBITOL), 187.0);
         assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::XYLITOL), 224.0);
+        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::GLYCERIN), 371.0);
 
         assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::ASPARTAME), 116.0);
         assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::CYCLAMATE), 170.0);

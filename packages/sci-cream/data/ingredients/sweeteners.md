@@ -123,6 +123,24 @@ Table 3.4, p. 67)[^2].
 }
 ```
 
+## Glycerin
+
+```json
+{
+  "category": "Sweetener",
+  "SweetenerSpec": {
+    "sweeteners": { "polyols": { "glycerin": 100 } },
+    "ByDryWeight": { "solids": 99.7 }
+  }
+}
+```
+
+Food-grade glycerin, a syrupy liquid also sold as glycerine, glycerol, or vegetable glycerin. Both
+commercial and retail products are commonly 99.7% pure, the rest being water
+(Acme-Hardesty, 2017)[^548], (Wildly Organic, 2026)[^549]. International specifications allow up to
+5% water (JECFA, 2006)[^178], so check the label. See [Glycerin](crate::docs#glycerin) for its
+properties and its effects in ice cream.
+
 ## Invert Sugar
 
 ```json

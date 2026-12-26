@@ -201,7 +201,7 @@ pub(crate) mod subtrees {
     }
 
     pub(crate) fn total_polyols() -> N<CompKey> {
-        N::br(TotalPolyols, leaves(&[Erythritol, Maltitol, Sorbitol, Xylitol]))
+        N::br(TotalPolyols, leaves(&[Erythritol, Maltitol, Sorbitol, Xylitol, Glycerin]))
     }
 
     // --- Artificial sweeteners ----------------
