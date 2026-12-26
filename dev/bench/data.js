@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276039629,
+  "lastUpdate": 1798276044400,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1064070,6 +1064070,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a495245ccea0d1ef5b56e80a531c9ffa1d3644af"
         },
         "date": 1798274374604,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "835c885ac69c26a7555d7613eb0f9e6db67ba3d2",
+          "message": "Add tables for notifications and announcements\n\nAdd migration 0007 with three tables, so the app can tell users\nabout activity they care about.\n\nnotifications holds one row per recipient for a comment: a reply to\ntheir comment, a new comment in a thread they're in, or, for admins,\nany new comment or report. One row per recipient, kind and comment,\nso a second report refreshes the admin's row rather than adding one.\n\nannouncements holds one row per announcement, such as a new blog\npost or a release note, shown to everyone or to admins only, with\nannouncement_reads recording who has read each. A blog post's row\nis keyed by its slug, so announcing it twice does nothing, and links\nmust be in-app paths.\n\nThe migration only adds, so it can run before the deploy. It comes\nwith its fixture and a manual rollback.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:43:21-05:00",
+          "tree_id": "ada10a57277455bd335ed1dab1bfce1d51fb229d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/835c885ac69c26a7555d7613eb0f9e6db67ba3d2"
+        },
+        "date": 1798276043430,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
