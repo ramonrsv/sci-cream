@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276241501,
+  "lastUpdate": 1798276295245,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1045089,6 +1045089,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 808,
             "range": "10.50",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "835c885ac69c26a7555d7613eb0f9e6db67ba3d2",
+          "message": "Add tables for notifications and announcements\n\nAdd migration 0007 with three tables, so the app can tell users\nabout activity they care about.\n\nnotifications holds one row per recipient for a comment: a reply to\ntheir comment, a new comment in a thread they're in, or, for admins,\nany new comment or report. One row per recipient, kind and comment,\nso a second report refreshes the admin's row rather than adding one.\n\nannouncements holds one row per announcement, such as a new blog\npost or a release note, shown to everyone or to admins only, with\nannouncement_reads recording who has read each. A blog post's row\nis keyed by its slug, so announcing it twice does nothing, and links\nmust be in-app paths.\n\nThe migration only adds, so it can run before the deploy. It comes\nwith its fixture and a manual rollback.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:43:21-05:00",
+          "tree_id": "ada10a57277455bd335ed1dab1bfce1d51fb229d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/835c885ac69c26a7555d7613eb0f9e6db67ba3d2"
+        },
+        "date": 1798276110564,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 73.38,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.29,
+            "range": "4.89",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.23,
+            "range": "4.91",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 150.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 150.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.15,
+            "range": "4.58",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.71,
+            "range": "1.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6445.1,
+            "range": "2.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1312.29,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6588,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6239.8,
+            "range": "4.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1323.78,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
+            "range": "14.24",
             "unit": "ms"
           }
         ]
