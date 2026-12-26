@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798280736268,
+  "lastUpdate": 1798281679678,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -850063,6 +850063,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 716.25,
             "range": "8.03",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a678729a37a9291abf26845687963dd362163043",
+          "message": "Notify people about new comments and reports\n\nWrite notifications when a comment is posted or reported, in the\nsame transaction as the comment or report, so they land or fail\ntogether.\n\nA reply notifies the author of the comment it answers, and everyone\nelse with a reply still standing in that thread. Admins hear about\nevery new comment. Each person gets one notification per comment,\nthe most personal kind that fits, and nobody hears about their own.\n\nA report notifies every admin but the reporter. A repeated report\nfrom the same person does nothing, and a report from someone new\nbrings the admins' notification back as unread. Once no report on a\ncomment is open, whether resolved one by one or by a moderator's\nremoval, the admins' report notification is marked read.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T04:24:09-05:00",
+          "tree_id": "af1cd0c4d447ae3a5a856edc717c1ffbd2ac7999",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a678729a37a9291abf26845687963dd362163043"
+        },
+        "date": 1798281497105,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.38,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40.13,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.75,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2677.13,
+            "range": "52.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 418.88,
+            "range": "14.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 427.63,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 827,
+            "range": "7.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38934.5,
+            "range": "117.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.67,
+            "range": "1.24",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 52.39,
+            "range": "53.03",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 63.29,
+            "range": "48.15",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 749.13,
+            "range": "18.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 125.25,
+            "range": "7.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 68.13,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 13.5,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 95.5,
+            "range": "9.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 123.88,
+            "range": "5.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 53.68,
+            "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.37,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 796.5,
+            "range": "21.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 795.38,
+            "range": "16.32",
             "unit": "ms"
           }
         ]
