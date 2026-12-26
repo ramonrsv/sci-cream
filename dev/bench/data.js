@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798280452681,
+  "lastUpdate": 1798280459136,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1066342,6 +1066342,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/aab3630662f6e20e4a5027c217e9f79e0ca9957b"
         },
         "date": 1798276240574,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a678729a37a9291abf26845687963dd362163043",
+          "message": "Notify people about new comments and reports\n\nWrite notifications when a comment is posted or reported, in the\nsame transaction as the comment or report, so they land or fail\ntogether.\n\nA reply notifies the author of the comment it answers, and everyone\nelse with a reply still standing in that thread. Admins hear about\nevery new comment. Each person gets one notification per comment,\nthe most personal kind that fits, and nobody hears about their own.\n\nA report notifies every admin but the reporter. A repeated report\nfrom the same person does nothing, and a report from someone new\nbrings the admins' notification back as unread. Once no report on a\ncomment is open, whether resolved one by one or by a moderator's\nremoval, the admins' report notification is marked read.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T04:24:09-05:00",
+          "tree_id": "af1cd0c4d447ae3a5a856edc717c1ffbd2ac7999",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a678729a37a9291abf26845687963dd362163043"
+        },
+        "date": 1798280457504,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
