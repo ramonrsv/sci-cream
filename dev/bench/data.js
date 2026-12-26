@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798317240393,
+  "lastUpdate": 1798317315727,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1049309,6 +1049309,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 820,
             "range": "7.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba",
+          "message": "Let users read and clear their notifications\n\nAdd actions for the signed-in user's notifications: fetch them,\nnewest first, with comment notifications and announcements in one\nlist; count the unread ones for the bell's badge; and mark some, or\nall, as read.\n\nA comment notification links to the comment on its page, or for a\nreport, to the moderation queue, and one about a comment that has\nsince been deleted is left out. A user sees the announcements made\nsince they signed up, and admins-only ones only if they're an admin.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T15:00:47-05:00",
+          "tree_id": "dfa46435e05fb93156d1cb38395310b0770d536c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba"
+        },
+        "date": 1798317187771,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 68.6,
+            "range": "10.02",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.33,
+            "range": "5.12",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.29,
+            "range": "5.11",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 132.5,
+            "range": "13.03",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 132.5,
+            "range": "13.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 64.04,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.26,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6421.5,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.05,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6548,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6196.8,
+            "range": "11.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.53,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 832,
+            "range": "5.66",
             "unit": "ms"
           }
         ]
