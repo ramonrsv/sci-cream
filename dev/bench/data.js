@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798318381391,
+  "lastUpdate": 1798318934853,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1050270,6 +1050270,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 832,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6f0afa70272b72ef060a76ef8941221bed18dab3",
+          "message": "Add announcements and announce new blog posts\n\nLet an admin send an announcement, such as a release note, to\neveryone or to admins only, with an optional body and a link. The\nlink must be a path on this site, checked in the action and again\nby the database, so an announcement can't send anyone off-site.\n\nAnnounce blog posts automatically. The first time a server instance\nis asked for notifications, it announces each published post that\nhasn't been announced, so publishing a post needs no extra step.\nEach post is announced under its slug, so it's announced once\nhowever many instances try.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T14:55:06-05:00",
+          "tree_id": "788b1f19ca67eabd506bb45b34535a54bf760d39",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6f0afa70272b72ef060a76ef8941221bed18dab3"
+        },
+        "date": 1798318833438,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 46.11,
+            "range": "3.81",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.44,
+            "range": "3.25",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.4,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 94,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 94,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 43.61,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.25,
+            "range": "0.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6397.7,
+            "range": "2.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6492,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6184.1,
+            "range": "3.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.58,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
+            "range": "11.47",
             "unit": "ms"
           }
         ]
