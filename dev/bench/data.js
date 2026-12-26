@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798317635870,
+  "lastUpdate": 1798318381391,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -851757,6 +851757,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 690.63,
             "range": "18.65",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba",
+          "message": "Let users read and clear their notifications\n\nAdd actions for the signed-in user's notifications: fetch them,\nnewest first, with comment notifications and announcements in one\nlist; count the unread ones for the bell's badge; and mark some, or\nall, as read.\n\nA comment notification links to the comment on its page, or for a\nreport, to the moderation queue, and one about a comment that has\nsince been deleted is left out. A user sees the announcements made\nsince they signed up, and admins-only ones only if they're an admin.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T15:00:47-05:00",
+          "tree_id": "dfa46435e05fb93156d1cb38395310b0770d536c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba"
+        },
+        "date": 1798318206191,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.25,
+            "range": "1.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.75,
+            "range": "3.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.38,
+            "range": "9.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2212.88,
+            "range": "43.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 337.88,
+            "range": "10.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 352.63,
+            "range": "11.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 667.13,
+            "range": "11.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 32300.75,
+            "range": "599.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.51,
+            "range": "3.10",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 27.44,
+            "range": "40.69",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 96.59,
+            "range": "27.72",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 726.13,
+            "range": "14.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 110.25,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 63.63,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.88,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 66.13,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 110,
+            "range": "6.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.75,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.22,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 714.75,
+            "range": "17.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 744.88,
+            "range": "24.20",
             "unit": "ms"
           }
         ]
