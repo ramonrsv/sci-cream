@@ -190,7 +190,7 @@ describe("builtInAuthorMetadata", () => {
     const metadata = builtInAuthorMetadata(builtInAuthorAt({ author: "underbelly" }));
     expect(metadata.title).toBe("Recipes by Underbelly");
     expect(metadata.alternates?.canonical).toBe("/recipes/underbelly");
-    expect(metadata.description).toContain("The 7 recipes by Underbelly");
+    expect(metadata.description).toContain("The 8 recipes by Underbelly");
   });
 
   it("describes every built-in recipe author within a search snippet", () => {

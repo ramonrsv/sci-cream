@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Embedded recipe entries 1`] = `
-"total: 23
+"total: 24
 
 Corvitto: Egg Yolk Cream, -11°C
 Corvitto: Egg Yolk Cream, -18°C
@@ -25,5 +25,6 @@ Underbelly: French Variation
 Underbelly: Grand Marnier Ice Cream
 Underbelly: Light Variation
 Underbelly: Single Origin Cocoa Ice Cream
-Underbelly: Standard Base"
+Underbelly: Standard Base
+Underbelly: Standard Base (Revised)"
 `;

@@ -2,9 +2,40 @@
 
 These are recipes from Underbelly's [ice cream blog](https://under-belly.org/category/ice-cream/).
 
-Any ingredient translation clarifications are provided per recipe. The author's composition
+'Whole Milk' is usually quoted as 3.3%, which I assume is 3.25% rounded up, consistent with
+[Sci-Cream's definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%,
+consistent with [Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The [Egg
+Yolk](crate::docs::ingredients#egg-yolk) amounts are usually whole multiples of 18g large egg yolks.
+Any other ingredient translation clarifications are provided per recipe. The author's composition
 calculations roughly match those produced by the `sci-cream` library; any significant differences
 are discussed inline for any affected recipes.
+
+Stabilizers are typically a mix of pure gums or other similarly strong stabilizers, like
+[Carboxymethyl Cellulose](crate::docs::ingredients#carboxymethyl-cellulose). Underbelly lists the
+following blends, though some recipes use other proportions:
+
+- [Underbelly Easy-to-find Stabilizer
+  Blend](crate::docs::ingredients#underbelly-easy-to-find-stabilizer-blend)
+- [Underbelly General Purpose Stabilizer
+  Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend)
+- [Underbelly Eggless Ice Cream Stabilizer
+  Blend](crate::docs::ingredients#underbelly-eggless-ice-cream-stabilizer-blend)
+- [Underbelly Sorbet Stabilizer
+  Blend](crate::docs::ingredients#underbelly-sorbet-stabilizer-blend)
+
+Generic blends in the proportions of the General Purpose and Sorbet blends, and of those used in the
+recipes below, are also available:
+
+- [Stabilizers, LBG-GG-LC 4:2:1](crate::docs::ingredients#stabilizers-lbg-gg-lc-421)
+- [Stabilizers, LBG-GG-LC 4:3:2](crate::docs::ingredients#stabilizers-lbg-gg-lc-432)
+- [Stabilizers, LBG-GG-LC 5:2:1](crate::docs::ingredients#stabilizers-lbg-gg-lc-521)
+- [Stabilizers, CMC-GG-LC 2:1:1](crate::docs::ingredients#stabilizers-cmc-gg-lc-211)
+
+Several recipes use 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar), which can be
+replaced by 6g each of [Dextrose](crate::docs::ingredients#dextrose) and
+[Fructose](crate::docs::ingredients#fructose), which are much easier to work with, as per
+[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
+[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment.
 
 ## Standard Base
 
@@ -31,18 +62,57 @@ are discussed inline for any affected recipes.
 [Underbelly's Standard Base](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
-definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
-[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The [Egg
-Yolk](crate::docs::ingredients#egg-yolk) amount is a whole multiple of 18g large egg yolks. The
-stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+The stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
 Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.4g.
 
-The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
-[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
-per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
-easier to work with.
+## Standard Base (Revised)
+
+```json
+{
+  "author": "Underbelly",
+  "profile": { "style": "IceCream", "base": "Normal", "flavors": [] },
+  "recipe": [
+    ["Whole Milk", 412],
+    ["Heavy Cream", 375],
+    ["Skimmed Milk Powder", 47],
+    ["Egg Yolk", 36],
+    ["Sucrose", 90],
+    ["Dextrose", 22],
+    ["Glycerin", 15],
+    ["Locust Bean Gum", 1.0],
+    ["Guar Gum", 0.5],
+    ["Lambda Carrageenan", 0.25],
+    ["Salt", 0.8]
+  ]
+}
+```
+
+A revised version of Underbelly's original [Standard Base](crate::docs::recipes#standard-base), from
+a Reddit [comment](https://www.reddit.com/r/icecreamery/s/3euXW8aCdp) on
+[r/icecreamery](https://www.reddit.com/r/icecreamery), posted 2025-12-16, visited 2026-12-26.
+
+The stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.75g, quoted as
+_"1.8g pre-blended stabilizers... locust bean gum (tested with TIC Gums POR/A, soluble at 74°C.
+Version from Modernist Pantry is identical)"_.
+
+> The published base recipe on the Underbelly site is many years old and overdue for an update.
+> There's been quite a bit of evolution since then. It's still relevant as a demonstration of ideas,
+> but not what I make (or use as a point of departure) anymore.
+>
+> Here's a current version: \[as in the recipe\]
+>
+> Mix dry ingredients and blend into the milk. Blend on high for 30 seconds to disperse.
+>
+> Add yolks and cream, blend briefly to combine.
+>
+> Pasteurize 77°C for 30 minutes (pasteurizer, lab hotplate, or immersion circulator. Add another 15
+> minutes if using a circulator)
+>
+> Stain \[sic\] into clean blender and blend on high for 30 seconds to homogenize. Or use a
+> rotor/stator homogenizer or good immersion blender.
+>
+> Chill and age in fridge before freezing.
 
 ## French Variation
 
@@ -69,18 +139,8 @@ easier to work with.
 [Underbelly's French Variation](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
-definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
-[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The [Egg
-Yolk](crate::docs::ingredients#egg-yolk) amount is a whole multiple of 18g large egg yolks. The
-stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
+The stabilizers are the 4:2:1 [Underbelly General Purpose Stabilizer
 Blend](crate::docs::ingredients#underbelly-general-purpose-stabilizer-blend), total 1.05g.
-
-The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
-[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
-per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
-easier to work with.
 
 ## Light Variation
 
@@ -107,20 +167,12 @@ easier to work with.
 [Underbelly's Light Variation](https://under-belly.org/basic-ice-cream-recipe-examples/) recipe,
 posted 2016-05-25, visited 2026-05-7.
 
-'Whole Milk' is quoted as 3.3%, which I assume is 3.25% rounded up, consistent with [Sci-Cream's
-definition](crate::docs::ingredients#whole-milk). 'Heavy Cream' is quoted as 36%, consistent with
-[Sci-Cream's definition](crate::docs::ingredients#heavy-cream). The stabilizers are a 4:3:2 blend,
-total 1.8g, and 2g of 'Soy Lecithin'. This is inconsistent with [Underbelly Eggless Ice Cream
-Stabilizer Blend](crate::docs::ingredients#underbelly-eggless-ice-cream-stabilizer-blend), which
-uses a 4:2:1 blend, and 4 'Soy Lecithin'. It's also inconsistent with the 2.1g of stabilizers in the
-composition table, and with the stated 4.5g of 'Soy Lecithin' in the discussion. The stabilizer
-blends were both ostensibly edited on 2018-10, but they are inconsistent with each other.
-
-The 15g of [Invert Sugar](crate::docs::ingredients#invert-sugar) can be replaced by 6g each of
-[Dextrose](crate::docs::ingredients#dextrose) and [Fructose](crate::docs::ingredients#fructose), as
-per [this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-709) and
-[this](https://under-belly.org/basic-ice-cream-recipe-examples/#comment-12) comment, which is much
-easier to work with.
+The stabilizers are a 4:3:2 blend, total 1.8g, and 2g of 'Soy Lecithin'. This is inconsistent with
+[Underbelly Eggless Ice Cream Stabilizer
+Blend](crate::docs::ingredients#underbelly-eggless-ice-cream-stabilizer-blend), which uses a 4:2:1
+blend, and 4 'Soy Lecithin'. It's also inconsistent with the 2.1g of stabilizers in the composition
+table, and with the stated 4.5g of 'Soy Lecithin' in the discussion. The stabilizer blends were both
+ostensibly edited on 2018-10, but they are inconsistent with each other.
 
 ## "Double Origin" Chocolate Ice Cream
 
