@@ -19,6 +19,11 @@ import {
   type CommentSubjectType,
 } from "@/lib/comments/subject";
 import { makeAction } from "@/lib/data/support/action";
+import {
+  notifyNewComment,
+  notifyNewReport,
+  settleReportNotifications,
+} from "@/lib/data/support/notifications";
 import { requireAdmin, requireUser } from "@/lib/data/support/session";
 import { db } from "@/lib/database/client";
 import { getReferenceDocsSlugs } from "@/lib/docs-reference";
@@ -193,6 +198,9 @@ export async function fetchComments(
  *
  * The author is the signed-in user; there is no parameter for it. Subject, body, rate limit, then
  * parent — so a malformed request is named as such rather than masked by the throttle.
+ *
+ * The notifications it causes are written in the same transaction, so none can name a comment that
+ * failed to land, and a failure to notify fails the post rather than leaving someone uninformed.
  */
 export async function postComment(
   subject: CommentSubject,
@@ -215,16 +223,20 @@ export async function postComment(
     return act.refuse(DataError.NotFound);
   }
 
-  const [row] = await db
-    .insert(commentsTable)
-    .values({
-      subjectType: subject.type,
-      subjectKey: subject.key,
-      author: user.id,
-      parentId: parentId ?? null,
-      body: validated.value,
-    })
-    .returning();
+  const row = await db.transaction(async (tx) => {
+    const [inserted] = await tx
+      .insert(commentsTable)
+      .values({
+        subjectType: subject.type,
+        subjectKey: subject.key,
+        author: user.id,
+        parentId: parentId ?? null,
+        body: validated.value,
+      })
+      .returning();
+    await notifyNewComment(tx, inserted);
+    return inserted;
+  });
 
   return ok(toCommentJson(row, user.name));
 }
@@ -266,7 +278,8 @@ export async function editComment(id: number, body: string): Promise<CommentResu
  *
  * A moderator's removal closes the open reports on the comment in the same transaction: acting on
  * one is what those reports asked for, and the queue would otherwise keep listing a blanked row.
- * A hard delete needs no such step — the cascade takes the reports with the row.
+ * A hard delete needs no such step — the cascade takes the reports with the row. Closing them also
+ * marks the admins' report notifications read, as resolving them one by one would.
  */
 export async function deleteComment(id: number): Promise<CommentResult<{ tombstoned: boolean }>> {
   const act = action("deleteComment");
@@ -291,6 +304,7 @@ export async function deleteComment(id: number): Promise<CommentResult<{ tombsto
         .update(commentReportsTable)
         .set({ resolvedAt: sql`now()` })
         .where(and(eq(commentReportsTable.commentId, id), isNull(commentReportsTable.resolvedAt)));
+      await settleReportNotifications(tx, id);
     });
     return ok({ tombstoned: true });
   }
@@ -327,6 +341,9 @@ export async function purgeComment(id: number): Promise<CommentResult<{ purged: 
  * Report a comment for review. Reporting the same comment twice is a no-op rather than an error —
  * the composite primary key makes one-report-per-user-per-comment a property of the key. A
  * tombstone is refused: its text is already gone, so there is nothing left to moderate.
+ *
+ * Only a report that was actually filed notifies the admins, so reporting twice cannot bring an
+ * admin's notification back once they have read it.
  */
 export async function reportComment(
   commentId: number,
@@ -342,10 +359,14 @@ export async function reportComment(
   if (existing.deletedAt != null) return act.refuse(CommentError.Deleted);
 
   const trimmed = reason?.trim();
-  await db
-    .insert(commentReportsTable)
-    .values({ commentId, reporter: user.id, reason: trimmed || null })
-    .onConflictDoNothing();
+  await db.transaction(async (tx) => {
+    const filed = await tx
+      .insert(commentReportsTable)
+      .values({ commentId, reporter: user.id, reason: trimmed || null })
+      .onConflictDoNothing()
+      .returning({ commentId: commentReportsTable.commentId });
+    if (filed.length > 0) await notifyNewReport(tx, commentId, user.id);
+  });
 
   return ok(null);
 }
@@ -456,7 +477,11 @@ export async function fetchAllComments(before?: number): Promise<Result<CommentL
   });
 }
 
-/** Close one report, leaving the comment itself alone. Admin only. */
+/**
+ * Close one report, leaving the comment itself alone. Admin only.
+ *
+ * Once no report on the comment is open, every admin's report notification for it is marked read.
+ */
 export async function resolveReport(
   commentId: number,
   reporter: number,
@@ -466,13 +491,20 @@ export async function resolveReport(
   const admin = await requireAdmin();
   if (!admin) return act.refuse(DataError.Forbidden);
 
-  const [row] = await db
-    .update(commentReportsTable)
-    .set({ resolvedAt: sql`now()` })
-    .where(
-      and(eq(commentReportsTable.commentId, commentId), eq(commentReportsTable.reporter, reporter)),
-    )
-    .returning();
+  const row = await db.transaction(async (tx) => {
+    const [resolved] = await tx
+      .update(commentReportsTable)
+      .set({ resolvedAt: sql`now()` })
+      .where(
+        and(
+          eq(commentReportsTable.commentId, commentId),
+          eq(commentReportsTable.reporter, reporter),
+        ),
+      )
+      .returning();
+    if (resolved) await settleReportNotifications(tx, commentId);
+    return resolved;
+  });
 
   return row ? ok(null) : act.refuse(DataError.NotFound);
 }

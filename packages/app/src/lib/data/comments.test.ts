@@ -1,5 +1,7 @@
-import { expect, test, describe, beforeAll, beforeEach, afterEach, vi } from "vitest";
+import { expect, test, describe, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
+
+import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 
 /**
  * Integration tests for the comment actions, against a real Postgres.
@@ -36,11 +38,18 @@ const { COMMENT_RATE_LIMIT, MAX_COMMENT_BODY_CHARS, CommentDeletion, CommentErro
   await import("@/lib/comments/comments");
 const { COMMENTS_PAGE_SIZE } = await import("@/lib/admin");
 const { DataError } = await import("@/lib/result");
-const { commentReportsTable, commentsTable, usersTable } = await import("@/lib/database/schema");
+const { commentReportsTable, commentsTable, commentNotificationsTable, usersTable } =
+  await import("@/lib/database/schema");
 const { db } = await import("@/lib/database/client");
 const { TEST_USER_A, TEST_USER_B } = await import("@/__tests__/seed-assets");
 
 type CommentSubject = import("@/lib/comments/subject").CommentSubject;
+
+/**
+ * A third, non-admin user, so a thread can have a participant besides the root's author. Made and
+ * removed by this file, since the seed has only two users.
+ */
+const THREAD_USER = { name: "SciCream Thread Tester", email: "thread.tester@sci-cream.ca" };
 
 /** Docs pages with no seeded comments, so a thread here holds only what a test put in it. */
 const SUBJECT: CommentSubject = { type: "docs", key: "overview" };
@@ -133,6 +142,16 @@ beforeAll(async () => {
     .set({ isAdmin: false })
     .where(eq(usersTable.email, TEST_USER_B.email));
   await db.update(usersTable).set({ isAdmin: true }).where(eq(usersTable.email, TEST_USER_A.email));
+
+  await db
+    .insert(usersTable)
+    .values({ name: THREAD_USER.name, email: THREAD_USER.email })
+    .onConflictDoNothing();
+});
+
+afterAll(async () => {
+  // `afterEach` has already removed this user's comments, and their notifications with them.
+  await db.delete(usersTable).where(eq(usersTable.email, THREAD_USER.email));
 });
 
 beforeEach(async () => {
@@ -1009,6 +1028,217 @@ describe("resolveReport", () => {
   test("reports not-found for a report that does not exist", async () => {
     signInAs(TEST_USER_A.email);
     expect(await resolveReport(2_000_000_000, 1)).toEqual({ ok: false, error: DataError.NotFound });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Notifications the comment actions write
+// ---------------------------------------------------------------------------
+
+describe("notifications", () => {
+  /** Every notification about a comment, as `[recipient email, kind]`, sorted for comparison. */
+  async function notificationsFor(commentId: number) {
+    const rows = await db
+      .select({ email: usersTable.email, kind: commentNotificationsTable.kind })
+      .from(commentNotificationsTable)
+      .innerJoin(usersTable, eq(usersTable.id, commentNotificationsTable.recipient))
+      .where(eq(commentNotificationsTable.commentId, commentId));
+    return rows.map(({ email, kind }) => [email, kind]).sort();
+  }
+
+  /** The one notification a user has about a comment, of the given kind. */
+  async function notificationOf(email: string, kind: CommentNotificationKind, commentId: number) {
+    const [row] = await db
+      .select()
+      .from(commentNotificationsTable)
+      .where(
+        and(
+          eq(commentNotificationsTable.recipient, await userId(email)),
+          eq(commentNotificationsTable.kind, kind),
+          eq(commentNotificationsTable.commentId, commentId),
+        ),
+      );
+    return row;
+  }
+
+  test("a new root comment notifies only the admins", async () => {
+    signInAs(TEST_USER_B.email);
+    const { id } = expectOk(await postComment(SUBJECT, "first!"));
+
+    expect(await notificationsFor(id)).toEqual([
+      [TEST_USER_A.email, CommentNotificationKind.Comment],
+    ]);
+  });
+
+  test("no one is notified of their own comment, admins included", async () => {
+    signInAs(TEST_USER_A.email);
+    const { id } = expectOk(await postComment(SUBJECT, "an admin's comment"));
+
+    expect(await notificationsFor(id)).toEqual([]);
+  });
+
+  test("a reply notifies the root's author, once, as a reply", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_A.email, "root");
+    signInAs(TEST_USER_B.email);
+    const { id } = expectOk(await postComment(SUBJECT, "a reply", root));
+
+    // A is both the root's author and an admin; the reply outranks the admin's notice.
+    expect(await notificationsFor(id)).toEqual([
+      [TEST_USER_A.email, CommentNotificationKind.Reply],
+    ]);
+  });
+
+  test("a reply notifies the thread's other participants", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+    await insertComment(SUBJECT, THREAD_USER.email, "joining in", root);
+
+    signInAs(TEST_USER_A.email);
+    const { id } = expectOk(await postComment(SUBJECT, "me too", root));
+
+    expect(await notificationsFor(id)).toEqual([
+      [TEST_USER_B.email, CommentNotificationKind.Reply],
+      [THREAD_USER.email, CommentNotificationKind.Thread],
+    ]);
+  });
+
+  test("a participant replying again is not told about their own reply", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+    await insertComment(SUBJECT, THREAD_USER.email, "joining in", root);
+
+    signInAs(THREAD_USER.email);
+    const { id } = expectOk(await postComment(SUBJECT, "and another thing", root));
+
+    expect(await notificationsFor(id)).toEqual([
+      [TEST_USER_A.email, CommentNotificationKind.Comment],
+      [TEST_USER_B.email, CommentNotificationKind.Reply],
+    ]);
+  });
+
+  test("someone whose reply was deleted is no longer a participant", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+    const left = await insertComment(SUBJECT, THREAD_USER.email, "joining in", root);
+    signInAs(THREAD_USER.email);
+    await deleteComment(left);
+
+    signInAs(TEST_USER_A.email);
+    const { id } = expectOk(await postComment(SUBJECT, "anyone?", root));
+
+    expect(await notificationsFor(id)).toEqual([
+      [TEST_USER_B.email, CommentNotificationKind.Reply],
+    ]);
+  });
+
+  test("a refused post notifies no one", async () => {
+    signInAs(TEST_USER_B.email);
+    const byB = eq(commentNotificationsTable.actor, await userId(TEST_USER_B.email));
+    const before = await db.select().from(commentNotificationsTable).where(byB);
+    expectRefused(await postComment(SUBJECT, "   "), CommentError.Empty);
+
+    expect(await db.select().from(commentNotificationsTable).where(byB)).toHaveLength(
+      before.length,
+    );
+  });
+
+  test("deleting a comment outright takes its notifications with it", async () => {
+    signInAs(TEST_USER_B.email);
+    const { id } = expectOk(await postComment(SUBJECT, "regrets"));
+    await deleteComment(id);
+
+    expect(await notificationsFor(id)).toEqual([]);
+  });
+
+  test("a report notifies every admin but the reporter", async () => {
+    const id = await insertComment(SUBJECT, THREAD_USER.email, "questionable");
+    signInAs(TEST_USER_B.email);
+    await reportComment(id, "spam");
+
+    const row = await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, id);
+    expect(row).toMatchObject({ actor: await userId(TEST_USER_B.email), readAt: null });
+
+    const reported = await insertComment(SUBJECT, THREAD_USER.email, "questionable too");
+    signInAs(TEST_USER_A.email);
+    await reportComment(reported);
+    expect(
+      await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, reported),
+    ).toBeUndefined();
+  });
+
+  test("a repeated report leaves a read notification read", async () => {
+    const id = await insertComment(SUBJECT, THREAD_USER.email, "questionable");
+    signInAs(TEST_USER_B.email);
+    await reportComment(id);
+    await db
+      .update(commentNotificationsTable)
+      .set({ readAt: sql`now()` })
+      .where(eq(commentNotificationsTable.commentId, id));
+
+    await reportComment(id);
+
+    expect(
+      (await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, id)).readAt,
+    ).not.toBeNull();
+  });
+
+  test("a second reporter brings a read notification back, naming them", async () => {
+    const id = await insertComment(SUBJECT, TEST_USER_B.email, "questionable");
+    signInAs(THREAD_USER.email);
+    await reportComment(id);
+    await db
+      .update(commentNotificationsTable)
+      .set({ readAt: sql`now()` })
+      .where(eq(commentNotificationsTable.commentId, id));
+
+    signInAs(TEST_USER_B.email);
+    await reportComment(id);
+
+    const reportRows = await db
+      .select()
+      .from(commentNotificationsTable)
+      .where(
+        and(
+          eq(commentNotificationsTable.commentId, id),
+          eq(commentNotificationsTable.kind, CommentNotificationKind.Report),
+        ),
+      );
+    expect(reportRows).toHaveLength(1);
+    expect(reportRows[0]).toMatchObject({ actor: await userId(TEST_USER_B.email), readAt: null });
+  });
+
+  test("resolving the last open report marks the admins' notification read", async () => {
+    const id = await insertComment(SUBJECT, TEST_USER_A.email, "questionable");
+    signInAs(TEST_USER_B.email);
+    await reportComment(id);
+    signInAs(THREAD_USER.email);
+    await reportComment(id);
+    // The author is the only admin, and reports from others still reach them.
+    expect(
+      (await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, id)).readAt,
+    ).toBeNull();
+
+    signInAs(TEST_USER_A.email);
+    await resolveReport(id, await userId(TEST_USER_B.email));
+    expect(
+      (await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, id)).readAt,
+    ).toBeNull();
+
+    await resolveReport(id, await userId(THREAD_USER.email));
+    expect(
+      (await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, id)).readAt,
+    ).not.toBeNull();
+  });
+
+  test("a moderator's removal marks the admins' report notification read", async () => {
+    const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+    const reply = await insertComment(SUBJECT, THREAD_USER.email, "questionable", root);
+    signInAs(TEST_USER_B.email);
+    await reportComment(reply);
+
+    signInAs(TEST_USER_A.email);
+    await deleteComment(reply);
+
+    expect(
+      (await notificationOf(TEST_USER_A.email, CommentNotificationKind.Report, reply)).readAt,
+    ).not.toBeNull();
   });
 });
 
