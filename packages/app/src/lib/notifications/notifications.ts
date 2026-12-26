@@ -2,6 +2,7 @@ import {
   isAnnouncementAudience,
   type AnnouncementAudience,
 } from "@/lib/notifications/announcement-audience";
+import { type CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 import { DataError, DATA_ERROR_MESSAGES, type Result } from "@/lib/result";
 
 /**
@@ -101,3 +102,55 @@ export interface AnnouncementJson {
   /** ISO 8601, stringified server-side so the payload stays serializable. */
   createdAt: string;
 }
+
+/** What one entry of a user's notifications is about. The values cross the server-action line. */
+export enum NotificationType {
+  /** A row of `comment_notifications`, about one comment. */
+  Comment = "Comment",
+  /** An announcement, shown to many users at once. */
+  Announcement = "Announcement",
+}
+
+/** Every notification type. */
+export const NOTIFICATION_TYPES: readonly NotificationType[] = [
+  NotificationType.Comment,
+  NotificationType.Announcement,
+];
+
+/** True for a value that is exactly one of the notification types. */
+export function isNotificationType(value: unknown): value is NotificationType {
+  return (NOTIFICATION_TYPES as readonly unknown[]).includes(value);
+}
+
+/** Most characters of a comment a notification quotes. */
+export const NOTIFICATION_EXCERPT_CHARS = 140;
+
+/** Most notifications one fetch returns. */
+export const MAX_NOTIFICATIONS_PER_FETCH = 50;
+
+/** One entry of a user's notifications, a comment notification or an announcement. */
+export type NotificationJson =
+  | {
+      type: NotificationType.Comment;
+      id: number;
+      kind: CommentNotificationKind;
+      /** Who wrote the comment, or for a report, who filed the latest one. */
+      actorDisplayName: string;
+      /** The start of the comment, at most {@link NOTIFICATION_EXCERPT_CHARS} characters. */
+      excerpt: string;
+      /** Where reading it takes the user: the comment's page, or the queue for a report. */
+      href: string;
+      read: boolean;
+      /** ISO 8601, stringified server-side so the payload stays serializable. */
+      createdAt: string;
+    }
+  | (AnnouncementJson & { type: NotificationType.Announcement; read: boolean });
+
+/** Names one entry of a user's notifications, to mark it read. */
+export interface NotificationRef {
+  type: NotificationType;
+  id: number;
+}
+
+/** Most entries one call may mark read. */
+export const MAX_NOTIFICATIONS_PER_MARK = 100;

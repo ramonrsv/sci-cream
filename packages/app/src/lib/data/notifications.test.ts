@@ -1,7 +1,9 @@
-import { expect, test, describe, beforeAll, beforeEach, afterEach, vi } from "vitest";
-import { eq, gt, like, sql } from "drizzle-orm";
+import { expect, test, describe, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
+import { eq, gt, inArray, like, sql } from "drizzle-orm";
 
 import { AnnouncementAudience } from "@/lib/notifications/announcement-audience";
+import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
+import { NotificationType } from "@/lib/notifications/notifications";
 
 /**
  * Integration tests for the notification actions, against a real Postgres.
@@ -9,9 +11,10 @@ import { AnnouncementAudience } from "@/lib/notifications/announcement-audience"
  * As in `comments.test.ts`, `@/lib/auth` is mocked rather than the actions, so every test drives
  * the real query path and only swaps who is signed in.
  *
- * Rows made here are cleaned up by id watermark in `afterEach`. This file writes no comments, so
- * it cannot disturb `comments.test.ts`, which runs alongside it and cleans up comments the same
- * way.
+ * Rows made here are cleaned up by id watermark in `afterEach`. `comments.test.ts` runs alongside
+ * and writes comments too, so the comments here are by two users of this file's own, on a page that
+ * file never uses, and each file removes only its own users' comments. Notifications go in
+ * directly, for these users alone, so neither file sees the other's.
  */
 
 /** Who `auth()` reports as signed in; `undefined` is an anonymous request. */
@@ -21,16 +24,38 @@ vi.mock("@/lib/auth", () => ({
   auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
-const { createAnnouncement } = await import("@/lib/data/notifications");
-const { announceBlogPosts, blogSourceKey } = await import("@/lib/data/support/announcements");
+const {
+  createAnnouncement,
+  fetchNotifications,
+  fetchUnreadNotificationCount,
+  markNotificationsRead,
+  markAllNotificationsRead,
+} = await import("@/lib/data/notifications");
+const { announceBlogPosts, blogSourceKey, syncBlogAnnouncements } =
+  await import("@/lib/data/support/announcements");
 const { MAX_ANNOUNCEMENT_TITLE_CHARS, NotificationError } =
   await import("@/lib/notifications/notifications");
 const { DataError } = await import("@/lib/result");
-const { announcementsTable, usersTable } = await import("@/lib/database/schema");
+const {
+  announcementReadsTable,
+  announcementsTable,
+  commentsTable,
+  commentNotificationsTable,
+  usersTable,
+} = await import("@/lib/database/schema");
 const { db } = await import("@/lib/database/client");
 const { TEST_USER_A, TEST_USER_B } = await import("@/__tests__/seed-assets");
 
 type MarkdownPage = import("@/lib/markdown").MarkdownPage;
+
+/** A user who receives notifications here; made and removed by this file. */
+const READER = { name: "SciCream Notification Reader", email: "notification.reader@sci-cream.ca" };
+
+/** A user whose comments the reader is notified about; made and removed by this file. */
+const WRITER = { name: "SciCream Notification Writer", email: "notification.writer@sci-cream.ca" };
+
+/** A docs page `comments.test.ts` never uses, so neither file sees the other's threads. */
+const SUBJECT = { type: "docs", key: "background" } as const;
 
 /** Slugs of the made-up posts below start with this, so cleanup can find their rows. */
 const TEST_SLUG_PREFIX = "notifications-test-";
@@ -80,6 +105,60 @@ async function announcementOf(slug: string) {
 
 let watermark = 0;
 
+/** Remove the reader and the writer, and everything that still names them. */
+async function removeOwnUsers() {
+  const ids = await db
+    .select({ id: usersTable.id })
+    .from(usersTable)
+    .where(inArray(usersTable.email, [READER.email, WRITER.email]));
+  if (ids.length === 0) return;
+  const own = ids.map(({ id }) => id);
+
+  // Deleting a comment takes its notifications with it.
+  await db.delete(commentsTable).where(inArray(commentsTable.author, own));
+  await db.delete(announcementReadsTable).where(inArray(announcementReadsTable.userId, own));
+  await db.delete(usersTable).where(inArray(usersTable.id, own));
+}
+
+/** Insert a comment by the writer directly, bypassing the action. */
+async function insertComment(body: string, deleted = false): Promise<number> {
+  const writer = await userId(WRITER.email);
+  const [row] = await db
+    .insert(commentsTable)
+    .values({
+      subjectType: SUBJECT.type,
+      subjectKey: SUBJECT.key,
+      author: writer,
+      body: deleted ? "" : body,
+      ...(deleted && { deletedAt: sql`now()`, deletedBy: writer }),
+    })
+    .returning();
+  return row.id;
+}
+
+/** Notify the reader about a comment directly, as the comment actions would. */
+async function notifyReader(
+  commentId: number,
+  kind = CommentNotificationKind.Reply,
+): Promise<number> {
+  const [row] = await db
+    .insert(commentNotificationsTable)
+    .values({
+      recipient: await userId(READER.email),
+      kind,
+      commentId,
+      actor: await userId(WRITER.email),
+    })
+    .returning();
+  return row.id;
+}
+
+/** Store an announcement directly, as `createAnnouncement` would. */
+async function announce(title: string, audience = AnnouncementAudience.Everyone) {
+  const [row] = await db.insert(announcementsTable).values({ title, audience }).returning();
+  return row.id;
+}
+
 beforeAll(async () => {
   // Set here rather than relying on the seed, as `comments.test.ts` does and for the same reason:
   // the `db_migration` CI job runs this file against a fixture dumped one migration back.
@@ -88,7 +167,17 @@ beforeAll(async () => {
     .set({ isAdmin: false })
     .where(eq(usersTable.email, TEST_USER_B.email));
   await db.update(usersTable).set({ isAdmin: true }).where(eq(usersTable.email, TEST_USER_A.email));
+
+  // Announce the real blog posts first, as the first fetch would, so they predate the reader's
+  // account and stay out of what the reader is shown.
+  await syncBlogAnnouncements();
+
+  // Made fresh each run, since what a user is shown depends on when their account was made.
+  await removeOwnUsers();
+  await db.insert(usersTable).values([READER, WRITER]);
 });
+
+afterAll(removeOwnUsers);
 
 beforeEach(async () => {
   watermark = await maxAnnouncementId();
@@ -96,6 +185,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  await db.delete(commentsTable).where(eq(commentsTable.author, await userId(WRITER.email)));
   // Deleting an announcement takes its read markers with it.
   await db.delete(announcementsTable).where(gt(announcementsTable.id, watermark));
   await db
@@ -210,5 +300,233 @@ describe("announceBlogPosts", () => {
     const { title } = await announcementOf(long.slug);
     expect([...title]).toHaveLength(MAX_ANNOUNCEMENT_TITLE_CHARS);
     expect(title.endsWith("…")).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Reading and marking notifications
+// ---------------------------------------------------------------------------
+
+describe("fetchNotifications", () => {
+  test("refuses an anonymous reader", async () => {
+    expect(await fetchNotifications()).toEqual({ ok: false, error: DataError.Unauthenticated });
+  });
+
+  test("returns comment notifications and announcements together, newest first", async () => {
+    const comment = await insertComment("Have you tried less sugar?");
+    const replyId = await notifyReader(comment);
+    const announcementId = await announce("Sci-Cream 1.2");
+
+    signInAs(READER.email);
+    const entries = expectOk(await fetchNotifications());
+
+    expect(entries).toEqual([
+      expect.objectContaining({
+        type: NotificationType.Announcement,
+        id: announcementId,
+        read: false,
+      }),
+      {
+        type: NotificationType.Comment,
+        id: replyId,
+        kind: CommentNotificationKind.Reply,
+        actorDisplayName: WRITER.name,
+        excerpt: "Have you tried less sugar?",
+        href: `/docs/background#comment-${comment}`,
+        read: false,
+        createdAt: expect.any(String) as string,
+      },
+    ]);
+  });
+
+  test("sends a report notification to the moderation queue", async () => {
+    await notifyReader(await insertComment("questionable"), CommentNotificationKind.Report);
+
+    signInAs(READER.email);
+    expect(expectOk(await fetchNotifications())[0]).toMatchObject({ href: "/admin/reports" });
+  });
+
+  test("quotes only the start of a long comment", async () => {
+    await notifyReader(await insertComment("x".repeat(500)));
+
+    signInAs(READER.email);
+    const [entry] = expectOk(await fetchNotifications());
+    expect(entry.type === NotificationType.Comment && entry.excerpt).toHaveLength(140);
+  });
+
+  test("leaves out a notification about a deleted comment", async () => {
+    await notifyReader(await insertComment("gone", true));
+
+    signInAs(READER.email);
+    expect(expectOk(await fetchNotifications())).toEqual([]);
+  });
+
+  test("never shows one user's notifications to another", async () => {
+    await notifyReader(await insertComment("for the reader only"));
+
+    signInAs(WRITER.email);
+    expect(expectOk(await fetchNotifications())).toEqual([]);
+  });
+
+  test("shows admins-only announcements to admins alone", async () => {
+    const id = await announce("Moderation is moving", AnnouncementAudience.Admins);
+
+    signInAs(READER.email);
+    expect(expectOk(await fetchNotifications()).some((e) => e.id === id)).toBe(false);
+
+    signInAs(TEST_USER_A.email);
+    const forAdmin = expectOk(await fetchNotifications());
+    expect(forAdmin.some((e) => e.type === NotificationType.Announcement && e.id === id)).toBe(
+      true,
+    );
+  });
+
+  test("shows nothing announced before the user signed up", async () => {
+    const id = await announce("Old news");
+    await db
+      .update(announcementsTable)
+      .set({ createdAt: sql`now() - interval '1 day'` })
+      .where(eq(announcementsTable.id, id));
+
+    signInAs(READER.email);
+    expect(expectOk(await fetchNotifications())).toEqual([]);
+  });
+
+  test("returns at most the limit asked for, and refuses a bad one", async () => {
+    await announce("one");
+    await announce("two");
+    await announce("three");
+
+    signInAs(READER.email);
+    expect(
+      expectOk(await fetchNotifications(2)).map(
+        (e) => e.type === NotificationType.Announcement && e.title,
+      ),
+    ).toEqual(["three", "two"]);
+    expect(await fetchNotifications(0)).toEqual({ ok: false, error: DataError.Invalid });
+  });
+});
+
+describe("fetchUnreadNotificationCount", () => {
+  test("is zero, not a refusal, when signed out", async () => {
+    expect(await fetchUnreadNotificationCount()).toEqual({ ok: true, value: 0 });
+  });
+
+  test("counts unread comment notifications and announcements", async () => {
+    await notifyReader(await insertComment("one"));
+    const read = await notifyReader(await insertComment("two"));
+    await db
+      .update(commentNotificationsTable)
+      .set({ readAt: sql`now()` })
+      .where(eq(commentNotificationsTable.id, read));
+    await notifyReader(await insertComment("gone", true));
+    await announce("news");
+    await announce("for admins", AnnouncementAudience.Admins);
+
+    signInAs(READER.email);
+    expect(await fetchUnreadNotificationCount()).toEqual({ ok: true, value: 2 });
+  });
+});
+
+describe("markNotificationsRead", () => {
+  test("marks the entries named, and only those", async () => {
+    const first = await notifyReader(await insertComment("one"));
+    const second = await notifyReader(await insertComment("two"));
+    const news = await announce("news");
+    await announce("more news");
+
+    signInAs(READER.email);
+    expect(
+      await markNotificationsRead([
+        { type: NotificationType.Comment, id: first },
+        { type: NotificationType.Announcement, id: news },
+      ]),
+    ).toEqual({ ok: true, value: null });
+
+    const read = Object.fromEntries(
+      expectOk(await fetchNotifications()).map((e) => [`${e.type}:${e.id}`, e.read]),
+    );
+    expect(read).toMatchObject({
+      [`${NotificationType.Comment}:${first}`]: true,
+      [`${NotificationType.Comment}:${second}`]: false,
+      [`${NotificationType.Announcement}:${news}`]: true,
+    });
+    expect(await fetchUnreadNotificationCount()).toEqual({ ok: true, value: 2 });
+  });
+
+  test("skips entries that are not the user's, without refusing", async () => {
+    const theirs = await notifyReader(await insertComment("for the reader"));
+    const hidden = await announce("for admins", AnnouncementAudience.Admins);
+
+    signInAs(WRITER.email);
+    expect(
+      await markNotificationsRead([
+        { type: NotificationType.Comment, id: theirs },
+        { type: NotificationType.Announcement, id: hidden },
+      ]),
+    ).toEqual({ ok: true, value: null });
+
+    signInAs(READER.email);
+    expect(await fetchUnreadNotificationCount()).toEqual({ ok: true, value: 1 });
+    const reads = await db
+      .select()
+      .from(announcementReadsTable)
+      .where(eq(announcementReadsTable.announcementId, hidden));
+    expect(reads).toEqual([]);
+  });
+
+  test("marking an entry twice is harmless", async () => {
+    const news = await announce("news");
+    signInAs(READER.email);
+    await markNotificationsRead([{ type: NotificationType.Announcement, id: news }]);
+
+    expect(
+      await markNotificationsRead([{ type: NotificationType.Announcement, id: news }]),
+    ).toEqual({ ok: true, value: null });
+  });
+
+  test("refuses a malformed request", async () => {
+    signInAs(READER.email);
+    const bad = [
+      [{ type: NotificationType.Comment, id: 1.5 }],
+      [{ type: "recipe", id: 1 }],
+      Array.from({ length: 101 }, (_, id) => ({ type: NotificationType.Comment, id })),
+    ] as unknown as Parameters<typeof markNotificationsRead>[0][];
+
+    for (const refs of bad) {
+      expect(await markNotificationsRead(refs)).toEqual({ ok: false, error: DataError.Invalid });
+    }
+  });
+
+  test("refuses an anonymous request", async () => {
+    expect(await markNotificationsRead([])).toEqual({
+      ok: false,
+      error: DataError.Unauthenticated,
+    });
+  });
+});
+
+describe("markAllNotificationsRead", () => {
+  test("marks everything the user is shown, and nothing else", async () => {
+    await notifyReader(await insertComment("one"));
+    await announce("news");
+    const hidden = await announce("for admins", AnnouncementAudience.Admins);
+
+    signInAs(READER.email);
+    expect(await markAllNotificationsRead()).toEqual({ ok: true, value: null });
+    expect(await fetchUnreadNotificationCount()).toEqual({ ok: true, value: 0 });
+
+    signInAs(TEST_USER_A.email);
+    const forAdmin = expectOk(await fetchNotifications());
+    expect(
+      forAdmin.find((e) => e.type === NotificationType.Announcement && e.id === hidden)?.read,
+    ).toBe(false);
+  });
+
+  test("refuses an anonymous request", async () => {
+    expect(await markAllNotificationsRead()).toEqual({
+      ok: false,
+      error: DataError.Unauthenticated,
+    });
   });
 });

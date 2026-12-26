@@ -1,5 +1,5 @@
 import { expect, test, describe, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
-import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 
 import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 
@@ -12,7 +12,8 @@ import { CommentNotificationKind } from "@/lib/notifications/comment-notificatio
  * unauthenticated request would hit.
  *
  * Rows created here are cleaned up by id watermark in `afterEach`, which also resets the rate-limit
- * window — the limit counts rows, so deleting them un-throttles the author.
+ * window — the limit counts rows, so deleting them un-throttles the author. Only this file's users'
+ * comments are removed, so `notifications.test.ts`, running alongside, keeps its own.
  */
 
 /** Who `auth()` reports as signed in; `undefined` is an anonymous request. */
@@ -129,6 +130,9 @@ async function openReportsFor(commentId: number) {
 
 let watermark = 0;
 
+/** The ids of the users whose comments this file writes, and so cleans up. */
+let ownAuthors: number[] = [];
+
 beforeAll(async () => {
   // Every test user must exist; the actions resolve the session email against `users`.
   await userId(TEST_USER_A.email);
@@ -147,6 +151,10 @@ beforeAll(async () => {
     .insert(usersTable)
     .values({ name: THREAD_USER.name, email: THREAD_USER.email })
     .onConflictDoNothing();
+
+  ownAuthors = await Promise.all(
+    [TEST_USER_A, TEST_USER_B, THREAD_USER].map(({ email }) => userId(email)),
+  );
 });
 
 afterAll(async () => {
@@ -160,9 +168,11 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
-  // Ids are identity-generated and monotonic, so everything above the watermark is this test's.
+  // Ids are identity-generated and monotonic, so this file's users' rows above it are this test's.
   // Deleting a root cascades to its replies and to any reports filed against it.
-  await db.delete(commentsTable).where(gt(commentsTable.id, watermark));
+  await db
+    .delete(commentsTable)
+    .where(and(gt(commentsTable.id, watermark), inArray(commentsTable.author, ownAuthors)));
   signInAs(undefined);
 });
 
