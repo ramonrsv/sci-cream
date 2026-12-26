@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276502492,
+  "lastUpdate": 1798276587217,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1046439,6 +1046439,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 816,
             "range": "14.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aab3630662f6e20e4a5027c217e9f79e0ca9957b",
+          "message": "Add Underbelly's revised Standard Base\n\nUnderbelly posted a current version of the Standard Base on Reddit in\nDecember 2025, calling the published one overdue for an update. It\nreplaces the invert sugar with glycerin and more sucrose. The entry\nquotes the comment's method.\n\nThe notes the recipes repeated, on milk and cream fat, egg yolk\nweights, and replacing invert sugar, move to the file's intro, which\nnow also lists the stabilizer blends.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T04:02:07-05:00",
+          "tree_id": "f47dbdbfed71cde37ab89941ce37c981baa366a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aab3630662f6e20e4a5027c217e9f79e0ca9957b"
+        },
+        "date": 1798276402360,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.06,
+            "range": "6.65",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.83,
+            "range": "6.40",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.79,
+            "range": "6.39",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 155.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 155.5,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.81,
+            "range": "6.33",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.15,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6473.7,
+            "range": "12.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.05,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6620,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6251.2,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.54,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
+            "range": "15.08",
             "unit": "ms"
           }
         ]
