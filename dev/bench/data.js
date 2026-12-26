@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276021343,
+  "lastUpdate": 1798276039629,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -987217,6 +987217,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/docs/[...slug] route-only JS (gzip)",
             "value": 810.53,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 978.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1280.07,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 20.87,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "835c885ac69c26a7555d7613eb0f9e6db67ba3d2",
+          "message": "Add tables for notifications and announcements\n\nAdd migration 0007 with three tables, so the app can tell users\nabout activity they care about.\n\nnotifications holds one row per recipient for a comment: a reply to\ntheir comment, a new comment in a thread they're in, or, for admins,\nany new comment or report. One row per recipient, kind and comment,\nso a second report refreshes the admin's row rather than adding one.\n\nannouncements holds one row per announcement, such as a new blog\npost or a release note, shown to everyone or to admins only, with\nannouncement_reads recording who has read each. A blog post's row\nis keyed by its slug, so announcing it twice does nothing, and links\nmust be in-app paths.\n\nThe migration only adds, so it can run before the deploy. It comes\nwith its fixture and a manual rollback.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:43:21-05:00",
+          "tree_id": "ada10a57277455bd335ed1dab1bfce1d51fb229d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/835c885ac69c26a7555d7613eb0f9e6db67ba3d2"
+        },
+        "date": 1798275909466,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 860.37,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1027.84,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 832.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 999.58,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 884.23,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1051.71,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 808.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 976.4,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 810.54,
             "unit": "KB"
           },
           {
