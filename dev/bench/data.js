@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798317169152,
+  "lastUpdate": 1798317195999,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1103377,6 +1103377,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6f0afa70272b72ef060a76ef8941221bed18dab3"
         },
         "date": 1798315094849,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.27,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 676.83,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 814.38,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2773.29,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba",
+          "message": "Let users read and clear their notifications\n\nAdd actions for the signed-in user's notifications: fetch them,\nnewest first, with comment notifications and announcements in one\nlist; count the unread ones for the bell's badge; and mark some, or\nall, as read.\n\nA comment notification links to the comment on its page, or for a\nreport, to the moderation queue, and one about a comment that has\nsince been deleted is left out. A user sees the announcements made\nsince they signed up, and admins-only ones only if they're an admin.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T15:00:47-05:00",
+          "tree_id": "dfa46435e05fb93156d1cb38395310b0770d536c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc5c8a6a34839d7315ed8f555b7d9d8e7b0d95ba"
+        },
+        "date": 1798317080145,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
