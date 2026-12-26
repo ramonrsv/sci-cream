@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798274375796,
+  "lastUpdate": 1798274386038,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -907878,6 +907878,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a495245ccea0d1ef5b56e80a531c9ffa1d3644af",
+          "message": "Add glycerin as a polyol\n\nPolyols gains glycerin, with the CompKey Glycerin, and the sweeteners a\nGlycerin entry. Although a liquid, it is tracked as solids like the\nother polyols, since it is non-volatile. The entry is 99.7% solids, as\ncommercial and retail products are commonly 99.7% pure, the rest being\nwater.\n\nIts POD, 65, is the middle of the 60-70% that Goff & Hartel cites for\nfrozen desserts, and what Moskowitz's sweetness functions give for a 10%\nsolution. Its PAC, 371, follows from its molar mass. Its energy, 4.32\nkcal/g, is well above the other polyols', since it is almost completely\nabsorbed.\n\nThe docs gain an item on it. The energy constants of the other polyols\nnow state where in Spillane's range each value lies, and cite the CFIA's\nvalues too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:33:42-05:00",
+          "tree_id": "38229265d04b2830fabaf5d52ddff40d9176eb17",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a495245ccea0d1ef5b56e80a531c9ffa1d3644af"
+        },
+        "date": 1798274194746,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 50268,
+            "range": "±0.85%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 426131,
+            "range": "±2.13%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38412,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 871663,
+            "range": "±0.78%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
