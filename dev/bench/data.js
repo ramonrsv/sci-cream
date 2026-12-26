@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798276295245,
+  "lastUpdate": 1798276301523,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -908829,6 +908829,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.16%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aab3630662f6e20e4a5027c217e9f79e0ca9957b",
+          "message": "Add Underbelly's revised Standard Base\n\nUnderbelly posted a current version of the Standard Base on Reddit in\nDecember 2025, calling the published one overdue for an update. It\nreplaces the invert sugar with glycerin and more sucrose. The entry\nquotes the comment's method.\n\nThe notes the recipes repeated, on milk and cream fat, egg yolk\nweights, and replacing invert sugar, move to the file's intro, which\nnow also lists the stabilizer blends.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T04:02:07-05:00",
+          "tree_id": "f47dbdbfed71cde37ab89941ce37c981baa366a9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aab3630662f6e20e4a5027c217e9f79e0ca9957b"
+        },
+        "date": 1798276183214,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 89656,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 655152,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 67703,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1364628,
+            "range": "±2.20%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
