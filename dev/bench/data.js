@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798274765032,
+  "lastUpdate": 1798275648832,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -847522,6 +847522,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 730.25,
             "range": "27.08",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a495245ccea0d1ef5b56e80a531c9ffa1d3644af",
+          "message": "Add glycerin as a polyol\n\nPolyols gains glycerin, with the CompKey Glycerin, and the sweeteners a\nGlycerin entry. Although a liquid, it is tracked as solids like the\nother polyols, since it is non-volatile. The entry is 99.7% solids, as\ncommercial and retail products are commonly 99.7% pure, the rest being\nwater.\n\nIts POD, 65, is the middle of the 60-70% that Goff & Hartel cites for\nfrozen desserts, and what Moskowitz's sweetness functions give for a 10%\nsolution. Its PAC, 371, follows from its molar mass. Its energy, 4.32\nkcal/g, is well above the other polyols', since it is almost completely\nabsorbed.\n\nThe docs gain an item on it. The energy constants of the other polyols\nnow state where in Spillane's range each value lies, and cite the CFIA's\nvalues too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:33:42-05:00",
+          "tree_id": "38229265d04b2830fabaf5d52ddff40d9176eb17",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a495245ccea0d1ef5b56e80a531c9ffa1d3644af"
+        },
+        "date": 1798275468996,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 44,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 41.13,
+            "range": "11.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 74,
+            "range": "5.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2506.13,
+            "range": "31.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 408.25,
+            "range": "12.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 430.25,
+            "range": "7.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 811.63,
+            "range": "12.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38897.75,
+            "range": "285.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 64.45,
+            "range": "4.60",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 69.46,
+            "range": "12.72",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 94.64,
+            "range": "23.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 742.25,
+            "range": "20.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 120.88,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 67.75,
+            "range": "8.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13.63,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 13.88,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 86.13,
+            "range": "14.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 126.75,
+            "range": "8.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 54.13,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.22,
+            "range": "0.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 782.88,
+            "range": "28.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 824.25,
+            "range": "43.34",
             "unit": "ms"
           }
         ]
