@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798274386038,
+  "lastUpdate": 1798274478690,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1043888,6 +1043888,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 820,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a495245ccea0d1ef5b56e80a531c9ffa1d3644af",
+          "message": "Add glycerin as a polyol\n\nPolyols gains glycerin, with the CompKey Glycerin, and the sweeteners a\nGlycerin entry. Although a liquid, it is tracked as solids like the\nother polyols, since it is non-volatile. The entry is 99.7% solids, as\ncommercial and retail products are commonly 99.7% pure, the rest being\nwater.\n\nIts POD, 65, is the middle of the 60-70% that Goff & Hartel cites for\nfrozen desserts, and what Moskowitz's sweetness functions give for a 10%\nsolution. Its PAC, 371, follows from its molar mass. Its energy, 4.32\nkcal/g, is well above the other polyols', since it is almost completely\nabsorbed.\n\nThe docs gain an item on it. The energy constants of the other polyols\nnow state where in Spillane's range each value lies, and cite the CFIA's\nvalues too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T03:33:42-05:00",
+          "tree_id": "38229265d04b2830fabaf5d52ddff40d9176eb17",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a495245ccea0d1ef5b56e80a531c9ffa1d3644af"
+        },
+        "date": 1798274332503,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.42,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.3,
+            "range": "5.78",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.28,
+            "range": "5.77",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126,
+            "range": "7.48",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126,
+            "range": "7.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.02,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.96,
+            "range": "1.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6424.7,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1312.29,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6544,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6201.9,
+            "range": "6.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1323.77,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 808,
+            "range": "10.50",
             "unit": "ms"
           }
         ]
