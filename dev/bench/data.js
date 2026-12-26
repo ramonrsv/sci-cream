@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798315567097,
+  "lastUpdate": 1798316240113,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -850910,6 +850910,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 795.38,
             "range": "16.32",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6f0afa70272b72ef060a76ef8941221bed18dab3",
+          "message": "Add announcements and announce new blog posts\n\nLet an admin send an announcement, such as a release note, to\neveryone or to admins only, with an optional body and a link. The\nlink must be a path on this site, checked in the action and again\nby the database, so an announcement can't send anyone off-site.\n\nAnnounce blog posts automatically. The first time a server instance\nis asked for notifications, it announces each published post that\nhasn't been announced, so publishing a post needs no extra step.\nEach post is announced under its slug, so it's announced once\nhowever many instances try.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-26T14:55:06-05:00",
+          "tree_id": "788b1f19ca67eabd506bb45b34535a54bf760d39",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6f0afa70272b72ef060a76ef8941221bed18dab3"
+        },
+        "date": 1798316111045,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 24.63,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.63,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 48.88,
+            "range": "3.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1775,
+            "range": "92.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 284.63,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 299.38,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 571.88,
+            "range": "5.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27132.75,
+            "range": "153.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.4,
+            "range": "1.39",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.91,
+            "range": "22.16",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 101.89,
+            "range": "33.80",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 667.75,
+            "range": "11.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 83.38,
+            "range": "13.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 47.75,
+            "range": "3.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.13,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.38,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 52.5,
+            "range": "2.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 99.13,
+            "range": "9.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 33.73,
+            "range": "0.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.49,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 633,
+            "range": "27.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 690.63,
+            "range": "18.65",
             "unit": "ms"
           }
         ]
