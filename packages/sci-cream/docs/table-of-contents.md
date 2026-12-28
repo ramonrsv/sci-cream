@@ -2,6 +2,7 @@
 
 - [Sweeteners](crate::docs#sweeteners)
   - [POD](crate::docs#pod)
+  - [Absolute POD](crate::docs#absolute-pod)
   - [Sugars](crate::docs#sugars)
   - [Polyols](crate::docs#polyols)
   - [Artificial Sweeteners](crate::docs#artificial-sweeteners)

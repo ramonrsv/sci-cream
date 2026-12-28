@@ -3,13 +3,18 @@
 
 ## Polyols
 
-Sugar alcohols, commonly used as sugar substitutes, e.g. erythritol, maltitol, etc., are
-reduced-calorie, sugar-free bulk sweeteners. Because the intensity of sweetness and sweetness
-profile of polyols are close to sucrose, they can be used to replace sugar for bulk and sweetness in
-ice cream formulations. This is an advantage of polyols over intense sweeteners that require bulking
-agents or fillers (Spillane, 2006, p. 153)[^9]. Polyols also have sever health advantages, such as
-not promoting tooth decay and producing low glycemic index and reduced insulin response, making them
-suitable for diabetics (Spillane, 2006, p. 161)[^9].
+Polyols, or sugar alcohols, are reduced-calorie, sugar-free bulk sweeteners commonly used as sugar
+substitutes, e.g. erythritol, maltitol, sorbitol, xylitol, etc. (Spillane, 2006, p. 153)[^9]. They
+are derived from saccharides by the reduction of the aldehyde group (-CHO) to a primary alcohol
+(-CH2OH) (Spillane, 2006, p. 153)[^9], (Goff & Hartel, 2025, p. 69)[^20]. Because the intensity of
+sweetness and sweetness profile of polyols are close to sucrose, they can be used to replace sugar
+for bulk and sweetness in ice cream formulations. This is an advantage of polyols over intense
+sweeteners that require bulking agents or fillers (Spillane, 2006, p. 153)[^9].
+
+Polyols also have several health advantages, such as not promoting tooth decay and producing low
+glycemic index and reduced insulin response, making them suitable for diabetics (Spillane, 2006,
+p. 161)[^9]. This has led to a growing interest in their use in formulations of
+No-Sugar-Added/Sugar-Free ice creams (Goff & Hartel, 2025, p. 69)[^20].
 
 **Note**: These are distinct from artificial sweeteners (e.g. aspartame, sucralose, etc.) which
 typically have no functional properties other than sweetness. See [`artificial

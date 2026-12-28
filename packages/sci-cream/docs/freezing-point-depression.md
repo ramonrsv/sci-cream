@@ -9,12 +9,13 @@ depends on the solute and the amount. Common ingredients that contribute to this
 
 ## PAC, AFP, FPDF, SE
 
-Potere Anti-Congelante (PAC), Anti-Freeze Power (AFP), Freezing Point Depression Factor (FPDF), and
-Sucrose Equivalence (SE), are all related terms, usually expressed as a percentage, per mille,
-multiplicative factor, or g/100g of total mix by weight, that indicate an ingredient or set of
-ingredients' ability to depress the freezing point of water, relative to sucrose's ability.
+Potere Anti-Congelante (PAC), Italian for _Anti-Freezing Power_ (AFP), Freezing Point Depression
+Factor (FPDF), and Sucrose Equivalence (SE), are all related terms, usually expressed as a
+percentage, per mille, multiplicative factor, or g/100g of total mix by weight, that indicate an
+ingredient or set of ingredients' ability to depress the freezing point of water, relative to
+sucrose's ability.
 
-The are confusing conventions regarding what each term entails, e.g. whether the effect of salts
+There are confusing conventions regarding what each term entails, e.g. whether the effect of salts
 from milk solids is taken into account, and there are conflicting sources regarding the details of
 calculations, e.g. some sources describe 100g of sucrose in 1000g of water (9.1% sucrose in mix, as
 opposed to the expected 10%) as having a PAC of 100. However, from a user's perspective the details
@@ -28,12 +29,17 @@ This app and documentation uses the terms to reference two related concepts:
    times the freezing point depression power of sucrose, has a PAC/AFP of 190, and FPDF of 1.9.
 2. A dimensionless quantity, usually as g/100g of total mix, describing the freezing point
    depression effect of an ingredient or set of ingredients' concentration in a mix as a sucrose
-   equivalence. For example, 100g of sucrose in 1000g of mix has a PAC of 100 and SE of 10.
-   Similarly, 100g of fructose in 1000g of mix has a PAC of 190 and SE of 19.
+   equivalence. For example, 100g of sucrose in 1000g of mix has a PAC and SE of 10, i.e. 10 g/100g
+   or 10%. Similarly, 100g of fructose in 1000g of mix has a PAC and SE of 19.
 
 Note that, regarding (2), the equivalence is only with respect to freezing point depression power,
 and not actually equivalent to substituting those ingredients, as doing so would alter the total
 amount of mix and the respective proportions of solids and water.
+
+**Note:** Traditionally, PAC is expressed as per mille or g/1000g (Corvitto, 2005, p. 77)[^3], which
+would make the examples in (2) 100 and 190. However, this library expresses it as a percentage or
+g/100g, as that is more consistent with the internal [`Composition`] that models amounts as
+percentages.
 
 ## Absolute PAC
 

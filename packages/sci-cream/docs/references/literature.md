@@ -347,3 +347,19 @@
 [^180]: Food Standards Agency. (2026, December). [_Glycerol_](https://www.gov.uk/government/publications/glycerol/glycerol).
 
 [^181]: EFSA Panel on Food Additives and Flavourings (FAF), et al. (2026, May). [_Safety of acute exposure to the food additive glycerol (E 422) from beverages_](https://doi.org/10.2903/j.efsa.2026.10057). EFSA Journal, 24(5), e10057.
+
+[^182]: Metcalf, K. L., & Vickers, Z. M. (2002, November). [_Taste intensities of oil-in-water emulsions with varying fat content_](https://doi.org/10.1111/j.1745-459x.2002.tb00354.x). Journal of Sensory Studies, 17(5), 379-390.
+
+[^183]: Appelqvist, I. A. M., Poelman, A. A. M., Cochet-Broch, M., & Delahunty, C. M. (2016, June). [_Impact of model fat emulsions on sensory perception using repeated spoon to spoon ingestion_](https://doi.org/10.1016/j.physbeh.2016.03.035). Physiology & Behavior, 160, 80-86.
+
+[^184]: Goh, S. M., Leroux, B., Groeneschild, C. A. G., & Busch, J. L. H. C. (2010, May). [_On the effect of tastant excluded fillers on sweetness and saltiness of a model food_](https://doi.org/10.1111/j.1750-3841.2010.01597.x). Journal of Food Science, 75(4), S245-S249.
+
+[^185]: Guinard, J.-X., Zoumas-Morse, C., Mori, L., Uatoni, B., Panyam, D., & Kilara, A. (1997, September). [_Sugar and fat effects on sensory properties of ice cream_](https://doi.org/10.1111/j.1365-2621.1997.tb15044.x). Journal of Food Science, 62(5), 1087-1094.
+
+[^186]: Li, Z., Marshall, R., Heymann, H., & Fernando, L. (1997, December). [_Effect of milk fat content on flavor perception of vanilla ice cream_](https://doi.org/10.3168/jds.S0022-0302%2897%2976284-2). Journal of Dairy Science, 80(12), 3133-3141.
+
+[^187]: Roland, A. M., Phillips, L. G., & Boor, K. J. (1999, January). [_Effects of fat content on the sensory properties, melting, color, and hardness of ice cream_](https://doi.org/10.3168/jds.S0022-0302%2899%2975205-7). Journal of Dairy Science, 82(1), 32-38.
+
+[^188]: Zahn, S., Hoppert, K., Ullrich, F., & Rohm, H. (2013, November). [_Dairy-based emulsions: Viscosity affects fat difference thresholds and sweetness perception_](https://doi.org/10.3390/foods2040521). Foods, 2(4), 521-533.
+
+[^189]: Green, B. G., & Nachtigal, D. (2015, July). [_Temperature affects human sweet taste via at least two mechanisms_](https://doi.org/10.1093/chemse/bjv021). Chemical Senses, 40(6), 391-399.
