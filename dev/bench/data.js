@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798520110606,
+  "lastUpdate": 1798520192600,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -923904,6 +923904,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.29%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cbc9bc37574ccf15f704e8f6b72ec6433aa82da4",
+          "message": "Show app-only images in recipe file intros\n\n`gen:data` replaces an intro's `app-only` comment with the image it\nholds, which then shows on the author's page. Rustdoc and GitHub hide\nthe comment, and the \"About\" fold-outs leave images out. An image that\nisn't in the app's `public/` is an error.\n\nThe Reference's `reference-only` comment is now `app-only` too, so both\nuse one name.\n\nUnderbelly and Ice Cream Science get their existing banners.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:03-05:00",
+          "tree_id": "ed759e88b2d133aeef4723e2c4c11605072d927b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cbc9bc37574ccf15f704e8f6b72ec6433aa82da4"
+        },
+        "date": 1798520000748,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 43077,
+            "range": "±1.96%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 418966,
+            "range": "±2.41%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31918,
+            "range": "±0.41%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 791781,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
