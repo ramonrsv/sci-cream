@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798588118743,
+  "lastUpdate": 1798588168351,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1146658,6 +1146658,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8adc5a2c74f440590665afb77bdd45ab10bf183b"
         },
         "date": 1798587514856,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2333d103fbd36a94af3ea0c9e6305924dada5ad4",
+          "message": "Write the guide's Overview page\n\nAdd a page for the Overview panel: its header and counts, the profile\nit grades the recipe against and how it reads the base and flavors\nfrom the recipe, the hardness zones, and what a tile shows at each\nstatus. The chocolate recipe graded as Premium ice cream shows every\nstatus, and a Custard base chosen against the Normal one it detects\nshows the mark for a profile that disagrees with the recipe.\n\nAdd its three shots, list it in the guide and the docs nav, and link\nit from the calculator and shared controls pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T17:45:54-05:00",
+          "tree_id": "5c96bb2a2d984d8b5f5a6a1d0a7ecc131edd64af",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2333d103fbd36a94af3ea0c9e6305924dada5ad4"
+        },
+        "date": 1798588053299,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
