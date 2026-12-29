@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798508412203,
+  "lastUpdate": 1798508445102,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -854479,6 +854479,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 744.88,
             "range": "24.20",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f79f55c251114ff75421ed4966ffaa27e943cd00",
+          "message": "Pull CI's Postgres image from its GHCR mirror\n\nPull postgres:17 from ghcr.io/ramonrsv/postgres, the public copy the\nMirror Images workflow keeps, instead of ECR Public, whose anonymous\ndata limit, shared by the runners' IPs, failed jobs before any step\nran with \"Data limit exceeded\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:20:03-05:00",
+          "tree_id": "cf16938ae82716b7c41f49fd4a0587b601266f41",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f79f55c251114ff75421ed4966ffaa27e943cd00"
+        },
+        "date": 1798508331966,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 30.38,
+            "range": "3.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 34.63,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 52.88,
+            "range": "3.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1940.13,
+            "range": "84.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 257.5,
+            "range": "6.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 269.38,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 501.13,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24787.75,
+            "range": "454.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.78,
+            "range": "2.88",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.1,
+            "range": "19.37",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 60.31,
+            "range": "36.96",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 684.13,
+            "range": "21.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 91.13,
+            "range": "5.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 48.13,
+            "range": "6.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 7.75,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.25,
+            "range": "1.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 49.38,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 41.97,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.12,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 692.75,
+            "range": "23.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 731.63,
+            "range": "20.11",
             "unit": "ms"
           }
         ]
