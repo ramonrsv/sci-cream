@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798512368982,
+  "lastUpdate": 1798512374524,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1076254,6 +1076254,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/4b904e82d8188e5e39ea012560783a85a1e95df1"
         },
         "date": 1798512046001,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7a9b8a1ae86200ae6988afcb3c8c19b746172212",
+          "message": "Serve site images in rustdoc from the deployment\n\nThe hosted rustdoc now makes an image's URL on the site root-relative,\nas the Reference does, so a preview deployment shows its own copy.\n\nSVGs in public/images/reference/ stay out of Git LFS: the Reference\ninlines them at build, where CI skips LFS.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:16-05:00",
+          "tree_id": "095e87745796e7dcc6b7fdc240e66409e60e3a65",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7a9b8a1ae86200ae6988afcb3c8c19b746172212"
+        },
+        "date": 1798512373545,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
