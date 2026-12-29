@@ -1274,6 +1274,20 @@ body {
   @apply my-0 inline-block h-5 align-middle;
 }
 
+/* A list of books, each a cover over its title: in rows that wrap, two covers to a phone's.
+   A ring marks a white cover's edges on a light page. */
+.book-covers > ul {
+  @apply flex list-none flex-wrap gap-x-3 gap-y-6 p-0 text-sm sm:gap-x-6;
+}
+
+.book-covers > ul > li {
+  @apply m-0 w-38 p-0;
+}
+
+.book-covers img {
+  @apply ring-brd mt-0 mb-2 ring-1;
+}
+
 /* A guide shot and its legend: the list beside the shot where the article leaves it a readable
    20rem, below it otherwise. The gap is prose's between an image and the block after it. */
 .guide-figure {

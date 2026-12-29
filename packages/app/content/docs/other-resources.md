@@ -150,27 +150,72 @@ Desktop and web apps:
 
 List of books for home ice cream makers:
 
-- _Ice Cream_, 7/8th Edition, Goff & Hartel
-- _The Science of Ice Cream_, C. Clarke
-- _I Segreti del Gelato (Secrets of Ice-Cream)_, A. Corvitto
-- _Hello, My Name Is Ice Cream_, D. Cree
+<div class="book-covers">
+
+- <img src="/images/docs/covers/goff-hartel-ice-cream-7th-edition.png"
+  alt="" height="180">
+  _Ice Cream_, 7th Edition, Goff & Hartel
+- <img src="/images/docs/covers/goff-hartel-ice-cream-8th-edition.png"
+  alt="" height="180">
+  _Ice Cream_, 8th Edition, Goff, Hartel & Rankin
+- <img src="/images/docs/covers/clarke-the-science-of-ice-cream.png"
+  alt="" height="180">
+  _The Science of Ice Cream_, C. Clarke
+- <img src="/images/docs/covers/corvitto-i-segreti-del-gelato.png"
+  alt="" height="180">
+  _I Segreti del Gelato (Secrets of Ice-Cream)_, A. Corvitto
+- <img src="/images/docs/covers/cree-hello-my-name-is-ice-cream.png"
+  alt="" height="180">
+  _Hello, My Name Is Ice Cream_, D. Cree
+
+</div>
 
 Others that I have not used enough yet:
 
-- _Jeni's Splendid Ice Creams at Home_, J. Britton Bauer
-- _The Perfect Scoop_, D. Lebovitz
-- _Frozen Food Science and Technology_, J. A. Evans (ed.)
-- _Frozen Desserts_, F. Migoya
-- _Gelato Messina: The Recipes_, N. Palumbo
+<div class="book-covers">
+
+- <img src="/images/docs/covers/britton-bauer-jenis-splendid-ice-creams-at-home.png"
+  alt="" height="180">
+  _Jeni's Splendid Ice Creams at Home_, J. Britton Bauer
+- <img src="/images/docs/covers/lebovitz-the-perfect-scoop.png"
+  alt="" height="180">
+  _The Perfect Scoop_, D. Lebovitz
+- <img src="/images/docs/covers/evans-frozen-food-science-and-technology.png"
+  alt="" height="180">
+  _Frozen Food Science and Technology_, J. A. Evans (ed.)
+- <img src="/images/docs/covers/migoya-frozen-desserts.png"
+  alt="" height="180">
+  _Frozen Desserts_, F. Migoya
+- <img src="/images/docs/covers/palumbo-gelato-messina-the-recipes.png"
+  alt="" height="180">
+  _Gelato Messina: The Recipes_, N. Palumbo
+
+</div>
 
 More technical books about food chemistry:
 
-- _Optimising Sweet Taste in Foods_, W. J. Spillane
-- _Glucose Syrups: Technology and Applications_, P. Hull
-- _Food Chemistry_, 4th Edition, H.-D. Belitz, et al.
-- _Alternative Sweeteners_, 4th Edition, L. O'Brien Nabors
-- _Food Process Engineering Principles and Data_, M. Lewis
-- _Perry's Chemical Engineers' Handbook_, 8th Edition, R. H. Perry & D. W. Green
+<div class="book-covers">
+
+- <img src="/images/docs/covers/spillane-optimising-sweet-taste-in-foods.png"
+  alt="" height="180">
+  _Optimising Sweet Taste in Foods_, W. J. Spillane
+- <img src="/images/docs/covers/hull-glucose-syrups.png"
+  alt="" height="180">
+  _Glucose Syrups: Technology and Applications_, P. Hull
+- <img src="/images/docs/covers/belitz-food-chemistry-4th-edition.png"
+  alt="" height="180">
+  _Food Chemistry_, 4th Edition, H.-D. Belitz, et al.
+- <img src="/images/docs/covers/obrien-nabors-alternative-sweeteners-4th-edition.png"
+  alt="" height="180">
+  _Alternative Sweeteners_, 4th Edition, L. O'Brien Nabors
+- <img src="/images/docs/covers/lewis-food-process-engineering-principles-and-data.png"
+  alt="" height="180">
+  _Food Process Engineering Principles and Data_, M. Lewis
+- <img src="/images/docs/covers/perrys-chemical-engineers-handbook-8th-edition.png"
+  alt="" height="180">
+  _Perry's Chemical Engineers' Handbook_, 8th Edition, R. H. Perry & D. W. Green
+
+</div>
 
 ## Others
 
