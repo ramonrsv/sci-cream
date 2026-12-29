@@ -530,6 +530,8 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   in `content/docs/_nav.json`, `reference`, places it and its chapters in the contents. A post's
   frontmatter `author` is its key in `content/blog/_authors.json`, and `updated` the date of its
   last substantive revision, which its byline, structured data, and Open Graph tags all show. A
+  page's frontmatter `description` is its search snippet: aim for 140 to 160 characters, since
+  Google cuts it at about 160, with what matters most in the first 120, where mobile cuts it. A
   page citing `[^N]` gets the crate's bibliography entry appended by `getMarkdownPage`.
 
 #### UI layering pattern

@@ -1,7 +1,7 @@
 ---
 title: "Recipe editor"
-description: "Entering and changing a recipe: its slots, batch size and evaporation, saving it,
-and its ingredients."
+description: "Entering and changing a recipe: the three recipe slots, saving it and its versions,
+batch size and evaporation, and adding, replacing, and locking ingredients."
 ---
 
 <!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["div"] } } -->

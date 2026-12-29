@@ -1,6 +1,7 @@
 ---
 title: "User Guide"
-description: "How to use the Sci-Cream app, a page for each part of it."
+description: "How to use the Sci-Cream app, a page for each part of it: a tour of the calculator's
+seven panels, then each one in detail, starting with the recipe editor."
 ---
 
 # User Guide
