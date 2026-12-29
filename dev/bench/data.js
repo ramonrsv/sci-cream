@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798547447276,
+  "lastUpdate": 1798547455192,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1128450,6 +1128450,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f89aec7672c7f5c37c95bae6d90bfab503263174"
         },
         "date": 1798546459981,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "755c2befb2a40e79d5495e9ad9cf515855176106",
+          "message": "Load the user's ingredients before the bell count\n\nThis fixes the Session Resources e2e tests, broken by the previous\ncommit, which added the notifications bell. Server actions run one at a\ntime, and the bell sent its unread count before the provider's fetches,\nsince a child's effects run first. Recipes with the user's own\ningredients showed wrong values until the count had returned, which\nfailed the slow-fetch test.\n\nThe bell now waits for userIngredientSpecsLoaded, which the session\nresources expose as they do savedBatchesLoaded, so the count queues\nbehind the ingredients, recipes and batches.\n\nThe navigation and round-trip tests now allow for the bell's checks, and\nname each server action from the build's manifest, where an id it lacks\nis an error. The first expects the provider's fetches and then the\nbell's count on load, in that order, and nothing but the bell's count\nafter, as it checks again on navigation by design. The second counts\nrepeats of the ingredients fetch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:24:57-05:00",
+          "tree_id": "a309c6a804a57b8586950e74550c07339dd7c8e1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
+        },
+        "date": 1798547265186,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
