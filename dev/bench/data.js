@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798514355547,
+  "lastUpdate": 1798514461489,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1059230,6 +1059230,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 824,
             "range": "3.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd2632c406cbd983251bef60234ee1a753b04100",
+          "message": "Fix intermittent timeouts in rendered-docs tests\n\nThe first test in each group read and parsed every rendered docs page,\nabout half a second of work alone, but over the default 5s timeout at\ntimes when the whole suite runs in parallel with coverage.\n\nRead them in a `beforeAll` with a 30s timeout of its own, so the tests\nthemselves keep the default.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:01-05:00",
+          "tree_id": "79d0643deef16beaddf92f74b61efb0abbf92525",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd2632c406cbd983251bef60234ee1a753b04100"
+        },
+        "date": 1798514327880,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.6,
+            "range": "6.09",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.43,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.39,
+            "range": "3.09",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 123,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 123,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.65,
+            "range": "4.33",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.07,
+            "range": "0.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6421,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6544,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6209.8,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.58,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 812,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
