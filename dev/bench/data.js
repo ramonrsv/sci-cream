@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798546560249,
+  "lastUpdate": 1798546565853,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1090549,6 +1090549,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/bd0e23a3baca8b3baea34f3b041997cc37bc5d15"
         },
         "date": 1798546198744,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f89aec7672c7f5c37c95bae6d90bfab503263174",
+          "message": "Add what the bell and drawer show\n\nThe pieces of the notifications drawer that need no component, so\nthey can be tested alone: how often the bell checks and when it\nstops, the badge text (capped at 9+), the All and Unread filter,\nthe Today and Earlier sections by the user's own calendar day, and\neach entry's text for every kind of comment notification and for\nan announcement.\n\nA comment notification now quotes the comment as plain text, so the\ndrawer shows what a reader of the comment sees rather than its\nmarkdown. The quote is cut at a word, after the markdown is left out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T01:00:22-05:00",
+          "tree_id": "5761ee4ceed865d342631b9327730b99e84f65f6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f89aec7672c7f5c37c95bae6d90bfab503263174"
+        },
+        "date": 1798546564772,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
