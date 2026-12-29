@@ -42,6 +42,7 @@ scoopable range instead.
 
 The Overview's header also holds its profile, under the header line. It folds down to a line that
 sums the profile up; press that line to open or fold it.
+[Overview](/docs/guide/overview#the-profile) describes the profile.
 
 ## Issues
 

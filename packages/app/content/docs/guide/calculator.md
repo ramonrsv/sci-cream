@@ -37,12 +37,12 @@ are working on.
 
 ### Overview
 
-The Overview (B) grades the recipe against a profile: a style, such as Ice Cream or Gelato, a tier,
-a base, and flavors. The profile starts from what it detects in the recipe, such as a chocolate
-flavor, and you can choose each part yourself. Under it are the recipe's hardness at serving
-temperature, a count of the properties at each grade, and a tile for each property, with its value
-and where it sits in the style's range. Look here first, to see whether the recipe fits its style
-and which properties are out of range.
+The [Overview](/docs/guide/overview) (B) grades the recipe against a profile: a style, such as Ice
+Cream or Gelato, a tier, a base, and flavors. The profile starts from what it detects in the recipe,
+such as a chocolate flavor, and you can choose each part yourself. Under it are the recipe's
+hardness at serving temperature, a count of the properties at each grade, and a tile for each
+property, with its value and where it sits in the style's range. Look here first, to see whether the
+recipe fits its style and which properties are out of range.
 
 ### Compare
 

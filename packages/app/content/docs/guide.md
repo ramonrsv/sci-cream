@@ -14,5 +14,7 @@ How to use the app, a page for each part of it. For the science behind what it c
 - [Recipe editor](/docs/guide/recipe-editor): entering and changing a recipe, and saving it.
 - [Balancing](/docs/guide/balancing): setting targets for the mix, and changing the recipe to meet
   them.
+- [Overview](/docs/guide/overview): grading the recipe against the style you're making, and
+  choosing that style.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.
