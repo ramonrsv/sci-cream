@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798547775273,
+  "lastUpdate": 1798547815938,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1073007,6 +1073007,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4640,
             "range": "6.53",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "755c2befb2a40e79d5495e9ad9cf515855176106",
+          "message": "Load the user's ingredients before the bell count\n\nThis fixes the Session Resources e2e tests, broken by the previous\ncommit, which added the notifications bell. Server actions run one at a\ntime, and the bell sent its unread count before the provider's fetches,\nsince a child's effects run first. Recipes with the user's own\ningredients showed wrong values until the count had returned, which\nfailed the slow-fetch test.\n\nThe bell now waits for userIngredientSpecsLoaded, which the session\nresources expose as they do savedBatchesLoaded, so the count queues\nbehind the ingredients, recipes and batches.\n\nThe navigation and round-trip tests now allow for the bell's checks, and\nname each server action from the build's manifest, where an id it lacks\nis an error. The first expects the provider's fetches and then the\nbell's count on load, in that order, and nothing but the bell's count\nafter, as it checks again on navigation by design. The second counts\nrepeats of the ingredients fetch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:24:57-05:00",
+          "tree_id": "a309c6a804a57b8586950e74550c07339dd7c8e1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
+        },
+        "date": 1798547620415,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 78.13,
+            "range": "5.52",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.22,
+            "range": "5.78",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.2,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162,
+            "range": "8.25",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162,
+            "range": "8.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.89,
+            "range": "6.10",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.85,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6534.9,
+            "range": "1.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.53,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6712,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7521.5,
+            "range": "12.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.06,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "6.80",
             "unit": "ms"
           }
         ]
