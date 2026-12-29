@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798509130967,
+  "lastUpdate": 1798509923768,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -854989,6 +854989,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 707.5,
             "range": "17.39",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a1c44f0d96fc82a4c3dc446d49a08c371da9d74",
+          "message": "Write the top-level \"Sweeteners\" docs section\n\nThe section was a placeholder. It now covers what sweeteners do in ice\ncream, introduces each group of them, and notes how the flavor of ones\nlike honey limits their use. POD, also a placeholder, is defined both as\nan ingredient's factor and as a mix's sucrose equivalence, in g/100g.\n\nAdd a section on Absolute POD, a term of this crate's after Underbelly's\nAbsolute PAC: POD divided by total water, as a percentage. Sweetness\ndepends on the sweetener's concentration in the mix's water, and Goff &\nHartel's desired sweetness comes to 20-26. Eight tasting studies, on\nthat effect and on how fat, viscosity, and temperature change it, join\nthe bibliography.\n\nRewrite the intros to sugars and polyols, defining each group now that\nthe general points are in the parent section. Correct two sweetness\nvalues to match the crate's constants: fructose is about 1.7 times as\nsweet as sucrose, not 25% sweeter, and dextrose 80% as sweet, not 75%.\n\nGive the PAC examples in g/100g, the scale the library uses, with a note\non the traditional per mille.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T19:24:16-05:00",
+          "tree_id": "f14fc639d74f71f4d8047d08f3e481faa81bfe42",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a1c44f0d96fc82a4c3dc446d49a08c371da9d74"
+        },
+        "date": 1798509790750,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 22.63,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.75,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 43.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1799.13,
+            "range": "65.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 295.5,
+            "range": "9.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 301,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 568.63,
+            "range": "5.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27327.63,
+            "range": "169.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.16,
+            "range": "3.20",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 41.7,
+            "range": "8.39",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 56.99,
+            "range": "30.58",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 669.38,
+            "range": "14.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 92.13,
+            "range": "3.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 54,
+            "range": "3.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 7,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.25,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 57.5,
+            "range": "14.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 105.63,
+            "range": "8.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.11,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 24.24,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 688.38,
+            "range": "23.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 680.38,
+            "range": "31.65",
             "unit": "ms"
           }
         ]
