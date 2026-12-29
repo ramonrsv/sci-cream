@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798512893217,
+  "lastUpdate": 1798513056750,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1057821,6 +1057821,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 808,
             "range": "16.11",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9ea427fdf6af576d4abd92e6c8a8ccc88fdc6f5c",
+          "message": "Add book covers for the Other Resources page\n\nOne for each book listed there, with both the 7th and 8th editions of\nGoff & Hartel. Most are rendered from the books' PDFs; Hull, Lewis,\nMigoya, and Palumbo are from online booksellers.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:00-05:00",
+          "tree_id": "6988989915d70848bad1a16aacb75b4967417467",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9ea427fdf6af576d4abd92e6c8a8ccc88fdc6f5c"
+        },
+        "date": 1798512907595,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.79,
+            "range": "9.74",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.74,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.73,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126,
+            "range": "10.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126,
+            "range": "10.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.29,
+            "range": "9.77",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.3,
+            "range": "2.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6431.5,
+            "range": "4.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6556,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6213.4,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.58,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "3.27",
             "unit": "ms"
           }
         ]
