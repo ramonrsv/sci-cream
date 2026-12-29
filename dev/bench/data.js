@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798507707039,
+  "lastUpdate": 1798507732037,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1106523,6 +1106523,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6f34b82436e9ebd57287959b80fb8874e9a8fc2d"
         },
         "date": 1798506983644,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 676.83,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.35,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f79f55c251114ff75421ed4966ffaa27e943cd00",
+          "message": "Pull CI's Postgres image from its GHCR mirror\n\nPull postgres:17 from ghcr.io/ramonrsv/postgres, the public copy the\nMirror Images workflow keeps, instead of ECR Public, whose anonymous\ndata limit, shared by the runners' IPs, failed jobs before any step\nran with \"Data limit exceeded\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:20:03-05:00",
+          "tree_id": "cf16938ae82716b7c41f49fd4a0587b601266f41",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f79f55c251114ff75421ed4966ffaa27e943cd00"
+        },
+        "date": 1798507573024,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
