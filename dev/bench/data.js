@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798517205468,
+  "lastUpdate": 1798517211615,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1080902,6 +1080902,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/80741233c68e51a1b5861ee77e03ad87d1db3729"
         },
         "date": 1798516346844,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "71acc033c8d6bbaf3fcd98039dd15e96edf42a70",
+          "message": "Remove the React plugin from the crate's Vitest\n\nIt came with the config, copied from the app's, but the crate has no\nReact code. The app keeps its own copy.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:01-05:00",
+          "tree_id": "bd6c1af148d157cdcc1252d8e032d508fb744f16",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/71acc033c8d6bbaf3fcd98039dd15e96edf42a70"
+        },
+        "date": 1798517210309,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
