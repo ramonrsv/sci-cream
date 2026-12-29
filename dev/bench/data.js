@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798567519614,
+  "lastUpdate": 1798567702155,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1083532,6 +1083532,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "57f3bc33548bf74c61a2bcf5946fa86cb2bd7830",
+          "message": "Expand the user guide's page descriptions\n\nThe User Guide and Recipe editor descriptions were shorter than the\nother docs pages'. They now say what each page covers, within the 160\ncharacters a search result shows.\n\nAdd a note to CLAUDE.md on how long a description should be.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:53:52-05:00",
+          "tree_id": "97f7390aa8b89b4b914ca9af924fb622d70a336e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/57f3bc33548bf74c61a2bcf5946fa86cb2bd7830"
+        },
+        "date": 1798567593701,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 48.14,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.54,
+            "range": "4.32",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.53,
+            "range": "4.33",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 95.5,
+            "range": "5.07",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 95.5,
+            "range": "5.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 45.43,
+            "range": "4.51",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 2.89,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6459.2,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1323.08,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6556,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7444.9,
+            "range": "1.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.62,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "1.89",
             "unit": "ms"
           }
         ]
