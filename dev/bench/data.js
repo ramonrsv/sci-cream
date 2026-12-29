@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798587723013,
+  "lastUpdate": 1798587729233,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1108322,6 +1108322,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8b7d92cb600b8b3d042e4e9be85b56eaeeb9efd0"
         },
         "date": 1798577254718,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8adc5a2c74f440590665afb77bdd45ab10bf183b",
+          "message": "Write the guide's Balancing page\n\nAdd a page for the Balancing panel: its header and summary, what each\npart of a row shows, and its priorities. A chocolate recipe balanced to\na plain base shows why the flavorings are worth locking, a Low priority\nshows how the balancer gives up a target first, and a Sucrose target\nshows the warning for a target no ingredient can move.\n\nAdd its five shots, list it in the guide and the docs nav, and link it\nfrom the calculator and recipe editor pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T17:34:14-05:00",
+          "tree_id": "e1a4741b5c7393a432fea33478e152e2fce5e801",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8adc5a2c74f440590665afb77bdd45ab10bf183b"
+        },
+        "date": 1798587728277,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
