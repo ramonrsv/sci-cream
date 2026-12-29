@@ -7,7 +7,7 @@ import { AdminOverview } from "@/app/_components/admin-overview";
 import { AdminRecentSignUps } from "@/app/_components/admin-recent-sign-ups";
 import { getCommentSubjectTitles } from "@/lib/comments/subject-titles";
 import { fetchAdminTotals, fetchNewPerWeek, fetchRecentSignUps } from "@/lib/data/admin";
-import { fetchAllComments } from "@/lib/data/comments";
+import { fetchLatestComments } from "@/lib/data/comments";
 import { requireAdmin } from "@/lib/data/support/session";
 
 /** The totals are for admins only, and read afresh on every visit. */
@@ -24,7 +24,7 @@ export default async function AdminPage() {
     fetchAdminTotals(),
     fetchNewPerWeek(),
     fetchRecentSignUps(),
-    fetchAllComments(),
+    fetchLatestComments(),
   ]);
 
   return (
@@ -42,7 +42,7 @@ export default async function AdminPage() {
         </div>
         {comments.ok && (
           <AdminLatestComments
-            comments={comments.value.comments}
+            comments={comments.value}
             subjectTitles={getCommentSubjectTitles()}
           />
         )}

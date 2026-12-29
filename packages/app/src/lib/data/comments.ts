@@ -16,7 +16,7 @@ import {
 } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
-import { COMMENTS_PAGE_SIZE } from "@/lib/admin";
+import { COMMENTS_PAGE_SIZE, LATEST_COMMENTS } from "@/lib/admin";
 import {
   COMMENT_RATE_LIMIT,
   COMMENT_RATE_WINDOW_MINUTES,
@@ -481,6 +481,36 @@ function filterConditions({ search, subjectType, flags }: CommentFilter): SQL[] 
   ];
 }
 
+/** The `limit` newest of the comments on every subject that meet `matches`, newest first. */
+async function listComments(matches: SQL | undefined, limit: number): Promise<ListedCommentJson[]> {
+  // The query joins each table twice: for the comment, and for the one it replies to.
+  const parents = alias(commentsTable, "parents");
+  const parentAuthors = alias(usersTable, "parent_authors");
+
+  const rows = await db
+    .select({
+      comment: commentsTable,
+      authorDisplayName: usersTable.name,
+      replyTo: parentAuthors.name,
+      reported: sql<boolean>`${flagCondition(CommentFlag.Reported)}`,
+    })
+    .from(commentsTable)
+    .innerJoin(usersTable, eq(usersTable.id, commentsTable.author))
+    .leftJoin(parents, eq(parents.id, commentsTable.parentId))
+    .leftJoin(parentAuthors, eq(parentAuthors.id, parents.author))
+    .where(matches)
+    .orderBy(desc(commentsTable.id))
+    .limit(limit);
+
+  return rows.map(({ comment, authorDisplayName, replyTo, reported }) => ({
+    ...toCommentJson(comment, authorDisplayName),
+    subjectType: comment.subjectType,
+    subjectKey: comment.subjectKey,
+    ...(replyTo != null && { replyTo }),
+    reported,
+  }));
+}
+
 /** The counts for the comments that meet `matches`, with how many of those are older than `id`. */
 async function countComments(
   matches: SQL,
@@ -532,38 +562,27 @@ export async function fetchAllComments(
   if (!isCommentFilter(filter)) return act.refuse(DataError.Invalid);
   const conditions = filterConditions(filter);
 
-  // The query joins each table twice: for the comment, and for the one it replies to.
-  const parents = alias(commentsTable, "parents");
-  const parentAuthors = alias(usersTable, "parent_authors");
-
-  const rows = await db
-    .select({
-      comment: commentsTable,
-      authorDisplayName: usersTable.name,
-      replyTo: parentAuthors.name,
-      reported: sql<boolean>`${flagCondition(CommentFlag.Reported)}`,
-    })
-    .from(commentsTable)
-    .innerJoin(usersTable, eq(usersTable.id, commentsTable.author))
-    .leftJoin(parents, eq(parents.id, commentsTable.parentId))
-    .leftJoin(parentAuthors, eq(parentAuthors.id, parents.author))
-    .where(and(...conditions, before === undefined ? undefined : lt(commentsTable.id, before)))
-    .orderBy(desc(commentsTable.id))
-    .limit(COMMENTS_PAGE_SIZE);
-
-  const comments = rows.map(({ comment, authorDisplayName, replyTo, reported }) => ({
-    ...toCommentJson(comment, authorDisplayName),
-    subjectType: comment.subjectType,
-    subjectKey: comment.subjectKey,
-    ...(replyTo != null && { replyTo }),
-    reported,
-  }));
+  const older = before === undefined ? undefined : lt(commentsTable.id, before);
+  const comments = await listComments(and(...conditions, older), COMMENTS_PAGE_SIZE);
 
   // Ids start at 1, so nothing is left below an empty page.
   const last = comments.at(-1)?.id ?? 0;
   const { left, ...counts } = await countComments(and(...conditions) ?? sql`true`, last);
 
   return ok({ comments, counts, left, ...(left > 0 && { next: last }) });
+}
+
+/**
+ * The `LATEST_COMMENTS` newest comments on every subject, newest first, for the admin console's
+ * overview. Tombstones are left out here, as they are of its count, so none takes a place.
+ */
+export async function fetchLatestComments(): Promise<Result<ListedCommentJson[]>> {
+  const act = action("fetchLatestComments");
+
+  const admin = await requireAdmin();
+  if (!admin) return act.refuse(DataError.Forbidden);
+
+  return ok(await listComments(isNull(commentsTable.deletedAt), LATEST_COMMENTS));
 }
 
 /**

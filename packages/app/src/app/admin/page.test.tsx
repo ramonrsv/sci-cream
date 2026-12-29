@@ -4,7 +4,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 
 import type { AdminTotalsJson } from "@/lib/data/admin";
-import type { CommentListJson } from "@/lib/data/comments";
 import type { UserSelect } from "@/lib/database/schema";
 import { DataError, ok } from "@/lib/result";
 
@@ -20,7 +19,7 @@ vi.mock("@/lib/data/admin", () => ({
   fetchNewPerWeek: vi.fn(),
   fetchRecentSignUps: vi.fn(),
 }));
-vi.mock("@/lib/data/comments", () => ({ fetchAllComments: vi.fn() }));
+vi.mock("@/lib/data/comments", () => ({ fetchLatestComments: vi.fn() }));
 
 // Each part of the page is covered by its own tests
 vi.mock("@/app/_components/admin-overview", () => ({
@@ -39,7 +38,7 @@ vi.mock("@/app/_components/admin-latest-comments", () => ({
 const { default: AdminPage, metadata } = await import("./page");
 const { requireAdmin } = await import("@/lib/data/support/session");
 const { fetchAdminTotals, fetchNewPerWeek, fetchRecentSignUps } = await import("@/lib/data/admin");
-const { fetchAllComments } = await import("@/lib/data/comments");
+const { fetchLatestComments } = await import("@/lib/data/comments");
 
 /** The parts of the page shown, in order. */
 function shownParts() {
@@ -55,9 +54,7 @@ beforeEach(() => {
     .mockResolvedValue(ok({} as AdminTotalsJson));
   vi.mocked(fetchNewPerWeek).mockReset().mockResolvedValue(ok([]));
   vi.mocked(fetchRecentSignUps).mockReset().mockResolvedValue(ok([]));
-  vi.mocked(fetchAllComments)
-    .mockReset()
-    .mockResolvedValue(ok({ comments: [] } as unknown as CommentListJson));
+  vi.mocked(fetchLatestComments).mockReset().mockResolvedValue(ok([]));
 });
 
 afterEach(() => cleanup());
@@ -86,7 +83,7 @@ describe("AdminPage", () => {
     expect(fetchAdminTotals).not.toHaveBeenCalled();
     expect(fetchNewPerWeek).not.toHaveBeenCalled();
     expect(fetchRecentSignUps).not.toHaveBeenCalled();
-    expect(fetchAllComments).not.toHaveBeenCalled();
+    expect(fetchLatestComments).not.toHaveBeenCalled();
   });
 
   it("says so when the totals are refused", async () => {
@@ -102,7 +99,7 @@ describe("AdminPage", () => {
     const refused = { ok: false, error: DataError.Forbidden } as const;
     vi.mocked(fetchNewPerWeek).mockResolvedValue(refused);
     vi.mocked(fetchRecentSignUps).mockResolvedValue(refused);
-    vi.mocked(fetchAllComments).mockResolvedValue(refused);
+    vi.mocked(fetchLatestComments).mockResolvedValue(refused);
 
     render(await AdminPage());
 

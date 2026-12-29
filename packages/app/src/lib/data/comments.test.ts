@@ -32,12 +32,13 @@ const {
   reportComment,
   fetchOpenReports,
   fetchAllComments,
+  fetchLatestComments,
   resolveReport,
 } = await import("@/lib/data/comments");
 
 const { COMMENT_RATE_LIMIT, MAX_COMMENT_BODY_CHARS, CommentDeletion, CommentError } =
   await import("@/lib/comments/comments");
-const { COMMENTS_PAGE_SIZE } = await import("@/lib/admin");
+const { COMMENTS_PAGE_SIZE, LATEST_COMMENTS } = await import("@/lib/admin");
 const { CommentFlag, NO_COMMENT_FILTER } = await import("@/lib/comments/filter");
 const { CommentSubjectType } = await import("@/lib/comments/subject");
 const { DataError } = await import("@/lib/result");
@@ -794,7 +795,7 @@ describe("reportComment", () => {
 });
 
 // ---------------------------------------------------------------------------
-// fetchOpenReports / fetchAllComments / resolveReport
+// fetchOpenReports / fetchAllComments / fetchLatestComments / resolveReport
 // ---------------------------------------------------------------------------
 
 describe("fetchOpenReports", () => {
@@ -1149,6 +1150,51 @@ describe("fetchAllComments", () => {
       expect(page).toMatchObject({ comments: [], counts: { matching: 0 }, left: 0 });
       expect(page).not.toHaveProperty("next");
     });
+  });
+});
+
+describe("fetchLatestComments", () => {
+  test("refuses anyone but an admin", async () => {
+    expectRefused(await fetchLatestComments(), DataError.Forbidden);
+
+    signInAs(TEST_USER_B.email);
+    expectRefused(await fetchLatestComments(), DataError.Forbidden);
+  });
+
+  test("lists the newest few alone, newest first", async () => {
+    const ids: number[] = [];
+    for (let i = 0; i <= LATEST_COMMENTS; i++) {
+      ids.unshift(await insertComment(SUBJECT, TEST_USER_B.email, `comment ${i}`));
+    }
+
+    signInAs(TEST_USER_A.email);
+    const latest = expectOk(await fetchLatestComments());
+    expect(latest.map((c) => c.id)).toEqual(ids.slice(0, LATEST_COMMENTS));
+  });
+
+  test("reaches past deleted comments, however many are newer", async () => {
+    const author = await userId(TEST_USER_B.email);
+    const ids: number[] = [];
+    for (let i = 0; i < LATEST_COMMENTS; i++) {
+      ids.unshift(await insertComment(SUBJECT, TEST_USER_B.email, `comment ${i}`));
+    }
+    // More of them than the full list reads at a time.
+    await db
+      .insert(commentsTable)
+      .values(
+        Array.from({ length: COMMENTS_PAGE_SIZE + 1 }, () => ({
+          subjectType: SUBJECT.type,
+          subjectKey: SUBJECT.key,
+          author,
+          body: "",
+          deletedAt: new Date(),
+          deletedBy: author,
+        })),
+      );
+
+    signInAs(TEST_USER_A.email);
+    const latest = expectOk(await fetchLatestComments());
+    expect(latest.map((c) => c.id)).toEqual(ids);
   });
 });
 
