@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798553359375,
+  "lastUpdate": 1798553854619,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -872776,6 +872776,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 628.25,
             "range": "22.03",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "11b86133907100e350c1f341c6d8c41ce384d184",
+          "message": "Let a build show guide shots not yet captured\n\nA docs page can't be built while it names a guide shot that isn't\ncaptured, since the build reads each shot's size from its PNG, and\nthe guide project captures a shot against a build of that page. A\nnew page needed hand-made stand-in images before its first capture.\n\n`build:guide` builds with GUIDE_ALLOW_UNCAPTURED=1, under which a\nmissing capture holds its place at a stand-in size, and the build\nnames it. `test:guide:new` builds that way, captures only the\nmissing shots, and builds again, so the build it leaves is a strict\none, which fails if any capture is still missing. An existing shot\nthat changed fails the capture step and is left as it was, to be\nreviewed before test:guide:update accepts it. Every other build\nstill refuses a missing capture, and its error now names\ntest:guide:new. Nothing is written to public/ in place of a capture.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:32:30-05:00",
+          "tree_id": "a8e3cc3948c70c31a1780390ffd326284420aa69",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/11b86133907100e350c1f341c6d8c41ce384d184"
+        },
+        "date": 1798553700561,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 29.38,
+            "range": "3.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.75,
+            "range": "2.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 52.75,
+            "range": "3.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2203.63,
+            "range": "56.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 335.5,
+            "range": "8.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 348.13,
+            "range": "2.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 667.13,
+            "range": "3.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31691.38,
+            "range": "92.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.11,
+            "range": "2.24",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 62.02,
+            "range": "20.01",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 96.94,
+            "range": "31.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 703.25,
+            "range": "17.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 105.38,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 67.75,
+            "range": "6.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 12.5,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 64.25,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 119.13,
+            "range": "4.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.52,
+            "range": "2.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.05,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 741,
+            "range": "36.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 772.88,
+            "range": "25.44",
             "unit": "ms"
           }
         ]
