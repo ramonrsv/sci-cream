@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798545451709,
+  "lastUpdate": 1798545624716,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1069349,6 +1069349,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4636,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a29710105209b30c977a83f4da8925e71d212d7f",
+          "message": "Add a hook that polls only while the page is used\n\nThe bell will check for new notifications every minute. Left to a\nplain interval, a tab nobody looks at would keep querying the\ndatabase for as long as it stays open.\n\nuseActivityPoll polls on mount and then on an interval, but only\nwhile the tab is visible and the user has given some input lately.\nAfter five minutes without input, or while the tab is hidden, the\ntimer lapses and no request goes out. Input, focus, the tab showing\nagain or a navigation polls at once and restarts the timer, with a\nshort gap so that focus and visibility arriving together poll once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:56-05:00",
+          "tree_id": "5bb15f14e8a4dbe4bcca39152951d11d4be7ce6e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
+        },
+        "date": 1798545446166,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 67.1,
+            "range": "6.41",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.26,
+            "range": "6.68",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.24,
+            "range": "6.70",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 133.5,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 133.5,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 63.38,
+            "range": "6.42",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.5,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6444.2,
+            "range": "16.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.71,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6588,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7435.9,
+            "range": "15.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.9,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4648,
+            "range": "11.78",
             "unit": "ms"
           }
         ]
