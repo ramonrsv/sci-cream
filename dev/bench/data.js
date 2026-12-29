@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798547058126,
+  "lastUpdate": 1798547441481,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1011693,6 +1011693,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 21.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "755c2befb2a40e79d5495e9ad9cf515855176106",
+          "message": "Load the user's ingredients before the bell count\n\nThis fixes the Session Resources e2e tests, broken by the previous\ncommit, which added the notifications bell. Server actions run one at a\ntime, and the bell sent its unread count before the provider's fetches,\nsince a child's effects run first. Recipes with the user's own\ningredients showed wrong values until the count had returned, which\nfailed the slow-fetch test.\n\nThe bell now waits for userIngredientSpecsLoaded, which the session\nresources expose as they do savedBatchesLoaded, so the count queues\nbehind the ingredients, recipes and batches.\n\nThe navigation and round-trip tests now allow for the bell's checks, and\nname each server action from the build's manifest, where an id it lacks\nis an error. The first expects the provider's fetches and then the\nbell's count on load, in that order, and nothing but the bell's count\nafter, as it checks again on navigation by design. The second counts\nrepeats of the ingredients fetch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:24:57-05:00",
+          "tree_id": "a309c6a804a57b8586950e74550c07339dd7c8e1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
+        },
+        "date": 1798547330985,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 870.08,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1037.56,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 842.16,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1009.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 894.01,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1061.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 818.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 985.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 820.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 987.58,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1288.73,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 21.55,
             "unit": "KB"
           },
           {
