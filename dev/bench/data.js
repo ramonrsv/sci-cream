@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798575105921,
+  "lastUpdate": 1798575191937,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1085954,6 +1085954,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4680,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2fe604823be544c05d044e8f74cf2bd9fbfbc9a",
+          "message": "Update the Getting Started visual snapshots\n\nThe Getting Started walkthrough changed its page and its description\non the docs index, but its commit missed their screenshots, which\nfails the visual tests in CI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T15:04:52-05:00",
+          "tree_id": "1ee0a896016693f950990237436bb1a08bf4f674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2fe604823be544c05d044e8f74cf2bd9fbfbc9a"
+        },
+        "date": 1798575044291,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.44,
+            "range": "8.10",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.74,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.72,
+            "range": "4.91",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.15,
+            "range": "7.01",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.8,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6485.7,
+            "range": "9.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1323.27,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6616,
+            "range": "14.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7470,
+            "range": "5.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.8,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "6.53",
             "unit": "ms"
           }
         ]
