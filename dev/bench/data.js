@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798513119085,
+  "lastUpdate": 1798513124917,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1077504,6 +1077504,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7a9b8a1ae86200ae6988afcb3c8c19b746172212"
         },
         "date": 1798512373545,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9ea427fdf6af576d4abd92e6c8a8ccc88fdc6f5c",
+          "message": "Add book covers for the Other Resources page\n\nOne for each book listed there, with both the 7th and 8th editions of\nGoff & Hartel. Most are rendered from the books' PDFs; Hull, Lewis,\nMigoya, and Palumbo are from online booksellers.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:00-05:00",
+          "tree_id": "6988989915d70848bad1a16aacb75b4967417467",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9ea427fdf6af576d4abd92e6c8a8ccc88fdc6f5c"
+        },
+        "date": 1798513123787,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
