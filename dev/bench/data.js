@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798545430725,
+  "lastUpdate": 1798545445538,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1009058,6 +1009058,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/blog/[slug] first-load JS (gzip)",
             "value": 977.4,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 811.53,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 979.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1282.64,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 21.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a29710105209b30c977a83f4da8925e71d212d7f",
+          "message": "Add a hook that polls only while the page is used\n\nThe bell will check for new notifications every minute. Left to a\nplain interval, a tab nobody looks at would keep querying the\ndatabase for as long as it stays open.\n\nuseActivityPoll polls on mount and then on an interval, but only\nwhile the tab is visible and the user has given some input lately.\nAfter five minutes without input, or while the tab is hidden, the\ntimer lapses and no request goes out. Input, focus, the tab showing\nagain or a navigation polls at once and restarts the timer, with a\nshort gap so that focus and visibility arriving together poll once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:56-05:00",
+          "tree_id": "5bb15f14e8a4dbe4bcca39152951d11d4be7ce6e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
+        },
+        "date": 1798545251926,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 861.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1028.83,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 833.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1000.62,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 885.27,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1052.75,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 809.92,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 977.39,
             "unit": "KB"
           },
           {
