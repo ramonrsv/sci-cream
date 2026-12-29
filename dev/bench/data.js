@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798552936744,
+  "lastUpdate": 1798553002277,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1076449,6 +1076449,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "7.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b2d7fd7a345fb726fa69fd6876a391db506f1ab0",
+          "message": "Add the guide's recipe editor page\n\nGive the recipe editor a guide page of its own, after Calculator: its\nslots, actions, saving and versions, batch size and evaporation, and\nits ingredients: the rows, adding one with the picker, removing and\nreordering, a row's details, unknown names, and locks. The Calculator\npage now links to it, in place of the figure that moves there.\n\nFive shots: the panel and its name row, both with a saved recipe\nchanged and the panel with 50 g evaporated; the rows, with a lock and\na misspelt name; a row's details; and the picker with a search typed.\nThey replace the calculator/recipe-editor shot, whose captures are\nremoved.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:51:01-05:00",
+          "tree_id": "baaa44302cf61c21f63c512687b8eca671f8f00f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b2d7fd7a345fb726fa69fd6876a391db506f1ab0"
+        },
+        "date": 1798552880640,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 52.78,
+            "range": "6.73",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.34,
+            "range": "4.77",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.31,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 109.5,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 109.5,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.5,
+            "range": "6.55",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.1,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6474.3,
+            "range": "5.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.82,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6592,
+            "range": "7.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7455.9,
+            "range": "4.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
