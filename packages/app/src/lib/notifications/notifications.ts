@@ -136,7 +136,7 @@ export type NotificationJson =
       kind: CommentNotificationKind;
       /** Who wrote the comment, or for a report, who filed the latest one. */
       actorDisplayName: string;
-      /** The start of the comment, at most {@link NOTIFICATION_EXCERPT_CHARS} characters. */
+      /** The comment's start as plain text, at most {@link NOTIFICATION_EXCERPT_CHARS} long. */
       excerpt: string;
       /** Where reading it takes the user: the comment's page, or the queue for a report. */
       href: string;

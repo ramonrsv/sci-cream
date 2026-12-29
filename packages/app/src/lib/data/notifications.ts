@@ -17,6 +17,7 @@ import {
   type UserSelect,
 } from "@/lib/database/schema";
 import { log } from "@/lib/log";
+import { markdownPlainText } from "@/lib/markdown-plain-text";
 import { MODERATION_ROUTE } from "@/lib/nav";
 import { AnnouncementAudience } from "@/lib/notifications/announcement-audience";
 import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
@@ -152,7 +153,7 @@ export async function fetchNotifications(
       actorDisplayName: usersTable.name,
       subjectType: commentsTable.subjectType,
       subjectKey: commentsTable.subjectKey,
-      excerpt: sql<string>`left(${commentsTable.body}, ${NOTIFICATION_EXCERPT_CHARS})`,
+      commentBody: commentsTable.body,
     })
     .from(commentNotificationsTable)
     .innerJoin(commentsTable, eq(commentsTable.id, commentNotificationsTable.commentId))
@@ -177,14 +178,14 @@ export async function fetchNotifications(
 
   const entries: { at: Date; json: NotificationJson }[] = [
     ...commentRows.map(
-      ({ notification: n, actorDisplayName, subjectType, subjectKey, excerpt }) => ({
+      ({ notification: n, actorDisplayName, subjectType, subjectKey, commentBody }) => ({
         at: n.createdAt,
         json: {
           type: NotificationType.Comment as const,
           id: n.id,
           kind: n.kind,
           actorDisplayName,
-          excerpt,
+          excerpt: markdownPlainText(commentBody, NOTIFICATION_EXCERPT_CHARS),
           href:
             n.kind === CommentNotificationKind.Report
               ? MODERATION_ROUTE

@@ -355,6 +355,14 @@ describe("fetchNotifications", () => {
     expect(entry.type === NotificationType.Comment && entry.excerpt).toHaveLength(140);
   });
 
+  test("quotes the comment as plain text, without its markdown", async () => {
+    await notifyReader(await insertComment("A **worked** example for [sorbet](/docs/sorbet)"));
+
+    signInAs(READER.email);
+    const [entry] = expectOk(await fetchNotifications());
+    expect(entry).toMatchObject({ excerpt: "A worked example for sorbet" });
+  });
+
   test("leaves out a notification about a deleted comment", async () => {
     await notifyReader(await insertComment("gone", true));
 
