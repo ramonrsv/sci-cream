@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798568000834,
+  "lastUpdate": 1798568047326,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -941322,6 +941322,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.35%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "80401cad80fc03b07b17825d57b3f170daecf6b4",
+          "message": "Write the guide's Getting Started walkthrough\n\nReplace the one-line Getting Started page with a walkthrough of a\nfirst session: load Underbelly's Standard Base into Recipe and\nRef A, read the panels, replace its heavy cream with double cream,\nlock its stabilizers, balance it back to the original with targets\nfilled from Ref A, compare the two, and save it.\n\nAdd its four shot specs to the guide project: the recipes page,\nthe Compare panel after the change, the Balancing panel's targets,\nand the balanced ingredients with their locks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:57:28-05:00",
+          "tree_id": "2d8eed8dbdafac8ae142fa964f47ad391c817c56",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/80401cad80fc03b07b17825d57b3f170daecf6b4"
+        },
+        "date": 1798567889340,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65796,
+            "range": "±0.77%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 528451,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52389,
+            "range": "±1.57%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1013123,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
