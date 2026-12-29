@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798567702155,
+  "lastUpdate": 1798567709459,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -940086,6 +940086,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.27%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "57f3bc33548bf74c61a2bcf5946fa86cb2bd7830",
+          "message": "Expand the user guide's page descriptions\n\nThe User Guide and Recipe editor descriptions were shorter than the\nother docs pages'. They now say what each page covers, within the 160\ncharacters a search result shows.\n\nAdd a note to CLAUDE.md on how long a description should be.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:53:52-05:00",
+          "tree_id": "97f7390aa8b89b4b914ca9af924fb622d70a336e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/57f3bc33548bf74c61a2bcf5946fa86cb2bd7830"
+        },
+        "date": 1798567504304,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 51683,
+            "range": "±1.13%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 409726,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 40462,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 778486,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
