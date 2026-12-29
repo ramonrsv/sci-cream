@@ -46,10 +46,10 @@ recipe fits its style and which properties are out of range.
 
 ### Compare
 
-Compare (C) draws the key properties as bars, each on a track of its own, shaded with the range the
-Overview's profile gives it, so a bar shows at a glance how the property stands. Ticks mark the
-references' values and Balancing's targets. Pointing at a bar shows its exact values in the readout
-under the chart.
+[Compare](/docs/guide/compare) (C) draws the key properties as bars, each on a track of its own,
+shaded with the range the Overview's profile gives it, so a bar shows at a glance how the property
+stands. Ticks mark the references' values and Balancing's targets. Pointing at a bar shows its exact
+values in the readout under the chart.
 
 ### Balancing
 

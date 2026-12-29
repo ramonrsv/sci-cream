@@ -20,5 +20,7 @@ How to use the app, a page for each part of it. For the science behind what it c
   recipe differs from each reference.
 - [Breakdown](/docs/guide/breakdown): what each ingredient brings to the mix, property by
   property.
+- [Compare](/docs/guide/compare): the key properties as bars, against their ranges, the references
+  and Balancing's targets.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.

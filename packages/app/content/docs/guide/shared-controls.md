@@ -82,9 +82,9 @@ table below lists them, the default first.
 | Properties | Active, All, Custom | Qty (%), Qty (g)        | Delta: Rel, Abs, Off |
 | Breakdown  | Active, All, Custom | Qty (g), Qty (%), Comp. |                      |
 
-Breakdown also has a **Recipe** setting, and Compare has settings of its own for its bars. A
-recipe's page and an ingredient's page have some of these settings too, for their properties and
-composition.
+Breakdown also has a **Recipe** setting, and [Compare](/docs/guide/compare#settings) has settings of
+its own for its bars. A recipe's page and an ingredient's page have some of these settings too, for
+their properties and composition.
 
 ### Properties
 
