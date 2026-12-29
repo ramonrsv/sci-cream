@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: &postgres-image public.ecr.aws/docker/library/postgres:17
+        image: &postgres-image ghcr.io/ramonrsv/postgres:17
         env: &postgres-env
           POSTGRES_DB: sci_cream
           POSTGRES_USER: postgres
