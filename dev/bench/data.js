@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798511931838,
+  "lastUpdate": 1798511966411,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -917611,6 +917611,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.57%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b904e82d8188e5e39ea012560783a85a1e95df1",
+          "message": "Lint and format-check the crate's scripts\n\n`lint:js` and `prettier` covered the crate's `src` and `benches` but not\nits `scripts`, which the app's own commands already do for theirs. CI\nruns both commands, so it now checks the scripts too.\n\n`marked`'s `Token` includes a generic variant for extensions, which\nmakes a token's fields `any`. The data parser uses no extensions, so it\nreads the tokens as `MarkedToken`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:16-05:00",
+          "tree_id": "aa848efffc98e0e7416e226b5df0c7cbb0ef405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b904e82d8188e5e39ea012560783a85a1e95df1"
+        },
+        "date": 1798511819174,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68176,
+            "range": "±0.99%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 525288,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 55000,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1017190,
+            "range": "±0.13%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
