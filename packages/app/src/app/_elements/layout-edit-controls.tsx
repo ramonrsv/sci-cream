@@ -7,7 +7,7 @@ import { clearStoredLayouts, dispatchLayoutReset } from "@/lib/calculator-layout
 
 /** What the editing hint at the foot of the calculator says, while the layout is being edited */
 export const LAYOUT_EDIT_HINT =
-  "Drag a panel by its grip to move it, or a corner to resize it. Press Done or Esc to finish.";
+  "Drag a panel by its grip to move it, or an edge to resize it. Press Done or Esc to finish.";
 
 /** Ask first, then clear the stored calculator layout and tell the calculator to revert to it */
 function resetLayout() {
