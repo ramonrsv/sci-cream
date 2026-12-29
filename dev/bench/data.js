@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798547455192,
+  "lastUpdate": 1798547532426,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -868541,6 +868541,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 712.88,
             "range": "35.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0e23a3baca8b3baea34f3b041997cc37bc5d15",
+          "message": "Make CommentSubjectType an enum\n\nCommentSubjectType was a union of string literals. It is now a string\nenum, as CommentFlag is, and pgEnum builds comment_subject_type from it,\nas it does for Rating. COMMENT_SUBJECT_TYPES lists its members.\n\nThe values and their order stay the same, so the database needs no\nmigration, and no page changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:54:15-05:00",
+          "tree_id": "3272af231b2dce5c20095098856b636ed7d88cd7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0e23a3baca8b3baea34f3b041997cc37bc5d15"
+        },
+        "date": 1798547338608,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 38.38,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.88,
+            "range": "3.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 70.75,
+            "range": "7.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2496.75,
+            "range": "69.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 419.5,
+            "range": "16.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 431.75,
+            "range": "6.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 842.13,
+            "range": "6.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38783.63,
+            "range": "89.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.66,
+            "range": "2.56",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 35.05,
+            "range": "66.54",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 73.13,
+            "range": "23.58",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 729.13,
+            "range": "14.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 116.88,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 64.63,
+            "range": "3.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 12,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.25,
+            "range": "1.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 75.63,
+            "range": "12.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 121.75,
+            "range": "4.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.3,
+            "range": "0.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.8,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 777.75,
+            "range": "28.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 834.63,
+            "range": "31.55",
             "unit": "ms"
           }
         ]
