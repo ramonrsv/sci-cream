@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798508269787,
+  "lastUpdate": 1798508275660,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1072690,6 +1072690,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/f79f55c251114ff75421ed4966ffaa27e943cd00"
         },
         "date": 1798507526942,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5d6d558a155c2a78a60a6dfe52e45ee8bb9d6be0",
+          "message": "Update the Reference index's visual snapshots\n\nCommit 0a1c44f0 reworded the \"Sweeteners\" chapter's description, which\nthe index shows, without updating the page's snapshots.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:15-05:00",
+          "tree_id": "59a54a2478e6420c887d38622485e062855b8bc4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5d6d558a155c2a78a60a6dfe52e45ee8bb9d6be0"
+        },
+        "date": 1798508274447,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
