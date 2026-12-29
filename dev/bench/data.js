@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798531431912,
+  "lastUpdate": 1798532104987,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -866156,6 +866156,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 816,
             "range": "33.46",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44bd2a4e2c05711793627fd49395a90e0373176",
+          "message": "Add search and filters to the admin comments list\n\nThe Comments page can be searched by a comment's text or its author, and\nnarrowed to the blog or the docs, and to comments that are reported,\nedited, replies or deleted. These combine, and the server applies them,\nso they reach every comment and not only those shown.\n\nEach mark has its count beside it, among the comments that the rest of\nthe filter lets through. A line over the list gives the total, and the\nbutton for more says how many it will add.\n\nThe search field moves out of ListDetailShell for both to use.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:47-05:00",
+          "tree_id": "4a23a4ec1510c1749340cb95f4428d01e4d3e7a6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44bd2a4e2c05711793627fd49395a90e0373176"
+        },
+        "date": 1798531953029,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 31.25,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 37.5,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 51.13,
+            "range": "3.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2075.25,
+            "range": "50.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 342.63,
+            "range": "9.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 345,
+            "range": "2.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 664,
+            "range": "8.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31850.88,
+            "range": "196.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.86,
+            "range": "1.67",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 32.77,
+            "range": "34.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 9.43,
+            "range": "116.81",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 685.25,
+            "range": "10.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 95.88,
+            "range": "4.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 57.75,
+            "range": "3.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.75,
+            "range": "3.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 8.25,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.63,
+            "range": "8.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 104.38,
+            "range": "5.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 41.7,
+            "range": "0.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.56,
+            "range": "0.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 700.13,
+            "range": "54.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 746.63,
+            "range": "21.01",
             "unit": "ms"
           }
         ]
