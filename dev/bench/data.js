@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798520250905,
+  "lastUpdate": 1798520256694,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1083226,6 +1083226,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/bb5ec44dba8a261c144b4ce7cea823c6ec78cf01"
         },
         "date": 1798519485409,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cbc9bc37574ccf15f704e8f6b72ec6433aa82da4",
+          "message": "Show app-only images in recipe file intros\n\n`gen:data` replaces an intro's `app-only` comment with the image it\nholds, which then shows on the author's page. Rustdoc and GitHub hide\nthe comment, and the \"About\" fold-outs leave images out. An image that\nisn't in the app's `public/` is an error.\n\nThe Reference's `reference-only` comment is now `app-only` too, so both\nuse one name.\n\nUnderbelly and Ice Cream Science get their existing banners.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:03-05:00",
+          "tree_id": "ed759e88b2d133aeef4723e2c4c11605072d927b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cbc9bc37574ccf15f704e8f6b72ec6433aa82da4"
+        },
+        "date": 1798520255451,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
