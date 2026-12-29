@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798523638445,
+  "lastUpdate": 1798523644089,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1085602,6 +1085602,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b8b23c50354165f566c2af47c7b0aaa8e4c2bb48"
         },
         "date": 1798522272404,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "77d898cbaea49232432b5557d57acb5b4275a1f2",
+          "message": "Show book covers on the Other Resources page\n\nEach list in the Books section is now rows of covers, each over its\ntitle and author, styled by a new `book-covers` class. The 7th and 8th\neditions of Goff & Hartel are separate entries, each with its cover.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T23:39:06-05:00",
+          "tree_id": "5d2a21a6bc9c602ce897d5483dd38a93e8a5eb50",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/77d898cbaea49232432b5557d57acb5b4275a1f2"
+        },
+        "date": 1798523643037,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
