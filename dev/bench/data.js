@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798531098170,
+  "lastUpdate": 1798531108992,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -927654,6 +927654,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 797919,
             "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44bd2a4e2c05711793627fd49395a90e0373176",
+          "message": "Add search and filters to the admin comments list\n\nThe Comments page can be searched by a comment's text or its author, and\nnarrowed to the blog or the docs, and to comments that are reported,\nedited, replies or deleted. These combine, and the server applies them,\nso they reach every comment and not only those shown.\n\nEach mark has its count beside it, among the comments that the rest of\nthe filter lets through. A line over the list gives the total, and the\nbutton for more says how many it will add.\n\nThe search field moves out of ListDetailShell for both to use.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:47-05:00",
+          "tree_id": "4a23a4ec1510c1749340cb95f4428d01e4d3e7a6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44bd2a4e2c05711793627fd49395a90e0373176"
+        },
+        "date": 1798530874789,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44131,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 372750,
+            "range": "±2.64%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 35977,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 787766,
+            "range": "±0.31%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
