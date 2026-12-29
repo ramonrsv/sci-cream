@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 import { type DataSource, type Entry, entryLabel, parseDataSource } from "./data-entries";
 import { findCitations, pairDocLinks, readDataPageLinks } from "./doc-links";
@@ -144,18 +144,21 @@ function commentedEntries(dir: string): (Entry & { comments: string })[] {
 }
 
 describe("the rendered docs", () => {
-  let built: Reference | undefined;
   /** The Reference cut from the same docs, whose chapters the links into its page go to. */
-  const reference = () => (built ??= readReference());
-
-  let builtEntries: EntryUrls | undefined;
+  let reference: Reference;
   /** Where the app opens each entry, whose sections the links to entries go to. */
-  const entries = () => (builtEntries ??= readEntryUrls());
+  let entries: EntryUrls;
+
+  // Reading every rendered page can outlast the default timeout when the suite runs in parallel
+  beforeAll(() => {
+    reference = readReference();
+    entries = readEntryUrls();
+  }, 30_000);
 
   test("pair with every data entry's citations", () => {
     const failures: string[] = [];
     for (const [dir, page] of Object.entries(DATA_PAGES)) {
-      const rendered = readDataPageLinks(page, reference(), entries()).entries;
+      const rendered = readDataPageLinks(page, reference, entries).entries;
       for (const entry of commentedEntries(dir)) {
         const label = entryLabel(entry);
         const links = rendered.get(comparable(label));
@@ -177,7 +180,7 @@ describe("the rendered docs", () => {
     const failures: string[] = [];
     let intros = 0;
     for (const [dir, page] of Object.entries(DATA_PAGES)) {
-      const rendered = readDataPageLinks(page, reference(), entries()).intros;
+      const rendered = readDataPageLinks(page, reference, entries).intros;
       for (const { title, intro } of dataSources(dir)) {
         if (intro === undefined) continue;
         intros += 1;
@@ -208,15 +211,15 @@ describe("the rendered docs", () => {
   /** Every intro's and entry's link, where the app serves its target. */
   const dataLinkUrls = () =>
     Object.values(DATA_PAGES).flatMap((page) => {
-      const { intros, entries: entryLinks } = readDataPageLinks(page, reference(), entries());
+      const { intros, entries: entryLinks } = readDataPageLinks(page, reference, entries);
       return [...intros.values(), ...entryLinks.values()].flat().map(({ url }) => url);
     });
 
   test("point every intro's and entry's link at an existing page, Reference route, or entry", () => {
     const routes = new Set([
-      reference().root,
-      ...Object.values(reference().anchors),
-      ...entries().values(),
+      reference.root,
+      ...Object.values(reference.anchors),
+      ...entries.values(),
     ]);
     const urls = dataLinkUrls();
     const missing = urls.filter((url) => {
@@ -231,7 +234,7 @@ describe("the rendered docs", () => {
 
   test("send the links to an entry's section to the app's page for the entry", () => {
     const urls = dataLinkUrls();
-    const sections = new Set(entries().keys());
+    const sections = new Set(entries.keys());
     expect(urls.filter((url) => sections.has(url))).toEqual([]);
     // Without this the check above passes vacuously should the notes stop naming entries
     expect(urls.some((url) => url.startsWith("/ingredients/"))).toBe(true);
@@ -243,7 +246,7 @@ describe("the rendered docs", () => {
     const docsPage = `${SITE_ROOT}/${REFERENCE_PAGE}`;
     expect(urls.filter((url) => url.split("#")[0] === docsPage)).toEqual([]);
     // Without this the check above passes vacuously should the notes stop citing the docs page
-    expect(urls.some((url) => url.startsWith(`${reference().root}/`))).toBe(true);
+    expect(urls.some((url) => url.startsWith(`${reference.root}/`))).toBe(true);
   });
 
   test("report an anchor its page lacks", () => {

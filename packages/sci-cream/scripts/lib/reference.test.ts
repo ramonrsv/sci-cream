@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 
 import {
   type Reference,
@@ -347,19 +347,23 @@ describe("unownedAnchors", () => {
 });
 
 describe("the crate's Reference", () => {
-  let built: Reference | undefined;
   /** The Reference cut from the rendered docs, which `pnpm doc:site` writes. */
-  const reference = () => (built ??= readReference());
+  let reference: Reference;
+
+  // Reading every rendered page can outlast the default timeout when the suite runs in parallel
+  beforeAll(() => {
+    reference = readReference();
+  }, 30_000);
 
   test("has a titled chapter with content for each one listed", () => {
-    for (const { slug, title, html } of reference().chapters) {
+    for (const { slug, title, html } of reference.chapters) {
       expect(title, slug).not.toBe("");
       expect(html, slug).toMatch(/^<h1 id="[^"]+">/);
     }
   });
 
   test("leaves no link relative to rustdoc's page", () => {
-    for (const { slug, html } of reference().chapters) {
+    for (const { slug, html } of reference.chapters) {
       for (const [, href] of html.matchAll(/href="([^"]*)"/g)) {
         expect(href, slug).toMatch(
           /^(\/docs\/reference(\/|$)|\/rustdoc\/|\/ingredients\/|\/recipes\/|#|https?:\/\/)/,
@@ -369,7 +373,7 @@ describe("the crate's Reference", () => {
   });
 
   test("shows only images the app serves, or another site's", () => {
-    for (const { slug, html } of reference().chapters) {
+    for (const { slug, html } of reference.chapters) {
       for (const [, src] of html.matchAll(/<img[^>]* src="([^"]*)"/g)) {
         expect(src.startsWith("/") ? inAppPublic(src) : /^(https?|data):/.test(src), slug).toBe(
           true,
@@ -379,13 +383,13 @@ describe("the crate's Reference", () => {
   });
 
   test("sends a link naming a built-in entry to the app's page for it", () => {
-    const cocoa = reference().chapters.find(({ slug }) => slug === "cocoa")?.html ?? "";
+    const cocoa = reference.chapters.find(({ slug }) => slug === "cocoa")?.html ?? "";
     expect(cocoa).toContain('<a href="/ingredients/cocoa-powder-10-12-fat">Cocoa Powder, 10/12%');
   });
 
   test("points each link into the Reference at an anchor a chapter defines", () => {
-    const urls = new Set(Object.values(reference().anchors));
-    for (const { slug, html } of reference().chapters) {
+    const urls = new Set(Object.values(reference.anchors));
+    for (const { slug, html } of reference.chapters) {
       for (const [, href] of html.matchAll(/href="(\/docs\/reference\/[^"]*)"/g)) {
         expect(urls.has(href), `${slug} links to ${href}`).toBe(true);
       }
@@ -409,11 +413,11 @@ describe("the crate's Reference", () => {
       "emulsifiers",
       "cocoa",
     ];
-    expect(anchors.filter((anchor) => reference().anchors[anchor] === undefined)).toEqual([]);
+    expect(anchors.filter((anchor) => reference.anchors[anchor] === undefined)).toEqual([]);
   });
 
   test("numbers each chapter's footnotes from 1, defining each it cites", () => {
-    for (const { slug, html } of reference().chapters) {
+    for (const { slug, html } of reference.chapters) {
       const cited = new Set([...html.matchAll(/<a href="#fn(\d+)">/g)].map(([, n]) => Number(n)));
       const defined = [...html.matchAll(/<li id="fn(\d+)">/g)].map(([, n]) => Number(n));
       expect(defined, slug).toEqual(Array.from({ length: cited.size }, (_, i) => i + 1));
