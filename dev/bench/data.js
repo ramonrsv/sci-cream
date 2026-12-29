@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798507644594,
+  "lastUpdate": 1798507707039,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1051939,6 +1051939,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 836,
             "range": "11.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f79f55c251114ff75421ed4966ffaa27e943cd00",
+          "message": "Pull CI's Postgres image from its GHCR mirror\n\nPull postgres:17 from ghcr.io/ramonrsv/postgres, the public copy the\nMirror Images workflow keeps, instead of ECR Public, whose anonymous\ndata limit, shared by the runners' IPs, failed jobs before any step\nran with \"Data limit exceeded\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:20:03-05:00",
+          "tree_id": "cf16938ae82716b7c41f49fd4a0587b601266f41",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f79f55c251114ff75421ed4966ffaa27e943cd00"
+        },
+        "date": 1798507600056,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 49.04,
+            "range": "4.56",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 12.38,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 12.35,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 100.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 100.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 45.94,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.13,
+            "range": "0.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6408.6,
+            "range": "30.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6516,
+            "range": "31.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6191.1,
+            "range": "2.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.59,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 824,
+            "range": "11.31",
             "unit": "ms"
           }
         ]
