@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798546205459,
+  "lastUpdate": 1798546312472,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -867003,6 +867003,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 746.63,
             "range": "21.01",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a29710105209b30c977a83f4da8925e71d212d7f",
+          "message": "Add a hook that polls only while the page is used\n\nThe bell will check for new notifications every minute. Left to a\nplain interval, a tab nobody looks at would keep querying the\ndatabase for as long as it stays open.\n\nuseActivityPoll polls on mount and then on an interval, but only\nwhile the tab is visible and the user has given some input lately.\nAfter five minutes without input, or while the tab is hidden, the\ntimer lapses and no request goes out. Input, focus, the tab showing\nagain or a navigation polls at once and restarts the timer, with a\nshort gap so that focus and visibility arriving together poll once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:56-05:00",
+          "tree_id": "5bb15f14e8a4dbe4bcca39152951d11d4be7ce6e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
+        },
+        "date": 1798546200885,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 23.5,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.88,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.13,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1745.75,
+            "range": "59.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 248.88,
+            "range": "7.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 257.75,
+            "range": "4.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 486.5,
+            "range": "14.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 23323.5,
+            "range": "547.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.21,
+            "range": "1.73",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": -38.72,
+            "range": "45.38",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 57.77,
+            "range": "33.61",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 675.88,
+            "range": "17.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 101.25,
+            "range": "6.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9.38,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.75,
+            "range": "2.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 49.63,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 100,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 37.69,
+            "range": "1.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.09,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 671.5,
+            "range": "54.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 712.88,
+            "range": "35.54",
             "unit": "ms"
           }
         ]
