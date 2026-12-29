@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798549217691,
+  "lastUpdate": 1798549247310,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1129891,6 +1129891,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
         },
         "date": 1798547265186,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dd57d3d08c5c3f965c736ffee096a4bf032497ee",
+          "message": "Add a new per week chart to the admin overview\n\nIt counts the users, recipes, versions or comments created in each of\nthe last 12 weeks, one kind at a time. Weeks start on Monday, UTC, and\nthe last column is this week so far. Deleted comments are left out, as\nthey are of the totals.\n\nfetchNewPerWeek counts them in one query, behind its own admin check.\nColumnChart draws them in SVG, placed by percent, so the server renders\nthe chart whole and it fits any width. Pointing at a column shows its\nvalue and week.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:38:59-05:00",
+          "tree_id": "40b853aff9689145ff8d5d418836b28261e5af97",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dd57d3d08c5c3f965c736ffee096a4bf032497ee"
+        },
+        "date": 1798549074028,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
