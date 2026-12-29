@@ -251,6 +251,24 @@ test.describe("moderation", () => {
     await expect(cardFor(page, body)).toHaveCount(0);
   });
 
+  test("narrows the list of comments by section, mark and search", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_A);
+    await goToPageAndWaitFor(page, "/admin/comments");
+    await expect(page.getByTestId("list-count")).toBeVisible();
+
+    const section = page.getByRole("radiogroup", { name: "Section" });
+    await section.getByRole("radio", { name: "Blog" }).click();
+    await page.getByRole("button", { name: /^Reported/ }).click();
+    await page.getByPlaceholder("Search text or author").fill("good to see THIS land");
+
+    const reported = cardFor(page, "Good to see this land.");
+    await expect(page.locator(".comment-card")).toHaveCount(1);
+    await expect(reported).toBeVisible();
+
+    await section.getByRole("radio", { name: "Docs" }).click();
+    await expect(page.getByText("No comments match.")).toBeVisible();
+  });
+
   test("lists the seeded open report for the admin", async ({ page }) => {
     await loginAsTestUserWithCredentials(page, TEST_USER_A);
     await goToPageAndWaitFor(page, "/admin/reports");

@@ -1,8 +1,8 @@
 "use client";
 
 import { ReactNode, useLayoutEffect, useRef } from "react";
-import { Search } from "lucide-react";
 
+import { SearchInput } from "@/app/_elements/search-input";
 import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 
 /** Props for {@link ListDetailShell} */
@@ -106,19 +106,12 @@ export function ListDetailShell({
     >
       {/* Search bar + optional toolbar; the toolbar wraps below rather than squeezing the input */}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-50 flex-1">
-          <Search
-            size={14}
-            className="text-secondary pointer-events-none absolute top-1/2 left-2 -translate-y-1/2"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            placeholder={searchPlaceholder}
-            className="table-fillable-input w-full rounded-lg py-1 pr-2 pl-7"
-          />
-        </div>
+        <SearchInput
+          value={query}
+          onChange={onQueryChange}
+          placeholder={searchPlaceholder}
+          className="min-w-50 flex-1"
+        />
         {/* `ml-auto` keeps it pinned right on the row it lands on, first or wrapped. */}
         {toolbarRight && (
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">

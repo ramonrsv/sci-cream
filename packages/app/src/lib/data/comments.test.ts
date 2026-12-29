@@ -38,6 +38,7 @@ const {
 const { COMMENT_RATE_LIMIT, MAX_COMMENT_BODY_CHARS, CommentDeletion, CommentError } =
   await import("@/lib/comments/comments");
 const { COMMENTS_PAGE_SIZE } = await import("@/lib/admin");
+const { CommentFlag, NO_COMMENT_FILTER } = await import("@/lib/comments/filter");
 const { DataError } = await import("@/lib/result");
 const { commentReportsTable, commentsTable, commentNotificationsTable, usersTable } =
   await import("@/lib/database/schema");
@@ -45,6 +46,7 @@ const { db } = await import("@/lib/database/client");
 const { TEST_USER_A, TEST_USER_B } = await import("@/__tests__/seed-assets");
 
 type CommentSubject = import("@/lib/comments/subject").CommentSubject;
+type CommentFilter = import("@/lib/comments/filter").CommentFilter;
 
 /**
  * A third, non-admin user, so a thread can have a participant besides the root's author. Made and
@@ -851,7 +853,7 @@ describe("fetchAllComments", () => {
 
   /** One page of the list, as its ids and what the next page is asked for with. */
   async function fetchIds(before?: number) {
-    const { comments, next } = expectOk(await fetchAllComments(before));
+    const { comments, next } = expectOk(await fetchAllComments(NO_COMMENT_FILTER, before));
     return { ids: comments.map((c) => c.id), next };
   }
 
@@ -991,6 +993,137 @@ describe("fetchAllComments", () => {
 
     const second = await fetchIds(first.next);
     expect(second.ids.slice(0, 2)).toEqual(ids.slice(COMMENTS_PAGE_SIZE));
+  });
+
+  describe("filtered", () => {
+    /** The first page of the comments that pass `filter`, signed in as the admin. */
+    async function fetchFiltered(filter: Partial<CommentFilter>) {
+      signInAs(TEST_USER_A.email);
+      const page = expectOk(await fetchAllComments({ ...NO_COMMENT_FILTER, ...filter }));
+      return { ...page, ids: page.comments.map((c) => c.id) };
+    }
+
+    /** Open a report on a comment, by the admin. */
+    async function insertReport(commentId: number) {
+      const reporter = await userId(TEST_USER_A.email);
+      await db.insert(commentReportsTable).values({ commentId, reporter });
+    }
+
+    test("refuses a filter that is not one", async () => {
+      signInAs(TEST_USER_A.email);
+      const forged = { search: "", flags: ["pinned"] } as unknown as CommentFilter;
+      expectRefused(await fetchAllComments(forged), DataError.Invalid);
+    });
+
+    test("searches the text in any case, taking a pattern's wildcards as they are", async () => {
+      const match = await insertComment(SUBJECT, TEST_USER_B.email, "Churned at 100%_FAT\\, no?");
+      await insertComment(SUBJECT, TEST_USER_B.email, "churned at 1000 xfat, no?");
+
+      expect((await fetchFiltered({ search: "100%_fat\\" })).ids).toEqual([match]);
+    });
+
+    test("searches the author's name, which finds a tombstone too", async () => {
+      await insertComment(SUBJECT, TEST_USER_A.email, "not theirs");
+      const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+      const reply = await insertComment(SUBJECT, TEST_USER_A.email, "holds the root", root);
+      signInAs(TEST_USER_A.email);
+      await deleteComment(root);
+
+      const { comments } = await fetchFiltered({ search: TEST_USER_B.name.toUpperCase() });
+      expect(comments[0]).toMatchObject({ id: root, body: "" });
+      expect(comments.map((c) => c.id)).not.toContain(reply);
+      expect(comments.every((c) => c.authorDisplayName === TEST_USER_B.name)).toBe(true);
+    });
+
+    test("lists one section, or the comments with every mark asked for", async () => {
+      const tag = "filter fixture";
+      const root = await insertComment(SUBJECT, TEST_USER_B.email, tag);
+      const reply = await insertComment(SUBJECT, TEST_USER_B.email, tag, root);
+      const blog = await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, tag);
+      await insertReport(root);
+      await insertReport(reply);
+      await db
+        .update(commentsTable)
+        .set({ updatedAt: new Date() })
+        .where(eq(commentsTable.id, root));
+
+      const ids = async (filter: Partial<CommentFilter>) =>
+        (await fetchFiltered({ search: tag, ...filter })).ids;
+      expect(await ids({})).toEqual([blog, reply, root]);
+      expect(await ids({ subjectType: "blog" })).toEqual([blog]);
+      expect(await ids({ subjectType: "docs" })).toEqual([reply, root]);
+      expect(await ids({ flags: [CommentFlag.Reported] })).toEqual([reply, root]);
+      expect(await ids({ flags: [CommentFlag.Edited] })).toEqual([root]);
+      expect(await ids({ flags: [CommentFlag.Reply, CommentFlag.Reported] })).toEqual([reply]);
+      expect(await ids({ flags: [CommentFlag.Reply, CommentFlag.Edited] })).toEqual([]);
+
+      await resolveReport(reply, await userId(TEST_USER_A.email));
+      expect(await ids({ flags: [CommentFlag.Reported] })).toEqual([root]);
+    });
+
+    test("counts the matches by section and mark, beside the total", async () => {
+      const tag = "count fixture";
+      const root = await insertComment(SUBJECT, TEST_USER_B.email, tag);
+      await insertComment(SUBJECT, TEST_USER_B.email, tag, root);
+      await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, tag);
+      await insertReport(root);
+      await insertComment(SUBJECT, TEST_USER_B.email, "not a match");
+
+      const { total, ...counts } = (await fetchFiltered({ search: tag })).counts;
+      expect(total).toBeGreaterThan(3);
+      expect(counts).toEqual({
+        matching: 3,
+        subjects: { blog: 1, docs: 2 },
+        flags: {
+          [CommentFlag.Reported]: 1,
+          [CommentFlag.Edited]: 0,
+          [CommentFlag.Reply]: 1,
+          [CommentFlag.Deleted]: 0,
+        },
+      });
+      expect(
+        (await fetchFiltered({ search: tag, flags: [CommentFlag.Reported] })).counts,
+      ).toMatchObject({
+        matching: 1,
+        flags: { [CommentFlag.Reported]: 1, [CommentFlag.Reply]: 0 },
+      });
+    });
+
+    test("counts a tombstone among the matches, and in the total", async () => {
+      const author = { search: TEST_USER_B.name };
+      const root = await insertComment(SUBJECT, TEST_USER_B.email, "root");
+      await insertComment(SUBJECT, TEST_USER_B.email, "reply", root);
+      const { counts: before } = await fetchFiltered(author);
+
+      await deleteComment(root);
+      expect((await fetchFiltered(author)).counts).toMatchObject({
+        matching: before.matching,
+        flags: { [CommentFlag.Deleted]: before.flags[CommentFlag.Deleted] + 1 },
+      });
+
+      const { counts } = await fetchFiltered({});
+      expect(counts.matching).toBe(counts.total);
+    });
+
+    test("pages through the matches alone, saying how many are left", async () => {
+      const ids = await insertMany(COMMENTS_PAGE_SIZE + 2);
+      await insertComment(SUBJECT, TEST_USER_B.email, "in the way");
+
+      const filter = { ...NO_COMMENT_FILTER, search: "comment " };
+      const first = await fetchFiltered(filter);
+      expect(first.ids).toEqual(ids.slice(0, COMMENTS_PAGE_SIZE));
+      expect(first.left).toBe(first.counts.matching - COMMENTS_PAGE_SIZE);
+
+      const second = expectOk(await fetchAllComments(filter, first.next));
+      expect(second.comments.slice(0, 2).map((c) => c.id)).toEqual(ids.slice(COMMENTS_PAGE_SIZE));
+      expect(second.counts).toEqual(first.counts);
+    });
+
+    test("finds nothing without failing", async () => {
+      const page = await fetchFiltered({ search: "no comment says this" });
+      expect(page).toMatchObject({ comments: [], counts: { matching: 0 }, left: 0 });
+      expect(page).not.toHaveProperty("next");
+    });
   });
 });
 

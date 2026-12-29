@@ -1,6 +1,19 @@
 "use server";
 
-import { and, asc, desc, eq, exists, isNull, lt, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  exists,
+  isNotNull,
+  isNull,
+  lt,
+  sql,
+  type Column,
+  type SQL,
+} from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 import { COMMENTS_PAGE_SIZE } from "@/lib/admin";
@@ -13,6 +26,8 @@ import {
   type CommentJson,
   type CommentResult,
 } from "@/lib/comments/comments";
+import { CommentFlag, isCommentFilter, NO_COMMENT_FILTER } from "@/lib/comments/filter";
+import type { CommentFilter } from "@/lib/comments/filter";
 import {
   isCommentSubject,
   type CommentSubject,
@@ -57,9 +72,23 @@ export type ListedCommentJson = CommentWithSubjectJson & {
   reported: boolean;
 };
 
+/** How many comments there are, and how many of them pass the filter that they are listed by. */
+export type CommentCountsJson = {
+  /** Every comment, whatever the filter. */
+  total: number;
+  matching: number;
+  /** How many of those matching are in each section. */
+  subjects: Record<CommentSubjectType, number>;
+  /** How many of those matching have each mark: what the list would hold with it asked for too. */
+  flags: Record<CommentFlag, number>;
+};
+
 /** One page of the admin console's list of comments. */
 export type CommentListJson = {
   comments: ListedCommentJson[];
+  counts: CommentCountsJson;
+  /** How many more match, past this page. */
+  left: number;
   /** What to pass as `before` for the page after this one; absent on the last page. */
   next?: number;
 };
@@ -417,64 +446,128 @@ export async function fetchOpenReports(): Promise<Result<OpenReportJson[]>> {
   );
 }
 
+/** What makes a comment count as having `flag`. */
+function flagCondition(flag: CommentFlag): SQL {
+  switch (flag) {
+    case CommentFlag.Reported:
+      return exists(
+        db
+          .select({ reporter: commentReportsTable.reporter })
+          .from(commentReportsTable)
+          .where(
+            and(
+              eq(commentReportsTable.commentId, commentsTable.id),
+              isNull(commentReportsTable.resolvedAt),
+            ),
+          ),
+      );
+    case CommentFlag.Edited:
+      return isNotNull(commentsTable.updatedAt);
+    case CommentFlag.Reply:
+      return isNotNull(commentsTable.parentId);
+    case CommentFlag.Deleted:
+      return isNotNull(commentsTable.deletedAt);
+  }
+}
+
 /**
- * One page of every comment on every subject, newest first, replies and tombstones included.
+ * What a comment must meet to pass `filter`, one condition for each part of it that is set.
+ *
+ * The search reads the author's name, so a query using these joins `users` on the author. It is a
+ * plain substring, not a `LIKE` pattern, so a `%` or `_` in it stands for itself.
+ */
+function filterConditions({ search, subjectType, flags }: CommentFilter): SQL[] {
+  const found = (column: Column) => sql`strpos(lower(${column}), lower(${search})) > 0`;
+  return [
+    ...(search === "" ? [] : [sql`(${found(commentsTable.body)} OR ${found(usersTable.name)})`]),
+    ...(subjectType === undefined ? [] : [eq(commentsTable.subjectType, subjectType)]),
+    ...flags.map(flagCondition),
+  ];
+}
+
+/** The counts for the comments that meet `matches`, with how many of those are older than `id`. */
+async function countComments(
+  matches: SQL,
+  id: number,
+): Promise<CommentCountsJson & { left: number }> {
+  const matching = (condition?: SQL) =>
+    sql`COUNT(*) FILTER (WHERE ${and(matches, condition)})`.mapWith(Number);
+
+  const [row] = await db
+    .select({
+      total: count(),
+      matching: matching(),
+      left: matching(lt(commentsTable.id, id)),
+      subjects: {
+        blog: matching(eq(commentsTable.subjectType, "blog")),
+        docs: matching(eq(commentsTable.subjectType, "docs")),
+      },
+      flags: {
+        [CommentFlag.Reported]: matching(flagCondition(CommentFlag.Reported)),
+        [CommentFlag.Edited]: matching(flagCondition(CommentFlag.Edited)),
+        [CommentFlag.Reply]: matching(flagCondition(CommentFlag.Reply)),
+        [CommentFlag.Deleted]: matching(flagCondition(CommentFlag.Deleted)),
+      },
+    })
+    .from(commentsTable)
+    .innerJoin(usersTable, eq(usersTable.id, commentsTable.author));
+  return row;
+}
+
+/**
+ * One page of the comments on every subject that pass `filter`, newest first, with the counts for
+ * all of them. Replies and tombstones are included; a tombstone's blank body leaves it to be found
+ * by its author alone.
  *
  * Admin only. `before` is the `next` of the page above, and leaving it out reads the first page.
  * It is a comment's id rather than a count to skip, so a comment posted or purged between two
  * pages neither repeats nor hides another. Ids are handed out in posting order, so they sort by
  * age as `createdAt` does, but without ties, and through the primary key's index.
  */
-export async function fetchAllComments(before?: number): Promise<Result<CommentListJson>> {
+export async function fetchAllComments(
+  filter: CommentFilter = NO_COMMENT_FILTER,
+  before?: number,
+): Promise<Result<CommentListJson>> {
   const act = action("fetchAllComments");
 
   const admin = await requireAdmin();
   if (!admin) return act.refuse(DataError.Forbidden);
 
+  if (!isCommentFilter(filter)) return act.refuse(DataError.Invalid);
+  const conditions = filterConditions(filter);
+
   // The query joins each table twice: for the comment, and for the one it replies to.
   const parents = alias(commentsTable, "parents");
   const parentAuthors = alias(usersTable, "parent_authors");
 
-  const openReports = db
-    .select({ reporter: commentReportsTable.reporter })
-    .from(commentReportsTable)
-    .where(
-      and(
-        eq(commentReportsTable.commentId, commentsTable.id),
-        isNull(commentReportsTable.resolvedAt),
-      ),
-    );
-
-  // One row past the page tells whether another page follows.
   const rows = await db
     .select({
       comment: commentsTable,
       authorDisplayName: usersTable.name,
       replyTo: parentAuthors.name,
-      reported: sql<boolean>`${exists(openReports)}`,
+      reported: sql<boolean>`${flagCondition(CommentFlag.Reported)}`,
     })
     .from(commentsTable)
     .innerJoin(usersTable, eq(usersTable.id, commentsTable.author))
     .leftJoin(parents, eq(parents.id, commentsTable.parentId))
     .leftJoin(parentAuthors, eq(parentAuthors.id, parents.author))
-    .where(before === undefined ? undefined : lt(commentsTable.id, before))
+    .where(and(...conditions, before === undefined ? undefined : lt(commentsTable.id, before)))
     .orderBy(desc(commentsTable.id))
-    .limit(COMMENTS_PAGE_SIZE + 1);
+    .limit(COMMENTS_PAGE_SIZE);
 
-  const comments = rows
-    .slice(0, COMMENTS_PAGE_SIZE)
-    .map(({ comment, authorDisplayName, replyTo, reported }) => ({
-      ...toCommentJson(comment, authorDisplayName),
-      subjectType: comment.subjectType,
-      subjectKey: comment.subjectKey,
-      ...(replyTo != null && { replyTo }),
-      reported,
-    }));
+  const comments = rows.map(({ comment, authorDisplayName, replyTo, reported }) => ({
+    ...toCommentJson(comment, authorDisplayName),
+    subjectType: comment.subjectType,
+    subjectKey: comment.subjectKey,
+    ...(replyTo != null && { replyTo }),
+    reported,
+  }));
 
-  return ok({
-    comments,
-    ...(rows.length > COMMENTS_PAGE_SIZE && { next: comments[comments.length - 1].id }),
-  });
+  // Ids start at 1, so nothing is left below an empty page.
+  const last = comments.at(-1)?.id ?? 0;
+  const { left, ...counts } = await countComments(and(...conditions) ?? sql`true`, last);
+
+  return ok({ comments, counts, left, ...(left > 0 && { next: last }) });
 }
 
 /**

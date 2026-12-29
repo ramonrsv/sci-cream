@@ -24,7 +24,10 @@ export interface CommentSubject {
 export type CommentSubjectTitles = Record<CommentSubjectType, Record<string, string>>;
 
 /** What each type's pages are called in front of a title. */
-const SUBJECT_TYPE_LABELS: Record<CommentSubjectType, string> = { blog: "Blog", docs: "Docs" };
+export const SUBJECT_TYPE_LABELS: Record<CommentSubjectType, string> = {
+  blog: "Blog",
+  docs: "Docs",
+};
 
 /** Type guard for a value off the wire; a forged type fails validation, not the insert. */
 export function isCommentSubjectType(value: unknown): value is CommentSubjectType {

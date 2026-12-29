@@ -145,6 +145,8 @@ export const TABLE_VALUE_CELL_W = "w-[calc(1.5*(6ch+0.625rem))]";
 export const SEARCH_PICKER_OPTION_HEIGHT_PX = 32;
 /** Most a search picker's list grows to (px), nine options, before it scrolls. */
 export const SEARCH_PICKER_LIST_MAX_HEIGHT_PX = 9 * SEARCH_PICKER_OPTION_HEIGHT_PX;
+/** Icon size (px) for the search mark inside a search field, before its text. */
+export const SEARCH_INPUT_ICON_SIZE = 14;
 /** Icon size (px) for the search mark beside a search picker's `text-sm` input. */
 export const SEARCH_PICKER_ICON_SIZE = 15;
 /** Icon size (px) for the slot or saved mark before a recipe picker option's name. */

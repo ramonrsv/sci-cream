@@ -997,7 +997,9 @@ body {
     }
   }
 
-  .category-filter-chip {
+  /* `.filter-chip` is the same chip with no category, so with no color of its own */
+  .category-filter-chip,
+  .filter-chip {
     @apply text-txt-sec border-brd bg-surface hover:bg-hov inline-flex h-6 shrink-0 items-center;
     @apply gap-1.5 rounded-full border px-2 text-xs transition-colors;
     @apply disabled:hover:bg-surface disabled:cursor-default disabled:opacity-45;
@@ -1012,12 +1014,19 @@ body {
     border-color: color-mix(in oklab, var(--cat) 55%, transparent);
   }
 
+  .filter-chip[aria-pressed="true"] {
+    @apply text-txt-prim font-medium;
+    background-color: color-mix(in oklab, var(--color-txt-sec) 22%, transparent);
+    border-color: color-mix(in oklab, var(--color-txt-sec) 55%, transparent);
+  }
+
   .category-filter-dot {
     @apply size-1.75 rounded-full;
     background-color: var(--cat);
   }
 
-  .category-filter-count {
+  .category-filter-count,
+  .filter-chip-count {
     @apply text-txt-sec font-normal opacity-80;
   }
 
