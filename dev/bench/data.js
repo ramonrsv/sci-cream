@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798556066074,
+  "lastUpdate": 1798556272973,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -875473,6 +875473,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 686.13,
             "range": "17.35",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "04fd9e509e6710f44d7f2a04ebe0186d52725bd7",
+          "message": "Fix the Edit layout hint on resizing panels\n\nThe hint said to drag a corner to resize a panel, but the panels\nonly have resize handles on their edges.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:09:11-05:00",
+          "tree_id": "6815a91cf1fd943552c82a2024b0241d35c9c79f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/04fd9e509e6710f44d7f2a04ebe0186d52725bd7"
+        },
+        "date": 1798556077087,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.5,
+            "range": "3.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.88,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 64.38,
+            "range": "3.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2514.13,
+            "range": "51.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 413.88,
+            "range": "11.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 424,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 816.5,
+            "range": "11.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38872.63,
+            "range": "339.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.38,
+            "range": "2.63",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 70.46,
+            "range": "60.19",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 93.49,
+            "range": "20.98",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 742.38,
+            "range": "22.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 115.63,
+            "range": "4.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 65.88,
+            "range": "4.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.5,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.88,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 82.5,
+            "range": "15.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 121.75,
+            "range": "5.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.56,
+            "range": "1.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.47,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 776.25,
+            "range": "21.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 840.38,
+            "range": "30.37",
             "unit": "ms"
           }
         ]
