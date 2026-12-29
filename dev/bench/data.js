@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798511334956,
+  "lastUpdate": 1798511393917,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -916712,6 +916712,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.19%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "698ed1adb2fe5faff1f79c8d64947dc962514ed7",
+          "message": "Let crate docs show images in the Reference\n\nAn image in docs/*.md names its file by its URL on the site, which\ndocs.rs, the hosted rustdoc and the Reference can all load. The file\nlives in the app's public/images/reference/. gen:reference makes that\nURL root-relative, so each deployment serves its own copy, and fails\nwhen the file is missing or the URL is one docs.rs can't load.\n\nA figure for the Reference alone goes in a reference-only HTML\ncomment, which rustdoc and GitHub keep hidden and gen:reference\nreveals. Rustdoc keeps such comments as they are, so readDocblock can\nnow keep a page's top-level comments.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:15-05:00",
+          "tree_id": "9587660762ddfc61a8007a66f90c7e9f6d88e378",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/698ed1adb2fe5faff1f79c8d64947dc962514ed7"
+        },
+        "date": 1798511220956,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 55349,
+            "range": "±1.20%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 504104,
+            "range": "±2.87%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 42816,
+            "range": "±0.61%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1044515,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
