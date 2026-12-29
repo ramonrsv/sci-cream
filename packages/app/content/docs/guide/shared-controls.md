@@ -140,8 +140,8 @@ read the same in any units.
 
 ### Delta and Off by
 
-**Delta** on Properties adds a column after each reference, giving how the recipe differs from it.
-It shows once **Recipe** and a reference both hold a recipe.
+**Delta** on [Properties](/docs/guide/properties) adds a column after each reference, giving how the
+recipe differs from it. It shows once **Recipe** and a reference both hold a recipe.
 
 - **Rel**: the recipe's change from the reference, in percent of the reference, under the heading
   **∆ %**.

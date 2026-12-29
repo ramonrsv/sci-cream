@@ -69,9 +69,9 @@ scoop, and to compare that with a reference.
 
 ### Properties
 
-Properties (F) lists every property of the mix in a table, with a column for each recipe, and a
-column for how far each reference is from the recipe. Use it for exact figures, and for properties
-the other panels don't show.
+[Properties](/docs/guide/properties) (F) lists every property of the mix in a table, with a column
+for each recipe, and a column for how far each reference is from the recipe. Use it for exact
+figures, and for properties the other panels don't show.
 
 ### Breakdown
 

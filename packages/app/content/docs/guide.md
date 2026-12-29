@@ -16,5 +16,7 @@ How to use the app, a page for each part of it. For the science behind what it c
   them.
 - [Overview](/docs/guide/overview): grading the recipe against the style you're making, and
   choosing that style.
+- [Properties](/docs/guide/properties): every property of the mix, for each recipe, and how the
+  recipe differs from each reference.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.
