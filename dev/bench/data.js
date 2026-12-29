@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798506213854,
+  "lastUpdate": 1798506221282,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -992187,6 +992187,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/docs/[...slug] first-load JS (gzip)",
             "value": 978.78,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1280.84,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 20.87,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a1c44f0d96fc82a4c3dc446d49a08c371da9d74",
+          "message": "Write the top-level \"Sweeteners\" docs section\n\nThe section was a placeholder. It now covers what sweeteners do in ice\ncream, introduces each group of them, and notes how the flavor of ones\nlike honey limits their use. POD, also a placeholder, is defined both as\nan ingredient's factor and as a mix's sucrose equivalence, in g/100g.\n\nAdd a section on Absolute POD, a term of this crate's after Underbelly's\nAbsolute PAC: POD divided by total water, as a percentage. Sweetness\ndepends on the sweetener's concentration in the mix's water, and Goff &\nHartel's desired sweetness comes to 20-26. Eight tasting studies, on\nthat effect and on how fat, viscosity, and temperature change it, join\nthe bibliography.\n\nRewrite the intros to sugars and polyols, defining each group now that\nthe general points are in the parent section. Correct two sweetness\nvalues to match the crate's constants: fructose is about 1.7 times as\nsweet as sucrose, not 25% sweeter, and dextrose 80% as sweet, not 75%.\n\nGive the PAC examples in g/100g, the scale the library uses, with a note\non the traditional per mille.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T19:24:16-05:00",
+          "tree_id": "f14fc639d74f71f4d8047d08f3e481faa81bfe42",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a1c44f0d96fc82a4c3dc446d49a08c371da9d74"
+        },
+        "date": 1798506088254,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 861.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1028.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 832.87,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1000.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 885,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1052.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 809.69,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 977.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 811.31,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 978.79,
             "unit": "KB"
           },
           {
