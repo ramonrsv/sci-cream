@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798554157897,
+  "lastUpdate": 1798554240987,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1078205,6 +1078205,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f85aa9b04455aa8b0ad7a2be6085ed9fbf77f81f",
+          "message": "Add the calculator overview to the guide\n\nRewrite the guide's Calculator page as the page a newcomer reads\nfirst: a lettered shot of the whole calculator, a short section on\neach of its seven panels, the recipe slots, how the panels work\ntogether as a recipe changes, panel headers, and arranging the\npanels. Each panel's controls are left for its own page.\n\nAdd the calculator/whole shot spec to the guide project.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:05:30-05:00",
+          "tree_id": "357ed98591b9bd9397685d0c85698fcd9d82fdb5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f85aa9b04455aa8b0ad7a2be6085ed9fbf77f81f"
+        },
+        "date": 1798554056111,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.15,
+            "range": "7.06",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 25.77,
+            "range": "6.02",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 25.74,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 174,
+            "range": "12.96",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 174,
+            "range": "12.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.99,
+            "range": "7.05",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 5.09,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6532,
+            "range": "9.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.96,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6716,
+            "range": "18.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7522.3,
+            "range": "16.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.49,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "11.31",
             "unit": "ms"
           }
         ]
