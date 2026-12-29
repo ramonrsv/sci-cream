@@ -199,5 +199,5 @@ other ingredients change around it. Locks are on the main recipe only. An unlock
 appears when you hover over its row, and is in its details too; a locked one's always shows. The
 lock in the Total row (C) locks every ingredient, or unlocks them all once all are locked.
 
-Locking an ingredient while the Balancing panel's Auto is on balances the recipe again right away,
-with the ingredient held.
+Locking an ingredient while the [Balancing](/docs/guide/balancing) panel's Auto is on balances the
+recipe again right away, with the ingredient held.

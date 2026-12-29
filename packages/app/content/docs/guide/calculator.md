@@ -53,11 +53,11 @@ under the chart.
 
 ### Balancing
 
-Balancing (D) holds targets for the mix's properties. **Balance** changes the grams of the recipe's
-ingredients to meet them, keeping its batch size and any ingredients you locked; it never adds or
-removes an ingredient. A target can be typed, or filled from a reference, which makes that recipe
-the goal. Use it to bring a property into range, or to keep a mix the same when you swap one
-ingredient for another.
+[Balancing](/docs/guide/balancing) (D) holds targets for the mix's properties. **Balance** changes
+the grams of the recipe's ingredients to meet them, keeping its batch size and any ingredients you
+locked; it never adds or removes an ingredient. A target can be typed, or filled from a reference,
+which makes that recipe the goal. Use it to bring a property into range, or to keep a mix the same
+when you swap one ingredient for another.
 
 ### Freezing Curves
 

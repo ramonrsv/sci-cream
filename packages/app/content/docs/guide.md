@@ -12,5 +12,7 @@ How to use the app, a page for each part of it. For the science behind what it c
 - [Calculator](/docs/guide/calculator): the seven panels at a glance, the recipe slots, and
   arranging the panels.
 - [Recipe editor](/docs/guide/recipe-editor): entering and changing a recipe, and saving it.
+- [Balancing](/docs/guide/balancing): setting targets for the mix, and changing the recipe to meet
+  them.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.
