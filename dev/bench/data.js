@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798568110281,
+  "lastUpdate": 1798568157180,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1085090,6 +1085090,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "1.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "80401cad80fc03b07b17825d57b3f170daecf6b4",
+          "message": "Write the guide's Getting Started walkthrough\n\nReplace the one-line Getting Started page with a walkthrough of a\nfirst session: load Underbelly's Standard Base into Recipe and\nRef A, read the panels, replace its heavy cream with double cream,\nlock its stabilizers, balance it back to the original with targets\nfilled from Ref A, compare the two, and save it.\n\nAdd its four shot specs to the guide project: the recipes page,\nthe Compare panel after the change, the Balancing panel's targets,\nand the balanced ingredients with their locks.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:57:28-05:00",
+          "tree_id": "2d8eed8dbdafac8ae142fa964f47ad391c817c56",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/80401cad80fc03b07b17825d57b3f170daecf6b4"
+        },
+        "date": 1798567958297,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.13,
+            "range": "8.57",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.89,
+            "range": "6.28",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.86,
+            "range": "6.29",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 158,
+            "range": "13.42",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 158,
+            "range": "13.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.86,
+            "range": "8.69",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.44,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6527,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1323.24,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6688,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7507.8,
+            "range": "14.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.78,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
