@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798513498342,
+  "lastUpdate": 1798514272276,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -920308,6 +920308,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd2632c406cbd983251bef60234ee1a753b04100",
+          "message": "Fix intermittent timeouts in rendered-docs tests\n\nThe first test in each group read and parsed every rendered docs page,\nabout half a second of work alone, but over the default 5s timeout at\ntimes when the whole suite runs in parallel with coverage.\n\nRead them in a `beforeAll` with a 30s timeout of its own, so the tests\nthemselves keep the default.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:01-05:00",
+          "tree_id": "79d0643deef16beaddf92f74b61efb0abbf92525",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd2632c406cbd983251bef60234ee1a753b04100"
+        },
+        "date": 1798514124190,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66555,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 540036,
+            "range": "±1.10%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50278,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1007266,
+            "range": "±1.40%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
