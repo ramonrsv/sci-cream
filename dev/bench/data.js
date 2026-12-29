@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798517288946,
+  "lastUpdate": 1798517336601,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1061444,6 +1061444,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 820,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "71acc033c8d6bbaf3fcd98039dd15e96edf42a70",
+          "message": "Remove the React plugin from the crate's Vitest\n\nIt came with the config, copied from the app's, but the crate has no\nReact code. The app keeps its own copy.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:01-05:00",
+          "tree_id": "bd6c1af148d157cdcc1252d8e032d508fb744f16",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/71acc033c8d6bbaf3fcd98039dd15e96edf42a70"
+        },
+        "date": 1798517185617,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.94,
+            "range": "2.21",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.14,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.1,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 122,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 122,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.5,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.1,
+            "range": "0.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6430.1,
+            "range": "10.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.12,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6564,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6215.6,
+            "range": "8.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.61,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 828,
+            "range": "1.89",
             "unit": "ms"
           }
         ]
