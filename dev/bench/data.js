@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798520585695,
+  "lastUpdate": 1798521273597,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -862768,6 +862768,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 765.75,
             "range": "20.30",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cbc9bc37574ccf15f704e8f6b72ec6433aa82da4",
+          "message": "Show app-only images in recipe file intros\n\n`gen:data` replaces an intro's `app-only` comment with the image it\nholds, which then shows on the author's page. Rustdoc and GitHub hide\nthe comment, and the \"About\" fold-outs leave images out. An image that\nisn't in the app's `public/` is an error.\n\nThe Reference's `reference-only` comment is now `app-only` too, so both\nuse one name.\n\nUnderbelly and Ice Cream Science get their existing banners.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:03-05:00",
+          "tree_id": "ed759e88b2d133aeef4723e2c4c11605072d927b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cbc9bc37574ccf15f704e8f6b72ec6433aa82da4"
+        },
+        "date": 1798521124765,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 34.38,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.88,
+            "range": "3.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 59.38,
+            "range": "5.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2269.13,
+            "range": "65.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 326.38,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 349,
+            "range": "5.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 666.13,
+            "range": "9.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31659.38,
+            "range": "119.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.85,
+            "range": "1.55",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 46.93,
+            "range": "46.16",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 61.98,
+            "range": "47.21",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 694,
+            "range": "14.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 98.88,
+            "range": "5.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 58.63,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9.38,
+            "range": "2.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.38,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 49.38,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 102,
+            "range": "4.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.31,
+            "range": "1.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.45,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 696.75,
+            "range": "21.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 750.5,
+            "range": "26.87",
             "unit": "ms"
           }
         ]
