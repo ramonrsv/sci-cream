@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798512465701,
+  "lastUpdate": 1798512693355,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -856683,6 +856683,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 804.88,
             "range": "32.25",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "698ed1adb2fe5faff1f79c8d64947dc962514ed7",
+          "message": "Let crate docs show images in the Reference\n\nAn image in docs/*.md names its file by its URL on the site, which\ndocs.rs, the hosted rustdoc and the Reference can all load. The file\nlives in the app's public/images/reference/. gen:reference makes that\nURL root-relative, so each deployment serves its own copy, and fails\nwhen the file is missing or the URL is one docs.rs can't load.\n\nA figure for the Reference alone goes in a reference-only HTML\ncomment, which rustdoc and GitHub keep hidden and gen:reference\nreveals. Rustdoc keeps such comments as they are, so readDocblock can\nnow keep a page's top-level comments.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:15-05:00",
+          "tree_id": "9587660762ddfc61a8007a66f90c7e9f6d88e378",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/698ed1adb2fe5faff1f79c8d64947dc962514ed7"
+        },
+        "date": 1798512506637,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.5,
+            "range": "3.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 45.38,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.75,
+            "range": "5.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2489.63,
+            "range": "77.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 406.38,
+            "range": "8.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 425.63,
+            "range": "9.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 811.38,
+            "range": "8.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38796.5,
+            "range": "89.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.18,
+            "range": "2.23",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 93.74,
+            "range": "48.84",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 91.4,
+            "range": "124.82",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 766.25,
+            "range": "17.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 130.5,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 69.25,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13.38,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 15.13,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 101.75,
+            "range": "2.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 129,
+            "range": "11.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.63,
+            "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.79,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 828.13,
+            "range": "33.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 827.5,
+            "range": "28.41",
             "unit": "ms"
           }
         ]
