@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798575090519,
+  "lastUpdate": 1798575096883,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1106102,6 +1106102,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/80401cad80fc03b07b17825d57b3f170daecf6b4"
         },
         "date": 1798568253310,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f2fe604823be544c05d044e8f74cf2bd9fbfbc9a",
+          "message": "Update the Getting Started visual snapshots\n\nThe Getting Started walkthrough changed its page and its description\non the docs index, but its commit missed their screenshots, which\nfails the visual tests in CI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T15:04:52-05:00",
+          "tree_id": "1ee0a896016693f950990237436bb1a08bf4f674",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f2fe604823be544c05d044e8f74cf2bd9fbfbc9a"
+        },
+        "date": 1798575095783,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
