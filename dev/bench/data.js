@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798511812333,
+  "lastUpdate": 1798511931838,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1055763,6 +1055763,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "17.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b904e82d8188e5e39ea012560783a85a1e95df1",
+          "message": "Lint and format-check the crate's scripts\n\n`lint:js` and `prettier` covered the crate's `src` and `benches` but not\nits `scripts`, which the app's own commands already do for theirs. CI\nruns both commands, so it now checks the scripts too.\n\n`marked`'s `Token` includes a generic variant for extensions, which\nmakes a token's fields `any`. The data parser uses no extensions, so it\nreads the tokens as `MarkedToken`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:16-05:00",
+          "tree_id": "aa848efffc98e0e7416e226b5df0c7cbb0ef405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b904e82d8188e5e39ea012560783a85a1e95df1"
+        },
+        "date": 1798511799046,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.86,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.78,
+            "range": "5.26",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.74,
+            "range": "5.26",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 121,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 121,
+            "range": "7.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.45,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.84,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6420.3,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.08,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6540,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6204.3,
+            "range": "2.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.57,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 816,
+            "range": "13.20",
             "unit": "ms"
           }
         ]
