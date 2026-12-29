@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798519486947,
+  "lastUpdate": 1798519526035,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1117962,6 +1117962,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/71acc033c8d6bbaf3fcd98039dd15e96edf42a70"
         },
         "date": 1798517144614,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 676.83,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.31,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bb5ec44dba8a261c144b4ce7cea823c6ec78cf01",
+          "message": "Serve article images through next/image\n\nAn article's PNG, JPEG and WebP images under public/ now render as\nNext Images, through the same React pipeline that makes its links\nNext Links. Each screen gets a copy resized and re-encoded for it,\nloaded lazily. SVGs, GIFs, other sites' images and guide shots stay\nplain img elements.\n\nnext/image needs both sides of a local image, so the build sizes each\nfrom its file, keeping the aspect ratio for a side the tag leaves out,\nand fails on a missing file. CI now fetches all of public/images/\nfrom LFS before a build, not only the guide's screenshots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:02-05:00",
+          "tree_id": "36ee21938076e3f260ee618b42546382c8ee12ba",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bb5ec44dba8a261c144b4ce7cea823c6ec78cf01"
+        },
+        "date": 1798519335531,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
