@@ -280,9 +280,6 @@ importers:
       hast-util-to-html:
         specifier: ^9.0.6
         version: 9.0.6
-      jsdom:
-        specifier: ^31.0.1
-        version: 31.0.1
       marked:
         specifier: ^18.2.1
         version: 18.2.1

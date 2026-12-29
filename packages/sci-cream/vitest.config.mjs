@@ -7,7 +7,6 @@ import topLevelAwait from "vite-plugin-top-level-await";
 export default defineConfig({
   plugins: [react(), wasm(), topLevelAwait()],
   test: {
-    environment: "jsdom",
     reporters: "verbose",
     coverage: {
       enabled: true,
