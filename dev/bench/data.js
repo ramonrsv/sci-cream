@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798550837322,
+  "lastUpdate": 1798550842506,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1094690,6 +1094690,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/dd57d3d08c5c3f965c736ffee096a4bf032497ee"
         },
         "date": 1798549415658,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c",
+          "message": "Blur the focused element before a guide shot\n\nA setup that fills a field leaves it focused, so the shot showed its\nfocus ring, as on the recipe editor panel's Evap field. Capture now\nblurs the active element after parking the cursor, so no shot needs to\ndo it itself. A shot that needs the focus, such as an open search\nwhose query a blur would clear, can keep it with keepFocus.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:40:08-05:00",
+          "tree_id": "690fe2f25120ce69084f13dd1aaefe6e978ef58c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c"
+        },
+        "date": 1798550841524,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
