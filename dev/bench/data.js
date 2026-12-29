@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798552765821,
+  "lastUpdate": 1798552792933,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1075949,6 +1075949,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "15.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "11b86133907100e350c1f341c6d8c41ce384d184",
+          "message": "Let a build show guide shots not yet captured\n\nA docs page can't be built while it names a guide shot that isn't\ncaptured, since the build reads each shot's size from its PNG, and\nthe guide project captures a shot against a build of that page. A\nnew page needed hand-made stand-in images before its first capture.\n\n`build:guide` builds with GUIDE_ALLOW_UNCAPTURED=1, under which a\nmissing capture holds its place at a stand-in size, and the build\nnames it. `test:guide:new` builds that way, captures only the\nmissing shots, and builds again, so the build it leaves is a strict\none, which fails if any capture is still missing. An existing shot\nthat changed fails the capture step and is left as it was, to be\nreviewed before test:guide:update accepts it. Every other build\nstill refuses a missing capture, and its error now names\ntest:guide:new. Nothing is written to public/ in place of a capture.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:32:30-05:00",
+          "tree_id": "a8e3cc3948c70c31a1780390ffd326284420aa69",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/11b86133907100e350c1f341c6d8c41ce384d184"
+        },
+        "date": 1798552653061,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.23,
+            "range": "6.17",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.73,
+            "range": "5.31",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.69,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 119.5,
+            "range": "5.45",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 119.5,
+            "range": "5.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.74,
+            "range": "6.13",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.75,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6477.9,
+            "range": "1.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.58,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6592,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7468.7,
+            "range": "11.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "7.54",
             "unit": "ms"
           }
         ]
