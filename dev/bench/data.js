@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798546312472,
+  "lastUpdate": 1798546360768,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1070456,6 +1070456,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4648,
             "range": "11.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0e23a3baca8b3baea34f3b041997cc37bc5d15",
+          "message": "Make CommentSubjectType an enum\n\nCommentSubjectType was a union of string literals. It is now a string\nenum, as CommentFlag is, and pgEnum builds comment_subject_type from it,\nas it does for Rating. COMMENT_SUBJECT_TYPES lists its members.\n\nThe values and their order stay the same, so the database needs no\nmigration, and no page changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:54:15-05:00",
+          "tree_id": "3272af231b2dce5c20095098856b636ed7d88cd7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0e23a3baca8b3baea34f3b041997cc37bc5d15"
+        },
+        "date": 1798546220740,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.76,
+            "range": "5.92",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.74,
+            "range": "5.41",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.7,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 119,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 119,
+            "range": "4.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.4,
+            "range": "6.08",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 5.2,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6420.7,
+            "range": "5.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.71,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6532,
+            "range": "10.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7410.2,
+            "range": "8.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.93,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4632,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
