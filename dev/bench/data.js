@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798553854619,
+  "lastUpdate": 1798553980590,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1134483,6 +1134483,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/b2d7fd7a345fb726fa69fd6876a391db506f1ab0"
         },
         "date": 1798552948799,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f85aa9b04455aa8b0ad7a2be6085ed9fbf77f81f",
+          "message": "Add the calculator overview to the guide\n\nRewrite the guide's Calculator page as the page a newcomer reads\nfirst: a lettered shot of the whole calculator, a short section on\neach of its seven panels, the recipe slots, how the panels work\ntogether as a recipe changes, panel headers, and arranging the\npanels. Each panel's controls are left for its own page.\n\nAdd the calculator/whole shot spec to the guide project.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:05:30-05:00",
+          "tree_id": "357ed98591b9bd9397685d0c85698fcd9d82fdb5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f85aa9b04455aa8b0ad7a2be6085ed9fbf77f81f"
+        },
+        "date": 1798553782182,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
