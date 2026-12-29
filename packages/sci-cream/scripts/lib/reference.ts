@@ -13,6 +13,12 @@
  * - Footnotes are renumbered per chapter, which lists only those it cites.
  * - A chapter's heading becomes its page's `h1`, its subheadings shifting to match, and rustdoc's
  *   `§` permalinks and HTML comments go.
+ * - An image on the site, `https://www.sci-cream.ca/images/…`, the only kind of URL docs.rs and
+ *   the hosted rustdoc can both load, is made root-relative, so the app serves its own copy, and
+ *   must be in the app's `public/`. Another site's image is kept as it is.
+ * - A comment `<!-- reference-only: <img …> -->` is replaced by the HTML it holds, which rustdoc
+ *   and GitHub keep hidden, so a figure can show in the Reference alone. Its images name the file
+ *   under `public/` root-relative, or by its URL on the site.
  *
  * Anything the cut can't account for is a hard error: a listed heading that's missing, an `h2`
  * neither listed nor omitted, an id two chapters define, or a link to an anchor no chapter owns,
@@ -20,6 +26,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fromHtml } from "hast-util-from-html";
 import { toHtml } from "hast-util-to-html";
 
 import { DATA_PAGES, type EntryUrls, readEntryUrls } from "./entry-links";
@@ -92,6 +99,30 @@ const CITATION_ID = /^fnref(\d+)(?:-\d+)?$/;
 
 /** A footnote's id, or a citation's, which each chapter numbers anew rather than shares. */
 const FOOTNOTE_ID = /^fn(?:ref)?\d+(?:-\d+)?$/;
+
+/** The app's site, where an image in the docs is hosted for every rendering of them. */
+export const SITE_ORIGIN = "https://www.sci-cream.ca";
+
+/** The app's `public/`, which serves the images the docs show. */
+export const APP_PUBLIC_ROOT = path.resolve(PKG_ROOT, "../app/public");
+
+/** What opens a comment holding HTML for the Reference alone, the HTML following it. */
+const REFERENCE_ONLY = /^\s*reference-only:/;
+
+/** A URL with a scheme, `https:` or `data:`, or protocol-relative: another site's, or no site's. */
+const ABSOLUTE_URL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
+
+/**
+ * Whether the app's `public/` holds the file that `src`, a root-relative URL, names, as the app
+ * serves it: without its query or fragment, and percent-decoded.
+ */
+export function inAppPublic(src: string): boolean {
+  const file = path.resolve(APP_PUBLIC_ROOT, `.${decodeURI(src.split(/[?#]/)[0])}`);
+  return (
+    file.startsWith(APP_PUBLIC_ROOT + path.sep) &&
+    fs.statSync(file, { throwIfNoEntry: false })?.isFile() === true
+  );
+}
 
 /** A hast element. */
 function element(
@@ -189,8 +220,8 @@ function fail(page: string, errors: string[]): never {
 /**
  * Cut the top-level `nodes` of rendered page `page`, which cite `footnotes`, into the chapters
  * `manifest` lists, sending a link to a built-in entry's section, as `entryUrls` lists them, to the
- * app's page for it. Also returns the API links the chapters keep, whose fragments rustdoc doesn't
- * check.
+ * app's page for it, and checking each image on the site with `hasPublicFile`. Also returns the API
+ * links the chapters keep, whose fragments rustdoc doesn't check.
  */
 export function buildReference(
   manifest: ReferenceManifest,
@@ -198,6 +229,7 @@ export function buildReference(
   nodes: HtmlNode[],
   footnotes: ReadonlyMap<string, HtmlNode>,
   entryUrls: EntryUrls = new Map(),
+  hasPublicFile: (src: string) => boolean = inAppPublic,
 ): { reference: Reference; apiLinks: RenderedLink[] } {
   const errors = manifestErrors(manifest);
   const listed = new Map(manifest.chapters.map((chapter) => [chapter.id, chapter]));
@@ -212,7 +244,8 @@ export function buildReference(
       errors.push(`The h2 #${idOf(node)} is neither listed nor omitted`);
     }
   }
-  if (nodes.length > 0 && !starts(nodes[0])) {
+  const first = nodes.find(({ type }) => type === "element");
+  if (first !== undefined && !starts(first)) {
     errors.push("The page has content before its first listed or omitted heading");
   }
   const sections = splitSections(nodes, starts);
@@ -297,24 +330,60 @@ export function buildReference(
       }
     };
 
-    const rewrite = (node: HtmlNode): HtmlNode[] => {
-      if (node.type === "comment") return [];
+    /**
+     * Point image `properties` on the site at the app's copy, which must exist. A root-relative
+     * `src` is allowed only where a reference-only comment `revealed` it, as docs.rs can't load it.
+     */
+    const rehost = (properties: Record<string, unknown>, revealed: boolean) => {
+      const src = typeof properties.src === "string" ? properties.src : "";
+      const onSite = src.startsWith(`${SITE_ORIGIN}/`);
+      if (!onSite && ABSOLUTE_URL.test(src)) return; // Another site's, or a `data:` URI
+      if (!onSite && !(revealed && src.startsWith("/"))) {
+        errors.push(
+          `${chapter.slug} shows "${src}", which docs.rs can't load; use ${SITE_ORIGIN}/…`,
+        );
+        return;
+      }
+      const local = onSite ? src.slice(SITE_ORIGIN.length) : src;
+      properties.src = local;
+      if (!hasPublicFile(local)) {
+        errors.push(`${chapter.slug} shows ${local}, which isn't in the app's public/`);
+      }
+    };
+
+    /** The HTML a reference-only `comment` holds, as the Reference shows it. */
+    const reveal = (comment: HtmlNode): HtmlNode[] => {
+      const value = comment.value ?? "";
+      if (!REFERENCE_ONLY.test(value)) return [];
+      const html = value.replace(REFERENCE_ONLY, "").trim();
+      const nodes = (fromHtml(html, { fragment: true }).children ?? []) as HtmlNode[];
+      if (!nodes.some(({ type }) => type === "element")) {
+        errors.push(`${chapter.slug} has a reference-only comment that holds no HTML element`);
+      }
+      return nodes.flatMap((child) => rewrite(child, true));
+    };
+
+    /** `node` as the Reference shows it; `revealed` is whether a reference-only comment held it. */
+    const rewrite = (node: HtmlNode, revealed = false): HtmlNode[] => {
+      if (node.type === "comment") return revealed ? [] : reveal(node);
       if (node.type !== "element") return [node];
       if (classesOf(node).includes("doc-anchor")) return []; // Rustdoc's `§` permalink
       const citation = CITATION_ID.exec(idOf(node) ?? "");
       if (node.tagName === "sup" && citation) return [cite(citation[1])];
       const properties = { ...node.properties };
       if (node.tagName === "a" && properties.href !== undefined) relink(properties, node);
+      if (node.tagName === "img") rehost(properties, revealed);
       const level = headingLevel(node);
       const tagName = level === undefined ? node.tagName : `h${level - shift}`;
-      return [{ ...node, tagName, properties, children: (node.children ?? []).flatMap(rewrite) }];
+      const children = (node.children ?? []).flatMap((child) => rewrite(child, revealed));
+      return [{ ...node, tagName, properties, children }];
     };
 
-    const html = [heading, ...content].flatMap(rewrite);
+    const html = [heading, ...content].flatMap((node) => rewrite(node));
     const items = [...cited].flatMap(([number, { n, count }]) => {
       const item = footnotes.get(`fn${number}`);
       if (item === undefined) return []; // Reported where it's cited
-      const children = withoutBackrefs(item).flatMap(rewrite);
+      const children = withoutBackrefs(item).flatMap((node) => rewrite(node));
       const last = children.map(({ tagName }) => tagName).lastIndexOf("p");
       if (last === -1) {
         errors.push(`Footnote ${number} has no paragraph for its backrefs`);
@@ -394,7 +463,7 @@ export function readReference(): Reference {
   const { reference, apiLinks } = buildReference(
     readManifest(),
     REFERENCE_PAGE,
-    readDocblock(REFERENCE_PAGE),
+    readDocblock(REFERENCE_PAGE, { comments: true }),
     readFootnotes(REFERENCE_PAGE),
     readEntryUrls(),
   );

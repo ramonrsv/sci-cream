@@ -3,7 +3,9 @@ import { describe, expect, test } from "vitest";
 import {
   type Reference,
   type ReferenceManifest,
+  SITE_ORIGIN,
   buildReference,
+  inAppPublic,
   readReference,
   referenceUrl,
   unownedAnchors,
@@ -46,10 +48,21 @@ const MANIFEST: ReferenceManifest = {
   ],
 };
 
+/** The files a test's app serves from its `public/`. */
+const PUBLIC_FILES = new Set(["/images/reference/scoop.svg", "/images/reference/cone.png"]);
+
 /** {@link buildReference} for a module page whose docblock is `docblock`. */
 function cut(manifest = MANIFEST, docblock = DOCBLOCK, entryUrls?: Map<string, string>) {
   const html = `<html><body><section id="main-content"><div class="docblock">${docblock}</div></section></body></html>`;
-  return buildReference(manifest, PAGE, docblockOf(html, PAGE), footnotesOf(html, PAGE), entryUrls);
+  const [nodes, footnotes] = [docblockOf(html, PAGE, { comments: true }), footnotesOf(html, PAGE)];
+  return buildReference(manifest, PAGE, nodes, footnotes, entryUrls, (src) =>
+    PUBLIC_FILES.has(src),
+  );
+}
+
+/** The HTML of the chapter Sour, once `html` opens its paragraph. */
+function sourWith(html: string): string {
+  return cut(MANIFEST, DOCBLOCK.replace("<p>Sour", `<p>${html}Sour`)).reference.chapters[2].html;
 }
 
 /** The HTML of the chapter at `slug`. */
@@ -198,9 +211,84 @@ describe("buildReference", () => {
     expect(() => cut(MANIFEST, docblock)).toThrow(/sour links to #contents, which no chapter owns/);
   });
 
+  test("points an image on the site at the app's copy", () => {
+    const img = `<img src="${SITE_ORIGIN}/images/reference/scoop.svg" alt="A scoop" data-inline>`;
+    expect(sourWith(img)).toContain(
+      '<img src="/images/reference/scoop.svg" alt="A scoop" data-inline="">',
+    );
+  });
+
+  test("keeps another site's image, and a data URI, as they are", () => {
+    const github = '<img src="https://media.githubusercontent.com/x/cone.png" alt="">';
+    const data = '<img src="data:image/png;base64,AAAA" alt="">';
+    expect(sourWith(github + data)).toContain(github + data);
+  });
+
+  test("throws for an image only rustdoc's own page could load", () => {
+    for (const src of ["images/scoop.svg", "/images/reference/scoop.svg", ""]) {
+      const img = `<img src="${src}" alt="">`;
+      expect(() => sourWith(img), src).toThrow(`sour shows "${src}", which docs.rs can't load`);
+    }
+  });
+
+  test("throws for an image on the site that isn't in the app's public/", () => {
+    const img = `<img src="${SITE_ORIGIN}/images/reference/missing.svg" alt="">`;
+    expect(() => sourWith(img)).toThrow(
+      "sour shows /images/reference/missing.svg, which isn't in the app's public/",
+    );
+  });
+
+  test("shows the HTML a reference-only comment holds, in place of the comment", () => {
+    const figure = '<img src="/images/reference/scoop.svg" alt="A scoop" data-inline="">';
+    const sour = sourWith(`<!-- reference-only: ${figure} --><!-- an aside -->`);
+    expect(sour).toContain(`<p>${figure}Sour`);
+    expect(sour).not.toMatch(/<!--|reference-only|an aside/);
+  });
+
+  test("shows a reference-only comment that rustdoc renders between blocks", () => {
+    const figure = '<img src="/images/reference/scoop.svg" alt="A scoop">';
+    const docblock = DOCBLOCK.replace("<p>Sour", `<!-- reference-only: ${figure} -->\n<p>Sour`);
+    const sour = cut(MANIFEST, docblock).reference.chapters[2].html;
+    expect(sour).toMatch(new RegExp(`</h1>${figure}\\s*<p>Sour`));
+  });
+
+  test("checks the images a reference-only comment holds, on the site or root-relative", () => {
+    const onSite = `<img src="${SITE_ORIGIN}/images/reference/cone.png" alt="">`;
+    expect(sourWith(`<!-- reference-only: ${onSite} -->`)).toContain(
+      '<img src="/images/reference/cone.png" alt="">',
+    );
+    const missing = '<img src="/images/reference/missing.svg" alt="">';
+    expect(() => sourWith(`<!-- reference-only: ${missing} -->`)).toThrow(
+      "sour shows /images/reference/missing.svg, which isn't in the app's public/",
+    );
+    const relative = '<img src="images/reference/scoop.svg" alt="">';
+    expect(() => sourWith(`<!-- reference-only: ${relative} -->`)).toThrow(
+      `sour shows "images/reference/scoop.svg", which docs.rs can't load`,
+    );
+  });
+
+  test("throws for a reference-only comment that holds no element", () => {
+    expect(() => sourWith("<!-- reference-only: just words -->")).toThrow(
+      "sour has a reference-only comment that holds no HTML element",
+    );
+  });
+
   test("throws for a citation of a footnote with no definition", () => {
     const docblock = DOCBLOCK.replace("<p>Sour", '<p><sup id="fnref9"><a href="#fn9">9</a></sup>');
     expect(() => cut(MANIFEST, docblock)).toThrow(/sour cites footnote 9, which has no definition/);
+  });
+});
+
+describe("inAppPublic", () => {
+  test("finds a file the app serves, without its query or fragment", () => {
+    expect(inAppPublic("/logo.svg")).toBe(true);
+    expect(inAppPublic("/logo.svg?v=2#top")).toBe(true);
+  });
+
+  test("finds no file that's missing, a folder, or outside public/", () => {
+    expect(inAppPublic("/missing.svg")).toBe(false);
+    expect(inAppPublic("/images")).toBe(false);
+    expect(inAppPublic("/../package.json")).toBe(false);
   });
 });
 
@@ -275,6 +363,16 @@ describe("the crate's Reference", () => {
       for (const [, href] of html.matchAll(/href="([^"]*)"/g)) {
         expect(href, slug).toMatch(
           /^(\/docs\/reference(\/|$)|\/rustdoc\/|\/ingredients\/|\/recipes\/|#|https?:\/\/)/,
+        );
+      }
+    }
+  });
+
+  test("shows only images the app serves, or another site's", () => {
+    for (const { slug, html } of reference().chapters) {
+      for (const [, src] of html.matchAll(/<img[^>]* src="([^"]*)"/g)) {
+        expect(src.startsWith("/") ? inAppPublic(src) : /^(https?|data):/.test(src), slug).toBe(
+          true,
         );
       }
     }

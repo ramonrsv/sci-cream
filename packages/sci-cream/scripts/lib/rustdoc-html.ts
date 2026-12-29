@@ -128,16 +128,20 @@ function isFootnoteList(node: HtmlNode): boolean {
   return classesOf(node).includes("footnotes");
 }
 
-/** The top-level elements of a module page's own documentation, without its footnote list. */
-export function docblockOf(html: string, page: string): HtmlNode[] {
+/**
+ * The top-level elements of a module page's own documentation, without its footnote list, and
+ * with its top-level HTML comments where `comments` is set, as the Reference reads some.
+ */
+export function docblockOf(html: string, page: string, { comments = false } = {}): HtmlNode[] {
   return (docblockIn(html, page).children ?? []).filter(
-    (node) => node.type === "element" && !isFootnoteList(node),
+    (node) =>
+      (node.type === "element" && !isFootnoteList(node)) || (comments && node.type === "comment"),
   );
 }
 
 /** {@link docblockOf} the rendered page at `page`, relative to {@link DOC_ROOT}. */
-export function readDocblock(page: string): HtmlNode[] {
-  return docblockOf(readPage(page), page);
+export function readDocblock(page: string, options: { comments?: boolean } = {}): HtmlNode[] {
+  return docblockOf(readPage(page), page, options);
 }
 
 /**

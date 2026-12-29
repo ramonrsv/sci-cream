@@ -336,6 +336,12 @@ an API item's, as `crate::docs#pod` in a doc comment, is a hard error, so a new 
 needs an entry. It reads the docs `gen:data` builds, so `gen:all`, `build:package`, and
 `gen_check` run it after that.
 
+An image in `docs/*.md` uses its full site URL, `https://www.sci-cream.ca/images/reference/x.svg`,
+for docs.rs to load, and its file goes in the app's `public/images/reference/`. Never rename or
+delete one: released docs.rs pages keep their URLs. A figure for the Reference alone goes in
+`<!-- reference-only: <img …> -->`. `<img data-inline …>` inlines an SVG there to follow the app's
+theme; give its theme tokens fallbacks that read on light and dark.
+
 #### Default vs. reference dairy ingredients
 
 The brand- and country-neutral `DairySimpleSpec` milk/cream entries (`0% Milk`, `3.25% Milk`,

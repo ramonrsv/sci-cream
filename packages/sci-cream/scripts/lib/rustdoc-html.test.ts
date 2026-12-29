@@ -37,6 +37,15 @@ describe("docblockOf", () => {
     expect(tags).toEqual(["p", "h2", "p", "h3", "p"]);
   });
 
+  test("keeps its top-level comments only when asked to", () => {
+    const html = HTML.replace('<div class="docblock">', '<div class="docblock"><!-- a note -->');
+    expect(docblockOf(html, PAGE)[0].tagName).toBe("p");
+    expect(docblockOf(html, PAGE, { comments: true })[0]).toMatchObject({
+      type: "comment",
+      value: " a note ",
+    });
+  });
+
   test("throws, naming the page, when it has no docblock", () => {
     expect(() => docblockOf("<html><body><p>Not rustdoc</p></body></html>", PAGE)).toThrow(
       /No docblock in sci_cream\/docs\/notes\/index.html/,
