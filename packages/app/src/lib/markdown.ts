@@ -225,14 +225,39 @@ function rehypeInlineSvg() {
   };
 }
 
+/**
+ * Set to `1` by `pnpm build:guide`, so a build can show guide shots not yet captured, each at
+ * {@link UNCAPTURED_SHOT_SIZE}. The `guide` project captures a shot against a build, which can't
+ * otherwise show a page that names it, so `pnpm test:guide:new` builds with it, captures, and
+ * builds again without it. Every other build refuses an uncaptured shot.
+ */
+export const ALLOW_UNCAPTURED_SHOTS_ENV = "GUIDE_ALLOW_UNCAPTURED";
+
+/** The size, in device pixels, an uncaptured shot holds its place at under that variable. */
+export const UNCAPTURED_SHOT_SIZE: ImageSize = { width: 1280, height: 720 };
+
+/** Whether a missing capture can stand at {@link UNCAPTURED_SHOT_SIZE}, as in `build:guide`. */
+const uncapturedShotsAllowed = () => process.env[ALLOW_UNCAPTURED_SHOTS_ENV] === "1";
+
 /** A guide shot capture's size; a missing capture throws, rather than render a broken image. */
 function guideScreenshotSize(src: string): ImageSize {
   const filePath = resolvePublicPath(src);
   verify(
     fs.existsSync(filePath),
-    `Guide screenshot not captured: ${src}; run \`pnpm test:guide:update\``,
+    `Guide screenshot not captured: ${src}; run \`pnpm test:guide:new\` to capture it`,
   );
   return pngSize(fs.readFileSync(filePath), src);
+}
+
+/**
+ * The captures of a guide shot that don't exist yet, which only a build allowing them can show:
+ * see {@link ALLOW_UNCAPTURED_SHOTS_ENV}. They are named in the build's output.
+ */
+function allowedUncaptured(captures: string[]): string[] {
+  if (!uncapturedShotsAllowed()) return [];
+  const missing = captures.filter((capture) => !fs.existsSync(resolvePublicPath(capture)));
+  if (missing.length) console.warn(`Guide screenshot not captured yet: ${missing.join(", ")}`);
+  return missing;
 }
 
 /** Classes showing a capture only under its own theme, which the root's `.dark` class selects. */
@@ -257,9 +282,10 @@ function guideScreenshotPair(node: ContentNode): ContentNode[] | undefined {
     `Name the guide shot without its theme, which the page picks: ${src}`,
   );
 
-  const [size, ...others] = GUIDE_THEMES.map((theme) =>
-    guideScreenshotSize(guideScreenshotVariant(src, theme)),
-  );
+  const captures = GUIDE_THEMES.map((theme) => guideScreenshotVariant(src, theme));
+  const [size, ...others] = allowedUncaptured(captures).length
+    ? [UNCAPTURED_SHOT_SIZE]
+    : captures.map(guideScreenshotSize);
   verify(
     others.every((other) => other.width === size.width && other.height === size.height),
     `Guide screenshot's captures differ in size: ${src}`,

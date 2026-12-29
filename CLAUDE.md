@@ -68,6 +68,7 @@ pnpm test:visual         # Visual regression tests
 pnpm test:visual:update  # Update visual snapshots
 pnpm test:guide          # Check the user guide's screenshots are current
 pnpm test:guide:update   # Recapture the user guide's screenshots
+pnpm test:guide:new      # Capture only the guide shots not yet captured, then build
 pnpm lint                # ESLint over src/ and scripts/, --max-warnings=0
 pnpm lint:sql            # Squawk migration linter; config + rationale in .squawk.toml
 pnpm typecheck           # tsc --noEmit; CI has no step for it, since next build type-checks
@@ -84,9 +85,13 @@ The user guide's screenshots, `public/images/guide/` in Git LFS, are generated: 
 Playwright project captures each shot `src/__tests__/guide/*.spec.ts` defines, with its lettered
 callouts, once per theme. A UI change can leave them stale, and `test:guide` fails, in CI too, until
 `test:guide:update` recaptures them. A page names a shot as `x.png` and is served `x.light.png` or
-`x.dark.png` by theme. The build reads each shot's size from its PNG, so a page can name one only
-once it's captured, and CI fetches them from LFS before every build. A shot and its legend list,
-wrapped in `<div class="guide-figure">`, sit side by side where the page has room.
+`x.dark.png` by theme. The build reads each shot's size from its PNG and fails on one not yet
+captured, and CI fetches them from LFS before every build. A new shot is captured against a build of
+the page that names it, so `test:guide:new` builds with `build:guide`, which shows an uncaptured
+shot at a stand-in size (`GUIDE_ALLOW_UNCAPTURED=1`), captures only the missing shots, and builds
+again, which fails if any is still missing. An existing shot that changed fails the capture step and
+is left as it was, for `test:guide:update` to accept. A shot and its legend list, wrapped in
+`<div class="guide-figure">`, sit side by side where the page has room.
 
 An article's other PNG, JPEG, and WebP images render as Next `Image`s (`MarkdownArticle`), sized at
 build from their files, so CI fetches all of `public/images/` from LFS before every build.

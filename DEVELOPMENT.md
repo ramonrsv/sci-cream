@@ -199,7 +199,18 @@ pnpm test:e2e # run end-to-end tests
 pnpm test:e2e:ui # run end-to-end tests with --ui
 pnpm test:visual # run visual regression tests
 pnpm test:visual:update # run visual with --update-snapshots
+
+# User guide screenshots (packages/app/src/__tests__/guide)
+pnpm test:guide # check the guide's screenshots are current
+pnpm test:guide:update # recapture them, against the last build
+pnpm test:guide:new # capture shots a page names but lacks, then build again
 ```
+
+A docs page can't be built while it names a guide shot that isn't captured, and a shot is captured
+against a build, so `test:guide:new` builds with `build:guide`, which shows the missing shots at a
+stand-in size, captures them, and builds again. It never rewrites an existing shot: one that changed
+fails the capture step, which stops before the last build but keeps the new shots. Review the
+change, then run `test:guide:update` to accept it, and `build`.
 
 To run code coverage `npx vitest run --coverage`.
 To upgrade `pnpm` dependencies `pnpm update --latest`.

@@ -1,10 +1,11 @@
-import { describe, it, expect, vi, beforeEach, type MockInstance } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from "vitest";
 import fs from "fs";
 import path from "path";
 
 import { bibliography } from "@workspace/sci-cream/bibliography";
 
 import { jpegHead, pngHead, webpLossy } from "@/__tests__/image-heads";
+import { GUIDE_SCREENSHOT_SCALE } from "@/lib/guide-screenshots";
 
 import {
   getMarkdownSlugs,
@@ -13,6 +14,8 @@ import {
   getMarkdownSummaries,
   getMarkdownPage,
   renderHtml,
+  ALLOW_UNCAPTURED_SHOTS_ENV,
+  UNCAPTURED_SHOT_SIZE,
   type MarkdownPage,
 } from "./markdown";
 import { getEmbeddedDataSummary } from "./sci-cream/embedded-data";
@@ -648,6 +651,67 @@ describe("rehypeGuideScreenshots", () => {
     await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
       "Guide screenshot not captured: /images/guide/calculator/editor.dark.png",
     );
+  });
+
+  it("names the command that captures a missing shot", async () => {
+    mockPageWithCaptures(SHOT, {});
+    await expect(getMarkdownPage("docs", "page")).rejects.toThrow("run `pnpm test:guide:new`");
+  });
+
+  describe("in a build allowing uncaptured shots", () => {
+    const [width, height] = [UNCAPTURED_SHOT_SIZE.width, UNCAPTURED_SHOT_SIZE.height].map(
+      (pixels) => pixels / GUIDE_SCREENSHOT_SCALE,
+    );
+    const standIn = `width="${width}" height="${height}"`;
+
+    beforeEach(() => {
+      vi.stubEnv(ALLOW_UNCAPTURED_SHOTS_ENV, "1");
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("shows a shot with no captures at the stand-in size, under both themes", async () => {
+      const html = await guidePageHtml(SHOT, {});
+      expect(html.match(new RegExp(standIn, "g"))).toHaveLength(2);
+      expect(html).toContain('src="/images/guide/calculator/editor.light.png"');
+      expect(html).toContain('src="/images/guide/calculator/editor.dark.png"');
+    });
+
+    it("shows a shot missing one capture at the stand-in size", async () => {
+      const html = await guidePageHtml(SHOT, { "editor.light.png": pngHead(960, 600) });
+      expect(html.match(new RegExp(standIn, "g"))).toHaveLength(2);
+    });
+
+    it("names the missing captures in the build's output", async () => {
+      await guidePageHtml(SHOT, { "editor.light.png": pngHead(960, 600) });
+      expect(console.warn).toHaveBeenCalledWith(
+        "Guide screenshot not captured yet: /images/guide/calculator/editor.dark.png",
+      );
+    });
+
+    it("still sizes a captured shot from its files, and says nothing of it", async () => {
+      const html = await guidePageHtml(SHOT, both);
+      expect(html.match(/width="480" height="300"/g)).toHaveLength(2);
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("still fails on captures of different sizes", async () => {
+      mockPageWithCaptures(SHOT, { ...both, "editor.dark.png": pngHead(960, 602) });
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+        "Guide screenshot's captures differ in size",
+      );
+    });
+
+    it("allows them only when the variable is 1", async () => {
+      vi.stubEnv(ALLOW_UNCAPTURED_SHOTS_ENV, "true");
+      mockPageWithCaptures(SHOT, {});
+      await expect(getMarkdownPage("docs", "page")).rejects.toThrow(
+        "Guide screenshot not captured",
+      );
+    });
   });
 
   it("fails on captures of different sizes", async () => {
