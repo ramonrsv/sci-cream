@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798549410472,
+  "lastUpdate": 1798549416934,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1093606,6 +1093606,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
         },
         "date": 1798547446253,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dd57d3d08c5c3f965c736ffee096a4bf032497ee",
+          "message": "Add a new per week chart to the admin overview\n\nIt counts the users, recipes, versions or comments created in each of\nthe last 12 weeks, one kind at a time. Weeks start on Monday, UTC, and\nthe last column is this week so far. Deleted comments are left out, as\nthey are of the totals.\n\nfetchNewPerWeek counts them in one query, behind its own admin check.\nColumnChart draws them in SVG, placed by percent, so the server renders\nthe chart whole and it fits any width. Pointing at a column shows its\nvalue and week.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:38:59-05:00",
+          "tree_id": "40b853aff9689145ff8d5d418836b28261e5af97",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dd57d3d08c5c3f965c736ffee096a4bf032497ee"
+        },
+        "date": 1798549415658,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
