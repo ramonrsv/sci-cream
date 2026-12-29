@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798532104987,
+  "lastUpdate": 1798545354366,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -928555,6 +928555,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.31%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a29710105209b30c977a83f4da8925e71d212d7f",
+          "message": "Add a hook that polls only while the page is used\n\nThe bell will check for new notifications every minute. Left to a\nplain interval, a tab nobody looks at would keep querying the\ndatabase for as long as it stays open.\n\nuseActivityPoll polls on mount and then on an interval, but only\nwhile the tab is visible and the user has given some input lately.\nAfter five minutes without input, or while the tab is hidden, the\ntimer lapses and no request goes out. Input, focus, the tab showing\nagain or a navigation polls at once and restarts the timer, with a\nshort gap so that focus and visibility arriving together poll once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:56-05:00",
+          "tree_id": "5bb15f14e8a4dbe4bcca39152951d11d4be7ce6e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
+        },
+        "date": 1798545218104,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68472,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 576789,
+            "range": "±1.15%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53994,
+            "range": "±0.17%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1173960,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
