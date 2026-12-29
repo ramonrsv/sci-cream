@@ -1,0 +1,50 @@
+# Copies the Postgres image CI's service containers use to GHCR, `ghcr.io/ramonrsv/postgres`.
+#
+# Docker Hub and ECR Public both limit anonymous pulls by IP, which GitHub's runners share with
+# other projects, so pulling from either fails jobs at random. A public GHCR package needs no login,
+# which also suits fork pull requests, whose jobs cannot read secrets, and local `act` runs.
+#
+# A failed run leaves the previous copy in place.
+name: Mirror Images
+
+on:
+  schedule:
+    # Weekly, on Monday, to pick up Postgres patch releases
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-images
+  cancel-in-progress: false
+
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    # `act` has no token that can publish the package, so it never runs this locally.
+    if: github.actor != 'nektos/act'
+    timeout-minutes: 15
+    permissions:
+      packages: write
+    env:
+      TAG: "17"
+      MIRROR: ghcr.io/ramonrsv/postgres
+    steps:
+      - name: Log in to GHCR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      # Retrying a refused registry from the same IP would not help, so it tries the other one.
+      - name: Copy the image from Docker Hub, or else from ECR Public
+        run: |
+          docker buildx imagetools create --tag "$MIRROR:$TAG" "docker.io/library/postgres:$TAG" ||
+            docker buildx imagetools create --tag "$MIRROR:$TAG" \
+              "public.ecr.aws/docker/library/postgres:$TAG"
+
+      - name: Summarize the published image
+        run: |
+          {
+            echo '```text'
+            docker buildx imagetools inspect "$MIRROR:$TAG"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
