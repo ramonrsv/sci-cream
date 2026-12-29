@@ -30,6 +30,15 @@ describe("rewriteRustdocPage", () => {
     );
     expect(domOf(rewriteRustdocPage(PAGE))).toEqual(domOf(cited));
   });
+
+  it("serves an image on the site from this deployment, and another site's from that site", () => {
+    const github = '<img src="https://media.githubusercontent.com/x.png" alt="">';
+    const withImages = (site: string) =>
+      PAGE.replace("</body>", `<img src="${site}/images/reference/x.svg" alt="X">${github}</body>`);
+    expect(domOf(rewriteRustdocPage(withImages("https://www.sci-cream.ca")))).toEqual(
+      domOf(rewriteRustdocPage(withImages(""))),
+    );
+  });
 });
 
 describe("rustdocHead", () => {

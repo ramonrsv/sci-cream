@@ -340,7 +340,8 @@ An image in `docs/*.md` uses its full site URL, `https://www.sci-cream.ca/images
 for docs.rs to load, and its file goes in the app's `public/images/reference/`. Never rename or
 delete one: released docs.rs pages keep their URLs. A figure for the Reference alone goes in
 `<!-- reference-only: <img …> -->`. `<img data-inline …>` inlines an SVG there to follow the app's
-theme; give its theme tokens fallbacks that read on light and dark.
+theme; give its theme tokens fallbacks that read on light and dark. Keep SVGs there out of LFS,
+since the build reads them.
 
 #### Default vs. reference dairy ingredients
 

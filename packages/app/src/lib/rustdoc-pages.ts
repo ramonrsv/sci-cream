@@ -6,6 +6,7 @@ import rehypeStringify from "rehype-stringify";
 import { unified } from "unified";
 
 import { rehypeCitations } from "@/lib/citations";
+import { SITE_URL } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
 
 /** The rustdoc files `copy-rustdoc.sh` copies in at build, served at `/rustdoc-files/`. */
@@ -31,12 +32,27 @@ export function listRustdocPages(): string[][] {
 }
 
 /**
+ * Rehype plugin pointing each image on the site, as the crate's docs give it so docs.rs can load
+ * it too, at this deployment's own copy, root-relative, as the Reference does.
+ */
+function rehypeSiteImages() {
+  return (tree: HtmlRoot) => {
+    for (const { tagName, properties } of elementsIn(tree)) {
+      const { src } = properties;
+      if (tagName === "img" && typeof src === "string" && src.startsWith(`${SITE_URL}/`)) {
+        properties.src = src.slice(SITE_URL.length);
+      }
+    }
+  };
+}
+
+/**
  * Page `html`, as rustdoc wrote it, as the app serves it: parsed, its citations wrapped as the
- * app's pages' are, and serialized again. Its DOM is otherwise kept, but not rustdoc's encoding, so
- * a reader of a served page parses it.
+ * app's pages' are, its images on the site served by this deployment, and serialized again. Its
+ * DOM is otherwise kept, but not rustdoc's encoding, so a reader of a served page parses it.
  */
 export function rewriteRustdocPage(html: string): string {
-  const processor = unified().use(rehypeCitations).use(rehypeStringify);
+  const processor = unified().use(rehypeCitations).use(rehypeSiteImages).use(rehypeStringify);
   return processor.stringify(processor.runSync(fromHtml(html)));
 }
 
