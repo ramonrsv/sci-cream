@@ -41,7 +41,7 @@ pnpm test:rust           # cargo test --all-features
 pnpm test:js             # vitest run
 pnpm lint                # cargo clippy then ESLint (zero warnings on both)
 pnpm lint:rust           # cargo clippy --all-features --all-targets
-pnpm lint:js             # eslint src --max-warnings=0
+pnpm lint:js             # eslint src benches scripts --max-warnings=0
 pnpm typecheck           # tsc over src/ts, scripts, and benches; needs the package built
 pnpm fmt:check           # cargo fmt --check then prettier --check
 pnpm coverage            # cargo-llvm-cov (Rust) + vitest --coverage (JS)
@@ -587,4 +587,5 @@ The Rust crate uses a very strict configuration: `clippy::all`, `clippy::pedanti
 docs (`missing_docs = "warn"`, `rustdoc::all = "warn"`). `unsafe_code` is `warn`. Aim for zero
 warnings; use of `#[allow(...)]` should be rare and justified.
 
-ESLint on both packages runs with `--max-warnings=0`. Prettier checks `src/` and `src/ts/`.
+ESLint on both packages runs with `--max-warnings=0`. Both it and Prettier
+cover `src/` and `scripts/` in the app, and `src/ts/`, `benches/`, and `scripts/` in the crate.

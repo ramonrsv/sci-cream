@@ -9,7 +9,7 @@
  * section, prose or code, is the entry's `comments`. Intro and comments are kept as written but
  * without HTML comments, such as lint directives, which aren't meant for readers.
  */
-import { marked } from "marked";
+import { marked, type MarkedToken } from "marked";
 
 import { stripHtmlComments } from "./raw-html";
 
@@ -56,7 +56,7 @@ export function parseDataSource(md: string): DataSource {
     cur = null;
   };
 
-  for (const token of marked.lexer(md)) {
+  for (const token of marked.lexer(md) as MarkedToken[]) {
     if (token.type === "heading" && token.depth === 2) {
       flush();
       const name = token.text.trim();
