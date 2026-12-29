@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798577255856,
+  "lastUpdate": 1798577269635,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -942937,6 +942937,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1014794,
             "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8b7d92cb600b8b3d042e4e9be85b56eaeeb9efd0",
+          "message": "Write the guide's Shared controls page\n\nAdd a Shared controls page to the guide, after the recipe editor:\nthe panel header and its gear, the issues chip and its list, and\nthe settings several panels share (which properties they show and\nthe Custom list, units, Delta and Off by, and Breakdown's recipe),\nwith a table of which panel offers which. Link it from the guide's\ncontents and from the calculator page's panel headers.\n\nAdd its three shot specs: Balancing's header with its issues open,\nthe Properties panel's settings, and its Custom list. Let a shot\ninclude elements outside its frame, such as a popup a portal\nrenders, so these can show.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T15:11:20-05:00",
+          "tree_id": "b6b48e846195d948190ada54f97a47654a9a14fc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8b7d92cb600b8b3d042e4e9be85b56eaeeb9efd0"
+        },
+        "date": 1798577128136,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69078,
+            "range": "±0.75%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 592308,
+            "range": "±0.46%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54405,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1208056,
+            "range": "±0.11%",
             "unit": "ops/sec",
             "extra": "99 samples"
           }
