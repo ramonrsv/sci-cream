@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798568047326,
+  "lastUpdate": 1798568110281,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -878351,6 +878351,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 767.25,
             "range": "24.21",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "51358488458417c0e5a93768948033b3c9f7d7b0",
+          "message": "Look past deleted comments on the admin overview\n\nThe overview picked its latest comments from the 25 newest, so it said\nthere were none when all of those had been deleted, though older ones\nwere still up.\n\nfetchLatestComments asks the database for the newest that are not\ndeleted, behind its own admin check. It shares its query with\nfetchAllComments, through listComments, and does without the counts,\nwhich the overview never showed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:31:45-05:00",
+          "tree_id": "468da707eb0e0f58feffa962fb0673aaa635023f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/51358488458417c0e5a93768948033b3c9f7d7b0"
+        },
+        "date": 1798567951048,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.63,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 41.13,
+            "range": "3.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 55.88,
+            "range": "3.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2073.75,
+            "range": "39.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 336.88,
+            "range": "9.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 346.25,
+            "range": "2.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 662.38,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31672.63,
+            "range": "124.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.05,
+            "range": "3.64",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 17.53,
+            "range": "42.07",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 94.42,
+            "range": "26.97",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 684.13,
+            "range": "19.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 104.13,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 56.38,
+            "range": "3.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.5,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.25,
+            "range": "2.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 50.88,
+            "range": "5.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.25,
+            "range": "2.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.73,
+            "range": "1.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.63,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 710.25,
+            "range": "24.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 743.25,
+            "range": "30.36",
             "unit": "ms"
           }
         ]
