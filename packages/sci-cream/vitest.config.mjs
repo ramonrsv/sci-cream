@@ -1,11 +1,10 @@
 import { defineConfig, coverageConfigDefaults } from "vitest/config";
 
-import react from "@vitejs/plugin-react";
 import wasm from "vite-plugin-wasm";
 import topLevelAwait from "vite-plugin-top-level-await";
 
 export default defineConfig({
-  plugins: [react(), wasm(), topLevelAwait()],
+  plugins: [wasm(), topLevelAwait()],
   test: {
     reporters: "verbose",
     coverage: {
