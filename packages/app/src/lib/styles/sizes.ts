@@ -50,6 +50,8 @@ export const ACCOUNT_MENU_CHEVRON_ICON_SIZE = 14;
 export const THEME_OPTION_ICON_SIZE = 14;
 /** Icon size (px) for the flag on the admin overview's open reports line, under `text-sm`. */
 export const ADMIN_REPORTS_ICON_SIZE = 16;
+/** Height (px) of a column chart's plot, with the room above its tallest column for a value. */
+export const COLUMN_CHART_HEIGHT_PX = 120;
 /** Icon size (px) on the header's Edit layout, Reset and Done buttons, beside a `text-sm` label. */
 export const LAYOUT_EDIT_ICON_SIZE = 16;
 /** Icon size (px) beside each notifications drawer entry, and on its Mark all read button. */

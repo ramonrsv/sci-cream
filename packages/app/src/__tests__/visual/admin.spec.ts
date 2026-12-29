@@ -27,14 +27,19 @@ interface AdminPageCase {
 }
 
 /**
- * The overview's figures, and its count of open reports with the oldest one's age.
+ * The overview's figures, its count of open reports with the oldest one's age, and its chart.
  *
  * A local database holds whatever was saved in it, comment tests may be posting meanwhile, and the
- * "in 30 days" counts and the age move with the clock. Each is a block as wide as its tile or line
- * allows, so masking it leaves a stable box, with the labels and the Review link in the shot.
+ * "in 30 days" counts, the age and the charted weeks move with the clock. Each is a block as wide
+ * as its tile, line or card allows, so masking it leaves a stable box, with the labels, the Review
+ * link and the chart's toggle in the shot.
  */
 function overviewMask(page: Page): Locator[] {
-  return [page.getByRole("definition"), page.locator("p", { has: page.locator("time") })];
+  return [
+    page.getByRole("definition"),
+    page.locator("p", { has: page.locator("time") }),
+    page.getByRole("img", { name: /per week/ }),
+  ];
 }
 
 const ADMIN_PAGE_CASES: AdminPageCase[] = [

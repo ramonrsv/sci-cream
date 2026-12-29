@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { AdminNewPerWeek } from "@/app/_components/admin-new-per-week";
 import { AdminOverview } from "@/app/_components/admin-overview";
-import { fetchAdminTotals } from "@/lib/data/admin";
+import { fetchAdminTotals, fetchNewPerWeek } from "@/lib/data/admin";
 import { requireAdmin } from "@/lib/data/support/session";
 
 /** The totals are for admins only, and read afresh on every visit. */
@@ -15,16 +16,19 @@ export const metadata: Metadata = { title: "Admin Overview", robots: { index: fa
 export default async function AdminPage() {
   if (!(await requireAdmin())) notFound();
 
-  const totals = await fetchAdminTotals();
+  const [totals, weeks] = await Promise.all([fetchAdminTotals(), fetchNewPerWeek()]);
 
   return (
     <>
       <h1 className="text-txt-prim mb-4 text-2xl font-bold">Overview</h1>
-      {totals.ok ? (
-        <AdminOverview totals={totals.value} />
-      ) : (
-        <p className="text-secondary text-sm">Totals unavailable.</p>
-      )}
+      <div className="flex flex-col gap-3">
+        {totals.ok ? (
+          <AdminOverview totals={totals.value} />
+        ) : (
+          <p className="text-secondary text-sm">Totals unavailable.</p>
+        )}
+        {weeks.ok && <AdminNewPerWeek weeks={weeks.value} />}
+      </div>
     </>
   );
 }

@@ -1,8 +1,19 @@
 "use server";
 
-import { count, countDistinct, isNull, min, sql, type Column } from "drizzle-orm";
+import {
+  and,
+  count,
+  countDistinct,
+  eq,
+  isNull,
+  min,
+  sql,
+  type Column,
+  type SQL,
+} from "drizzle-orm";
+import type { PgTable } from "drizzle-orm/pg-core";
 
-import { NEW_WINDOW_DAYS } from "@/lib/admin";
+import { CHART_WEEKS, NEW_WINDOW_DAYS } from "@/lib/admin";
 import { makeAction } from "@/lib/data/support/action";
 import { requireAdmin } from "@/lib/data/support/session";
 import { db } from "@/lib/database/client";
@@ -119,6 +130,74 @@ export async function fetchAdminTotals(): Promise<Result<AdminTotalsJson>> {
       ...(open.oldestAt != null && { oldestAt: open.oldestAt.toISOString() }),
     },
   });
+}
+
+/** What was created in one calendar week, across every user. */
+export type AdminWeekJson = {
+  /** The Monday it starts on, as `YYYY-MM-DD`. */
+  start: string;
+  users: number;
+  recipes: number;
+  versions: number;
+  /** Those deleted since are left out, as they are of the totals. */
+  comments: number;
+};
+
+/** When this week started: midnight on Monday, in the database's time zone as `created_at` is. */
+const THIS_WEEK = sql`date_trunc('week', now()::timestamp)`;
+/** When the first of the charted weeks started. */
+const FIRST_WEEK = sql`${THIS_WEEK} - make_interval(weeks => ${CHART_WEEKS - 1})`;
+
+/** How many of a table's rows were created in each charted week, leaving out weeks with none. */
+function weeklyCounts(name: string, table: PgTable, createdAt: Column, filter?: SQL) {
+  const week = sql`date_trunc('week', ${createdAt})`;
+  return db
+    .select({ week: week.as(`${name}_week`), total: count().as(`${name}_total`) })
+    .from(table)
+    .where(and(sql`${createdAt} >= ${FIRST_WEEK}`, filter))
+    .groupBy(week)
+    .as(name);
+}
+
+/**
+ * What was created in each of the last `CHART_WEEKS` weeks, oldest first, for the admin console's
+ * chart. The last is this week so far, and a week in which nothing was created counts zero.
+ */
+export async function fetchNewPerWeek(): Promise<Result<AdminWeekJson[]>> {
+  const act = action("fetchNewPerWeek");
+
+  const admin = await requireAdmin();
+  if (!admin) return act.refuse(DataError.Forbidden);
+
+  const users = weeklyCounts("users", usersTable, usersTable.createdAt);
+  const recipes = weeklyCounts("recipes", recipesTable, recipesTable.createdAt);
+  const versions = weeklyCounts("versions", recipeVersionsTable, recipeVersionsTable.createdAt);
+  const comments = weeklyCounts(
+    "comments",
+    commentsTable,
+    commentsTable.createdAt,
+    isNull(commentsTable.deletedAt),
+  );
+
+  const start = sql`weeks.start`;
+  const orZero = (total: SQL.Aliased<number>) => sql`COALESCE(${total}, 0)`.mapWith(Number);
+
+  return ok(
+    await db
+      .select({
+        start: sql<string>`to_char(${start}, 'YYYY-MM-DD')`,
+        users: orZero(users.total),
+        recipes: orZero(recipes.total),
+        versions: orZero(versions.total),
+        comments: orZero(comments.total),
+      })
+      .from(sql`generate_series(${FIRST_WEEK}, ${THIS_WEEK}, interval '1 week') AS weeks(start)`)
+      .leftJoin(users, eq(users.week, start))
+      .leftJoin(recipes, eq(recipes.week, start))
+      .leftJoin(versions, eq(versions.week, start))
+      .leftJoin(comments, eq(comments.week, start))
+      .orderBy(start),
+  );
 }
 
 /** How many reports are open, for the admin console's rail, which every page of it shows. */

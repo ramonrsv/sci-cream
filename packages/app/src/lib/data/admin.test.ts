@@ -16,8 +16,9 @@ vi.mock("@/lib/auth", () => ({
   auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
-const { fetchAdminTotals, fetchOpenReportCount } = await import("@/lib/data/admin");
-const { NEW_WINDOW_DAYS } = await import("@/lib/admin");
+const { fetchAdminTotals, fetchNewPerWeek, fetchOpenReportCount } =
+  await import("@/lib/data/admin");
+const { CHART_WEEKS, NEW_WINDOW_DAYS } = await import("@/lib/admin");
 const { CommentSubjectType } = await import("@/lib/comments/subject");
 const { DataError } = await import("@/lib/result");
 const {
@@ -40,6 +41,8 @@ const EMAIL_DOMAIN = "admin-test.sci-cream.ca";
 const daysAgo = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 const RECENT = daysAgo(NEW_WINDOW_DAYS - 1);
 const OLD = daysAgo(NEW_WINDOW_DAYS + 1);
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Run a test in a transaction of its own that the actions read through, then roll it back. */
 function inTransaction(run: (tx: Transaction) => Promise<void>) {
@@ -204,6 +207,97 @@ describe("fetchAdminTotals", () => {
         total: 1,
         oldestAt: RECENT.toISOString(),
       });
+    }),
+  );
+});
+
+describe("fetchNewPerWeek", () => {
+  /** The charted weeks; fails the test naming the refusal if there is one. */
+  async function fetchWeeks() {
+    const result = await fetchNewPerWeek();
+    if (!result.ok) throw new Error(`expected success, was refused with: ${String(result.error)}`);
+    return result.value;
+  }
+
+  test("refuses an anonymous reader", async () => {
+    expect(await fetchNewPerWeek()).toEqual({ ok: false, error: DataError.Forbidden });
+  });
+
+  test(
+    "refuses a signed-in non-admin",
+    inTransaction(async (tx) => {
+      await insertUser(tx, "someone", OLD);
+      session.email = `someone@${EMAIL_DOMAIN}`;
+      expect(await fetchNewPerWeek()).toEqual({ ok: false, error: DataError.Forbidden });
+    }),
+  );
+
+  test(
+    "lists the last weeks in order, each from its Monday, up to this one",
+    inTransaction(async (tx) => {
+      await signInAsAdmin(tx);
+      const starts = (await fetchWeeks()).map(({ start }) => new Date(start).getTime());
+
+      expect(starts).toHaveLength(CHART_WEEKS);
+      expect(new Date(starts[0]).getUTCDay()).toBe(1);
+      starts.slice(1).forEach((start, i) => expect(start - starts[i]).toBe(WEEK_MS));
+
+      const intoLastWeek = Date.now() - starts[CHART_WEEKS - 1];
+      expect(intoLastWeek).toBeGreaterThanOrEqual(0);
+      expect(intoLastWeek).toBeLessThan(WEEK_MS);
+    }),
+  );
+
+  test(
+    "counts each row in the week it was created, and none from before the first",
+    inTransaction(async (tx) => {
+      const user = await signInAsAdmin(tx);
+      const before = await fetchWeeks();
+      const firstWeek = new Date(before[0].start);
+      const secondWeek = new Date(before[1].start);
+      const justBefore = (date: Date) => new Date(date.getTime() - 1);
+
+      await insertUser(tx, "too-early", justBefore(firstWeek));
+      await insertUser(tx, "first-monday", firstWeek);
+      await insertUser(tx, "first-sunday", justBefore(secondWeek));
+      await insertUser(tx, "second-monday", secondWeek);
+      const [recipe] = await tx
+        .insert(recipesTable)
+        .values({ name: "New", user, createdAt: secondWeek })
+        .returning();
+      await tx.insert(recipeVersionsTable).values([
+        { recipeId: recipe.id, version: 1, recipe: [], createdAt: secondWeek },
+        { recipeId: recipe.id, version: 2, recipe: [], createdAt: secondWeek },
+      ]);
+      await insertComment(tx, user, firstWeek);
+
+      const [first, second, ...rest] = before;
+      expect(await fetchWeeks()).toEqual([
+        { ...first, users: first.users + 2, comments: first.comments + 1 },
+        {
+          ...second,
+          users: second.users + 1,
+          recipes: second.recipes + 1,
+          versions: second.versions + 2,
+        },
+        ...rest,
+      ]);
+    }),
+  );
+
+  test(
+    "leaves out deleted comments",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const before = await fetchWeeks();
+      const id = await insertComment(tx, admin, new Date(before[0].start));
+
+      await tx
+        .update(commentsTable)
+        .set({ body: "", deletedAt: sql`now()`, deletedBy: admin })
+        .where(eq(commentsTable.id, id));
+
+      expect(await fetchWeeks()).toEqual(before);
     }),
   );
 });
