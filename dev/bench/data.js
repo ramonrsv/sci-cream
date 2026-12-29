@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798565676703,
+  "lastUpdate": 1798565794664,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1081526,6 +1081526,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "11.78",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3580d9d51c8ab3e5874215fcc175c984337dfd23",
+          "message": "Keep the recent sign-ups list at a fixed height\n\nThe admin overview's list had a row for each user, up to five, so its\nheight varied with the database. The seed keeps the users a local one\nalready has, so the page came out taller there than in CI, and its\nvisual tests could not pass in both. The list now keeps room for all\nfive rows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:27:36-05:00",
+          "tree_id": "99190dbdf53a774292b9cf0932d5500faa8a906e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3580d9d51c8ab3e5874215fcc175c984337dfd23"
+        },
+        "date": 1798565597431,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.99,
+            "range": "7.22",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.81,
+            "range": "5.72",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.79,
+            "range": "5.68",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 160,
+            "range": "9.80",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 160,
+            "range": "9.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.51,
+            "range": "7.25",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.54,
+            "range": "0.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6545.9,
+            "range": "8.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1323.03,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6704,
+            "range": "21.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7521.2,
+            "range": "10.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.57,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4696,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
