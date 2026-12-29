@@ -18,5 +18,7 @@ How to use the app, a page for each part of it. For the science behind what it c
   choosing that style.
 - [Properties](/docs/guide/properties): every property of the mix, for each recipe, and how the
   recipe differs from each reference.
+- [Breakdown](/docs/guide/breakdown): what each ingredient brings to the mix, property by
+  property.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.

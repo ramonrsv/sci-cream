@@ -75,9 +75,9 @@ figures, and for properties the other panels don't show.
 
 ### Breakdown
 
-Breakdown (G) shows one recipe at a time, with a row for each ingredient and a column for each
-property: what that ingredient brings to the mix's energy, milk solids, fat, sugars and the rest.
-Use it to find which ingredient carries a property you want to change.
+[Breakdown](/docs/guide/breakdown) (G) shows one recipe at a time, with a row for each ingredient
+and a column for each property: what that ingredient brings to the mix's energy, milk solids, fat,
+sugars and the rest. Use it to find which ingredient carries a property you want to change.
 
 ## Recipe slots
 

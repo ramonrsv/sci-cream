@@ -156,6 +156,6 @@ reference: **Rel** in percent of the target, **Abs** in the property's own units
 
 ### Recipe
 
-**Recipe** on Breakdown chooses which recipe it shows: **Recipe**, or a reference that holds a
-recipe. It appears once a reference is loaded. While Breakdown shows a reference, its caption names
-it.
+**Recipe** on [Breakdown](/docs/guide/breakdown) chooses which recipe it shows: **Recipe**, or a
+reference that holds a recipe. It appears once a reference is loaded. While Breakdown shows a
+reference, its caption names it.
