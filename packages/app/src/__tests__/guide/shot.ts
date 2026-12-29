@@ -51,6 +51,11 @@ export interface Shot {
   callouts?: Callout[];
   /** Plain page background kept around the frame and its callouts, in CSS pixels. */
   padding?: number;
+  /**
+   * Leave focus where the setup left it, for a shot that needs it, such as an open search whose
+   * query a blur would clear. By default the focused element is blurred before capture.
+   */
+  keepFocus?: boolean;
 }
 
 /** What a shot's setup is given: a fresh page, already in its theme, and the browser's name. */
@@ -140,6 +145,7 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
 
   await shot.frame.scrollIntoViewIfNeeded();
   await parkCursor(page);
+  if (!shot.keepFocus) await blurActiveElement(page);
 
   const frame = await measure(shot.frame, "frame");
   const scale = calloutScale(frame);
@@ -187,6 +193,16 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
       animations: "disabled",
       caret: "hide",
     });
+}
+
+/**
+ * Take focus from whatever holds it, typically a field the setup just filled, so that the shot
+ * shows no focus ring, caret or the buttons a focused field adds.
+ */
+async function blurActiveElement(page: Page) {
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  });
 }
 
 /** The box `locator` occupies, which must be rendered and non-empty. */
