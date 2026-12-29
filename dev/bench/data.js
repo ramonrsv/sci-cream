@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798519535011,
+  "lastUpdate": 1798519666270,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1062707,6 +1062707,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 828,
             "range": "1.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bb5ec44dba8a261c144b4ce7cea823c6ec78cf01",
+          "message": "Serve article images through next/image\n\nAn article's PNG, JPEG and WebP images under public/ now render as\nNext Images, through the same React pipeline that makes its links\nNext Links. Each screen gets a copy resized and re-encoded for it,\nloaded lazily. SVGs, GIFs, other sites' images and guide shots stay\nplain img elements.\n\nnext/image needs both sides of a local image, so the build sizes each\nfrom its file, keeping the aspect ratio for a side the tag leaves out,\nand fails on a missing file. CI now fetches all of public/images/\nfrom LFS before a build, not only the guide's screenshots.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:02-05:00",
+          "tree_id": "36ee21938076e3f260ee618b42546382c8ee12ba",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bb5ec44dba8a261c144b4ce7cea823c6ec78cf01"
+        },
+        "date": 1798519475363,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.09,
+            "range": "6.31",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.94,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.88,
+            "range": "5.80",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 155,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 155,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.73,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.6,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6474,
+            "range": "5.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.08,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6636,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7460.1,
+            "range": "9.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.25,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4640,
+            "range": "11.47",
             "unit": "ms"
           }
         ]
