@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798555229009,
+  "lastUpdate": 1798555311636,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -937389,6 +937389,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fb28ef7e5afd50ba20738c63d9d158ede673f71f",
+          "message": "Add sign-ups and comments to the admin overview\n\nIt lists the five newest users beside the weekly chart, by name alone,\nwith how many recipes each has saved. The three latest comments go\nbelow, as the Comments page shows them but without its buttons, and\nwith a link to that page. Deleted comments are left out, as they are of\nthe totals.\n\nfetchRecentSignUps reads the users, behind its own admin check. The\ncomments come from fetchAllComments, and their card moves out of\nAdminComments into _elements/listed-comment, for both to use.\n\n* Also add updated calculator-layout-editing screenshots that were\n  missed in the previous commit, which fixes broken CI tests.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:32:38-05:00",
+          "tree_id": "3b1c73923cf1f42192a2db0aa46be9fe2f04052b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fb28ef7e5afd50ba20738c63d9d158ede673f71f"
+        },
+        "date": 1798555113725,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 52296,
+            "range": "±1.08%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 448329,
+            "range": "±0.99%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38563,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 916098,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
