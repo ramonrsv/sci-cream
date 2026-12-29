@@ -16,6 +16,7 @@ import { COMMENT_DELETION_LABELS, formatRelativeTime } from "@/lib/comments/comm
 import { COMMENT_FLAGS, CommentFlag, type CommentFilter } from "@/lib/comments/filter";
 import {
   COMMENT_SUBJECT_TYPES,
+  CommentSubjectType,
   commentPath,
   commentSubjectLabel,
   SUBJECT_TYPE_LABELS,
@@ -117,7 +118,8 @@ function CommentCount({
   counts: CommentCountsJson;
   subjectType: CommentFilter["subjectType"];
 }) {
-  const sections = `${subjects.blog} on the blog, ${subjects.docs} in the docs`;
+  const { [CommentSubjectType.Blog]: blog, [CommentSubjectType.Docs]: docs } = subjects;
+  const sections = `${blog} on the blog, ${docs} in the docs`;
   return (
     <ListCount
       shown={matching}

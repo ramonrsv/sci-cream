@@ -4,15 +4,23 @@
  * slug today, an ingredient name or an `"Author: Name"` recipe composite later.
  *
  * The source of truth for the type half: `schema.ts` builds the `comment_subject_type` enum from
- * {@link COMMENT_SUBJECT_TYPES}, as `categoryEnum` comes from the crate's `Category`, so the TS
- * union and the database type cannot drift.
+ * {@link CommentSubjectType}, as `categoryEnum` comes from the crate's `Category`, so the TS enum
+ * and the database type cannot drift.
  */
 
-/** Every kind of thing a comment thread can hang off. Order is the Postgres enum's own order. */
-export const COMMENT_SUBJECT_TYPES = ["blog", "docs"] as const;
+/** A kind of thing a comment thread can hang off. Order is the Postgres enum's own order. */
+export enum CommentSubjectType {
+  /** A blog post. */
+  Blog = "blog",
+  /** A docs page, the Reference's chapters included. */
+  Docs = "docs",
+}
 
-/** One of {@link COMMENT_SUBJECT_TYPES}; the `subject_type` column narrows to exactly this. */
-export type CommentSubjectType = (typeof COMMENT_SUBJECT_TYPES)[number];
+/** Every {@link CommentSubjectType}, in the order the admin console offers them. */
+export const COMMENT_SUBJECT_TYPES: readonly CommentSubjectType[] = [
+  CommentSubjectType.Blog,
+  CommentSubjectType.Docs,
+];
 
 /** The thing a thread hangs off: a closed `type` plus the open `key` that type gives meaning to. */
 export interface CommentSubject {
@@ -25,8 +33,8 @@ export type CommentSubjectTitles = Record<CommentSubjectType, Record<string, str
 
 /** What each type's pages are called in front of a title. */
 export const SUBJECT_TYPE_LABELS: Record<CommentSubjectType, string> = {
-  blog: "Blog",
-  docs: "Docs",
+  [CommentSubjectType.Blog]: "Blog",
+  [CommentSubjectType.Docs]: "Docs",
 };
 
 /** Type guard for a value off the wire; a forged type fails validation, not the insert. */

@@ -1,6 +1,7 @@
 import type { IngredientSpecJson, LightRecipe } from "@workspace/sci-cream";
 import { Category } from "@workspace/sci-cream/enums";
 
+import { CommentSubjectType, type CommentSubject } from "@/lib/comments/subject";
 import type { BatchInput } from "@/lib/data/batches";
 import { Rating } from "@/lib/rating";
 import { getLightRecipe, RecipeID } from "@/__tests__/assets";
@@ -188,7 +189,7 @@ export const TEST_USER_B_BATCHES: SeedBatchAsset[] = [
  * timestamps are fixed and in the past, so rendered relative times do not drift between runs.
  */
 export type SeedCommentAsset = {
-  subject: { type: "blog" | "docs"; key: string };
+  subject: CommentSubject;
   author: string;
   body: string;
   createdAt: string;
@@ -208,7 +209,7 @@ export type SeedCommentAsset = {
  */
 export const SEED_COMMENTS: SeedCommentAsset[] = [
   {
-    subject: { type: "blog", key: "2026-04-27-welcome" },
+    subject: { type: CommentSubjectType.Blog, key: "2026-04-27-welcome" },
     author: TEST_USER_A.email,
     body: "Good to see this land. The FPD curve is the part I keep coming back to.",
     createdAt: "2026-07-02T14:30:00Z",
@@ -228,14 +229,14 @@ export const SEED_COMMENTS: SeedCommentAsset[] = [
     ],
   },
   {
-    subject: { type: "blog", key: "2026-04-27-welcome" },
+    subject: { type: CommentSubjectType.Blog, key: "2026-04-27-welcome" },
     author: TEST_USER_B.email,
     body: "One request: a worked example for **sorbet**, where there is no MSNF to lean on.",
     createdAt: "2026-07-03T09:15:00Z",
     updatedAt: "2026-07-03T09:22:00Z",
   },
   {
-    subject: { type: "docs", key: "getting-started" },
+    subject: { type: CommentSubjectType.Docs, key: "getting-started" },
     author: TEST_USER_A.email,
     body: "The paste-a-recipe shortcut is worth calling out earlier on this page.",
     createdAt: "2026-07-05T11:00:00Z",

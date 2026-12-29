@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, waitFor } from "@testing-library/react";
 
 import { ReportQueue } from "@/app/_components/report-queue";
+import { CommentSubjectType } from "@/lib/comments/subject";
 import type { OpenReportJson } from "@/lib/data/comments";
 
 const mockRefresh = vi.fn();
@@ -32,7 +33,7 @@ const REPORT: OpenReportJson = {
     authorDisplayName: "Tester A",
     body: "Reported words",
     createdAt: "2026-07-05T11:00:00.000Z",
-    subjectType: "docs",
+    subjectType: CommentSubjectType.Docs,
     subjectKey: "getting-started",
   },
 };

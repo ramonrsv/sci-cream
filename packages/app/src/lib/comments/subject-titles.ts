@@ -5,7 +5,7 @@
  */
 
 import { getReferenceSummaries } from "@/lib/docs-reference";
-import type { CommentSubjectTitles } from "@/lib/comments/subject";
+import { CommentSubjectType, type CommentSubjectTitles } from "@/lib/comments/subject";
 import { getMarkdownSummaries, type MarkdownPage } from "@/lib/markdown";
 
 /** Titles of `pages` by slug, which is what a subject is keyed on. */
@@ -16,7 +16,10 @@ function titlesBySlug(pages: MarkdownPage[]): Record<string, string> {
 /** The title of every page with a comment thread. A draft is left out, so it shows as its key. */
 export function getCommentSubjectTitles(): CommentSubjectTitles {
   return {
-    blog: titlesBySlug(getMarkdownSummaries("blog")),
-    docs: titlesBySlug([...getMarkdownSummaries("docs"), ...getReferenceSummaries()]),
+    [CommentSubjectType.Blog]: titlesBySlug(getMarkdownSummaries("blog")),
+    [CommentSubjectType.Docs]: titlesBySlug([
+      ...getMarkdownSummaries("docs"),
+      ...getReferenceSummaries(),
+    ]),
   };
 }

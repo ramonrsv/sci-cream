@@ -1,6 +1,7 @@
 import { expect, test, describe, beforeAll, afterAll, beforeEach, afterEach, vi } from "vitest";
 import { eq, gt, inArray, like, sql } from "drizzle-orm";
 
+import { CommentSubjectType } from "@/lib/comments/subject";
 import { AnnouncementAudience } from "@/lib/notifications/announcement-audience";
 import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 import { NotificationType } from "@/lib/notifications/notifications";
@@ -55,7 +56,7 @@ const READER = { name: "SciCream Notification Reader", email: "notification.read
 const WRITER = { name: "SciCream Notification Writer", email: "notification.writer@sci-cream.ca" };
 
 /** A docs page `comments.test.ts` never uses, so neither file sees the other's threads. */
-const SUBJECT = { type: "docs", key: "background" } as const;
+const SUBJECT = { type: CommentSubjectType.Docs, key: "background" };
 
 /** Slugs of the made-up posts below start with this, so cleanup can find their rows. */
 const TEST_SLUG_PREFIX = "notifications-test-";

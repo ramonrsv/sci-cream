@@ -5,7 +5,7 @@ import { render, screen, fireEvent, cleanup, waitFor, within } from "@testing-li
 
 import { CommentThread } from "@/app/_components/comment-thread";
 import { CommentDeletion, CommentError, type CommentJson } from "@/lib/comments/comments";
-import type { CommentSubject } from "@/lib/comments/subject";
+import { CommentSubjectType, type CommentSubject } from "@/lib/comments/subject";
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -25,7 +25,7 @@ vi.mock("@/lib/data/comments", () => ({
 const { fetchComments, postComment, editComment, deleteComment, reportComment } =
   await import("@/lib/data/comments");
 
-const SUBJECT: CommentSubject = { type: "blog", key: "2026-04-27-welcome" };
+const SUBJECT: CommentSubject = { type: CommentSubjectType.Blog, key: "2026-04-27-welcome" };
 
 /** The signed-in user in most tests; `AUTHOR_ID` matches the comments they own. */
 const AUTHOR_ID = 1;

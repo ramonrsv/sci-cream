@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { CommentSubjectType } from "@/lib/comments/subject";
 import { docsHref } from "@/lib/docs";
 import { getDocsNav } from "@/lib/docs-nav";
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
@@ -49,7 +50,7 @@ export default async function DocsSlugPage({ params }: Props) {
     <>
       <JsonLd data={docsBreadcrumbJsonLd(await getDocsNav(), key)} />
       <MarkdownArticle html={page.contentHtml!} />
-      <CommentThread subject={{ type: "docs", key }} />
+      <CommentThread subject={{ type: CommentSubjectType.Docs, key }} />
     </>
   );
 }

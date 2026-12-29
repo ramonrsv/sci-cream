@@ -28,11 +28,7 @@ import {
 } from "@/lib/comments/comments";
 import { CommentFlag, isCommentFilter, NO_COMMENT_FILTER } from "@/lib/comments/filter";
 import type { CommentFilter } from "@/lib/comments/filter";
-import {
-  isCommentSubject,
-  type CommentSubject,
-  type CommentSubjectType,
-} from "@/lib/comments/subject";
+import { CommentSubjectType, isCommentSubject, type CommentSubject } from "@/lib/comments/subject";
 import { makeAction } from "@/lib/data/support/action";
 import {
   notifyNewComment,
@@ -143,7 +139,7 @@ function isKnownSubject(subject: unknown): subject is CommentSubject {
 /** Keys of the pages with a thread of `type`: its markdown pages, plus the Reference's for docs. */
 function subjectKeys(type: CommentSubjectType): string[] {
   const slugs = getMarkdownSlugs(type);
-  return type === "docs" ? [...slugs, ...getReferenceDocsSlugs()] : slugs;
+  return type === CommentSubjectType.Docs ? [...slugs, ...getReferenceDocsSlugs()] : slugs;
 }
 
 /**
@@ -499,8 +495,8 @@ async function countComments(
       matching: matching(),
       left: matching(lt(commentsTable.id, id)),
       subjects: {
-        blog: matching(eq(commentsTable.subjectType, "blog")),
-        docs: matching(eq(commentsTable.subjectType, "docs")),
+        [CommentSubjectType.Blog]: matching(eq(commentsTable.subjectType, CommentSubjectType.Blog)),
+        [CommentSubjectType.Docs]: matching(eq(commentsTable.subjectType, CommentSubjectType.Docs)),
       },
       flags: {
         [CommentFlag.Reported]: matching(flagCondition(CommentFlag.Reported)),

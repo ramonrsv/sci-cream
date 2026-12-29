@@ -6,13 +6,18 @@ import {
   isCommentFilter,
   NO_COMMENT_FILTER,
 } from "@/lib/comments/filter";
+import { CommentSubjectType } from "@/lib/comments/subject";
 
 describe("isCommentFilter", () => {
   it("accepts an empty filter, and one with every part set", () => {
     expect(isCommentFilter(NO_COMMENT_FILTER)).toBe(true);
-    expect(isCommentFilter({ search: "a", subjectType: "blog", flags: [...COMMENT_FLAGS] })).toBe(
-      true,
-    );
+    expect(
+      isCommentFilter({
+        search: "a",
+        subjectType: CommentSubjectType.Blog,
+        flags: [...COMMENT_FLAGS],
+      }),
+    ).toBe(true);
   });
 
   it.each([

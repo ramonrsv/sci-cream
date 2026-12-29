@@ -39,6 +39,7 @@ const { COMMENT_RATE_LIMIT, MAX_COMMENT_BODY_CHARS, CommentDeletion, CommentErro
   await import("@/lib/comments/comments");
 const { COMMENTS_PAGE_SIZE } = await import("@/lib/admin");
 const { CommentFlag, NO_COMMENT_FILTER } = await import("@/lib/comments/filter");
+const { CommentSubjectType } = await import("@/lib/comments/subject");
 const { DataError } = await import("@/lib/result");
 const { commentReportsTable, commentsTable, commentNotificationsTable, usersTable } =
   await import("@/lib/database/schema");
@@ -55,8 +56,8 @@ type CommentFilter = import("@/lib/comments/filter").CommentFilter;
 const THREAD_USER = { name: "SciCream Thread Tester", email: "thread.tester@sci-cream.ca" };
 
 /** Docs pages with no seeded comments, so a thread here holds only what a test put in it. */
-const SUBJECT: CommentSubject = { type: "docs", key: "overview" };
-const OTHER_SUBJECT: CommentSubject = { type: "docs", key: "science" };
+const SUBJECT: CommentSubject = { type: CommentSubjectType.Docs, key: "overview" };
+const OTHER_SUBJECT: CommentSubject = { type: CommentSubjectType.Docs, key: "science" };
 
 /** The value of a successful result; fails the test naming the refusal otherwise. */
 function expectOk<T>(result: { ok: true; value: T } | { ok: false; error: unknown }): T {
@@ -231,13 +232,22 @@ describe("fetchComments", () => {
   });
 
   test.each([
-    ["an unknown key", { type: "docs", key: "no-such-page" }],
+    ["an unknown key", { type: CommentSubjectType.Docs, key: "no-such-page" }],
     ["a forged type", { type: "recipe", key: "overview" }],
-    ["a path traversal attempt", { type: "docs", key: "../../etc/passwd" }],
-    ["an empty key", { type: "docs", key: "" }],
-    ["an unknown Reference chapter", { type: "docs", key: "reference/no-such-chapter" }],
-    ["the Reference's index, which mounts no thread", { type: "docs", key: "reference" }],
-    ["a Reference chapter under another type", { type: "blog", key: "reference/dairy" }],
+    ["a path traversal attempt", { type: CommentSubjectType.Docs, key: "../../etc/passwd" }],
+    ["an empty key", { type: CommentSubjectType.Docs, key: "" }],
+    [
+      "an unknown Reference chapter",
+      { type: CommentSubjectType.Docs, key: "reference/no-such-chapter" },
+    ],
+    [
+      "the Reference's index, which mounts no thread",
+      { type: CommentSubjectType.Docs, key: "reference" },
+    ],
+    [
+      "a Reference chapter under another type",
+      { type: CommentSubjectType.Blog, key: "reference/dairy" },
+    ],
   ])("refuses %s", async (_label, subject) => {
     expectRefused(await fetchComments(subject as CommentSubject), CommentError.BadSubject);
   });
@@ -270,7 +280,10 @@ describe("postComment", () => {
 
   // Served from the crate's package rather than `content/docs`, yet a docs page all the same
   test("stores a comment on a Reference chapter", async () => {
-    const chapter: CommentSubject = { type: "docs", key: "reference/sweeteners/sugars" };
+    const chapter: CommentSubject = {
+      type: CommentSubjectType.Docs,
+      key: "reference/sweeteners/sugars",
+    };
     signInAs(TEST_USER_A.email);
 
     expect((await postComment(chapter, "On sugars")).ok).toBe(true);
@@ -296,7 +309,7 @@ describe("postComment", () => {
   });
 
   test.each([
-    ["an unknown key", { type: "docs", key: "no-such-page" }],
+    ["an unknown key", { type: CommentSubjectType.Docs, key: "no-such-page" }],
     ["a forged type", { type: "recipe", key: "overview" }],
   ])("rejects %s", async (_label, subject) => {
     signInAs(TEST_USER_A.email);
@@ -868,7 +881,11 @@ describe("fetchAllComments", () => {
 
   test("lists every subject's comments newest first, naming what each is on", async () => {
     await insertComment(SUBJECT, TEST_USER_A.email, "on overview");
-    await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, "on the blog");
+    await insertComment(
+      { type: CommentSubjectType.Blog, key: "welcome" },
+      TEST_USER_B.email,
+      "on the blog",
+    );
 
     signInAs(TEST_USER_A.email);
     const { comments } = expectOk(await fetchAllComments());
@@ -877,7 +894,7 @@ describe("fetchAllComments", () => {
       {
         body: "on the blog",
         authorDisplayName: TEST_USER_B.name,
-        subjectType: "blog",
+        subjectType: CommentSubjectType.Blog,
         subjectKey: "welcome",
       },
       {
@@ -1039,7 +1056,11 @@ describe("fetchAllComments", () => {
       const tag = "filter fixture";
       const root = await insertComment(SUBJECT, TEST_USER_B.email, tag);
       const reply = await insertComment(SUBJECT, TEST_USER_B.email, tag, root);
-      const blog = await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, tag);
+      const blog = await insertComment(
+        { type: CommentSubjectType.Blog, key: "welcome" },
+        TEST_USER_B.email,
+        tag,
+      );
       await insertReport(root);
       await insertReport(reply);
       await db
@@ -1050,8 +1071,8 @@ describe("fetchAllComments", () => {
       const ids = async (filter: Partial<CommentFilter>) =>
         (await fetchFiltered({ search: tag, ...filter })).ids;
       expect(await ids({})).toEqual([blog, reply, root]);
-      expect(await ids({ subjectType: "blog" })).toEqual([blog]);
-      expect(await ids({ subjectType: "docs" })).toEqual([reply, root]);
+      expect(await ids({ subjectType: CommentSubjectType.Blog })).toEqual([blog]);
+      expect(await ids({ subjectType: CommentSubjectType.Docs })).toEqual([reply, root]);
       expect(await ids({ flags: [CommentFlag.Reported] })).toEqual([reply, root]);
       expect(await ids({ flags: [CommentFlag.Edited] })).toEqual([root]);
       expect(await ids({ flags: [CommentFlag.Reply, CommentFlag.Reported] })).toEqual([reply]);
@@ -1065,7 +1086,11 @@ describe("fetchAllComments", () => {
       const tag = "count fixture";
       const root = await insertComment(SUBJECT, TEST_USER_B.email, tag);
       await insertComment(SUBJECT, TEST_USER_B.email, tag, root);
-      await insertComment({ type: "blog", key: "welcome" }, TEST_USER_B.email, tag);
+      await insertComment(
+        { type: CommentSubjectType.Blog, key: "welcome" },
+        TEST_USER_B.email,
+        tag,
+      );
       await insertReport(root);
       await insertComment(SUBJECT, TEST_USER_B.email, "not a match");
 
@@ -1073,7 +1098,7 @@ describe("fetchAllComments", () => {
       expect(total).toBeGreaterThan(3);
       expect(counts).toEqual({
         matching: 3,
-        subjects: { blog: 1, docs: 2 },
+        subjects: { [CommentSubjectType.Blog]: 1, [CommentSubjectType.Docs]: 2 },
         flags: {
           [CommentFlag.Reported]: 1,
           [CommentFlag.Edited]: 0,

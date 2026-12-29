@@ -6,6 +6,7 @@ import { act, render, screen, fireEvent, cleanup, waitFor, within } from "@testi
 import { AdminComments } from "@/app/_components/admin-comments";
 import { CommentDeletion } from "@/lib/comments/comments";
 import { CommentFlag, NO_COMMENT_FILTER, type CommentFilter } from "@/lib/comments/filter";
+import { CommentSubjectType } from "@/lib/comments/subject";
 import type { CommentCountsJson, ListedCommentJson } from "@/lib/data/comments";
 import { DataError, ok } from "@/lib/result";
 
@@ -20,7 +21,10 @@ vi.mock("@/lib/data/comments", () => ({
 
 const { fetchAllComments, deleteComment, purgeComment } = await import("@/lib/data/comments");
 
-const TITLES = { blog: {}, docs: { "getting-started": "Getting Started" } };
+const TITLES = {
+  [CommentSubjectType.Blog]: {},
+  [CommentSubjectType.Docs]: { "getting-started": "Getting Started" },
+};
 
 /** A root comment on a docs page, with the fields a test cares about overridden. */
 function makeComment(overrides: Partial<ListedCommentJson> = {}): ListedCommentJson {
@@ -31,7 +35,7 @@ function makeComment(overrides: Partial<ListedCommentJson> = {}): ListedCommentJ
     authorDisplayName: "Tester A",
     body: "Some words",
     createdAt: "2026-07-05T11:00:00.000Z",
-    subjectType: "docs",
+    subjectType: CommentSubjectType.Docs,
     subjectKey: "getting-started",
     reported: false,
     ...overrides,
@@ -43,7 +47,7 @@ function makeCounts(overrides: Partial<CommentCountsJson> = {}): CommentCountsJs
   return {
     total: 0,
     matching: 0,
-    subjects: { blog: 0, docs: 0 },
+    subjects: { [CommentSubjectType.Blog]: 0, [CommentSubjectType.Docs]: 0 },
     flags: {
       [CommentFlag.Reported]: 0,
       [CommentFlag.Edited]: 0,
@@ -233,7 +237,7 @@ describe("AdminComments", () => {
     serve([makeComment()], {
       total: 5,
       matching: 5,
-      subjects: { blog: 4, docs: 1 },
+      subjects: { [CommentSubjectType.Blog]: 4, [CommentSubjectType.Docs]: 1 },
       flags: {
         [CommentFlag.Reported]: 1,
         [CommentFlag.Edited]: 3,
@@ -269,7 +273,9 @@ describe("AdminComments", () => {
       [CommentFlag.Reply]: 1,
       [CommentFlag.Deleted]: 1,
     };
-    serve([makeComment({ id: 2 }), makeComment({ id: 1, subjectType: "blog" })], { flags });
+    serve([makeComment({ id: 2 }), makeComment({ id: 1, subjectType: CommentSubjectType.Blog })], {
+      flags,
+    });
     await renderList();
 
     fireEvent.click(screen.getByRole("radio", { name: "Blog" }));
@@ -279,14 +285,16 @@ describe("AdminComments", () => {
     await waitFor(() => expect(listedIds()).toEqual([1]));
     expect(lastFilter()).toEqual({
       search: "",
-      subjectType: "blog",
+      subjectType: CommentSubjectType.Blog,
       flags: [CommentFlag.Reported, CommentFlag.Edited],
     });
     expect(screen.getByTestId("list-count")).toHaveTextContent(/^1 of 2$/);
   });
 
   it("keeps the filter for more pages and after a purge", async () => {
-    const blog = [5, 4, 3, 2].map((id) => makeComment({ id, subjectType: "blog" }));
+    const blog = [5, 4, 3, 2].map((id) =>
+      makeComment({ id, subjectType: CommentSubjectType.Blog }),
+    );
     serve([makeComment({ id: 6 }), ...blog]);
     await renderList();
     fireEvent.click(screen.getByRole("radio", { name: "Blog" }));
@@ -305,7 +313,11 @@ describe("AdminComments", () => {
     ["a list", () => fireEvent.click(screen.getByRole("radio", { name: "Docs" }))],
     ["a next page", () => fireEvent.click(showMoreButton())],
   ])("drops %s that arrives after the filter has changed", async (_, ask) => {
-    serve([4, 3, 2].map((id) => makeComment({ id })).concat(makeComment({ subjectType: "blog" })));
+    serve(
+      [4, 3, 2]
+        .map((id) => makeComment({ id }))
+        .concat(makeComment({ subjectType: CommentSubjectType.Blog })),
+    );
     await renderList();
 
     let answer = () => {};

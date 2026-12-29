@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { getPostAuthor } from "@/lib/blog";
+import { CommentSubjectType } from "@/lib/comments/subject";
 import { getMarkdownPage, getMarkdownSlugs } from "@/lib/markdown";
 import { blogPostMetadata } from "@/lib/metadata";
 import { blogPostingJsonLd } from "@/lib/structured-data";
@@ -48,7 +49,7 @@ export default async function BlogSlugPage({ params }: Props) {
       <JsonLd data={blogPostingJsonLd({ title, description, date, updated, author, path })} />
       <Byline author={author} date={date} updated={updated} />
       <MarkdownArticle html={page.contentHtml!} />
-      <CommentThread subject={{ type: "blog", key: slug }} />
+      <CommentThread subject={{ type: CommentSubjectType.Blog, key: slug }} />
     </div>
   );
 }

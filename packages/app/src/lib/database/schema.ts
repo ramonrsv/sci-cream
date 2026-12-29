@@ -16,7 +16,7 @@ import {
   timestamp,
 } from "drizzle-orm/pg-core";
 
-import { COMMENT_SUBJECT_TYPES } from "@/lib/comments/subject";
+import { CommentSubjectType } from "@/lib/comments/subject";
 import { AnnouncementAudience } from "@/lib/notifications/announcement-audience";
 import { CommentNotificationKind } from "@/lib/notifications/comment-notification-kind";
 import { Rating } from "@/lib/rating";
@@ -195,8 +195,8 @@ export const batchRecipesTable = pgTable(
 export type BatchRecipeInsert = typeof batchRecipesTable.$inferInsert;
 export type BatchRecipeSelect = typeof batchRecipesTable.$inferSelect;
 
-/** PostgreSQL enum type for what a comment thread hangs off, from `COMMENT_SUBJECT_TYPES`. */
-export const commentSubjectTypeEnum = pgEnum("comment_subject_type", COMMENT_SUBJECT_TYPES);
+/** PostgreSQL enum type for what a comment thread hangs off, from `CommentSubjectType`. */
+export const commentSubjectTypeEnum = pgEnum("comment_subject_type", CommentSubjectType);
 
 /**
  * Drizzle ORM table definition for a public comment on a blog post or docs page.

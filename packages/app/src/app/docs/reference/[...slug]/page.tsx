@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { CommentSubjectType } from "@/lib/comments/subject";
 import { docsHref } from "@/lib/docs";
 import { getDocsNav } from "@/lib/docs-nav";
 import { getReferenceChapterSlugs, getReferencePage } from "@/lib/docs-reference";
@@ -41,7 +42,7 @@ export default async function ReferenceChapterPage({ params }: Props) {
     <>
       <JsonLd data={docsBreadcrumbJsonLd(await getDocsNav(), page.slug)} />
       <MarkdownArticle html={page.contentHtml!} />
-      <CommentThread subject={{ type: "docs", key: page.slug }} />
+      <CommentThread subject={{ type: CommentSubjectType.Docs, key: page.slug }} />
     </>
   );
 }

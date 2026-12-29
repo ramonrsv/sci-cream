@@ -18,6 +18,7 @@ vi.mock("@/lib/auth", () => ({
 
 const { fetchAdminTotals, fetchOpenReportCount } = await import("@/lib/data/admin");
 const { NEW_WINDOW_DAYS } = await import("@/lib/admin");
+const { CommentSubjectType } = await import("@/lib/comments/subject");
 const { DataError } = await import("@/lib/result");
 const {
   batchesTable,
@@ -68,7 +69,13 @@ async function insertUser(tx: Transaction, name: string, createdAt: Date, isAdmi
 async function insertComment(tx: Transaction, author: number, createdAt: Date) {
   const [comment] = await tx
     .insert(commentsTable)
-    .values({ subjectType: "docs", subjectKey: "overview", author, body: "text", createdAt })
+    .values({
+      subjectType: CommentSubjectType.Docs,
+      subjectKey: "overview",
+      author,
+      body: "text",
+      createdAt,
+    })
     .returning();
   return comment.id;
 }
