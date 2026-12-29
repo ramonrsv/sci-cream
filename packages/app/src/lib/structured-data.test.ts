@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import type { DocsNavNode } from "@/lib/docs";
 import {
+  articleJsonLd,
   blogPostingJsonLd,
   breadcrumbJsonLd,
   docsBreadcrumbJsonLd,
@@ -83,6 +84,31 @@ describe("docsBreadcrumbJsonLd", () => {
     expect(() => docsBreadcrumbJsonLd(NAV, "unlisted")).toThrow(
       'content/docs/_nav.json does not list "unlisted"',
     );
+  });
+});
+
+describe("articleJsonLd", () => {
+  it("credits an article to its author, published by the site, with only the dates it has", () => {
+    expect(
+      articleJsonLd({
+        title: "Sugars",
+        description: "Sweet.",
+        updated: "2026-06-15",
+        author: { name: "Jane Doe", url: "https://example.com/jane" },
+        path: "/docs/reference/sweeteners/sugars",
+      }),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: "Sugars",
+      description: "Sweet.",
+      dateModified: "2026-06-15",
+      url: `${SITE}/docs/reference/sweeteners/sugars`,
+      mainEntityOfPage: `${SITE}/docs/reference/sweeteners/sugars`,
+      image: `${SITE}/opengraph-image?v=1`,
+      author: { "@type": "Person", name: "Jane Doe", url: "https://example.com/jane" },
+      publisher: { "@type": "Organization", name: "Sci-Cream", url: `${SITE}/` },
+    });
   });
 });
 

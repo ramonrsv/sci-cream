@@ -3,6 +3,7 @@ import { REFERENCE_ROOT, referenceChapter } from "@workspace/sci-cream/reference
 
 import { docsHref } from "@/lib/docs";
 import {
+  getChapterAuthor,
   getReferenceChapterSlugs,
   getReferenceDocsSlugs,
   getReferencePage,
@@ -17,6 +18,17 @@ import {
 //
 // Reads the real chapters the crate's `gen:reference` cut, through the package's `./reference`.
 // ---------------------------------------------------------------------------
+
+/** The Sugars chapter's frontmatter, dated as the crate dates it. */
+function sugarsFrontmatter() {
+  const chapter = referenceChapter("sweeteners/sugars");
+  return {
+    title: "Sugars",
+    description: chapter?.description,
+    author: "ramon-sibello",
+    updated: chapter?.updated,
+  };
+}
 
 /** The ids a page's HTML carries, which a link's fragment must name to land. */
 function idsIn(html: string): Set<string> {
@@ -54,11 +66,14 @@ describe("getReferenceSummaries", () => {
     expect(summaries.map(({ slug }) => slug)).toEqual(getReferenceDocsSlugs());
     expect(summaries[1]).toEqual({
       slug: "reference/sweeteners/sugars",
-      frontmatter: {
-        title: "Sugars",
-        description: referenceChapter("sweeteners/sugars")?.description,
-      },
+      frontmatter: sugarsFrontmatter(),
     });
+  });
+
+  it("dates every chapter by its last revision", () => {
+    for (const { slug, frontmatter } of getReferenceSummaries()) {
+      expect(frontmatter.updated, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
   });
 });
 
@@ -67,10 +82,7 @@ describe("getReferencePage", () => {
     const page = await getReferencePage("sweeteners/sugars");
 
     expect(page?.slug).toBe("reference/sweeteners/sugars");
-    expect(page?.frontmatter).toEqual({
-      title: "Sugars",
-      description: referenceChapter("sweeteners/sugars")?.description,
-    });
+    expect(page?.frontmatter).toEqual(sugarsFrontmatter());
     expect(page?.headings?.[0]).toEqual({ id: "sugars", text: "Sugars", level: 1 });
     expect(page?.contentHtml).toMatch(/^<h1 id="sugars">Sugars<a class="heading-permalink"/);
   });
@@ -88,6 +100,23 @@ describe("getReferencePage", () => {
     expect(await getReferencePage("no-such-chapter")).toBeUndefined();
     // A docs slug names no chapter within the Reference
     expect(await getReferencePage("reference/sweeteners/sugars")).toBeUndefined();
+  });
+});
+
+describe("getChapterAuthor", () => {
+  it("finds every chapter's author in the app's authors file", () => {
+    for (const chapter of getReferenceSummaries()) {
+      expect(getChapterAuthor(chapter).name, chapter.slug).not.toBe("");
+    }
+  });
+
+  it("throws, naming the chapter, for an author the authors file doesn't list", () => {
+    const [chapter] = getReferenceSummaries();
+    const frontmatter = { ...chapter.frontmatter, author: "john-doe" };
+    expect(() => getChapterAuthor({ ...chapter, frontmatter })).toThrow(
+      'content/_authors.json does not list "john-doe", named by ' +
+        "the crate's docs/_chapters.json for reference/sweeteners",
+    );
   });
 });
 

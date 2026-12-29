@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import type { BlogAuthor } from "@/lib/blog";
+import type { ArticleCredit, Author } from "@/lib/authors";
 import type { MarkdownPage } from "@/lib/markdown";
 import { OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
@@ -47,10 +47,11 @@ export function markdownPageMetadata(section: string, page: MarkdownPage, path: 
   return draft ? { ...metadata, robots: { index: false } } : metadata;
 }
 
-/** A blog post's metadata: a markdown page's, as an article by `author`, with its dates. */
-export function blogPostMetadata(post: MarkdownPage, author: BlogAuthor, path: string): Metadata {
-  const metadata = markdownPageMetadata("blog", post, path);
-  const { date, updated } = post.frontmatter;
+/** A page's `metadata` as an article's: by its author, with the dates it has. */
+export function articleMetadata(
+  metadata: Metadata,
+  { author, date, updated }: ArticleCredit,
+): Metadata {
   return {
     ...metadata,
     authors: { name: author.name, url: author.url },
@@ -63,4 +64,10 @@ export function blogPostMetadata(post: MarkdownPage, author: BlogAuthor, path: s
       authors: author.url ?? author.name,
     },
   };
+}
+
+/** A blog post's metadata: a markdown page's, as an article by `author`, with its dates. */
+export function blogPostMetadata(post: MarkdownPage, author: Author, path: string): Metadata {
+  const { date, updated } = post.frontmatter;
+  return articleMetadata(markdownPageMetadata("blog", post, path), { author, date, updated });
 }

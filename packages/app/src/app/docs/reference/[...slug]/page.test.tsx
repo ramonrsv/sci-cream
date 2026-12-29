@@ -5,8 +5,8 @@ import { render, screen, cleanup } from "@testing-library/react";
 
 import { readJsonLd } from "@/__tests__/unit/json-ld";
 import type { DocsNavNode } from "@/lib/docs";
-import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { articleMetadata, pageMetadata } from "@/lib/metadata";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 
 const mockNotFound = vi.fn(() => {
   throw new Error("NEXT_NOT_FOUND");
@@ -30,7 +30,11 @@ vi.mock("@/lib/docs-nav", () => ({
   ),
 }));
 
+const AUTHOR = vi.hoisted(() => ({ name: "Jane Doe", url: "https://example.com/jane" }));
+
+// Each chapter is credited to the one author; `lib/docs-reference.test.ts` covers the lookup
 vi.mock("@/lib/docs-reference", () => ({
+  getChapterAuthor: vi.fn(() => AUTHOR),
   getReferencePage: vi.fn(),
   getReferenceChapterSlugs: vi.fn(),
 }));
@@ -48,14 +52,20 @@ const {
   generateStaticParams,
   generateMetadata,
 } = await import("./page");
-const { getReferencePage, getReferenceChapterSlugs } = await import("@/lib/docs-reference");
+const { getChapterAuthor, getReferencePage, getReferenceChapterSlugs } =
+  await import("@/lib/docs-reference");
 
 afterEach(() => cleanup());
 
 /** The Sugars chapter, as `getReferencePage` renders it: under its docs slug. */
 const SUGARS = {
   slug: "reference/sweeteners/sugars",
-  frontmatter: { title: "Sugars", description: "Mono- and disaccharides." },
+  frontmatter: {
+    title: "Sugars",
+    description: "Mono- and disaccharides.",
+    author: "jane-doe",
+    updated: "2026-06-15",
+  },
   contentHtml: '<h1 id="sugars">Sugars</h1><p>Sweet.</p>',
   headings: [{ id: "sugars", text: "Sugars", level: 1 }],
 };
@@ -82,16 +92,15 @@ describe("generateStaticParams", () => {
 // ---------------------------------------------------------------------------
 
 describe("generateMetadata", () => {
-  it("returns the chapter's title and description, joining nested segments back", async () => {
+  it("describes the chapter as its author's article, joining nested segments back", async () => {
     vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
     const metadata = await generateMetadata(sugarsParams());
-    expect(metadata).toEqual(
-      pageMetadata({
-        title: "Sugars",
-        description: "Mono- and disaccharides.",
-        path: "/docs/reference/sweeteners/sugars",
-      }),
-    );
+    const page = pageMetadata({
+      title: "Sugars",
+      description: "Mono- and disaccharides.",
+      path: "/docs/reference/sweeteners/sugars",
+    });
+    expect(metadata).toEqual(articleMetadata(page, { author: AUTHOR, updated: "2026-06-15" }));
     expect(getReferencePage).toHaveBeenCalledWith("sweeteners/sugars");
   });
 
@@ -116,6 +125,18 @@ describe("ReferenceChapterPage", () => {
     expect(getReferencePage).toHaveBeenCalledWith("sweeteners/sugars");
   });
 
+  it("credits the chapter's author, and dates its last revision, above it", async () => {
+    vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
+
+    render(await ReferenceChapterPage(sugarsParams()));
+    const author = screen.getByRole("link", { name: "Jane Doe" });
+    expect(author).toHaveAttribute("href", AUTHOR.url);
+    expect(author.closest("p")).toHaveTextContent(/^By Jane Doe · Updated 2026-06-15$/);
+    const position = author.compareDocumentPosition(screen.getByRole("article"));
+    expect(position).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(getChapterAuthor).toHaveBeenCalledWith(SUGARS);
+  });
+
   // Keyed on the docs slug, so the thread's sign-in link returns to the chapter's own route
   it("mounts the comment thread keyed on the chapter's docs slug", async () => {
     vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
@@ -127,7 +148,7 @@ describe("ReferenceChapterPage", () => {
     );
   });
 
-  it("gives search engines the chapter's breadcrumbs, through the contents", async () => {
+  it("gives search engines its breadcrumbs, through the contents, and its credit", async () => {
     vi.mocked(getReferencePage).mockResolvedValue(SUGARS);
 
     const { container } = render(await ReferenceChapterPage(sugarsParams()));
@@ -138,6 +159,13 @@ describe("ReferenceChapterPage", () => {
         { name: "Sweeteners", path: "/docs/reference/sweeteners" },
         { name: "Sugars", path: "/docs/reference/sweeteners/sugars" },
       ]),
+      articleJsonLd({
+        title: "Sugars",
+        description: "Mono- and disaccharides.",
+        updated: "2026-06-15",
+        author: AUTHOR,
+        path: "/docs/reference/sweeteners/sugars",
+      }),
     ]);
   });
 

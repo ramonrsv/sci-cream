@@ -8,6 +8,10 @@ export type ReferenceChapter = {
   slug: string;
   /** Its heading's text. */
   title: string;
+  /** Its author, by their key in the app's `content/_authors.json`. */
+  author: string;
+  /** The date of its last substantive revision, `YYYY-MM-DD`. */
+  updated: string;
   /** One line on what it covers. */
   description: string;
   /** Its HTML, from its heading, as an `h1`, to its footnotes. */

@@ -5,7 +5,7 @@
  * (`lib/reference.ts`), and writes them to the gitignored `docs/generated/reference/`, which
  * `src/ts/` serves to the app:
  *   - `chapters.json`, through the `./reference` entry: the route root, and each chapter's slug,
- *     title, description, and HTML
+ *     title, author, last revision, description, and HTML
  *   - `anchors.json`, through the main entry's `referenceAnchorUrl`: the URL of every anchor a
  *     chapter defines, by id
  *

@@ -35,6 +35,11 @@ describe("Byline", () => {
     expect(container).toHaveTextContent(/^By Jane Doe · 2026-05-01$/);
   });
 
+  it("shows only the last revision for an article without a publication date", () => {
+    const { container } = render(<Byline author={JANE} updated="2026-06-15" />);
+    expect(container).toHaveTextContent(/^By Jane Doe · Updated 2026-06-15$/);
+  });
+
   it("shows no date for a post that has none", () => {
     const { container } = render(<Byline author={JANE} />);
     expect(container).toHaveTextContent(/^By Jane Doe$/);

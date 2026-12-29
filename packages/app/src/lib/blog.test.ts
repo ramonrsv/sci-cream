@@ -11,7 +11,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   readFileSyncSpy.mockImplementation((file: unknown) => {
     const name = String(file);
-    if (!name.endsWith("content/blog/_authors.json")) throw new Error(`ENOENT: ${name}`);
+    if (!name.endsWith("content/_authors.json")) throw new Error(`ENOENT: ${name}`);
     return JSON.stringify({ "jane-doe": JANE, anon: { name: "Anonymous" } });
   });
 });
@@ -36,7 +36,7 @@ describe("getPostAuthor", () => {
 
   it("throws, naming the file, for an author the authors file doesn't list", () => {
     expect(() => getPostAuthor(post("john-doe"))).toThrow(
-      'content/blog/_authors.json does not list "john-doe", named by content/blog/hello.md',
+      'content/_authors.json does not list "john-doe", named by content/blog/hello.md',
     );
   });
 

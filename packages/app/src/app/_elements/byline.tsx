@@ -1,15 +1,7 @@
-import type { BlogAuthor } from "@/lib/blog";
+import type { ArticleCredit } from "@/lib/authors";
 
-interface Props {
-  author: BlogAuthor;
-  /** Publication date, `YYYY-MM-DD`. */
-  date?: string;
-  /** Last substantive revision, `YYYY-MM-DD`, if any. */
-  updated?: string;
-}
-
-/** A post's credit line: its author, linked to their page where they have one, and its dates. */
-export function Byline({ author, date, updated }: Props) {
+/** An article's credit line: its author, linked to their page if they have one, and its dates. */
+export function Byline({ author, date, updated }: ArticleCredit) {
   const name = author.url ? (
     <a href={author.url} rel="author" className="underline-offset-4 hover:underline">
       {author.name}

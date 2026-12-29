@@ -38,13 +38,16 @@ sets the <a href="index.html#pod" title="mod sci_cream::docs">POD</a>.</p>
 <li id="fn3"><p><a href="https://example.org/three">Three</a>.&nbsp;<a href="#fnref3">↩</a></p></li>
 </ol></div>`;
 
+/** What credits and dates each chapter of {@link MANIFEST}. */
+const CREDIT = { author: "jane-doe", updated: "2026-06-15" };
+
 const MANIFEST: ReferenceManifest = {
   root: "/docs/reference",
   omit: ["contents"],
   chapters: [
-    { id: "sweet", slug: "sweet", description: "Sweet things." },
-    { id: "sugar", slug: "sweet/sugar", description: "Sugar." },
-    { id: "sour", slug: "sour", description: "Sour things." },
+    { id: "sweet", slug: "sweet", ...CREDIT, description: "Sweet things." },
+    { id: "sugar", slug: "sweet/sugar", ...CREDIT, description: "Sugar." },
+    { id: "sour", slug: "sour", ...CREDIT, description: "Sour things." },
   ],
 };
 
@@ -79,6 +82,17 @@ describe("buildReference", () => {
       ["sour", "Sour", "Sour things."],
     ]);
     expect(chapters.map(({ html }) => html).join("")).not.toContain("Contents");
+  });
+
+  test("gives each chapter the author and last revision the manifest does", () => {
+    const [sweet, sugar, sour] = MANIFEST.chapters;
+    const revised = { ...sugar, author: "john-doe", updated: "2026-07-01" };
+    const { chapters } = cut({ ...MANIFEST, chapters: [sweet, revised, sour] }).reference;
+    expect(chapters.map(({ author, updated }) => [author, updated])).toEqual([
+      ["jane-doe", "2026-06-15"],
+      ["john-doe", "2026-07-01"],
+      ["jane-doe", "2026-06-15"],
+    ]);
   });
 
   test("makes each chapter's heading its h1, shifting its subheadings to match", () => {
@@ -179,7 +193,10 @@ describe("buildReference", () => {
   test("throws for a heading listed but not on the page", () => {
     const manifest = {
       ...MANIFEST,
-      chapters: [...MANIFEST.chapters, { id: "salty", slug: "salty", description: "Salt." }],
+      chapters: [
+        ...MANIFEST.chapters,
+        { id: "salty", slug: "salty", ...CREDIT, description: "Salt." },
+      ],
     };
     expect(() => cut(manifest)).toThrow(/#salty isn't on the page/);
   });
@@ -198,6 +215,20 @@ describe("buildReference", () => {
     const [sweet, sugar, sour] = MANIFEST.chapters;
     const manifest = { ...MANIFEST, chapters: [sweet, { ...sugar, slug: "sweets/sugar" }, sour] };
     expect(() => cut(manifest)).toThrow(/sweets\/sugar nests under sweets, which isn't a chapter/);
+  });
+
+  test("throws for a chapter without an author", () => {
+    const [sweet, sugar, sour] = MANIFEST.chapters;
+    const manifest = { ...MANIFEST, chapters: [sweet, { ...sugar, author: "" }, sour] };
+    expect(() => cut(manifest)).toThrow(/sweet\/sugar has no author/);
+  });
+
+  test("throws for a chapter without the date of its last revision", () => {
+    const [sweet, sugar, sour] = MANIFEST.chapters;
+    for (const updated of ["", "June 15, 2026", "2026-6-15"]) {
+      const manifest = { ...MANIFEST, chapters: [sweet, { ...sugar, updated }, sour] };
+      expect(() => cut(manifest), updated).toThrow(/sweet\/sugar has no "updated" date/);
+    }
   });
 
   test("throws for an id two chapters define", () => {

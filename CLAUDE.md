@@ -337,13 +337,13 @@ raw HTML left in an entry's comments is a hard error.
 pass. CI's `gen_check` runs `gen:data:check`, which validates the pairing and the tracked `min/`.
 
 `gen:reference` cuts the rendered `docs` page into the app's Reference, a chapter at each heading
-`docs/_chapters.json` lists, with its route and description (`lib/reference.ts`). Links
-between chapters go to the route of the chapter owning their anchor, links to an entry's section to
-the app's page for it, API links to `/rustdoc/`, and footnotes are renumbered per chapter. An `h2`
-the manifest neither lists nor omits, or a link to an anchor no chapter owns, from the docs page or
-an API item's, as `crate::docs#pod` in a doc comment, is a hard error, so a new `docs/*.md` file
-needs an entry. It reads the docs `gen:data` builds, so `gen:all`, `build:package`, and
-`gen_check` run it after that.
+`docs/_chapters.json` lists, with its route, author, last revision, and description
+(`lib/reference.ts`). Links between chapters go to the route of the chapter owning their anchor,
+links to an entry's section to the app's page for it, API links to `/rustdoc/`, and footnotes are
+renumbered per chapter. An `h2` the manifest neither lists nor omits, or a link to an anchor no
+chapter owns, from the docs page or an API item's, as `crate::docs#pod` in a doc comment, is a hard
+error, so a new `docs/*.md` file needs an entry. It reads the docs `gen:data` builds, so `gen:all`,
+`build:package`, and `gen_check` run it after that.
 
 An image in `docs/*.md` uses its full site URL, `https://www.sci-cream.ca/images/reference/x.svg`,
 for docs.rs to load, and its file goes in the app's `public/images/reference/`. Never rename or
@@ -528,11 +528,13 @@ to keep the word. Each file drops only its own directory's word: the batch-build
 - **`app/blog/`**, **`app/docs/`** — markdown-rendered content. `app/docs/reference/` serves the
   crate's Reference instead, its chapters' HTML rendered by `lib/docs-reference.ts`. Its one entry
   in `content/docs/_nav.json`, `reference`, places it and its chapters in the contents. A post's
-  frontmatter `author` is its key in `content/blog/_authors.json`, and `updated` the date of its
-  last substantive revision, which its byline, structured data, and Open Graph tags all show. A
-  page's frontmatter `description` is its search snippet: aim for 140 to 160 characters, since
-  Google cuts it at about 160, with what matters most in the first 120, where mobile cuts it. A
-  page citing `[^N]` gets the crate's bibliography entry appended by `getMarkdownPage`.
+  `author`, in its frontmatter, and a Reference chapter's, in the crate's `docs/_chapters.json`, is
+  a key in `content/_authors.json`, and `updated` the date of its last substantive revision, which
+  its byline, structured data, and Open Graph tags all show. Set `updated` by hand when a claim,
+  value, or source changes, not for a typo, link, heading, or layout. The other docs pages have no
+  byline. A page's frontmatter `description` is its search snippet: aim for 140 to 160 characters,
+  since Google cuts it at about 160, with what matters most in the first 120, where mobile cuts it.
+  A page citing `[^N]` gets the crate's bibliography entry appended by `getMarkdownPage`.
 
 #### UI layering pattern
 

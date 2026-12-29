@@ -3,7 +3,7 @@
  * Their URLs are absolute, as JSON-LD has no base to resolve a relative one against.
  */
 
-import type { BlogAuthor } from "@/lib/blog";
+import type { ArticleCredit } from "@/lib/authors";
 import { DOCS_TITLE, docsHref, findDocsTrail, type DocsNavNode } from "@/lib/docs";
 import { absoluteUrl, OG_IMAGE, SITE_NAME } from "@/lib/site";
 import { verifyDefined } from "@/lib/util";
@@ -14,7 +14,7 @@ export type JsonLdObject = Record<string, unknown>;
 /** The vocabulary every object here is drawn from. */
 const CONTEXT = "https://schema.org";
 
-/** The site, as the publisher of its posts. */
+/** The site, as the publisher of its articles. */
 const PUBLISHER = { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") };
 
 /** The site itself, for its home page: search results take the site name from this. */
@@ -66,28 +66,23 @@ export function docsBreadcrumbJsonLd(nav: DocsNavNode[], slug: string): JsonLdOb
   ]);
 }
 
-/** What a post says about itself, from its frontmatter, and its route. */
-export interface PostProps {
+/** What an article says about itself, its credit included, and its route. */
+export interface ArticleProps extends ArticleCredit {
   title: string;
   description?: string;
-  /** Publication date, `YYYY-MM-DD`. */
-  date?: string;
-  /** Last substantive revision, `YYYY-MM-DD`, if any. */
-  updated?: string;
-  author: BlogAuthor;
   path: string;
 }
 
-/** A blog post by its author, published by the site, with the image its link preview shows. */
-export function blogPostingJsonLd(post: PostProps): JsonLdObject {
-  const { title, description, date, updated, author, path } = post;
+/** An article by its author, published by the site, with the image its link preview shows. */
+export function articleJsonLd(article: ArticleProps): JsonLdObject {
+  const { title, description, date, updated, author, path } = article;
   return {
     "@context": CONTEXT,
-    "@type": "BlogPosting",
+    "@type": "Article",
     headline: title,
     description,
     datePublished: date,
-    // A post never revised was last modified when it was published
+    // An article never revised was last modified when it was published
     dateModified: updated ?? date,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
@@ -95,4 +90,9 @@ export function blogPostingJsonLd(post: PostProps): JsonLdObject {
     author: { "@type": "Person", name: author.name, url: author.url },
     publisher: PUBLISHER,
   };
+}
+
+/** A blog post, as {@link articleJsonLd} describes an article. */
+export function blogPostingJsonLd(post: ArticleProps): JsonLdObject {
+  return { ...articleJsonLd(post), "@type": "BlogPosting" };
 }

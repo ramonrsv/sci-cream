@@ -11,6 +11,7 @@ import {
   type ReferenceChapter,
 } from "@workspace/sci-cream/reference";
 
+import { getAuthor, type Author } from "@/lib/authors";
 import { renderHtml, type Frontmatter, type MarkdownPage } from "@/lib/markdown";
 
 /** Docs slug of the Reference's index, which every chapter's docs slug nests under. */
@@ -24,18 +25,32 @@ export const REFERENCE_FRONTMATTER = {
     "freezing point depression, stabilizers, emulsifiers, and cocoa.",
 } satisfies Frontmatter;
 
-/** A page of the Reference, whose description, unlike a markdown file's, is always given. */
-export type ReferencePage = MarkdownPage & { frontmatter: { description: string } };
+/** What a chapter's frontmatter always gives, unlike a markdown file's. */
+type ChapterFrontmatter = Frontmatter &
+  Required<Pick<Frontmatter, "description" | "author" | "updated">>;
+
+/** A chapter of the Reference as a docs page. */
+export type ReferencePage = MarkdownPage & { frontmatter: ChapterFrontmatter };
 
 /** A chapter's docs slug, from its slug within the Reference: `reference/sweeteners/sugars`. */
 function docsSlug(slug: string): string {
   return `${REFERENCE_SLUG}/${slug}`;
 }
 
-/** A chapter rendered as a docs page, under its docs slug. */
+/** A chapter as a docs page's summary, under its docs slug. */
+function summarizeChapter(chapter: ReferenceChapter): ReferencePage {
+  const { slug, title, description, author, updated } = chapter;
+  return { slug: docsSlug(slug), frontmatter: { title, description, author, updated } };
+}
+
+/** A chapter rendered as a docs page. */
 async function renderChapter(chapter: ReferenceChapter): Promise<ReferencePage> {
-  const { slug, title, description, html } = chapter;
-  return { slug: docsSlug(slug), frontmatter: { title, description }, ...(await renderHtml(html)) };
+  return { ...summarizeChapter(chapter), ...(await renderHtml(chapter.html)) };
+}
+
+/** The author of `chapter`, whom the authors file must list. */
+export function getChapterAuthor({ slug, frontmatter }: ReferencePage): Author {
+  return getAuthor(frontmatter.author, `the crate's docs/_chapters.json for ${slug}`);
 }
 
 /** Each chapter's slug within the Reference, `sweeteners/sugars`, in table-of-contents order. */
@@ -49,11 +64,8 @@ export function getReferenceDocsSlugs(): string[] {
 }
 
 /** Each chapter as a page summary, as `getMarkdownSummaries` gives the markdown pages. */
-export function getReferenceSummaries(): MarkdownPage[] {
-  return referenceChapters.map(({ slug, title, description }) => ({
-    slug: docsSlug(slug),
-    frontmatter: { title, description },
-  }));
+export function getReferenceSummaries(): ReferencePage[] {
+  return referenceChapters.map(summarizeChapter);
 }
 
 /** The chapter at `slug` within the Reference as a docs page, or `undefined` if there is none. */

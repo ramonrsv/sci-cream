@@ -5,61 +5,85 @@
     {
       "id": "sweeteners",
       "slug": "sweeteners",
+      "author": "ramon-sibello",
+      "updated": "2026-12-27",
       "description": "Sweeteners in ice cream and their sweetening power, POD and absolute POD, leading to the chapters on sugars, polyols, artificial sweeteners, fibers, and glucose syrups."
     },
     {
       "id": "sugars",
       "slug": "sweeteners/sugars",
+      "author": "ramon-sibello",
+      "updated": "2026-12-27",
       "description": "Sugars in ice cream: how sucrose, dextrose, fructose, lactose, and invert sugar differ in sweetness, freezing point depression, and ice crystal control."
     },
     {
       "id": "polyols",
       "slug": "sweeteners/polyols",
+      "author": "ramon-sibello",
+      "updated": "2026-12-27",
       "description": "Sugar alcohols like erythritol, maltitol, sorbitol, and xylitol in ice cream: reduced-calorie bulk sweeteners, unlike high-intensity artificial ones."
     },
     {
       "id": "artificial-sweeteners",
       "slug": "sweeteners/artificial-sweeteners",
+      "author": "ramon-sibello",
+      "updated": "2026-05-02",
       "description": "High-intensity sweeteners like sucralose, aspartame, and stevia in ice cream: sweetness without the bulk or functional properties of sugar."
     },
     {
       "id": "fibers",
       "slug": "sweeteners/fibers",
+      "author": "ramon-sibello",
+      "updated": "2026-05-05",
       "description": "Soluble fibers like inulin and oligofructose in ice cream, as substitutes for sugars and fats, with health benefits of their own."
     },
     {
       "id": "glucose-syrups-and-powders",
       "slug": "sweeteners/glucose-syrups-and-powders",
+      "author": "ramon-sibello",
+      "updated": "2026-08-31",
       "description": "Glucose syrups and powders in ice cream: starch hydrolysis, dextrose equivalent (DE), retail corn syrup names, and their sweetness values."
     },
     {
       "id": "dairy",
       "slug": "dairy",
+      "author": "ramon-sibello",
+      "updated": "2026-10-21",
       "description": "Milk fat and milk solids non-fat (MSNF) in ice cream: what each brings to richness, body, and texture, and how a dairy ingredient's full composition is built."
     },
     {
       "id": "milk-proteins",
       "slug": "dairy/milk-proteins",
+      "author": "ramon-sibello",
+      "updated": "2026-10-21",
       "description": "Casein and whey: how milk proteins emulsify fat, stabilize air cells, and build body in ice cream, and why dairy protein values are crude rather than true protein."
     },
     {
       "id": "freezing-point-depression",
       "slug": "freezing-point-depression",
+      "author": "ramon-sibello",
+      "updated": "2026-12-27",
       "description": "How sugars and salts lower ice cream's freezing point: PAC, AFP, FPDF and SE, absolute PAC, the freezing curve, and Corvitto's hardness factor."
     },
     {
       "id": "stabilizers",
       "slug": "stabilizers",
+      "author": "ramon-sibello",
+      "updated": "2026-12-21",
       "description": "Stabilizers in ice cream: hydrocolloids like locust bean gum, guar, carrageenan, and gelatin that control ice crystal formation, mix viscosity, and melting."
     },
     {
       "id": "emulsifiers",
       "slug": "emulsifiers",
+      "author": "ramon-sibello",
+      "updated": "2026-09-01",
       "description": "Emulsifiers in ice cream, from egg yolk lecithin to mono- and diglycerides, which displace milk proteins so fat partially coalesces, for smaller air cells and slower melting."
     },
     {
       "id": "cocoa",
       "slug": "cocoa",
+      "author": "ramon-sibello",
+      "updated": "2026-11-23",
       "description": "Cocoa in chocolate ice cream: cocoa solids, cocoa butter, and cocoa solids non-fat in chocolate and cocoa powder, and what Dutch processing changes."
     }
   ]

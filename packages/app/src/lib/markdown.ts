@@ -41,9 +41,9 @@ export interface Frontmatter {
   description?: string;
   /** A blog post's publication date, `YYYY-MM-DD`. */
   date?: string;
-  /** A blog post's last substantive revision, `YYYY-MM-DD`, once it has one. */
+  /** The last substantive revision, `YYYY-MM-DD`, of a Reference chapter or a revised post. */
   updated?: string;
-  /** A blog post's author, by their key in `content/blog/_authors.json`. */
+  /** A blog post's or Reference chapter's author, by their key in `content/_authors.json`. */
   author?: string;
   [key: string]: unknown;
 }

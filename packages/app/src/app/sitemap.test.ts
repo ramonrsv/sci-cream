@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 
 import { allRecipeEntries, allSpecEntries, specEntryName } from "@workspace/sci-cream";
 
-import { getReferenceDocsSlugs } from "@/lib/docs-reference";
+import { getReferenceDocsSlugs, getReferenceSummaries } from "@/lib/docs-reference";
 import { builtInAuthors, builtInIngredientPath, builtInRecipePath } from "@/lib/entry-pages";
 import type { MarkdownPage } from "@/lib/markdown";
 
@@ -51,6 +51,16 @@ describe("sitemap", () => {
     const listed = urls();
     for (const slug of getMarkdownSlugs("docs")) expect(listed).toContain(`${SITE}/docs/${slug}`);
     for (const slug of getReferenceDocsSlugs()) expect(listed).toContain(`${SITE}/docs/${slug}`);
+  });
+
+  it("dates every Reference chapter by its last revision", () => {
+    const pages = sitemap();
+    for (const { slug, frontmatter } of getReferenceSummaries()) {
+      expect(pages).toContainEqual({
+        url: `${SITE}/docs/${slug}`,
+        lastModified: frontmatter.updated,
+      });
+    }
   });
 
   it("lists every built-in recipe author's page", () => {

@@ -2,9 +2,9 @@
  * The Reference: the crate's `sci_cream::docs` page, cut into the chapters the app serves.
  *
  * Rustdoc renders the docs as one page, from `docs/*.md`, with every intra-doc link resolved.
- * `docs/_chapters.json` lists the headings that start a chapter, by id, with each
- * chapter's route and description. {@link buildReference} cuts the page there and rewrites what
- * only works on rustdoc's page:
+ * `docs/_chapters.json` lists the headings that start a chapter, by id, with each chapter's route,
+ * author, last revision, and description. {@link buildReference} cuts the page there and rewrites
+ * what only works on rustdoc's page:
  *
  * - A link between chapters goes to the route of the chapter that owns its anchor. A link to a
  *   built-in entry's section on a data page goes to the app's page for it (`entry-links.ts`).
@@ -69,6 +69,10 @@ export interface ManifestChapter {
   id: string;
   /** Its route under the root, such as `sweeteners/sugars`, nested under its parent chapter's. */
   slug: string;
+  /** Its author, by their key in the app's `content/_authors.json`. */
+  author: string;
+  /** The date of its last substantive revision, `YYYY-MM-DD`. */
+  updated: string;
   /** One line on what it covers. */
   description: string;
 }
@@ -79,6 +83,10 @@ export interface ReferenceChapter {
   slug: string;
   /** Its heading's text. */
   title: string;
+  /** Its author, by their key in the app's `content/_authors.json`. */
+  author: string;
+  /** The date of its last substantive revision, `YYYY-MM-DD`. */
+  updated: string;
   /** One line on what it covers. */
   description: string;
   /** Its HTML, from its heading, as an `h1`, to its footnotes. */
@@ -105,6 +113,9 @@ export const SITE_ORIGIN = "https://www.sci-cream.ca";
 
 /** The app's `public/`, which serves the images the docs show. */
 export const APP_PUBLIC_ROOT = path.resolve(PKG_ROOT, "../app/public");
+
+/** A date as the manifest gives it, `YYYY-MM-DD`. */
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** What opens a comment holding HTML for the app alone, the HTML following it. */
 const APP_ONLY = /^\s*app-only:/;
@@ -198,7 +209,10 @@ function backrefs(n: number, count: number): HtmlNode[] {
   ];
 }
 
-/** What's wrong with the manifest on its own: an id or slug listed twice, or an orphaned slug. */
+/**
+ * What's wrong with the manifest on its own: an id or slug listed twice, an orphaned slug, or a
+ * chapter without an author or the date of its last revision.
+ */
 function manifestErrors({ omit, chapters }: ReferenceManifest): string[] {
   const repeated = (values: string[]) => values.filter((value, i) => values.indexOf(value) !== i);
   const slugs = chapters.map(({ slug }) => slug);
@@ -208,6 +222,10 @@ function manifestErrors({ omit, chapters }: ReferenceManifest): string[] {
     ...slugs
       .filter((slug) => slug.includes("/") && !slugs.includes(path.posix.dirname(slug)))
       .map((slug) => `${slug} nests under ${path.posix.dirname(slug)}, which isn't a chapter`),
+    ...chapters.filter(({ author }) => !author).map(({ slug }) => `${slug} has no author`),
+    ...chapters
+      .filter(({ updated }) => !DATE.test(updated))
+      .map(({ slug }) => `${slug} has no "updated" date, as YYYY-MM-DD`),
   ];
 }
 
@@ -399,7 +417,8 @@ export function buildReference(
       html.push(element("div", { className: ["footnotes"] }, list));
     }
     const tree = { type: "root", children: html } as unknown as Parameters<typeof toHtml>[0];
-    return { slug: chapter.slug, title, description: chapter.description, html: toHtml(tree) };
+    const { slug, author, updated, description } = chapter;
+    return { slug, title, author, updated, description, html: toHtml(tree) };
   });
 
   if (errors.length > 0) fail(page, errors);

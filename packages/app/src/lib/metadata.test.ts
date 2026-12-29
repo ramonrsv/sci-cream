@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { blogPostMetadata, markdownPageMetadata, pageMetadata } from "@/lib/metadata";
+import {
+  articleMetadata,
+  blogPostMetadata,
+  markdownPageMetadata,
+  pageMetadata,
+} from "@/lib/metadata";
 
 describe("pageMetadata", () => {
   it("credits the page to its path, for search engines and link previews alike", () => {
@@ -49,6 +54,23 @@ describe("markdownPageMetadata", () => {
     expect(metadata).toEqual({
       ...pageMetadata({ title: "Post", description: "Soon.", path: "/blog/post" }),
       robots: { index: false },
+    });
+  });
+});
+
+describe("articleMetadata", () => {
+  it("credits a page to its author, with only the dates it has", () => {
+    const page = pageMetadata({ title: "Sugars", description: "Sweet.", path: "/a/b" });
+    const jane = { name: "Jane Doe", url: "https://example.com/jane" };
+    expect(articleMetadata(page, { author: jane, updated: "2026-06-15" })).toEqual({
+      ...page,
+      authors: { name: "Jane Doe", url: "https://example.com/jane" },
+      openGraph: {
+        ...page.openGraph,
+        type: "article",
+        modifiedTime: "2026-06-15",
+        authors: "https://example.com/jane",
+      },
     });
   });
 });
