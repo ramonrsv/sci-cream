@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798587729233,
+  "lastUpdate": 1798587737374,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -943838,6 +943838,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.11%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8adc5a2c74f440590665afb77bdd45ab10bf183b",
+          "message": "Write the guide's Balancing page\n\nAdd a page for the Balancing panel: its header and summary, what each\npart of a row shows, and its priorities. A chocolate recipe balanced to\na plain base shows why the flavorings are worth locking, a Low priority\nshows how the balancer gives up a target first, and a Sucrose target\nshows the warning for a target no ingredient can move.\n\nAdd its five shots, list it in the guide and the docs nav, and link it\nfrom the calculator and recipe editor pages.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T17:34:14-05:00",
+          "tree_id": "e1a4741b5c7393a432fea33478e152e2fce5e801",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8adc5a2c74f440590665afb77bdd45ab10bf183b"
+        },
+        "date": 1798587539590,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46091,
+            "range": "±1.39%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 429286,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31729,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 801326,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
