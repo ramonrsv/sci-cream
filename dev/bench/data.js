@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798506226030,
+  "lastUpdate": 1798506438136,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1050530,6 +1050530,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 816,
             "range": "11.47",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0a1c44f0d96fc82a4c3dc446d49a08c371da9d74",
+          "message": "Write the top-level \"Sweeteners\" docs section\n\nThe section was a placeholder. It now covers what sweeteners do in ice\ncream, introduces each group of them, and notes how the flavor of ones\nlike honey limits their use. POD, also a placeholder, is defined both as\nan ingredient's factor and as a mix's sucrose equivalence, in g/100g.\n\nAdd a section on Absolute POD, a term of this crate's after Underbelly's\nAbsolute PAC: POD divided by total water, as a percentage. Sweetness\ndepends on the sweetener's concentration in the mix's water, and Goff &\nHartel's desired sweetness comes to 20-26. Eight tasting studies, on\nthat effect and on how fat, viscosity, and temperature change it, join\nthe bibliography.\n\nRewrite the intros to sugars and polyols, defining each group now that\nthe general points are in the parent section. Correct two sweetness\nvalues to match the crate's constants: fructose is about 1.7 times as\nsweet as sucrose, not 25% sweeter, and dextrose 80% as sweet, not 75%.\n\nGive the PAC examples in g/100g, the scale the library uses, with a note\non the traditional per mille.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T19:24:16-05:00",
+          "tree_id": "f14fc639d74f71f4d8047d08f3e481faa81bfe42",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0a1c44f0d96fc82a4c3dc446d49a08c371da9d74"
+        },
+        "date": 1798506214798,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.14,
+            "range": "6.04",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.79,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.75,
+            "range": "5.94",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.45,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.96,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6474.6,
+            "range": "10.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6636,
+            "range": "13.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6247.5,
+            "range": "11.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1324.59,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 820,
+            "range": "6.80",
             "unit": "ms"
           }
         ]
