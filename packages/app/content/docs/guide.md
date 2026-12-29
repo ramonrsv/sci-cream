@@ -8,5 +8,6 @@ description: "How to use the Sci-Cream app, a page for each part of it."
 How to use the app, a page for each part of it. For the science behind what it calculates, see
 [Ice Cream Science](/docs/science) and the [Reference](/docs/reference).
 
-- [Calculator](/docs/guide/calculator): developing a recipe, and the panels that analyze its mix.
+- [Calculator](/docs/guide/calculator): the seven panels at a glance, the recipe slots, and
+  arranging the panels.
 - [Recipe editor](/docs/guide/recipe-editor): entering and changing a recipe, and saving it.
