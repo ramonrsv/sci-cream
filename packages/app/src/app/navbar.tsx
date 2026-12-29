@@ -27,6 +27,7 @@ import { Logo } from "@/app/_elements/logo";
 import { APP_CONTENT_ID } from "@/lib/app-shell";
 import { DisplaySettings } from "@/app/_elements/display-settings";
 import { AccountMenu } from "@/app/_elements/account-menu";
+import { NotificationBell } from "@/app/_elements/notification-bell";
 import { LayoutEditControls } from "@/app/_elements/layout-edit-controls";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { ADMIN_NAV_ITEM, NAV_ITEMS, NAV_ITEM_LIST, isNavActive } from "@/lib/nav";
@@ -259,7 +260,7 @@ export function Header() {
           </div>
         </div>
       </div>
-      {/* Page title, the calculator's layout buttons, display settings and account menu */}
+      {/* Page title, then the layout buttons, bell, display settings and account menu */}
       <div className="navbar flex w-full items-center justify-between">
         <h1 className={`${isNarrow && !pinned && !peek ? "" : "m-4"} text-lg font-bold`}>
           {pageTitle}
@@ -268,6 +269,7 @@ export function Header() {
           {onCalculator && (
             <LayoutEditControls editing={editingLayout} onEditingChange={setEditingLayout} />
           )}
+          <NotificationBell />
           <DisplaySettings />
           <AccountMenu />
         </div>

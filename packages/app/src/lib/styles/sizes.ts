@@ -52,6 +52,10 @@ export const THEME_OPTION_ICON_SIZE = 14;
 export const ADMIN_REPORTS_ICON_SIZE = 16;
 /** Icon size (px) on the header's Edit layout, Reset and Done buttons, beside a `text-sm` label. */
 export const LAYOUT_EDIT_ICON_SIZE = 16;
+/** Icon size (px) beside each notifications drawer entry, and on its Mark all read button. */
+export const NOTIFICATION_ENTRY_ICON_SIZE = 16;
+/** Icon size (px) of the notifications drawer's close button, at the drawer's top corner. */
+export const NOTIFICATIONS_CLOSE_ICON_SIZE = 18;
 
 /** Whether the sidebar is pinned open by default. */
 export const DEFAULT_SIDEBAR_PINNED = false;

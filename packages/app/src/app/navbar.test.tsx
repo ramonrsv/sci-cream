@@ -30,6 +30,9 @@ vi.mock("next-auth/react", () => ({
 
 vi.mock("next/navigation", () => ({ usePathname: () => mockPathname }));
 
+// The bell's server action would load the database client; signed out, the bell never calls it.
+vi.mock("@/lib/data/notifications", () => ({ fetchUnreadNotificationCount: vi.fn() }));
+
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element -- Simplify testing by using img tag
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
