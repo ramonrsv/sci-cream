@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798520256694,
+  "lastUpdate": 1798520300816,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1063658,6 +1063658,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4640,
             "range": "11.47",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cbc9bc37574ccf15f704e8f6b72ec6433aa82da4",
+          "message": "Show app-only images in recipe file intros\n\n`gen:data` replaces an intro's `app-only` comment with the image it\nholds, which then shows on the author's page. Rustdoc and GitHub hide\nthe comment, and the \"About\" fold-outs leave images out. An image that\nisn't in the app's `public/` is an error.\n\nThe Reference's `reference-only` comment is now `app-only` too, so both\nuse one name.\n\nUnderbelly and Ice Cream Science get their existing banners.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:03-05:00",
+          "tree_id": "ed759e88b2d133aeef4723e2c4c11605072d927b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cbc9bc37574ccf15f704e8f6b72ec6433aa82da4"
+        },
+        "date": 1798520129539,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 67.73,
+            "range": "5.18",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.95,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.89,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 137,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 137,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 63.89,
+            "range": "5.10",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.01,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6439.4,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.25,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6576,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7438.7,
+            "range": "5.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.43,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4640,
+            "range": "6.53",
             "unit": "ms"
           }
         ]
