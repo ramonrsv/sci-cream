@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798511393917,
+  "lastUpdate": 1798511440803,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -995978,6 +995978,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/recipes route-only JS (gzip)",
             "value": 885.02,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1052.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 809.69,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 977.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 811.31,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 978.78,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1280.85,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 20.87,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "698ed1adb2fe5faff1f79c8d64947dc962514ed7",
+          "message": "Let crate docs show images in the Reference\n\nAn image in docs/*.md names its file by its URL on the site, which\ndocs.rs, the hosted rustdoc and the Reference can all load. The file\nlives in the app's public/images/reference/. gen:reference makes that\nURL root-relative, so each deployment serves its own copy, and fails\nwhen the file is missing or the URL is one docs.rs can't load.\n\nA figure for the Reference alone goes in a reference-only HTML\ncomment, which rustdoc and GitHub keep hidden and gen:reference\nreveals. Rustdoc keeps such comments as they are, so readDocblock can\nnow keep a page's top-level comments.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:15-05:00",
+          "tree_id": "9587660762ddfc61a8007a66f90c7e9f6d88e378",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/698ed1adb2fe5faff1f79c8d64947dc962514ed7"
+        },
+        "date": 1798511249077,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 861.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1028.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 832.87,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1000.35,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 885.01,
             "unit": "KB"
           },
           {
