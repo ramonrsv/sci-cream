@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798555077057,
+  "lastUpdate": 1798555134666,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1079312,6 +1079312,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "11.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "04fd9e509e6710f44d7f2a04ebe0186d52725bd7",
+          "message": "Fix the Edit layout hint on resizing panels\n\nThe hint said to drag a corner to resize a panel, but the panels\nonly have resize handles on their edges.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:09:11-05:00",
+          "tree_id": "6815a91cf1fd943552c82a2024b0241d35c9c79f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/04fd9e509e6710f44d7f2a04ebe0186d52725bd7"
+        },
+        "date": 1798554933263,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 82.2,
+            "range": "8.06",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.86,
+            "range": "4.68",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.81,
+            "range": "4.62",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 171,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 171,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.38,
+            "range": "7.97",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.01,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6536.9,
+            "range": "4.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.94,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6704,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7517.9,
+            "range": "17.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.46,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "7.54",
             "unit": "ms"
           }
         ]
