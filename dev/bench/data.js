@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798546668750,
+  "lastUpdate": 1798546711987,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -929999,6 +929999,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.44%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f89aec7672c7f5c37c95bae6d90bfab503263174",
+          "message": "Add what the bell and drawer show\n\nThe pieces of the notifications drawer that need no component, so\nthey can be tested alone: how often the bell checks and when it\nstops, the badge text (capped at 9+), the All and Unread filter,\nthe Today and Earlier sections by the user's own calendar day, and\neach entry's text for every kind of comment notification and for\nan announcement.\n\nA comment notification now quotes the comment as plain text, so the\ndrawer shows what a reader of the comment sees rather than its\nmarkdown. The quote is cut at a word, after the markdown is left out.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T01:00:22-05:00",
+          "tree_id": "5761ee4ceed865d342631b9327730b99e84f65f6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f89aec7672c7f5c37c95bae6d90bfab503263174"
+        },
+        "date": 1798546517235,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46513,
+            "range": "±1.77%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 428240,
+            "range": "±0.73%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33012,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 788919,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
