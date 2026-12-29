@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798523752868,
+  "lastUpdate": 1798523759561,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -925858,6 +925858,58 @@ window.BENCHMARK_DATA = {
             "range": "±1.45%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "77d898cbaea49232432b5557d57acb5b4275a1f2",
+          "message": "Show book covers on the Other Resources page\n\nEach list in the Books section is now rows of covers, each over its\ntitle and author, styled by a new `book-covers` class. The 7th and 8th\neditions of Goff & Hartel are separate entries, each with its cover.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T23:39:06-05:00",
+          "tree_id": "5d2a21a6bc9c602ce897d5483dd38a93e8a5eb50",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/77d898cbaea49232432b5557d57acb5b4275a1f2"
+        },
+        "date": 1798523566732,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 41981,
+            "range": "±1.02%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 431422,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 31880,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 794105,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
