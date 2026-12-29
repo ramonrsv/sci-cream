@@ -3,6 +3,9 @@
 These are reference recipes from _I Segreti del Gelato (Secrets of Ice-Cream)_, by Angelo Corvitto
 (Corvitto, 2005)[^3].
 
+<!-- app-only: <img src="/images/docs/covers/corvitto-i-segreti-del-gelato.png"
+alt="Cover of I Segreti del Gelato" width="240" style="display: block; margin: 0 auto"> -->
+
 With regards to ingredient translations, "full fat milk" is explicitly stated in the book to have a
 3.6% butterfat content; the [Full Fat Milk](crate::docs::ingredients#full-fat-milk) ingredient entry
 encodes this, aliasing [3.6% Milk](crate::docs::ingredients#36-milk) (Corvitto, 2005, p. 149)[^3].

@@ -3,6 +3,9 @@
 These are reference recipes from _Hello, My Name Is Ice Cream: The Art and Science of the Scoop_, by
 Dana Cree (Cree, 2017)[^6].
 
+<!-- app-only: <img src="/images/docs/covers/cree-hello-my-name-is-ice-cream.png"
+alt="Cover of Hello, My Name Is Ice Cream" width="240" style="display: block; margin: 0 auto"> -->
+
 There are a few things to note regarding the ingredients used in the book and their mappings to
 Sci-Cream ingredients used here. The author makes a few clarifications (Cree, 2017, "A Few Things to
 Know When Making These Recipes", p. 107-108)[^6]:
