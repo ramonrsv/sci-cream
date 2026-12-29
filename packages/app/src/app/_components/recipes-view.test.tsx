@@ -65,6 +65,7 @@ function mockSessionResources(savedRecipes: SavedRecipeJson[] = []) {
     refreshUserRecipes,
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
     savedBatches: [],
+    userIngredientSpecsLoaded: true,
     savedBatchesLoaded: true,
     refreshUserBatches: vi.fn().mockResolvedValue(undefined),
   } satisfies SessionResources);

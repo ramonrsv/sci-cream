@@ -20,6 +20,11 @@ export interface SessionResources {
   wasmResourcesState: WasmResourcesState;
   /** The user's saved ingredient specs, fetched once per session and refreshed after mutations. */
   userIngredientSpecs: IngredientTransfer[];
+  /**
+   * Whether {@link userIngredientSpecs} has been fetched at least once. Server actions run
+   * serially, so less urgent ones sent on load wait for this, to queue behind the session's own.
+   */
+  userIngredientSpecsLoaded: boolean;
   /** The user's saved recipes, fetched once per session and refreshed after mutations. */
   savedRecipes: SavedRecipeJson[];
   /** The user's saved batches, fetched once per session and refreshed after mutations. */
@@ -56,6 +61,7 @@ export const SessionResourcesContext = createContext<SessionResources>({
     return getFallbackWasmResourcesState();
   },
   userIngredientSpecs: [],
+  userIngredientSpecsLoaded: false,
   savedRecipes: [],
   savedBatches: [],
   savedBatchesLoaded: false,

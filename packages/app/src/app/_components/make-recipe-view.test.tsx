@@ -83,6 +83,7 @@ function setSavedBatches(
     userIngredientSpecs: [],
     savedRecipes,
     savedBatches,
+    userIngredientSpecsLoaded: true,
     savedBatchesLoaded,
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
     refreshUserRecipes: vi.fn().mockResolvedValue(undefined),

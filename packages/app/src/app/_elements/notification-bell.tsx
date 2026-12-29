@@ -13,6 +13,7 @@ import {
   NOTIFICATION_POLL_INTERVAL_MS,
   unreadBadgeText,
 } from "@/lib/notifications/drawer";
+import { useSessionResources } from "@/lib/resources/session";
 import { HEADER_ICON_SIZE } from "@/lib/styles/sizes";
 import { NotificationsDrawer } from "@/app/_elements/notifications-drawer";
 
@@ -20,10 +21,12 @@ import { NotificationsDrawer } from "@/app/_elements/notifications-drawer";
  * The header's notifications bell, with a badge counting the unread ones, and the drawer it opens.
  *
  * Shown only when signed in: a visitor has no notifications, and no count is fetched for them. The
- * count is checked through {@link useActivityPoll}, so a tab left open and unused sends nothing.
+ * count is checked through {@link useActivityPoll}, so a tab left open and unused sends nothing,
+ * and only once the user's ingredients have loaded, which it would otherwise hold up.
  */
 export function NotificationBell() {
   const signedIn = useSignedIn();
+  const { userIngredientSpecsLoaded } = useSessionResources();
   const pathname = usePathname();
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
@@ -34,7 +37,7 @@ export function NotificationBell() {
   }, []);
 
   useActivityPoll(() => void refreshCount(), {
-    enabled: signedIn,
+    enabled: signedIn && userIngredientSpecsLoaded,
     intervalMs: NOTIFICATION_POLL_INTERVAL_MS,
     idleMs: NOTIFICATION_IDLE_AFTER_MS,
     minGapMs: NOTIFICATION_POLL_GAP_MS,

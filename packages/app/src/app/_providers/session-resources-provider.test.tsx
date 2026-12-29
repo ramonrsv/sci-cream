@@ -1,14 +1,16 @@
 import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
+import { act, render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
 
 import { useSession } from "next-auth/react";
 import { fetchAllUserIngredientSpecs } from "@/lib/data/ingredients";
 import { fetchAllUserSavedRecipes, type SavedRecipeJson } from "@/lib/data/recipes";
 import { fetchAllUserBatches } from "@/lib/data/batches";
+import { fetchUnreadNotificationCount } from "@/lib/data/notifications";
 
 import { SessionResourcesProvider } from "./session-resources-provider";
+import { NotificationBell } from "@/app/_elements/notification-bell";
 import { useSessionResources } from "@/lib/resources/session";
 import { DataError } from "@/lib/result";
 
@@ -25,6 +27,13 @@ vi.mock("@/lib/data/ingredients", () => ({
 }));
 vi.mock("@/lib/data/batches", () => ({
   fetchAllUserBatches: vi.fn().mockResolvedValue({ ok: true, value: [] }),
+}));
+vi.mock("@/lib/data/notifications", () => ({
+  fetchUnreadNotificationCount: vi.fn().mockResolvedValue({ ok: true, value: 0 }),
+}));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: vi.fn() }),
 }));
 
 // Spy on the embedded-data seeder (wrapping the real one) so we can assert the provider seeds the
@@ -173,6 +182,45 @@ describe("SessionResourcesProvider", () => {
     await waitFor(() => expect(fetchAllUserBatches).toHaveBeenCalled());
     expect(screen.getByText("batches:0:pending")).toBeInTheDocument();
   });
+
+  // Server actions run serially, so a count sent first would hold up the user's ingredients.
+  it.each([
+    { outcome: "returned", result: { ok: true as const, value: [] }, checks: 1 },
+    {
+      outcome: "refused",
+      result: { ok: false as const, error: DataError.Unauthenticated },
+      checks: 0,
+    },
+  ])(
+    "checks notifications only once the ingredients have loaded: $outcome",
+    async ({ result, checks }) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      let resolveFetch: (value: typeof result) => void = () => {};
+      vi.mocked(fetchAllUserIngredientSpecs).mockReturnValue(
+        new Promise((resolve) => {
+          resolveFetch = resolve;
+        }),
+      );
+      const ui = () => (
+        <SessionResourcesProvider>
+          <NotificationBell />
+        </SessionResourcesProvider>
+      );
+      const { rerender } = render(ui());
+      mockSignedIn();
+      rerender(ui());
+
+      await waitFor(() => expect(fetchAllUserBatches).toHaveBeenCalled());
+      expect(fetchAllUserIngredientSpecs).toHaveBeenCalledOnce();
+      expect(fetchUnreadNotificationCount).not.toHaveBeenCalled();
+
+      await act(async () => {
+        resolveFetch(result);
+        await Promise.resolve();
+      });
+      expect(fetchUnreadNotificationCount).toHaveBeenCalledTimes(checks);
+    },
+  );
 
   it("refreshUserRecipes re-fetches into the shared saved-recipes cache", async () => {
     mockSignedIn();

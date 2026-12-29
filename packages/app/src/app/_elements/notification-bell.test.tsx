@@ -23,6 +23,11 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
+// The bell checks nothing until the user's ingredients have loaded.
+vi.mock("@/lib/resources/session", () => ({
+  useSessionResources: () => ({ userIngredientSpecsLoaded: true }),
+}));
+
 vi.mock("@/lib/data/notifications", () => ({
   fetchNotifications: vi.fn(),
   fetchUnreadNotificationCount: vi.fn(),

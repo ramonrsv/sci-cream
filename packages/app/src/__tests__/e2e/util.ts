@@ -1,4 +1,6 @@
-import { expect, type Page, type Locator } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+import { expect, type Page, type Locator, type Request } from "@playwright/test";
 
 import {
   CompKey,
@@ -38,6 +40,39 @@ declare global {
   interface Window {
     __webVitals: Record<string, Metric>;
   }
+}
+
+/** Next's build manifest of the server actions, relative to the app, where the tests run */
+const SERVER_ACTIONS_MANIFEST = ".next/server/server-reference-manifest.json";
+
+/** The exported name of each server action by its `next-action` id, read once from the build */
+let serverActionNames: Map<string, string> | undefined;
+
+/** True for a server action's request: a POST with Next's `next-action` header */
+export function isServerAction(req: Request): boolean {
+  return req.method() === "POST" && Boolean(req.headers()["next-action"]);
+}
+
+/**
+ * The exported name of the server action a request calls, such as `fetchAllUserBatches`.
+ *
+ * Throws if the build has no such action, so a test can't pass by matching nothing: the server
+ * under test must run the local production build.
+ */
+export function getServerActionName(req: Request): string {
+  if (!serverActionNames) {
+    const manifest = JSON.parse(readFileSync(SERVER_ACTIONS_MANIFEST, "utf8")) as {
+      node: Record<string, { exportedName: string }>;
+    };
+    serverActionNames = new Map(
+      Object.entries(manifest.node).map(([id, { exportedName }]) => [id, exportedName]),
+    );
+  }
+
+  const id = req.headers()["next-action"];
+  const name = serverActionNames.get(id);
+  if (!name) throw new Error(`No server action "${id}" in ${SERVER_ACTIONS_MANIFEST}`);
+  return name;
 }
 
 /**

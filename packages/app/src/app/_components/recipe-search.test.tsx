@@ -384,6 +384,7 @@ describe("RecipeSearch", () => {
         userIngredientSpecs: [{ name: "Heavy Cream" }] as unknown as IngredientTransfer[],
         savedRecipes: [],
         savedBatches: [],
+        userIngredientSpecsLoaded: true,
         savedBatchesLoaded: true,
         refreshUserIngredients: () => Promise.resolve(),
         refreshUserRecipes: () => Promise.resolve(),

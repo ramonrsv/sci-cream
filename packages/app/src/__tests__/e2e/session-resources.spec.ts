@@ -19,16 +19,14 @@ import {
   appStayed,
   getAddIngredientButton,
   getIngredientPickerInput,
+  getServerActionName,
+  isServerAction,
 } from "@/__tests__/e2e/util";
 
 import { SEARCH_PICKER_OPTION_HEIGHT_PX } from "@/lib/styles/sizes";
 import { sleep_ms } from "@/lib/util";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
-
-/** True for a Next.js server-action POST: the user-data fetch the stall simulates as slow. */
-const isUserDataServerAction = (req: Request) =>
-  req.method() === "POST" && Boolean(req.headers()["next-action"]);
 
 test.describe("Session Resources", () => {
   // These tests are wall-clock-time sensitive, so we run them serially to avoid flaky failures from
@@ -53,7 +51,7 @@ test.describe("Session Resources", () => {
    */
   const simulateSlowFetchApiResponse = async (page: Page, delayMs: number) => {
     await page.route("**/*", async (route) => {
-      if (isUserDataServerAction(route.request())) {
+      if (isServerAction(route.request())) {
         await sleep_ms(delayMs);
       }
 
@@ -75,7 +73,7 @@ test.describe("Session Resources", () => {
     // Count server-action POSTs; this path uses no user-defined ingredients, so it must issue none
     let serverActionCount = 0;
     page.on("request", (req) => {
-      if (isUserDataServerAction(req)) serverActionCount++;
+      if (isServerAction(req)) serverActionCount++;
     });
 
     const gotoStart = Date.now();
@@ -119,7 +117,7 @@ test.describe("Session Resources", () => {
 
     // Anchor timing to the stalled POST's issuance (stall start), not the reload, to exclude
     // page-load jitter. Arm after login so it matches the reload's POST, not the login's.
-    const userDataPostTime = page.waitForRequest(isUserDataServerAction).then(() => Date.now());
+    const userDataPostTime = page.waitForRequest(isServerAction).then(() => Date.now());
     await goToPageAndWaitFor(page, "/calculator", LoadState.DomContentLoaded);
     const stallStart = await userDataPostTime;
 
@@ -159,26 +157,37 @@ test.describe("Session Resources", () => {
   test("client-side navigation between routes issues no further user-data fetches", async ({
     page,
   }) => {
-    // Count server-action POSTs (`next-action` header), i.e. the user-data fetches. The provider
-    // fetches once per session, so navigation and reads should add none (RSC GETs aren't actions).
-    let serverActionCount = 0;
+    // The server actions' requests, named only where asserted on, so an unknown one fails there
+    const actions: Request[] = [];
+    const actionNames = () => actions.map(getServerActionName);
     page.on("request", (req) => {
-      if (isUserDataServerAction(req)) serverActionCount++;
+      if (isServerAction(req)) actions.push(req);
     });
 
-    // Sign in and land on the calculator; the provider fetches once per session here. Reset the
-    // counter afterward so we measure only what navigation and interaction trigger.
+    // While setting up, drop those of the page each full page load replaces
+    const dropOnPageLoad = (req: Request) => {
+      if (req.isNavigationRequest()) actions.length = 0;
+    };
+    page.on("request", dropOnPageLoad);
+
     await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
-
-    // Await the provider's per-session fetch explicitly; networkidle can settle before hydration
-    // fires the POST under worker contention, leaving the count still 0 at the assert.
-    const userDataPost = page.waitForRequest(isUserDataServerAction);
     await goToPageAndWaitFor(page, "/calculator");
-    await userDataPost;
 
-    expect(serverActionCount).toBeGreaterThan(0);
-    serverActionCount = 0;
+    // The provider's fetches, once per session, then the notifications bell's. Await them
+    // explicitly; networkidle can settle before hydration fires them under worker contention.
+    await expect
+      .poll(actionNames)
+      .toEqual([
+        "fetchAllUserIngredientSpecs",
+        "fetchAllUserSavedRecipes",
+        "fetchAllUserBatches",
+        "fetchUnreadNotificationCount",
+      ]);
+
+    // Setup is done: record only what navigation and interaction send from here
+    page.off("request", dropOnPageLoad);
+    actions.length = 0;
 
     // Make the sidebar nav items reachable (desktop rail; mobile pins the rail).
     await showSidebarItems(page);
@@ -200,8 +209,9 @@ test.describe("Session Resources", () => {
     await fillRecipeAndWaitForUpdate(page, RecipeID.RefAWithUserDefined);
 
     // Let any (regressed) navigation- or interaction-triggered fetch fire before asserting.
+    // Only the notifications bell may: it checks again on navigation.
     await page.waitForLoadState("networkidle");
-    expect(serverActionCount).toBe(0);
+    expect(actionNames().filter((name) => name !== "fetchUnreadNotificationCount")).toEqual([]);
   });
 
   test("a round trip through the routes, docs and API docs included, keeps the providers mounted", async ({
@@ -211,17 +221,18 @@ test.describe("Session Resources", () => {
 
     await goToPageAndWaitFor(page, "/calculator");
     await loginAsTestUserWithCredentials(page, TEST_USER_B);
-    const userDataPost = page.waitForRequest(isUserDataServerAction);
-    await goToPageAndWaitFor(page, "/calculator");
 
-    // The first of the fetches the provider makes as it mounts with a session, which a remount
-    // would make again; other actions, such as a docs page's comments, are left uncounted
-    const providerAction = (await userDataPost).headers()["next-action"];
+    // One of the fetches the provider makes as it mounts with a session, which a remount would
+    // make again; other actions, such as a docs page's comments, are left uncounted.
+    const isProviderFetch = (req: Request) =>
+      isServerAction(req) && getServerActionName(req) === "fetchAllUserIngredientSpecs";
+    const providerFetch = page.waitForRequest(isProviderFetch);
+    await goToPageAndWaitFor(page, "/calculator");
+    await providerFetch;
+
     let repeatedFetches = 0;
     page.on("request", (req) => {
-      if (isUserDataServerAction(req) && req.headers()["next-action"] === providerAction) {
-        repeatedFetches++;
-      }
+      if (isProviderFetch(req)) repeatedFetches++;
     });
     await markWindow(page);
 

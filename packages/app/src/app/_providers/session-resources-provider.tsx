@@ -53,6 +53,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
   const bridgeRef = useRef(resources.wasmBridge);
 
   const [userIngredientSpecs, setUserIngredientSpecs] = useState<IngredientTransfer[]>([]);
+  const [userIngredientSpecsLoaded, setUserIngredientSpecsLoaded] = useState(false);
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipeJson[]>([]);
   const [savedBatches, setSavedBatches] = useState<SavedBatchJson[]>([]);
   const [savedBatchesLoaded, setSavedBatchesLoaded] = useState(false);
@@ -61,6 +62,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
   const applyUserIngredients = useCallback(
     (rows: IngredientTransfer[]) => {
       setUserIngredientSpecs(rows);
+      setUserIngredientSpecsLoaded(true);
 
       const bridge = bridgeRef.current;
       bridge.clear();
@@ -113,6 +115,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
     savedBatches,
     savedBatchesLoaded,
     userIngredientSpecs,
+    userIngredientSpecsLoaded,
     refreshUserRecipes,
     refreshUserBatches,
     refreshUserIngredients,
