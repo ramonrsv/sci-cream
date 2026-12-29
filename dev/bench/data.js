@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798550865233,
+  "lastUpdate": 1798551078926,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1074884,6 +1074884,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c",
+          "message": "Blur the focused element before a guide shot\n\nA setup that fills a field leaves it focused, so the shot showed its\nfocus ring, as on the recipe editor panel's Evap field. Capture now\nblurs the active element after parking the cursor, so no shot needs to\ndo it itself. A shot that needs the focus, such as an open search\nwhose query a blur would clear, can keep it with keepFocus.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:40:08-05:00",
+          "tree_id": "690fe2f25120ce69084f13dd1aaefe6e978ef58c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c"
+        },
+        "date": 1798550886412,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.64,
+            "range": "6.21",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.33,
+            "range": "5.87",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.28,
+            "range": "5.91",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 165,
+            "range": "8.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 165,
+            "range": "8.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.89,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.15,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6532.6,
+            "range": "6.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1322.56,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6696,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7529.2,
+            "range": "12.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1576.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "15.43",
             "unit": "ms"
           }
         ]
