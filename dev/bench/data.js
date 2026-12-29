@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798531037699,
+  "lastUpdate": 1798531098170,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1068190,6 +1068190,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4648,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d44bd2a4e2c05711793627fd49395a90e0373176",
+          "message": "Add search and filters to the admin comments list\n\nThe Comments page can be searched by a comment's text or its author, and\nnarrowed to the blog or the docs, and to comments that are reported,\nedited, replies or deleted. These combine, and the server applies them,\nso they reach every comment and not only those shown.\n\nEach mark has its count beside it, among the comments that the rest of\nthe filter lets through. A line over the list gives the total, and the\nbutton for more says how many it will add.\n\nThe search field moves out of ListDetailShell for both to use.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:47-05:00",
+          "tree_id": "4a23a4ec1510c1749340cb95f4428d01e4d3e7a6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d44bd2a4e2c05711793627fd49395a90e0373176"
+        },
+        "date": 1798530982024,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.47,
+            "range": "5.43",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.25,
+            "range": "5.14",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.16,
+            "range": "5.15",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 116,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 116,
+            "range": "9.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 51.79,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.27,
+            "range": "0.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6410.5,
+            "range": "4.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.72,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6532,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7389.4,
+            "range": "13.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.91,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4636,
+            "range": "9.98",
             "unit": "ms"
           }
         ]
