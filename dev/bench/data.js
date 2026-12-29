@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798545354366,
+  "lastUpdate": 1798545430725,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1125091,6 +1125091,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d44bd2a4e2c05711793627fd49395a90e0373176"
         },
         "date": 1798530848156,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a29710105209b30c977a83f4da8925e71d212d7f",
+          "message": "Add a hook that polls only while the page is used\n\nThe bell will check for new notifications every minute. Left to a\nplain interval, a tab nobody looks at would keep querying the\ndatabase for as long as it stays open.\n\nuseActivityPoll polls on mount and then on an interval, but only\nwhile the tab is visible and the user has given some input lately.\nAfter five minutes without input, or while the tab is hidden, the\ntimer lapses and no request goes out. Input, focus, the tab showing\nagain or a navigation polls at once and restarts the timer, with a\nshort gap so that focus and visibility arriving together poll once.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:49:56-05:00",
+          "tree_id": "5bb15f14e8a4dbe4bcca39152951d11d4be7ce6e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
+        },
+        "date": 1798545201380,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
