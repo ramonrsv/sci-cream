@@ -23,11 +23,10 @@ guideShot("whole", async ({ page, browserName }) => {
   await page.getByTestId("balancing-fill-all-Ref A").click();
 
   const panel = (id: string) => page.locator(`#${id}`);
-  // Each box sits inside its panel, so a badge on its corner stays clear of the next panel's box,
-  // and its badge is on the bottom corner, where it covers no panel's name
-  const inside = {
+  // Each box on its panel's border, its badge on the bottom corner, where it covers no panel's name
+  const onBorder = {
     placement: "bottom-left",
-    outset: { left: -6, top: -6, right: -6, bottom: -6 },
+    outset: { left: 0, top: 0, right: 0, bottom: 0 },
   } as const;
   return {
     name: ["calculator", "whole"],
@@ -35,13 +34,13 @@ guideShot("whole", async ({ page, browserName }) => {
     // The grid runs nearly to the viewport's right edge, and the badges reach only just past it
     padding: 8,
     callouts: [
-      { label: "A", target: panel("recipe-editor-panel"), ...inside },
-      { label: "B", target: panel("properties-overview-panel"), ...inside },
-      { label: "C", target: panel("properties-chart-panel"), ...inside },
-      { label: "D", target: panel("balancing-panel"), ...inside },
-      { label: "E", target: panel("fpd-graph-panel"), ...inside },
-      { label: "F", target: panel("properties-panel"), ...inside },
-      { label: "G", target: panel("composition-breakdown-panel"), ...inside },
+      { label: "A", target: panel("recipe-editor-panel"), ...onBorder },
+      { label: "B", target: panel("properties-overview-panel"), ...onBorder },
+      { label: "C", target: panel("properties-chart-panel"), ...onBorder },
+      { label: "D", target: panel("balancing-panel"), ...onBorder },
+      { label: "E", target: panel("fpd-graph-panel"), ...onBorder },
+      { label: "F", target: panel("properties-panel"), ...onBorder },
+      { label: "G", target: panel("composition-breakdown-panel"), ...onBorder },
     ],
   };
 });

@@ -78,8 +78,19 @@ guideShot("panel", async ({ page, browserName }) => {
       { label: "A", target: panel.getByTestId("panel-settings-button") },
       { label: "B", target: panel.getByTestId("panel-fold-toggle") },
       { label: "C", target: panel.getByTestId("overview-hardness") },
-      { label: "D", target: panel.getByTestId("overview-counts"), placement: "left" },
-      { label: "E", target: panel.getByTestId("overview-rows"), placement: "left" },
+      // The counts' and the tiles' padding is all above them, so their boxes are pulled in to them
+      {
+        label: "D",
+        target: panel.getByTestId("overview-counts"),
+        placement: "left",
+        outset: { top: -5, bottom: 3 },
+      },
+      {
+        label: "E",
+        target: panel.getByTestId("overview-rows"),
+        placement: "left",
+        outset: { top: -6 },
+      },
       { label: "F", target: panel.getByTestId("overview-legend"), placement: "left" },
     ],
   };
