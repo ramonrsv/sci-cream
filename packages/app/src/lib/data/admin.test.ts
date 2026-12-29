@@ -16,9 +16,9 @@ vi.mock("@/lib/auth", () => ({
   auth: vi.fn(() => Promise.resolve(session.email ? { user: { email: session.email } } : null)),
 }));
 
-const { fetchAdminTotals, fetchNewPerWeek, fetchOpenReportCount } =
+const { fetchAdminTotals, fetchNewPerWeek, fetchOpenReportCount, fetchRecentSignUps } =
   await import("@/lib/data/admin");
-const { CHART_WEEKS, NEW_WINDOW_DAYS } = await import("@/lib/admin");
+const { CHART_WEEKS, NEW_WINDOW_DAYS, RECENT_SIGN_UPS } = await import("@/lib/admin");
 const { CommentSubjectType } = await import("@/lib/comments/subject");
 const { DataError } = await import("@/lib/result");
 const {
@@ -298,6 +298,71 @@ describe("fetchNewPerWeek", () => {
         .where(eq(commentsTable.id, id));
 
       expect(await fetchWeeks()).toEqual(before);
+    }),
+  );
+});
+
+describe("fetchRecentSignUps", () => {
+  /** Creation times newer than any other user's, `minutes` before the newest of them. */
+  const upcoming = (minutes: number) => new Date(Date.now() + (60 - minutes) * 60 * 1000);
+
+  /** The listed users; fails the test naming the refusal if there is one. */
+  async function fetchSignUps() {
+    const result = await fetchRecentSignUps();
+    if (!result.ok) throw new Error(`expected success, was refused with: ${String(result.error)}`);
+    return result.value;
+  }
+
+  test("refuses an anonymous reader", async () => {
+    expect(await fetchRecentSignUps()).toEqual({ ok: false, error: DataError.Forbidden });
+  });
+
+  test(
+    "refuses a signed-in non-admin",
+    inTransaction(async (tx) => {
+      await insertUser(tx, "someone", OLD);
+      session.email = `someone@${EMAIL_DOMAIN}`;
+      expect(await fetchRecentSignUps()).toEqual({ ok: false, error: DataError.Forbidden });
+    }),
+  );
+
+  test(
+    "lists the newest users first, and no more than fit",
+    inTransaction(async (tx) => {
+      await signInAsAdmin(tx);
+      // Made out of order, so that neither their ids nor their names sort them
+      const minutes = [3, 0, 5, 1, 4, 2];
+      expect(minutes).toHaveLength(RECENT_SIGN_UPS + 1);
+      for (const minute of minutes) await insertUser(tx, `user-${minute}`, upcoming(minute));
+
+      expect((await fetchSignUps()).map(({ name }) => name)).toEqual([
+        "user-0",
+        "user-1",
+        "user-2",
+        "user-3",
+        "user-4",
+      ]);
+    }),
+  );
+
+  test(
+    "counts each user's own recipes, and tells their email to no one",
+    inTransaction(async (tx) => {
+      const admin = await signInAsAdmin(tx);
+      const first = upcoming(1);
+      const second = upcoming(0);
+      const cook = await insertUser(tx, "cook", first);
+      const reader = await insertUser(tx, "reader", second);
+      await tx.insert(recipesTable).values([
+        { name: "One", user: cook },
+        { name: "Two", user: cook },
+        { name: "One", user: admin },
+      ]);
+
+      expect((await fetchSignUps()).slice(0, 2)).toEqual([
+        { id: reader, name: "reader", recipes: 0, createdAt: second.toISOString() },
+        { id: cook, name: "cook", recipes: 2, createdAt: first.toISOString() },
+      ]);
     }),
   );
 });

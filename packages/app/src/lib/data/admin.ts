@@ -4,6 +4,7 @@ import {
   and,
   count,
   countDistinct,
+  desc,
   eq,
   isNull,
   min,
@@ -13,7 +14,7 @@ import {
 } from "drizzle-orm";
 import type { PgTable } from "drizzle-orm/pg-core";
 
-import { CHART_WEEKS, NEW_WINDOW_DAYS } from "@/lib/admin";
+import { CHART_WEEKS, NEW_WINDOW_DAYS, RECENT_SIGN_UPS } from "@/lib/admin";
 import { makeAction } from "@/lib/data/support/action";
 import { requireAdmin } from "@/lib/data/support/session";
 import { db } from "@/lib/database/client";
@@ -198,6 +199,39 @@ export async function fetchNewPerWeek(): Promise<Result<AdminWeekJson[]>> {
       .leftJoin(comments, eq(comments.week, start))
       .orderBy(start),
   );
+}
+
+/** One user as the admin console lists them. Their email is never part of it. */
+export type AdminSignUpJson = {
+  id: number;
+  name: string;
+  /** How many recipes they have saved, whenever they saved them. */
+  recipes: number;
+  /** ISO 8601, stringified server-side so the payload stays serializable. */
+  createdAt: string;
+};
+
+/** The `RECENT_SIGN_UPS` newest users, newest first, for the admin console's overview. */
+export async function fetchRecentSignUps(): Promise<Result<AdminSignUpJson[]>> {
+  const act = action("fetchRecentSignUps");
+
+  const admin = await requireAdmin();
+  if (!admin) return act.refuse(DataError.Forbidden);
+
+  const rows = await db
+    .select({
+      id: usersTable.id,
+      name: usersTable.name,
+      recipes: count(recipesTable.id),
+      createdAt: usersTable.createdAt,
+    })
+    .from(usersTable)
+    .leftJoin(recipesTable, eq(recipesTable.user, usersTable.id))
+    .groupBy(usersTable.id)
+    .orderBy(desc(usersTable.createdAt), desc(usersTable.id))
+    .limit(RECENT_SIGN_UPS);
+
+  return ok(rows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() })));
 }
 
 /** How many reports are open, for the admin console's rail, which every page of it shows. */

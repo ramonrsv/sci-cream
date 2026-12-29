@@ -27,18 +27,21 @@ interface AdminPageCase {
 }
 
 /**
- * The overview's figures, its count of open reports with the oldest one's age, and its chart.
+ * The overview's figures, its count of open reports with the oldest one's age, its chart, its list
+ * of sign-ups, and who left its comments and when.
  *
  * A local database holds whatever was saved in it, comment tests may be posting meanwhile, and the
- * "in 30 days" counts, the age and the charted weeks move with the clock. Each is a block as wide
- * as its tile, line or card allows, so masking it leaves a stable box, with the labels, the Review
- * link and the chart's toggle in the shot.
+ * "in 30 days" counts, the ages and the charted weeks move with the clock. Each is a block as wide
+ * as its tile, line or card allows, so masking it leaves a stable box, with the labels, the links
+ * and the chart's toggle in the shot. The comments' text shows, as it does in the list of them all.
  */
 function overviewMask(page: Page): Locator[] {
   return [
     page.getByRole("definition"),
     page.locator("p", { has: page.locator("time") }),
     page.getByRole("img", { name: /per week/ }),
+    page.getByRole("list", { name: "Recent sign-ups" }),
+    ...commentMetaMask(page),
   ];
 }
 

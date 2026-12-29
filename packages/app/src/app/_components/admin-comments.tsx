@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -8,17 +7,14 @@ import { ActionError } from "@/app/_elements/action-error";
 import { CommentModerationButtons } from "@/app/_elements/comment-moderation-buttons";
 import { FilterChips } from "@/app/_elements/filter-chips";
 import { ListCount } from "@/app/_elements/list-count";
-import { Markdown } from "@/app/_elements/markdown";
+import { ListedComment } from "@/app/_elements/listed-comment";
 import { SearchInput } from "@/app/_elements/search-input";
 import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
 import { COMMENTS_PAGE_SIZE } from "@/lib/admin";
-import { COMMENT_DELETION_LABELS, formatRelativeTime } from "@/lib/comments/comments";
 import { COMMENT_FLAGS, CommentFlag, type CommentFilter } from "@/lib/comments/filter";
 import {
   COMMENT_SUBJECT_TYPES,
   CommentSubjectType,
-  commentPath,
-  commentSubjectLabel,
   SUBJECT_TYPE_LABELS,
   type CommentSubjectTitles,
 } from "@/lib/comments/subject";
@@ -67,47 +63,6 @@ async function fetchNewest(
 function appendPage(list: CommentListJson, page: CommentListJson): CommentListJson {
   const last = list.comments.at(-1)?.id ?? Infinity;
   return { ...page, comments: [...list.comments, ...page.comments.filter(({ id }) => id < last)] };
-}
-
-/** One comment out of its thread: what the thread would show, and where the comment is. */
-function ListedComment({
-  comment,
-  subjectTitles,
-  onModerated,
-}: {
-  comment: ListedCommentJson;
-  subjectTitles: CommentSubjectTitles;
-  onModerated: () => Promise<void>;
-}) {
-  const subject = { type: comment.subjectType, key: comment.subjectKey };
-
-  return (
-    <li className="comment-card" data-testid={`comment-${comment.id}`}>
-      <div className="comment-meta">
-        <span className="text-txt-prim font-medium">{comment.authorDisplayName}</span>
-        <time dateTime={comment.createdAt}>{formatRelativeTime(comment.createdAt)}</time>
-        {comment.updatedAt !== undefined && <span title={comment.updatedAt}>(edited)</span>}
-        {comment.replyTo !== undefined && <span>in reply to {comment.replyTo}</span>}
-        <span>
-          on{" "}
-          <Link href={commentPath(subject, comment.id)} className="standalone-link">
-            {commentSubjectLabel(subject, subjectTitles)}
-          </Link>
-        </span>
-        {comment.reported && <span className="reported-tag">Reported</span>}
-      </div>
-
-      {comment.deletion === undefined ? (
-        <Markdown text={comment.body} />
-      ) : (
-        <p className="text-secondary text-sm italic">{COMMENT_DELETION_LABELS[comment.deletion]}</p>
-      )}
-
-      <div className="mt-2 flex gap-2 text-xs">
-        <CommentModerationButtons comment={comment} onDone={onModerated} />
-      </div>
-    </li>
-  );
 }
 
 /** The line over the list: how many pass the filter, and unless it names a section, where. */
@@ -225,12 +180,11 @@ export function AdminComments({ subjectTitles }: { subjectTitles: CommentSubject
       ) : (
         <ul className="flex flex-col gap-3">
           {list.comments.map((comment) => (
-            <ListedComment
-              key={comment.id}
-              comment={comment}
-              subjectTitles={subjectTitles}
-              onModerated={refreshAll}
-            />
+            <ListedComment key={comment.id} comment={comment} subjectTitles={subjectTitles}>
+              <div className="mt-2 flex gap-2 text-xs">
+                <CommentModerationButtons comment={comment} onDone={refreshAll} />
+              </div>
+            </ListedComment>
           ))}
         </ul>
       )}
