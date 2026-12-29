@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798552700599,
+  "lastUpdate": 1798552765821,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -934001,6 +934001,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.31%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b2d7fd7a345fb726fa69fd6876a391db506f1ab0",
+          "message": "Add the guide's recipe editor page\n\nGive the recipe editor a guide page of its own, after Calculator: its\nslots, actions, saving and versions, batch size and evaporation, and\nits ingredients: the rows, adding one with the picker, removing and\nreordering, a row's details, unknown names, and locks. The Calculator\npage now links to it, in place of the figure that moves there.\n\nFive shots: the panel and its name row, both with a saved recipe\nchanged and the panel with 50 g evaporated; the rows, with a lock and\na misspelt name; a row's details; and the picker with a search typed.\nThey replace the calculator/recipe-editor shot, whose captures are\nremoved.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:51:01-05:00",
+          "tree_id": "baaa44302cf61c21f63c512687b8eca671f8f00f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b2d7fd7a345fb726fa69fd6876a391db506f1ab0"
+        },
+        "date": 1798552597412,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 60690,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 546671,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 46743,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1083424,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
