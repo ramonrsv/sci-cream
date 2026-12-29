@@ -128,6 +128,23 @@ test.describe("Documentation links", () => {
   });
 });
 
+test.describe("Documentation images", () => {
+  test("serves a raster image resized, and an SVG or GIF as is", async ({ page }) => {
+    await goToDocs(page, "/docs/other-resources");
+    const article = page.locator("article");
+
+    const logo = article.getByRole("img", { name: "Underbelly Logo" });
+    await logo.scrollIntoViewIfNeeded();
+    await expect(logo).toHaveAttribute("src", /^\/_next\/image\?url=%2Fimages%2Fdocs%2F/);
+    await expect(logo).toHaveAttribute("srcset", /\d+w/);
+    await expect(logo).toHaveJSProperty("complete", true);
+    expect(await logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+    const gif = article.getByRole("img", { name: "Dream Scoops Logo" });
+    await expect(gif).toHaveAttribute("src", "/images/docs/dreamscoops_logo.gif");
+  });
+});
+
 /** The Reference, whose chapters come from the crate's docs rather than `content/docs`. */
 test.describe("Science Reference", () => {
   /** Nested under Dairy, and with a subheading of its own. */

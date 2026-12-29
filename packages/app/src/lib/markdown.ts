@@ -15,6 +15,7 @@ import { unified, type PluggableList } from "unified";
 
 import { bibliography, citeBibliography } from "@workspace/sci-cream/bibliography";
 
+import { isOptimizedImageSrc } from "@/lib/article-images";
 import { rehypeCitations } from "@/lib/citations";
 import { DOCS_SECTION } from "@/lib/docs";
 import {
@@ -25,6 +26,7 @@ import {
   isGuideScreenshotSrc,
   type GuideTheme,
 } from "@/lib/guide-screenshots";
+import { pngSize, rasterSize, type ImageSize } from "@/lib/image-size";
 import { getEmbeddedDataSummary } from "@/lib/sci-cream/embedded-data";
 import { verify, verifyDefined } from "@/lib/util";
 
@@ -223,24 +225,8 @@ function rehypeInlineSvg() {
   };
 }
 
-/** The eight bytes every PNG opens with. */
-const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-
-/**
- * A PNG's size in pixels, read from its `IHDR` chunk, which the format puts first.
- *
- * Anything else throws, such as the text pointer Git LFS leaves in place of an unfetched file.
- */
-function pngSize(png: Buffer, src: string): { width: number; height: number } {
-  verify(
-    png.subarray(0, 8).equals(PNG_SIGNATURE) && png.toString("latin1", 12, 16) === "IHDR",
-    `Not a PNG, or a Git LFS pointer left unfetched: ${src}`,
-  );
-  return { width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
-}
-
 /** A guide shot capture's size; a missing capture throws, rather than render a broken image. */
-function guideScreenshotSize(src: string): { width: number; height: number } {
+function guideScreenshotSize(src: string): ImageSize {
   const filePath = resolvePublicPath(src);
   verify(
     fs.existsSync(filePath),
@@ -297,6 +283,42 @@ function guideScreenshotPair(node: ContentNode): ContentNode[] | undefined {
     },
     children: [],
   }));
+}
+
+/** A tag's `width` or `height`, which must be whole pixels if given. */
+function givenPixels(value: unknown, name: string, src: string): number | undefined {
+  if (value === undefined) return undefined;
+  const pixels = Number(value);
+  verify(Number.isInteger(pixels) && pixels > 0, `Give ${src}'s ${name} in whole pixels`);
+  return pixels;
+}
+
+/**
+ * Size an image `next/image` serves (`isOptimizedImageSrc`) as its tag does, else as its file is:
+ * the side the tag leaves out keeps the file's aspect ratio. `next/image` needs both sides to hold
+ * the image's place, and a missing file throws, rather than render a broken image.
+ */
+function sizeImage(node: ContentNode): void {
+  const { src, width, height } = node.properties ?? {};
+  if (node.tagName !== "img" || typeof src !== "string" || !isOptimizedImageSrc(src)) return;
+
+  const filePath = resolvePublicPath(src);
+  verify(fs.existsSync(filePath), `Image not found in public/: ${src}`);
+  const file = rasterSize(fs.readFileSync(filePath), src);
+  const given = {
+    width: givenPixels(width, "width", src),
+    height: givenPixels(height, "height", src),
+  };
+  node.properties = {
+    ...node.properties,
+    width: given.width ?? Math.round(((given.height ?? file.height) * file.width) / file.height),
+    height: given.height ?? Math.round(((given.width ?? file.width) * file.height) / file.width),
+  };
+}
+
+/** Rehype plugin giving each image `next/image` serves its width and height ({@link sizeImage}). */
+function rehypeImageSizes() {
+  return (tree: ContentNode) => walkContentTree(tree, sizeImage);
 }
 
 /** Class of the `<div>` wrapping a guide shot and its legend, to set the two side by side. */
@@ -426,6 +448,7 @@ function rehypePagePlugins(headings: MarkdownHeading[]): PluggableList {
   return [
     rehypeInlineSvg,
     rehypeGuideScreenshots,
+    rehypeImageSizes,
     rehypeCitations,
     rehypeSlug,
     [rehypeCollectHeadings, headings],

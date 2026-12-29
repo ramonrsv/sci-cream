@@ -11,6 +11,14 @@ vi.mock("next/link", () => ({
   default: (props: ComponentProps<"a">) => <a {...props} data-next-link="" />,
 }));
 
+// Marks what it renders, so a test can tell a Next `Image` from a plain `<img>`
+vi.mock("next/image", () => ({
+  default: ({ alt, ...props }: ComponentProps<"img">) => (
+    // eslint-disable-next-line @next/next/no-img-element -- stands in for `next/image` itself
+    <img alt={alt} {...props} data-next-image="" />
+  ),
+}));
+
 /** Render `html` as a page's article. */
 function renderArticle(html: string) {
   return render(<MarkdownArticle html={html} />);
@@ -79,5 +87,39 @@ describe("MarkdownArticle markup", () => {
     expect(svg).toHaveAttribute("width", "90");
     expect(svg).toHaveAttribute("height", "90");
     expect(container.querySelector("path")).toHaveAttribute("stroke-linejoin", "round");
+  });
+});
+
+describe("MarkdownArticle images", () => {
+  it("serves an image the build sized as a Next Image, at its width or the screen's", () => {
+    renderArticle('<p><img src="/images/blog/x.png" alt="A chart" width="400" height="200"></p>');
+
+    const image = screen.getByRole("img", { name: "A chart" });
+    expect(image).toHaveAttribute("data-next-image");
+    expect(image).toHaveAttribute("src", "/images/blog/x.png");
+    expect(image).toHaveAttribute("width", "400");
+    expect(image).toHaveAttribute("height", "200");
+    expect(image).toHaveAttribute("sizes", "min(400px, 100vw)");
+  });
+
+  it("keeps an image next/image doesn't serve a plain img, as authored", () => {
+    const { container } = renderArticle(
+      ["/images/docs/x.svg", "/images/docs/x.gif", "https://example.com/x.png"]
+        .map((src) => `<img src="${src}" width="400" height="200">`)
+        .concat('<img src="/images/guide/x.light.png" width="400" height="200" class="guide-shot">')
+        .concat('<img src="/images/blog/unsized.png">')
+        .join(""),
+    );
+
+    const images = [...container.querySelectorAll("img")];
+    expect(images).toHaveLength(5);
+    for (const image of images) expect(image).not.toHaveAttribute("data-next-image");
+    expect(images[3]).toHaveClass("guide-shot");
+    expect(images[0]).toHaveAttribute("width", "400");
+  });
+
+  it("marks an image without alt text decorative", () => {
+    const { container } = renderArticle('<img src="/images/blog/x.png" width="4" height="2">');
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
   });
 });

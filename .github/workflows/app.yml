@@ -242,7 +242,7 @@ jobs:
           cargo-installs: wasm-pack
       - uses: ./.github/actions/setup-node
       - uses: ./.github/actions/sci-cream-package
-      - uses: ./.github/actions/fetch-guide-screenshots
+      - uses: ./.github/actions/fetch-public-images
 
       - name: Build app
         run: pnpm build

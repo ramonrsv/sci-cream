@@ -4,6 +4,8 @@ import path from "path";
 
 import { bibliography } from "@workspace/sci-cream/bibliography";
 
+import { jpegHead, pngHead, webpLossy } from "@/__tests__/image-heads";
+
 import {
   getMarkdownSlugs,
   sortMarkdownPages,
@@ -592,17 +594,6 @@ describe("rehypeInlineSvg", () => {
 // rehypeGuideScreenshots
 // ---------------------------------------------------------------------------
 
-/** The head of a PNG `width` by `height`, as far as its `IHDR` size: all the plugin reads. */
-function pngHead(width: number, height: number): Buffer<ArrayBuffer> {
-  const png = Buffer.alloc(24);
-  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png);
-  png.writeUInt32BE(13, 8);
-  png.write("IHDR", 12, "latin1");
-  png.writeUInt32BE(width, 16);
-  png.writeUInt32BE(height, 20);
-  return png;
-}
-
 /** Serve `body` as the page and `captures`, by file name, as the only files under `public/`. */
 function mockPageWithCaptures(body: string, captures: Record<string, Buffer<ArrayBuffer>>) {
   const capture = (file: unknown) => captures[path.basename(String(file))];
@@ -647,7 +638,7 @@ describe("rehypeGuideScreenshots", () => {
   });
 
   it("leaves images outside the guide's screenshots alone", async () => {
-    const html = await guidePageHtml("![x](/images/blog/x.png)", {});
+    const html = await guidePageHtml("![x](/images/blog/x.png)", { "x.png": pngHead(8, 4) });
     expect(html).toContain('<img src="/images/blog/x.png"');
     expect(html).not.toContain("guide-shot");
   });
@@ -741,5 +732,77 @@ describe("rehypeGuideScreenshots", () => {
         "A guide figure's paragraph holds only its guide shot",
       );
     });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// rehypeImageSizes
+// ---------------------------------------------------------------------------
+
+/** The HTML a page renders, `body` its markdown and `files` the images under `public/`. */
+const imagePageHtml = (body: string, files: Record<string, Buffer<ArrayBuffer>>) =>
+  guidePageHtml(body, files);
+
+describe("rehypeImageSizes", () => {
+  it("sizes an image the app serves from its file, when the tag gives no size", async () => {
+    const html = await imagePageHtml("![x](/images/blog/x.png)", { "x.png": pngHead(800, 400) });
+    expect(html).toMatch(/<img src="\/images\/blog\/x\.png"[^>]*width="800" height="400"/);
+  });
+
+  it("keeps the file's aspect ratio for the side the tag leaves out", async () => {
+    const files = { "x.png": pngHead(800, 300) };
+    expect(await imagePageHtml('<img src="/images/blog/x.png" width="400">', files)).toMatch(
+      /width="400" height="150"/,
+    );
+    expect(await imagePageHtml('<img src="/images/blog/x.png" height="100">', files)).toMatch(
+      /height="100" width="267"/,
+    );
+  });
+
+  it("keeps the size the tag gives", async () => {
+    const html = await imagePageHtml('<img src="/images/blog/x.png" width="50" height="60">', {
+      "x.png": pngHead(800, 400),
+    });
+    expect(html).toMatch(/width="50" height="60"/);
+  });
+
+  it("sizes a JPEG and a WebP too", async () => {
+    const files = { "x.jpg": jpegHead(640, 480), "x.webp": webpLossy(640, 480) };
+    for (const file of Object.keys(files)) {
+      const html = await imagePageHtml(`![x](/images/docs/${file})`, files);
+      expect(html, file).toMatch(/width="640" height="480"/);
+    }
+  });
+
+  it("leaves alone an image next/image doesn't serve, reading no file", async () => {
+    for (const src of [
+      "/images/docs/x.svg",
+      "/images/docs/x.gif",
+      "https://example.com/x.png",
+      "/images/blog/x.png?v=2",
+    ]) {
+      const html = await imagePageHtml(`<img src="${src}" alt="x">`, {});
+      expect(html, src).not.toMatch(/width=|height=/);
+    }
+  });
+
+  it("fails on an image missing from public/, rather than showing a broken one", async () => {
+    await expect(imagePageHtml("![x](/images/blog/x.png)", {})).rejects.toThrow(
+      "Image not found in public/: /images/blog/x.png",
+    );
+  });
+
+  it("fails on a file that isn't an image, such as an unfetched Git LFS pointer", async () => {
+    const pointer = Buffer.from("version https://git-lfs.github.com/spec/v1\n");
+    await expect(imagePageHtml("![x](/images/blog/x.png)", { "x.png": pointer })).rejects.toThrow(
+      "Not a PNG, JPEG, or WebP, or a Git LFS pointer left unfetched: /images/blog/x.png",
+    );
+  });
+
+  it("fails on a size the tag gives in other than whole pixels", async () => {
+    const files = { "x.png": pngHead(800, 400) };
+    await expect(
+      imagePageHtml('<img src="/images/blog/x.png" width="50%">', files),
+    ).rejects.toThrow("Give /images/blog/x.png's width in whole pixels");
   });
 });

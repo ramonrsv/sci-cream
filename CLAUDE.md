@@ -88,6 +88,9 @@ callouts, once per theme. A UI change can leave them stale, and `test:guide` fai
 once it's captured, and CI fetches them from LFS before every build. A shot and its legend list,
 wrapped in `<div class="guide-figure">`, sit side by side where the page has room.
 
+An article's other PNG, JPEG, and WebP images render as Next `Image`s (`MarkdownArticle`), sized at
+build from their files, so CI fetches all of `public/images/` from LFS before every build.
+
 `drizzle-kit push` is retired — `packages/app/drizzle/` is the schema source of truth. Generated SQL
 routinely needs hand-editing, since drizzle-kit diffs the schema rather than the database and cannot
 see constraint dependencies. Destructive migrations deploy _after_ the code that stops using the
