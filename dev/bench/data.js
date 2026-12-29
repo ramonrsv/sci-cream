@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798551327827,
+  "lastUpdate": 1798551827948,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -871238,6 +871238,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 790.75,
             "range": "6.55",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c",
+          "message": "Blur the focused element before a guide shot\n\nA setup that fills a field leaves it focused, so the shot showed its\nfocus ring, as on the recipe editor panel's Evap field. Capture now\nblurs the active element after parking the cursor, so no shot needs to\ndo it itself. A shot that needs the focus, such as an open search\nwhose query a blur would clear, can keep it with keepFocus.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:40:08-05:00",
+          "tree_id": "690fe2f25120ce69084f13dd1aaefe6e978ef58c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c"
+        },
+        "date": 1798551688978,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 22.88,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.25,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 42.88,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1690.13,
+            "range": "49.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 278.63,
+            "range": "6.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 291.75,
+            "range": "5.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 566.25,
+            "range": "5.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 28657.38,
+            "range": "1452.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 62.8,
+            "range": "2.33",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 48.67,
+            "range": "23.94",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 64,
+            "range": "18.94",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 653.13,
+            "range": "6.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 90.25,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50.63,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.25,
+            "range": "1.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.13,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 104.25,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.07,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 24.03,
+            "range": "0.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 660.38,
+            "range": "21.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 628.25,
+            "range": "22.03",
             "unit": "ms"
           }
         ]
