@@ -48,6 +48,11 @@ export interface Shot {
   name: string[];
   /** The element the image shows. */
   frame: Locator;
+  /**
+   * Other elements the image shows beside the frame, such as a popup that a portal renders outside
+   * it. Each is kept visible and inside the image, and may hold callouts.
+   */
+  include?: Locator[];
   callouts?: Callout[];
   /** Plain page background kept around the frame and its callouts, in CSS pixels. */
   padding?: number;
@@ -149,10 +154,17 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
 
   const frame = await measure(shot.frame, "frame");
   const scale = calloutScale(frame);
+  const included: Rect[] = [];
+  for (const [i, locator] of (shot.include ?? []).entries()) {
+    included.push(await measure(locator, `included element ${i + 1}`));
+  }
   const elements: Rect[] = [];
   for (const { label, target } of specs) {
     const rect = await measure(target, `callout ${label}`);
-    verify(contains(frame, rect), `Callout ${label} lies outside the frame`);
+    verify(
+      [frame, ...included].some((shown) => contains(shown, rect)),
+      `Callout ${label} lies outside the frame and every included element`,
+    );
     elements.push(rect);
   }
 
@@ -169,7 +181,11 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
 
   const clip = wholePixels(
     outset(
-      union([frame, ...callouts.flatMap(({ box, badge }) => (box ? [box, badge] : [badge]))]),
+      union([
+        frame,
+        ...included,
+        ...callouts.flatMap(({ box, badge }) => (box ? [box, badge] : [badge])),
+      ]),
       shot.padding ?? DEFAULT_PADDING,
     ),
   );
@@ -181,7 +197,7 @@ async function captureShot(page: Page, theme: GuideTheme, shot: Shot) {
       `spec, or lower its padding where the frame is near the viewport's edge`,
   );
 
-  await hideAllBut(page, shot.frame);
+  await hideAllBut(page, [shot.frame, ...(shot.include ?? [])]);
   await drawCallouts(page, callouts, scale);
 
   const file = `${shot.name.at(-1)}.${theme}.png`;
@@ -450,11 +466,13 @@ function verifyApart(callouts: DrawnCallout[], stroke: number, gap: number) {
 }
 
 /**
- * Hide everything on the page but `frame`, leaving the page background `body` paints around it.
- * Hidden rather than covered, so layout holds and the frame keeps its own shadow.
+ * Hide everything on the page but `shown`, leaving the page background `body` paints around it.
+ * Hidden rather than covered, so layout holds and each element keeps its own shadow.
  */
-async function hideAllBut(page: Page, frame: Locator) {
-  await frame.evaluate((el, mark) => el.setAttribute(mark, ""), KEEP_VISIBLE);
+async function hideAllBut(page: Page, shown: Locator[]) {
+  for (const locator of shown) {
+    await locator.evaluate((el, mark) => el.setAttribute(mark, ""), KEEP_VISIBLE);
+  }
   await page.addStyleTag({
     content:
       `body *:not([${KEEP_VISIBLE}], [${KEEP_VISIBLE}] *) { visibility: hidden; }\n` +

@@ -126,6 +126,8 @@ Every panel's header is laid out the same way. It starts with the panel's name, 
 editor with its slot toggle. A gear follows, opening the panel's settings, such as which properties
 it shows; a dot on the gear means a setting differs from its default. Then may come a short caption,
 such as the scoopable range on Freezing Curves, and the panel's buttons sit at the right end.
+[Shared controls](/docs/guide/shared-controls) covers the header, and the settings several panels
+share.
 
 ## Arranging the panels
 
