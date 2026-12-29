@@ -41,7 +41,8 @@ creams I have ever had were when I was making these. The ice cream blog has a lo
 cream science information that I still visit, and which I often cite throughout the [reference
 knowledge](/docs/reference) base. Their [stabilizer
 blends](https://under-belly.org/ice-cream-stabilizers/) are fantastic as well; I use them almost
-exclusively. All four stabilizer blends and most of the recipes are available in the Sci-Cream app.
+exclusively. All four stabilizer blends and most of these recipes are [available in the Sci-Cream
+app](/recipes/underbelly).
 
 If you can only visit one source, make it this one; I cannot recommend it enough.
 
