@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798512041493,
+  "lastUpdate": 1798512047194,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1075388,6 +1075388,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/698ed1adb2fe5faff1f79c8d64947dc962514ed7"
         },
         "date": 1798511445435,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b904e82d8188e5e39ea012560783a85a1e95df1",
+          "message": "Lint and format-check the crate's scripts\n\n`lint:js` and `prettier` covered the crate's `src` and `benches` but not\nits `scripts`, which the app's own commands already do for theirs. CI\nruns both commands, so it now checks the scripts too.\n\n`marked`'s `Token` includes a generic variant for extensions, which\nmakes a token's fields `any`. The data parser uses no extensions, so it\nreads the tokens as `MarkedToken`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:16-05:00",
+          "tree_id": "aa848efffc98e0e7416e226b5df0c7cbb0ef405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b904e82d8188e5e39ea012560783a85a1e95df1"
+        },
+        "date": 1798512046001,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
