@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798551827948,
+  "lastUpdate": 1798552651799,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1132239,6 +1132239,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/dc0c9aa837e55fb45ac5b0df7c1be3b5598e195c"
         },
         "date": 1798550658336,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "11b86133907100e350c1f341c6d8c41ce384d184",
+          "message": "Let a build show guide shots not yet captured\n\nA docs page can't be built while it names a guide shot that isn't\ncaptured, since the build reads each shot's size from its PNG, and\nthe guide project captures a shot against a build of that page. A\nnew page needed hand-made stand-in images before its first capture.\n\n`build:guide` builds with GUIDE_ALLOW_UNCAPTURED=1, under which a\nmissing capture holds its place at a stand-in size, and the build\nnames it. `test:guide:new` builds that way, captures only the\nmissing shots, and builds again, so the build it leaves is a strict\none, which fails if any capture is still missing. An existing shot\nthat changed fails the capture step and is left as it was, to be\nreviewed before test:guide:update accepts it. Every other build\nstill refuses a missing capture, and its error now names\ntest:guide:new. Nothing is written to public/ in place of a capture.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:32:30-05:00",
+          "tree_id": "a8e3cc3948c70c31a1780390ffd326284420aa69",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/11b86133907100e350c1f341c6d8c41ce384d184"
+        },
+        "date": 1798552459935,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
