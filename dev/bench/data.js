@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798507479845,
+  "lastUpdate": 1798507486370,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1070844,6 +1070844,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/0a1c44f0d96fc82a4c3dc446d49a08c371da9d74"
         },
         "date": 1798506225043,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6f34b82436e9ebd57287959b80fb8874e9a8fc2d",
+          "message": "Add a workflow mirroring CI's Postgres to GHCR\n\nCopy postgres:17 to ghcr.io/ramonrsv/postgres weekly and on demand,\nfrom Docker Hub or else ECR Public. Both limit anonymous pulls by IP,\nwhich GitHub's runners share, so CI jobs pulling from either fail at\nrandom. CI's services switch to the copy once the package is public.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:14:07-05:00",
+          "tree_id": "0863e3ea25a4b06bdce0578f0da20a56e33caef1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6f34b82436e9ebd57287959b80fb8874e9a8fc2d"
+        },
+        "date": 1798507484988,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
