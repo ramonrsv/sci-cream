@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798546194262,
+  "lastUpdate": 1798546199502,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1090042,6 +1090042,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/a29710105209b30c977a83f4da8925e71d212d7f"
         },
         "date": 1798545450571,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd0e23a3baca8b3baea34f3b041997cc37bc5d15",
+          "message": "Make CommentSubjectType an enum\n\nCommentSubjectType was a union of string literals. It is now a string\nenum, as CommentFlag is, and pgEnum builds comment_subject_type from it,\nas it does for Rating. COMMENT_SUBJECT_TYPES lists its members.\n\nThe values and their order stay the same, so the database needs no\nmigration, and no page changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T00:54:15-05:00",
+          "tree_id": "3272af231b2dce5c20095098856b636ed7d88cd7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd0e23a3baca8b3baea34f3b041997cc37bc5d15"
+        },
+        "date": 1798546198744,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
