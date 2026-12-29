@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798511738089,
+  "lastUpdate": 1798511812333,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1110523,6 +1110523,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2794.35,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4b904e82d8188e5e39ea012560783a85a1e95df1",
+          "message": "Lint and format-check the crate's scripts\n\n`lint:js` and `prettier` covered the crate's `src` and `benches` but not\nits `scripts`, which the app's own commands already do for theirs. CI\nruns both commands, so it now checks the scripts too.\n\n`marked`'s `Token` includes a generic variant for extensions, which\nmakes a token's fields `any`. The data parser uses no extensions, so it\nreads the tokens as `MarkedToken`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T20:30:16-05:00",
+          "tree_id": "aa848efffc98e0e7416e226b5df0c7cbb0ef405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4b904e82d8188e5e39ea012560783a85a1e95df1"
+        },
+        "date": 1798511698379,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.33,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 676.83,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.21,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.37,
             "unit": "KB"
           }
         ]
