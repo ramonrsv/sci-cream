@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798524441427,
+  "lastUpdate": 1798524636556,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1066979,6 +1066979,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4644,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cf1c28539d097617d9957bc2f6473a81bcecfb42",
+          "message": "Add book covers to the recipe intros\n\nCorvitto's and Dana Cree's pages in the app now show their book's\ncover under the title, as `app-only` images that rustdoc and GitHub\nhide.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T23:50:04-05:00",
+          "tree_id": "b17cfaef7908fdd07021a78bd482234e08f68e9a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cf1c28539d097617d9957bc2f6473a81bcecfb42"
+        },
+        "date": 1798524497476,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.8,
+            "range": "5.84",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.22,
+            "range": "5.42",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.19,
+            "range": "5.44",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 122,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 122,
+            "range": "4.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.44,
+            "range": "5.86",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.49,
+            "range": "2.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6421.9,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1313.42,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6536,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7415.2,
+            "range": "7.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1567.6,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4648,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
