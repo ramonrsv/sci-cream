@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798567068951,
+  "lastUpdate": 1798567074457,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1102642,6 +1102642,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/3580d9d51c8ab3e5874215fcc175c984337dfd23"
         },
         "date": 1798565675354,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "51358488458417c0e5a93768948033b3c9f7d7b0",
+          "message": "Look past deleted comments on the admin overview\n\nThe overview picked its latest comments from the 25 newest, so it said\nthere were none when all of those had been deleted, though older ones\nwere still up.\n\nfetchLatestComments asks the database for the newest that are not\ndeleted, behind its own admin check. It shares its query with\nfetchAllComments, through listComments, and does without the counts,\nwhich the overview never showed.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T12:31:45-05:00",
+          "tree_id": "468da707eb0e0f58feffa962fb0673aaa635023f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/51358488458417c0e5a93768948033b3c9f7d7b0"
+        },
+        "date": 1798567073452,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
