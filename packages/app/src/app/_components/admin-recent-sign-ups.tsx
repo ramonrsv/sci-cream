@@ -1,3 +1,4 @@
+import { RECENT_SIGN_UPS } from "@/lib/admin";
 import { formatRelativeTime } from "@/lib/comments/comments";
 import type { AdminSignUpJson } from "@/lib/data/admin";
 
@@ -7,7 +8,11 @@ function recipesText(recipes: number): string {
   return `${recipes.toLocaleString("en")} recipe${recipes === 1 ? "" : "s"}`;
 }
 
-/** The newest users, by name alone, with how many recipes each has saved and when they joined. */
+/**
+ * The newest users, by name alone, with how many recipes each has saved and when they joined.
+ *
+ * The list keeps room for all its rows, so its height does not depend on how many users there are.
+ */
 export function AdminRecentSignUps({ signUps }: { signUps: AdminSignUpJson[] }) {
   return (
     <section className="data-card px-3.5 py-2.5" aria-labelledby="recent-sign-ups">
@@ -16,6 +21,7 @@ export function AdminRecentSignUps({ signUps }: { signUps: AdminSignUpJson[] }) 
       </h2>
       <ul
         className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-4 gap-y-1.5"
+        style={{ gridTemplateRows: `repeat(${RECENT_SIGN_UPS}, 1.25rem)` }}
         aria-labelledby="recent-sign-ups"
       >
         {signUps.map(({ id, name, recipes, createdAt }) => (
