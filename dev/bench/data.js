@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798547902692,
+  "lastUpdate": 1798548497514,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -869544,6 +869544,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 763.25,
             "range": "19.94",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "755c2befb2a40e79d5495e9ad9cf515855176106",
+          "message": "Load the user's ingredients before the bell count\n\nThis fixes the Session Resources e2e tests, broken by the previous\ncommit, which added the notifications bell. Server actions run one at a\ntime, and the bell sent its unread count before the provider's fetches,\nsince a child's effects run first. Recipes with the user's own\ningredients showed wrong values until the count had returned, which\nfailed the slow-fetch test.\n\nThe bell now waits for userIngredientSpecsLoaded, which the session\nresources expose as they do savedBatchesLoaded, so the count queues\nbehind the ingredients, recipes and batches.\n\nThe navigation and round-trip tests now allow for the bell's checks, and\nname each server action from the build's manifest, where an id it lacks\nis an error. The first expects the provider's fetches and then the\nbell's count on load, in that order, and nothing but the bell's count\nafter, as it checks again on navigation by design. The second counts\nrepeats of the ingredients fetch.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T07:24:57-05:00",
+          "tree_id": "a309c6a804a57b8586950e74550c07339dd7c8e1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/755c2befb2a40e79d5495e9ad9cf515855176106"
+        },
+        "date": 1798548357954,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 23.63,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 31.5,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 45.5,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1756.5,
+            "range": "60.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 285.63,
+            "range": "10.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 300,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 571.5,
+            "range": "9.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27240.5,
+            "range": "39.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.83,
+            "range": "0.17",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 44.13,
+            "range": "24.66",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 42.71,
+            "range": "33.94",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 677.13,
+            "range": "14.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 92,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 51.88,
+            "range": "2.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 7,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 8.38,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.75,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 94.25,
+            "range": "10.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.56,
+            "range": "0.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.98,
+            "range": "0.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 704.75,
+            "range": "30.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 645.38,
+            "range": "9.85",
             "unit": "ms"
           }
         ]
