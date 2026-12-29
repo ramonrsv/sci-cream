@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798554893837,
+  "lastUpdate": 1798554918666,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -936490,6 +936490,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "92 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "04fd9e509e6710f44d7f2a04ebe0186d52725bd7",
+          "message": "Fix the Edit layout hint on resizing panels\n\nThe hint said to drag a corner to resize a panel, but the panels\nonly have resize handles on their edges.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T09:09:11-05:00",
+          "tree_id": "6815a91cf1fd943552c82a2024b0241d35c9c79f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/04fd9e509e6710f44d7f2a04ebe0186d52725bd7"
+        },
+        "date": 1798554776489,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69586,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 591006,
+            "range": "±0.67%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54625,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1182668,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
