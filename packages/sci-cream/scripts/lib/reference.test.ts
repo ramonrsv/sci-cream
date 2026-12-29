@@ -238,38 +238,38 @@ describe("buildReference", () => {
     );
   });
 
-  test("shows the HTML a reference-only comment holds, in place of the comment", () => {
+  test("shows the HTML an app-only comment holds, in place of the comment", () => {
     const figure = '<img src="/images/reference/scoop.svg" alt="A scoop" data-inline="">';
-    const sour = sourWith(`<!-- reference-only: ${figure} --><!-- an aside -->`);
+    const sour = sourWith(`<!-- app-only: ${figure} --><!-- an aside -->`);
     expect(sour).toContain(`<p>${figure}Sour`);
-    expect(sour).not.toMatch(/<!--|reference-only|an aside/);
+    expect(sour).not.toMatch(/<!--|app-only|an aside/);
   });
 
-  test("shows a reference-only comment that rustdoc renders between blocks", () => {
+  test("shows an app-only comment that rustdoc renders between blocks", () => {
     const figure = '<img src="/images/reference/scoop.svg" alt="A scoop">';
-    const docblock = DOCBLOCK.replace("<p>Sour", `<!-- reference-only: ${figure} -->\n<p>Sour`);
+    const docblock = DOCBLOCK.replace("<p>Sour", `<!-- app-only: ${figure} -->\n<p>Sour`);
     const sour = cut(MANIFEST, docblock).reference.chapters[2].html;
     expect(sour).toMatch(new RegExp(`</h1>${figure}\\s*<p>Sour`));
   });
 
-  test("checks the images a reference-only comment holds, on the site or root-relative", () => {
+  test("checks the images an app-only comment holds, on the site or root-relative", () => {
     const onSite = `<img src="${SITE_ORIGIN}/images/reference/cone.png" alt="">`;
-    expect(sourWith(`<!-- reference-only: ${onSite} -->`)).toContain(
+    expect(sourWith(`<!-- app-only: ${onSite} -->`)).toContain(
       '<img src="/images/reference/cone.png" alt="">',
     );
     const missing = '<img src="/images/reference/missing.svg" alt="">';
-    expect(() => sourWith(`<!-- reference-only: ${missing} -->`)).toThrow(
+    expect(() => sourWith(`<!-- app-only: ${missing} -->`)).toThrow(
       "sour shows /images/reference/missing.svg, which isn't in the app's public/",
     );
     const relative = '<img src="images/reference/scoop.svg" alt="">';
-    expect(() => sourWith(`<!-- reference-only: ${relative} -->`)).toThrow(
+    expect(() => sourWith(`<!-- app-only: ${relative} -->`)).toThrow(
       `sour shows "images/reference/scoop.svg", which docs.rs can't load`,
     );
   });
 
-  test("throws for a reference-only comment that holds no element", () => {
-    expect(() => sourWith("<!-- reference-only: just words -->")).toThrow(
-      "sour has a reference-only comment that holds no HTML element",
+  test("throws for an app-only comment that holds no element", () => {
+    expect(() => sourWith("<!-- app-only: just words -->")).toThrow(
+      "sour has an app-only comment that holds no HTML element",
     );
   });
 

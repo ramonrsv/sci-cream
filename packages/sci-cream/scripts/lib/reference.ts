@@ -16,9 +16,9 @@
  * - An image on the site, `https://www.sci-cream.ca/images/…`, the only kind of URL docs.rs and
  *   the hosted rustdoc can both load, is made root-relative, so the app serves its own copy, and
  *   must be in the app's `public/`. Another site's image is kept as it is.
- * - A comment `<!-- reference-only: <img …> -->` is replaced by the HTML it holds, which rustdoc
- *   and GitHub keep hidden, so a figure can show in the Reference alone. Its images name the file
- *   under `public/` root-relative, or by its URL on the site.
+ * - A comment `<!-- app-only: <img …> -->` is replaced by the HTML it holds, which rustdoc and
+ *   GitHub keep hidden, so a figure can show in the app alone. Its images name the file under
+ *   `public/` root-relative, or by its URL on the site.
  *
  * Anything the cut can't account for is a hard error: a listed heading that's missing, an `h2`
  * neither listed nor omitted, an id two chapters define, or a link to an anchor no chapter owns,
@@ -106,8 +106,8 @@ export const SITE_ORIGIN = "https://www.sci-cream.ca";
 /** The app's `public/`, which serves the images the docs show. */
 export const APP_PUBLIC_ROOT = path.resolve(PKG_ROOT, "../app/public");
 
-/** What opens a comment holding HTML for the Reference alone, the HTML following it. */
-const REFERENCE_ONLY = /^\s*reference-only:/;
+/** What opens a comment holding HTML for the app alone, the HTML following it. */
+const APP_ONLY = /^\s*app-only:/;
 
 /** A URL with a scheme, `https:` or `data:`, or protocol-relative: another site's, or no site's. */
 const ABSOLUTE_URL = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
@@ -332,7 +332,7 @@ export function buildReference(
 
     /**
      * Point image `properties` on the site at the app's copy, which must exist. A root-relative
-     * `src` is allowed only where a reference-only comment `revealed` it, as docs.rs can't load it.
+     * `src` is allowed only where an app-only comment `revealed` it, as docs.rs can't load it.
      */
     const rehost = (properties: Record<string, unknown>, revealed: boolean) => {
       const src = typeof properties.src === "string" ? properties.src : "";
@@ -351,19 +351,19 @@ export function buildReference(
       }
     };
 
-    /** The HTML a reference-only `comment` holds, as the Reference shows it. */
+    /** The HTML an app-only `comment` holds, as the Reference shows it. */
     const reveal = (comment: HtmlNode): HtmlNode[] => {
       const value = comment.value ?? "";
-      if (!REFERENCE_ONLY.test(value)) return [];
-      const html = value.replace(REFERENCE_ONLY, "").trim();
+      if (!APP_ONLY.test(value)) return [];
+      const html = value.replace(APP_ONLY, "").trim();
       const nodes = (fromHtml(html, { fragment: true }).children ?? []) as HtmlNode[];
       if (!nodes.some(({ type }) => type === "element")) {
-        errors.push(`${chapter.slug} has a reference-only comment that holds no HTML element`);
+        errors.push(`${chapter.slug} has an app-only comment that holds no HTML element`);
       }
       return nodes.flatMap((child) => rewrite(child, true));
     };
 
-    /** `node` as the Reference shows it; `revealed` is whether a reference-only comment held it. */
+    /** `node` as the Reference shows it; `revealed` is whether an app-only comment held it. */
     const rewrite = (node: HtmlNode, revealed = false): HtmlNode[] => {
       if (node.type === "comment") return revealed ? [] : reveal(node);
       if (node.type !== "element") return [node];

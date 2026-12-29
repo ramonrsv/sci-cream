@@ -1,5 +1,8 @@
 # Ice Cream Science Recipes
 
+<!-- app-only: <img src="/images/docs/ice_cream_science_logo.webp" alt="Ice Cream Science Logo"
+width="400" style="display: block; margin: 0 auto; background: white"> -->
+
 These are recipes from [Ice Cream Science](https://www.icecreamscience.com/).
 
 Any ingredient translation clarifications are provided per recipe. The author's composition

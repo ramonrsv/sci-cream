@@ -36,9 +36,12 @@
  * in `[Whole Milk](crate::docs::ingredients#whole-milk)` (`lib/entry-links.ts`). A citation
  * rendered differently is a hard error.
  *
- * The app's renderer prints raw HTML as text, so comments and intros leave out HTML comments, and
- * each `<code>` group, an expression with links, becomes joined code spans (`lib/raw-html.ts`). Any
- * other raw HTML is a hard error.
+ * An intro can show images in the app that rustdoc and GitHub don't: `<!-- app-only: <img …> -->`
+ * becomes the `<img>` it holds, whose root-relative `src` must name a file in the app's `public/`.
+ *
+ * The app's renderer prints other raw HTML as text, so comments and intros leave out HTML comments,
+ * and each `<code>` group, an expression with links, becomes joined code spans
+ * (`lib/raw-html.ts`). Any more raw HTML is a hard error.
  *
  * Those pages come from `pnpm doc:site`, and the crate only compiles once `generated/min/` holds a
  * file for every source `src/data/` embeds. `--min` writes that copy alone, reading no rendered
@@ -63,8 +66,8 @@ import {
   type EntryUrls,
   readEntryUrls,
 } from "./lib/entry-links";
-import { findRawHtml, joinCodeGroups } from "./lib/raw-html";
-import { readReference, type Reference } from "./lib/reference";
+import { findRawHtml, joinCodeGroups, replaceAppOnly } from "./lib/raw-html";
+import { inAppPublic, readReference, type Reference } from "./lib/reference";
 import { type RenderedLink, comparable } from "./lib/rustdoc-html";
 
 const PKG_ROOT = path.resolve(import.meta.dirname, "..");
@@ -97,20 +100,43 @@ function makeNotesResolver(
     /** Links first, so the pairing sees prose and never the appended bibliography. */
     const paired = pairDocLinks(label, markdown, links);
     /** Then the `<code>` groups, which join around the URLs the pairing wrote. */
-    const resolved = citeBibliography(label, joinCodeGroups(label, paired), bibliography);
-    const html = findRawHtml(resolved);
+    return citeBibliography(label, joinCodeGroups(label, paired), bibliography);
+  };
+
+  /** `markdown`, named `label` in errors, which must hold no raw HTML. */
+  const withoutHtml = (label: string, markdown: string): string => {
+    const html = findRawHtml(markdown);
     if (html.length > 0) {
       const found = html.join(", ");
       throw new Error(`'${label}' holds raw HTML, which the app prints as text: ${found}`);
     }
-    return resolved;
+    return markdown;
   };
 
   return {
-    entry: (label, comments) => resolve(label, comments, rendered.entries.get(comparable(label))),
-    intro: (title, intro) =>
-      resolve(`${title} (intro)`, intro, rendered.intros.get(comparable(title))),
+    entry: (label, comments) =>
+      withoutHtml(label, resolve(label, comments, rendered.entries.get(comparable(label)))),
+    intro: (title, intro) => {
+      const label = `${title} (intro)`;
+      const resolved = resolve(label, intro, rendered.intros.get(comparable(title)));
+      const text = replaceAppOnly(resolved, () => "");
+      withoutHtml(label, text);
+      return replaceAppOnly(resolved, (html) => appImage(label, html));
+    },
   } satisfies NotesResolver;
+}
+
+/** The image `html`, from an app-only comment in `label`, which the app must serve, on one line. */
+function appImage(label: string, html: string): string {
+  const src = /^<img\s(?:[^>]*\s)?src="(\/[^"]*)"[^>]*>$/.exec(html)?.[1];
+  if (src === undefined) {
+    throw new Error(`'${label}' has an app-only comment that isn't one <img> with a "/…" src`);
+  }
+  if (!inAppPublic(src)) {
+    throw new Error(`'${label}' shows ${src}, which isn't in the app's public/`);
+  }
+  // A tag that spans lines would start a paragraph rather than a block of its own
+  return html.replace(/\s+/g, " ");
 }
 
 /** Compute the requested generated files' paths and content without touching disk. */

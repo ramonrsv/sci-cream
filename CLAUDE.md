@@ -219,10 +219,11 @@ wasm_bindgen)]`. The same crate must compile cleanly for native and WASM targets
 `packages/sci-cream/data/{ingredients,recipes}/<name>.md` are the source of truth for embedded
 data: one entry per `##` section, its JSON spec in the first code fence and its notes after.
 `pnpm gen:data` resolves them into the tracked `generated/min/*.json` the crate embeds, and the
-gitignored `generated/full/*.json` the app reads, notes and file intros included. After editing,
-rebuild WASM (`pnpm build:package`, which runs `gen:data` first) and re-run `pnpm seed-db` in the
-app to refresh the copies it seeds for the test users. A note that names another entry links it,
-see "Intra-doc links outside rustdoc".
+gitignored `generated/full/*.json` the app reads, notes and file intros included. An intro's
+`<!-- app-only: <img …> -->` shows on its author's page in the app, and is hidden elsewhere. After
+editing, rebuild WASM (`pnpm build:package`, which runs `gen:data` first) and re-run `pnpm seed-db`
+in the app to refresh the copies it seeds for the test users. A note that names another entry links
+it, see "Intra-doc links outside rustdoc".
 
 #### Float assertions
 
@@ -342,7 +343,7 @@ needs an entry. It reads the docs `gen:data` builds, so `gen:all`, `build:packag
 An image in `docs/*.md` uses its full site URL, `https://www.sci-cream.ca/images/reference/x.svg`,
 for docs.rs to load, and its file goes in the app's `public/images/reference/`. Never rename or
 delete one: released docs.rs pages keep their URLs. A figure for the Reference alone goes in
-`<!-- reference-only: <img …> -->`. `<img data-inline …>` inlines an SVG there to follow the app's
+`<!-- app-only: <img …> -->`. `<img data-inline …>` inlines an SVG there to follow the app's
 theme; give its theme tokens fallbacks that read on light and dark. Keep SVGs there out of LFS,
 since the build reads them.
 

@@ -3,10 +3,11 @@
  * since it also shows users' comments.
  *
  * {@link stripHtmlComments} drops HTML comments, such as lint directives, which are never meant
- * for readers. {@link joinCodeGroups} turns each `<code>` group, the form clippy's `doc_link_code`
- * asks of an expression with links, into joined code spans, which read as one expression in the
- * app's prose styles. {@link findRawHtml} lists any raw HTML left over. None of them touches code,
- * which renders as written.
+ * for readers, except the app-only ones, `<!-- app-only: <img …> -->`, whose HTML
+ * {@link replaceAppOnly} puts in their place. {@link joinCodeGroups} turns each `<code>` group, the
+ * form clippy's `doc_link_code` asks of an expression with links, into joined code spans, which
+ * read as one expression in the app's prose styles. {@link findRawHtml} lists any raw HTML left
+ * over. None of them touches code, which renders as written.
  */
 import { CODE_FENCE, CODE_SPAN, blank } from "./markdown-code";
 
@@ -16,6 +17,9 @@ import { CODE_FENCE, CODE_SPAN, blank } from "./markdown-code";
  */
 const HTML_COMMENT =
   /^[ \t]*<!--(?:(?!-->)[\s\S])*-->[ \t]*(?:\n|$)|[ \t]*<!--(?:(?!-->)[\s\S])*-->/gm;
+
+/** An app-only comment, and the HTML it holds. */
+const APP_ONLY_COMMENT = /<!--\s*app-only:((?:(?!-->)[\s\S])*)-->/;
 
 /** A `<code>` group. */
 const CODE_GROUP = /<code>([\s\S]*?)<\/code>/g;
@@ -48,7 +52,7 @@ function prose(markdown: string): string {
 }
 
 /**
- * `markdown` without its HTML comments.
+ * `markdown` without its HTML comments, but for the app-only ones.
  *
  * A comment alone on its lines goes with them, so one inside a list item leaves the item's sentence
  * whole; any other goes with the spaces before it.
@@ -57,7 +61,19 @@ export function stripHtmlComments(markdown: string): string {
   let result = "";
   let cursor = 0;
   for (const match of prose(markdown).matchAll(HTML_COMMENT)) {
+    if (APP_ONLY_COMMENT.test(match[0])) continue;
     result += markdown.slice(cursor, match.index);
+    cursor = match.index + match[0].length;
+  }
+  return result + markdown.slice(cursor);
+}
+
+/** `markdown` with what `replace` makes of the HTML each app-only comment holds in its place. */
+export function replaceAppOnly(markdown: string, replace: (html: string) => string): string {
+  let result = "";
+  let cursor = 0;
+  for (const match of prose(markdown).matchAll(new RegExp(APP_ONLY_COMMENT, "g"))) {
+    result += markdown.slice(cursor, match.index) + replace(match[1].trim());
     cursor = match.index + match[0].length;
   }
   return result + markdown.slice(cursor);

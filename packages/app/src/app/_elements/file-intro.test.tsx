@@ -23,4 +23,11 @@ describe("FileIntro", () => {
     expect(strong.tagName).toBe("STRONG");
     expect(strong.closest("details")).not.toBeNull();
   });
+
+  it("leaves out the intro's images", () => {
+    const text = '<img src="/images/a.png" alt="A">\n\nNotes, <img src="/images/b.png"> on all.';
+    const { container } = render(<FileIntro intro={{ ...INTRO, text }} />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("details")).toHaveTextContent("About Chocolates Notes, on all.");
+  });
 });

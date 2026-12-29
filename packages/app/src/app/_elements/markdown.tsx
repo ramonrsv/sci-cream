@@ -43,10 +43,10 @@ import { leafKey } from "@/lib/storage-keys";
 /**
  * Read-only markdown renderer for comments and notes. Supports GFM (tables, task lists, footnotes,
  * autolinks) via `remark-gfm`. Raw HTML is not rendered (react-markdown's safe default), so user
- * text can't inject markup. A link to another site opens in a new tab; an in-app route, the API
- * docs at `/rustdoc/` included, opens in place, as a `Link` (`lib/links.ts`), unless
- * `appLinksInNewTab` sends those to a new tab too, as an embed's frame must. Citations are set
- * off from the prose as on the app's pages (`lib/citations.ts`).
+ * text can't inject markup; it shows as text, or with `skipHtml` not at all. A link to another site
+ * opens in a new tab; an in-app route, the API docs at `/rustdoc/` included, opens in place, as a
+ * `Link` (`lib/links.ts`), unless `appLinksInNewTab` sends those to a new tab too, as an embed's
+ * frame must. Citations are set off from the prose as on the app's pages (`lib/citations.ts`).
  *
  * Outbound links carry `ugc nofollow` alongside `noopener noreferrer`: this renders public comment
  * threads as well as private notes, and untrusted text must not pass link equity to whatever it
@@ -56,10 +56,12 @@ export function Markdown({
   text,
   className = "",
   appLinksInNewTab = false,
+  skipHtml = false,
 }: {
   text: string;
   className?: string;
   appLinksInNewTab?: boolean;
+  skipHtml?: boolean;
 }) {
   // Footnote ids come from their labels, so each Markdown on a page needs a prefix of its own
   const footnotePrefix = `${useId()}-`;
@@ -70,6 +72,7 @@ export function Markdown({
       className={`prose prose-sm dark:prose-invert text-secondary relative max-w-none leading-relaxed ${className}`}
     >
       <ReactMarkdown
+        skipHtml={skipHtml}
         remarkPlugins={[remarkGfm]}
         remarkRehypeOptions={{ clobberPrefix: footnotePrefix }}
         rehypePlugins={[rehypeCitations]}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { findRawHtml, joinCodeGroups, stripHtmlComments } from "./raw-html";
+import { findRawHtml, joinCodeGroups, replaceAppOnly, stripHtmlComments } from "./raw-html";
 
 /** `rows` as the lines of one markdown string. */
 const lines = (...rows: string[]) => rows.join("\n");
@@ -49,6 +49,25 @@ describe("stripHtmlComments", () => {
   test("leaves comments in fenced code and code spans alone", () => {
     const markdown = lines("```html", "<!-- shown -->", "```", "", "Use `<!-- x -->`.");
     expect(stripHtmlComments(markdown)).toBe(markdown);
+  });
+});
+
+describe("replaceAppOnly", () => {
+  const image = '<img src="/images/a.png"\nalt="A">';
+
+  test("replaces every app-only comment, which stripping comments keeps", () => {
+    const markdown = lines(
+      `<!-- app-only: ${image} -->`,
+      "",
+      `One, <!--app-only:${image}--> two. <!-- an aside -->`,
+    );
+    const shown = replaceAppOnly(stripHtmlComments(markdown), (html) => `[${html}]`);
+    expect(shown).toBe(lines(`[${image}]`, "", `One, [${image}] two.`));
+  });
+
+  test("leaves code as written", () => {
+    const markdown = "`<!-- app-only: <img> -->`";
+    expect(replaceAppOnly(markdown, () => "")).toBe(markdown);
   });
 });
 

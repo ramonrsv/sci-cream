@@ -65,6 +65,16 @@ describe("BuiltInAuthorPage", () => {
     expect(within(intro).getByRole("link", { name: "ice cream blog" })).toBeVisible();
   });
 
+  it("shows the intro's app-only images where they stand, as below the title", async () => {
+    render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
+
+    const image = screen.getByRole("img", { name: "Underbelly Logo" });
+    const title = screen.getByRole("heading", { level: 1 });
+    const intro = screen.getByText(/These are recipes from Underbelly's/);
+    expect(title.compareDocumentPosition(image)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(image.compareDocumentPosition(intro)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("leads back to the search", async () => {
     render(await BuiltInAuthorPage({ params: Promise.resolve(PARAMS) }));
 

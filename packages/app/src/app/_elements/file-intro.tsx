@@ -7,8 +7,9 @@ import { FILE_INTRO_ICON_SIZE } from "@/lib/styles/sizes";
 
 /**
  * A built-in entry's data file intro, notes on every entry from that file, in a disclosure that
- * starts collapsed. The browser holds its open state, which only a remount resets.
- * `linksInNewTab` opens a link to a page of the app in a new tab, as an embed's must.
+ * starts collapsed. It leaves out the intro's images, which show on its author's page. The browser
+ * holds its open state, which only a remount resets. `linksInNewTab` opens a link to a page of the
+ * app in a new tab, as an embed's must.
  */
 export function FileIntro({
   intro,
@@ -26,7 +27,7 @@ export function FileIntro({
         />
         About {intro.title}
       </summary>
-      <Markdown text={intro.text} className="px-2" appLinksInNewTab={linksInNewTab} />
+      <Markdown text={intro.text} className="px-2" appLinksInNewTab={linksInNewTab} skipHtml />
     </details>
   );
 }

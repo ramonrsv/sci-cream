@@ -7,7 +7,8 @@
  * first code block, a `json` fence, is the entry's spec, whose fields become the entry's; a spec
  * with a `for` key makes the entry an alias, named by `alias` rather than `name`. The rest of the
  * section, prose or code, is the entry's `comments`. Intro and comments are kept as written but
- * without HTML comments, such as lint directives, which aren't meant for readers.
+ * without HTML comments, such as lint directives, which aren't meant for readers. An app-only one,
+ * `<!-- app-only: <img …> -->`, stays, for `gen-data.ts` to show.
  */
 import { marked, type MarkedToken } from "marked";
 

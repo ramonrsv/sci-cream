@@ -1,5 +1,8 @@
 # Underbelly Recipes
 
+<!-- app-only: <img src="/images/docs/underbelly_logo.png" alt="Underbelly Logo"
+width="400" style="display: block; margin: 0 auto; background: black"> -->
+
 These are recipes from Underbelly's [ice cream blog](https://under-belly.org/category/ice-cream/).
 
 'Whole Milk' is usually quoted as 3.3%, which I assume is 3.25% rounded up, consistent with
