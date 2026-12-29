@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798552814552,
+  "lastUpdate": 1798552870026,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1015167,6 +1015167,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/docs/[...slug] route-only JS (gzip)",
             "value": 820.1,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 987.58,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1291.01,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 21.56,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b2d7fd7a345fb726fa69fd6876a391db506f1ab0",
+          "message": "Add the guide's recipe editor page\n\nGive the recipe editor a guide page of its own, after Calculator: its\nslots, actions, saving and versions, batch size and evaporation, and\nits ingredients: the rows, adding one with the picker, removing and\nreordering, a row's details, unknown names, and locks. The Calculator\npage now links to it, in place of the figure that moves there.\n\nFive shots: the panel and its name row, both with a saved recipe\nchanged and the panel with 50 g evaporated; the rows, with a lock and\na misspelt name; a row's details; and the picker with a search typed.\nThey replace the calculator/recipe-editor shot, whose captures are\nremoved.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T08:51:01-05:00",
+          "tree_id": "baaa44302cf61c21f63c512687b8eca671f8f00f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b2d7fd7a345fb726fa69fd6876a391db506f1ab0"
+        },
+        "date": 1798552714421,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 870.09,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1037.57,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 842.17,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1009.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 894.02,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1061.5,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 818.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 985.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 820.11,
             "unit": "KB"
           },
           {
