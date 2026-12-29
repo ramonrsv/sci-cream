@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798517472763,
+  "lastUpdate": 1798517523149,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -860425,6 +860425,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 765.75,
             "range": "26.72",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "80741233c68e51a1b5861ee77e03ad87d1db3729",
+          "message": "Run the crate's Vitest tests in node, not jsdom\n\nThe environment came with the config, copied from the app's, but no\ncrate test uses a DOM. Creating one for each test file took longer than\nthe tests themselves.\n\nRemove the crate's `jsdom` dependency, which nothing else uses. The app\nkeeps its own.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-28T21:50:01-05:00",
+          "tree_id": "f9aaf5bcd23304027efe8e3ea1db983db933f39d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/80741233c68e51a1b5861ee77e03ad87d1db3729"
+        },
+        "date": 1798517331603,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.25,
+            "range": "2.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 44.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 65.25,
+            "range": "3.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2555.88,
+            "range": "72.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 417.25,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 433,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 818.75,
+            "range": "23.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38990.38,
+            "range": "125.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 56.17,
+            "range": "1.16",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 65.45,
+            "range": "49.81",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 112.14,
+            "range": "64.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 759.5,
+            "range": "20.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 123.75,
+            "range": "6.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.25,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 12.75,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 13.5,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 93.5,
+            "range": "9.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 124.38,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 54.78,
+            "range": "0.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 36.31,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 783.63,
+            "range": "18.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 809.38,
+            "range": "22.44",
             "unit": "ms"
           }
         ]
