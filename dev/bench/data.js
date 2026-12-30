@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654829278,
+  "lastUpdate": 1798654947879,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -896492,6 +896492,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 825.25,
             "range": "29.31",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3",
+          "message": "Move the size benchmarks under benches/ts\n\nThe size script measures only the JS package's files: the WASM, the npm\nbundle, the wasm-bindgen glue, and the tarball. It gets a folder of its\nown under benches/ts, and bench:size still runs it apart from the TS\nsuite, as the app's bundle benchmark is apart from its unit ones. Its\nhelper becomes benches/ts/results.ts, for the suite to share.\n\nIn CI, the JS benchmarks job now runs and stores the sizes, in the same\ndashboard group. A job of their own built the package a second time and\nfetched gh-pages again, about 5 minutes of each push.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:16:51-05:00",
+          "tree_id": "b535b361237ca607f7b2413f154d05c6210e4f35",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3"
+        },
+        "date": 1798654797247,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 25,
+            "range": "3.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 32,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 44.75,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1769.38,
+            "range": "59.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 290.13,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 298.63,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 568.88,
+            "range": "6.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27516.25,
+            "range": "118.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.36,
+            "range": "1.57",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 48.25,
+            "range": "9.11",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 66.36,
+            "range": "30.37",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 675.88,
+            "range": "10.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 90.63,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 54.63,
+            "range": "3.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 6.75,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.88,
+            "range": "1.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.75,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 92.88,
+            "range": "10.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.61,
+            "range": "1.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.94,
+            "range": "0.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 684,
+            "range": "25.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 659.5,
+            "range": "16.96",
             "unit": "ms"
           }
         ]
