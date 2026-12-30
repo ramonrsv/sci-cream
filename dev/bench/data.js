@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798590141960,
+  "lastUpdate": 1798590148011,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1112606,6 +1112606,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/27198896f6af2bf07e7249c034dc6748b1d6a877"
         },
         "date": 1798589751322,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6c43994c35d9553dcf095eaa73b16a5681df5756",
+          "message": "Write the guide's Compare page\n\nAdd a page for the Compare chart: its bars, reference lines, target\nticks and range shading, how the bars are colored, the readout, and\nthe Scale and Colors settings. One shot, with targets set for a few\nproperties and MSNF picked in the readout.\n\nLink the page from the guide's index, the calculator page and the\npanel settings on Shared controls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:10:52-05:00",
+          "tree_id": "b29f130038a25c2c1aebf8efdce0cc6a7285405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6c43994c35d9553dcf095eaa73b16a5681df5756"
+        },
+        "date": 1798590146863,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
