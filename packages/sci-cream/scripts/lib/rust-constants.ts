@@ -131,8 +131,9 @@ export function readModuleDir(dir: string, modulePath: string[] = []): RustModul
 
 /** `constant`'s value as a TypeScript expression, typed `number` rather than as its literal. */
 export function valueToTs({ name, type, value, declaredIn }: RustConstant): string {
-  if (new RegExp(String.raw`^${NUMBER}(?: \* ${NUMBER})*$`).test(value))
-    return `${value} as number`;
+  if (new RegExp(`^${NUMBER}$`).test(value)) return `${value} as number`;
+  // TypeScript already types a product as `number`
+  if (new RegExp(String.raw`^${NUMBER}(?: \* ${NUMBER})+$`).test(value)) return value;
 
   const range = new RegExp(String.raw`^(${NUMBER})\.\.(${NUMBER})$`).exec(value);
   if (range) return `{ start: ${range[1]} as number, end: ${range[2]} as number }`;

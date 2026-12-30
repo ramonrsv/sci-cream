@@ -41,7 +41,7 @@ pnpm test:rust           # cargo test --all-features
 pnpm test:js             # vitest run
 pnpm lint                # cargo clippy then ESLint (zero warnings on both)
 pnpm lint:rust           # cargo clippy --all-features --all-targets
-pnpm lint:js             # eslint src benches scripts --max-warnings=0
+pnpm lint:js             # eslint src benches scripts docs/generated; needs the package built
 pnpm typecheck           # tsc over src/ts, scripts, and benches; needs the package built
 pnpm fmt:check           # cargo fmt --check then prettier --check
 pnpm coverage            # cargo-llvm-cov (Rust) + vitest --coverage (JS)
@@ -618,4 +618,5 @@ docs (`missing_docs = "warn"`, `rustdoc::all = "warn"`). `unsafe_code` is `warn`
 warnings; use of `#[allow(...)]` should be rare and justified.
 
 ESLint on both packages runs with `--max-warnings=0`. Both it and Prettier
-cover `src/` and `scripts/` in the app, and `src/ts/`, `benches/`, and `scripts/` in the crate.
+cover `src/` and `scripts/` in the app, and `src/ts/`, `benches/`, and `scripts/` in the crate,
+where ESLint also covers `docs/generated/`, for the TypeScript `gen:constants` writes there.

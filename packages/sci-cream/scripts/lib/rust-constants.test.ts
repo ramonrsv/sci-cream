@@ -89,7 +89,7 @@ describe("valueToTs", () => {
   test("copies numbers and products as written", () => {
     expect(toTs("pub const A: f64 = -36.740_405;")).toBe("-36.740_405 as number");
     expect(toTs("pub const A: f64 = 1.0e-3;")).toBe("1.0e-3 as number");
-    expect(toTs("pub const A: f64 = 200.0 * 100.0;")).toBe("200.0 * 100.0 as number");
+    expect(toTs("pub const A: f64 = 200.0 * 100.0;")).toBe("200.0 * 100.0");
   });
 
   test("converts ranges, arrays, and tuples, dropping their comments", () => {
