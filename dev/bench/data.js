@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798648115517,
+  "lastUpdate": 1798649392443,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1161079,6 +1161079,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2902.78,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4be2ed573f7a93984955e72ec22c0068c433b7f5",
+          "message": "Document the placeholder strength constants\n\nNine stabilizer and emulsifier strengths have no sourced value, but\nstand at 1.0 with only \"@todo...\" for docs, so nothing in rustdoc, or\nin the JS package's ./constants, says that they aren't real. Their\ndocs now name what each is for and call it a placeholder, and the todo\nis a plain comment.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "31dffa11d944047e221507fa323356a67530bd77",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4be2ed573f7a93984955e72ec22c0068c433b7f5"
+        },
+        "date": 1798649231124,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 836.82,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2903.95,
             "unit": "KB"
           }
         ]
