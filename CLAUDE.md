@@ -283,7 +283,8 @@ show it smaller and muted.
 #### Derived constants
 
 A constant in `constants/composition/` tied to others, derived from them or sourced and
-corroborated by them, is a literal, checked by a doctest that asserts the relation:
+corroborated by them, is a literal, checked by a doctest that asserts the relation. So are the PAC
+values in `constants/pac.rs`, derived from the molar masses, by one doctest in the module's docs:
 
 - The check goes on the derived term, or the one the others are calculated from, like an isolate's
   protein; independent ones, like whey and casein, each carry it. Its doctest follows the sentence

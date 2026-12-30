@@ -1,6 +1,5 @@
-//! [Potere Dolcificante (POD)](crate::docs#pod) values various sweeteners and other ingredients
-//!
-//! Expressed as g/100g of sucrose equivalence.
+//! [Potere Dolcificante (POD)](crate::docs#pod) values (g/100g of sucrose equivalence) for various
+//! sweeteners and other ingredients
 
 /// Also known by the name 'dextrose', commonly sold as dextrose monohydrate powder.
 ///

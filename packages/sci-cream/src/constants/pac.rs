@@ -1,36 +1,76 @@
-//! [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) values for various sweeteners and
-//! other ingredients
+//! [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) values (g/100g of sucrose
+//! equivalence) for various sweeteners and other ingredients
 //!
-//! Expressed as g/100g of sucrose equivalence. Unless otherwise specified, values are calculated
-//! based on molar mass relative to that of sucrose. See [`molar_mass::pac_from_molar_mass`].
-#![allow(missing_docs)] // No need to document each constant individually
-
-use super::molar_mass::{self, pac_from_molar_mass};
-
-pub const GLUCOSE: f64 = pac_from_molar_mass(molar_mass::GLUCOSE);
-pub const FRUCTOSE: f64 = pac_from_molar_mass(molar_mass::FRUCTOSE);
-pub const GALACTOSE: f64 = pac_from_molar_mass(molar_mass::GALACTOSE);
-pub const SUCROSE: f64 = pac_from_molar_mass(molar_mass::SUCROSE);
-pub const LACTOSE: f64 = pac_from_molar_mass(molar_mass::LACTOSE);
-pub const MALTOSE: f64 = pac_from_molar_mass(molar_mass::MALTOSE);
-pub const TREHALOSE: f64 = pac_from_molar_mass(molar_mass::TREHALOSE);
-
-pub const ERYTHRITOL: f64 = pac_from_molar_mass(molar_mass::ERYTHRITOL);
-pub const MALTITOL: f64 = pac_from_molar_mass(molar_mass::MALTITOL);
-pub const SORBITOL: f64 = pac_from_molar_mass(molar_mass::SORBITOL);
-pub const XYLITOL: f64 = pac_from_molar_mass(molar_mass::XYLITOL);
-pub const GLYCERIN: f64 = pac_from_molar_mass(molar_mass::GLYCERIN);
-
-pub const ASPARTAME: f64 = pac_from_molar_mass(molar_mass::ASPARTAME);
-pub const CYCLAMATE: f64 = pac_from_molar_mass(molar_mass::CYCLAMATE);
-pub const SACCHARIN: f64 = pac_from_molar_mass(molar_mass::SACCHARIN);
-pub const SUCRALOSE: f64 = pac_from_molar_mass(molar_mass::SUCRALOSE);
-
-pub const SALT: f64 = pac_from_molar_mass(molar_mass::SALT);
-pub const ALCOHOL: f64 = pac_from_molar_mass(molar_mass::ALCOHOL);
+//! Unless otherwise specified, calculated from their [molar mass](molar_mass) relative to that of
+//! sucrose, with [`molar_mass::pac_from_molar_mass`]:
+//!
+//! ```
+//! # use sci_cream::constants::{molar_mass::{self, pac_from_molar_mass}, pac};
+//! assert_eq!(pac::GLUCOSE, pac_from_molar_mass(molar_mass::GLUCOSE));
+//! assert_eq!(pac::FRUCTOSE, pac_from_molar_mass(molar_mass::FRUCTOSE));
+//! assert_eq!(pac::GALACTOSE, pac_from_molar_mass(molar_mass::GALACTOSE));
+//! assert_eq!(pac::SUCROSE, pac_from_molar_mass(molar_mass::SUCROSE));
+//! assert_eq!(pac::LACTOSE, pac_from_molar_mass(molar_mass::LACTOSE));
+//! assert_eq!(pac::MALTOSE, pac_from_molar_mass(molar_mass::MALTOSE));
+//! assert_eq!(pac::TREHALOSE, pac_from_molar_mass(molar_mass::TREHALOSE));
+//!
+//! assert_eq!(pac::ERYTHRITOL, pac_from_molar_mass(molar_mass::ERYTHRITOL));
+//! assert_eq!(pac::MALTITOL, pac_from_molar_mass(molar_mass::MALTITOL));
+//! assert_eq!(pac::SORBITOL, pac_from_molar_mass(molar_mass::SORBITOL));
+//! assert_eq!(pac::XYLITOL, pac_from_molar_mass(molar_mass::XYLITOL));
+//! assert_eq!(pac::GLYCERIN, pac_from_molar_mass(molar_mass::GLYCERIN));
+//!
+//! assert_eq!(pac::ASPARTAME, pac_from_molar_mass(molar_mass::ASPARTAME));
+//! assert_eq!(pac::CYCLAMATE, pac_from_molar_mass(molar_mass::CYCLAMATE));
+//! assert_eq!(pac::SACCHARIN, pac_from_molar_mass(molar_mass::SACCHARIN));
+//! assert_eq!(pac::SUCRALOSE, pac_from_molar_mass(molar_mass::SUCRALOSE));
+//!
+//! assert_eq!(pac::SALT, pac_from_molar_mass(molar_mass::SALT));
+//! assert_eq!(pac::ALCOHOL, pac_from_molar_mass(molar_mass::ALCOHOL));
+//! ```
 
 #[cfg(doc)]
-use crate::constants;
+use crate::constants::{self, molar_mass};
+
+/// PAC of glucose, calculated from its [molar mass](molar_mass::GLUCOSE)
+pub const GLUCOSE: f64 = 190.0;
+/// PAC of fructose, calculated from its [molar mass](molar_mass::FRUCTOSE)
+pub const FRUCTOSE: f64 = 190.0;
+/// PAC of galactose, calculated from its [molar mass](molar_mass::GALACTOSE)
+pub const GALACTOSE: f64 = 190.0;
+/// PAC of sucrose, calculated from its [molar mass](molar_mass::SUCROSE)
+pub const SUCROSE: f64 = 100.0;
+/// PAC of lactose, calculated from its [molar mass](molar_mass::LACTOSE)
+pub const LACTOSE: f64 = 100.0;
+/// PAC of maltose, calculated from its [molar mass](molar_mass::MALTOSE)
+pub const MALTOSE: f64 = 100.0;
+/// PAC of trehalose, calculated from its [molar mass](molar_mass::TREHALOSE)
+pub const TREHALOSE: f64 = 100.0;
+
+/// PAC of erythritol, calculated from its [molar mass](molar_mass::ERYTHRITOL)
+pub const ERYTHRITOL: f64 = 280.0;
+/// PAC of maltitol, calculated from its [molar mass](molar_mass::MALTITOL)
+pub const MALTITOL: f64 = 99.0;
+/// PAC of sorbitol, calculated from its [molar mass](molar_mass::SORBITOL)
+pub const SORBITOL: f64 = 187.0;
+/// PAC of xylitol, calculated from its [molar mass](molar_mass::XYLITOL)
+pub const XYLITOL: f64 = 224.0;
+/// PAC of glycerin, calculated from its [molar mass](molar_mass::GLYCERIN)
+pub const GLYCERIN: f64 = 371.0;
+
+/// PAC of aspartame, calculated from its [molar mass](molar_mass::ASPARTAME)
+pub const ASPARTAME: f64 = 116.0;
+/// PAC of cyclamate, calculated from its [molar mass](molar_mass::CYCLAMATE)
+pub const CYCLAMATE: f64 = 170.0;
+/// PAC of saccharin, calculated from its [molar mass](molar_mass::SACCHARIN)
+pub const SACCHARIN: f64 = 186.0;
+/// PAC of sucralose, calculated from its [molar mass](molar_mass::SUCRALOSE)
+pub const SUCRALOSE: f64 = 86.0;
+
+/// PAC of salt, calculated from its [molar mass](molar_mass::SALT)
+pub const SALT: f64 = 585.0;
+/// PAC of alcohol, calculated from its [molar mass](molar_mass::ALCOHOL)
+pub const ALCOHOL: f64 = 743.0;
 
 /// PAC for typical salt content in milk solids non-fat (MSNF) and whey solids (WS)
 ///
@@ -42,39 +82,3 @@ use crate::constants;
 // @todo Derive the milk salts' PAC from the milk minerals, replacing this constant, which doesn't
 // hold for concentrates that have a lower relative mineral content.
 pub const MSNF_WS_SALTS: f64 = 36.740_405_761_491_57;
-
-#[cfg(test)]
-#[cfg_attr(coverage, coverage(off))]
-#[allow(clippy::float_cmp)]
-mod tests {
-    use crate::tests::asserts::shadow_asserts::assert_eq;
-    #[expect(unused_imports)]
-    use crate::tests::asserts::*;
-
-    use super::*;
-
-    #[test]
-    fn pac_from_molar_mass() {
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::GLUCOSE), 190.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::FRUCTOSE), 190.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::GALACTOSE), 190.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SUCROSE), 100.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::LACTOSE), 100.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::MALTOSE), 100.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::TREHALOSE), 100.0);
-
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::ERYTHRITOL), 280.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::MALTITOL), 99.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SORBITOL), 187.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::XYLITOL), 224.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::GLYCERIN), 371.0);
-
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::ASPARTAME), 116.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::CYCLAMATE), 170.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SACCHARIN), 186.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SUCRALOSE), 86.0);
-
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::SALT), 585.0);
-        assert_eq!(molar_mass::pac_from_molar_mass(molar_mass::ALCOHOL), 743.0);
-    }
-}
