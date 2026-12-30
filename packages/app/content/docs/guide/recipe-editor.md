@@ -77,7 +77,9 @@ is missing.
 
 **Save recipe** (F) saves a new recipe as its first version. Once a saved recipe is loaded, from
 [your recipes](/recipes) or by saving it, Save recipe writes your changes over the version loaded,
-the one the badge (C) shows. A changed name renames the recipe.
+the one the badge (C) shows. A changed name renames the recipe. Your saved recipes are listed on
+Recipes, where you can rate and star them and write comments on each version; see
+[Your saved recipes](/docs/guide/recipes#your-saved-recipes).
 
 **Save as new version** (E) keeps the version loaded as it was and saves your changes as the next
 version. The field before it (D) shows the name that version will get; type over it to name it

@@ -26,3 +26,5 @@ How to use the app, a page for each part of it. For the science behind what it c
   it scoops, draws and serves.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.
+- [Recipes](/docs/guide/recipes): finding a recipe, loading it into the calculator, and keeping
+  your saved ones.
