@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798631058697,
+  "lastUpdate": 1798631096243,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -951030,6 +951030,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.25%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "34aa1e08aad6df6b48d0567537fa2c369b060a3a",
+          "message": "Let app-only captions cite the bibliography\n\nRustdoc leaves an app-only comment unread, so a [^34] in a figure's\ncaption showed as typed. gen:reference now cites it as in the prose,\nwith the chapter's numbering, footnotes, and links back.\n\nRustdoc renumbers footnotes and drops their labels, so an entry is\nfound among the page's by its text. A citation of an entry the\nbibliography or the docs page lacks is an error.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:29:32-05:00",
+          "tree_id": "fe994c383b4c736d6ccd793047f89efa76dfe066",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/34aa1e08aad6df6b48d0567537fa2c369b060a3a"
+        },
+        "date": 1798630888955,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 51532,
+            "range": "±1.19%",
+            "unit": "ops/sec",
+            "extra": "81 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 395045,
+            "range": "±1.36%",
+            "unit": "ops/sec",
+            "extra": "87 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 39671,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 762929,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
