@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798653367536,
+  "lastUpdate": 1798653374327,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1126550,6 +1126550,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6359b7bd935d65d01adcb119b55888e120882027"
         },
         "date": 1798651439560,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "211542250e1c5336742b46abb7c25a7a3f5714ae",
+          "message": "Split built-in entry paths from their lookups\n\nentry-pages.ts held both the paths of built-in entries' pages, which\nclient code on nine pages links to, and the lookups behind those pages,\nwhich index every entry. The paths, their params types, and their tests\nmove to entry-paths.ts, which reads no entries.\n\nThis prepares for moving the built-in data out of the JS package's main\nentry, so that a page loads only the entries it shows. On its own it\nchanges nothing in what pages load: each route's first-load JS is the\nsame, within 51 bytes gzipped.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T11:38:59-05:00",
+          "tree_id": "a22410030d76b1bbcf0630cddba310b690045885",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/211542250e1c5336742b46abb7c25a7a3f5714ae"
+        },
+        "date": 1798653372508,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
