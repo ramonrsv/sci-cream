@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798592281937,
+  "lastUpdate": 1798592943191,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -887331,6 +887331,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 611.63,
             "range": "22.45",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "585570127e93c6f227c4e385bee29f9ad600bd46",
+          "message": "Give the Reference chapters a byline\n\nThe Reference is the site's largest body of writing, and the likeliest\nto be cited, but nothing on it said who wrote it or when it was last\nrevised. Each chapter now shows its author and last revision, also in\nits structured data, Open Graph tags, and sitemap entry.\n\nBoth come from docs/_chapters.json, as rustdoc would print frontmatter\nin docs/*.md as text, and gen:reference fails on a chapter without\nthem. A chapter shows no publication date, being a living page. The\nstarting dates are each chapter's last change of substance, by hand\nfrom its history, so not those of link or formatting commits.\n\nThe authors file moves from content/blog/ to content/, for the blog\nand the Reference to share.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:13:20-05:00",
+          "tree_id": "4d7a11fadeffde2f25a85d4318fbc33c877808c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/585570127e93c6f227c4e385bee29f9ad600bd46"
+        },
+        "date": 1798592743524,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.13,
+            "range": "3.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 42.63,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63,
+            "range": "4.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2428.38,
+            "range": "91.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 404,
+            "range": "10.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 422.38,
+            "range": "4.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 817.5,
+            "range": "14.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39079.13,
+            "range": "549.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.13,
+            "range": "3.11",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 48.7,
+            "range": "20.89",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 114.14,
+            "range": "30.22",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 720.63,
+            "range": "14.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 114.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 61.63,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 10.38,
+            "range": "2.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.88,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 79.5,
+            "range": "15.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.53,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.51,
+            "range": "0.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 752.63,
+            "range": "16.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 802.5,
+            "range": "21.83",
             "unit": "ms"
           }
         ]
