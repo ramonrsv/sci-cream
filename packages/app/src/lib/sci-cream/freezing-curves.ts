@@ -1,14 +1,5 @@
-import {
-  CompKey,
-  CurveKey,
-  get_draw_temp_x_axis,
-  get_home_freezer_temp,
-  get_serving_temp_x_axis,
-  get_standard_hardness_x_axis_end,
-  get_standard_hardness_x_axis_start,
-  get_storage_freezer_temp,
-  type MixProperties,
-} from "@workspace/sci-cream";
+import { CompKey, CurveKey, type MixProperties } from "@workspace/sci-cream";
+import { fpd } from "@workspace/sci-cream/constants";
 
 /**
  * A freezing curve's temperatures (°C), one per whole percent: `temps[i]` is the curve's at x
@@ -41,25 +32,25 @@ export interface FreezingCurves {
 }
 
 /** Hardness (%) below which a mix reads as soft, the crate's `STANDARD_HARDNESS_X_AXIS` start */
-export const STANDARD_START_HARDNESS = get_standard_hardness_x_axis_start();
+export const STANDARD_START_HARDNESS = fpd.STANDARD_HARDNESS_X_AXIS.start;
 /** Hardness (%) from which a mix reads as hard, the crate's `STANDARD_HARDNESS_X_AXIS` end */
-export const STANDARD_END_HARDNESS = get_standard_hardness_x_axis_end();
+export const STANDARD_END_HARDNESS = fpd.STANDARD_HARDNESS_X_AXIS.end;
 
 /**
  * Hardness (%) at the serving temperature, the crate's `SERVING_TEMP_X_AXIS`, read on the hardness
  * curve as its `FpdKey.ServingTemp` is
  */
-export const SERVING_HARDNESS = get_serving_temp_x_axis();
+export const SERVING_HARDNESS = fpd.SERVING_TEMP_X_AXIS;
 /**
  * Hardness (%) at which a machine draws ice cream, the crate's `DRAW_TEMP_X_AXIS`, read on the
  * hardness curve as its `FpdKey.DrawTemp` is
  */
-export const DRAW_HARDNESS = get_draw_temp_x_axis();
+export const DRAW_HARDNESS = fpd.DRAW_TEMP_X_AXIS;
 
 /** A home freezer's temperature (°C), the crate's `HOME_FREEZER_TEMP`, the readout's default */
-export const HOME_FREEZER_TEMP = get_home_freezer_temp();
+export const HOME_FREEZER_TEMP = fpd.HOME_FREEZER_TEMP;
 /** A storage freezer's temperature (°C), the crate's `STORAGE_FREEZER_TEMP` */
-export const STORAGE_FREEZER_TEMP = get_storage_freezer_temp();
+export const STORAGE_FREEZER_TEMP = fpd.STORAGE_FREEZER_TEMP;
 
 /**
  * How firm a mix reads, split at {@link STANDARD_START_HARDNESS} and {@link STANDARD_END_HARDNESS}

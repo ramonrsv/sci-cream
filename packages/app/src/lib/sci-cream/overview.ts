@@ -1,8 +1,5 @@
-import {
-  get_standard_hardness_x_axis_end,
-  get_standard_hardness_x_axis_start,
-  type PropRange,
-} from "@workspace/sci-cream";
+import type { PropRange } from "@workspace/sci-cream";
+import { fpd } from "@workspace/sci-cream/constants";
 
 import { Color, getRangeColor } from "@/lib/styles/colors";
 
@@ -95,9 +92,9 @@ export const HARDNESS_SCALE_MARKS = [60, 90];
 export const HARDNESS_TRACK = { min: 58, max: 92 };
 
 /** Hardness (%) below which a mix is soft, the start of the crate's `STANDARD_HARDNESS_X_AXIS` */
-const STANDARD_START = get_standard_hardness_x_axis_start();
+const STANDARD_START = fpd.STANDARD_HARDNESS_X_AXIS.start;
 /** Hardness (%) from which a mix is hard, the end of the crate's `STANDARD_HARDNESS_X_AXIS` */
-const STANDARD_END = get_standard_hardness_x_axis_end();
+const STANDARD_END = fpd.STANDARD_HARDNESS_X_AXIS.end;
 
 /**
  * The hardness zones at a serving temperature, in order, split at the ends of the crate's standard
