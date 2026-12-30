@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654343568,
+  "lastUpdate": 1798654410802,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1106977,6 +1106977,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "3.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3",
+          "message": "Move the size benchmarks under benches/ts\n\nThe size script measures only the JS package's files: the WASM, the npm\nbundle, the wasm-bindgen glue, and the tarball. It gets a folder of its\nown under benches/ts, and bench:size still runs it apart from the TS\nsuite, as the app's bundle benchmark is apart from its unit ones. Its\nhelper becomes benches/ts/results.ts, for the suite to share.\n\nIn CI, the JS benchmarks job now runs and stores the sizes, in the same\ndashboard group. A job of their own built the package a second time and\nfetched gh-pages again, about 5 minutes of each push.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:16:51-05:00",
+          "tree_id": "b535b361237ca607f7b2413f154d05c6210e4f35",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3"
+        },
+        "date": 1798654201945,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 72.71,
+            "range": "6.99",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.91,
+            "range": "3.22",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.82,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153.5,
+            "range": "7.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.48,
+            "range": "6.87",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6548.8,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.45,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6708,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7523.8,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.94,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4692,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
