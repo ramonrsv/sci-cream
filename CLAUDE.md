@@ -49,6 +49,7 @@ pnpm bench               # cargo criterion + benches/ts/run-all.ts
 pnpm doc                 # cargo doc --all-features
 pnpm doc:site            # Clean public docs under the site's icon, for the app's /rustdoc/
 pnpm gen:all             # Every codegen step, in dependency order — the one to reach for
+pnpm gen:constants       # Write src/constants/ as the TypeScript of the ./constants entry
 pnpm gen:data            # Resolve data/**/*.md into generated/{full,min}/*.json, via the site docs
 pnpm gen:reference       # Cut the site docs into the app's Reference chapters, after gen:data
 
@@ -392,6 +393,19 @@ and `dist/`. Notable helpers:
   for the app's pages to cite by number.
 - **`enums.ts`** — the name objects of the enums that cross by name, a separate vite entry
   (`@workspace/sci-cream/enums`) that loads no WASM; see below.
+- **`constants.ts`** — the crate's `constants`, an object per module, `pac.GLUCOSE`, a separate vite
+  entry (`@workspace/sci-cream/constants`) that loads no WASM; see below.
+
+#### Constants in TypeScript
+
+TS reads a crate constant from `@workspace/sci-cream/constants`, never through a `wasm_bindgen`
+getter, as `wasm_bindgen` can't export a `const`, nor by copying its value.
+
+`gen:constants` writes that entry from the text of `src/constants/`, without compiling it
+(`lib/rust-constants.ts`), so a `pub const` there is a literal, or a product, range, or array of
+them; any other is a hard error. A new constant or module is exported without being listed. The
+script omits `balancing` and `tolerances`, internal to the crate, and `DEFAULT_FPD_METHOD`, an enum
+with data. `build:package` runs it, and CI's `gen_check` runs `gen:constants:check`.
 
 #### Enums across the WASM boundary
 

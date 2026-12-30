@@ -18,6 +18,10 @@
       "types": "./dist/bibliography.d.ts",
       "import": "./dist/bibliography.js"
     },
+    "./constants": {
+      "types": "./dist/constants.d.ts",
+      "import": "./dist/constants.js"
+    },
     "./enums": {
       "types": "./dist/enums.d.ts",
       "import": "./dist/enums.js",
@@ -39,9 +43,11 @@
     "gen:data:check": "pnpm doc:site && node --import tsx scripts/gen-data.ts --check",
     "gen:reference": "node --import tsx scripts/gen-reference.ts",
     "gen:reference:check": "node --import tsx scripts/gen-reference.ts --check",
-    "gen:all": "pnpm gen:footnotes && pnpm gen:data && pnpm gen:reference",
-    "gen:all:check": "pnpm gen:footnotes:check && pnpm gen:data:check && pnpm gen:reference:check",
-    "build:package": "pnpm gen:data && pnpm gen:reference && pnpm build:wasm && pnpm build:js",
+    "gen:constants": "node --import tsx scripts/gen-constants.ts",
+    "gen:constants:check": "node --import tsx scripts/gen-constants.ts --check",
+    "gen:all": "pnpm gen:footnotes && pnpm gen:constants && pnpm gen:data && pnpm gen:reference",
+    "gen:all:check": "pnpm gen:footnotes:check && pnpm gen:constants:check && pnpm gen:data:check && pnpm gen:reference:check",
+    "build:package": "pnpm gen:constants && pnpm gen:data && pnpm gen:reference && pnpm build:wasm && pnpm build:js",
     "build:wasm": "pnpm set-crate-type:cdylib && pnpm build:wasm-pack && pnpm set-crate-type:rlib",
     "build:wasm-pack": "wasm-pack build --out-dir wasm --out-name index -- --features \"wasm,data,database\"",
     "set-crate-type:cdylib": "./scripts/set-crate-type.sh ./Cargo.toml cdylib",

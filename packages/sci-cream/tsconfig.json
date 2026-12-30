@@ -11,5 +11,5 @@
     "emitDeclarationOnly": true,
     "types": ["node"]
   },
-  "include": ["src/ts", "wasm", "scripts", "benches"]
+  "include": ["src/ts", "docs/generated", "wasm", "scripts", "benches"]
 }

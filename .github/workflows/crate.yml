@@ -106,6 +106,9 @@ jobs:
       - name: Run footnotes generation check
         run: pnpm run gen:footnotes:check
 
+      - name: Run constants generation check
+        run: pnpm run gen:constants:check
+
       - name: Run data generation check
         run: pnpm run gen:data:check
 
