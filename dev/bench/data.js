@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654760510,
+  "lastUpdate": 1798654767006,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1167665,6 +1167665,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3"
         },
         "date": 1798654519741,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 836.82,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2903.96,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c55205469bccfd7810266efdb912e79bf719657b",
+          "message": "Add a cold-start benchmark to the TS suite\n\nEvery page load imports the package and seeds a database before it can\ncalculate anything, and nothing timed that. A loop wouldn't show it, as\nV8 compiles a WASM function on its first call, so each of the 50\nsamples is a fresh Node process.\n\nThe machine's speed moves the times by more than most changes do, so\neach process also times Node's boot, which the package can't change.\nOver 12 runs of one build, the standard deviation of the times was\n17%, and of their ratio to Node's boot 2.7%.\n\nThe results are in ms, not benchmark.js's ops/sec, so CI stores them as\na dashboard group of their own, sci-cream Cold Start.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:47:45-05:00",
+          "tree_id": "37d93df58bc75c701f579e76006e65197415deb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c55205469bccfd7810266efdb912e79bf719657b"
+        },
+        "date": 1798654765947,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
