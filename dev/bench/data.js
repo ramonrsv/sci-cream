@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798649407033,
+  "lastUpdate": 1798649412425,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1123142,6 +1123142,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5cb446d16811dd6ed8e275d94ea26472029a9112"
         },
         "date": 1798647056858,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4be2ed573f7a93984955e72ec22c0068c433b7f5",
+          "message": "Document the placeholder strength constants\n\nNine stabilizer and emulsifier strengths have no sourced value, but\nstand at 1.0 with only \"@todo...\" for docs, so nothing in rustdoc, or\nin the JS package's ./constants, says that they aren't real. Their\ndocs now name what each is for and call it a placeholder, and the todo\nis a plain comment.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "31dffa11d944047e221507fa323356a67530bd77",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4be2ed573f7a93984955e72ec22c0068c433b7f5"
+        },
+        "date": 1798649411357,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
