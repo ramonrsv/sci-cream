@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798651434898,
+  "lastUpdate": 1798651440499,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1125258,6 +1125258,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/79737b2423910ffc5229482e032c14b4c1ea9493"
         },
         "date": 1798650341103,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6359b7bd935d65d01adcb119b55888e120882027",
+          "message": "Drop esModuleInterop from the crate's tsconfig\n\nTypeScript 6 turns it on by default and deprecates turning it off, so\nthe line does nothing, and VS Code flags it as deprecated. The build's\noutput is the same without it.\n\nThe app's tsconfig keeps its own, as next build requires the option\nand writes it back.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:20:13-05:00",
+          "tree_id": "0e51d46c2ff93a21447284802aa8f7195876e7c6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6359b7bd935d65d01adcb119b55888e120882027"
+        },
+        "date": 1798651439560,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
