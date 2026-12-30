@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798662465127,
+  "lastUpdate": 1798662471548,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1172621,6 +1172621,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9fd997feb9d72d2155636ccdb006f7d9f73c7cc4"
         },
         "date": 1798657967594,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 837.09,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2905.61,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "892de7e27a4e623940251eda22a40e4b62e490c8",
+          "message": "Capture a Reference figure in the visual tests\n\nThe sweetener map, with its caption, in both themes. `gen:figures:check`\nonly tells whether the SVG matches the crate's constants; this covers\nhow the page renders it: the theme's colors, the figure's width, and the\ncaption's citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:46:43-05:00",
+          "tree_id": "da232f816c2b9881cbf1c2847453f58dfa5d67c3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/892de7e27a4e623940251eda22a40e4b62e490c8"
+        },
+        "date": 1798662470370,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
