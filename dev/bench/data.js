@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798592220508,
+  "lastUpdate": 1798592281937,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -887175,6 +887175,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 826.5,
             "range": "27.75",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2",
+          "message": "Put the guide's callout boxes on their content\n\nOn the calculator page's whole shot, each panel's box sat 6px inside\nthe panel, over its content. It now sits on the panel's border.\n\nOn the Overview panel shot, the status counts' box and the tiles' box\ntook in the padding above them, so the counts' box sat high and close\nunder them. Both boxes are now pulled in to what they mark.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:41:46-05:00",
+          "tree_id": "3a8918491f1237e1bb1136b14b8b4be329194869",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2"
+        },
+        "date": 1798592165211,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 26,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 32.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.63,
+            "range": "3.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1767.88,
+            "range": "51.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 244.38,
+            "range": "9.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 248.63,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 486.63,
+            "range": "4.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 23173.25,
+            "range": "353.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.46,
+            "range": "0.98",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 49.54,
+            "range": "30.12",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 86.99,
+            "range": "20.09",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 660.88,
+            "range": "13.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 82.75,
+            "range": "5.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.63,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.38,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 50.25,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 105,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 36.2,
+            "range": "0.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.39,
+            "range": "0.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 670.63,
+            "range": "41.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 611.63,
+            "range": "22.45",
             "unit": "ms"
           }
         ]
