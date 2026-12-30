@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798591239445,
+  "lastUpdate": 1798591293067,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -949076,6 +949076,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.18%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2",
+          "message": "Put the guide's callout boxes on their content\n\nOn the calculator page's whole shot, each panel's box sat 6px inside\nthe panel, over its content. It now sits on the panel's border.\n\nOn the Overview panel shot, the status counts' box and the tiles' box\ntook in the padding above them, so the counts' box sat high and close\nunder them. Both boxes are now pulled in to what they mark.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:41:46-05:00",
+          "tree_id": "3a8918491f1237e1bb1136b14b8b4be329194869",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2"
+        },
+        "date": 1798591148633,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69618,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 594008,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54670,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1207897,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
