@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798653949355,
+  "lastUpdate": 1798653972886,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1042644,6 +1042644,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/ingredients first-load JS (gzip)",
             "value": 1010.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 895.94,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1063.42,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 819.61,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.09,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.23,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 988.7,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1290.83,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 21.6,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3",
+          "message": "Move the size benchmarks under benches/ts\n\nThe size script measures only the JS package's files: the WASM, the npm\nbundle, the wasm-bindgen glue, and the tarball. It gets a folder of its\nown under benches/ts, and bench:size still runs it apart from the TS\nsuite, as the app's bundle benchmark is apart from its unit ones. Its\nhelper becomes benches/ts/results.ts, for the suite to share.\n\nIn CI, the JS benchmarks job now runs and stores the sizes, in the same\ndashboard group. A job of their own built the package a second time and\nfetched gh-pages again, about 5 minutes of each push.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:16:51-05:00",
+          "tree_id": "b535b361237ca607f7b2413f154d05c6210e4f35",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3"
+        },
+        "date": 1798653807734,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 872.01,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1039.49,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 843.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1010.73,
             "unit": "KB"
           },
           {
