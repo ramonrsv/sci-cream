@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798645032243,
+  "lastUpdate": 1798645776454,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -890719,6 +890719,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 714.88,
             "range": "12.91",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5",
+          "message": "Add a ./constants entry to the JS package\n\nThe crate's constants are of use to the package's users too, but\nwasm_bindgen can't export a const, so each one the app needed had a\ngetter function, which loaded the WASM to read a number. The new entry\nexports them as plain objects, one per module, as in pac.GLUCOSE, and\nloads no WASM.\n\ngen:constants writes it from the text of src/constants/, so it needs\nneither rustdoc nor a compiled crate. It copies each value as written,\nwith the first paragraph of its docs and a link to its page. A constant\nit can't read, or one without docs, is an error, so none goes missing.\nIt omits balancing and tolerances, internal to the crate, and\nDEFAULT_FPD_METHOD, an enum with data.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "42d4399989312e8f9519a44211a63792cfe5c0ea",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5"
+        },
+        "date": 1798645614666,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 31.25,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.13,
+            "range": "1.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 53.75,
+            "range": "2.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2261.88,
+            "range": "65.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 328.5,
+            "range": "8.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 348.13,
+            "range": "3.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 664.38,
+            "range": "9.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31628.13,
+            "range": "94.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.49,
+            "range": "3.14",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 50.24,
+            "range": "2.65",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 89.64,
+            "range": "39.62",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 708.75,
+            "range": "23.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 105.75,
+            "range": "5.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.5,
+            "range": "5.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 10.13,
+            "range": "3.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.75,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 48.63,
+            "range": "0.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 110.38,
+            "range": "7.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.33,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.2,
+            "range": "0.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 702.13,
+            "range": "33.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 744.63,
+            "range": "17.01",
             "unit": "ms"
           }
         ]
