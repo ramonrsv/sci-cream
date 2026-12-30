@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798663104267,
+  "lastUpdate": 1798663109940,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1173705,6 +1173705,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2905.61,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20ba2c2c153468d06a7208c82dafb94f10fa50a",
+          "message": "Show ice cream's microstructure in the Reference\n\nAdd two figures from Guo et al. (2017), CC BY 3.0, to the Stabilizers\nchapter, in the app alone: ice crystals and air cells in the unfrozen\nsugar solution, which stabilizers thicken, and an ice cream fresh and\nafter 14 temperature cycles, its ice crystals about twice as large.\n\n- List the images' authors and licenses in CREDITS.md, kept out of LFS,\n  and point to it from the README.\n- Give every figure but the guide's the narrow column drawn ones had.\n- Fix a typo in the chapter's introduction.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:03:49-05:00",
+          "tree_id": "049b9afb4ee8de2dc604de6516a98354bfae7b4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20ba2c2c153468d06a7208c82dafb94f10fa50a"
+        },
+        "date": 1798663109012,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 838.11,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2907.9,
             "unit": "KB"
           }
         ]
