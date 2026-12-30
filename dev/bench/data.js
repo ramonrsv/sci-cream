@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798664618518,
+  "lastUpdate": 1798670106028,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -966313,6 +966313,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.32%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d09bbc79724cc8bfd4f0e552f8b717117a1b781c",
+          "message": "Test the bell and drawer end to end\n\nEach spec signs in as a reader of its own, made fresh before every\ntest and dated after the blog's welcome post, so the post does not\nshow for it and the seeded users' badges stay as they are. Its\nnotifications are written straight to the table, for comments that\nthe seed already has.\n\nThe e2e spec covers what a visitor sees, the count and the Today and\nEarlier sections, the Unread filter, opening an entry, a report's\nlink, Mark all read, and a new check after a navigation. The visual\nspec shows the bell and the drawer, light and dark, on a phone, and\nwith nothing unread.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T15:18:33-05:00",
+          "tree_id": "e01cb535edc25ff62079085d30030a965295bc9a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d09bbc79724cc8bfd4f0e552f8b717117a1b781c"
+        },
+        "date": 1798670104645,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 54858,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 487415,
+            "range": "±1.63%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 43099,
+            "range": "±0.39%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 974269,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
