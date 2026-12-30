@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798655970843,
+  "lastUpdate": 1798655976949,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1169061,6 +1169061,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2903.96,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "032909a711c44762fa02248620877c50469e2ad8",
+          "message": "Map the sweeteners in the Reference\n\nThe Sweeteners chapter gets a chart of the sugars and polyols, by\nsweetness (POD) and freezing point depression (PAC) against sucrose.\nIt shows in the app alone, which inlines it to follow the theme.\n\n`gen:figures` draws it from the constants `gen:constants` writes, so it\ncan't drift from the crate's values: CI's `gen_check` fails when the\ntracked SVG is stale.\n\nA drawn figure gets a column narrower than the prose, since scaling a\nchart to the full width would set its text larger than the prose's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:57:20-05:00",
+          "tree_id": "4ad535730a5930aba1e1108f590c8ce0b533f68d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/032909a711c44762fa02248620877c50469e2ad8"
+        },
+        "date": 1798655975743,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 837.13,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2905.7,
             "unit": "KB"
           }
         ]
