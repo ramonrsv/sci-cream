@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798644664845,
+  "lastUpdate": 1798644801121,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1100345,6 +1100345,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4696,
             "range": "21.75",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5",
+          "message": "Add a ./constants entry to the JS package\n\nThe crate's constants are of use to the package's users too, but\nwasm_bindgen can't export a const, so each one the app needed had a\ngetter function, which loaded the WASM to read a number. The new entry\nexports them as plain objects, one per module, as in pac.GLUCOSE, and\nloads no WASM.\n\ngen:constants writes it from the text of src/constants/, so it needs\nneither rustdoc nor a compiled crate. It copies each value as written,\nwith the first paragraph of its docs and a link to its page. A constant\nit can't read, or one without docs, is an error, so none goes missing.\nIt omits balancing and tolerances, internal to the crate, and\nDEFAULT_FPD_METHOD, an enum with data.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "42d4399989312e8f9519a44211a63792cfe5c0ea",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5"
+        },
+        "date": 1798644632537,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.58,
+            "range": "3.59",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.07,
+            "range": "3.23",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.04,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129.5,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129.5,
+            "range": "5.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.95,
+            "range": "3.65",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.3,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6493.7,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1324.62,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6628,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7482.6,
+            "range": "4.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.16,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
