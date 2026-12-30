@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798662649810,
+  "lastUpdate": 1798662753569,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1113473,6 +1113473,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4680,
             "range": "3.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20ba2c2c153468d06a7208c82dafb94f10fa50a",
+          "message": "Show ice cream's microstructure in the Reference\n\nAdd two figures from Guo et al. (2017), CC BY 3.0, to the Stabilizers\nchapter, in the app alone: ice crystals and air cells in the unfrozen\nsugar solution, which stabilizers thicken, and an ice cream fresh and\nafter 14 temperature cycles, its ice crystals about twice as large.\n\n- List the images' authors and licenses in CREDITS.md, kept out of LFS,\n  and point to it from the README.\n- Give every figure but the guide's the narrow column drawn ones had.\n- Fix a typo in the chapter's introduction.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:03:49-05:00",
+          "tree_id": "049b9afb4ee8de2dc604de6516a98354bfae7b4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20ba2c2c153468d06a7208c82dafb94f10fa50a"
+        },
+        "date": 1798662752352,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 48.16,
+            "range": "1.75",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 12.86,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 12.8,
+            "range": "0.45",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 113.5,
+            "range": "11.30",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 113.5,
+            "range": "11.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 44.85,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.21,
+            "range": "0.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6486.1,
+            "range": "4.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6608,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7465.6,
+            "range": "3.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579.02,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "5.66",
             "unit": "ms"
           }
         ]
