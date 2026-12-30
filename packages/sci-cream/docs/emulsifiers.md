@@ -128,9 +128,9 @@ January)[^38], (Ice Cream Science, 2026, May, "Why are emulsifiers used in ice c
 Mono- and diglycerides are believed to be most effective at the interface between fat and air, and
 so are particularly effective at stabilizing the air bubbles and helping form a finer-textured
 foam. As a result, it has been shown to have significant synergistic effects with polysorbate 80,
-which is most active at the fat and air interface, and the combination of these two emulsifiers is
-very common in ice cream formulations (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026,
-May, "Why are emulsifiers used in ice cream?")[^45], (Carl, 2024, April)[^46].
+which is most active at the fat and water interface, and the combination of these two emulsifiers is
+common in ice cream formulations (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026, May,
+"Why are emulsifiers used in ice cream?")[^45], (Carl, 2024, April)[^46].
 
 Mono- and diglycerides are typically used in concentrations of 1-2g/kg (0.1-0.2%) by weight in ice
 cream mixes (Clarke, 2004, p. 48)[^4], (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026,
@@ -157,19 +157,20 @@ Sorbitan esters of fatty acids are structurally similar to monoglycerides, consi
 acid attached to a sorbitol molecule instead of glycerol. Polyoxyethylene groups are also attached
 to the sorbitol molecule to make it water soluble. Polysorbate 80 (E433), polyoxyethylene sorbitan
 monooleate, is the most common of these sorbitan esters used in ice cream applications (Clarke,
-2004, p. 48)[^4], (The European Commission, 2025, E433)[^10], (Goff & Hartel, 2025, p. 85)[^20],
+2004, p. 49)[^4], (The European Commission, 2025, E433)[^10], (Goff & Hartel, 2025, p. 85)[^20],
 (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026, May, "Why are emulsifiers used in ice
 cream?")[^45], (Carl, 2024, April)[^46].
 
-Sorbitan have been shown to be most active at the interface between fat and water, making them
+Polysorbate 80 has been shown to be most active at the interface between fat and water, making it
 most effective at destabilizing the fat emulsion and encouraging partial coalescence. As a result,
 it has been shown to have significant synergistic effects with mono- and diglycerides, which are
-most active at the fat and air interface, and the combination of these two emulsifiers is very
-common in ice cream formulations (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026, May,
-"Why are emulsifiers used in ice cream?")[^45], (Carl, 2024, April)[^46].
+believed to be most active at the fat and air interface, and the combination of these two
+emulsifiers is common in ice cream formulations (Raphaelson, 2023, January)[^38], (Ice Cream
+Science, 2026, May, "Why are emulsifiers used in ice cream?")[^45], (Carl, 2024, April)[^46], (Goff
+& Jordan, 1989, Table 2, p. 24)[^191].
 
 Polysorbate 80 is very effective, and is typically used in minute concentrations of 0.02-0.04% by
-weight (Clarke, 2004, p. 48)[^4], (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026, May,
+weight (Clarke, 2004, p. 49)[^4], (Raphaelson, 2023, January)[^38], (Ice Cream Science, 2026, May,
 "Why are emulsifiers used in ice cream?")[^45], (Carl, 2024, April)[^46].
 
 This component is tracked in [`field@Emulsifiers::polysorbate_80`].

@@ -365,3 +365,5 @@
 [^189]: Green, B. G., & Nachtigal, D. (2015, July). [_Temperature affects human sweet taste via at least two mechanisms_](https://doi.org/10.1093/chemse/bjv021). Chemical Senses, 40(6), 391-399.
 
 [^190]: Guo, E., Zeng, G., Kazantsev, D., Rockett, P., Bent, J., Kirkland, M., Van Dalen, G., Eastwood, D. S., StJohn, D., & Lee, P. D. (2017, March). [_Synchrotron X-ray tomographic quantification of microstructural evolution in ice cream – a multi-phase soft solid_](https://doi.org/10.1039/c7ra00642j). RSC Advances, 7, 15561-15573.
+
+[^191]: Goff, H. D., & Jordan, W. K. (1989, January). [_Action of Emulsifiers in Promoting Fat Destabilization During the Manufacture of Ice Cream_](https://doi.org/10.3168/jds.S0022-0302%2889%2979075-5). Journal of Dairy Science, 72(1), 18-29.
