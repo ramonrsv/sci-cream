@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798591293067,
+  "lastUpdate": 1798591336819,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1094446,6 +1094446,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "38d77fb6f447cc86ce2249f030d7a588b5a5e4bb",
+          "message": "Give each Reference entry a subheading\n\nThe 42 entries of Sugars, Polyols, Artificial Sweeteners, Fibers,\nStabilizers, and Emulsifiers were long bullets under a bold name. Each\nis now a section, listed in the docs' sidebar under its chapter. The\ntext is unchanged, only unindented and rewrapped.\n\nRustdoc makes a heading's id from its text, which gives 36 entries the\nanchor they had. The other six keep theirs inside the heading: those\nprefixed by their chapter, since egg yolk solids and whey proteins are\nin two, and mono- and diglycerides, whose hyphen would double.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:17:36-05:00",
+          "tree_id": "d18c5b2f69e65faebbbd6e560f94813648334cd5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/38d77fb6f447cc86ce2249f030d7a588b5a5e4bb"
+        },
+        "date": 1798591189059,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.95,
+            "range": "6.42",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.78,
+            "range": "6.46",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.74,
+            "range": "6.46",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 126.5,
+            "range": "10.94",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 126.5,
+            "range": "10.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.46,
+            "range": "6.48",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 5,
+            "range": "3.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6488.9,
+            "range": "4.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1324.53,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6604,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7468.7,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.07,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "3.27",
             "unit": "ms"
           }
         ]
