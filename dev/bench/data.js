@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798662458942,
+  "lastUpdate": 1798662465127,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1172855,6 +1172855,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.14,
             "range": "0.12",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "892de7e27a4e623940251eda22a40e4b62e490c8",
+          "message": "Capture a Reference figure in the visual tests\n\nThe sweetener map, with its caption, in both themes. `gen:figures:check`\nonly tells whether the SVG matches the crate's constants; this covers\nhow the page renders it: the theme's colors, the figure's width, and the\ncaption's citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:46:43-05:00",
+          "tree_id": "da232f816c2b9881cbf1c2847453f58dfa5d67c3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/892de7e27a4e623940251eda22a40e4b62e490c8"
+        },
+        "date": 1798662463970,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 32.73,
+            "range": "1.72",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 30.95,
+            "range": "1.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 62.43,
+            "range": "1.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.38,
+            "range": "0.13",
             "unit": "x"
           }
         ]
