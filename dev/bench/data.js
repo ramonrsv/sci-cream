@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798672061155,
+  "lastUpdate": 1798672065987,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1176575,6 +1176575,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cd1d7e02a5344d808c0de9494babe0215ec881c8"
         },
         "date": 1798663487796,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 838.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2908.09,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d09bbc79724cc8bfd4f0e552f8b717117a1b781c",
+          "message": "Test the bell and drawer end to end\n\nEach spec signs in as a reader of its own, made fresh before every\ntest and dated after the blog's welcome post, so the post does not\nshow for it and the seeded users' badges stay as they are. Its\nnotifications are written straight to the table, for comments that\nthe seed already has.\n\nThe e2e spec covers what a visitor sees, the count and the Today and\nEarlier sections, the Unread filter, opening an entry, a report's\nlink, Mark all read, and a new check after a navigation. The visual\nspec shows the bell and the drawer, light and dark, on a phone, and\nwith nothing unread.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T15:18:33-05:00",
+          "tree_id": "e01cb535edc25ff62079085d30030a965295bc9a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d09bbc79724cc8bfd4f0e552f8b717117a1b781c"
+        },
+        "date": 1798672065280,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
