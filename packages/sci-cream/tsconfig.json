@@ -5,7 +5,6 @@
     "outDir": "dist",
     "rootDir": ".",
     "moduleResolution": "bundler",
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
