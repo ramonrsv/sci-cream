@@ -47,13 +47,19 @@
 #[doc = include_str!("../../docs/references/index/5.md")]
 pub const EMULSIFIER_STRENGTH_LECITHIN: f64 = 100.0;
 
-/// @todo...
+/// Emulsifier strength for casein proteins; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const EMULSIFIER_STRENGTH_CASEIN_PROTEINS: f64 = 1.0;
 
-/// @todo...
+/// Emulsifier strength for whey proteins; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const EMULSIFIER_STRENGTH_WHEY_PROTEINS: f64 = 1.0;
 
-/// @todo...
+/// Emulsifier strength for egg yolk solids other than lecithin; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const EMULSIFIER_STRENGTH_EGG_YOLK_OTHER_SOLIDS: f64 = 1.0;
 
 /// Emulsifier strength for Gum Arabic, expressed as a percentage relative to a reference
@@ -74,7 +80,9 @@ pub const EMULSIFIER_STRENGTH_GUM_ARABIC: f64 = 217.0;
 #[doc = include_str!("../../docs/references/index/45.md")]
 pub const EMULSIFIER_STRENGTH_MONO_AND_DIGLYCERIDES: f64 = 217.0;
 
-/// @todo...
+/// Emulsifier strength for distilled monoglycerides; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const EMULSIFIER_STRENGTH_DISTILLED_MONOGLYCERIDES: f64 = 1.0;
 
 /// Emulsifier strength for Polysorbate 80, expressed as a percentage relative to a reference

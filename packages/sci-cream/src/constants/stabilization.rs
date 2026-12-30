@@ -53,10 +53,14 @@ use crate::specs::CompositeSpec;
 #[doc = include_str!("../../docs/references/index/6.md")]
 pub const STABILIZER_STRENGTH_LOCUST_BEAN_GUM: f64 = 100.0;
 
-/// @todo...
+/// Stabilizer strength for egg yolk solids; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const STABILIZER_STRENGTH_EGG_YOLK_SOLIDS: f64 = 1.0;
 
-/// @todo...
+/// Stabilizer strength for whey proteins; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const STABILIZER_STRENGTH_WHEY_PROTEINS: f64 = 1.0;
 
 /// Stabilizer strength for cornstarch, expressed as a percentage relative to a reference
@@ -106,7 +110,9 @@ pub const STABILIZER_STRENGTH_GUAR_GUM: f64 = 200.0;
 #[doc = include_str!("../../docs/references/index/6.md")]
 pub const STABILIZER_STRENGTH_CARRAGEENANS: f64 = 80.0;
 
-/// @todo...
+/// Stabilizer strength for Carboxymethyl Cellulose (CMC); a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE: f64 = 1.0;
 
 /// Stabilizer strength for Xanthan Gum, expressed as a percentage relative to a reference
@@ -116,10 +122,14 @@ pub const STABILIZER_STRENGTH_CARBOXYMETHYL_CELLULOSE: f64 = 1.0;
 #[doc = include_str!("../../docs/references/index/6.md")]
 pub const STABILIZER_STRENGTH_XANTHAN_GUM: f64 = 200.0;
 
-/// @todo...
+/// Stabilizer strength for Sodium Alginate; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const STABILIZER_STRENGTH_SODIUM_ALGINATE: f64 = 1.0;
 
-/// @todo...
+/// Stabilizer strength for Tara Gum; a placeholder, not yet sourced
+//
+// @todo Source a value
 pub const STABILIZER_STRENGTH_TARA_GUM: f64 = 1.0;
 
 /// Stabilizer strength for propylene glycol esters, expressed as a reference-relative percentage
