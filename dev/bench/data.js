@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798592201982,
+  "lastUpdate": 1798592220508,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -887019,6 +887019,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 824.13,
             "range": "20.18",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "38d77fb6f447cc86ce2249f030d7a588b5a5e4bb",
+          "message": "Give each Reference entry a subheading\n\nThe 42 entries of Sugars, Polyols, Artificial Sweeteners, Fibers,\nStabilizers, and Emulsifiers were long bullets under a bold name. Each\nis now a section, listed in the docs' sidebar under its chapter. The\ntext is unchanged, only unindented and rewrapped.\n\nRustdoc makes a heading's id from its text, which gives 36 entries the\nanchor they had. The other six keep theirs inside the heading: those\nprefixed by their chapter, since egg yolk solids and whey proteins are\nin two, and mono- and diglycerides, whose hyphen would double.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:17:36-05:00",
+          "tree_id": "d18c5b2f69e65faebbbd6e560f94813648334cd5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/38d77fb6f447cc86ce2249f030d7a588b5a5e4bb"
+        },
+        "date": 1798592015263,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.38,
+            "range": "3.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.75,
+            "range": "2.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 64.13,
+            "range": "4.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2418.5,
+            "range": "45.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 415.88,
+            "range": "8.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 421.75,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 801.75,
+            "range": "10.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39091.5,
+            "range": "367.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.72,
+            "range": "3.01",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 51.12,
+            "range": "69.74",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 108.4,
+            "range": "32.78",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 747.13,
+            "range": "20.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.63,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 65,
+            "range": "4.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 16.13,
+            "range": "3.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.88,
+            "range": "2.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 82.13,
+            "range": "15.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 121,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 49.97,
+            "range": "1.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.48,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 773.88,
+            "range": "24.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 826.5,
+            "range": "27.75",
             "unit": "ms"
           }
         ]
