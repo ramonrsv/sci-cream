@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798655963998,
+  "lastUpdate": 1798655970843,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1169111,6 +1169111,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.36,
             "range": "0.13",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "032909a711c44762fa02248620877c50469e2ad8",
+          "message": "Map the sweeteners in the Reference\n\nThe Sweeteners chapter gets a chart of the sugars and polyols, by\nsweetness (POD) and freezing point depression (PAC) against sucrose.\nIt shows in the app alone, which inlines it to follow the theme.\n\n`gen:figures` draws it from the constants `gen:constants` writes, so it\ncan't drift from the crate's values: CI's `gen_check` fails when the\ntracked SVG is stale.\n\nA drawn figure gets a column narrower than the prose, since scaling a\nchart to the full width would set its text larger than the prose's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:57:20-05:00",
+          "tree_id": "4ad535730a5930aba1e1108f590c8ce0b533f68d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/032909a711c44762fa02248620877c50469e2ad8"
+        },
+        "date": 1798655969620,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 22.99,
+            "range": "1.55",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 25.02,
+            "range": "1.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 48.93,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.01,
+            "range": "0.11",
             "unit": "x"
           }
         ]
