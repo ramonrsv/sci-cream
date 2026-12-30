@@ -8,7 +8,7 @@ export type Bibliography = ReadonlyMap<string, string>;
 const CODE = /^ {0,3}(`{3,}|~{3,})[\s\S]*?^ {0,3}\1|(`+)[\s\S]*?\2/gm;
 
 /** A footnote citation, `[^label]`, once definitions' markers are out of the way. */
-const CITATION = /\[\^([^\]\s]+)\]/g;
+export const CITATION = /\[\^([^\]\s]+)\]/g;
 
 /** A footnote definition, `[^label]:`, opening a line. */
 const DEFINITION = /^ {0,3}\[\^([^\]\s]+)\]:/gm;

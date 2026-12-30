@@ -18,17 +18,21 @@
  *   must be in the app's `public/`. Another site's image is kept as it is.
  * - A comment `<!-- app-only: <img …> -->` is replaced by the HTML it holds, which rustdoc and
  *   GitHub keep hidden, so a figure can show in the app alone. Its images name the file under
- *   `public/` root-relative, or by its URL on the site.
+ *   `public/` root-relative, or by its URL on the site. Its `[^34]`, which rustdoc leaves as text,
+ *   cites the bibliography as it would in the prose, so a caption can.
  *
  * Anything the cut can't account for is a hard error: a listed heading that's missing, an `h2`
- * neither listed nor omitted, an id two chapters define, or a link to an anchor no chapter owns,
- * from the docs page or any other.
+ * neither listed nor omitted, an id two chapters define, a citation of a footnote the page lacks,
+ * or a link to an anchor no chapter owns, from the docs page or any other.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fromHtml } from "hast-util-from-html";
 import { toHtml } from "hast-util-to-html";
+import { marked } from "marked";
 
+import { type Bibliography, CITATION } from "../../src/ts/citations";
+import { readBibliography } from "./bibliography";
 import { DATA_PAGES, type EntryUrls, readEntryUrls } from "./entry-links";
 import {
   type HtmlNode,
@@ -36,6 +40,7 @@ import {
   SITE_ROOT,
   brokenAnchors,
   classesOf,
+  comparable,
   readDocblock,
   readFootnotes,
   readLinkUrls,
@@ -210,6 +215,31 @@ function backrefs(n: number, count: number): HtmlNode[] {
 }
 
 /**
+ * The number on the page of each `bibliography` entry among its `footnotes`, by the entry's own.
+ *
+ * Rustdoc numbers footnotes in the order it meets them, and keeps no label, so an entry is found by
+ * its text. The page's footnotes include every definition in its source, cited or not.
+ */
+function pageNumbers(
+  footnotes: ReadonlyMap<string, HtmlNode>,
+  bibliography: Bibliography,
+): Map<string, string> {
+  const byText = new Map(
+    [...footnotes].map(([id, item]) => [
+      comparable(withoutBackrefs(item).map(textOf).join("")),
+      id.replace(/^fn/, ""),
+    ]),
+  );
+  return new Map(
+    [...bibliography].flatMap(([entry, definition]) => {
+      const html = marked.parseInline(definition, { async: false });
+      const number = byText.get(comparable(textOf(fromHtml(html, { fragment: true }))));
+      return number === undefined ? [] : [[entry, number] as const];
+    }),
+  );
+}
+
+/**
  * What's wrong with the manifest on its own: an id or slug listed twice, an orphaned slug, or a
  * chapter without an author or the date of its last revision.
  */
@@ -238,8 +268,9 @@ function fail(page: string, errors: string[]): never {
 /**
  * Cut the top-level `nodes` of rendered page `page`, which cite `footnotes`, into the chapters
  * `manifest` lists, sending a link to a built-in entry's section, as `entryUrls` lists them, to the
- * app's page for it, and checking each image on the site with `hasPublicFile`. Also returns the API
- * links the chapters keep, whose fragments rustdoc doesn't check.
+ * app's page for it, finding what an app-only comment cites in `bibliography`, and checking each
+ * image on the site with `hasPublicFile`. Also returns the API links the chapters keep, whose
+ * fragments rustdoc doesn't check.
  */
 export function buildReference(
   manifest: ReferenceManifest,
@@ -247,6 +278,7 @@ export function buildReference(
   nodes: HtmlNode[],
   footnotes: ReadonlyMap<string, HtmlNode>,
   entryUrls: EntryUrls = new Map(),
+  bibliography: Bibliography = new Map(),
   hasPublicFile: (src: string) => boolean = inAppPublic,
 ): { reference: Reference; apiLinks: RenderedLink[] } {
   const errors = manifestErrors(manifest);
@@ -300,6 +332,7 @@ export function buildReference(
     }
   }
 
+  const entryNumbers = pageNumbers(footnotes, bibliography);
   const apiLinks: RenderedLink[] = [];
   const built = chapters.map(({ heading, title, nodes: content, chapter, level }) => {
     const shift = level - 1;
@@ -317,6 +350,19 @@ export function buildReference(
       const id = count === 1 ? `fnref${n}` : `fnref${n}-${count}`;
       return element("sup", { id }, [element("a", { href: `#fn${n}` }, [text(String(n))])]);
     };
+
+    /** The text `value` of an app-only comment, each `[^34]` in it a citation. */
+    const citeEntries = (value: string): HtmlNode[] =>
+      value.split(CITATION).flatMap((part, i) => {
+        if (i % 2 === 0) return part === "" ? [] : [text(part)]; // Between two labels
+        const number = entryNumbers.get(part);
+        if (number !== undefined) return [cite(number)];
+        const why = bibliography.has(part)
+          ? `which the docs page lacks; include docs/references/index/${part}.md in src/docs.rs`
+          : "which isn't in the bibliography";
+        errors.push(`${chapter.slug} cites [^${part}] in an app-only comment, ${why}`);
+        return [];
+      });
 
     const relink = (properties: Record<string, unknown>, node: HtmlNode) => {
       const href = String(properties.href);
@@ -384,6 +430,7 @@ export function buildReference(
     /** `node` as the Reference shows it; `revealed` is whether an app-only comment held it. */
     const rewrite = (node: HtmlNode, revealed = false): HtmlNode[] => {
       if (node.type === "comment") return revealed ? [] : reveal(node);
+      if (node.type === "text" && revealed) return citeEntries(node.value ?? "");
       if (node.type !== "element") return [node];
       if (classesOf(node).includes("doc-anchor")) return []; // Rustdoc's `§` permalink
       const citation = CITATION_ID.exec(idOf(node) ?? "");
@@ -485,6 +532,7 @@ export function readReference(): Reference {
     readDocblock(REFERENCE_PAGE, { comments: true }),
     readFootnotes(REFERENCE_PAGE),
     readEntryUrls(),
+    readBibliography(),
   );
   const broken = brokenAnchors(apiLinks).map(({ url }) => `No anchor for ${url}`);
   const pages = renderedPages();

@@ -54,11 +54,18 @@ const MANIFEST: ReferenceManifest = {
 /** The files a test's app serves from its `public/`. */
 const PUBLIC_FILES = new Set(["/images/reference/scoop.svg", "/images/reference/cone.png"]);
 
+/** Entries of a test's bibliography: two the page has, as its footnotes 2 and 3, and one it lacks. */
+const BIBLIOGRAPHY = new Map([
+  ["20", "Two."],
+  ["34", "[_Three_](https://example.org/three)."],
+  ["507", "[_Unlisted_](https://example.org/unlisted)."],
+]);
+
 /** {@link buildReference} for a module page whose docblock is `docblock`. */
 function cut(manifest = MANIFEST, docblock = DOCBLOCK, entryUrls?: Map<string, string>) {
   const html = `<html><body><section id="main-content"><div class="docblock">${docblock}</div></section></body></html>`;
   const [nodes, footnotes] = [docblockOf(html, PAGE, { comments: true }), footnotesOf(html, PAGE)];
-  return buildReference(manifest, PAGE, nodes, footnotes, entryUrls, (src) =>
+  return buildReference(manifest, PAGE, nodes, footnotes, entryUrls, BIBLIOGRAPHY, (src) =>
     PUBLIC_FILES.has(src),
   );
 }
@@ -301,6 +308,38 @@ describe("buildReference", () => {
   test("throws for an app-only comment that holds no element", () => {
     expect(() => sourWith("<!-- app-only: just words -->")).toThrow(
       "sour has an app-only comment that holds no HTML element",
+    );
+  });
+
+  test("cites a bibliography entry an app-only comment names by number", () => {
+    const sour = sourWith("<!-- app-only: <em>A cone (Two, 2020, Fig. 1)[^20], cut</em> -->");
+    // Ahead of the paragraph's own citation, so it takes the chapter's first number
+    expect(sour).toContain(
+      '<em>A cone (Two, 2020, Fig. 1)<sup id="fnref1"><a href="#fn1">1</a></sup>, cut</em>Sour',
+    );
+    expect(sour).toContain('<li id="fn1"><p>Two.\u00a0<a href="#fnref1">↩</a></p></li>');
+    expect(sour).toContain('<sup id="fnref2"><a href="#fn2">2</a></sup>');
+  });
+
+  test("shares a footnote between an app-only comment and the prose citing the same entry", () => {
+    const sour = sourWith("<!-- app-only: <em>A cone[^34][^20]</em> -->");
+    expect(sour).toContain(
+      '<em>A cone<sup id="fnref1"><a href="#fn1">1</a></sup><sup id="fnref2"><a href="#fn2">2</a></sup></em>',
+    );
+    expect(sour).toContain('Sour<sup id="fnref1-2"><a href="#fn1">1</a></sup>');
+    expect(sour.match(/<li id="fn/g)).toHaveLength(2);
+  });
+
+  test("throws for an app-only citation the bibliography or the page lacks", () => {
+    const sour = (label: string) => () => sourWith(`<!-- app-only: <em>A[^${label}]</em> -->`);
+    for (const label of ["99", "my-note"]) {
+      expect(sour(label), label).toThrow(
+        `sour cites [^${label}] in an app-only comment, which isn't in the bibliography`,
+      );
+    }
+    expect(sour("507")).toThrow(
+      "sour cites [^507] in an app-only comment, which the docs page lacks; " +
+        "include docs/references/index/507.md in src/docs.rs",
     );
   });
 

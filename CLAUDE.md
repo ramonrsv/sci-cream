@@ -348,9 +348,10 @@ error, so a new `docs/*.md` file needs an entry. It reads the docs `gen:data` bu
 An image in `docs/*.md` uses its full site URL, `https://www.sci-cream.ca/images/reference/x.svg`,
 for docs.rs to load, and its file goes in the app's `public/images/reference/`. Never rename or
 delete one: released docs.rs pages keep their URLs. A figure for the Reference alone goes in
-`<!-- app-only: <img …> -->`. `<img data-inline …>` inlines an SVG there to follow the app's
-theme; give its theme tokens fallbacks that read on light and dark. Keep SVGs there out of LFS,
-since the build reads them.
+`<!-- app-only: <img …> -->`, whose content is HTML, not markdown, but for `[^N]`, which cites the
+bibliography as in the prose, so a `<figcaption>` can. `<img data-inline …>` inlines an SVG there to
+follow the app's theme; give its theme tokens fallbacks that read on light and dark. Keep SVGs there
+out of LFS, since the build reads them.
 
 #### Default vs. reference dairy ingredients
 
