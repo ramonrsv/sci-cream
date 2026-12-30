@@ -28,3 +28,5 @@ How to use the app, a page for each part of it. For the science behind what it c
   several panels share.
 - [Recipes](/docs/guide/recipes): finding a recipe, loading it into the calculator, and keeping
   your saved ones.
+- [Ingredients](/docs/guide/ingredients): looking up an ingredient, what it's made of and how it's
+  defined, and adding it to the recipe.

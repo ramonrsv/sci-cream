@@ -144,7 +144,8 @@ make knowingly. The arrow keys move through the list, Enter picks, and Esc close
 
 The new ingredient goes at the end, with its grams field ready to type into. Pressing Enter there
 opens the search again for the next one. A recipe holds up to 20 ingredients, and the count beside
-Add ingredient shows how many it has.
+Add ingredient shows how many it has. To look an ingredient up first, or to add several from the
+list, see [Ingredients](/docs/guide/ingredients).
 
 ### Removing and reordering
 
