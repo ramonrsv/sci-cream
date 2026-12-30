@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798663115920,
+  "lastUpdate": 1798663206428,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -965102,6 +965102,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.22%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd1d7e02a5344d808c0de9494babe0215ec881c8",
+          "message": "Export the JSON schema of the ingredient specs\n\nThe app shows an ingredient's spec as raw JSON, as nothing outside the\ncrate knows the spec types. `spec_entry_schema`, behind a new `schema`\nfeature, describes them all for the app's coming list view: each field,\nits type, whether it's required, and the summary of its docs.\n\nThe schema is derived with schemars from the types and doc comments, so\nit can't drift from them, and a snapshot test shows any change to it.\nThe feature is off by default and in the npm package, so it adds\nnothing to the wasm.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:24:59-05:00",
+          "tree_id": "5b8577585dd520c4b9988d4ab665c1daf7a4e0d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd1d7e02a5344d808c0de9494babe0215ec881c8"
+        },
+        "date": 1798663205210,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 60272,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 534907,
+            "range": "±1.14%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 44712,
+            "range": "±1.27%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1073510,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
