@@ -12,8 +12,8 @@ import {
  * Visual coverage for the documentation pages, in both themes.
  *
  * A sample of the routes rather than all of them: the index, a top-level page, a nested one,
- * `getting-started`, the only docs route carrying a seeded comment, and the Reference's index and
- * a chapter with a subheading.
+ * `getting-started`, the only docs route carrying a seeded comment, and the Reference's index, a
+ * chapter with a subheading, and one of its figures.
  *
  * The theme comes from `emulateMedia`: `ThemeProvider` runs with `next-themes`' system default, so
  * the colour-scheme preference is what puts the `.dark` class on the root.
@@ -102,6 +102,21 @@ test.describe("Visual Regression: Documentation", () => {
         await shootDocsPage(page, doc, dark);
       });
     }
+  }
+
+  /**
+   * A drawn figure: an SVG inlined to take the page's font and theme, and a caption with citations.
+   * Just the figure, so most edits to the chapter leave the snapshot alone.
+   */
+  for (const dark of [false, true]) {
+    test(`reference figure${dark ? " - dark" : ""}`, async ({ page }) => {
+      if (dark) await page.emulateMedia({ colorScheme: "dark" });
+      await goToPageAndWaitFor(page, "/docs/reference/sweeteners");
+
+      const chart = page.getByRole("img", { name: /^Chart of sugars and polyols/ });
+      const figure = page.getByRole("figure").filter({ has: chart });
+      await expect.soft(figure).toHaveScreenshot(`docs-reference-figure${dark ? "-dark" : ""}.png`);
+    });
   }
 
   /**
