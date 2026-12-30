@@ -156,7 +156,7 @@ properties and its effects in ice cream.
 Sources differ significantly on the exact composition and POD/PAC values. This is a middle ground
 between various sources, including [Underbelly's sugars
 chart](https://under-belly.org/wp-content/uploads/2016/05/sugars11.png), Ice Cream 7th Edition
-(Table 3.4, page 67)[^20], and [Ice Cream Calculator](https://icecreamcalc.com/).
+(Table 3.4, page 67)[^2], and [Ice Cream Calculator](https://icecreamcalc.com/).
 
 ## Honey
 

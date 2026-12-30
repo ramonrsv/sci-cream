@@ -140,7 +140,7 @@
 
 [^69]: Zhao, F., Li, R., Liu, Y., & Chen, H. (2023). [_Perspectives on lecithin from egg yolk: Extraction, physicochemical properties, modification, and applications_](https://pmc.ncbi.nlm.nih.gov/articles/PMC9853391/#B3). The National Library of Medicine.
 
-[^70]: Palacios, L. E., & Wang, T. (2005). _Egg-Yolk Lipid Fractionation and Lecithin Characterization_. Department of Food Science and Human Nutrition, Center for Crops Utilization Research, Iowa State University.
+[^70]: Palacios, L. E., & Wang, T. (2005, August). [_Egg-Yolk Lipid Fractionation and Lecithin Characterization_](https://doi.org/10.1007/s11746-005-1111-4). Journal of the American Oil Chemists' Society, 82(8), 571-578.
 
 [^71]: Ramachandra, R., & Ravishankar, G. (2000). [_Review - Vanilla flavour: production by conventional and biotechnological routes_](https://www.researchgate.net/publication/230047388_Vanilla_flavour_Production_by_conventional_and_biotechnological_routes). Journal of the Science of Food and Agriculture, 80(3), pages 289-304.
 

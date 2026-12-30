@@ -184,7 +184,7 @@ pub const STD_SATURATED_FAT_IN_EGG_FAT: f64 = 0.28;
 /// solids in egg yolk to be between 48-51% by weight, for a lecithin content of egg yolk solids
 /// of between ~16-21% by weight; 19% is a reasonable average of these values (Clarke, 2004, p.
 /// 49)[^4], (Goff & Hartel, 2025, p. 84)[^20], (Manley, 2000, 12.3.1 Lecithin)[^68], (Zhao, et
-/// al., 2023, 1. Introduction)[^69], (Palacios, et al., 2020)[^70], (USDA, 2019,
+/// al., 2023, 1. Introduction)[^69], (Palacios & Wang, 2005, p. 571)[^70], (USDA, 2019,
 /// "Eggs, Grade A, Large, egg yolk")[^500]
 #[doc = include_str!("../../../docs/references/index/4.md")]
 #[doc = include_str!("../../../docs/references/index/20.md")]

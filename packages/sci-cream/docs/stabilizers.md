@@ -200,7 +200,7 @@ are usually classified as one of three types based on their molecular structure:
 (both of which come from Indonesia and the Philippines) and lambda ( λ) (from the Pacific coast of
 North America, France, Denmark, Norway, Ireland and Great Britain). These types have different
 solubility temperatures, gelling characteristics, and interactions (Clarke, 2004, p. 51)[^4], (The
-European Commission, 2025, E407)[^9], (Goff & Hartel, 2025, p. 80)[^20], (Raphaelson, 2023,
+European Commission, 2025, E407)[^10], (Goff & Hartel, 2025, p. 80)[^20], (Raphaelson, 2023,
 January)[^37].
 
 Most useful as a primary stabilizer in ice cream formulations is Lambda Carrageenan, which is

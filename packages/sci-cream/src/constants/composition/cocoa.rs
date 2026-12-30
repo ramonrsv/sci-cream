@@ -16,11 +16,11 @@
 //!
 //! The values are also consistent with the nutrition facts tables of various market cocoa products:
 //!
-//! - (Lindt 70% Cacao Dark Chocolate, 2025)[^507]
-//! - (Lindt 85% Cacao Dark Chocolate, 2025)[^508]
-//! - (Lindt 95% Cacao Dark Chocolate, 2025)[^509]
-//! - (Lindt 100% Cacao Dark Chocolate, 2025)[^510]
-//! - (Ghirardelli 100% Unsweetened Cocoa Powder, 2025)[^511]
+//! - (Lindt 70% Cacao Dark Chocolate, 2026)[^507]
+//! - (Lindt 85% Cacao Dark Chocolate, 2026)[^508]
+//! - (Lindt 95% Cacao Dark Chocolate, 2026)[^509]
+//! - (Lindt 100% Cacao Dark Chocolate, 2026)[^510]
+//! - (Ghirardelli 100% Unsweetened Cocoa Powder, 2026)[^511]
 //!
 //! **Note:** The `_IN_COCOA_SNF` constants are calculated as fractions of the cocoa solids non-fat
 //! of each listing, including the sugars intrinsic to the cocoa beans. For cocoa powders, those are

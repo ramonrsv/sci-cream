@@ -17,7 +17,7 @@
 //!
 //! The strength values are expressed as a percentage relative to a reference stabilizer. Locust
 //! Bean Gum is taken as the reference stabilizer, since it is commonly used and widely regarded as
-//! the best stabilizer for many ice cream applications (Clarke, 2017, Chapter 3: Locust Bean Gum,
+//! the best stabilizer for many ice cream applications (Clarke, 2004, Chapter 3: Locust Bean Gum,
 //! p. 52)[^4], (Goff & Hartel, 2025, p. 77, p. 81)[^20]. As the reference, it has a strength of
 //! 100, with a recommended dosage of ~2g/kg (Cree, 2017, Locust Bean Gum, p. 71)[^6]. The relative
 //! strength of other stabilizers is estimated by comparing their recommended dosages to that of
