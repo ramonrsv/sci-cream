@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798653267997,
+  "lastUpdate": 1798653352948,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1164691,6 +1164691,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/6359b7bd935d65d01adcb119b55888e120882027"
         },
         "date": 1798651327706,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 836.82,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2903.96,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "211542250e1c5336742b46abb7c25a7a3f5714ae",
+          "message": "Split built-in entry paths from their lookups\n\nentry-pages.ts held both the paths of built-in entries' pages, which\nclient code on nine pages links to, and the lookups behind those pages,\nwhich index every entry. The paths, their params types, and their tests\nmove to entry-paths.ts, which reads no entries.\n\nThis prepares for moving the built-in data out of the JS package's main\nentry, so that a page loads only the entries it shows. On its own it\nchanges nothing in what pages load: each route's first-load JS is the\nsame, within 51 bytes gzipped.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T11:38:59-05:00",
+          "tree_id": "a22410030d76b1bbcf0630cddba310b690045885",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/211542250e1c5336742b46abb7c25a7a3f5714ae"
+        },
+        "date": 1798653188118,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
