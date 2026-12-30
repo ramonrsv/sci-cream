@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798662133624,
+  "lastUpdate": 1798662234257,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1112522,6 +1112522,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "6.53",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "892de7e27a4e623940251eda22a40e4b62e490c8",
+          "message": "Capture a Reference figure in the visual tests\n\nThe sweetener map, with its caption, in both themes. `gen:figures:check`\nonly tells whether the SVG matches the crate's constants; this covers\nhow the page renders it: the theme's colors, the figure's width, and the\ncaption's citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:46:43-05:00",
+          "tree_id": "da232f816c2b9881cbf1c2847453f58dfa5d67c3",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/892de7e27a4e623940251eda22a40e4b62e490c8"
+        },
+        "date": 1798662233016,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 51.46,
+            "range": "3.86",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.96,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.89,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 105,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 105,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 48.51,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.19,
+            "range": "0.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6496.3,
+            "range": "10.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6612,
+            "range": "13.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7470.7,
+            "range": "10.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579.02,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "3.27",
             "unit": "ms"
           }
         ]
