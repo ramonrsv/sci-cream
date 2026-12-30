@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798663501843,
+  "lastUpdate": 1798663920709,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -901574,6 +901574,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 800,
             "range": "22.03",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20ba2c2c153468d06a7208c82dafb94f10fa50a",
+          "message": "Show ice cream's microstructure in the Reference\n\nAdd two figures from Guo et al. (2017), CC BY 3.0, to the Stabilizers\nchapter, in the app alone: ice crystals and air cells in the unfrozen\nsugar solution, which stabilizers thicken, and an ice cream fresh and\nafter 14 temperature cycles, its ice crystals about twice as large.\n\n- List the images' authors and licenses in CREDITS.md, kept out of LFS,\n  and point to it from the README.\n- Give every figure but the guide's the narrow column drawn ones had.\n- Fix a typo in the chapter's introduction.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:03:49-05:00",
+          "tree_id": "049b9afb4ee8de2dc604de6516a98354bfae7b4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20ba2c2c153468d06a7208c82dafb94f10fa50a"
+        },
+        "date": 1798663919310,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39.88,
+            "range": "3.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 47.88,
+            "range": "5.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 63.88,
+            "range": "2.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2491.88,
+            "range": "37.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 414.75,
+            "range": "8.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 432.5,
+            "range": "11.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 811.38,
+            "range": "10.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38797.38,
+            "range": "77.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.08,
+            "range": "2.63",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 26.89,
+            "range": "32.61",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 109.22,
+            "range": "40.63",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 750.5,
+            "range": "15.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 126.63,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 68.75,
+            "range": "7.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.25,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.63,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 88.38,
+            "range": "12.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 124.5,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.96,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.93,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 790.63,
+            "range": "21.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 823.25,
+            "range": "23.91",
             "unit": "ms"
           }
         ]
