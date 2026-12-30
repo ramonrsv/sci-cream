@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798592943191,
+  "lastUpdate": 1798631058697,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1155079,6 +1155079,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2796.27,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "34aa1e08aad6df6b48d0567537fa2c369b060a3a",
+          "message": "Let app-only captions cite the bibliography\n\nRustdoc leaves an app-only comment unread, so a [^34] in a figure's\ncaption showed as typed. gen:reference now cites it as in the prose,\nwith the chapter's numbering, footnotes, and links back.\n\nRustdoc renumbers footnotes and drops their labels, so an entry is\nfound among the page's by its text. A citation of an entry the\nbibliography or the docs page lacks is an error.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:29:32-05:00",
+          "tree_id": "fe994c383b4c736d6ccd793047f89efa76dfe066",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/34aa1e08aad6df6b48d0567537fa2c369b060a3a"
+        },
+        "date": 1798630843743,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2204.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.04,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.72,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2796.28,
             "unit": "KB"
           }
         ]
