@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798656064322,
+  "lastUpdate": 1798656132531,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -961662,6 +961662,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.31%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d25649e3f9e2fb143ba31da759b223ad1d50db4",
+          "message": "Fix mismatched citations\n\nEach disagreed with the bibliography entry it cites, by number, author,\nor year:\n\n- Carrageenans cite the EU regulation for E407, not Spillane.\n- Invert Sugar cites the 7th edition of Ice Cream, whose Table 3.4 is\n  on page 67, not the 8th.\n- Locust Bean Gum cites Clarke, 2004, not 2017.\n- Egg yolk lecithin cites Palacios & Wang, 2005, p. 571, and the entry\n  names the journal, not the authors' department, and links the paper.\n- The Lindt and Ghirardelli product pages take their entries' 2026.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:11:53-05:00",
+          "tree_id": "429e2123c5c938733767fc8dbb4941c608fe490e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d25649e3f9e2fb143ba31da759b223ad1d50db4"
+        },
+        "date": 1798655922122,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 46550,
+            "range": "±1.99%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 424616,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33121,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 795046,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
           }
         ]
       }
