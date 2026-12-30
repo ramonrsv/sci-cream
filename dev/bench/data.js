@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798673549890,
+  "lastUpdate": 1798673554850,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1178661,6 +1178661,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2908.09,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3064db68a10ee9c60200a49ea49006372f2d6bf1",
+          "message": "Give each spec field a label, unit, and default\n\nThe JSON schema said what each field is for developers, but not how to\nshow it to people. Annotate it, beside the fields, with the name to\nshow, a number's unit and what it's relative to, and what an optional\nfield is if left out: a value, or a phrase on how it's worked out.\n\nNames come from the JSON's where that reads well, e.g. \"Total fat\",\nand a spec gives the unit and basis of most of its fields once.\n\nA test lists any field that lacks one of these, and another checks\nthat each default value gives the same composition as leaving its field\nout, with the built-in ingredients.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T17:55:02-05:00",
+          "tree_id": "970b84a8fcfe896e2661c25aaad9a19ff42f9ca6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3064db68a10ee9c60200a49ea49006372f2d6bf1"
+        },
+        "date": 1798673553914,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 838.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2908.14,
             "unit": "KB"
           }
         ]
