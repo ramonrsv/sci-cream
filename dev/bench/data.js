@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798592011583,
+  "lastUpdate": 1798592061968,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1095605,6 +1095605,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "585570127e93c6f227c4e385bee29f9ad600bd46",
+          "message": "Give the Reference chapters a byline\n\nThe Reference is the site's largest body of writing, and the likeliest\nto be cited, but nothing on it said who wrote it or when it was last\nrevised. Each chapter now shows its author and last revision, also in\nits structured data, Open Graph tags, and sitemap entry.\n\nBoth come from docs/_chapters.json, as rustdoc would print frontmatter\nin docs/*.md as text, and gen:reference fails on a chapter without\nthem. A chapter shows no publication date, being a living page. The\nstarting dates are each chapter's last change of substance, by hand\nfrom its history, so not those of link or formatting commits.\n\nThe authors file moves from content/blog/ to content/, for the blog\nand the Reference to share.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:13:20-05:00",
+          "tree_id": "4d7a11fadeffde2f25a85d4318fbc33c877808c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/585570127e93c6f227c4e385bee29f9ad600bd46"
+        },
+        "date": 1798591939744,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 52.75,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.05,
+            "range": "5.58",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.03,
+            "range": "5.56",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 110.5,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 110.5,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.53,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.58,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6469.1,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1324.59,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6584,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7456.4,
+            "range": "8.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.13,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "5.66",
             "unit": "ms"
           }
         ]
