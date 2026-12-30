@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798589752667,
+  "lastUpdate": 1798589921908,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -946431,6 +946431,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.35%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6c43994c35d9553dcf095eaa73b16a5681df5756",
+          "message": "Write the guide's Compare page\n\nAdd a page for the Compare chart: its bars, reference lines, target\nticks and range shading, how the bars are colored, the readout, and\nthe Scale and Colors settings. One shot, with targets set for a few\nproperties and MSNF picked in the readout.\n\nLink the page from the guide's index, the calculator page and the\npanel settings on Shared controls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:10:52-05:00",
+          "tree_id": "b29f130038a25c2c1aebf8efdce0cc6a7285405c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6c43994c35d9553dcf095eaa73b16a5681df5756"
+        },
+        "date": 1798589807107,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 85604,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 756160,
+            "range": "±1.13%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 60518,
+            "range": "±1.75%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1431881,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
