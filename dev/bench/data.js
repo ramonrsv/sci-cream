@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798651492567,
+  "lastUpdate": 1798651598651,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1104616,6 +1104616,120 @@ window.BENCHMARK_DATA = {
           {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
+            "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6359b7bd935d65d01adcb119b55888e120882027",
+          "message": "Drop esModuleInterop from the crate's tsconfig\n\nTypeScript 6 turns it on by default and deprecates turning it off, so\nthe line does nothing, and VS Code flags it as deprecated. The build's\noutput is the same without it.\n\nThe app's tsconfig keeps its own, as next build requires the option\nand writes it back.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:20:13-05:00",
+          "tree_id": "0e51d46c2ff93a21447284802aa8f7195876e7c6",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6359b7bd935d65d01adcb119b55888e120882027"
+        },
+        "date": 1798651433706,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.41,
+            "range": "4.10",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.19,
+            "range": "3.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.16,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 125.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 125.5,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.71,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.59,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6531,
+            "range": "5.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6664,
+            "range": "13.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7478.9,
+            "range": "3.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579.02,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
             "range": "3.77",
             "unit": "ms"
           }
