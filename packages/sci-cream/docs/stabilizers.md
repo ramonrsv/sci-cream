@@ -12,11 +12,33 @@ widespread use in the food industry, with each hydrocolloid having unique functi
 (Williams, 2003, "Introduction")[^39], (Ice Cream Science, 2026, April, "Why are stabilizers used in
 ice cream?")[^42], (Carl, 2024, April)[^43].
 
+<!-- app-only: <figure>
+<img src="/images/reference/ice-cream-microstructure.jpg" alt="Magnified ice cream, colored. Round
+purple air cells and larger, irregular blue ice crystals, some touching, are packed close together,
+with a thin green matrix filling the gaps between them.">
+<figcaption>Ice cream, magnified and colored: ice crystals (I) and air cells (A) in the unfrozen
+sugar solution (M), which stabilizers thicken. The view is about 0.2 mm wide (Guo et al., 2017,
+Fig. 1, p. 15562)[^190]. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>,
+cropped.</figcaption>
+</figure> -->
+
 Stabilizers serve several purposes in ice cream formulations. Primarily, they increase mix
 viscosity, stabilize the mix to prevent wheying off, aid in suspension of flavoring particles,
-retard or reduce ice and lactose crystal growth over time, produce smaller ice crystal to being
+retard or reduce ice and lactose crystal growth over time, produce smaller ice crystals to begin
 with, provide uniformity to the product and resistance to melting, produce smoothness in texture
 during consumption, etc. (Goff & Hartel, 2025, p. 76)[^20], (Raphaelson, 2023, January)[^37].
+
+<!-- app-only: <figure>
+<img src="/images/reference/ice-crystal-growth.png" alt="Two slices through ice cream at the same
+scale. In the fresh one, small ice crystals and small, separate air cells are closely packed. In the
+one after 14 temperature cycles, the ice crystals are about twice as large, and the air cells have
+run together into wide, irregular channels.">
+<figcaption>An ice cream with stabilizers, fresh (left), and after two weeks and 14 cycles between
+-15°C and -5°C (right). Its ice crystals, gray, grew from about 38 µm to 84 µm on average, and its
+air cells (A), black, merged into channels. The unfrozen solution (M) is white, and the blue bars
+are 300 µm (Guo et al., 2017, Fig. 4 and Table 1, pp. 15565-15566)[^190]. <a
+href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cropped.</figcaption>
+</figure> -->
 
 The detailed breakdown of added stabilizers in a mix is tracked in [`Stabilizers`], with the total
 content accessible via [`CompKey::TotalStabilizers`]. The strength properties for all stabilizers

@@ -1398,9 +1398,9 @@ body {
   @apply my-0;
 }
 
-/* A drawn figure, an inlined SVG, and its caption, in a column narrower than the prose: a chart
-   scaled to the page's full width would set its text larger than the prose's. */
-.prose figure:has(> svg) {
+/* A figure and its caption, in a column narrower than the prose: a chart scaled to the page's full
+   width would set its text larger than the prose's, and a photo would fill the screen. */
+.prose figure:not(.guide-figure) {
   @apply mx-auto max-w-xl;
 }
 

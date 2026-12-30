@@ -363,3 +363,5 @@
 [^188]: Zahn, S., Hoppert, K., Ullrich, F., & Rohm, H. (2013, November). [_Dairy-based emulsions: Viscosity affects fat difference thresholds and sweetness perception_](https://doi.org/10.3390/foods2040521). Foods, 2(4), 521-533.
 
 [^189]: Green, B. G., & Nachtigal, D. (2015, July). [_Temperature affects human sweet taste via at least two mechanisms_](https://doi.org/10.1093/chemse/bjv021). Chemical Senses, 40(6), 391-399.
+
+[^190]: Guo, E., Zeng, G., Kazantsev, D., Rockett, P., Bent, J., Kirkland, M., Van Dalen, G., Eastwood, D. S., StJohn, D., & Lee, P. D. (2017, March). [_Synchrotron X-ray tomographic quantification of microstructural evolution in ice cream – a multi-phase soft solid_](https://doi.org/10.1039/c7ra00642j). RSC Advances, 7, 15561-15573.

@@ -38,3 +38,10 @@ Rust library that facilitates the mathematical analysis of ice cream mixes and t
 The [`sci-cream` app](https://github.com/ramonrsv/sci-cream/tree/main/packages/app) is a Next.js
 app that utilizes the `sci-cream` crate to provide user-friendly utilities, most notably an ice
 cream calculator, to facilitate the development and study of ice cream recipes.
+
+## License
+
+This project is under the [MIT
+License](https://github.com/ramonrsv/sci-cream/blob/main/LICENSE), except for the images of the
+app's Reference, which have [credits and licenses of their
+own](https://github.com/ramonrsv/sci-cream/blob/main/packages/app/public/images/reference/CREDITS.md).
