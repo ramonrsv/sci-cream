@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798657229898,
+  "lastUpdate": 1798657606476,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -962717,6 +962717,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.23%",
             "unit": "ops/sec",
             "extra": "93 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9fd997feb9d72d2155636ccdb006f7d9f73c7cc4",
+          "message": "Fetch only gh-pages' latest commit in CI\n\nIn each of the six benchmark jobs, github-action-benchmark's first\n`git fetch` downloaded gh-pages' whole history, 8,021 commits that\nnearly all add a version of a 39 MB data file. In Crate CI, that store\nstep took 62 s in mid-September and 168 s this week.\n\nA shallow fetch before it leaves the action's own fetch only newer\ncommits to download. The action pushes from the shallow branch, and\nseveral jobs do at once: its git commands, run by six jobs against a\nscratch remote, stored every result once, retrying rejected pushes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:27:38-05:00",
+          "tree_id": "4045eeb691fd9e801a4d3bdf2ff1c57af411c57f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9fd997feb9d72d2155636ccdb006f7d9f73c7cc4"
+        },
+        "date": 1798657605281,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 44889,
+            "range": "±0.81%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 432590,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33110,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 792884,
+            "range": "±0.30%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
