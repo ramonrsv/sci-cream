@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Composition, PAC, SimpleSolids, Solids, ToComposition},
     constants::composition::cocoa::STD_WATER_IN_COCOA_POWDER,
@@ -109,6 +112,7 @@ use crate::{
 /// # Ok(()) }
 /// ```
 #[doc = include_str!("../../../docs/references/index/545.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct CocoaPowderSpec {

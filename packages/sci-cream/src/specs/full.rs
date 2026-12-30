@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Alcohol, Composition, Micro, PAC, Solids, ToComposition},
     constants::{self},
@@ -19,6 +22,7 @@ use crate::{
 /// We could just use [`Composition`] directly, but having a separate [`FullSpec`] allows some
 /// flexibility to make the specification format more user friendly, and somewhat decouples it
 /// from the internal implementation of [`Composition`].
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct FullSpec {

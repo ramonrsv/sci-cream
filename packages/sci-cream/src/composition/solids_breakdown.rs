@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         ArtificialSweeteners, Carbohydrates, Fats, ProteinComponents, SimpleProteins,
@@ -41,8 +44,10 @@ use crate::{
 /// by [`Solids`]: milk uses [`MilkProteins`], and egg, cocoa, nut, and other use
 /// [`SimpleProteins`], egg once per egg part ([`EggSolids`]). See [`ProteinComponents`] for why
 /// each source has its own protein type.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
+#[cfg_attr(feature = "schema", schemars(rename = "SolidsBreakdown_of_{P}"))]
 pub struct SolidsBreakdown<P: ProteinComponents> {
     /// Breakdown of fat components, including total, saturated, and trans
     pub fats: Fats,

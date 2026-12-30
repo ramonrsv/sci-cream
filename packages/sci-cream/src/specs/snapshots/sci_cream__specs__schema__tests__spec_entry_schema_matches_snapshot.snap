@@ -1,0 +1,3002 @@
+---
+source: packages/sci-cream/src/specs/schema.rs
+expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
+---
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SpecEntry",
+  "description": "Enum for ingredient specs, which can be either a full spec or an alias spec. This is useful for (de)serialization of specs, as it allows both full ingredient definitions and simple aliases.",
+  "anyOf": [
+    {
+      "description": "A full ingredient spec, which includes the name, category, and the tagged spec.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/IngredientSpec"
+        }
+      ]
+    },
+    {
+      "description": "An alias spec, which defines an ingredient as an alias of another ingredient name.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/AliasSpec"
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "IngredientSpec": {
+      "description": "Ingredient spec, which includes the name, category, and the tagged spec for the ingredient.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name of the ingredient, which should be unique across a collection.",
+          "type": "string"
+        },
+        "category": {
+          "description": "The category of the ingredient, which is used for organizational purposes.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Category"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "category"
+      ],
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "DairySimpleSpec": {
+              "$ref": "#/definitions/DairySimpleSpec"
+            }
+          },
+          "required": [
+            "DairySimpleSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DairyLabelSpec": {
+              "$ref": "#/definitions/DairyLabelSpec"
+            }
+          },
+          "required": [
+            "DairyLabelSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DairySheetSpec": {
+              "$ref": "#/definitions/DairySheetSpec"
+            }
+          },
+          "required": [
+            "DairySheetSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "SweetenerSpec": {
+              "$ref": "#/definitions/SweetenerSpec"
+            }
+          },
+          "required": [
+            "SweetenerSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "FruitSpec": {
+              "$ref": "#/definitions/FruitSpec"
+            }
+          },
+          "required": [
+            "FruitSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ChocolateSpec": {
+              "$ref": "#/definitions/ChocolateSpec"
+            }
+          },
+          "required": [
+            "ChocolateSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CocoaPowderSpec": {
+              "$ref": "#/definitions/CocoaPowderSpec"
+            }
+          },
+          "required": [
+            "CocoaPowderSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ChocolateLabelSpec": {
+              "$ref": "#/definitions/ChocolateLabelSpec"
+            }
+          },
+          "required": [
+            "ChocolateLabelSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "NutSpec": {
+              "$ref": "#/definitions/NutSpec"
+            }
+          },
+          "required": [
+            "NutSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "EggSpec": {
+              "$ref": "#/definitions/EggSpec"
+            }
+          },
+          "required": [
+            "EggSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "AlcoholSpec": {
+              "$ref": "#/definitions/AlcoholSpec"
+            }
+          },
+          "required": [
+            "AlcoholSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "StabilizerSpec": {
+              "$ref": "#/definitions/StabilizerSpec"
+            }
+          },
+          "required": [
+            "StabilizerSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "EmulsifierSpec": {
+              "$ref": "#/definitions/EmulsifierSpec"
+            }
+          },
+          "required": [
+            "EmulsifierSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "MicroSpec": {
+              "$ref": "#/definitions/MicroSpec"
+            }
+          },
+          "required": [
+            "MicroSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "FullSpec": {
+              "$ref": "#/definitions/FullSpec"
+            }
+          },
+          "required": [
+            "FullSpec"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CompositeSpec": {
+              "$ref": "#/definitions/CompositeSpec"
+            }
+          },
+          "required": [
+            "CompositeSpec"
+          ]
+        }
+      ]
+    },
+    "Category": {
+      "description": "Ingredient categories",
+      "oneOf": [
+        {
+          "description": "Dairy ingredients, e.g. milk, cream, milk powders, whey protein, etc.",
+          "type": "string",
+          "const": "Dairy"
+        },
+        {
+          "description": "Sweeteners, including sugars, syrups, sugar alcohols, artificial sweeteners, etc.",
+          "type": "string",
+          "const": "Sweetener"
+        },
+        {
+          "description": "Fruits, including fresh, frozen, purees, concentrates, etc.",
+          "type": "string",
+          "const": "Fruit"
+        },
+        {
+          "description": "Chocolate and cocoa products, e.g. dark chocolate, cocoa powder, etc.",
+          "type": "string",
+          "const": "Chocolate"
+        },
+        {
+          "description": "Nuts and nut products, e.g. almonds, hazelnuts, nut butters, etc.",
+          "type": "string",
+          "const": "Nut"
+        },
+        {
+          "description": "Eggs and egg products, e.g. egg yolks, egg powder, etc.",
+          "type": "string",
+          "const": "Egg"
+        },
+        {
+          "description": "Alcoholic ingredients, e.g. spirits, liqueurs, etc.",
+          "type": "string",
+          "const": "Alcohol"
+        },
+        {
+          "description": "Stabilizer ingredients, e.g. gums, starches, gelatin, stabilizer blends, etc.",
+          "type": "string",
+          "const": "Stabilizer"
+        },
+        {
+          "description": "Emulsifier ingredients, e.g. lecithin, mono- and diglycerides, etc.",
+          "type": "string",
+          "const": "Emulsifier"
+        },
+        {
+          "description": "Flavouring ingredients, e.g. vanilla extract, essential oils, etc.",
+          "type": "string",
+          "const": "Flavouring"
+        },
+        {
+          "description": "Miscellaneous ingredients that do not fit into other categories",
+          "type": "string",
+          "const": "Miscellaneous"
+        }
+      ]
+    },
+    "DairySimpleSpec": {
+      "description": "Spec for trivial dairy ingredients, e.g. Milk, Cream, Milk Powder, etc.",
+      "type": "object",
+      "properties": {
+        "fat": {
+          "description": "Fat content by weight, e.g. 3.25 for whole milk, 40 for cream, 0 for skimmed milk, etc.",
+          "type": "number",
+          "format": "double"
+        },
+        "msnf": {
+          "description": "Milk solids non-fat content by weight, calculated internally for typical milks and creams.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "protein": {
+          "description": "Protein content by weight; calculated internally based on standard values, if unspecified.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sucrose": {
+          "description": "Sucrose content by weight; optional, assumed to be zero if not specified.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "lactose_free": {
+          "description": "Whether the dairy product is lactose-free, which affects the detailed sugars composition",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "solids_source": {
+          "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SolidsSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "fat"
+      ]
+    },
+    "SolidsSource": {
+      "description": "Indicates the origin of the non-fat solids in a dairy product, which affects its composition",
+      "oneOf": [
+        {
+          "description": "Milk solids (MSNF) and concentrates: an ~80/20 casein/whey split, lactose, 7.2-8% minerals",
+          "type": "string",
+          "const": "Milk"
+        },
+        {
+          "description": "Sweet whey solids (WS) and their concentrates: whey proteins, lactose, 3.6-8.5% minerals",
+          "type": "string",
+          "const": "Whey"
+        },
+        {
+          "description": "Micellar casein solids: mostly casein proteins, lactose, ~8% minerals",
+          "type": "string",
+          "const": "MicellarCasein"
+        },
+        {
+          "description": "Caseinate solids: casein proteins, ~0.2% lactose, ~4% minerals",
+          "type": "string",
+          "const": "Caseinate"
+        }
+      ]
+    },
+    "DairyLabelSpec": {
+      "description": "Spec for dairy ingredients derived from nutrition facts labels, with detailed breakdown.",
+      "type": "object",
+      "properties": {
+        "serving_size": {
+          "description": "Serving size in grams; if given in ml, it is converted to grams based on the composition",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Unit"
+            }
+          ]
+        },
+        "energy": {
+          "description": "Energy per serving, in kcal; calculated based on macronutrients composition if unspecified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "total_fat": {
+          "description": "Total fat content per serving; it can be given in grams or as a percentage of serving size",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Unit"
+            }
+          ]
+        },
+        "saturated_fat": {
+          "description": "Saturated fat content per serving, in grams; it must be a subset of total fat.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "trans_fat": {
+          "description": "Trans fat content per serving, in grams; it must be a subset of total fat.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "carbohydrates": {
+          "description": "Total carbohydrate content per serving, in grams; a superset of [`sugars`](Self::sugars).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugars content per serving, in grams; the detailed composition is determined by [`lactose_free`](Self::lactose_free) and [`sucrose`](Self::sucrose).",
+          "type": "number",
+          "format": "double"
+        },
+        "protein": {
+          "description": "Protein content per serving, in grams.",
+          "type": "number",
+          "format": "double"
+        },
+        "lactose_free": {
+          "description": "Whether the dairy product is lactose-free, which affects the detailed composition of [`sugars`](Self::sugars).",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sucrose": {
+          "description": "Sucrose content per serving, in grams, assumed to be zero if not specified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "solids_source": {
+          "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SolidsSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "serving_size",
+        "total_fat",
+        "sugars",
+        "protein"
+      ]
+    },
+    "Unit": {
+      "description": "Unit for specifying ingredient amounts in specs, either grams, ml, percent, or molar mass",
+      "oneOf": [
+        {
+          "description": "Value is in grams",
+          "type": "object",
+          "properties": {
+            "grams": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "grams"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Value is in milliliters",
+          "type": "object",
+          "properties": {
+            "ml": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "ml"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Value is a percentage",
+          "type": "object",
+          "properties": {
+            "percent": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "percent"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Value is in grams per mole",
+          "type": "object",
+          "properties": {
+            "molar_mass": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "molar_mass"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "DairySheetSpec": {
+      "description": "Spec for dairy ingredients from spec sheets and food composition databases, per 100 g",
+      "type": "object",
+      "properties": {
+        "water": {
+          "description": "Water content, in grams per 100 g; spec sheets usually list it as moisture",
+          "type": "number",
+          "format": "double"
+        },
+        "energy": {
+          "description": "Energy per 100 g, in kcal; calculated based on macronutrients composition if unspecified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "fat": {
+          "description": "Total fat content, in grams per 100 g; wholly counted as butterfat (milk fat)",
+          "type": "number",
+          "format": "double"
+        },
+        "saturated_fat": {
+          "description": "Saturated fat content, in grams per 100 g; it must be a subset of [`fat`](Self::fat).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "trans_fat": {
+          "description": "Trans fat content, in grams per 100 g; it must be a subset of [`fat`](Self::fat).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugar content and composition breakdown of mono- and disaccharides, in grams per 100 g",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sugars"
+            }
+          ]
+        },
+        "protein": {
+          "description": "Protein content, in grams per 100 g, as-is rather than on a dry basis",
+          "type": "number",
+          "format": "double"
+        },
+        "casein": {
+          "description": "Casein content, in grams per 100 g, if listed; a subset of [`protein`](Self::protein)",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "ash": {
+          "description": "Ash or mineral content, in grams per 100 g, if listed",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "salt": {
+          "description": "Added salt (sodium chloride), per 100 g, if any; part of the ash, where listed",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/AddedSalt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "solids_source": {
+          "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SolidsSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "fat",
+        "sugars",
+        "protein"
+      ]
+    },
+    "Sugars": {
+      "description": "Sugars present in an ingredient or mix, mostly monosaccharides and disaccharides",
+      "type": "object",
+      "properties": {
+        "glucose": {
+          "description": "Glucose, also known as dextrose, is one of the two monosaccharides present in sucrose, the other being fructose",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "fructose": {
+          "description": "Fructose is is one of the two monosaccharides present in sucrose, the other being glucose",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "galactose": {
+          "description": "Galactose is a monosaccharide that is less common in ice cream formulations, but it is one of the two monosaccharides present in lactose, the other being glucose",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "sucrose": {
+          "description": "Sucrose, or table sugar, is the most common sugar used in ice cream formulations, and is often the baseline for sweetness, freezing point depression, and other properties",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "lactose": {
+          "description": "Lactose is a disaccharide composed of one glucose molecule and one galactose molecule",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "maltose": {
+          "description": "Maltose is a disaccharide composed of two glucose molecules",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "trehalose": {
+          "description": "Trehalose is a disaccharide composed of two glucose molecules linked in 1.1-position",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Any other types of sugars not explicitly tracked by the other fields",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "AddedSalt": {
+      "description": "Added salt (sodium chloride) in an ingredient, per 100 g, as grams of salt or from its sodium",
+      "oneOf": [
+        {
+          "description": "Grams of salt",
+          "type": "object",
+          "properties": {
+            "grams": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "grams"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Milligrams of sodium from the added salt",
+          "type": "object",
+          "properties": {
+            "from_sodium": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "from_sodium"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SweetenerSpec": {
+      "description": "Spec for sweeteners, with a specified [`Sweeteners`] composition and optional POD/PAC",
+      "type": "object",
+      "properties": {
+        "sweeteners": {
+          "description": "Composition of the sweeteners, including sugars, polyols, and artificial sweeteners.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sweeteners"
+            }
+          ]
+        },
+        "fiber": {
+          "description": "Dietary fibers present in the sweetener, e.g. inulin, oligofructose, etc.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Fibers"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "other_carbohydrates": {
+          "description": "Other carbohydrates present in the sweetener, e.g. maltodextrin, oligosaccharides, etc.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "other_solids": {
+          "description": "Other solids present in the sweetener, e.g. minerals, pollen, etc.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "pod": {
+          "description": "[Potere Dolcificante (POD)](crate::docs#pod) value and scaling specification.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Scaling_of_double"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pac": {
+          "description": "[Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) value and scaling specification.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Scaling_of_Unit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ByDryWeight": true,
+        "ByTotalWeight": true
+      },
+      "required": [
+        "sweeteners"
+      ],
+      "oneOf": [
+        {
+          "description": "Composition values are given as percentages of the dry weight (solids) of the ingredient.",
+          "type": "object",
+          "properties": {
+            "ByDryWeight": {
+              "type": "object",
+              "properties": {
+                "solids": {
+                  "description": "The percentage of the ingredient as a whole that is dry solids",
+                  "type": "number",
+                  "format": "double"
+                }
+              },
+              "required": [
+                "solids"
+              ]
+            }
+          },
+          "required": [
+            "ByDryWeight"
+          ]
+        },
+        {
+          "description": "Composition values are given as percentages of the total weight of the ingredient.",
+          "type": "object",
+          "properties": {
+            "ByTotalWeight": {
+              "type": "object",
+              "properties": {
+                "water": {
+                  "description": "The percentage of the ingredient as a whole that is water",
+                  "type": "number",
+                  "format": "double"
+                }
+              },
+              "required": [
+                "water"
+              ]
+            }
+          },
+          "required": [
+            "ByTotalWeight"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Sweeteners": {
+      "description": "The sweetener composition of an ingredient or mix, including sugars, polyols, and artificial",
+      "type": "object",
+      "properties": {
+        "sugars": {
+          "description": "The sugar composition of the mix, including monosaccharides, disaccharides, and other sugars",
+          "default": {
+            "glucose": 0.0,
+            "fructose": 0.0,
+            "galactose": 0.0,
+            "sucrose": 0.0,
+            "lactose": 0.0,
+            "maltose": 0.0,
+            "trehalose": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sugars"
+            }
+          ]
+        },
+        "polyols": {
+          "description": "The polyol composition of the mix, including sorbitol, maltitol, and other polyols",
+          "default": {
+            "erythritol": 0.0,
+            "maltitol": 0.0,
+            "sorbitol": 0.0,
+            "xylitol": 0.0,
+            "glycerin": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Polyols"
+            }
+          ]
+        },
+        "artificial": {
+          "description": "The artificial sweetener composition of the mix, including aspartame, sucralose, etc.",
+          "default": {
+            "aspartame": 0.0,
+            "cyclamate": 0.0,
+            "saccharin": 0.0,
+            "sucralose": 0.0,
+            "steviosides": 0.0,
+            "mogrosides": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/ArtificialSweeteners"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Polyols": {
+      "description": "Sugar alcohols, commonly used as sugar substitutes, e.g. erythritol, maltitol, etc.",
+      "type": "object",
+      "properties": {
+        "erythritol": {
+          "description": "Erythritol is a sugar alcohol that occurs naturally in some fruits and fermented foods",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "maltitol": {
+          "description": "Maltitol is a sugar alcohol derived from maltose obtained from starch",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "sorbitol": {
+          "description": "Sorbitol is a sugar alcohol that occurs naturally in some fruits",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "xylitol": {
+          "description": "Xylitol is a sugar alcohol that occurs naturally in some fruits",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "glycerin": {
+          "description": "Glycerin, or glycerol, is a three-carbon sugar alcohol, a syrupy liquid",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Any other polyols not explicitly tracked by the other fields",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ArtificialSweeteners": {
+      "description": "Non-saccharide artificial sweeteners, commonly used as sugar substitutes, e.g. aspartame",
+      "type": "object",
+      "properties": {
+        "aspartame": {
+          "description": "Aspartame is a common non-saccharide high-intensity artificial sweetener",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "cyclamate": {
+          "description": "Cyclamate is a zero-calorie artificial sweetener",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "saccharin": {
+          "description": "Saccharin is a non-nutritive artificial sweetener",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "sucralose": {
+          "description": "Sucralose is a common non-nutritive artificial sweetener",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "steviosides": {
+          "description": "Steviol glycosides are the main active sweetening compounds in stevia extract",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "mogrosides": {
+          "description": "Mogrosides are the main active sweetening compounds in monkfruit extract",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Any other artificial sweeteners not explicitly tracked by the other fields",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Fibers": {
+      "description": "Represents the dietary fiber composition of a mix or ingredient, including tracking of specific subgroups of fibers such as inulin and oligofructose",
+      "type": "object",
+      "properties": {
+        "inulin": {
+          "description": "Inulin is a type of soluble fiber found in many plants, with useful functional properties",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "oligofructose": {
+          "description": "Oligofructose is a type of soluble fiber that is chemically similar to inulin, but with a shorter chain length",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Any other types of dietary fiber not explicitly tracked by the other fields",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Scaling_of_double": {
+      "description": "Scaling method values outside of the main [`CompositionBasis`]",
+      "oneOf": [
+        {
+          "description": "Value is already for the ingredient as a whole, so it does not require scaling",
+          "type": "object",
+          "properties": {
+            "OfWhole": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "OfWhole"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Value is for the dry solids, so it is scaled accordingly for the ingredient as a whole",
+          "type": "object",
+          "properties": {
+            "OfSolids": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "OfSolids"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Scaling_of_Unit": {
+      "description": "Scaling method values outside of the main [`CompositionBasis`]",
+      "oneOf": [
+        {
+          "description": "Value is already for the ingredient as a whole, so it does not require scaling",
+          "type": "object",
+          "properties": {
+            "OfWhole": {
+              "$ref": "#/definitions/Unit"
+            }
+          },
+          "required": [
+            "OfWhole"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Value is for the dry solids, so it is scaled accordingly for the ingredient as a whole",
+          "type": "object",
+          "properties": {
+            "OfSolids": {
+              "$ref": "#/definitions/Unit"
+            }
+          },
+          "required": [
+            "OfSolids"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "FruitSpec": {
+      "description": "Spec for fruit ingredients, with a specified [`Sugars`] composition and water content",
+      "type": "object",
+      "properties": {
+        "water": {
+          "description": "Water content as percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "energy": {
+          "description": "Energy content in kcal per 100g, optional, automatically calculated if not specified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "protein": {
+          "description": "Protein content as percentage of total weight, optional, assumed zero if not specified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "fat": {
+          "description": "Fat content as percentage of total weight, optional, assumed zero if not specified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "carbohydrate": {
+          "description": "Carbohydrate content as percentage of total weight, optional, assumed to be `fiber + sugars` if not specified.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "fiber": {
+          "description": "Fiber content as percentage of total weight, optional, assumed zero if not specified. Fiber is a subset of carbohydrates.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Composition and detailed breakdown of the sugars present in the fruit, as percentage of total weight. Sugars are a subset of carbohydrates.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sugars"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "sugars"
+      ]
+    },
+    "ChocolateSpec": {
+      "description": "Spec for chocolate ingredients, with cocoa solids, cocoa butter, and optional sugar and others",
+      "type": "object",
+      "properties": {
+        "cocoa_solids": {
+          "description": "Total cocoa solids content, usually advertised on packaging, e.g. 70% for 70% dark chocolate",
+          "type": "number",
+          "format": "double"
+        },
+        "milk_solids": {
+          "description": "Total milk solids content, including milk fat; usually zero for dark chocolates",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugars content as a percentage of the product as a whole, usually from nutrition facts.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "other_solids": {
+          "description": "Other solids content as a percentage of the product as a whole, usually from nutrition facts",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "split_fats": true,
+        "total_fat": true
+      },
+      "required": [
+        "cocoa_solids"
+      ],
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "description": "Total fat content, as nutrition facts and vendor listings report it",
+              "type": "object",
+              "properties": {
+                "total_fat": {
+                  "type": "number",
+                  "format": "double"
+                }
+              },
+              "required": [
+                "total_fat"
+              ]
+            },
+            {
+              "description": "Cocoa butter and milk fat separately, as specification sheets state them",
+              "type": "object",
+              "properties": {
+                "split_fats": {
+                  "type": "object",
+                  "properties": {
+                    "cocoa_butter": {
+                      "description": "Cocoa butter content, a subset of [`ChocolateSpec::cocoa_solids`]",
+                      "type": "number",
+                      "format": "double",
+                      "default": 0.0
+                    },
+                    "milk_fat": {
+                      "description": "Milk fat content, a subset of [`ChocolateSpec::milk_solids`]",
+                      "type": "number",
+                      "format": "double",
+                      "default": 0.0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "split_fats"
+              ]
+            }
+          ]
+        },
+        {}
+      ],
+      "additionalProperties": false
+    },
+    "CocoaPowderSpec": {
+      "description": "Spec for cocoa powder ingredients, with cocoa butter and optional other solids",
+      "type": "object",
+      "properties": {
+        "cocoa_solids": {
+          "description": "Total cocoa solids content, optional, `100 - water - other_solids` if not specified",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "cocoa_butter": {
+          "description": "Cocoa butter content as a percentage of the product as a whole, usually from nutrition facts",
+          "type": "number",
+          "format": "double"
+        },
+        "other_solids": {
+          "description": "Other solids content as a percentage of the product as a whole, usually from nutrition facts",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "water": {
+          "description": "Water content as a percentage of the product as a whole",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "dutch_processed": {
+          "description": "Whether the powder is alkalized, also known as dutch processing, `false` if unspecified",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cocoa_butter"
+      ]
+    },
+    "ChocolateLabelSpec": {
+      "description": "Spec for chocolates and cocoa powders from nutrition labels, with the solids they may declare",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Kind of chocolate or cocoa product; fixes composition details not provided by the label",
+          "allOf": [
+            {
+              "$ref": "#/definitions/ChocolateKind"
+            }
+          ]
+        },
+        "serving_size": {
+          "description": "Serving size the label's figures are given for, in grams",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Unit"
+            }
+          ]
+        },
+        "total_fat": {
+          "description": "Fat content per serving, in grams",
+          "type": "number",
+          "format": "double"
+        },
+        "carbohydrates": {
+          "description": "Carbohydrate, fiber, and sugars contents per serving, in grams",
+          "allOf": [
+            {
+              "$ref": "#/definitions/LabelCarbohydrates"
+            }
+          ]
+        },
+        "protein": {
+          "description": "Protein content per serving, in grams",
+          "type": "number",
+          "format": "double"
+        },
+        "cocoa_solids": {
+          "description": "Cocoa solids content that the label declares, as a percentage of the product as a whole",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DeclaredSolids"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "milk_solids": {
+          "description": "Milk solids content that the label declares, as a percentage of the product as a whole",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DeclaredSolids"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dutch_processed": {
+          "description": "Whether a cocoa powder is alkalized, see [`CocoaPowderSpec::dutch_processed`]",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "serving_size",
+        "total_fat",
+        "carbohydrates",
+        "protein"
+      ]
+    },
+    "ChocolateKind": {
+      "description": "Kind of chocolate or cocoa product, which fixes composition details not provided by the label",
+      "oneOf": [
+        {
+          "description": "Dark chocolates, with only cocoa solids and sugars, all the fat being cocoa butter",
+          "type": "string",
+          "const": "DarkChocolate"
+        },
+        {
+          "description": "Milk chocolates, with cocoa and milk solids and sugars, fat being cocoa butter and milk fat",
+          "type": "string",
+          "const": "MilkChocolate"
+        },
+        {
+          "description": "White chocolates, with cocoa butter, milk solids, and sugars, and no cocoa solids non-fat",
+          "type": "string",
+          "const": "WhiteChocolate"
+        },
+        {
+          "description": "Cocoa powders, without added sugars",
+          "type": "string",
+          "const": "CocoaPowder"
+        }
+      ]
+    },
+    "LabelCarbohydrates": {
+      "description": "Carbohydrate figures of a label, per serving, in grams",
+      "type": "object",
+      "properties": {
+        "fiber": {
+          "description": "Fiber content, as given on the label, if any",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugars content, as given on the label, i.e. total sugars",
+          "type": "number",
+          "format": "double"
+        },
+        "available": true,
+        "total": true
+      },
+      "required": [
+        "sugars"
+      ],
+      "oneOf": [
+        {
+          "description": "Total carbohydrate, including fiber, as US and Canadian labels print it",
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "total"
+          ]
+        },
+        {
+          "description": "Available carbohydrate, excluding fiber, as EU, UK, Mexican, Australian, and New Zealand labels print it",
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "available"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "DeclaredSolids": {
+      "description": "A solids content that a label, spec sheet, or product name declares, as a percentage",
+      "oneOf": [
+        {
+          "description": "The content itself, which replaces the estimate from the label's other figures",
+          "type": "object",
+          "properties": {
+            "actual": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "actual"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "A minimum, which bounds the estimate from the label's other figures",
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "required": [
+            "min"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "NutSpec": {
+      "description": "Spec for nut ingredients, usually nut butters, with nutrition facts style breakdown",
+      "type": "object",
+      "properties": {
+        "water": {
+          "description": "Water content as percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "protein": {
+          "description": "Protein content as percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "fat": {
+          "description": "Fat content as percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "saturated_fat": {
+          "description": "Saturated fat content as percentage of total weight, optional, automatically calculated if not specified.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "carbohydrate": {
+          "description": "Carbohydrate content as percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "fiber": {
+          "description": "Fiber content as percentage of total weight. Fiber is a subset of carbohydrates.",
+          "type": "number",
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugars content as percentage of total weight. Sugars are a subset of carbohydrates.",
+          "type": "number",
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "protein",
+        "fat",
+        "carbohydrate",
+        "fiber",
+        "sugars"
+      ]
+    },
+    "EggSpec": {
+      "description": "Spec for egg ingredients, with water, fat, and protein content, and optional source",
+      "type": "object",
+      "properties": {
+        "water": {
+          "description": "Water content as a percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "fat": {
+          "description": "Fat content as a percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "protein": {
+          "description": "Protein content as a percentage of total weight",
+          "type": "number",
+          "format": "double"
+        },
+        "egg_source": {
+          "description": "Which part of the egg this is, [`EggSource::WholeEgg`] if unspecified",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/EggSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "water",
+        "fat",
+        "protein"
+      ]
+    },
+    "EggSource": {
+      "description": "Indicates which part of the egg an ingredient is, which determines its white/yolk split",
+      "oneOf": [
+        {
+          "description": "Whole egg, with solids split between white and yolk per [`STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS`] and [`STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS`], protein per [`STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN`] and [`STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN`], and fat per [`STD_WHITE_FAT_IN_WHOLE_EGG_FAT`] and [`STD_YOLK_FAT_IN_WHOLE_EGG_FAT`].",
+          "type": "string",
+          "const": "WholeEgg"
+        },
+        {
+          "description": "Egg white (albumen) only; all solids are egg white solids.",
+          "type": "string",
+          "const": "EggWhite"
+        },
+        {
+          "description": "Egg yolk only; all solids are egg yolk solids.",
+          "type": "string",
+          "const": "EggYolk"
+        }
+      ]
+    },
+    "AlcoholSpec": {
+      "description": "Spec for alcohol beverages and other ingredients, with ABV, optional sugar, fat, and solids",
+      "type": "object",
+      "properties": {
+        "abv": {
+          "description": "Alcohol by volume (ABV) (2025)[^8] percentage, e.g. 40% for typical spirits.",
+          "type": "number",
+          "format": "double"
+        },
+        "sugars": {
+          "description": "Sugars content by weight, typically zero for spirits, and up to ~40% for liqueurs.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "fat": {
+          "description": "Fat content by weight, typically zero for spirits and liqueurs, and up to ~15% for creams.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "solids": {
+          "description": "Total solids content by weight, calculated as `sugars + fat` if not specified.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "abv"
+      ]
+    },
+    "StabilizerSpec": {
+      "description": "Spec for stabilizer ingredients, e.g. gums, starches, gelatin, etc.",
+      "type": "object",
+      "properties": {
+        "stabilizers": {
+          "description": "Breakdown of the constituent stabilizer components of the ingredient",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Stabilizers"
+            }
+          ]
+        },
+        "strength": {
+          "description": "Relative strength of the stabilizer as a percentage of a reference",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "stabilizers"
+      ]
+    },
+    "Stabilizers": {
+      "description": "Stabilizer components breakdown of an ingredient or mix",
+      "type": "object",
+      "properties": {
+        "cornstarch": {
+          "description": "Cornstarch, a polysaccharide derived from corn, is a common and widely available stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "tapioca_starch": {
+          "description": "Tapioca starch, a polysaccharide derived from cassava root, is a common stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "pectin": {
+          "description": "Pectin is a polysaccharide derived from the cell wall of plants, particularly citrus fruits",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "gelatin": {
+          "description": "Gelatin, a protein derived from collagen, is one of the oldest non-egg stabilizers",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "locust_bean_gum": {
+          "description": "Locust Bean Gum (LBG), also known as Carob Bean Gum, is a very common gum stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "guar_gum": {
+          "description": "Guar Gum is a common gum stabilizer, often used in combination with Locust Bean Gum",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "carrageenans": {
+          "description": "Carrageenans are a family of polysaccharides commonly used as stabilizers",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "carboxymethyl_cellulose": {
+          "description": "Carboxymethyl Cellulose (CMC) is a stabilizer derived from purified cellulose",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "xanthan_gum": {
+          "description": "Xanthan Gum is a polysaccharide produced by bacterial action, and is a common stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "sodium_alginate": {
+          "description": "Sodium Alginate is a polysaccharide derived from brown algae, and is a common stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "tara_gum": {
+          "description": "Tara Gum is a polysaccharide that has recently become available as an ice cream stabilizer",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "propylene_glycol_esters": {
+          "description": "Propylene glycol esters, whose monostearate (PGMS) inhibits ice recrystallization",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Other unspecified stabilizers, which require the `strength` parameter to be provided in order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmulsifierSpec": {
+      "description": "Spec for emulsifier ingredients, e.g. lecithin",
+      "type": "object",
+      "properties": {
+        "emulsifiers": {
+          "description": "Breakdown of the constituent emulsifier components of the ingredient",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Emulsifiers"
+            }
+          ]
+        },
+        "strength": {
+          "description": "Relative strength of the emulsifier as a percentage of a reference",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "other_solids": {
+          "description": "Breakdown of the other solids in the ingredient that aren't the emulsifier components",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "emulsifiers"
+      ]
+    },
+    "Emulsifiers": {
+      "description": "Emulsifier components breakdown of an ingredient or mix",
+      "type": "object",
+      "properties": {
+        "lecithin": {
+          "description": "Lecithin from any source, including as part of egg yolks, directly as soy lecithin, etc.",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "gum_arabic": {
+          "description": "Gum Arabic, an all natural emulsifier derived from acadia trees in sub-Saharan Africa",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "mono_and_diglycerides": {
+          "description": "Mono- and diglycerides, common emulsifiers derived from glycerol and fatty acids",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "distilled_monoglycerides": {
+          "description": "Distilled monoglycerides, mono- and diglycerides distilled to a higher monoglyceride content",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "polysorbate_80": {
+          "description": "Polysorbate 80 is the most common sorbitan ester, an emulsifier, used in ice cream mixes",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "other": {
+          "description": "Other unspecified emulsifiers, which require the `strength` parameter to be provided in in order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "SolidsBreakdown_of_SimpleProteins": {
+      "description": "Breakdown of solid components, as grams of component per 100g of ingredient/mix",
+      "type": "object",
+      "properties": {
+        "fats": {
+          "description": "Breakdown of fat components, including total, saturated, and trans",
+          "default": {
+            "total": 0.0,
+            "saturated": 0.0,
+            "trans": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Fats"
+            }
+          ]
+        },
+        "carbohydrates": {
+          "description": "Detailed carbohydrate composition, including sugars, fibers, polyols, and others",
+          "default": {
+            "fiber": {
+              "inulin": 0.0,
+              "oligofructose": 0.0,
+              "other": 0.0
+            },
+            "sugars": {
+              "glucose": 0.0,
+              "fructose": 0.0,
+              "galactose": 0.0,
+              "sucrose": 0.0,
+              "lactose": 0.0,
+              "maltose": 0.0,
+              "trehalose": 0.0,
+              "other": 0.0
+            },
+            "polyols": {
+              "erythritol": 0.0,
+              "maltitol": 0.0,
+              "sorbitol": 0.0,
+              "xylitol": 0.0,
+              "glycerin": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Carbohydrates"
+            }
+          ]
+        },
+        "proteins": {
+          "description": "Protein content for this source, broken down by its source-specific subcomponents",
+          "allOf": [
+            {
+              "$ref": "#/definitions/SimpleProteins"
+            }
+          ]
+        },
+        "minerals": {
+          "description": "Mineral content, measured as ash, the inorganic residue left after incineration",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "artificial_sweeteners": {
+          "description": "Breakdown of artificial sweetener components, including total and specific sweeteners",
+          "default": {
+            "aspartame": 0.0,
+            "cyclamate": 0.0,
+            "saccharin": 0.0,
+            "sucralose": 0.0,
+            "steviosides": 0.0,
+            "mogrosides": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/ArtificialSweeteners"
+            }
+          ]
+        },
+        "others": {
+          "description": "Other components not included in the above categories",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Fats": {
+      "description": "Breakdown of fat components, reflecting the standard nutrition facts labelling",
+      "type": "object",
+      "properties": {
+        "total": {
+          "description": "Total fat content",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "saturated": {
+          "description": "Saturated fat content, a subset of total fat content; should be <= [`field@Fats::total`]",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "trans": {
+          "description": "Trans fat content, a subset of total fat content; should be <= [`field@Fats::total`]",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "Carbohydrates": {
+      "description": "Struct representing the detailed carbohydrate composition of a mix, including sugars, fibers, polyols, and other carbohydrates.",
+      "type": "object",
+      "properties": {
+        "fiber": {
+          "description": "The dietary fiber composition of the mix, including inulin, oligofructose, and other fibers",
+          "default": {
+            "inulin": 0.0,
+            "oligofructose": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Fibers"
+            }
+          ]
+        },
+        "sugars": {
+          "description": "The sugar composition of the mix, including monosaccharides, disaccharides, and other sugars",
+          "default": {
+            "glucose": 0.0,
+            "fructose": 0.0,
+            "galactose": 0.0,
+            "sucrose": 0.0,
+            "lactose": 0.0,
+            "maltose": 0.0,
+            "trehalose": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sugars"
+            }
+          ]
+        },
+        "polyols": {
+          "description": "The polyol composition of the mix, including sorbitol, maltitol, and other polyols",
+          "default": {
+            "erythritol": 0.0,
+            "maltitol": 0.0,
+            "sorbitol": 0.0,
+            "xylitol": 0.0,
+            "glycerin": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Polyols"
+            }
+          ]
+        },
+        "others": {
+          "description": "Any other carbohydrates not captured by the above fields, typically long polysaccharides",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "SimpleProteins": {
+      "description": "Protein content of a source with no finer breakdown, e.g. cocoa, nut, and other solids",
+      "type": "object",
+      "properties": {
+        "total": {
+          "description": "Total protein content",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "MicroSpec": {
+      "description": "Spec for ingredients with solely micro components, e.g. salt, etc.",
+      "oneOf": [
+        {
+          "description": "Assumed to be 100% salt, with all details calculated internally",
+          "type": "string",
+          "const": "Salt"
+        }
+      ]
+    },
+    "FullSpec": {
+      "description": "Spec for ingredients with a full composition specified",
+      "type": "object",
+      "properties": {
+        "energy": {
+          "description": "Energy of the ingredient as a whole, in kcal per 100 g.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "solids": {
+          "description": "Detailed specification of the solids and their breakdown into subcategories",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Solids"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "micro": {
+          "description": "Specification of the micro ingredients or components, like salt, emulsifiers, etc.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Micro"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "abv": {
+          "description": "Alcohol by volume (ABV) (2025)[^8] of the ingredient as a whole.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "pod": {
+          "description": "[Potere Dolcificante (POD)](crate::docs#pod) of the ingredient as a whole.",
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "pac": {
+          "description": "[Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) of the ingredient as a whole.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PAC"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Solids": {
+      "description": "Solid Components of an ingredient or mix broken down by key ingredient categories",
+      "type": "object",
+      "properties": {
+        "milk": {
+          "description": "Breakdown of solid components from milk, cream, and other dairy ingredients",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "casein": 0.0,
+              "whey": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_MilkProteins"
+            }
+          ]
+        },
+        "egg": {
+          "description": "Breakdown of solid components from eggs and egg products, by egg part (yolk and white)",
+          "default": {
+            "white": {
+              "fats": {
+                "total": 0.0,
+                "saturated": 0.0,
+                "trans": 0.0
+              },
+              "carbohydrates": {
+                "fiber": {
+                  "inulin": 0.0,
+                  "oligofructose": 0.0,
+                  "other": 0.0
+                },
+                "sugars": {
+                  "glucose": 0.0,
+                  "fructose": 0.0,
+                  "galactose": 0.0,
+                  "sucrose": 0.0,
+                  "lactose": 0.0,
+                  "maltose": 0.0,
+                  "trehalose": 0.0,
+                  "other": 0.0
+                },
+                "polyols": {
+                  "erythritol": 0.0,
+                  "maltitol": 0.0,
+                  "sorbitol": 0.0,
+                  "xylitol": 0.0,
+                  "glycerin": 0.0,
+                  "other": 0.0
+                },
+                "others": 0.0
+              },
+              "proteins": {
+                "total": 0.0
+              },
+              "minerals": 0.0,
+              "artificial_sweeteners": {
+                "aspartame": 0.0,
+                "cyclamate": 0.0,
+                "saccharin": 0.0,
+                "sucralose": 0.0,
+                "steviosides": 0.0,
+                "mogrosides": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "yolk": {
+              "fats": {
+                "total": 0.0,
+                "saturated": 0.0,
+                "trans": 0.0
+              },
+              "carbohydrates": {
+                "fiber": {
+                  "inulin": 0.0,
+                  "oligofructose": 0.0,
+                  "other": 0.0
+                },
+                "sugars": {
+                  "glucose": 0.0,
+                  "fructose": 0.0,
+                  "galactose": 0.0,
+                  "sucrose": 0.0,
+                  "lactose": 0.0,
+                  "maltose": 0.0,
+                  "trehalose": 0.0,
+                  "other": 0.0
+                },
+                "polyols": {
+                  "erythritol": 0.0,
+                  "maltitol": 0.0,
+                  "sorbitol": 0.0,
+                  "xylitol": 0.0,
+                  "glycerin": 0.0,
+                  "other": 0.0
+                },
+                "others": 0.0
+              },
+              "proteins": {
+                "total": 0.0
+              },
+              "minerals": 0.0,
+              "artificial_sweeteners": {
+                "aspartame": 0.0,
+                "cyclamate": 0.0,
+                "saccharin": 0.0,
+                "sucralose": 0.0,
+                "steviosides": 0.0,
+                "mogrosides": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            }
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/EggSolids"
+            }
+          ]
+        },
+        "cocoa": {
+          "description": "Breakdown of solid components from cocoa and chocolate ingredients",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "total": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            }
+          ]
+        },
+        "nut": {
+          "description": "Breakdown of solid components from nuts and nut products",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "total": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            }
+          ]
+        },
+        "other": {
+          "description": "Breakdown of solid components from other ingredients not included in the above categories",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "total": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SolidsBreakdown_of_MilkProteins": {
+      "description": "Breakdown of solid components, as grams of component per 100g of ingredient/mix",
+      "type": "object",
+      "properties": {
+        "fats": {
+          "description": "Breakdown of fat components, including total, saturated, and trans",
+          "default": {
+            "total": 0.0,
+            "saturated": 0.0,
+            "trans": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Fats"
+            }
+          ]
+        },
+        "carbohydrates": {
+          "description": "Detailed carbohydrate composition, including sugars, fibers, polyols, and others",
+          "default": {
+            "fiber": {
+              "inulin": 0.0,
+              "oligofructose": 0.0,
+              "other": 0.0
+            },
+            "sugars": {
+              "glucose": 0.0,
+              "fructose": 0.0,
+              "galactose": 0.0,
+              "sucrose": 0.0,
+              "lactose": 0.0,
+              "maltose": 0.0,
+              "trehalose": 0.0,
+              "other": 0.0
+            },
+            "polyols": {
+              "erythritol": 0.0,
+              "maltitol": 0.0,
+              "sorbitol": 0.0,
+              "xylitol": 0.0,
+              "glycerin": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Carbohydrates"
+            }
+          ]
+        },
+        "proteins": {
+          "description": "Protein content for this source, broken down by its source-specific subcomponents",
+          "allOf": [
+            {
+              "$ref": "#/definitions/MilkProteins"
+            }
+          ]
+        },
+        "minerals": {
+          "description": "Mineral content, measured as ash, the inorganic residue left after incineration",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "artificial_sweeteners": {
+          "description": "Breakdown of artificial sweetener components, including total and specific sweeteners",
+          "default": {
+            "aspartame": 0.0,
+            "cyclamate": 0.0,
+            "saccharin": 0.0,
+            "sucralose": 0.0,
+            "steviosides": 0.0,
+            "mogrosides": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/ArtificialSweeteners"
+            }
+          ]
+        },
+        "others": {
+          "description": "Other components not included in the above categories",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "MilkProteins": {
+      "description": "Protein breakdown of dairy/milk solids, split into casein and whey",
+      "type": "object",
+      "properties": {
+        "casein": {
+          "description": "Casein protein content",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "whey": {
+          "description": "Whey protein content",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "EggSolids": {
+      "description": "Breakdown of egg solids by egg part, egg white (albumen) and egg yolk, each a [`SimpleSolids`]",
+      "type": "object",
+      "properties": {
+        "white": {
+          "description": "Solids from egg whites (albumen), read as [`CompKey::WhiteSolids`]",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "total": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            }
+          ]
+        },
+        "yolk": {
+          "description": "Solids from egg yolks, read as [`CompKey::YolkSolids`]",
+          "default": {
+            "fats": {
+              "total": 0.0,
+              "saturated": 0.0,
+              "trans": 0.0
+            },
+            "carbohydrates": {
+              "fiber": {
+                "inulin": 0.0,
+                "oligofructose": 0.0,
+                "other": 0.0
+              },
+              "sugars": {
+                "glucose": 0.0,
+                "fructose": 0.0,
+                "galactose": 0.0,
+                "sucrose": 0.0,
+                "lactose": 0.0,
+                "maltose": 0.0,
+                "trehalose": 0.0,
+                "other": 0.0
+              },
+              "polyols": {
+                "erythritol": 0.0,
+                "maltitol": 0.0,
+                "sorbitol": 0.0,
+                "xylitol": 0.0,
+                "glycerin": 0.0,
+                "other": 0.0
+              },
+              "others": 0.0
+            },
+            "proteins": {
+              "total": 0.0
+            },
+            "minerals": 0.0,
+            "artificial_sweeteners": {
+              "aspartame": 0.0,
+              "cyclamate": 0.0,
+              "saccharin": 0.0,
+              "sucralose": 0.0,
+              "steviosides": 0.0,
+              "mogrosides": 0.0,
+              "other": 0.0
+            },
+            "others": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/SolidsBreakdown_of_SimpleProteins"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Micro": {
+      "description": "Breakdown of micro components in a composition, such as salt, stabilizers, emulsifiers, etc.",
+      "type": "object",
+      "properties": {
+        "salt": {
+          "description": "Total salt content from salt added as an ingredient",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "stabilizers": {
+          "description": "Breakdown of stabilizer content, e.g. from Locust Bean Gum, Guar Gum, etc.",
+          "default": {
+            "cornstarch": 0.0,
+            "tapioca_starch": 0.0,
+            "pectin": 0.0,
+            "gelatin": 0.0,
+            "locust_bean_gum": 0.0,
+            "guar_gum": 0.0,
+            "carrageenans": 0.0,
+            "carboxymethyl_cellulose": 0.0,
+            "xanthan_gum": 0.0,
+            "sodium_alginate": 0.0,
+            "tara_gum": 0.0,
+            "propylene_glycol_esters": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Stabilizers"
+            }
+          ]
+        },
+        "emulsifiers": {
+          "description": "Breakdown of emulsifier content, e.g. lecithin, mono- and diglycerides, etc.",
+          "default": {
+            "lecithin": 0.0,
+            "gum_arabic": 0.0,
+            "mono_and_diglycerides": 0.0,
+            "distilled_monoglycerides": 0.0,
+            "polysorbate_80": 0.0,
+            "other": 0.0
+          },
+          "allOf": [
+            {
+              "$ref": "#/definitions/Emulsifiers"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PAC": {
+      "description": "Overall [PAC](crate::docs#pac-afp-fpdf-se) and contributions by key ingredient categories",
+      "type": "object",
+      "properties": {
+        "sugars": {
+          "description": "Contribution of sugars to the overall PAC",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "salt": {
+          "description": "Contribution of salt to the overall PAC",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "msnf_ws_salts": {
+          "description": "Contribution of milk solids non-fat (MSNF) and whey solids (WS) salts to the overall PAC",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "alcohol": {
+          "description": "Contribution of alcohol to the overall PAC",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        },
+        "hardness_factor": {
+          "description": "[Hardness Factor (HF)](crate::docs#corvitto-method-hardness-factor) of the ingredient or mix",
+          "type": "number",
+          "format": "double",
+          "default": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "CompositeSpec": {
+      "description": "Specification for composite ingredients, which are defined as a combination of multiple other ingredients, each with a specified percentage by weight.",
+      "type": "object",
+      "properties": {
+        "ByParts": true,
+        "ByPercentage": true
+      },
+      "oneOf": [
+        {
+          "description": "Component weights are given as percentages; the weights must be positive and sum to 100%.",
+          "type": "object",
+          "properties": {
+            "ByPercentage": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2,
+                "items": [
+                  {
+                    "$ref": "#/definitions/ComponentSource"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "ByPercentage"
+          ]
+        },
+        {
+          "description": "Component weights are given as parts, e.g. 4:2:1; the weights must be positive.",
+          "type": "object",
+          "properties": {
+            "ByParts": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2,
+                "items": [
+                  {
+                    "$ref": "#/definitions/ComponentSource"
+                  },
+                  {
+                    "type": "number",
+                    "format": "double"
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "ByParts"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ComponentSource": {
+      "description": "The source of a composite component: either a reference to a named ingredient in the collection, or an inline spec resolved directly without a lookup.",
+      "anyOf": [
+        {
+          "description": "Reference to an ingredient by name, looked up via the [`IngredientGetter`].",
+          "type": "string"
+        },
+        {
+          "description": "An inline spec, converted to a composition directly without a database lookup.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/TaggedSpec"
+            }
+          ]
+        }
+      ]
+    },
+    "TaggedSpec": {
+      "description": "Tagged enum for all the supported specs, which is useful for (de)serialization of specs.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "DairySimpleSpec": {
+              "$ref": "#/definitions/DairySimpleSpec"
+            }
+          },
+          "required": [
+            "DairySimpleSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DairyLabelSpec": {
+              "$ref": "#/definitions/DairyLabelSpec"
+            }
+          },
+          "required": [
+            "DairyLabelSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DairySheetSpec": {
+              "$ref": "#/definitions/DairySheetSpec"
+            }
+          },
+          "required": [
+            "DairySheetSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "SweetenerSpec": {
+              "$ref": "#/definitions/SweetenerSpec"
+            }
+          },
+          "required": [
+            "SweetenerSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "FruitSpec": {
+              "$ref": "#/definitions/FruitSpec"
+            }
+          },
+          "required": [
+            "FruitSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ChocolateSpec": {
+              "$ref": "#/definitions/ChocolateSpec"
+            }
+          },
+          "required": [
+            "ChocolateSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CocoaPowderSpec": {
+              "$ref": "#/definitions/CocoaPowderSpec"
+            }
+          },
+          "required": [
+            "CocoaPowderSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ChocolateLabelSpec": {
+              "$ref": "#/definitions/ChocolateLabelSpec"
+            }
+          },
+          "required": [
+            "ChocolateLabelSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "NutSpec": {
+              "$ref": "#/definitions/NutSpec"
+            }
+          },
+          "required": [
+            "NutSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "EggSpec": {
+              "$ref": "#/definitions/EggSpec"
+            }
+          },
+          "required": [
+            "EggSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "AlcoholSpec": {
+              "$ref": "#/definitions/AlcoholSpec"
+            }
+          },
+          "required": [
+            "AlcoholSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "StabilizerSpec": {
+              "$ref": "#/definitions/StabilizerSpec"
+            }
+          },
+          "required": [
+            "StabilizerSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "EmulsifierSpec": {
+              "$ref": "#/definitions/EmulsifierSpec"
+            }
+          },
+          "required": [
+            "EmulsifierSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "MicroSpec": {
+              "$ref": "#/definitions/MicroSpec"
+            }
+          },
+          "required": [
+            "MicroSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "FullSpec": {
+              "$ref": "#/definitions/FullSpec"
+            }
+          },
+          "required": [
+            "FullSpec"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "CompositeSpec": {
+              "$ref": "#/definitions/CompositeSpec"
+            }
+          },
+          "required": [
+            "CompositeSpec"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AliasSpec": {
+      "description": "Alias spec, which allows an ingredient to be defined as an alias of another ingredient, e.g. [Whole Milk](crate::docs::ingredients#whole-milk) can be an alias of [3.25% Milk](crate::docs::ingredients#325-milk), etc.",
+      "type": "object",
+      "properties": {
+        "alias": {
+          "description": "The name of the alias ingredient, i.e. the new name, which should be unique in a collection.",
+          "type": "string"
+        },
+        "for": {
+          "description": "The name of the ingredient that this is an alias for, which must be a valid ingredient in the collection, and must not be an alias itself.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alias",
+        "for"
+      ]
+    }
+  }
+}

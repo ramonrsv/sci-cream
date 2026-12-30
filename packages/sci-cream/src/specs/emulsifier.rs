@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Emulsifiers, Fats, Fibers, Micro, ScaleComponents, SimpleSolids, Solids,
@@ -32,6 +35,7 @@ use crate::{
 /// Lecithin is taken as the reference emulsifier with a strength of 100, with a recommended dosage
 /// of ~3.25g/kg (Raphaelson, 2016, Standard Base)[^5].
 #[doc = include_str!("../../docs/references/index/5.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct EmulsifierSpec {

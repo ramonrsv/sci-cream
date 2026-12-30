@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         ArtificialSweeteners, Polyols, Sugars,
@@ -21,6 +24,7 @@ use crate::{composition::Composition, error::Error, specs::SweetenerSpec};
 /// **Note**: This struct is not actually used in the main [`Composition`] struct. It is provided
 /// as a separate struct to facilitate some use cases for which only components with sweetness
 /// properties are relevant, e.g. defining sweetener ingredient specs; see [`SweetenerSpec`].
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Sweeteners {

@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Fats, Micro, MilkProteins, MilkSolids, PAC, SimpleSolids, Solids, Sugars,
@@ -48,6 +51,7 @@ use crate::{
 /// unlisted [`ash`](Self::ash) is modeled up to what the water leaves, so it never lowers the
 /// water. In contrast, [`DairyLabelSpec`] lacks the water, so it estimates the solids non-fat from
 /// the sugars and protein plus the minerals modeled for the solids source; the water is the rest.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairySheetSpec {

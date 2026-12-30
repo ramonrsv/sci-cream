@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::util::f64_fields,
     error::Result,
@@ -10,6 +13,7 @@ use crate::{
 };
 
 /// Overall [PAC](crate::docs#pac-afp-fpdf-se) and contributions by key ingredient categories
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct PAC {

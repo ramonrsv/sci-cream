@@ -159,6 +159,9 @@ The library has the following features that enable optional functionality:
   interoperability. This allows the library to be used in web applications. See [WASM
   Interoperability](#wasm-interoperability) for more information. This feature is not enabled by
   default.
+- `schema`: Enables `spec_entry_schema`, the JSON schema of a `SpecEntry`, for
+  tools that show or edit the specs without the crate, e.g. the web app. This feature is not enabled
+  by default.
 
 ## Ingredient/Mix Composition
 

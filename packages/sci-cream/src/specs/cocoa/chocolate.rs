@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Carbohydrates, Composition, PAC, ScaleComponents, SimpleSolids, Solids, Sugars, ToComposition},
     constants::{composition::dairy::milk::STD_LACTOSE_IN_MSNF, pac},
@@ -28,6 +31,7 @@ use crate::{
 /// content, which does not distinguish between cocoa butter and milk fat. When available, product
 /// spec sheets provide an explicit cocoa butter and milk fat [`Split`](Self::Split) declaration, or
 /// ingredients from which it can be inferred; an explicit split is preferred when available.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum ChocolateFat {
@@ -180,6 +184,7 @@ pub enum ChocolateFat {
 /// ```
 #[doc = include_str!("../../../docs/references/index/542.md")]
 #[doc = include_str!("../../../docs/references/index/543.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct ChocolateSpec {

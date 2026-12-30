@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{CompKey, Composition, ToComposition},
     constants::composition::{cocoa::STD_WATER_IN_COCOA_POWDER, dairy::milk::STD_LACTOSE_IN_MSNF},
@@ -27,6 +30,7 @@ use crate::constants::composition::{
 };
 
 /// Kind of chocolate or cocoa product, which fixes composition details not provided by the label
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum ChocolateKind {
     /// Dark chocolates, with only cocoa solids and sugars, all the fat being cocoa butter
@@ -55,6 +59,7 @@ pub enum ChocolateKind {
 }
 
 /// A solids content that a label, spec sheet, or product name declares, as a percentage
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum DeclaredSolids {
@@ -92,6 +97,7 @@ pub enum DeclaredSolids {
 #[doc = include_str!("../../../docs/references/index/130.md")]
 #[doc = include_str!("../../../docs/references/index/131.md")]
 #[doc = include_str!("../../../docs/references/index/132.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum CarbohydrateAmount {
@@ -122,6 +128,7 @@ impl CarbohydrateAmount {
 }
 
 /// Carbohydrate figures of a label, per serving, in grams
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct LabelCarbohydrates {
@@ -269,6 +276,7 @@ pub struct LabelCarbohydrates {
 /// ```
 #[doc = include_str!("../../../docs/references/index/507.md")]
 #[doc = include_str!("../../../docs/references/index/546.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct ChocolateLabelSpec {

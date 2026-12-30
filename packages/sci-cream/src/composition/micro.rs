@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Emulsifiers, Stabilizers,
@@ -24,6 +27,7 @@ use crate::composition::{CompKey, Solids};
 /// components do not meaningfully contribute to other macro properties of a mix, e.g. energy,
 /// [POD](crate::docs#pod), [PAC](crate::docs#pac-afp-fpdf-se), etc. Any such miniscule
 /// contributions are accounted for in the solids breakdown.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Micro {

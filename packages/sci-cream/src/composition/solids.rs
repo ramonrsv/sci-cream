@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         EggSolids, MilkProteins, ScaleComponents, SimpleProteins, SolidsBreakdown,
@@ -40,6 +43,7 @@ pub type SimpleSolids = SolidsBreakdown<SimpleProteins>;
 /// Note that the values here are expressed as grams per 100g of _total_ ingredient/mix, not as a
 /// percentage of total solids, e.g. a 10g:90g sucrose:water mix would have `solids.total() == 10`
 /// and `solids.other.sweeteners.sucrose == 10`, in spite of sucrose being 100% of the solids.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Solids {

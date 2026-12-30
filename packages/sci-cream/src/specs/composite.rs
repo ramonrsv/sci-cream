@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Composition, ResolveComposition, ToComposition},
     error::Result,
@@ -13,6 +16,7 @@ use crate::{
 
 /// The source of a composite component: either a reference to a named ingredient in the
 /// collection, or an inline spec resolved directly without a lookup.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 #[serde(untagged)]
 pub enum ComponentSource {
@@ -29,6 +33,7 @@ pub enum ComponentSource {
 pub type ComponentLine = (ComponentSource, f64);
 
 /// Basis for the component combination weights in a composite ingredient, by percentage or parts.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 pub enum Basis {
     /// Component weights are given as percentages; the weights must be positive and sum to 100%.
@@ -53,6 +58,7 @@ pub enum Basis {
 // @todo: Relaxing the requirements above is possible, but it would require more complex handling,
 // possibly involving topological sorting of ingredient dependencies, and careful handling of
 // circular references. For now, we enforce these constraints to keep the implementation simple.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct CompositeSpec {

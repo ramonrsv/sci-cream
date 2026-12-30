@@ -43,6 +43,8 @@ pub mod full;
 pub mod ingredient;
 pub mod micro;
 pub mod nut;
+#[cfg(feature = "schema")]
+pub mod schema;
 pub mod stabilizer;
 pub mod sweetener;
 pub mod units;
@@ -61,6 +63,8 @@ pub use full::*;
 pub use ingredient::*;
 pub use micro::*;
 pub use nut::*;
+#[cfg(feature = "schema")]
+pub use schema::*;
 pub use stabilizer::*;
 pub use sweetener::*;
 pub use units::*;

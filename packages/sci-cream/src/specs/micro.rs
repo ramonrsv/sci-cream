@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Composition, Micro, PAC, Solids, SolidsBreakdown, ToComposition},
     constants::{self},
@@ -10,6 +13,7 @@ use crate::{
 };
 
 /// Spec for ingredients with solely micro components, e.g. salt, etc.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(Eq, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum MicroSpec {

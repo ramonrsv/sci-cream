@@ -217,6 +217,7 @@ rustfmt's `group_imports` can't express the test groups, so this is kept by hand
 - `database` (default) — `IngredientDatabase` and seeding APIs.
 - `wasm` — `wasm-bindgen` + `serde-wasm-bindgen`; needed for the npm package.
 - `diesel` — optional Postgres ORM support for `IngredientSpec`. Requires `libpq-dev`.
+- `schema` — `spec_entry_schema`, the JSON schema of the specs, via `schemars`.
 
 WASM-only code is gated with `#[cfg(feature = "wasm")]` / `#[cfg_attr(feature = "wasm",
 wasm_bindgen)]`. The same crate must compile cleanly for native and WASM targets.

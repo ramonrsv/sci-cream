@@ -2,9 +2,13 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::constants::molar_mass;
 
 /// Indicates whether composition values for an ingredient are a percentage of dry or total weight.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum CompositionBasis {
     /// Composition values are given as percentages of the dry weight (solids) of the ingredient.
@@ -25,6 +29,7 @@ pub enum CompositionBasis {
 }
 
 /// Unit for specifying ingredient amounts in specs, either grams, ml, percent, or molar mass
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum Unit {
@@ -49,6 +54,7 @@ impl std::fmt::Display for Unit {
 }
 
 /// Added salt (sodium chloride) in an ingredient, per 100 g, as grams of salt or from its sodium
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub enum AddedSalt {
@@ -74,8 +80,10 @@ impl AddedSalt {
 }
 
 /// Scaling method values outside of the main [`CompositionBasis`]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(Eq, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
+#[cfg_attr(feature = "schema", schemars(rename = "Scaling_of_{T}"))]
 pub enum Scaling<T> {
     /// Value is already for the ingredient as a whole, so it does not require scaling
     OfWhole(T),

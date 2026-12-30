@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Texture, util::f64_breakdown},
     constants::emulsification::{
@@ -32,6 +35,7 @@ use crate::composition::{CompKey, Solids};
 ///
 /// See the [emulsifiers documentation](crate::docs#emulsifiers) for more information on the role of
 /// emulsifiers in ice cream, and the different types and their effects on ice cream properties.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Emulsifiers {

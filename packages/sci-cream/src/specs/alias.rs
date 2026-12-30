@@ -4,6 +4,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Composition, ResolveComposition},
     error::Result,
@@ -21,6 +24,7 @@ use crate::{
 ///
 /// The [`for_name`](Self::for_name) must correspond to a valid ingredient in the collection, and it
 /// must not be an alias itself, to avoid circular references.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct AliasSpec {
     /// The name of the alias ingredient, i.e. the new name, which should be unique in a collection.

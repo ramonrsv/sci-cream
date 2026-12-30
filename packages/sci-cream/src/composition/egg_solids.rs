@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         ScaleComponents, SimpleSolids, SolidsBreakdown,
@@ -22,6 +25,7 @@ use crate::composition::{CompKey, Solids};
 /// proteins. So each part carries its own breakdown; [`all`](Self::all) sums them. Note `EggSolids`
 /// shadows [`CompKey::EggSolids`] under a `use CompKey::*` plus `use composition::*` dual glob;
 /// qualify the key (`CompKey::EggSolids`) to disambiguate.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct EggSolids {

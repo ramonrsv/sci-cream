@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Fibers, PAC, ScaleComponents, Solids, SolidsBreakdown, Sweeteners, ToComposition,
@@ -182,6 +185,7 @@ use crate::{
 #[doc = include_str!("../../docs/references/index/15.md")]
 #[doc = include_str!("../../docs/references/index/514.md")]
 #[doc = include_str!("../../docs/references/index/515.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct SweetenerSpec {

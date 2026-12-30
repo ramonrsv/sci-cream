@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{Texture, util::f64_breakdown},
     constants::stabilization::{
@@ -32,6 +35,7 @@ use crate::composition::Solids;
 ///
 /// See the [stabilizers documentation](crate::docs#stabilizers) for more information on the role of
 /// stabilizers in ice cream, and the different types and their effects on ice cream properties.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Stabilizers {

@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::util::f64_breakdown,
     constants,
@@ -25,6 +28,7 @@ use crate::composition::Polyols;
 /// See the [artificial sweeteners documentation](crate::docs#artificial-sweeteners) for more
 /// information on the different types of sweeteners, their physical and sensory properties, their
 /// effects in ice cream formulations, and their regulatory status and safety profiles.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct ArtificialSweeteners {

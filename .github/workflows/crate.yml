@@ -49,6 +49,7 @@ jobs:
       - run: cargo build --no-default-features --features data
       - run: cargo build --no-default-features --features database
       - run: cargo build --no-default-features --features diesel
+      - run: cargo build --no-default-features --features schema
 
       - name: Run all tests, including doc tests
         run: cargo test --all-features

@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Fats, MilkSolids, PAC, ScaleComponents, SimpleSolids, Solids, Sugars, ToComposition,
@@ -59,6 +62,7 @@ use crate::{
 /// less water than that.
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/90.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairyLabelSpec {

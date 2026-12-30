@@ -9,6 +9,9 @@
 use enum_as_inner::EnumAsInner;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 #[cfg(feature = "diesel")]
 use diesel::{Queryable, Selectable};
 
@@ -28,6 +31,7 @@ use crate::{
 use crate::diesel::ingredients;
 
 /// Tagged enum for all the supported specs, which is useful for (de)serialization of specs.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(EnumAsInner, PartialEq, Serialize, Deserialize, Clone, Debug)]
 #[expect(clippy::large_enum_variant)] // @todo Deal with this issue later
 #[allow(missing_docs)] // Trivial mapping to the underlying specs
@@ -188,6 +192,7 @@ impl From<CompositeSpec> for TaggedSpec {
 /// ingredient definitions in the crate's ingredient database. It can be easily (de)serialized
 /// to/from JSON, and trivially converted into a full [`Composition`] and/or [`Ingredient`].
 #[cfg_attr(feature = "diesel", derive(Queryable, Selectable), diesel(table_name = ingredients))]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 pub struct IngredientSpec {
     /// The name of the ingredient, which should be unique across a collection.

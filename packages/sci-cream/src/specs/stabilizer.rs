@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Fats, Fibers, Micro, SimpleProteins, SimpleSolids, Solids, Stabilizers,
@@ -46,6 +49,7 @@ use crate::constants::{self, stabilization::STABILIZER_STRENGTH_LOCUST_BEAN_GUM}
 /// [Louis Francois Stab 2000](crate::docs::ingredients#louis-francois-stab-2000) has a relative
 /// stabilizer strength of ~57.
 #[doc = include_str!("../../docs/references/index/6.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct StabilizerSpec {

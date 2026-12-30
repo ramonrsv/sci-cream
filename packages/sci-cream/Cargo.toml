@@ -13,9 +13,9 @@ license = "MIT OR Apache-2.0"
 keywords = ["ice-cream", "food-science", "webassembly", "wasm"]
 categories = ["science", "wasm"]
 
-# docs.rs builds default features only; `wasm` keeps `lib.rs`'s link to `wasm::Bridge` alive
+# docs.rs builds default features only; these keep `lib.rs`'s links to what they gate alive
 [package.metadata.docs.rs]
-features = ["wasm"]
+features = ["wasm", "schema"]
 
 [features]
 # Enable WebAssembly target and npm package generation
@@ -26,6 +26,8 @@ data = ["dep:serde_json"]
 database = []
 # Enable Diesel ORM support for [`IngredientSpec`]
 diesel = ["dep:diesel"]
+# Enable the JSON schema of the specs, for tools that show or edit them
+schema = ["dep:schemars"]
 
 # Default features: embedded data and database
 default = ["data", "database"]
@@ -52,6 +54,8 @@ wasm-bindgen = { version = "0.2", optional = true }
 serde-wasm-bindgen = { version = "0.6.5", optional = true }
 serde_json = { version = "1.0.154", optional = true }
 diesel = { version = "2.4.0", features = ["postgres"], optional = true }
+# `preserve_order` keeps the fields in declaration order, instead of sorting them by name
+schemars = { version = "1.2.3", features = ["preserve_order"], optional = true }
 
 # `nnls` pulls in getrandom v0.2, through `rand` 0.8, and it needs the "js" feature on wasm32.
 # This entry exists only to enable that feature, so it must stay on v0.2, not the latest version;

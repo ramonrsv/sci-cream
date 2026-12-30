@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::util::f64_breakdown,
     constants,
@@ -24,6 +27,7 @@ use crate::composition::ArtificialSweeteners;
 /// See the [polyols documentation](crate::docs#polyols) for more information on the different types
 /// of polyols, their physical and sensory properties, their effects in ice cream formulations, and
 /// their regulatory status and safety profiles.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Polyols {

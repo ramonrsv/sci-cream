@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use super::{
     casein::{
         STD_CASEIN_PROTEIN_IN_MCI_PROTEIN, STD_LACTOSE_IN_CASEINATE, STD_LACTOSE_IN_MCI, STD_MINERALS_IN_CASEINATE,
@@ -25,6 +28,7 @@ use crate::constants::composition::dairy::{
 };
 
 /// Indicates the origin of the non-fat solids in a dairy product, which affects its composition
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum SolidsSource {
     /// Milk solids (MSNF) and concentrates: an ~80/20 casein/whey split, lactose, 7.2-8% minerals

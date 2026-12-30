@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Carbohydrates, Composition, Fats, MilkSolids, PAC, ScaleComponents, SimpleSolids, Solids, Sugars, ToComposition,
@@ -38,6 +41,7 @@ use crate::constants::composition::dairy::{lactose_in_snf, milk::STD_LACTOSE_IN_
 /// process increases the protein concentration beyond that of typical milk or whey. Whey and casein
 /// products also need to specify the corresponding [`solids_source`](Self::solids_source), and
 /// micellar casein products always need their protein content, which sets their grade.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairySimpleSpec {

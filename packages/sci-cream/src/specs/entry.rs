@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     error::Result,
     ingredient::{Ingredient, ResolveIntoIngredient},
@@ -12,6 +15,7 @@ use crate::{
 
 /// Enum for ingredient specs, which can be either a full spec or an alias spec. This is useful for
 /// (de)serialization of specs, as it allows both full ingredient definitions and simple aliases.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 #[expect(clippy::large_enum_variant)] // @todo Deal with this issue later

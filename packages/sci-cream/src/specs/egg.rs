@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Composition, EggSolids, Emulsifiers, Fats, Micro, SimpleProteins, SimpleSolids, Solids, ToComposition,
@@ -19,6 +22,7 @@ use crate::{
 use crate::composition::CompKey;
 
 /// Indicates which part of the egg an ingredient is, which determines its white/yolk split
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Eq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum EggSource {
     /// Whole egg, with solids split between white and yolk per
@@ -83,6 +87,7 @@ pub enum EggSource {
 #[doc = include_str!("../../docs/references/index/2.md")]
 #[doc = include_str!("../../docs/references/index/4.md")]
 #[doc = include_str!("../../docs/references/index/500.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct EggSpec {

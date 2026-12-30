@@ -4,6 +4,9 @@ use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 use strum_macros::{Display, EnumIter};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 #[cfg(feature = "wasm")]
 use wasm_bindgen::prelude::*;
 
@@ -47,6 +50,7 @@ pub trait ResolveIntoIngredient {
 /// These are mostly for organizational purposes and filtering in interfaces and UIs, they do not
 /// affect calculations; although they may be used to gate future features, e.g. Brix calculations.
 #[cfg_attr(feature = "wasm", wasm_bindgen(js_name = "TsCategory"))]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(EnumIter, Display, Hash, Eq, PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 pub enum Category {
     /// Dairy ingredients, e.g. milk, cream, milk powders, whey protein, etc.

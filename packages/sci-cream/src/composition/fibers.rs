@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::util::f64_breakdown,
     constants,
@@ -15,6 +18,7 @@ use crate::{
 ///
 /// See the [fibers documentation](crate::docs#fibers) for more information on the different types
 /// of fibers, their physical and sensory properties, and their effects in ice cream formulations.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Fibers {

@@ -3,6 +3,9 @@
 
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         Fibers, Polyols, Sugars,
@@ -19,6 +22,7 @@ use crate::{constants::tolerances::COMPOSITION_EPSILON, error::Error};
 
 /// Struct representing the detailed carbohydrate composition of a mix, including sugars, fibers,
 /// polyols, and other carbohydrates.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct Carbohydrates {

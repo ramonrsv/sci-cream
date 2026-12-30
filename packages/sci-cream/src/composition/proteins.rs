@@ -9,6 +9,9 @@
 use approx::AbsDiffEq;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "schema")]
+use schemars::JsonSchema;
+
 use crate::{
     composition::{
         ScaleComponents,
@@ -50,6 +53,7 @@ pub trait ProteinComponents: ScaleComponents + Validate + AbsDiffEq<Epsilon = f6
 /// As dairy sources list it, the total is [crude protein](crate::docs#crude-and-true-protein), so
 /// casein and whey also include its non-protein nitrogen, e.g. urea (Barbano & Lynch, n.d.)[^109].
 #[doc = include_str!("../../docs/references/index/109.md")]
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct MilkProteins {
@@ -87,6 +91,7 @@ impl Validate for MilkProteins {
 ///
 /// This is also the protein type produced by [`Solids::all`] when proteins from different sources
 /// are aggregated, where only the combined total is meaningful.
+#[cfg_attr(feature = "schema", derive(JsonSchema))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(default, deny_unknown_fields)]
 pub struct SimpleProteins {
