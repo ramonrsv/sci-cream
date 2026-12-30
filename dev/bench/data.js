@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798649412425,
+  "lastUpdate": 1798649509577,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1102559,6 +1102559,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4696,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4be2ed573f7a93984955e72ec22c0068c433b7f5",
+          "message": "Document the placeholder strength constants\n\nNine stabilizer and emulsifier strengths have no sourced value, but\nstand at 1.0 with only \"@todo...\" for docs, so nothing in rustdoc, or\nin the JS package's ./constants, says that they aren't real. Their\ndocs now name what each is for and call it a placeholder, and the todo\nis a plain comment.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "31dffa11d944047e221507fa323356a67530bd77",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4be2ed573f7a93984955e72ec22c0068c433b7f5"
+        },
+        "date": 1798649385639,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 57.13,
+            "range": "6.05",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.39,
+            "range": "4.26",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.34,
+            "range": "4.27",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 121,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 121,
+            "range": "8.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.3,
+            "range": "6.01",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.83,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6496.6,
+            "range": "7.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6624,
+            "range": "11.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7463.8,
+            "range": "10.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579.02,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
