@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798642028972,
+  "lastUpdate": 1798642113580,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1157491,6 +1157491,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/819ef6fed0d509bbbbc9288350628a0931d787b2"
         },
         "date": 1798637106699,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2204.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.04,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.72,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2796.28,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7b25f21f039cdb91d9da3a76f436f8e8135da597",
+          "message": "Write the PAC constants as documented literals\n\nThe PAC values were computed from the molar masses. They're now\nliterals, as derived composition constants are, and a doctest checks\neach against pac_from_molar_mass, in place of the unit test of the\nsame values. The source now shows each value, for a reader or a script\nthat takes the constants from its text.\n\nGive each constant in pac and molar_mass a one-line doc, and drop\ntheir allow(missing_docs). Open the pac and pod module docs with the\nvalues' unit, and note that cyclamate's molar mass is its sodium\nsalt's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "4a5f243d1743b9a7e735fc8d43b98e66585de2c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7b25f21f039cdb91d9da3a76f436f8e8135da597"
+        },
+        "date": 1798641951669,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
