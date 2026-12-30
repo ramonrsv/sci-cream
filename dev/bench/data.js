@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798638665180,
+  "lastUpdate": 1798642028972,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -952828,6 +952828,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.36%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7b25f21f039cdb91d9da3a76f436f8e8135da597",
+          "message": "Write the PAC constants as documented literals\n\nThe PAC values were computed from the molar masses. They're now\nliterals, as derived composition constants are, and a doctest checks\neach against pac_from_molar_mass, in place of the unit test of the\nsame values. The source now shows each value, for a reader or a script\nthat takes the constants from its text.\n\nGive each constant in pac and molar_mass a one-line doc, and drop\ntheir allow(missing_docs). Open the pac and pod module docs with the\nvalues' unit, and note that cyclamate's molar mass is its sodium\nsalt's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "4a5f243d1743b9a7e735fc8d43b98e66585de2c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7b25f21f039cdb91d9da3a76f436f8e8135da597"
+        },
+        "date": 1798641911031,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 86581,
+            "range": "±2.15%",
+            "unit": "ops/sec",
+            "extra": "85 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 773098,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 66635,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1483958,
+            "range": "±0.46%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
