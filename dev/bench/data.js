@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798591695492,
+  "lastUpdate": 1798592004638,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -949326,6 +949326,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.24%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "585570127e93c6f227c4e385bee29f9ad600bd46",
+          "message": "Give the Reference chapters a byline\n\nThe Reference is the site's largest body of writing, and the likeliest\nto be cited, but nothing on it said who wrote it or when it was last\nrevised. Each chapter now shows its author and last revision, also in\nits structured data, Open Graph tags, and sitemap entry.\n\nBoth come from docs/_chapters.json, as rustdoc would print frontmatter\nin docs/*.md as text, and gen:reference fails on a chapter without\nthem. A chapter shows no publication date, being a living page. The\nstarting dates are each chapter's last change of substance, by hand\nfrom its history, so not those of link or formatting commits.\n\nThe authors file moves from content/blog/ to content/, for the blog\nand the Reference to share.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:13:20-05:00",
+          "tree_id": "4d7a11fadeffde2f25a85d4318fbc33c877808c9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/585570127e93c6f227c4e385bee29f9ad600bd46"
+        },
+        "date": 1798591845949,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 62564,
+            "range": "±0.59%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 508145,
+            "range": "±1.35%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 49561,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1053330,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
