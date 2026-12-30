@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798655682413,
+  "lastUpdate": 1798655738627,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1109201,6 +1109201,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "032909a711c44762fa02248620877c50469e2ad8",
+          "message": "Map the sweeteners in the Reference\n\nThe Sweeteners chapter gets a chart of the sugars and polyols, by\nsweetness (POD) and freezing point depression (PAC) against sucrose.\nIt shows in the app alone, which inlines it to follow the theme.\n\n`gen:figures` draws it from the constants `gen:constants` writes, so it\ncan't drift from the crate's values: CI's `gen_check` fails when the\ntracked SVG is stale.\n\nA drawn figure gets a column narrower than the prose, since scaling a\nchart to the full width would set its text larger than the prose's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:57:20-05:00",
+          "tree_id": "4ad535730a5930aba1e1108f590c8ce0b533f68d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/032909a711c44762fa02248620877c50469e2ad8"
+        },
+        "date": 1798655571944,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.3,
+            "range": "4.32",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.96,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.95,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 123.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 123.5,
+            "range": "4.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.81,
+            "range": "4.22",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.18,
+            "range": "0.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6517.3,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.5,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6644,
+            "range": "16.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7474.3,
+            "range": "7.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "7.54",
             "unit": "ms"
           }
         ]
