@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798674419369,
+  "lastUpdate": 1798674424064,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1180385,6 +1180385,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.9,
             "range": "0.11",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5457808832f05688f777509d90ecff5e1bfc8243",
+          "message": "Write the guide's Ingredients page\n\nThe second page of the guide's section on the app's other pages:\nfinding an ingredient by name or category, aliases, an ingredient's\ndetails from what 100 g of it is made of to its definition and\nnotes, adding it to the calculator's recipe, its own page and link,\nand saved ingredients.\n\nIts three shots show the page with an alias found, a built-in\nchocolate's details, and a saved ingredient. The recipe editor's\npage links to it from its section on adding an ingredient.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T18:07:29-05:00",
+          "tree_id": "ad3927e96ac1a0d9de7a1ee08f6f0dbd4c1343ba",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5457808832f05688f777509d90ecff5e1bfc8243"
+        },
+        "date": 1798674423333,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 21.62,
+            "range": "1.53",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 21.58,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 43.87,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.83,
+            "range": "0.15",
             "unit": "x"
           }
         ]
