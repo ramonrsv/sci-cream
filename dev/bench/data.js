@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798653979676,
+  "lastUpdate": 1798654225899,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -959017,6 +959017,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "100 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c55205469bccfd7810266efdb912e79bf719657b",
+          "message": "Add a cold-start benchmark to the TS suite\n\nEvery page load imports the package and seeds a database before it can\ncalculate anything, and nothing timed that. A loop wouldn't show it, as\nV8 compiles a WASM function on its first call, so each of the 50\nsamples is a fresh Node process.\n\nThe machine's speed moves the times by more than most changes do, so\neach process also times Node's boot, which the package can't change.\nOver 12 runs of one build, the standard deviation of the times was\n17%, and of their ratio to Node's boot 2.7%.\n\nThe results are in ms, not benchmark.js's ops/sec, so CI stores them as\na dashboard group of their own, sci-cream Cold Start.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:47:45-05:00",
+          "tree_id": "37d93df58bc75c701f579e76006e65197415deb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c55205469bccfd7810266efdb912e79bf719657b"
+        },
+        "date": 1798654071157,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66262,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 563292,
+            "range": "±0.77%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51289,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1127339,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
