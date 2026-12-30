@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798589746358,
+  "lastUpdate": 1798589752667,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1111626,6 +1111626,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e8137248e37ac6d1f59c4ecebb1c8791e7f6e1fe"
         },
         "date": 1798588947865,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "27198896f6af2bf07e7249c034dc6748b1d6a877",
+          "message": "Write the guide's Breakdown page\n\nAdd a page for the Breakdown panel: its settings, the pinned columns\nand total row, the cell lines that show which ingredient carries a\nproperty, and showing a reference. Two shots, the panel cut to the\nrecipe's rows and its settings showing Ref A.\n\nLink the page from the guide's index, the calculator page and the\nRecipe setting on Shared controls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:02:29-05:00",
+          "tree_id": "d369a7aa92db30439f17461f9368665ae21e07cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/27198896f6af2bf07e7249c034dc6748b1d6a877"
+        },
+        "date": 1798589751322,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
