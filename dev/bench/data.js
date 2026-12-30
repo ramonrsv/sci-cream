@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798657644631,
+  "lastUpdate": 1798657761821,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1111415,6 +1111415,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9fd997feb9d72d2155636ccdb006f7d9f73c7cc4",
+          "message": "Fetch only gh-pages' latest commit in CI\n\nIn each of the six benchmark jobs, github-action-benchmark's first\n`git fetch` downloaded gh-pages' whole history, 8,021 commits that\nnearly all add a version of a 39 MB data file. In Crate CI, that store\nstep took 62 s in mid-September and 168 s this week.\n\nA shallow fetch before it leaves the action's own fetch only newer\ncommits to download. The action pushes from the shallow branch, and\nseveral jobs do at once: its git commands, run by six jobs against a\nscratch remote, stored every result once, retrying rejected pushes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:27:38-05:00",
+          "tree_id": "4045eeb691fd9e801a4d3bdf2ff1c57af411c57f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9fd997feb9d72d2155636ccdb006f7d9f73c7cc4"
+        },
+        "date": 1798657760432,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 75.35,
+            "range": "7.05",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.57,
+            "range": "6.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.54,
+            "range": "6.69",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153.5,
+            "range": "7.98",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153.5,
+            "range": "7.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.94,
+            "range": "7.12",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.16,
+            "range": "0.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6548.8,
+            "range": "1.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.46,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6696,
+            "range": "10.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7524.8,
+            "range": "10.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.96,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "6.53",
             "unit": "ms"
           }
         ]
