@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798589637411,
+  "lastUpdate": 1798589667325,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -946379,6 +946379,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.38%",
             "unit": "ops/sec",
             "extra": "87 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "27198896f6af2bf07e7249c034dc6748b1d6a877",
+          "message": "Write the guide's Breakdown page\n\nAdd a page for the Breakdown panel: its settings, the pinned columns\nand total row, the cell lines that show which ingredient carries a\nproperty, and showing a reference. Two shots, the panel cut to the\nrecipe's rows and its settings showing Ref A.\n\nLink the page from the guide's index, the calculator page and the\nRecipe setting on Shared controls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:02:29-05:00",
+          "tree_id": "d369a7aa92db30439f17461f9368665ae21e07cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/27198896f6af2bf07e7249c034dc6748b1d6a877"
+        },
+        "date": 1798589505624,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65268,
+            "range": "±1.63%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 505865,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52440,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1001250,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
