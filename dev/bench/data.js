@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798670287916,
+  "lastUpdate": 1798671307707,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -902084,6 +902084,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 872.63,
             "range": "23.88",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d09bbc79724cc8bfd4f0e552f8b717117a1b781c",
+          "message": "Test the bell and drawer end to end\n\nEach spec signs in as a reader of its own, made fresh before every\ntest and dated after the blog's welcome post, so the post does not\nshow for it and the seeded users' badges stay as they are. Its\nnotifications are written straight to the table, for comments that\nthe seed already has.\n\nThe e2e spec covers what a visitor sees, the count and the Today and\nEarlier sections, the Unread filter, opening an entry, a report's\nlink, Mark all read, and a new check after a navigation. The visual\nspec shows the bell and the drawer, light and dark, on a phone, and\nwith nothing unread.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T15:18:33-05:00",
+          "tree_id": "e01cb535edc25ff62079085d30030a965295bc9a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d09bbc79724cc8bfd4f0e552f8b717117a1b781c"
+        },
+        "date": 1798671306389,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.63,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 38.63,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 64.5,
+            "range": "3.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2448.63,
+            "range": "119.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 370.13,
+            "range": "7.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 387.88,
+            "range": "2.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 740.38,
+            "range": "12.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35530.5,
+            "range": "88.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.18,
+            "range": "4.29",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 23.49,
+            "range": "34.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 83.9,
+            "range": "47.56",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 730.25,
+            "range": "15.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 114.88,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.38,
+            "range": "6.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.13,
+            "range": "2.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 12.38,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 63.38,
+            "range": "2.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 118.75,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 48.21,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.91,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 750.88,
+            "range": "28.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 769.38,
+            "range": "25.63",
             "unit": "ms"
           }
         ]
