@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798637229312,
+  "lastUpdate": 1798637292785,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -951929,6 +951929,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.62%",
             "unit": "ops/sec",
             "extra": "91 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "819ef6fed0d509bbbbc9288350628a0931d787b2",
+          "message": "Write the guide's Freezing Curves page\n\nAdd a guide page for the Freezing Curves panel: its chart, with the\nhardness and frozen water lines, the soft, scoopable and hard bands,\nthe draw and serving points and the serving range; Focus and Full; and\nthe table, with its readout at the home freezer or a temperature\npicked on the chart.\n\nTwo shots: the panel under Focus, and under Full, read at -14°C. Link\nthe page from the guide's index, the calculator page and the\nOverview's Hardness section.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T20:29:39-05:00",
+          "tree_id": "301d9a952a395b82418cdf4cfc5ff25af4775ea5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/819ef6fed0d509bbbbc9288350628a0931d787b2"
+        },
+        "date": 1798637147470,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68435,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 583047,
+            "range": "±1.79%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 55123,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1212322,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
           }
         ]
       }
