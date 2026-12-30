@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798591371873,
+  "lastUpdate": 1798591377598,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1094560,6 +1094560,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4680,
             "range": "3.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2",
+          "message": "Put the guide's callout boxes on their content\n\nOn the calculator page's whole shot, each panel's box sat 6px inside\nthe panel, over its content. It now sits on the panel's border.\n\nOn the Overview panel shot, the status counts' box and the tiles' box\ntook in the padding above them, so the counts' box sat high and close\nunder them. Both boxes are now pulled in to what they mark.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:41:46-05:00",
+          "tree_id": "3a8918491f1237e1bb1136b14b8b4be329194869",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/0c6d3f32faf20ae276a8cd0fd2b8901f1fc9cdd2"
+        },
+        "date": 1798591255035,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 52.14,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.99,
+            "range": "4.45",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.96,
+            "range": "4.47",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 108.5,
+            "range": "7.86",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 108.5,
+            "range": "7.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 49.06,
+            "range": "5.61",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.1,
+            "range": "0.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6464.5,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1324.54,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6580,
+            "range": "6.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7451.2,
+            "range": "4.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.08,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
