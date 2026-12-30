@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798631109781,
+  "lastUpdate": 1798631116090,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1117462,6 +1117462,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/585570127e93c6f227c4e385bee29f9ad600bd46"
         },
         "date": 1798591694261,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "34aa1e08aad6df6b48d0567537fa2c369b060a3a",
+          "message": "Let app-only captions cite the bibliography\n\nRustdoc leaves an app-only comment unread, so a [^34] in a figure's\ncaption showed as typed. gen:reference now cites it as in the prose,\nwith the chapter's numbering, footnotes, and links back.\n\nRustdoc renumbers footnotes and drops their labels, so an entry is\nfound among the page's by its text. A citation of an entry the\nbibliography or the docs page lacks is an error.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T19:29:32-05:00",
+          "tree_id": "fe994c383b4c736d6ccd793047f89efa76dfe066",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/34aa1e08aad6df6b48d0567537fa2c369b060a3a"
+        },
+        "date": 1798631114754,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
