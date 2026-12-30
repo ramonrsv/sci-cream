@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654754640,
+  "lastUpdate": 1798654760510,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1167706,6 +1167706,56 @@ window.BENCHMARK_DATA = {
             "name": "npm package tarball (unpacked)",
             "value": 2903.96,
             "unit": "KB"
+          }
+        ]
+      }
+    ],
+    "sci-cream Cold Start": [
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c55205469bccfd7810266efdb912e79bf719657b",
+          "message": "Add a cold-start benchmark to the TS suite\n\nEvery page load imports the package and seeds a database before it can\ncalculate anything, and nothing timed that. A loop wouldn't show it, as\nV8 compiles a WASM function on its first call, so each of the 50\nsamples is a fresh Node process.\n\nThe machine's speed moves the times by more than most changes do, so\neach process also times Node's boot, which the package can't change.\nOver 12 runs of one build, the standard deviation of the times was\n17%, and of their ratio to Node's boot 2.7%.\n\nThe results are in ms, not benchmark.js's ops/sec, so CI stores them as\na dashboard group of their own, sci-cream Cold Start.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:47:45-05:00",
+          "tree_id": "37d93df58bc75c701f579e76006e65197415deb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c55205469bccfd7810266efdb912e79bf719657b"
+        },
+        "date": 1798654759475,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 32.96,
+            "range": "1.38",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 30.98,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 63.82,
+            "range": "2.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.36,
+            "range": "0.13",
+            "unit": "x"
           }
         ]
       }
