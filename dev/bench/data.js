@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798656132531,
+  "lastUpdate": 1798656216597,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1110152,6 +1110152,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "7.54",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9d25649e3f9e2fb143ba31da759b223ad1d50db4",
+          "message": "Fix mismatched citations\n\nEach disagreed with the bibliography entry it cites, by number, author,\nor year:\n\n- Carrageenans cite the EU regulation for E407, not Spillane.\n- Invert Sugar cites the 7th edition of Ice Cream, whose Table 3.4 is\n  on page 67, not the 8th.\n- Locust Bean Gum cites Clarke, 2004, not 2017.\n- Egg yolk lecithin cites Palacios & Wang, 2005, p. 571, and the entry\n  names the journal, not the authors' department, and links the paper.\n- The Lindt and Ghirardelli product pages take their entries' 2026.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:11:53-05:00",
+          "tree_id": "429e2123c5c938733767fc8dbb4941c608fe490e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9d25649e3f9e2fb143ba31da759b223ad1d50db4"
+        },
+        "date": 1798656050176,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 61.59,
+            "range": "4.07",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.55,
+            "range": "4.68",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.52,
+            "range": "4.70",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 57.92,
+            "range": "4.05",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.15,
+            "range": "0.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6513.6,
+            "range": "6.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.48,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6648,
+            "range": "9.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7502.6,
+            "range": "14.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.98,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
