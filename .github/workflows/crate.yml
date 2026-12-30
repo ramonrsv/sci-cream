@@ -194,6 +194,9 @@ jobs:
           cargo criterion --all-features --output-format bencher 2>&1 | tee bench_output_rust.txt
 
       - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/fetch-gh-pages
+
+      - if: github.actor != 'nektos/act'
         name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:
@@ -228,6 +231,9 @@ jobs:
         run: |
           set -o pipefail
           pnpm run bench:js | tee bench_output_js.txt
+
+      - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/fetch-gh-pages
 
       - if: github.actor != 'nektos/act'
         name: Store benchmark result

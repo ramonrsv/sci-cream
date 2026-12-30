@@ -1,0 +1,10 @@
+name: "Fetch gh-pages"
+description: "Fetch the latest gh-pages commit, for github-action-benchmark to store results on"
+runs:
+  using: "composite"
+  steps:
+    # The benchmark action's own `git fetch` would otherwise download the branch's whole history,
+    # thousands of versions of a large data file. After this, it downloads only newer commits.
+    - name: Fetch the latest gh-pages commit
+      shell: bash
+      run: git fetch --depth=1 origin gh-pages:gh-pages
