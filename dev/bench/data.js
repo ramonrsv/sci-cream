@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654513565,
+  "lastUpdate": 1798654521005,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1166640,6 +1166640,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/211542250e1c5336742b46abb7c25a7a3f5714ae"
         },
         "date": 1798653188118,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.95,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 836.82,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2903.96,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3",
+          "message": "Move the size benchmarks under benches/ts\n\nThe size script measures only the JS package's files: the WASM, the npm\nbundle, the wasm-bindgen glue, and the tarball. It gets a folder of its\nown under benches/ts, and bench:size still runs it apart from the TS\nsuite, as the app's bundle benchmark is apart from its unit ones. Its\nhelper becomes benches/ts/results.ts, for the suite to share.\n\nIn CI, the JS benchmarks job now runs and stores the sizes, in the same\ndashboard group. A job of their own built the package a second time and\nfetched gh-pages again, about 5 minutes of each push.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:16:51-05:00",
+          "tree_id": "b535b361237ca607f7b2413f154d05c6210e4f35",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1eae3639c0e4dab8c68ad4d2141bb3f7569d3ab3"
+        },
+        "date": 1798654519741,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
