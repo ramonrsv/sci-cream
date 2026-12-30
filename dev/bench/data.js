@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798663305583,
+  "lastUpdate": 1798663390300,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1114424,6 +1114424,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd1d7e02a5344d808c0de9494babe0215ec881c8",
+          "message": "Export the JSON schema of the ingredient specs\n\nThe app shows an ingredient's spec as raw JSON, as nothing outside the\ncrate knows the spec types. `spec_entry_schema`, behind a new `schema`\nfeature, describes them all for the app's coming list view: each field,\nits type, whether it's required, and the summary of its docs.\n\nThe schema is derived with schemars from the types and doc comments, so\nit can't drift from them, and a snapshot test shows any change to it.\nThe feature is off by default and in the npm package, so it adds\nnothing to the wasm.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:24:59-05:00",
+          "tree_id": "5b8577585dd520c4b9988d4ab665c1daf7a4e0d1",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd1d7e02a5344d808c0de9494babe0215ec881c8"
+        },
+        "date": 1798663388961,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.22,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.4,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.36,
+            "range": "4.74",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 161.5,
+            "range": "13.11",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 161.5,
+            "range": "13.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.24,
+            "range": "5.98",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.67,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6559.2,
+            "range": "5.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.43,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6728,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7527.3,
+            "range": "31.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.94,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4696,
+            "range": "26.60",
             "unit": "ms"
           }
         ]
