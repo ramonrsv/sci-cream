@@ -3,7 +3,7 @@
 
 /**
  * Measure released-artifact sizes and emit results in the `github-action-benchmark@v1`
- * `customSmallerIsBetter` format consumed by the `size_benchmarks` CI job.
+ * `customSmallerIsBetter` format consumed by the `js_benchmarks` CI job.
  *
  * Expects `pnpm build:package` to have run — reads the wasm-pack output from `wasm/` and the Vite
  * bundle from `dist/`. Writes results to `bench-results/bench_output_sizes.json`.
@@ -26,7 +26,7 @@ import {
   BenchmarkResult,
   formatByteSizeBenchmarkResultForUpload,
   writeBenchmarkResultsToFile,
-} from "./util";
+} from "../results";
 
 const PKG_DIR = process.cwd();
 const WASM_DIR = path.join(PKG_DIR, "wasm");

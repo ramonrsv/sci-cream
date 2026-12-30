@@ -45,7 +45,7 @@ pnpm lint:js             # eslint src benches scripts docs/generated; needs the 
 pnpm typecheck           # tsc over src/ts, scripts, and benches; needs the package built
 pnpm fmt:check           # cargo fmt --check then prettier --check
 pnpm coverage            # cargo-llvm-cov (Rust) + vitest --coverage (JS)
-pnpm bench               # cargo criterion + benches/ts/run-all.ts
+pnpm bench               # cargo criterion, the TS suite, and artifact sizes
 pnpm doc                 # cargo doc --all-features
 pnpm doc:site            # Clean public docs under the site's icon, for the app's /rustdoc/
 pnpm gen:all             # Every codegen step, in dependency order — the one to reach for

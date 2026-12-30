@@ -218,6 +218,9 @@ jobs:
           working-directory: "./packages/sci-cream"
       - uses: ./.github/actions/sci-cream-package
 
+      - name: Run artifact size benchmarks
+        run: pnpm run bench:size
+
       - name: Run JS benchmarks
         run: |
           set -o pipefail
@@ -237,25 +240,8 @@ jobs:
           comment-on-alert: true
           alert-comment-cc-users: "@ramonrsv"
 
-  size_benchmarks:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: ./.github/actions/setup-rust
-        with:
-          cargo-installs: wasm-pack
-      - uses: ./.github/actions/setup-node
-        with:
-          working-directory: "./packages/sci-cream"
-      - uses: ./.github/actions/sci-cream-package
-
-      - name: Run artifact size benchmarks
-        run: pnpm run bench:size
-
       - if: github.actor != 'nektos/act'
-        name: Store benchmark result
+        name: Store artifact size benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:
           name: "sci-cream Artifact Sizes"
