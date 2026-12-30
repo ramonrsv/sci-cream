@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798657957149,
+  "lastUpdate": 1798657963039,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1171607,6 +1171607,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.08,
             "range": "0.13",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9fd997feb9d72d2155636ccdb006f7d9f73c7cc4",
+          "message": "Fetch only gh-pages' latest commit in CI\n\nIn each of the six benchmark jobs, github-action-benchmark's first\n`git fetch` downloaded gh-pages' whole history, 8,021 commits that\nnearly all add a version of a 39 MB data file. In Crate CI, that store\nstep took 62 s in mid-September and 168 s this week.\n\nA shallow fetch before it leaves the action's own fetch only newer\ncommits to download. The action pushes from the shallow branch, and\nseveral jobs do at once: its git commands, run by six jobs against a\nscratch remote, stored every result once, retrying rejected pushes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T13:27:38-05:00",
+          "tree_id": "4045eeb691fd9e801a4d3bdf2ff1c57af411c57f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9fd997feb9d72d2155636ccdb006f7d9f73c7cc4"
+        },
+        "date": 1798657961860,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 27.12,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 25.5,
+            "range": "1.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 51.98,
+            "range": "0.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.14,
+            "range": "0.12",
             "unit": "x"
           }
         ]
