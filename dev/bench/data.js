@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798654590928,
+  "lastUpdate": 1798654697876,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1107938,6 +1107938,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4692,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c55205469bccfd7810266efdb912e79bf719657b",
+          "message": "Add a cold-start benchmark to the TS suite\n\nEvery page load imports the package and seeds a database before it can\ncalculate anything, and nothing timed that. A loop wouldn't show it, as\nV8 compiles a WASM function on its first call, so each of the 50\nsamples is a fresh Node process.\n\nThe machine's speed moves the times by more than most changes do, so\neach process also times Node's boot, which the package can't change.\nOver 12 runs of one build, the standard deviation of the times was\n17%, and of their ratio to Node's boot 2.7%.\n\nThe results are in ms, not benchmark.js's ops/sec, so CI stores them as\na dashboard group of their own, sci-cream Cold Start.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T12:47:45-05:00",
+          "tree_id": "37d93df58bc75c701f579e76006e65197415deb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c55205469bccfd7810266efdb912e79bf719657b"
+        },
+        "date": 1798654579595,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 45.6,
+            "range": "3.45",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 12.77,
+            "range": "3.02",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 12.75,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 96.5,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 96.5,
+            "range": "8.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 43,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 2.97,
+            "range": "0.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6481.4,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.47,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6584,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7459.4,
+            "range": "9.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.98,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
