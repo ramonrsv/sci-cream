@@ -7,7 +7,13 @@ export type BenchmarkResult = {
   central: number;
 };
 
-export type BenchmarkResultForUpload = { name: string; unit: string; value: string };
+export type BenchmarkResultForUpload = {
+  name: string;
+  unit: string;
+  value: string;
+  /** The spread of a timing's samples */
+  range?: string;
+};
 
 /** Format a byte size benchmark result for upload with `github-action-benchmark` */
 export function formatByteSizeBenchmarkResultForUpload(result: BenchmarkResult, unit: "KB" | "MB") {

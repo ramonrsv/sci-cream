@@ -241,6 +241,20 @@ jobs:
           alert-comment-cc-users: "@ramonrsv"
 
       - if: github.actor != 'nektos/act'
+        name: Store cold start benchmark result
+        uses: benchmark-action/github-action-benchmark@v1.22.1
+        with:
+          name: "sci-cream Cold Start"
+          tool: "customSmallerIsBetter"
+          output-file-path: packages/sci-cream/bench-results/bench_output_cold_start.json
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          auto-push: true
+          # Track-only until CodSpeed and Bencher supersede it: runner noise trips false alerts.
+          fail-on-alert: false
+          comment-on-alert: true
+          alert-comment-cc-users: "@ramonrsv"
+
+      - if: github.actor != 'nektos/act'
         name: Store artifact size benchmark result
         uses: benchmark-action/github-action-benchmark@v1.22.1
         with:
