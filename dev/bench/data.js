@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798662645070,
+  "lastUpdate": 1798662649810,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1134346,6 +1134346,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/892de7e27a4e623940251eda22a40e4b62e490c8"
         },
         "date": 1798662132457,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20ba2c2c153468d06a7208c82dafb94f10fa50a",
+          "message": "Show ice cream's microstructure in the Reference\n\nAdd two figures from Guo et al. (2017), CC BY 3.0, to the Stabilizers\nchapter, in the app alone: ice crystals and air cells in the unfrozen\nsugar solution, which stabilizers thicken, and an ice cream fresh and\nafter 14 temperature cycles, its ice crystals about twice as large.\n\n- List the images' authors and licenses in CREDITS.md, kept out of LFS,\n  and point to it from the README.\n- Give every figure but the guide's the narrow column drawn ones had.\n- Fix a typo in the chapter's introduction.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T14:03:49-05:00",
+          "tree_id": "049b9afb4ee8de2dc604de6516a98354bfae7b4a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20ba2c2c153468d06a7208c82dafb94f10fa50a"
+        },
+        "date": 1798662649076,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
