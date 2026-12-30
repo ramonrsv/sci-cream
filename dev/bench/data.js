@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798643207824,
+  "lastUpdate": 1798644615301,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1158679,6 +1158679,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2796.28,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5",
+          "message": "Add a ./constants entry to the JS package\n\nThe crate's constants are of use to the package's users too, but\nwasm_bindgen can't export a const, so each one the app needed had a\ngetter function, which loaded the WASM to read a number. The new entry\nexports them as plain objects, one per module, as in pac.GLUCOSE, and\nloads no WASM.\n\ngen:constants writes it from the text of src/constants/, so it needs\nneither rustdoc nor a compiled crate. It copies each value as written,\nwith the first paragraph of its docs and a link to its page. A constant\nit can't read, or one without docs, is an error, so none goes missing.\nIt omits balancing and tolerances, internal to the crate, and\nDEFAULT_FPD_METHOD, an enum with data.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "42d4399989312e8f9519a44211a63792cfe5c0ea",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2f89226b25f6553a8bc136d5ca6bfcb04b4b9cb5"
+        },
+        "date": 1798644452016,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2204.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.04,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 836.27,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2902.3,
             "unit": "KB"
           }
         ]
