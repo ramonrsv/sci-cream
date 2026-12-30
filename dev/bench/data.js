@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798652768814,
+  "lastUpdate": 1798653267997,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -958222,6 +958222,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.34%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "211542250e1c5336742b46abb7c25a7a3f5714ae",
+          "message": "Split built-in entry paths from their lookups\n\nentry-pages.ts held both the paths of built-in entries' pages, which\nclient code on nine pages links to, and the lookups behind those pages,\nwhich index every entry. The paths, their params types, and their tests\nmove to entry-paths.ts, which reads no entries.\n\nThis prepares for moving the built-in data out of the JS package's main\nentry, so that a page loads only the entries it shows. On its own it\nchanges nothing in what pages load: each route's first-load JS is the\nsame, within 51 bytes gzipped.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T11:38:59-05:00",
+          "tree_id": "a22410030d76b1bbcf0630cddba310b690045885",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/211542250e1c5336742b46abb7c25a7a3f5714ae"
+        },
+        "date": 1798653105468,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 67824,
+            "range": "±1.42%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 530939,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51558,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1011861,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
           }
         ]
       }
