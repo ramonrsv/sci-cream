@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798650795271,
+  "lastUpdate": 1798650831557,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -893104,6 +893104,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 754.63,
             "range": "25.00",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "4be2ed573f7a93984955e72ec22c0068c433b7f5",
+          "message": "Document the placeholder strength constants\n\nNine stabilizer and emulsifier strengths have no sourced value, but\nstand at 1.0 with only \"@todo...\" for docs, so nothing in rustdoc, or\nin the JS package's ./constants, says that they aren't real. Their\ndocs now name what each is for and call it a placeholder, and the todo\nis a plain comment.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "31dffa11d944047e221507fa323356a67530bd77",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/4be2ed573f7a93984955e72ec22c0068c433b7f5"
+        },
+        "date": 1798650616308,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 38.25,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.88,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 66.88,
+            "range": "3.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2711.5,
+            "range": "170.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 375.63,
+            "range": "11.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 417.88,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 749.75,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 35504.5,
+            "range": "156.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.84,
+            "range": "0.69",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 3.22,
+            "range": "82.11",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 100.96,
+            "range": "8.86",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 750.88,
+            "range": "27.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 126,
+            "range": "3.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 73.88,
+            "range": "5.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 17.13,
+            "range": "7.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 15.13,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 84.88,
+            "range": "16.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 122.75,
+            "range": "6.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 53.27,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.58,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 804.38,
+            "range": "44.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 857.75,
+            "range": "23.56",
             "unit": "ms"
           }
         ]
