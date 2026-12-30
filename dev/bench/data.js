@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798650432775,
+  "lastUpdate": 1798650571358,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1103510,6 +1103510,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "9.43",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "79737b2423910ffc5229482e032c14b4c1ea9493",
+          "message": "Lint the generated constants\n\nESLint in the editor found problems in docs/generated/constants.ts\nthat neither tsc nor the generator's tests did, so lint:js now covers\ndocs/generated. The file stays untracked: CI's ESLint job builds the\npackage first, which writes it.\n\nCopy a product without \"as number\", an assertion the linter rejects,\nas TypeScript already types a product as a number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "cc554dc17ce2a67634640906438f99031b2e4b16",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/79737b2423910ffc5229482e032c14b4c1ea9493"
+        },
+        "date": 1798650367658,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.55,
+            "range": "8.74",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.41,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.35,
+            "range": "6.55",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 152,
+            "range": "10.58",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 152,
+            "range": "10.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 72.35,
+            "range": "8.81",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.97,
+            "range": "0.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6533.8,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1325.53,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6680,
+            "range": "6.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7519.7,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1579.04,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
