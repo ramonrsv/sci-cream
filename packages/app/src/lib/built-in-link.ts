@@ -9,7 +9,7 @@ import {
   builtInIngredientPath,
   builtInRecipeEmbedPath,
   builtInRecipePath,
-} from "@/lib/entry-pages";
+} from "@/lib/entry-paths";
 
 /** A built-in recipe, as its link names it. */
 export interface BuiltInRecipeRef {

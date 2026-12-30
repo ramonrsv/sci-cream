@@ -16,7 +16,7 @@ import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
 import { bridgeIngredientCategory } from "@/app/_elements/category-dot";
 import { VersionBadge } from "@/app/_elements/version-badge";
-import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-paths";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
 import { NAV_ITEMS } from "@/lib/nav";
 import { STORAGE_KEYS } from "@/lib/storage-keys";

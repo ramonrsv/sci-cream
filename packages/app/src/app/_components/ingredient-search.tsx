@@ -23,7 +23,7 @@ import {
   ingredientCategory,
   ingredientComments,
 } from "@/app/_elements/ingredient-detail-body";
-import { builtInIngredientPath } from "@/lib/entry-pages";
+import { builtInIngredientPath } from "@/lib/entry-paths";
 import { STORAGE_KEYS, leafKey } from "@/lib/storage-keys";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { CategoryTag } from "@/app/_elements/category-dot";

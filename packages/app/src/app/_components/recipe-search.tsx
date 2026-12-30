@@ -15,7 +15,7 @@ import {
   type Profile,
 } from "@workspace/sci-cream";
 
-import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthorPath, builtInRecipePath } from "@/lib/entry-paths";
 import { makeRecipeId, type Recipe } from "@/lib/recipe/recipe";
 import { displayVersionName, formatVersionOption, validateVersionName } from "@/lib/recipe/version";
 import { useResetOnChange } from "@/lib/hooks/use-reset-on-change";

@@ -5,8 +5,8 @@ import {
   builtInRecipeAt,
   builtInRecipeEmbedMetadata,
   builtInRecipeParams,
-  type BuiltInRecipeParams,
 } from "@/lib/entry-pages";
+import type { BuiltInRecipeParams } from "@/lib/entry-paths";
 
 interface Props {
   params: Promise<BuiltInRecipeParams>;

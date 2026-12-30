@@ -18,7 +18,7 @@ import { EntryLink } from "@/app/_elements/entry-link";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
-import { builtInIngredientPath } from "@/lib/entry-pages";
+import { builtInIngredientPath } from "@/lib/entry-paths";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";

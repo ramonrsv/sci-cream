@@ -326,7 +326,7 @@ letters, digits, `-`, and `_` dropped, so `Goff & Hartel Dry Whey` is `goff--har
 Rustdoc resolves the link to that section, but the app has a page of its own for each entry, so
 `lib/entry-links.ts` sends it there, in notes, intros, and Reference chapters alike: to
 `/ingredients/<name>` or `/recipes/<author>/<name>`, by their `entrySlug`, the paths the app's
-`lib/entry-pages.ts` serves. An id that no entry's heading has is a hard error.
+`lib/entry-paths.ts` gives. An id that no entry's heading has is a hard error.
 
 An equation with a linked constant is a `<code>` group, `<code>x * [CONST]</code>`, since clippy's
 `doc_link_code` rejects a code span joined to a code link. The app's `Markdown` prints raw HTML as

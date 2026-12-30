@@ -3,13 +3,8 @@ import Link from "next/link";
 
 import { MarkdownArticle } from "@/app/_elements/markdown-article";
 import { RailNav } from "@/app/_elements/rail-nav";
-import {
-  builtInAuthorAt,
-  builtInAuthorMetadata,
-  builtInAuthorParams,
-  builtInRecipePath,
-  type BuiltInAuthorParams,
-} from "@/lib/entry-pages";
+import { builtInAuthorAt, builtInAuthorMetadata, builtInAuthorParams } from "@/lib/entry-pages";
+import { builtInRecipePath, type BuiltInAuthorParams } from "@/lib/entry-paths";
 import { renderMarkdown } from "@/lib/markdown";
 import { NAV_ITEMS } from "@/lib/nav";
 

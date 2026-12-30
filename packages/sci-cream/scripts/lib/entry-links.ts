@@ -9,7 +9,7 @@
  * that name an entry go there instead: `/ingredients/<name>`, or `/recipes/<author>/<name>`, by the
  * {@link entrySlug} of each.
  *
- * Those are the paths of the app's pages, which its `lib/entry-pages.ts` serves, so the format is
+ * Those are the paths of the app's pages, which its `lib/entry-paths.ts` gives, so the format is
  * shared with it: changing one breaks the other's links.
  */
 import fs from "node:fs";
@@ -38,7 +38,7 @@ export type EntryUrls = ReadonlyMap<string, string>;
 
 /**
  * The app's page for `entry` of `dir`: an ingredient's by its name, a recipe's by its author and
- * name, which every built-in recipe has, as `lib/entry-pages.ts` in the app serves them.
+ * name, which every built-in recipe has, as `lib/entry-paths.ts` in the app gives them.
  */
 export function entryAppUrl(dir: DataDir, entry: Entry): string {
   const name = entrySlug(entryLabel(entry));

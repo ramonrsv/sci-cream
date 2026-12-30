@@ -4,7 +4,8 @@ import { allRecipeEntries, allSpecEntries, specEntryName } from "@workspace/sci-
 
 import { docsHref } from "@/lib/docs";
 import { getReferenceSummaries } from "@/lib/docs-reference";
-import { builtInAuthors, builtInIngredientPath, builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthors } from "@/lib/entry-pages";
+import { builtInIngredientPath, builtInRecipePath } from "@/lib/entry-paths";
 import { getMarkdownSummaries } from "@/lib/markdown";
 import { absoluteUrl } from "@/lib/site";
 

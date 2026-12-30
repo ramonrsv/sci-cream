@@ -5,8 +5,8 @@ import {
   builtInIngredientAt,
   builtInIngredientMetadata,
   builtInIngredientParams,
-  type BuiltInIngredientParams,
 } from "@/lib/entry-pages";
+import type { BuiltInIngredientParams } from "@/lib/entry-paths";
 
 interface Props {
   params: Promise<BuiltInIngredientParams>;

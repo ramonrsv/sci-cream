@@ -3,7 +3,8 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { allRecipeEntries, allSpecEntries, specEntryName } from "@workspace/sci-cream";
 
 import { getReferenceDocsSlugs, getReferenceSummaries } from "@/lib/docs-reference";
-import { builtInAuthors, builtInIngredientPath, builtInRecipePath } from "@/lib/entry-pages";
+import { builtInAuthors } from "@/lib/entry-pages";
+import { builtInIngredientPath, builtInRecipePath } from "@/lib/entry-paths";
 import type { MarkdownPage } from "@/lib/markdown";
 
 // The real docs and Reference, and the blog's posts where a test supplies them

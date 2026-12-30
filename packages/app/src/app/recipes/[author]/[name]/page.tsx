@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
 
 import { ShareViewer } from "@/app/_components/recipe-share-viewer";
-import {
-  builtInRecipeAt,
-  builtInRecipeMetadata,
-  builtInRecipeParams,
-  type BuiltInRecipeParams,
-} from "@/lib/entry-pages";
+import { builtInRecipeAt, builtInRecipeMetadata, builtInRecipeParams } from "@/lib/entry-pages";
+import type { BuiltInRecipeParams } from "@/lib/entry-paths";
 
 interface Props {
   params: Promise<BuiltInRecipeParams>;
