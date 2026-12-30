@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798642541202,
+  "lastUpdate": 1798643207824,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -889872,6 +889872,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 854.25,
             "range": "33.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7b25f21f039cdb91d9da3a76f436f8e8135da597",
+          "message": "Write the PAC constants as documented literals\n\nThe PAC values were computed from the molar masses. They're now\nliterals, as derived composition constants are, and a doctest checks\neach against pac_from_molar_mass, in place of the unit test of the\nsame values. The source now shows each value, for a reader or a script\nthat takes the constants from its text.\n\nGive each constant in pac and molar_mass a one-line doc, and drop\ntheir allow(missing_docs). Open the pac and pod module docs with the\nvalues' unit, and note that cyclamate's molar mass is its sodium\nsalt's.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:03:27-05:00",
+          "tree_id": "4a5f243d1743b9a7e735fc8d43b98e66585de2c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7b25f21f039cdb91d9da3a76f436f8e8135da597"
+        },
+        "date": 1798643047249,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.63,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 38.63,
+            "range": "2.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 52.38,
+            "range": "5.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2187.38,
+            "range": "52.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 328.38,
+            "range": "6.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 344,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 662.13,
+            "range": "10.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31775.5,
+            "range": "163.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.49,
+            "range": "2.22",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.18,
+            "range": "52.19",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 81.81,
+            "range": "43.57",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 687.13,
+            "range": "7.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 99.25,
+            "range": "5.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 61.5,
+            "range": "11.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9.88,
+            "range": "3.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.63,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 68.25,
+            "range": "9.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 115.25,
+            "range": "6.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 46.94,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 30.61,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 703.38,
+            "range": "32.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 714.88,
+            "range": "12.91",
             "unit": "ms"
           }
         ]
