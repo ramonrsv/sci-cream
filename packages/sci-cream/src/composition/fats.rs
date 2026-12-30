@@ -19,10 +19,13 @@ use crate::{
 #[serde(default, deny_unknown_fields)]
 pub struct Fats {
     /// Total fat content
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Total fat")))]
     pub total: f64,
     /// Saturated fat content, a subset of total fat content; should be <= [`field@Fats::total`]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Saturated fat")))]
     pub saturated: f64,
     /// Trans fat content, a subset of total fat content; should be <= [`field@Fats::total`]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Trans fat")))]
     pub trans: f64,
 }
 

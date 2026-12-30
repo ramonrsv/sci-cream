@@ -35,6 +35,7 @@ pub struct Fibers {
     ///
     /// **Note*: This field is intentionally ignored in [`energy`](Self::energy) and
     /// [`to_pod`](Self::to_pod), as most types of fiber do not contribute to energy or POD.
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other fibers")))]
     pub other: f64,
 }
 

@@ -91,6 +91,7 @@ pub struct Stabilizers {
     pub propylene_glycol_esters: f64,
     /// Other unspecified stabilizers, which require the `strength` parameter to be provided in
     /// order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other stabilizers")))]
     pub other: f64,
 }
 

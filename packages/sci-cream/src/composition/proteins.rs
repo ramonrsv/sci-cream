@@ -96,6 +96,7 @@ impl Validate for MilkProteins {
 #[serde(default, deny_unknown_fields)]
 pub struct SimpleProteins {
     /// Total protein content
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Total protein")))]
     pub total: f64,
 }
 

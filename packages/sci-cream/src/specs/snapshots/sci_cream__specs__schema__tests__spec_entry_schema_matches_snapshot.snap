@@ -31,10 +31,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "name": {
           "description": "The name of the ingredient, which should be unique across a collection.",
-          "type": "string"
+          "type": "string",
+          "x-label": "Name"
         },
         "category": {
           "description": "The category of the ingredient, which is used for organizational purposes.",
+          "x-label": "Category",
           "allOf": [
             {
               "$ref": "#/definitions/Category"
@@ -51,7 +53,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairySimpleSpec": {
-              "$ref": "#/definitions/DairySimpleSpec"
+              "x-label": "Dairy",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairySimpleSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -62,7 +69,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairyLabelSpec": {
-              "$ref": "#/definitions/DairyLabelSpec"
+              "x-label": "Dairy, from a label",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairyLabelSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -73,7 +85,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairySheetSpec": {
-              "$ref": "#/definitions/DairySheetSpec"
+              "x-label": "Dairy, from a spec sheet",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairySheetSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -84,7 +101,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "SweetenerSpec": {
-              "$ref": "#/definitions/SweetenerSpec"
+              "x-label": "Sweetener",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/SweetenerSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -95,7 +117,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "FruitSpec": {
-              "$ref": "#/definitions/FruitSpec"
+              "x-label": "Fruit",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FruitSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -106,7 +133,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "ChocolateSpec": {
-              "$ref": "#/definitions/ChocolateSpec"
+              "x-label": "Chocolate",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChocolateSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -117,7 +149,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "CocoaPowderSpec": {
-              "$ref": "#/definitions/CocoaPowderSpec"
+              "x-label": "Cocoa powder",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/CocoaPowderSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -128,7 +165,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "ChocolateLabelSpec": {
-              "$ref": "#/definitions/ChocolateLabelSpec"
+              "x-label": "Chocolate, from a label",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChocolateLabelSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -139,7 +181,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "NutSpec": {
-              "$ref": "#/definitions/NutSpec"
+              "x-label": "Nut",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/NutSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -150,7 +197,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "EggSpec": {
-              "$ref": "#/definitions/EggSpec"
+              "x-label": "Egg",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/EggSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -161,7 +213,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "AlcoholSpec": {
-              "$ref": "#/definitions/AlcoholSpec"
+              "x-label": "Alcohol",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/AlcoholSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -172,7 +229,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "StabilizerSpec": {
-              "$ref": "#/definitions/StabilizerSpec"
+              "x-label": "Stabilizer",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/StabilizerSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -183,7 +245,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "EmulsifierSpec": {
-              "$ref": "#/definitions/EmulsifierSpec"
+              "x-label": "Emulsifier",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/EmulsifierSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -194,7 +261,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "MicroSpec": {
-              "$ref": "#/definitions/MicroSpec"
+              "x-label": "Micro component",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/MicroSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -205,7 +277,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "FullSpec": {
-              "$ref": "#/definitions/FullSpec"
+              "x-label": "Full composition",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FullSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -216,7 +293,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "CompositeSpec": {
-              "$ref": "#/definitions/CompositeSpec"
+              "x-label": "Blend",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/CompositeSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -231,57 +313,68 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         {
           "description": "Dairy ingredients, e.g. milk, cream, milk powders, whey protein, etc.",
           "type": "string",
-          "const": "Dairy"
+          "const": "Dairy",
+          "x-label": "Dairy"
         },
         {
           "description": "Sweeteners, including sugars, syrups, sugar alcohols, artificial sweeteners, etc.",
           "type": "string",
-          "const": "Sweetener"
+          "const": "Sweetener",
+          "x-label": "Sweetener"
         },
         {
           "description": "Fruits, including fresh, frozen, purees, concentrates, etc.",
           "type": "string",
-          "const": "Fruit"
+          "const": "Fruit",
+          "x-label": "Fruit"
         },
         {
           "description": "Chocolate and cocoa products, e.g. dark chocolate, cocoa powder, etc.",
           "type": "string",
-          "const": "Chocolate"
+          "const": "Chocolate",
+          "x-label": "Chocolate"
         },
         {
           "description": "Nuts and nut products, e.g. almonds, hazelnuts, nut butters, etc.",
           "type": "string",
-          "const": "Nut"
+          "const": "Nut",
+          "x-label": "Nut"
         },
         {
           "description": "Eggs and egg products, e.g. egg yolks, egg powder, etc.",
           "type": "string",
-          "const": "Egg"
+          "const": "Egg",
+          "x-label": "Egg"
         },
         {
           "description": "Alcoholic ingredients, e.g. spirits, liqueurs, etc.",
           "type": "string",
-          "const": "Alcohol"
+          "const": "Alcohol",
+          "x-label": "Alcohol"
         },
         {
           "description": "Stabilizer ingredients, e.g. gums, starches, gelatin, stabilizer blends, etc.",
           "type": "string",
-          "const": "Stabilizer"
+          "const": "Stabilizer",
+          "x-label": "Stabilizer"
         },
         {
           "description": "Emulsifier ingredients, e.g. lecithin, mono- and diglycerides, etc.",
           "type": "string",
-          "const": "Emulsifier"
+          "const": "Emulsifier",
+          "x-label": "Emulsifier"
         },
         {
           "description": "Flavouring ingredients, e.g. vanilla extract, essential oils, etc.",
           "type": "string",
-          "const": "Flavouring"
+          "const": "Flavouring",
+          "x-label": "Flavouring"
         },
         {
           "description": "Miscellaneous ingredients that do not fit into other categories",
           "type": "string",
-          "const": "Miscellaneous"
+          "const": "Miscellaneous",
+          "x-label": "Miscellaneous"
         }
       ]
     },
@@ -292,7 +385,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "fat": {
           "description": "Fat content by weight, e.g. 3.25 for whole milk, 40 for cream, 0 for skimmed milk, etc.",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Fat"
         },
         "msnf": {
           "description": "Milk solids non-fat content by weight, calculated internally for typical milks and creams.",
@@ -300,7 +394,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-label": "Milk solids non-fat",
+          "x-default": "Typical of milk and cream with this fat content"
         },
         "protein": {
           "description": "Protein content by weight; calculated internally based on standard values, if unspecified.",
@@ -308,7 +404,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the solids non-fat, for their source",
+          "x-label": "Protein"
         },
         "sucrose": {
           "description": "Sucrose content by weight; optional, assumed to be zero if not specified.",
@@ -316,14 +414,18 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Sucrose"
         },
         "lactose_free": {
           "description": "Whether the dairy product is lactose-free, which affects the detailed sugars composition",
           "type": [
             "boolean",
             "null"
-          ]
+          ],
+          "x-label": "Lactose-free",
+          "default": false
         },
         "solids_source": {
           "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
@@ -334,13 +436,17 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": "Milk",
+          "x-label": "Solids source"
         }
       },
       "additionalProperties": false,
       "required": [
         "fat"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "SolidsSource": {
       "description": "Indicates the origin of the non-fat solids in a dairy product, which affects its composition",
@@ -348,22 +454,26 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         {
           "description": "Milk solids (MSNF) and concentrates: an ~80/20 casein/whey split, lactose, 7.2-8% minerals",
           "type": "string",
-          "const": "Milk"
+          "const": "Milk",
+          "x-label": "Milk"
         },
         {
           "description": "Sweet whey solids (WS) and their concentrates: whey proteins, lactose, 3.6-8.5% minerals",
           "type": "string",
-          "const": "Whey"
+          "const": "Whey",
+          "x-label": "Whey"
         },
         {
           "description": "Micellar casein solids: mostly casein proteins, lactose, ~8% minerals",
           "type": "string",
-          "const": "MicellarCasein"
+          "const": "MicellarCasein",
+          "x-label": "Micellar casein"
         },
         {
           "description": "Caseinate solids: casein proteins, ~0.2% lactose, ~4% minerals",
           "type": "string",
-          "const": "Caseinate"
+          "const": "Caseinate",
+          "x-label": "Caseinate"
         }
       ]
     },
@@ -373,6 +483,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "serving_size": {
           "description": "Serving size in grams; if given in ml, it is converted to grams based on the composition",
+          "x-label": "Serving size",
+          "x-basis": null,
           "allOf": [
             {
               "$ref": "#/definitions/Unit"
@@ -385,10 +497,14 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": "kcal",
+          "x-default": "Worked out from the macronutrients",
+          "x-label": "Energy"
         },
         "total_fat": {
           "description": "Total fat content per serving; it can be given in grams or as a percentage of serving size",
+          "x-label": "Total fat",
           "allOf": [
             {
               "$ref": "#/definitions/Unit"
@@ -401,7 +517,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the milk fat",
+          "x-label": "Saturated fat"
         },
         "trans_fat": {
           "description": "Trans fat content per serving, in grams; it must be a subset of total fat.",
@@ -409,7 +527,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the milk fat",
+          "x-label": "Trans fat"
         },
         "carbohydrates": {
           "description": "Total carbohydrate content per serving, in grams; a superset of [`sugars`](Self::sugars).",
@@ -417,24 +537,30 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Same as the sugars",
+          "x-label": "Carbohydrates"
         },
         "sugars": {
           "description": "Sugars content per serving, in grams; the detailed composition is determined by [`lactose_free`](Self::lactose_free) and [`sucrose`](Self::sucrose).",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Sugars"
         },
         "protein": {
           "description": "Protein content per serving, in grams.",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Protein"
         },
         "lactose_free": {
           "description": "Whether the dairy product is lactose-free, which affects the detailed composition of [`sugars`](Self::sugars).",
           "type": [
             "boolean",
             "null"
-          ]
+          ],
+          "x-label": "Lactose-free",
+          "default": false
         },
         "sucrose": {
           "description": "Sucrose content per serving, in grams, assumed to be zero if not specified",
@@ -442,7 +568,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Sucrose"
         },
         "solids_source": {
           "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
@@ -453,7 +581,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": "Milk",
+          "x-label": "Solids source"
         }
       },
       "additionalProperties": false,
@@ -462,7 +592,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "total_fat",
         "sugars",
         "protein"
-      ]
+      ],
+      "x-unit": "g",
+      "x-basis": "serving"
     },
     "Unit": {
       "description": "Unit for specifying ingredient amounts in specs, either grams, ml, percent, or molar mass",
@@ -473,7 +605,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "grams": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Weight",
+              "x-unit": "g"
             }
           },
           "required": [
@@ -487,7 +621,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "ml": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Volume",
+              "x-unit": "ml"
             }
           },
           "required": [
@@ -501,7 +637,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "percent": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Percentage",
+              "x-unit": "%"
             }
           },
           "required": [
@@ -515,7 +653,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "molar_mass": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-unit": "g/mol",
+              "x-label": "Molar mass"
             }
           },
           "required": [
@@ -532,7 +672,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "water": {
           "description": "Water content, in grams per 100 g; spec sheets usually list it as moisture",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Water"
         },
         "energy": {
           "description": "Energy per 100 g, in kcal; calculated based on macronutrients composition if unspecified",
@@ -540,12 +681,16 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": "kcal",
+          "x-default": "Worked out from the macronutrients",
+          "x-label": "Energy"
         },
         "fat": {
           "description": "Total fat content, in grams per 100 g; wholly counted as butterfat (milk fat)",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Fat"
         },
         "saturated_fat": {
           "description": "Saturated fat content, in grams per 100 g; it must be a subset of [`fat`](Self::fat).",
@@ -553,7 +698,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the milk fat",
+          "x-label": "Saturated fat"
         },
         "trans_fat": {
           "description": "Trans fat content, in grams per 100 g; it must be a subset of [`fat`](Self::fat).",
@@ -561,10 +708,13 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the milk fat",
+          "x-label": "Trans fat"
         },
         "sugars": {
           "description": "Sugar content and composition breakdown of mono- and disaccharides, in grams per 100 g",
+          "x-label": "Sugars",
           "allOf": [
             {
               "$ref": "#/definitions/Sugars"
@@ -574,7 +724,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "protein": {
           "description": "Protein content, in grams per 100 g, as-is rather than on a dry basis",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Protein"
         },
         "casein": {
           "description": "Casein content, in grams per 100 g, if listed; a subset of [`protein`](Self::protein)",
@@ -582,7 +733,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of the protein, for the source of the solids",
+          "x-label": "Casein"
         },
         "ash": {
           "description": "Ash or mineral content, in grams per 100 g, if listed",
@@ -590,7 +743,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Typical minerals for the source of the solids",
+          "x-label": "Ash"
         },
         "salt": {
           "description": "Added salt (sodium chloride), per 100 g, if any; part of the ash, where listed",
@@ -601,7 +756,11 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Added salt",
+          "default": {
+            "grams": 0.0
+          }
         },
         "solids_source": {
           "description": "Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified",
@@ -612,7 +771,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": "Milk",
+          "x-label": "Solids source"
         }
       },
       "additionalProperties": false,
@@ -621,7 +782,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "fat",
         "sugars",
         "protein"
-      ]
+      ],
+      "x-unit": "g",
+      "x-basis": "whole"
     },
     "Sugars": {
       "description": "Sugars present in an ingredient or mix, mostly monosaccharides and disaccharides",
@@ -631,49 +794,57 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Glucose, also known as dextrose, is one of the two monosaccharides present in sucrose, the other being fructose",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Glucose"
         },
         "fructose": {
           "description": "Fructose is is one of the two monosaccharides present in sucrose, the other being glucose",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Fructose"
         },
         "galactose": {
           "description": "Galactose is a monosaccharide that is less common in ice cream formulations, but it is one of the two monosaccharides present in lactose, the other being glucose",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Galactose"
         },
         "sucrose": {
           "description": "Sucrose, or table sugar, is the most common sugar used in ice cream formulations, and is often the baseline for sweetness, freezing point depression, and other properties",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Sucrose"
         },
         "lactose": {
           "description": "Lactose is a disaccharide composed of one glucose molecule and one galactose molecule",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Lactose"
         },
         "maltose": {
           "description": "Maltose is a disaccharide composed of two glucose molecules",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Maltose"
         },
         "trehalose": {
           "description": "Trehalose is a disaccharide composed of two glucose molecules linked in 1.1-position",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Trehalose"
         },
         "other": {
           "description": "Any other types of sugars not explicitly tracked by the other fields",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other sugars"
         }
       },
       "additionalProperties": false
@@ -687,7 +858,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "grams": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Salt",
+              "x-unit": "g"
             }
           },
           "required": [
@@ -701,7 +874,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "from_sodium": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Sodium",
+              "x-unit": "mg"
             }
           },
           "required": [
@@ -717,6 +892,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "sweeteners": {
           "description": "Composition of the sweeteners, including sugars, polyols, and artificial sweeteners.",
+          "x-label": "Sweeteners",
           "allOf": [
             {
               "$ref": "#/definitions/Sweeteners"
@@ -732,7 +908,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": {},
+          "x-label": "Fiber"
         },
         "other_carbohydrates": {
           "description": "Other carbohydrates present in the sweetener, e.g. maltodextrin, oligosaccharides, etc.",
@@ -740,7 +918,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Other carbohydrates"
         },
         "other_solids": {
           "description": "Other solids present in the sweetener, e.g. minerals, pollen, etc.",
@@ -748,7 +928,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Other solids"
         },
         "pod": {
           "description": "[Potere Dolcificante (POD)](crate::docs#pod) value and scaling specification.",
@@ -759,7 +941,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Sweetening power (POD)",
+          "x-unit": null,
+          "x-default": "Worked out from the composition"
         },
         "pac": {
           "description": "[Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) value and scaling specification.",
@@ -770,7 +955,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Anti-freezing power (PAC)",
+          "x-default": "Worked out from the composition"
         },
         "ByDryWeight": true,
         "ByTotalWeight": true
@@ -778,6 +965,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "required": [
         "sweeteners"
       ],
+      "x-basis": "composition_basis",
       "oneOf": [
         {
           "description": "Composition values are given as percentages of the dry weight (solids) of the ingredient.",
@@ -789,12 +977,16 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
                 "solids": {
                   "description": "The percentage of the ingredient as a whole that is dry solids",
                   "type": "number",
-                  "format": "double"
+                  "format": "double",
+                  "x-unit": "%",
+                  "x-basis": "whole",
+                  "x-label": "Solids"
                 }
               },
               "required": [
                 "solids"
-              ]
+              ],
+              "x-label": "By dry weight"
             }
           },
           "required": [
@@ -811,12 +1003,16 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
                 "water": {
                   "description": "The percentage of the ingredient as a whole that is water",
                   "type": "number",
-                  "format": "double"
+                  "format": "double",
+                  "x-unit": "%",
+                  "x-basis": "whole",
+                  "x-label": "Water"
                 }
               },
               "required": [
                 "water"
-              ]
+              ],
+              "x-label": "By total weight"
             }
           },
           "required": [
@@ -824,6 +1020,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           ]
         }
       ],
+      "x-unit": "%",
       "additionalProperties": false
     },
     "Sweeteners": {
@@ -832,6 +1029,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "sugars": {
           "description": "The sugar composition of the mix, including monosaccharides, disaccharides, and other sugars",
+          "x-label": "Sugars",
           "default": {
             "glucose": 0.0,
             "fructose": 0.0,
@@ -850,6 +1048,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "polyols": {
           "description": "The polyol composition of the mix, including sorbitol, maltitol, and other polyols",
+          "x-label": "Polyols",
           "default": {
             "erythritol": 0.0,
             "maltitol": 0.0,
@@ -866,6 +1065,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "artificial": {
           "description": "The artificial sweetener composition of the mix, including aspartame, sucralose, etc.",
+          "x-label": "Artificial sweeteners",
           "default": {
             "aspartame": 0.0,
             "cyclamate": 0.0,
@@ -892,37 +1092,43 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Erythritol is a sugar alcohol that occurs naturally in some fruits and fermented foods",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Erythritol"
         },
         "maltitol": {
           "description": "Maltitol is a sugar alcohol derived from maltose obtained from starch",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Maltitol"
         },
         "sorbitol": {
           "description": "Sorbitol is a sugar alcohol that occurs naturally in some fruits",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Sorbitol"
         },
         "xylitol": {
           "description": "Xylitol is a sugar alcohol that occurs naturally in some fruits",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Xylitol"
         },
         "glycerin": {
           "description": "Glycerin, or glycerol, is a three-carbon sugar alcohol, a syrupy liquid",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Glycerin"
         },
         "other": {
           "description": "Any other polyols not explicitly tracked by the other fields",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other polyols"
         }
       },
       "additionalProperties": false
@@ -935,43 +1141,50 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Aspartame is a common non-saccharide high-intensity artificial sweetener",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Aspartame"
         },
         "cyclamate": {
           "description": "Cyclamate is a zero-calorie artificial sweetener",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Cyclamate"
         },
         "saccharin": {
           "description": "Saccharin is a non-nutritive artificial sweetener",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Saccharin"
         },
         "sucralose": {
           "description": "Sucralose is a common non-nutritive artificial sweetener",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Sucralose"
         },
         "steviosides": {
           "description": "Steviol glycosides are the main active sweetening compounds in stevia extract",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Steviosides"
         },
         "mogrosides": {
           "description": "Mogrosides are the main active sweetening compounds in monkfruit extract",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Mogrosides"
         },
         "other": {
           "description": "Any other artificial sweeteners not explicitly tracked by the other fields",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other artificial sweeteners"
         }
       },
       "additionalProperties": false
@@ -984,19 +1197,22 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Inulin is a type of soluble fiber found in many plants, with useful functional properties",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Inulin"
         },
         "oligofructose": {
           "description": "Oligofructose is a type of soluble fiber that is chemically similar to inulin, but with a shorter chain length",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Oligofructose"
         },
         "other": {
           "description": "Any other types of dietary fiber not explicitly tracked by the other fields",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other fibers"
         }
       },
       "additionalProperties": false
@@ -1010,7 +1226,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "OfWhole": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Of the whole",
+              "x-basis": "whole"
             }
           },
           "required": [
@@ -1024,7 +1242,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "OfSolids": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Of the dry solids",
+              "x-basis": "solids"
             }
           },
           "required": [
@@ -1042,7 +1262,13 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "OfWhole": {
-              "$ref": "#/definitions/Unit"
+              "x-basis": "whole",
+              "x-label": "Of the whole",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/Unit"
+                }
+              ]
             }
           },
           "required": [
@@ -1055,7 +1281,13 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "OfSolids": {
-              "$ref": "#/definitions/Unit"
+              "x-basis": "solids",
+              "x-label": "Of the dry solids",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/Unit"
+                }
+              ]
             }
           },
           "required": [
@@ -1072,7 +1304,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "water": {
           "description": "Water content as percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Water"
         },
         "energy": {
           "description": "Energy content in kcal per 100g, optional, automatically calculated if not specified",
@@ -1080,7 +1313,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": "kcal",
+          "x-default": "Worked out from the macronutrients",
+          "x-label": "Energy"
         },
         "protein": {
           "description": "Protein content as percentage of total weight, optional, assumed zero if not specified",
@@ -1088,7 +1324,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Protein"
         },
         "fat": {
           "description": "Fat content as percentage of total weight, optional, assumed zero if not specified",
@@ -1096,7 +1334,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Fat"
         },
         "carbohydrate": {
           "description": "Carbohydrate content as percentage of total weight, optional, assumed to be `fiber + sugars` if not specified.",
@@ -1104,7 +1344,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Sum of the fiber and sugars",
+          "x-label": "Carbohydrate"
         },
         "fiber": {
           "description": "Fiber content as percentage of total weight, optional, assumed zero if not specified. Fiber is a subset of carbohydrates.",
@@ -1112,10 +1354,13 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Fiber"
         },
         "sugars": {
           "description": "Composition and detailed breakdown of the sugars present in the fruit, as percentage of total weight. Sugars are a subset of carbohydrates.",
+          "x-label": "Sugars",
           "allOf": [
             {
               "$ref": "#/definitions/Sugars"
@@ -1127,7 +1372,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "required": [
         "water",
         "sugars"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "ChocolateSpec": {
       "description": "Spec for chocolate ingredients, with cocoa solids, cocoa butter, and optional sugar and others",
@@ -1136,7 +1383,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "cocoa_solids": {
           "description": "Total cocoa solids content, usually advertised on packaging, e.g. 70% for 70% dark chocolate",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Cocoa solids"
         },
         "milk_solids": {
           "description": "Total milk solids content, including milk fat; usually zero for dark chocolates",
@@ -1144,7 +1392,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Milk solids"
         },
         "sugars": {
           "description": "Sugars content as a percentage of the product as a whole, usually from nutrition facts.",
@@ -1152,7 +1402,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Sugars"
         },
         "other_solids": {
           "description": "Other solids content as a percentage of the product as a whole, usually from nutrition facts",
@@ -1160,7 +1412,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Other solids"
         },
         "split_fats": true,
         "total_fat": true
@@ -1168,6 +1422,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "required": [
         "cocoa_solids"
       ],
+      "x-basis": "whole",
       "anyOf": [
         {
           "oneOf": [
@@ -1177,7 +1432,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
               "properties": {
                 "total_fat": {
                   "type": "number",
-                  "format": "double"
+                  "format": "double",
+                  "x-default": "Typical of the cocoa and milk solids",
+                  "x-label": "Total fat"
                 }
               },
               "required": [
@@ -1195,16 +1452,20 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
                       "description": "Cocoa butter content, a subset of [`ChocolateSpec::cocoa_solids`]",
                       "type": "number",
                       "format": "double",
-                      "default": 0.0
+                      "default": 0.0,
+                      "x-label": "Cocoa butter"
                     },
                     "milk_fat": {
                       "description": "Milk fat content, a subset of [`ChocolateSpec::milk_solids`]",
                       "type": "number",
                       "format": "double",
-                      "default": 0.0
+                      "default": 0.0,
+                      "x-label": "Milk fat"
                     }
                   },
-                  "additionalProperties": false
+                  "additionalProperties": false,
+                  "x-label": "Fats",
+                  "x-default": "Typical of the cocoa and milk solids"
                 }
               },
               "required": [
@@ -1215,6 +1476,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         {}
       ],
+      "x-unit": "%",
       "additionalProperties": false
     },
     "CocoaPowderSpec": {
@@ -1227,12 +1489,15 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "All but the water and other solids",
+          "x-label": "Cocoa solids"
         },
         "cocoa_butter": {
           "description": "Cocoa butter content as a percentage of the product as a whole, usually from nutrition facts",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Cocoa butter"
         },
         "other_solids": {
           "description": "Other solids content as a percentage of the product as a whole, usually from nutrition facts",
@@ -1240,7 +1505,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Other solids"
         },
         "water": {
           "description": "Water content as a percentage of the product as a whole",
@@ -1248,20 +1515,26 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 3.0,
+          "x-label": "Water"
         },
         "dutch_processed": {
           "description": "Whether the powder is alkalized, also known as dutch processing, `false` if unspecified",
           "type": [
             "boolean",
             "null"
-          ]
+          ],
+          "default": false,
+          "x-label": "Dutch processed"
         }
       },
       "additionalProperties": false,
       "required": [
         "cocoa_butter"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "ChocolateLabelSpec": {
       "description": "Spec for chocolates and cocoa powders from nutrition labels, with the solids they may declare",
@@ -1269,6 +1542,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "kind": {
           "description": "Kind of chocolate or cocoa product; fixes composition details not provided by the label",
+          "x-label": "Kind",
           "allOf": [
             {
               "$ref": "#/definitions/ChocolateKind"
@@ -1277,6 +1551,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "serving_size": {
           "description": "Serving size the label's figures are given for, in grams",
+          "x-label": "Serving size",
+          "x-basis": null,
           "allOf": [
             {
               "$ref": "#/definitions/Unit"
@@ -1286,10 +1562,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "total_fat": {
           "description": "Fat content per serving, in grams",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Total fat"
         },
         "carbohydrates": {
           "description": "Carbohydrate, fiber, and sugars contents per serving, in grams",
+          "x-label": "Carbohydrates",
           "allOf": [
             {
               "$ref": "#/definitions/LabelCarbohydrates"
@@ -1299,7 +1577,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "protein": {
           "description": "Protein content per serving, in grams",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Protein"
         },
         "cocoa_solids": {
           "description": "Cocoa solids content that the label declares, as a percentage of the product as a whole",
@@ -1310,7 +1589,11 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-unit": "%",
+          "x-basis": "whole",
+          "x-default": "Estimated from the rest of the label",
+          "x-label": "Cocoa solids"
         },
         "milk_solids": {
           "description": "Milk solids content that the label declares, as a percentage of the product as a whole",
@@ -1321,14 +1604,20 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-unit": "%",
+          "x-basis": "whole",
+          "x-default": "Estimated from the label, for milk and white chocolates",
+          "x-label": "Milk solids"
         },
         "dutch_processed": {
           "description": "Whether a cocoa powder is alkalized, see [`CocoaPowderSpec::dutch_processed`]",
           "type": [
             "boolean",
             "null"
-          ]
+          ],
+          "x-default": "Not alkalized, for cocoa powders",
+          "x-label": "Dutch processed"
         }
       },
       "additionalProperties": false,
@@ -1338,7 +1627,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "total_fat",
         "carbohydrates",
         "protein"
-      ]
+      ],
+      "x-unit": "g",
+      "x-basis": "serving"
     },
     "ChocolateKind": {
       "description": "Kind of chocolate or cocoa product, which fixes composition details not provided by the label",
@@ -1346,22 +1637,26 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         {
           "description": "Dark chocolates, with only cocoa solids and sugars, all the fat being cocoa butter",
           "type": "string",
-          "const": "DarkChocolate"
+          "const": "DarkChocolate",
+          "x-label": "Dark chocolate"
         },
         {
           "description": "Milk chocolates, with cocoa and milk solids and sugars, fat being cocoa butter and milk fat",
           "type": "string",
-          "const": "MilkChocolate"
+          "const": "MilkChocolate",
+          "x-label": "Milk chocolate"
         },
         {
           "description": "White chocolates, with cocoa butter, milk solids, and sugars, and no cocoa solids non-fat",
           "type": "string",
-          "const": "WhiteChocolate"
+          "const": "WhiteChocolate",
+          "x-label": "White chocolate"
         },
         {
           "description": "Cocoa powders, without added sugars",
           "type": "string",
-          "const": "CocoaPowder"
+          "const": "CocoaPowder",
+          "x-label": "Cocoa powder"
         }
       ]
     },
@@ -1375,12 +1670,15 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Counted as none",
+          "x-label": "Fiber"
         },
         "sugars": {
           "description": "Sugars content, as given on the label, i.e. total sugars",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Sugars"
         },
         "available": true,
         "total": true
@@ -1395,7 +1693,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "total": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Total carbohydrate"
             }
           },
           "required": [
@@ -1408,7 +1707,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "available": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Available carbohydrate"
             }
           },
           "required": [
@@ -1427,7 +1727,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "actual": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Actual"
             }
           },
           "required": [
@@ -1441,7 +1742,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "properties": {
             "min": {
               "type": "number",
-              "format": "double"
+              "format": "double",
+              "x-label": "Minimum"
             }
           },
           "required": [
@@ -1458,17 +1760,20 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "water": {
           "description": "Water content as percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Water"
         },
         "protein": {
           "description": "Protein content as percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Protein"
         },
         "fat": {
           "description": "Fat content as percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Fat"
         },
         "saturated_fat": {
           "description": "Saturated fat content as percentage of total weight, optional, automatically calculated if not specified.",
@@ -1476,22 +1781,27 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-default": "Standard share of nut fat",
+          "x-label": "Saturated fat"
         },
         "carbohydrate": {
           "description": "Carbohydrate content as percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Carbohydrate"
         },
         "fiber": {
           "description": "Fiber content as percentage of total weight. Fiber is a subset of carbohydrates.",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Fiber"
         },
         "sugars": {
           "description": "Sugars content as percentage of total weight. Sugars are a subset of carbohydrates.",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Sugars"
         }
       },
       "additionalProperties": false,
@@ -1502,7 +1812,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "carbohydrate",
         "fiber",
         "sugars"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "EggSpec": {
       "description": "Spec for egg ingredients, with water, fat, and protein content, and optional source",
@@ -1511,17 +1823,20 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "water": {
           "description": "Water content as a percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Water"
         },
         "fat": {
           "description": "Fat content as a percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Fat"
         },
         "protein": {
           "description": "Protein content as a percentage of total weight",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Protein"
         },
         "egg_source": {
           "description": "Which part of the egg this is, [`EggSource::WholeEgg`] if unspecified",
@@ -1532,7 +1847,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Part of the egg",
+          "default": "WholeEgg"
         }
       },
       "additionalProperties": false,
@@ -1540,7 +1857,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "water",
         "fat",
         "protein"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "EggSource": {
       "description": "Indicates which part of the egg an ingredient is, which determines its white/yolk split",
@@ -1548,17 +1867,20 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         {
           "description": "Whole egg, with solids split between white and yolk per [`STD_WHITE_SOLIDS_IN_WHOLE_EGG_SOLIDS`] and [`STD_YOLK_SOLIDS_IN_WHOLE_EGG_SOLIDS`], protein per [`STD_WHITE_PROTEIN_IN_WHOLE_EGG_PROTEIN`] and [`STD_YOLK_PROTEIN_IN_WHOLE_EGG_PROTEIN`], and fat per [`STD_WHITE_FAT_IN_WHOLE_EGG_FAT`] and [`STD_YOLK_FAT_IN_WHOLE_EGG_FAT`].",
           "type": "string",
-          "const": "WholeEgg"
+          "const": "WholeEgg",
+          "x-label": "Whole egg"
         },
         {
           "description": "Egg white (albumen) only; all solids are egg white solids.",
           "type": "string",
-          "const": "EggWhite"
+          "const": "EggWhite",
+          "x-label": "Egg white"
         },
         {
           "description": "Egg yolk only; all solids are egg yolk solids.",
           "type": "string",
-          "const": "EggYolk"
+          "const": "EggYolk",
+          "x-label": "Egg yolk"
         }
       ]
     },
@@ -1569,7 +1891,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         "abv": {
           "description": "Alcohol by volume (ABV) (2025)[^8] percentage, e.g. 40% for typical spirits.",
           "type": "number",
-          "format": "double"
+          "format": "double",
+          "x-label": "Alcohol by volume",
+          "x-basis": "volume"
         },
         "sugars": {
           "description": "Sugars content by weight, typically zero for spirits, and up to ~40% for liqueurs.",
@@ -1577,7 +1901,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Sugars"
         },
         "fat": {
           "description": "Fat content by weight, typically zero for spirits and liqueurs, and up to ~15% for creams.",
@@ -1585,7 +1911,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "default": 0.0,
+          "x-label": "Fat"
         },
         "solids": {
           "description": "Total solids content by weight, calculated as `sugars + fat` if not specified.",
@@ -1593,13 +1921,17 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-label": "Total solids",
+          "x-default": "Sum of the sugars and fat"
         }
       },
       "additionalProperties": false,
       "required": [
         "abv"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "StabilizerSpec": {
       "description": "Spec for stabilizer ingredients, e.g. gums, starches, gelatin, etc.",
@@ -1607,6 +1939,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "stabilizers": {
           "description": "Breakdown of the constituent stabilizer components of the ingredient",
+          "x-label": "Stabilizers",
           "allOf": [
             {
               "$ref": "#/definitions/Stabilizers"
@@ -1619,13 +1952,18 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": null,
+          "x-default": "Worked out from the stabilizers",
+          "x-label": "Strength"
         }
       },
       "additionalProperties": false,
       "required": [
         "stabilizers"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "Stabilizers": {
       "description": "Stabilizer components breakdown of an ingredient or mix",
@@ -1635,79 +1973,92 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Cornstarch, a polysaccharide derived from corn, is a common and widely available stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Cornstarch"
         },
         "tapioca_starch": {
           "description": "Tapioca starch, a polysaccharide derived from cassava root, is a common stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Tapioca starch"
         },
         "pectin": {
           "description": "Pectin is a polysaccharide derived from the cell wall of plants, particularly citrus fruits",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Pectin"
         },
         "gelatin": {
           "description": "Gelatin, a protein derived from collagen, is one of the oldest non-egg stabilizers",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Gelatin"
         },
         "locust_bean_gum": {
           "description": "Locust Bean Gum (LBG), also known as Carob Bean Gum, is a very common gum stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Locust bean gum"
         },
         "guar_gum": {
           "description": "Guar Gum is a common gum stabilizer, often used in combination with Locust Bean Gum",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Guar gum"
         },
         "carrageenans": {
           "description": "Carrageenans are a family of polysaccharides commonly used as stabilizers",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Carrageenans"
         },
         "carboxymethyl_cellulose": {
           "description": "Carboxymethyl Cellulose (CMC) is a stabilizer derived from purified cellulose",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Carboxymethyl cellulose"
         },
         "xanthan_gum": {
           "description": "Xanthan Gum is a polysaccharide produced by bacterial action, and is a common stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Xanthan gum"
         },
         "sodium_alginate": {
           "description": "Sodium Alginate is a polysaccharide derived from brown algae, and is a common stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Sodium alginate"
         },
         "tara_gum": {
           "description": "Tara Gum is a polysaccharide that has recently become available as an ice cream stabilizer",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Tara gum"
         },
         "propylene_glycol_esters": {
           "description": "Propylene glycol esters, whose monostearate (PGMS) inhibits ice recrystallization",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Propylene glycol esters"
         },
         "other": {
           "description": "Other unspecified stabilizers, which require the `strength` parameter to be provided in order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other stabilizers"
         }
       },
       "additionalProperties": false
@@ -1718,6 +2069,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "emulsifiers": {
           "description": "Breakdown of the constituent emulsifier components of the ingredient",
+          "x-label": "Emulsifiers",
           "allOf": [
             {
               "$ref": "#/definitions/Emulsifiers"
@@ -1730,7 +2082,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": null,
+          "x-default": "Worked out from the emulsifiers",
+          "x-label": "Strength"
         },
         "other_solids": {
           "description": "Breakdown of the other solids in the ingredient that aren't the emulsifier components",
@@ -1741,13 +2096,17 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": {},
+          "x-label": "Other solids"
         }
       },
       "additionalProperties": false,
       "required": [
         "emulsifiers"
-      ]
+      ],
+      "x-unit": "%",
+      "x-basis": "whole"
     },
     "Emulsifiers": {
       "description": "Emulsifier components breakdown of an ingredient or mix",
@@ -1757,37 +2116,43 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Lecithin from any source, including as part of egg yolks, directly as soy lecithin, etc.",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Lecithin"
         },
         "gum_arabic": {
           "description": "Gum Arabic, an all natural emulsifier derived from acadia trees in sub-Saharan Africa",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Gum arabic"
         },
         "mono_and_diglycerides": {
           "description": "Mono- and diglycerides, common emulsifiers derived from glycerol and fatty acids",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Mono- and diglycerides"
         },
         "distilled_monoglycerides": {
           "description": "Distilled monoglycerides, mono- and diglycerides distilled to a higher monoglyceride content",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Distilled monoglycerides"
         },
         "polysorbate_80": {
           "description": "Polysorbate 80 is the most common sorbitan ester, an emulsifier, used in ice cream mixes",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Polysorbate 80"
         },
         "other": {
           "description": "Other unspecified emulsifiers, which require the `strength` parameter to be provided in in order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other emulsifiers"
         }
       },
       "additionalProperties": false
@@ -1798,6 +2163,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "fats": {
           "description": "Breakdown of fat components, including total, saturated, and trans",
+          "x-label": "Fats",
           "default": {
             "total": 0.0,
             "saturated": 0.0,
@@ -1811,6 +2177,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "carbohydrates": {
           "description": "Detailed carbohydrate composition, including sugars, fibers, polyols, and others",
+          "x-label": "Carbohydrates",
           "default": {
             "fiber": {
               "inulin": 0.0,
@@ -1845,6 +2212,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "proteins": {
           "description": "Protein content for this source, broken down by its source-specific subcomponents",
+          "x-label": "Proteins",
+          "default": {},
           "allOf": [
             {
               "$ref": "#/definitions/SimpleProteins"
@@ -1855,10 +2224,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Mineral content, measured as ash, the inorganic residue left after incineration",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Minerals"
         },
         "artificial_sweeteners": {
           "description": "Breakdown of artificial sweetener components, including total and specific sweeteners",
+          "x-label": "Artificial sweeteners",
           "default": {
             "aspartame": 0.0,
             "cyclamate": 0.0,
@@ -1878,7 +2249,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Other components not included in the above categories",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other solids"
         }
       },
       "additionalProperties": false
@@ -1891,19 +2263,22 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Total fat content",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Total fat"
         },
         "saturated": {
           "description": "Saturated fat content, a subset of total fat content; should be <= [`field@Fats::total`]",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Saturated fat"
         },
         "trans": {
           "description": "Trans fat content, a subset of total fat content; should be <= [`field@Fats::total`]",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Trans fat"
         }
       },
       "additionalProperties": false
@@ -1914,6 +2289,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "fiber": {
           "description": "The dietary fiber composition of the mix, including inulin, oligofructose, and other fibers",
+          "x-label": "Fiber",
           "default": {
             "inulin": 0.0,
             "oligofructose": 0.0,
@@ -1927,6 +2303,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "sugars": {
           "description": "The sugar composition of the mix, including monosaccharides, disaccharides, and other sugars",
+          "x-label": "Sugars",
           "default": {
             "glucose": 0.0,
             "fructose": 0.0,
@@ -1945,6 +2322,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "polyols": {
           "description": "The polyol composition of the mix, including sorbitol, maltitol, and other polyols",
+          "x-label": "Polyols",
           "default": {
             "erythritol": 0.0,
             "maltitol": 0.0,
@@ -1963,7 +2341,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Any other carbohydrates not captured by the above fields, typically long polysaccharides",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other carbohydrates"
         }
       },
       "additionalProperties": false
@@ -1976,7 +2355,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Total protein content",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Total protein"
         }
       },
       "additionalProperties": false
@@ -1987,7 +2367,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         {
           "description": "Assumed to be 100% salt, with all details calculated internally",
           "type": "string",
-          "const": "Salt"
+          "const": "Salt",
+          "x-label": "Salt"
         }
       ]
     },
@@ -2001,7 +2382,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-unit": "kcal",
+          "x-default": "Worked out from the composition",
+          "x-label": "Energy"
         },
         "solids": {
           "description": "Detailed specification of the solids and their breakdown into subcategories",
@@ -2012,7 +2396,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "default": {},
+          "x-label": "Solids"
         },
         "micro": {
           "description": "Specification of the micro ingredients or components, like salt, emulsifiers, etc.",
@@ -2023,7 +2409,9 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Micro components",
+          "default": {}
         },
         "abv": {
           "description": "Alcohol by volume (ABV) (2025)[^8] of the ingredient as a whole.",
@@ -2031,7 +2419,11 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-label": "Alcohol by volume",
+          "x-unit": "%",
+          "x-basis": "volume",
+          "default": 0.0
         },
         "pod": {
           "description": "[Potere Dolcificante (POD)](crate::docs#pod) of the ingredient as a whole.",
@@ -2039,7 +2431,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             "number",
             "null"
           ],
-          "format": "double"
+          "format": "double",
+          "x-label": "Sweetening power (POD)",
+          "x-unit": null,
+          "x-default": "Worked out from the composition"
         },
         "pac": {
           "description": "[Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) of the ingredient as a whole.",
@@ -2050,10 +2445,15 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
             {
               "type": "null"
             }
-          ]
+          ],
+          "x-label": "Anti-freezing power (PAC)",
+          "x-unit": null,
+          "x-default": "Worked out from the composition"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-unit": "g",
+      "x-basis": "whole"
     },
     "Solids": {
       "description": "Solid Components of an ingredient or mix broken down by key ingredient categories",
@@ -2061,6 +2461,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "milk": {
           "description": "Breakdown of solid components from milk, cream, and other dairy ingredients",
+          "x-label": "Milk solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2117,6 +2518,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "egg": {
           "description": "Breakdown of solid components from eggs and egg products, by egg part (yolk and white)",
+          "x-label": "Egg solids",
           "default": {
             "white": {
               "fats": {
@@ -2221,6 +2623,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "cocoa": {
           "description": "Breakdown of solid components from cocoa and chocolate ingredients",
+          "x-label": "Cocoa solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2276,6 +2679,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "nut": {
           "description": "Breakdown of solid components from nuts and nut products",
+          "x-label": "Nut solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2331,6 +2735,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "other": {
           "description": "Breakdown of solid components from other ingredients not included in the above categories",
+          "x-label": "Other solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2393,6 +2798,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "fats": {
           "description": "Breakdown of fat components, including total, saturated, and trans",
+          "x-label": "Fats",
           "default": {
             "total": 0.0,
             "saturated": 0.0,
@@ -2406,6 +2812,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "carbohydrates": {
           "description": "Detailed carbohydrate composition, including sugars, fibers, polyols, and others",
+          "x-label": "Carbohydrates",
           "default": {
             "fiber": {
               "inulin": 0.0,
@@ -2440,6 +2847,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "proteins": {
           "description": "Protein content for this source, broken down by its source-specific subcomponents",
+          "x-label": "Proteins",
+          "default": {},
           "allOf": [
             {
               "$ref": "#/definitions/MilkProteins"
@@ -2450,10 +2859,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Mineral content, measured as ash, the inorganic residue left after incineration",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Minerals"
         },
         "artificial_sweeteners": {
           "description": "Breakdown of artificial sweetener components, including total and specific sweeteners",
+          "x-label": "Artificial sweeteners",
           "default": {
             "aspartame": 0.0,
             "cyclamate": 0.0,
@@ -2473,7 +2884,8 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Other components not included in the above categories",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Other solids"
         }
       },
       "additionalProperties": false
@@ -2486,13 +2898,15 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Casein protein content",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Casein"
         },
         "whey": {
           "description": "Whey protein content",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Whey"
         }
       },
       "additionalProperties": false
@@ -2503,6 +2917,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "white": {
           "description": "Solids from egg whites (albumen), read as [`CompKey::WhiteSolids`]",
+          "x-label": "Egg white solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2558,6 +2973,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "yolk": {
           "description": "Solids from egg yolks, read as [`CompKey::YolkSolids`]",
+          "x-label": "Egg yolk solids",
           "default": {
             "fats": {
               "total": 0.0,
@@ -2622,10 +3038,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Total salt content from salt added as an ingredient",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Salt"
         },
         "stabilizers": {
           "description": "Breakdown of stabilizer content, e.g. from Locust Bean Gum, Guar Gum, etc.",
+          "x-label": "Stabilizers",
           "default": {
             "cornstarch": 0.0,
             "tapioca_starch": 0.0,
@@ -2649,6 +3067,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
         },
         "emulsifiers": {
           "description": "Breakdown of emulsifier content, e.g. lecithin, mono- and diglycerides, etc.",
+          "x-label": "Emulsifiers",
           "default": {
             "lecithin": 0.0,
             "gum_arabic": 0.0,
@@ -2674,31 +3093,36 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "description": "Contribution of sugars to the overall PAC",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Sugars"
         },
         "salt": {
           "description": "Contribution of salt to the overall PAC",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Salt"
         },
         "msnf_ws_salts": {
           "description": "Contribution of milk solids non-fat (MSNF) and whey solids (WS) salts to the overall PAC",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Milk salts"
         },
         "alcohol": {
           "description": "Contribution of alcohol to the overall PAC",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Alcohol"
         },
         "hardness_factor": {
           "description": "[Hardness Factor (HF)](crate::docs#corvitto-method-hardness-factor) of the ingredient or mix",
           "type": "number",
           "format": "double",
-          "default": 0.0
+          "default": 0.0,
+          "x-label": "Hardness factor"
         }
       },
       "additionalProperties": false
@@ -2730,7 +3154,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
                     "format": "double"
                   }
                 ]
-              }
+              },
+              "x-unit": "%",
+              "x-basis": "whole",
+              "x-label": "By percentage"
             }
           },
           "required": [
@@ -2756,7 +3183,10 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
                     "format": "double"
                   }
                 ]
-              }
+              },
+              "x-unit": "parts",
+              "x-basis": "whole",
+              "x-label": "By parts"
             }
           },
           "required": [
@@ -2790,7 +3220,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairySimpleSpec": {
-              "$ref": "#/definitions/DairySimpleSpec"
+              "x-label": "Dairy",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairySimpleSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2802,7 +3237,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairyLabelSpec": {
-              "$ref": "#/definitions/DairyLabelSpec"
+              "x-label": "Dairy, from a label",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairyLabelSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2814,7 +3254,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "DairySheetSpec": {
-              "$ref": "#/definitions/DairySheetSpec"
+              "x-label": "Dairy, from a spec sheet",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/DairySheetSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2826,7 +3271,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "SweetenerSpec": {
-              "$ref": "#/definitions/SweetenerSpec"
+              "x-label": "Sweetener",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/SweetenerSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2838,7 +3288,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "FruitSpec": {
-              "$ref": "#/definitions/FruitSpec"
+              "x-label": "Fruit",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FruitSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2850,7 +3305,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "ChocolateSpec": {
-              "$ref": "#/definitions/ChocolateSpec"
+              "x-label": "Chocolate",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChocolateSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2862,7 +3322,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "CocoaPowderSpec": {
-              "$ref": "#/definitions/CocoaPowderSpec"
+              "x-label": "Cocoa powder",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/CocoaPowderSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2874,7 +3339,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "ChocolateLabelSpec": {
-              "$ref": "#/definitions/ChocolateLabelSpec"
+              "x-label": "Chocolate, from a label",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/ChocolateLabelSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2886,7 +3356,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "NutSpec": {
-              "$ref": "#/definitions/NutSpec"
+              "x-label": "Nut",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/NutSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2898,7 +3373,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "EggSpec": {
-              "$ref": "#/definitions/EggSpec"
+              "x-label": "Egg",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/EggSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2910,7 +3390,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "AlcoholSpec": {
-              "$ref": "#/definitions/AlcoholSpec"
+              "x-label": "Alcohol",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/AlcoholSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2922,7 +3407,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "StabilizerSpec": {
-              "$ref": "#/definitions/StabilizerSpec"
+              "x-label": "Stabilizer",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/StabilizerSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2934,7 +3424,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "EmulsifierSpec": {
-              "$ref": "#/definitions/EmulsifierSpec"
+              "x-label": "Emulsifier",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/EmulsifierSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2946,7 +3441,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "MicroSpec": {
-              "$ref": "#/definitions/MicroSpec"
+              "x-label": "Micro component",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/MicroSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2958,7 +3458,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "FullSpec": {
-              "$ref": "#/definitions/FullSpec"
+              "x-label": "Full composition",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/FullSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2970,7 +3475,12 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "type": "object",
           "properties": {
             "CompositeSpec": {
-              "$ref": "#/definitions/CompositeSpec"
+              "x-label": "Blend",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/CompositeSpec"
+                }
+              ]
             }
           },
           "required": [
@@ -2986,11 +3496,13 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
       "properties": {
         "alias": {
           "description": "The name of the alias ingredient, i.e. the new name, which should be unique in a collection.",
-          "type": "string"
+          "type": "string",
+          "x-label": "Name"
         },
         "for": {
           "description": "The name of the ingredient that this is an alias for, which must be a valid ingredient in the collection, and must not be an alias itself.",
-          "type": "string"
+          "type": "string",
+          "x-label": "Another name for"
         }
       },
       "required": [

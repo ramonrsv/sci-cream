@@ -87,7 +87,7 @@ pub enum EggSource {
 #[doc = include_str!("../../docs/references/index/2.md")]
 #[doc = include_str!("../../docs/references/index/4.md")]
 #[doc = include_str!("../../docs/references/index/500.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct EggSpec {
@@ -102,6 +102,7 @@ pub struct EggSpec {
     /// This determines the white/yolk split of the total solids, [`fat`](Self::fat), and
     /// [`protein`](Self::protein).
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Part of the egg", "default" = "WholeEgg")))]
     pub egg_source: Option<EggSource>,
 }
 

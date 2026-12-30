@@ -54,12 +54,14 @@ pub struct SolidsBreakdown<P: ProteinComponents> {
     /// Detailed carbohydrate composition, including sugars, fibers, polyols, and others
     pub carbohydrates: Carbohydrates,
     /// Protein content for this source, broken down by its source-specific subcomponents
+    #[cfg_attr(feature = "schema", schemars(extend("default" = {})))]
     pub proteins: P,
     /// Mineral content, measured as ash, the inorganic residue left after incineration
     pub minerals: f64,
     /// Breakdown of artificial sweetener components, including total and specific sweeteners
     pub artificial_sweeteners: ArtificialSweeteners,
     /// Other components not included in the above categories
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other solids")))]
     pub others: f64,
 }
 

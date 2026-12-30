@@ -37,9 +37,14 @@ use crate::{
 pub enum ChocolateFat {
     /// Total fat content, as nutrition facts and vendor listings report it
     #[serde(rename = "total_fat")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Typical of the cocoa and milk solids")))]
     Total(f64),
     /// Cocoa butter and milk fat separately, as specification sheets state them
     #[serde(rename = "split_fats")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-label" = "Fats", "x-default" = "Typical of the cocoa and milk solids"))
+    )]
     Split {
         /// Cocoa butter content, a subset of [`ChocolateSpec::cocoa_solids`]
         #[serde(default)]
@@ -184,7 +189,7 @@ pub enum ChocolateFat {
 /// ```
 #[doc = include_str!("../../../docs/references/index/542.md")]
 #[doc = include_str!("../../../docs/references/index/543.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct ChocolateSpec {
@@ -198,6 +203,7 @@ pub struct ChocolateSpec {
     /// is determined from the [`ChocolateFat::Split::milk_fat`] value, if specified, otherwise from
     /// the standard content in whole milk powder [`dairy::STD_BUTTERFAT_IN_WHOLE_MILK_POWDER`].
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub milk_solids: Option<f64>,
     /// Fat content as a percentage of the product as a whole, usually from nutrition facts
     ///
@@ -217,12 +223,14 @@ pub struct ChocolateSpec {
     /// Assumed to be zero if not specified, as some chocolate products (e.g. Unsweetened Chocolate,
     /// 100% Dark Chocolate) do not contain any added sugars.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub sugars: Option<f64>,
     /// Other solids content as a percentage of the product as a whole, usually from nutrition facts
     ///
     /// Assumed to be zero if not specified, and represents other non-sugar, non-fats solids, e.g.
     /// emulsifiers, impurities in demerara sugar, etc.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub other_solids: Option<f64>,
 }
 

@@ -22,7 +22,7 @@ use crate::{
 /// We could just use [`Composition`] directly, but having a separate [`FullSpec`] allows some
 /// flexibility to make the specification format more user friendly, and somewhat decouples it
 /// from the internal implementation of [`Composition`].
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "g", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct FullSpec {
@@ -31,27 +31,53 @@ pub struct FullSpec {
     /// If not provided, it will be internally calculated from the composition of the solids and
     /// the alcohol content, using the energy factors in [`constants::energy`].
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-unit" = "kcal", "x-default" = "Worked out from the composition"))
+    )]
     pub energy: Option<f64>,
     /// Detailed specification of the solids and their breakdown into subcategories
+    #[cfg_attr(feature = "schema", schemars(extend("default" = {})))]
     pub solids: Option<Solids>,
     /// Specification of the micro ingredients or components, like salt, emulsifiers, etc.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Micro components", "default" = {})))]
     pub micro: Option<Micro>,
     /// Alcohol by volume (ABV) (2025)[^8] of the ingredient as a whole.
     #[doc= include_str!("../../docs/references/index/8.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-label" = "Alcohol by volume", "x-unit" = "%", "x-basis" = "volume", "default" = 0.0))
+    )]
     pub abv: Option<f64>,
     /// [Potere Dolcificante (POD)](crate::docs#pod) of the ingredient as a whole.
     ///
     /// If not provided, it will be internally calculated from the composition of the solids and
     /// known POD values of the underlying components, e.g. carbohydrates and artificial sweeteners.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend(
+            "x-label" = "Sweetening power (POD)",
+            "x-unit" = null,
+            "x-default" = "Worked out from the composition"
+        ))
+    )]
     pub pod: Option<f64>,
     /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) of the ingredient as a whole.
     ///
     /// If not provided, it will be internally calculated from the composition of the solids, the
     /// micro components, the alcohol content, and known PAC values of the underlying components.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend(
+            "x-label" = "Anti-freezing power (PAC)",
+            "x-unit" = null,
+            "x-default" = "Worked out from the composition"
+        ))
+    )]
     pub pac: Option<PAC>,
 }
 

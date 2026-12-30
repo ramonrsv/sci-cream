@@ -62,7 +62,7 @@ use crate::{
 /// less water than that.
 #[doc = include_str!("../../../docs/references/index/20.md")]
 #[doc = include_str!("../../../docs/references/index/90.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "g", "x-basis" = "serving")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairyLabelSpec {
@@ -70,9 +70,14 @@ pub struct DairyLabelSpec {
     ///
     /// The ml → g density is selected by [`constants::density::select_dairy_density`] and solved as
     /// a fixed point, since fat, MSNF, and sucrose fractions depend on the serving size in grams.
+    #[cfg_attr(feature = "schema", schemars(extend("x-basis" = null)))]
     pub serving_size: Unit,
     /// Energy per serving, in kcal; calculated based on macronutrients composition if unspecified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-unit" = "kcal", "x-default" = "Worked out from the macronutrients"))
+    )]
     pub energy: Option<f64>,
     /// Total fat content per serving; it can be given in grams or as a percentage of serving size
     ///
@@ -87,6 +92,7 @@ pub struct DairyLabelSpec {
     /// for small serving sizes, in which cases it's usually more accurate to not specify it and
     /// instead have it internally calculated from the total fat content.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Standard share of the milk fat")))]
     pub saturated_fat: Option<f64>,
     /// Trans fat content per serving, in grams; it must be a subset of total fat.
     ///
@@ -95,6 +101,7 @@ pub struct DairyLabelSpec {
     /// for small serving sizes, in which cases it's usually more accurate to not specify it and
     /// instead have it internally calculated from the total fat content.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Standard share of the milk fat")))]
     pub trans_fat: Option<f64>,
     /// Total carbohydrate content per serving, in grams; a superset of [`sugars`](Self::sugars).
     ///
@@ -111,6 +118,7 @@ pub struct DairyLabelSpec {
     /// [`unaccounted_in_snf`], to avoid counting them twice: both carbohydrates by difference and
     /// the solids non-fat estimate include them.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Same as the sugars")))]
     pub carbohydrates: Option<f64>,
     /// Sugars content per serving, in grams; the detailed composition is determined by
     /// [`lactose_free`](Self::lactose_free) and [`sucrose`](Self::sucrose).
@@ -136,6 +144,7 @@ pub struct DairyLabelSpec {
     /// See [`sucrose`](Self::sucrose) for the possibility of other types of sugars.
     #[doc = include_str!("../../../docs/references/index/20.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Lactose-free", "default" = false)))]
     pub lactose_free: Option<bool>,
     /// Sucrose content per serving, in grams, assumed to be zero if not specified
     ///
@@ -147,11 +156,13 @@ pub struct DairyLabelSpec {
     /// See [`lactose_free`](Self::lactose_free) for the possibility of different natural sugar
     /// compositions in lactose-free products.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub sucrose: Option<f64>,
     /// Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified
     ///
     /// This affects the detailed protein and minerals composition of the solids non-fat.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = "Milk")))]
     pub solids_source: Option<SolidsSource>,
 }
 

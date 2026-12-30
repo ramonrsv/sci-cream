@@ -36,21 +36,28 @@ use crate::diesel::ingredients;
 #[expect(clippy::large_enum_variant)] // @todo Deal with this issue later
 #[allow(missing_docs)] // Trivial mapping to the underlying specs
 pub enum TaggedSpec {
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Dairy")))]
     DairySimpleSpec(DairySimpleSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Dairy, from a label")))]
     DairyLabelSpec(DairyLabelSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Dairy, from a spec sheet")))]
     DairySheetSpec(DairySheetSpec),
     SweetenerSpec(SweetenerSpec),
     FruitSpec(FruitSpec),
     ChocolateSpec(ChocolateSpec),
     CocoaPowderSpec(CocoaPowderSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Chocolate, from a label")))]
     ChocolateLabelSpec(ChocolateLabelSpec),
     NutSpec(NutSpec),
     EggSpec(EggSpec),
     AlcoholSpec(AlcoholSpec),
     StabilizerSpec(StabilizerSpec),
     EmulsifierSpec(EmulsifierSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Micro component")))]
     MicroSpec(MicroSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Full composition")))]
     FullSpec(FullSpec),
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Blend")))]
     CompositeSpec(CompositeSpec),
 }
 

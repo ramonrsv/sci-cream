@@ -35,7 +35,7 @@ use crate::{
 /// Lecithin is taken as the reference emulsifier with a strength of 100, with a recommended dosage
 /// of ~3.25g/kg (Raphaelson, 2016, Standard Base)[^5].
 #[doc = include_str!("../../docs/references/index/5.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct EmulsifierSpec {
@@ -55,6 +55,7 @@ pub struct EmulsifierSpec {
     /// [`constants::emulsification`](crate::constants::emulsification) for reference strength
     /// values of known emulsifier components.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-unit" = null, "x-default" = "Worked out from the emulsifiers")))]
     pub strength: Option<f64>,
     /// Breakdown of the other solids in the ingredient that aren't the emulsifier components
     ///
@@ -64,6 +65,7 @@ pub struct EmulsifierSpec {
     /// The total of these and [`emulsifiers`](Self::emulsifiers) must add up to 100.
     #[doc = include_str!("../../docs/references/index/75.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = {})))]
     pub other_solids: Option<SimpleSolids>,
 }
 

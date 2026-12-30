@@ -51,6 +51,7 @@ pub struct Emulsifiers {
     ///
     /// See the [mono- and diglycerides documentation](crate::docs#mono-and-diglycerides) for more
     /// information.
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Mono- and diglycerides")))]
     pub mono_and_diglycerides: f64,
     /// Distilled monoglycerides, mono- and diglycerides distilled to a higher monoglyceride content
     ///
@@ -63,6 +64,7 @@ pub struct Emulsifiers {
     pub polysorbate_80: f64,
     /// Other unspecified emulsifiers, which require the `strength` parameter to be provided in in
     /// order to calculate the contribution to texture; see [`to_texture`](Self::to_texture).
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other emulsifiers")))]
     pub other: f64,
 }
 

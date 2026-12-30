@@ -27,7 +27,7 @@ database = []
 # Enable Diesel ORM support for [`IngredientSpec`]
 diesel = ["dep:diesel"]
 # Enable the JSON schema of the specs, for tools that show or edit them
-schema = ["dep:schemars"]
+schema = ["dep:schemars", "dep:serde_json"]
 
 # Default features: embedded data and database
 default = ["data", "database"]

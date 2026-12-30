@@ -77,6 +77,7 @@ pub enum DeclaredSolids {
     /// in milk and white chocolates, where it can raise the estimate, see
     /// [`derive_milk_chocolate_solids`] and [`derive_white_chocolate_solids`].
     #[serde(rename = "min")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Minimum")))]
     Min(f64),
 }
 
@@ -103,10 +104,12 @@ pub enum DeclaredSolids {
 pub enum CarbohydrateAmount {
     /// Total carbohydrate, including fiber, as US and Canadian labels print it
     #[serde(rename = "total")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Total carbohydrate")))]
     Total(f64),
     /// Available carbohydrate, excluding fiber, as EU, UK, Mexican, Australian, and
     /// New Zealand labels print it
     #[serde(rename = "available")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Available carbohydrate")))]
     Available(f64),
 }
 
@@ -144,6 +147,7 @@ pub struct LabelCarbohydrates {
     #[doc = include_str!("../../../docs/references/index/127.md")]
     #[doc = include_str!("../../../docs/references/index/130.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Counted as none")))]
     pub fiber: Option<f64>,
     /// Sugars content, as given on the label, i.e. total sugars
     ///
@@ -276,13 +280,14 @@ pub struct LabelCarbohydrates {
 /// ```
 #[doc = include_str!("../../../docs/references/index/507.md")]
 #[doc = include_str!("../../../docs/references/index/546.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "g", "x-basis" = "serving")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct ChocolateLabelSpec {
     /// Kind of chocolate or cocoa product; fixes composition details not provided by the label
     pub kind: ChocolateKind,
     /// Serving size the label's figures are given for, in grams
+    #[cfg_attr(feature = "schema", schemars(extend("x-basis" = null)))]
     pub serving_size: Unit,
     /// Fat content per serving, in grams
     ///
@@ -301,15 +306,28 @@ pub struct ChocolateLabelSpec {
     /// They include the cocoa butter, as in [`ChocolateSpec::cocoa_solids`], and a white
     /// chocolate's are all cocoa butter.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-unit" = "%", "x-basis" = "whole", "x-default" = "Estimated from the rest of the label"))
+    )]
     pub cocoa_solids: Option<DeclaredSolids>,
     /// Milk solids content that the label declares, as a percentage of the product as a whole
     ///
     /// They include the milk fat, as in [`ChocolateSpec::milk_solids`], and only milk and white
     /// chocolates can declare them.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend(
+            "x-unit" = "%",
+            "x-basis" = "whole",
+            "x-default" = "Estimated from the label, for milk and white chocolates"
+        ))
+    )]
     pub milk_solids: Option<DeclaredSolids>,
     /// Whether a cocoa powder is alkalized, see [`CocoaPowderSpec::dutch_processed`]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Not alkalized, for cocoa powders")))]
     pub dutch_processed: Option<bool>,
 }
 

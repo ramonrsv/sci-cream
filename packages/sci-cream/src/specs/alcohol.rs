@@ -92,21 +92,28 @@ use crate::{composition::CompKey, constants};
 /// # Ok(()) }
 /// ```
 #[doc = include_str!("../../docs/references/index/8.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct AlcoholSpec {
     /// Alcohol by volume (ABV) (2025)[^8] percentage, e.g. 40% for typical spirits.
     #[doc = include_str!("../../docs/references/index/8.md")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Alcohol by volume", "x-basis" = "volume")))]
     pub abv: f64,
     /// Sugars content by weight, typically zero for spirits, and up to ~40% for liqueurs.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub sugars: Option<f64>,
     /// Fat content by weight, typically zero for spirits and liqueurs, and up to ~15% for creams.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub fat: Option<f64>,
     /// Total solids content by weight, calculated as `sugars + fat` if not specified.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-label" = "Total solids", "x-default" = "Sum of the sugars and fat"))
+    )]
     pub solids: Option<f64>,
 }
 

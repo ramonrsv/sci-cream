@@ -41,7 +41,7 @@ use crate::constants::composition::dairy::{lactose_in_snf, milk::STD_LACTOSE_IN_
 /// process increases the protein concentration beyond that of typical milk or whey. Whey and casein
 /// products also need to specify the corresponding [`solids_source`](Self::solids_source), and
 /// micellar casein products always need their protein content, which sets their grade.
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairySimpleSpec {
@@ -52,6 +52,13 @@ pub struct DairySimpleSpec {
     /// It is necessary to specify `msnf` for milk powders and other condensed or dried dairy
     /// products, as they do not adhere to the standard milk and whey composition ratios.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend(
+            "x-label" = "Milk solids non-fat",
+            "x-default" = "Typical of milk and cream with this fat content"
+        ))
+    )]
     pub msnf: Option<f64>,
     /// Protein content by weight; calculated internally based on standard values, if unspecified.
     ///
@@ -63,6 +70,10 @@ pub struct DairySimpleSpec {
     ///
     /// This is [crude protein](crate::docs#crude-and-true-protein), as sources list it.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-default" = "Standard share of the solids non-fat, for their source"))
+    )]
     pub protein: Option<f64>,
     /// Sucrose content by weight; optional, assumed to be zero if not specified.
     ///
@@ -73,6 +84,7 @@ pub struct DairySimpleSpec {
     /// See [`lactose_free`](Self::lactose_free) for the possibility of different natural sugar
     /// compositions in lactose-free products.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub sucrose: Option<f64>,
     /// Whether the dairy product is lactose-free, which affects the detailed sugars composition
     ///
@@ -84,11 +96,13 @@ pub struct DairySimpleSpec {
     /// (Goff & Hartel, 2025, pp. 35, 422)[^20].
     #[doc = include_str!("../../../docs/references/index/20.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Lactose-free", "default" = false)))]
     pub lactose_free: Option<bool>,
     /// Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified
     ///
     /// This affects the detailed protein, lactose, and minerals composition of the solids non-fat.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = "Milk")))]
     pub solids_source: Option<SolidsSource>,
 }
 

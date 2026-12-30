@@ -71,7 +71,7 @@ use crate::{
 /// # Ok(()) }
 /// ```
 #[doc = include_str!("../../docs/references/index/501.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct FruitSpec {
@@ -79,20 +79,28 @@ pub struct FruitSpec {
     pub water: f64,
     /// Energy content in kcal per 100g, optional, automatically calculated if not specified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-unit" = "kcal", "x-default" = "Worked out from the macronutrients"))
+    )]
     pub energy: Option<f64>,
     /// Protein content as percentage of total weight, optional, assumed zero if not specified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub protein: Option<f64>,
     /// Fat content as percentage of total weight, optional, assumed zero if not specified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub fat: Option<f64>,
     /// Carbohydrate content as percentage of total weight, optional, assumed to be
     /// `fiber + sugars` if not specified.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Sum of the fiber and sugars")))]
     pub carbohydrate: Option<f64>,
     /// Fiber content as percentage of total weight, optional, assumed zero if not specified. Fiber
     /// is a subset of carbohydrates.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub fiber: Option<f64>,
     /// Composition and detailed breakdown of the sugars present in the fruit, as percentage of
     /// total weight. Sugars are a subset of carbohydrates.

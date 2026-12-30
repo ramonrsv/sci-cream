@@ -58,6 +58,7 @@ pub struct Polyols {
     ///
     /// **Note**: If this field is used, energy, POD, and PAC calculations will not be possible,
     /// since the specific compounds being used and their properties are unknown.
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other polyols")))]
     pub other: f64,
 }
 

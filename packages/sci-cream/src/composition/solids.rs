@@ -48,14 +48,19 @@ pub type SimpleSolids = SolidsBreakdown<SimpleProteins>;
 #[serde(default, deny_unknown_fields)]
 pub struct Solids {
     /// Breakdown of solid components from milk, cream, and other dairy ingredients
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Milk solids")))]
     pub milk: MilkSolids,
     /// Breakdown of solid components from eggs and egg products, by egg part (yolk and white)
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Egg solids")))]
     pub egg: EggSolids,
     /// Breakdown of solid components from cocoa and chocolate ingredients
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Cocoa solids")))]
     pub cocoa: SimpleSolids,
     /// Breakdown of solid components from nuts and nut products
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Nut solids")))]
     pub nut: SimpleSolids,
     /// Breakdown of solid components from other ingredients not included in the above categories
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other solids")))]
     pub other: SimpleSolids,
 }
 

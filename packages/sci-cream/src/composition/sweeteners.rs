@@ -33,6 +33,7 @@ pub struct Sweeteners {
     /// The polyol composition of the mix, including sorbitol, maltitol, and other polyols
     pub polyols: Polyols,
     /// The artificial sweetener composition of the mix, including aspartame, sucralose, etc.
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Artificial sweeteners")))]
     pub artificial: ArtificialSweeteners,
 }
 

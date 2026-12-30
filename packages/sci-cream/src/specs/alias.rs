@@ -28,10 +28,12 @@ use crate::{
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
 pub struct AliasSpec {
     /// The name of the alias ingredient, i.e. the new name, which should be unique in a collection.
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Name")))]
     pub alias: String,
     /// The name of the ingredient that this is an alias for, which must be a valid ingredient in
     /// the collection, and must not be an alias itself.
     #[serde(rename = "for")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Another name for")))]
     pub for_name: String,
 }
 

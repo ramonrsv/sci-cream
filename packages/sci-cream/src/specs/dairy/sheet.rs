@@ -51,7 +51,7 @@ use crate::{
 /// unlisted [`ash`](Self::ash) is modeled up to what the water leaves, so it never lowers the
 /// water. In contrast, [`DairyLabelSpec`] lacks the water, so it estimates the solids non-fat from
 /// the sugars and protein plus the minerals modeled for the solids source; the water is the rest.
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "g", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct DairySheetSpec {
@@ -62,6 +62,10 @@ pub struct DairySheetSpec {
     pub water: f64,
     /// Energy per 100 g, in kcal; calculated based on macronutrients composition if unspecified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-unit" = "kcal", "x-default" = "Worked out from the macronutrients"))
+    )]
     pub energy: Option<f64>,
     /// Total fat content, in grams per 100 g; wholly counted as butterfat (milk fat)
     pub fat: f64,
@@ -69,11 +73,13 @@ pub struct DairySheetSpec {
     ///
     /// If unspecified, it is calculated as [`STD_SATURATED_FAT_IN_MILK_FAT`] of [`fat`](Self::fat).
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Standard share of the milk fat")))]
     pub saturated_fat: Option<f64>,
     /// Trans fat content, in grams per 100 g; it must be a subset of [`fat`](Self::fat).
     ///
     /// If unspecified, it is calculated as [`STD_TRANS_FAT_IN_MILK_FAT`] of [`fat`](Self::fat).
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Standard share of the milk fat")))]
     pub trans_fat: Option<f64>,
     /// Sugar content and composition breakdown of mono- and disaccharides, in grams per 100 g
     ///
@@ -99,6 +105,10 @@ pub struct DairySheetSpec {
     /// gives, and whey makes up the rest of the protein, non-protein nitrogen included.
     /// See [crude and true protein](crate::docs#crude-and-true-protein) for more details.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-default" = "Standard share of the protein, for the source of the solids"))
+    )]
     pub casein: Option<f64>,
     /// Ash or mineral content, in grams per 100 g, if listed
     ///
@@ -108,6 +118,7 @@ pub struct DairySheetSpec {
     /// non-fat leave after the milk sugars and [`protein`](Self::protein). The rest of the solids
     /// non-fat, e.g. organic acids, are other milk solids.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "Typical minerals for the source of the solids")))]
     pub ash: Option<f64>,
     /// Added salt (sodium chloride), per 100 g, if any; part of the ash, where listed
     ///
@@ -120,6 +131,7 @@ pub struct DairySheetSpec {
     /// in their added salt content, e.g. salted and unsalted butter. A typical sodium content for
     /// milk products isn't a reliable stand-in, as it varies with the product and its processing.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Added salt", "default" = {"grams": 0.0})))]
     pub salt: Option<AddedSalt>,
     /// Source of the solids non-fat in this product, [`SolidsSource::Milk`] if unspecified
     ///
@@ -127,6 +139,7 @@ pub struct DairySheetSpec {
     /// [`casein`](Self::casein) is listed. Without a listed [`ash`](Self::ash), it also sets the
     /// minerals modeled for them.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = "Milk")))]
     pub solids_source: Option<SolidsSource>,
 }
 

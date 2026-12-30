@@ -185,7 +185,7 @@ use crate::{
 #[doc = include_str!("../../docs/references/index/15.md")]
 #[doc = include_str!("../../docs/references/index/514.md")]
 #[doc = include_str!("../../docs/references/index/515.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "composition_basis")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct SweetenerSpec {
@@ -193,6 +193,7 @@ pub struct SweetenerSpec {
     pub sweeteners: Sweeteners,
     /// Dietary fibers present in the sweetener, e.g. inulin, oligofructose, etc.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = {})))]
     pub fiber: Option<Fibers>,
     /// Other carbohydrates present in the sweetener, e.g. maltodextrin, oligosaccharides, etc.
     ///
@@ -200,11 +201,13 @@ pub struct SweetenerSpec {
     /// [`sweeteners`](Self::sweeteners) or [`fiber`](Self::fiber). It should rarely be needed, and
     /// is assumed to be zero if not specified.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub other_carbohydrates: Option<f64>,
     /// Other solids present in the sweetener, e.g. minerals, pollen, etc.
     ///
     /// This field should rarely be needed, and is assumed to be zero if not specified.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub other_solids: Option<f64>,
     /// The basis for the composition, either as a percentage of the dry weight (solids) or of the
     /// total weight of the ingredient, which affects the scaling of the composition values.
@@ -214,11 +217,23 @@ pub struct SweetenerSpec {
     ///
     /// See [`SweetenerSpec`] docs for details of how this is calculated and scaled.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend(
+            "x-label" = "Sweetening power (POD)",
+            "x-unit" = null,
+            "x-default" = "Worked out from the composition"
+        ))
+    )]
     pub pod: Option<Scaling<f64>>,
     /// [Potere Anti-Congelante (PAC)](crate::docs#pac-afp-fpdf-se) value and scaling specification.
     ///
     /// See [`SweetenerSpec`] docs for details of how this is calculated and scaled.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(
+        feature = "schema",
+        schemars(extend("x-label" = "Anti-freezing power (PAC)", "x-default" = "Worked out from the composition"))
+    )]
     pub pac: Option<Scaling<Unit>>,
 }
 

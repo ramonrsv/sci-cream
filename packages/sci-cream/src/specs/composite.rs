@@ -37,8 +37,10 @@ pub type ComponentLine = (ComponentSource, f64);
 #[derive(PartialEq, Serialize, Deserialize, Clone, Debug)]
 pub enum Basis {
     /// Component weights are given as percentages; the weights must be positive and sum to 100%.
+    #[cfg_attr(feature = "schema", schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
     ByPercentage(Vec<ComponentLine>),
     /// Component weights are given as parts, e.g. 4:2:1; the weights must be positive.
+    #[cfg_attr(feature = "schema", schemars(extend("x-unit" = "parts", "x-basis" = "whole")))]
     ByParts(Vec<ComponentLine>),
 }
 

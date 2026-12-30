@@ -30,8 +30,10 @@ use crate::composition::{CompKey, Solids};
 #[serde(default, deny_unknown_fields)]
 pub struct EggSolids {
     /// Solids from egg whites (albumen), read as [`CompKey::WhiteSolids`]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Egg white solids")))]
     pub white: SimpleSolids,
     /// Solids from egg yolks, read as [`CompKey::YolkSolids`]
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Egg yolk solids")))]
     pub yolk: SimpleSolids,
 }
 

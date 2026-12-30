@@ -33,6 +33,7 @@ pub struct Carbohydrates {
     /// The polyol composition of the mix, including sorbitol, maltitol, and other polyols
     pub polyols: Polyols,
     /// Any other carbohydrates not captured by the above fields, typically long polysaccharides
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Other carbohydrates")))]
     pub others: f64,
 }
 

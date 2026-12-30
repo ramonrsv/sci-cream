@@ -112,12 +112,13 @@ use crate::{
 /// # Ok(()) }
 /// ```
 #[doc = include_str!("../../../docs/references/index/545.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct CocoaPowderSpec {
     /// Total cocoa solids content, optional, `100 - water - other_solids` if not specified
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-default" = "All but the water and other solids")))]
     pub cocoa_solids: Option<f64>,
     /// Cocoa butter content as a percentage of the product as a whole, usually from nutrition facts
     ///
@@ -133,6 +134,7 @@ pub struct CocoaPowderSpec {
     /// Assumed to be zero if not specified, and represents other non-sugar, non-fats solids, e.g.
     /// emulsifiers, impurities in demerara sugar, alkalization ash, etc.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = 0.0)))]
     pub other_solids: Option<f64>,
     /// Water content as a percentage of the product as a whole
     ///
@@ -141,6 +143,7 @@ pub struct CocoaPowderSpec {
     /// e.g. EU caps water in cocoa powder to 9% (Directive 2000/36/EC, 2000, Annex I A.2(a))[^84].
     #[doc = include_str!("../../../docs/references/index/84.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = STD_WATER_IN_COCOA_POWDER * 100.0)))]
     pub water: Option<f64>,
     /// Whether the powder is alkalized, also known as dutch processing, `false` if unspecified
     ///
@@ -154,6 +157,7 @@ pub struct CocoaPowderSpec {
     /// binary classification only approximates a typical moderate level of alkalization.
     #[doc = include_str!("../../../docs/references/index/85.md")]
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("default" = false)))]
     pub dutch_processed: Option<bool>,
 }
 

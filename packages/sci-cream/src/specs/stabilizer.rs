@@ -49,7 +49,7 @@ use crate::constants::{self, stabilization::STABILIZER_STRENGTH_LOCUST_BEAN_GUM}
 /// [Louis Francois Stab 2000](crate::docs::ingredients#louis-francois-stab-2000) has a relative
 /// stabilizer strength of ~57.
 #[doc = include_str!("../../docs/references/index/6.md")]
-#[cfg_attr(feature = "schema", derive(JsonSchema))]
+#[cfg_attr(feature = "schema", derive(JsonSchema), schemars(extend("x-unit" = "%", "x-basis" = "whole")))]
 #[derive(PartialEq, Serialize, Deserialize, Copy, Clone, Debug)]
 #[serde(deny_unknown_fields)]
 pub struct StabilizerSpec {
@@ -68,6 +68,7 @@ pub struct StabilizerSpec {
     /// populated, since the strength of unspecified stabilizers is unknown. See
     /// [`constants::stabilization`] for reference strength values of known stabilizer components.
     #[serde(skip_serializing_if = "Option::is_none")]
+    #[cfg_attr(feature = "schema", schemars(extend("x-unit" = null, "x-default" = "Worked out from the stabilizers")))]
     pub strength: Option<f64>,
 }
 

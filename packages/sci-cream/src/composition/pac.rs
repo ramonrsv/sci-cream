@@ -22,6 +22,7 @@ pub struct PAC {
     /// Contribution of salt to the overall PAC
     pub salt: f64,
     /// Contribution of milk solids non-fat (MSNF) and whey solids (WS) salts to the overall PAC
+    #[cfg_attr(feature = "schema", schemars(extend("x-label" = "Milk salts")))]
     pub msnf_ws_salts: f64,
     /// Contribution of alcohol to the overall PAC
     pub alcohol: f64,
