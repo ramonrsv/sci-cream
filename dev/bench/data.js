@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798589390864,
+  "lastUpdate": 1798589637411,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1148883,6 +1148883,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e8137248e37ac6d1f59c4ecebb1c8791e7f6e1fe"
         },
         "date": 1798588843411,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1407.71,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.23,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2203.96,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 117.76,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.51,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 820.37,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2794.94,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "27198896f6af2bf07e7249c034dc6748b1d6a877",
+          "message": "Write the guide's Breakdown page\n\nAdd a page for the Breakdown panel: its settings, the pinned columns\nand total row, the cell lines that show which ingredient carries a\nproperty, and showing a reference. Two shots, the panel cut to the\nrecipe's rows and its settings showing Ref A.\n\nLink the page from the guide's index, the calculator page and the\nRecipe setting on Shared controls.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T18:02:29-05:00",
+          "tree_id": "d369a7aa92db30439f17461f9368665ae21e07cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/27198896f6af2bf07e7249c034dc6748b1d6a877"
+        },
+        "date": 1798589479694,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
