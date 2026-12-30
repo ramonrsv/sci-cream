@@ -22,6 +22,19 @@ to achieve a desired balance of these properties (Goff & Hartel, 2025, p. 14)[^2
 often used to lower the sweetness of a formulation while still providing good texture and softness
 (Goff & Hartel, 2025, p. 66, 68)[^20], (Clarke, 2004, p. 42)[^4], (Raphaelson, 2023, February)[^1].
 
+<!-- app-only: <figure>
+<img data-inline src="/images/reference/sweetener-map.svg" alt="Chart of sugars and polyols by
+sweetness, POD, and freezing point depression, PAC, with sucrose at 100 on both. Lactose, maltose,
+trehalose, and maltitol lower the freezing point about as much as sucrose, and are less sweet.
+Glucose, galactose, sorbitol, xylitol, erythritol, and glycerin lower it more, and are less sweet.
+Only fructose is sweeter, and it lowers it more too.">
+<figcaption>Sugars and polyols against sucrose, weight for weight. Sweetness, as <a
+href="index.html#pod">POD</a>, is mostly from published tables (Goff & Hartel, 2013, Table 3.4,
+p. 67)[^2], (Spillane, 2006, Table 8.5, p. 159)[^9], (Hull, 2010, Appendix C.3, p. 324)[^15];
+freezing point depression, as <a href="index.html#pac-afp-fpdf-se">PAC</a>, is calculated from molar
+mass.</figcaption>
+</figure> -->
+
 Many kinds of sweeteners are used in ice cream. These can be, somewhat imperfectly, divided into the
 following groups (below) based on their chemistry, production, and properties in ice cream mixes.
 See the linked page for more details on each group and their common members.

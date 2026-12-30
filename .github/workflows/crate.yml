@@ -109,6 +109,9 @@ jobs:
       - name: Run constants generation check
         run: pnpm run gen:constants:check
 
+      - name: Run figures generation check
+        run: pnpm run gen:figures:check
+
       - name: Run data generation check
         run: pnpm run gen:data:check
 

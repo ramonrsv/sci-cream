@@ -50,6 +50,7 @@ pnpm doc                 # cargo doc --all-features
 pnpm doc:site            # Clean public docs under the site's icon, for the app's /rustdoc/
 pnpm gen:all             # Every codegen step, in dependency order — the one to reach for
 pnpm gen:constants       # Write src/constants/ as the TypeScript of the ./constants entry
+pnpm gen:figures         # Draw the Reference's charts of the crate's constants
 pnpm gen:data            # Resolve data/**/*.md into generated/{full,min}/*.json, via the site docs
 pnpm gen:reference       # Cut the site docs into the app's Reference chapters, after gen:data
 
@@ -353,7 +354,8 @@ delete one: released docs.rs pages keep their URLs. A figure for the Reference a
 `<!-- app-only: <img …> -->`, whose content is HTML, not markdown, but for `[^N]`, which cites the
 bibliography as in the prose, so a `<figcaption>` can. `<img data-inline …>` inlines an SVG there to
 follow the app's theme; give its theme tokens fallbacks that read on light and dark. Keep SVGs there
-out of LFS, since the build reads them.
+out of LFS, since the build reads them. A chart of the crate's constants is drawn by `gen:figures`,
+from those `gen:constants` writes, and tracked; CI's `gen_check` fails when one is stale.
 
 #### Default vs. reference dairy ingredients
 
