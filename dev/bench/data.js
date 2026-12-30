@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798650341889,
+  "lastUpdate": 1798650361325,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -956266,6 +956266,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1435904,
             "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "79737b2423910ffc5229482e032c14b4c1ea9493",
+          "message": "Lint the generated constants\n\nESLint in the editor found problems in docs/generated/constants.ts\nthat neither tsc nor the generator's tests did, so lint:js now covers\ndocs/generated. The file stays untracked: CI's ESLint job builds the\npackage first, which writes it.\n\nCopy a product without \"as number\", an assertion the linter rejects,\nas TypeScript already types a product as a number.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T09:13:44-05:00",
+          "tree_id": "cc554dc17ce2a67634640906438f99031b2e4b16",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/79737b2423910ffc5229482e032c14b4c1ea9493"
+        },
+        "date": 1798650196645,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 57912,
+            "range": "±22.28%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 517781,
+            "range": "±0.84%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53116,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1006944,
+            "range": "±0.26%",
             "unit": "ops/sec",
             "extra": "98 samples"
           }
