@@ -94,8 +94,8 @@ Curves its serving range, as
 ## Hardness
 
 Under the profile, the panel shows how hard the recipe is at serving temperature. It reads the
-recipe's hardness curve, the one Freezing Curves draws, at the middle of the profile's serving
-temperature range: -14°C for ice cream.
+recipe's hardness curve, the one [Freezing Curves](/docs/guide/freezing-curves) draws, at the middle
+of the profile's serving temperature range: -14°C for ice cream.
 
 The track under the figure has three zones. **Soft** is below 70%, **Standard** from 70% to 80%,
 and **Hard** from 80%. The app takes 75% as the ideal for serving, and Standard spans 5 points

@@ -22,5 +22,7 @@ How to use the app, a page for each part of it. For the science behind what it c
   property.
 - [Compare](/docs/guide/compare): the key properties as bars, against their ranges, the references
   and Balancing's targets.
+- [Freezing Curves](/docs/guide/freezing-curves): how hard each recipe gets as it cools, and where
+  it scoops, draws and serves.
 - [Shared controls](/docs/guide/shared-controls): the panel header, issues, and the settings
   several panels share.

@@ -61,11 +61,11 @@ when you swap one ingredient for another.
 
 ### Freezing Curves
 
-Freezing Curves (E) draws each recipe's hardness as it cools, and the share of its water frozen.
-The caption gives the temperatures at which the recipe is scoopable. The table under the chart
-gives, for each recipe, where it starts freezing, the temperature to draw it from the machine, the
-temperature to serve it at, and how hard it is in a home freezer. Use it to see how the recipe will
-scoop, and to compare that with a reference.
+[Freezing Curves](/docs/guide/freezing-curves) (E) draws each recipe's hardness as it cools, and the
+share of its water frozen. The caption gives the temperatures at which the recipe is scoopable. The
+table under the chart gives, for each recipe, where it starts freezing, the temperature to draw it
+from the machine, the temperature to serve it at, and how hard it is in a home freezer. Use it to
+see how the recipe will scoop, and to compare that with a reference.
 
 ### Properties
 
