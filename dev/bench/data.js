@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798637292785,
+  "lastUpdate": 1798637375826,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1098037,6 +1098037,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "8.64",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "819ef6fed0d509bbbbc9288350628a0931d787b2",
+          "message": "Write the guide's Freezing Curves page\n\nAdd a guide page for the Freezing Curves panel: its chart, with the\nhardness and frozen water lines, the soft, scoopable and hard bands,\nthe draw and serving points and the serving range; Focus and Full; and\nthe table, with its readout at the home freezer or a temperature\npicked on the chart.\n\nTwo shots: the panel under Focus, and under Full, read at -14°C. Link\nthe page from the guide's index, the calculator page and the\nOverview's Hardness section.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-29T20:29:39-05:00",
+          "tree_id": "301d9a952a395b82418cdf4cfc5ff25af4775ea5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/819ef6fed0d509bbbbc9288350628a0931d787b2"
+        },
+        "date": 1798637256862,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 55.16,
+            "range": "8.30",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.4,
+            "range": "5.03",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.38,
+            "range": "5.00",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 109.5,
+            "range": "10.38",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 109.5,
+            "range": "10.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 51.96,
+            "range": "8.24",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.47,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6468.4,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1324.69,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6584,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7457,
+            "range": "12.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1578.22,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4692,
+            "range": "8.22",
             "unit": "ms"
           }
         ]
