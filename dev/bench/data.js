@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798691630028,
+  "lastUpdate": 1798691636935,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1191419,6 +1191419,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.87,
             "range": "0.17",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9889ddb1f744ffd86d327dabf093112cb830d596",
+          "message": "List sweeteners, salt and aliases as a spec\n\nA sweetener's make-up is one run of its sugars, polyols and the rest.\nOne given by dry weight starts with how much of it is solids, in a\nsection apart, since the two are of different things. Its sweetening and\nanti-freezing powers go in a last section, with what each is of.\n\nSalt is one row, and an alias shows the spec of the ingredient it names,\nwith a link to it. Its JSON is still its own.\n\nA number no longer breaks across lines on a narrow screen. Blends still\nshow only their JSON.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T23:18:39-05:00",
+          "tree_id": "750a58527766a94f21f81493b7b4cd1d6acf877c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9889ddb1f744ffd86d327dabf093112cb830d596"
+        },
+        "date": 1798691635662,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 30.88,
+            "range": "1.52",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 30.93,
+            "range": "1.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 62.65,
+            "range": "1.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.38,
+            "range": "0.14",
             "unit": "x"
           }
         ]
