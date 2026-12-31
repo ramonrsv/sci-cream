@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798749747616,
+  "lastUpdate": 1798749884492,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1133555,6 +1133555,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "1.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02acbc8081977e9aefa589c200eb873f738f23cf",
+          "message": "Show key figures on an ingredient's page\n\nUnder the bar of what 100 g of it is made of, a tile for each of the\nfew figures that matter most for its category, the same ones that a\nrecipe row's details show. The tiles are as wide as their labels, so\nnone is cut short on a phone. An ingredient whose figures are all zero,\nsuch as water or an essential oil, shows none.\n\nThe page and the recipe row now read and draw their figures with the\nsame code. The recipe row looks as it did.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:38:57-05:00",
+          "tree_id": "4e8895df82dc885476ac88d72008dc9127d8916b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02acbc8081977e9aefa589c200eb873f738f23cf"
+        },
+        "date": 1798749883080,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.98,
+            "range": "7.83",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.56,
+            "range": "4.12",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.5,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153.5,
+            "range": "9.15",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153.5,
+            "range": "9.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 70.18,
+            "range": "7.82",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.14,
+            "range": "0.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6563.4,
+            "range": "5.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1343.57,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6720,
+            "range": "11.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7528.7,
+            "range": "11.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1597.08,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "69.77",
             "unit": "ms"
           }
         ]
