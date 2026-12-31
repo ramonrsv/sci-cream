@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798691636935,
+  "lastUpdate": 1798691643625,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1190465,6 +1190465,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7acb1385ae21313c7e52f07fc0f9d0d2d5d8c6ad"
         },
         "date": 1798691360917,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 844.46,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2938.54,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "9889ddb1f744ffd86d327dabf093112cb830d596",
+          "message": "List sweeteners, salt and aliases as a spec\n\nA sweetener's make-up is one run of its sugars, polyols and the rest.\nOne given by dry weight starts with how much of it is solids, in a\nsection apart, since the two are of different things. Its sweetening and\nanti-freezing powers go in a last section, with what each is of.\n\nSalt is one row, and an alias shows the spec of the ingredient it names,\nwith a link to it. Its JSON is still its own.\n\nA number no longer breaks across lines on a narrow screen. Blends still\nshow only their JSON.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T23:18:39-05:00",
+          "tree_id": "750a58527766a94f21f81493b7b4cd1d6acf877c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/9889ddb1f744ffd86d327dabf093112cb830d596"
+        },
+        "date": 1798691641932,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
