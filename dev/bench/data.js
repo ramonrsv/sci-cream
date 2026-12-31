@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798750122217,
+  "lastUpdate": 1798750128504,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1195619,6 +1195619,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c98e1ed6d1d61679883b8e9108ea5cdd553f076b"
         },
         "date": 1798726179608,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 845.63,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2944.43,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02acbc8081977e9aefa589c200eb873f738f23cf",
+          "message": "Show key figures on an ingredient's page\n\nUnder the bar of what 100 g of it is made of, a tile for each of the\nfew figures that matter most for its category, the same ones that a\nrecipe row's details show. The tiles are as wide as their labels, so\nnone is cut short on a phone. An ingredient whose figures are all zero,\nsuch as water or an essential oil, shows none.\n\nThe page and the recipe row now read and draw their figures with the\nsame code. The recipe row looks as it did.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:38:57-05:00",
+          "tree_id": "4e8895df82dc885476ac88d72008dc9127d8916b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02acbc8081977e9aefa589c200eb873f738f23cf"
+        },
+        "date": 1798750127433,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
