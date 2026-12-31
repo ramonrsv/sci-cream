@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798687787080,
+  "lastUpdate": 1798687869253,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -973349,6 +973349,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.13%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e3ef5f2c112199803a89ad4d47387f7d3ab2ea34",
+          "message": "Show an emulsifier's effect in the Reference\n\nThe Emulsifiers chapter gets two electron micrographs of fat globules\nin ice cream mix, without emulsifier and with polysorbate 80, from Goff\net al. (1987), under CC BY 4.0. They show what its second paragraph\nsays, that emulsifiers displace milk protein from the fat.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:12:45-05:00",
+          "tree_id": "f468630d81eae73ccd66961cca3246f3c6f2c9b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e3ef5f2c112199803a89ad4d47387f7d3ab2ea34"
+        },
+        "date": 1798687868272,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68252,
+            "range": "±0.50%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 590232,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53262,
+            "range": "±0.20%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1174130,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
