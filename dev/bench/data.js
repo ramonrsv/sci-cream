@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798690336773,
+  "lastUpdate": 1798690342876,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1189277,6 +1189277,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.38,
             "range": "0.16",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "484b34f86ae9f1d4d107532557e6a508bef6e7e3",
+          "message": "Say what each link under a spec covers\n\nThe links under an ingredient's spec were bare names, such as\n\"PAC, AFP, FPDF, SE\" and \"SweetenerSpec\". They are now a \"Learn more\"\ncard: each Reference chapter with a short line on what it covers, then\nthe spec type's page, as \"Every field of this spec\".\n\nThe lines on sugars and artificial sweeteners name those that the entry\nhas. An entry with no chapters, such as an alias, shows only the link to\nits spec type, with no heading.\n\nTwo chapters are now \"Anti-freezing power (PAC)\" and \"Freezing point\ndepression\" here, in plain words and sentence case like the rest.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T22:41:06-05:00",
+          "tree_id": "323055862682bd576afa99603f5f4813ca94e595",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/484b34f86ae9f1d4d107532557e6a508bef6e7e3"
+        },
+        "date": 1798690341715,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 29.19,
+            "range": "1.68",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 29.54,
+            "range": "1.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 59.02,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.91,
+            "range": "0.10",
             "unit": "x"
           }
         ]
