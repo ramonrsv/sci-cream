@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798678988854,
+  "lastUpdate": 1798678994474,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1181061,6 +1181061,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2908.14,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b198f7f979b7dbd7cc470271d7d8b397c88d3a2b",
+          "message": "Fix where polysorbate 80 acts in the Reference\n\nThe Emulsifiers chapter put it at the fat and air interface in one\nsection and at the fat and water interface in another. It's the\nlatter, as measured by Goff and Jordan (1989), added to the\nbibliography. Plain sorbitan esters did no better than monoglycerides\nthere, so the claim names polysorbate 80 instead of \"Sorbitan\".\n\nAlso hedge where mono- and diglycerides act in both sections, call the\ncombination common instead of very common, and correct the page of two\nClarke citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T18:37:57-05:00",
+          "tree_id": "df1ab3b9934ceae42d437196a34de8c56260d37f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b198f7f979b7dbd7cc470271d7d8b397c88d3a2b"
+        },
+        "date": 1798678993556,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 838.42,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2908.8,
             "unit": "KB"
           }
         ]
