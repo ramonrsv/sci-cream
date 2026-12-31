@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798691351721,
+  "lastUpdate": 1798691357005,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1190577,6 +1190577,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.91,
             "range": "0.10",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7acb1385ae21313c7e52f07fc0f9d0d2d5d8c6ad",
+          "message": "Show the spec type's name as a code chip\n\nIn the \"Learn more\" card, the name of an ingredient's spec type, such as\n`SweetenerSpec`, was set apart only by its font, and Geist Mono at 12px\nin the same gray barely differs from the Geist Sans around it. It now\nhas a faint fill, a thin border, and the main text color, as the gray\nwould be under 4.5:1 on the fill in the light theme.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T23:02:36-05:00",
+          "tree_id": "1b68581cfea9d6c600b8b5ff06d42776bd3a1dd8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7acb1385ae21313c7e52f07fc0f9d0d2d5d8c6ad"
+        },
+        "date": 1798691356142,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 23.5,
+            "range": "1.37",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 21.25,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 44.42,
+            "range": "1.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.87,
+            "range": "0.17",
             "unit": "x"
           }
         ]
