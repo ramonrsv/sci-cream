@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798724058957,
+  "lastUpdate": 1798724064446,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1152470,6 +1152470,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/08f7bf83634e77cca0ba798acd3949b39a6eae40"
         },
         "date": 1798723367735,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8a9861ba75578915b0661c788ba8f580b768c9bb",
+          "message": "Test how each kind of ingredient spec looks\n\nA screenshot of the spec's card on the page of one built-in ingredient\nof each spec type, and of an alias. A blend and a sweetener have one for\neach way that their list is laid out. The JSON has one as well, since\nthe other screenshots now show the list.\n\nA test checks that every spec type has an example, so that a new type\nfails it until it has one.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T08:19:19-05:00",
+          "tree_id": "6a74a828cfd2efaee12fc41c3ad7761dbaad5a00",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8a9861ba75578915b0661c788ba8f580b768c9bb"
+        },
+        "date": 1798724063505,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
