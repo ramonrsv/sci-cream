@@ -54,7 +54,13 @@ export function countByCategory(entries: SpecEntryJson[]): Partial<Record<Catego
 }
 
 /** Full detail panel for an ingredient: header (category/alias meta), body, file intro, comments */
-function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
+function IngredientDetailPanel({
+  entry,
+  savedSpecs,
+}: {
+  entry: Tagged<SpecEntryJson>;
+  savedSpecs: IngredientSpecJson[];
+}) {
   const comments = ingredientComments(entry);
   const intro = entry._source === EntitySource.Embedded ? specEntryIntro(entry) : undefined;
 
@@ -78,6 +84,7 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
       </DetailPanelHeader>
       <IngredientDetailBody
         entry={entry}
+        userSpecs={entry._source === EntitySource.Saved ? savedSpecs : undefined}
         persistKey={STORAGE_KEYS.ingredientSearchCompositionView}
       />
       {/* Keyed by entry, so one left open won't push the next entry's comments down */}
@@ -90,7 +97,7 @@ function IngredientDetailPanel({ entry }: { entry: Tagged<SpecEntryJson> }) {
 /**
  * Searchable list of ingredients from the embedded sci-cream dataset and an optional collection
  * of user-saved specs. Built-in entries include aliases; saved entries are independent specs only.
- * Clicking an entry opens its raw JSON spec alongside its resolved composition in a side panel.
+ * Clicking an entry opens its spec alongside its resolved composition in a side panel.
  */
 export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
   const [categories, setCategories] = useRetainedState<Category[]>(
@@ -144,7 +151,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."
       renderListItemSubtitle={renderListItemSubtitle}
-      renderDetailPanel={(entry) => <IngredientDetailPanel entry={entry} />}
+      renderDetailPanel={(entry) => <IngredientDetailPanel entry={entry} savedSpecs={savedSpecs} />}
     />
   );
 }

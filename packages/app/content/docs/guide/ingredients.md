@@ -89,8 +89,9 @@ The definition (D) is the ingredient as the app holds it: a few figures, such as
 chocolate's cocoa and milk solids and its sugars, from which the app works out the rest. **Spec**
 lists them by name, and the line above the list says what they are of, such as the total weight, or
 a label's serving. A sweetener's are often of its dry weight, with its solids given apart, and an
-alias shows the definition of the ingredient it names. **JSON** shows the same definition in the
-form the calculator reads. Blends show only their JSON for now.
+alias shows the definition of the ingredient it names. A blend's are how much of each ingredient is
+in it, with links to their pages. **JSON** shows the same definition in the form the calculator
+reads.
 
 **Learn more** (E) leads to the documentation: the chapters of the
 [Reference](/docs/reference) on what the definition holds, such as sugars or cocoa, each with a line

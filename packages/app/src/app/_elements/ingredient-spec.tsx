@@ -4,6 +4,7 @@ import { type ReactNode } from "react";
 import { JsonView } from "react-json-view-lite";
 
 import {
+  type Category,
   type IngredientSpecJson,
   type SpecEntryJson,
   allSpecEntries,
@@ -20,10 +21,12 @@ import {
 import { EntryLink } from "@/app/_elements/entry-link";
 import { PanelHeader } from "@/app/_elements/panel-header";
 import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
+import { ShareLine, formatSharePercent } from "@/app/_elements/share-bar";
 import { builtInIngredientPath } from "@/lib/entry-paths";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { specKindOf } from "@/lib/sci-cream/spec-docs";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { JSON_VIEW_PROPS } from "@/lib/styles/json-view";
 
 /** How a spec is shown: as a list of its fields by name, or as the JSON the calculator reads */
@@ -361,6 +364,119 @@ function SweetenerList({ spec, type, fields }: { spec: JsonObject } & ListedType
   );
 }
 
+/** What a blend's rows need to know of the ingredients it can name */
+interface BlendContext {
+  /** The blend's category, for the color of a component whose own isn't known */
+  category: Category | undefined;
+  /** The user's own specs that it can name, each in place of any built-in of the same name */
+  userSpecs: readonly IngredientSpecJson[];
+}
+
+/** One of the ingredients in a blend: its name or its own spec, and how much of it there is */
+interface BlendComponent {
+  source: string | { kind: string; listed: ListedSpec };
+  weight: number;
+}
+
+/** A component as a blend's spec gives it, or `undefined` if it isn't one the app can list */
+function blendComponent(given: unknown, context: BlendContext): BlendComponent | undefined {
+  if (!Array.isArray(given) || typeof given[1] !== "number") return undefined;
+  const [source, weight] = given as [unknown, number];
+  if (typeof source === "string") return { source, weight };
+
+  const [kind, spec] = isJsonObject(source) ? (Object.entries(source)[0] ?? []) : [];
+  const listed = kind === undefined ? undefined : listSpec(kind, spec, context);
+  return kind === undefined || listed === undefined
+    ? undefined
+    : { source: { kind, listed }, weight };
+}
+
+/**
+ * One ingredient of a blend: its name, linked to its page if it's a built-in, and how much of the
+ * blend it is, with a line under it for its share. One given by its own spec has that under it.
+ */
+function BlendRow({
+  component: { source, weight },
+  share,
+  byParts,
+  context: { category, userSpecs },
+}: {
+  component: BlendComponent;
+  /** Its fraction of the blend */
+  share: number;
+  byParts: boolean;
+  context: BlendContext;
+}) {
+  const isNamed = typeof source === "string";
+  const own = isNamed ? userSpecs.find(({ name }) => name === source) : undefined;
+  const builtIn = isNamed && own === undefined ? aliasTarget(source) : undefined;
+  const color = (own ?? builtIn)?.category ?? category;
+  const caption = isNamed ? undefined : source.listed.caption;
+
+  return (
+    <>
+      <div className="hover:bg-hov relative flex items-baseline justify-between gap-3 px-3 pt-1 pb-2">
+        <dt className="min-w-0 flex-1">
+          {!isNamed && specKindLabel(source.kind)}
+          {!isNamed && (
+            <span className="text-txt-sec text-xs">
+              {" "}
+              {["its own spec", caption].filter(Boolean).join(", ")}
+            </span>
+          )}
+          {isNamed &&
+            (builtIn ? (
+              <EntryLink href={builtInIngredientPath(source)}>{source}</EntryLink>
+            ) : (
+              source
+            ))}
+          {color && <ShareLine fraction={share} color={getCssColor(ingredientColor(color))} />}
+        </dt>
+        <Value value={weight} unit={byParts ? (weight === 1 ? "part" : "parts") : "%"} />
+        {byParts && (
+          <dd className="text-txt-sec w-10 shrink-0 text-right font-mono text-xs">
+            {formatSharePercent(share * 100)}%
+          </dd>
+        )}
+      </div>
+      {!isNamed && <dd className="pb-1 pl-4">{source.listed.list}</dd>}
+    </>
+  );
+}
+
+/** How to list a blend: a row for each ingredient in it, in the order given */
+function listBlend(spec: JsonObject, context: BlendContext): ListedSpec | undefined {
+  const byParts = "ByParts" in spec;
+  const given = byParts ? spec.ByParts : spec.ByPercentage;
+  if (!Array.isArray(given)) return undefined;
+  const components = given.map((component) => blendComponent(component, context));
+  if (!components.every((component) => component !== undefined)) return undefined;
+
+  const total = components.reduce((sum, { weight }) => sum + weight, 0);
+  const whole = byParts ? total : 100;
+  return {
+    caption: byParts ? `in parts, ${Number(total.toFixed(2))} in all` : "% of total weight",
+    list: (
+      <dl>
+        {components.map((component, i) => (
+          <BlendRow
+            key={i}
+            component={component}
+            share={whole > 0 ? component.weight / whole : 0}
+            byParts={byParts}
+            context={context}
+          />
+        ))}
+      </dl>
+    ),
+  };
+}
+
+/** What a kind of spec is called, e.g. "Nut" for a `NutSpec` */
+function specKindLabel(kind: string): string {
+  return specTypes.TaggedSpec?.fields?.[kind]?.label ?? kind;
+}
+
 /** A spec type and its fields, for one that has any */
 interface ListedType {
   type: SpecType;
@@ -376,16 +492,14 @@ interface ListedSpec {
 /**
  * How to list `spec`, of the type `kind`, or `undefined` if it can only be shown as JSON: one of a
  * type that the app doesn't know, or that isn't as its type has it.
- *
- * @todo So is a blend of other ingredients, a `CompositeSpec`.
  */
-function listSpec(kind: string, spec: unknown): ListedSpec | undefined {
+function listSpec(kind: string, spec: unknown, blend: BlendContext): ListedSpec | undefined {
   const type = specTypes[kind];
   if (type === undefined) return undefined;
 
   if (typeof spec === "string") {
     // One that is only a name, such as salt
-    const field = { label: specTypes.TaggedSpec?.fields?.[kind]?.label ?? kind, type: kind };
+    const field = { label: specKindLabel(kind), type: kind };
     const context = { caption: undefined, serving: "" };
     return {
       list: (
@@ -401,13 +515,13 @@ function listSpec(kind: string, spec: unknown): ListedSpec | undefined {
   if (!isJsonObject(spec) || type.fields === undefined) return undefined;
   const { fields } = type;
 
+  if (kind === "CompositeSpec") return listBlend(spec, blend);
   if (kind === "SweetenerSpec") {
     return {
       caption: DRY_WEIGHT_FIELD in spec ? undefined : "% of total weight",
       list: <SweetenerList spec={spec} type={type} fields={fields} />,
     };
   }
-  if (kind === "CompositeSpec") return undefined;
 
   const serving = servingText(spec);
   const caption = basisText(type, serving);
@@ -430,14 +544,19 @@ export function aliasTarget(target: string): IngredientSpecJson | undefined {
 }
 
 /** How to list the entry's spec: its own, or for an alias, that of the ingredient it names */
-function listEntry(entry: SpecEntryJson): ListedSpec | undefined {
+function listEntry(
+  entry: SpecEntryJson,
+  userSpecs: readonly IngredientSpecJson[],
+): ListedSpec | undefined {
   if (!isSpecEntryAlias(entry)) {
     const kind = specKindOf(entry);
-    return kind === undefined ? undefined : listSpec(kind, (entry as unknown as JsonObject)[kind]);
+    if (kind === undefined) return undefined;
+    const { category } = entry;
+    return listSpec(kind, (entry as unknown as JsonObject)[kind], { category, userSpecs });
   }
 
   const target = aliasTarget(entry.for);
-  const listed = target && listEntry(target);
+  const listed = target && listEntry(target, userSpecs);
   if (listed === undefined) return undefined;
   return {
     caption: listed.caption,
@@ -471,7 +590,14 @@ function displayEntry(entry: SpecEntryJson): object {
  * picked by a toggle at the right end of the header. The choice holds for every ingredient, and is
  * remembered. A spec that has no list shows its JSON alone; see {@link listSpec}.
  */
-export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
+export function IngredientSpec({
+  entry,
+  userSpecs = [],
+}: {
+  entry: SpecEntryJson;
+  /** The user's own specs that a blend can name; none for a built-in, made only of built-ins */
+  userSpecs?: readonly IngredientSpecJson[];
+}) {
   const [shownAs, setShownAs] = usePersistedState<SpecShownAs>(
     STORAGE_KEYS.ingredientSpecShownAs,
     SpecShownAs.List,
@@ -479,7 +605,7 @@ export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
   );
 
   const json = <JsonView data={displayEntry(entry)} {...JSON_VIEW_PROPS} />;
-  const listed = listEntry(entry);
+  const listed = listEntry(entry, userSpecs);
   if (listed === undefined) return <div data-testid="ingredient-spec">{json}</div>;
 
   const showsList = shownAs === SpecShownAs.List;
@@ -505,7 +631,7 @@ export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
         }
       />
       {showsList ? (
-        <div className="pt-0.5 pb-2 text-sm" data-testid="spec-list">
+        <div className="@container pt-0.5 pb-2 text-sm" data-testid="spec-list">
           {listed.list}
         </div>
       ) : (

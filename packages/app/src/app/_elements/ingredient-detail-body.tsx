@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   Category,
   Ingredient,
+  IngredientSpecJson,
   SpecEntryJson,
   isSpecEntryAlias,
   specEntryName,
@@ -114,9 +115,12 @@ function LearnMore({ entry }: { entry: SpecEntryJson }) {
  */
 export function IngredientDetailBody({
   entry,
+  userSpecs,
   persistKey,
 }: {
   entry: SpecEntryJson;
+  /** The user's own specs that the entry can name, if it's theirs; see {@link IngredientSpec} */
+  userSpecs?: readonly IngredientSpecJson[];
   persistKey: string;
 }) {
   const wasmResources = useSeededWasmResources()[STATE_VAL];
@@ -143,7 +147,7 @@ export function IngredientDetailBody({
             <ToolbarSpacer />
           </div>
         )}
-        <IngredientSpec entry={entry} />
+        <IngredientSpec entry={entry} userSpecs={userSpecs} />
         <LearnMore entry={entry} />
       </div>
       <div

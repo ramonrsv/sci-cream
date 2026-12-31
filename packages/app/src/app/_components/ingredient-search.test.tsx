@@ -289,6 +289,32 @@ describe("IngredientSearch", () => {
       expect(within(frame).getByTestId("panel-title")).toHaveTextContent("Composition");
     });
 
+    it("links a saved blend's ingredients, but not those that the user has a spec of", () => {
+      const savedBlend = {
+        name: "My Blend",
+        category: "Dairy",
+        CompositeSpec: {
+          ByParts: [
+            ["1% Milk", 3],
+            [savedFructose.name, 1],
+          ],
+        },
+      } as unknown as IngredientSpecJson;
+      const savedMilk = { ...savedFructose, name: "1% Milk" };
+
+      const { rerender } = render(<IngredientSearch savedSpecs={[savedFructose, savedBlend]} />);
+      fireEvent.click(screen.getByRole("button", { name: /My Blend/ }));
+      const list = screen.getByTestId("spec-list");
+      expect(
+        within(list)
+          .getAllByRole("link")
+          .map((link) => link.textContent),
+      ).toEqual(["1% Milk"]);
+
+      rerender(<IngredientSearch savedSpecs={[savedFructose, savedBlend, savedMilk]} />);
+      expect(within(list).queryByRole("link")).not.toBeInTheDocument();
+    });
+
     it("keeps the spec's list or JSON, as picked, from one entry to the next", () => {
       render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /1% Milk/ }));

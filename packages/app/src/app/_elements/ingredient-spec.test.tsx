@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import {
+  Category,
+  type IngredientSpecJson,
   type SpecEntryJson,
   allSpecEntries,
   isSpecEntryAlias,
@@ -12,6 +14,7 @@ import {
 
 import { specKindOf } from "@/lib/sci-cream/spec-docs";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 
 import { IngredientSpec } from "./ingredient-spec";
 
@@ -40,12 +43,13 @@ function rows(entry: SpecEntryJson): string[] {
   });
 }
 
-/** Spec types that have no list yet, and show only their JSON */
-const JSON_ONLY_KINDS = ["CompositeSpec"];
-
-/** How many values `value` holds at any depth, an empty object in it counting as one */
+/**
+ * How many values `value` holds at any depth, an empty object in it counting as one, and so does a
+ * blend's name of an ingredient with its weight
+ */
 function countValues(value: unknown): number {
   if (typeof value !== "object" || value === null) return 1;
+  if (Array.isArray(value) && typeof value[0] === "string") return 1;
   return Object.values(value).reduce<number>((sum, inner) => sum + (countValues(inner) || 1), 0);
 }
 
@@ -164,6 +168,61 @@ describe("IngredientSpec", () => {
     expect(rows(builtIn("Salt"))).toEqual(["Micro component Salt"]);
   });
 
+  it("lists a blend's ingredients by their parts, each with its share and a link to its page", () => {
+    expect(rows(builtIn("Underbelly General Purpose Stabilizer Blend"))).toEqual([
+      "Locust Bean Gum 4 parts",
+      "Guar Gum 2 parts",
+      "Lambda Carrageenan 1 part",
+    ]);
+    expect(screen.getByTestId("panel-caption")).toHaveTextContent("in parts, 7 in all");
+    for (const share of ["57.1%", "28.6%", "14.3%"]) {
+      expect(screen.getByText(share)).toBeInTheDocument();
+    }
+    expect(screen.getByRole("link", { name: "Guar Gum" })).toHaveAttribute(
+      "href",
+      "/ingredients/guar-gum",
+    );
+  });
+
+  it("lists a blend's ingredients by percentage, with one's own spec under it", () => {
+    expect(rows(builtIn("Joyful Nut Pistachio Butter"))).toEqual([
+      "Nut its own spec, % of total weight 99.99 %",
+      "Water 3 %",
+      "Protein 24.4 %",
+      "Fat 55.3 %",
+      "Saturated fat 6 %",
+      "Carbohydrate 16.7 %",
+      "Fiber 10 %",
+      "Sugars 5 %",
+      "Salt 0.01 %",
+    ]);
+    expect(screen.getByTestId("panel-caption")).toHaveTextContent("% of total weight");
+  });
+
+  it("links an ingredient of a blend only to the one it's made of", () => {
+    const parts = [
+      ["Sucrose", 60],
+      ["Fructose", 30],
+      ["Honeycomb", 10],
+    ];
+    const own = saved("SweetenerSpec", {}) as IngredientSpecJson;
+    const userSpecs = [
+      { ...own, name: "Fructose" },
+      { ...own, name: "Honeycomb", category: Category.Sweetener },
+    ];
+    const entry = saved("CompositeSpec", { ByPercentage: parts });
+    render(<IngredientSpec entry={entry} userSpecs={userSpecs} />);
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["Sucrose"]);
+
+    const lines = [...screen.getByTestId("spec-list").querySelectorAll<HTMLElement>(".share-line")];
+    expect(lines.map(({ dataset }) => dataset.share)).toEqual(["0.6", "0.3", "0.1"]);
+    // Each in the color of its category: the user's own fructose is in place of the built-in one
+    const colors = [Category.Sweetener, Category.Dairy, Category.Sweetener].map((category) =>
+      getCssColor(ingredientColor(category)),
+    );
+    expect(lines.map(({ style }) => style.backgroundColor)).toEqual(colors);
+  });
+
   it("lists an alias as the ingredient it names, with a link to it", () => {
     expect(rows(builtIn("Whole Milk"))).toEqual(["Fat 3.25 %"]);
     expect(screen.getByTestId("panel-caption")).toHaveTextContent("% of total weight");
@@ -179,8 +238,14 @@ describe("IngredientSpec", () => {
     expect(screen.getByRole("tree")).toHaveTextContent('"alias"');
   });
 
-  it("shows only the JSON of an alias of nothing built in, or of a type it doesn't know", () => {
-    const odd = [{ alias: "Mine", for: "Nothing" } as SpecEntryJson, saved("NewSpec", { fat: 1 })];
+  it("shows only the JSON of a spec that it can't read", () => {
+    const odd = [
+      { alias: "Mine", for: "Nothing" } as SpecEntryJson,
+      saved("NewSpec", { fat: 1 }),
+      saved("CompositeSpec", { ByParts: [["Sucrose"]] }),
+      saved("CompositeSpec", { ByParts: [[{ NewSpec: { fat: 1 } }, 1]] }),
+      saved("CompositeSpec", {}),
+    ];
     for (const entry of odd) {
       render(<IngredientSpec entry={entry} />);
       expect(screen.queryByTestId("spec-list")).not.toBeInTheDocument();
@@ -204,23 +269,16 @@ describe("IngredientSpec", () => {
     ]);
   });
 
-  it("lists every built-in spec but those of a type with only its JSON", () => {
+  it("lists every built-in spec, with a row for each of its values", () => {
     for (const entry of allSpecEntries) {
-      const { kind, spec } = shownSpec(entry);
+      const { spec } = shownSpec(entry);
       render(<IngredientSpec entry={entry} />);
-      const list = screen.queryByTestId("spec-list");
-      if (JSON_ONLY_KINDS.includes(kind)) {
-        expect(list, specEntryName(entry)).toBeNull();
-        expect(screen.queryByRole("radiogroup")).toBeNull();
-        expect(screen.getByRole("tree")).toBeInTheDocument();
-      } else {
-        // A row per value, named by its label: a name of the JSON's would have an underscore
-        const values = countValues(spec);
-        expect(list!.querySelectorAll("dd:not(:has(dl))"), specEntryName(entry)).toHaveLength(
-          values,
-        );
-        expect(list!.textContent, specEntryName(entry)).not.toMatch(/_|\{|undefined/);
-      }
+      const list = screen.getByTestId("spec-list");
+      // Each is named by its label: a name of the JSON's would have an underscore
+      expect(list.querySelectorAll("dl > div:not(:has(dl))"), specEntryName(entry)).toHaveLength(
+        countValues(spec),
+      );
+      expect(list.textContent, specEntryName(entry)).not.toMatch(/_|\{|undefined/);
       cleanup();
     }
   });
