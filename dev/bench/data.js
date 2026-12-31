@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798688219134,
+  "lastUpdate": 1798688226073,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -973599,6 +973599,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.23%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d70af9b4340fa42f2437cf7c666d76f4665277f9",
+          "message": "Show an ingredient's spec as a list by default\n\nAn ingredient's details showed its spec as JSON. Most now open as a\nlist of the fields given, by name and with their units, headed by\nwhat the numbers are of, such as the total weight or a label's\nserving. A toggle in the header shows the JSON, and the choice is\nkept for every ingredient.\n\nThe names and units come from the crate's spec-fields table. A field\nthe table doesn't have is shown as it is in the JSON. Sweeteners,\nblends, salt and aliases still show only their JSON, for now.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T21:09:59-05:00",
+          "tree_id": "94224d6a824c7ee979167e2aceac8235b8bc6d68",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d70af9b4340fa42f2437cf7c666d76f4665277f9"
+        },
+        "date": 1798688224859,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 98659,
+            "range": "±1.68%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 745670,
+            "range": "±1.31%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 73451,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1521939,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
           }
         ]
       }
