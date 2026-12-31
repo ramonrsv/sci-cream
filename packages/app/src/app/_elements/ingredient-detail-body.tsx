@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useId, useMemo, type ReactNode } from "react";
 import Link from "next/link";
 
 import {
@@ -22,7 +22,7 @@ import { builtInIngredientPath } from "@/lib/entry-paths";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
-import { specDocLinks } from "@/lib/sci-cream/spec-docs";
+import { specDocs } from "@/lib/sci-cream/spec-docs";
 
 /** Resolve an alias's target category from the embedded data, or `undefined` if not found */
 function aliasTargetCategory(target: string): Category | undefined {
@@ -64,22 +64,53 @@ export function IngredientMetaTags({ entry }: { entry: SpecEntryJson }) {
   );
 }
 
+/** A link to a page of documentation, over a line on what it covers */
+function DocLink({ href, title, about }: { href: string; title: string; about: ReactNode }) {
+  return (
+    <Link href={href} className="learn-more-link">
+      <span className="text-link block font-medium">{title}</span>
+      <span className="text-txt-sec block text-xs">{about}</span>
+    </Link>
+  );
+}
+
 /**
- * Crate documentation for the entry's spec type and the topics it involves; empty if unmapped.
- * The spec type's rustdoc page and the Reference's chapters both open in place.
+ * What to read about the entry: the Reference's chapters on what it involves, then the rustdoc page
+ * of its spec type, for every field it can have. Empty for an unrecognized spec type.
  */
-function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
-  const links = specDocLinks(entry);
-  if (links.length === 0) return null;
+function LearnMore({ entry }: { entry: SpecEntryJson }) {
+  const headingId = useId();
+  const docs = specDocs(entry);
+  if (docs === undefined) return null;
+
+  const { type, chapters } = docs;
+  const typeLink = (
+    <DocLink
+      href={type.href}
+      title="Every field of this spec"
+      about={
+        <>
+          Technical reference, <code>{type.kind}</code>
+        </>
+      }
+    />
+  );
+  if (chapters.length === 0) return <div className="data-card mt-3">{typeLink}</div>;
 
   return (
-    <p className="text-secondary mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-      {links.map(({ label, href }) => (
-        <Link key={href} href={href} className="standalone-link">
-          {label}
-        </Link>
-      ))}
-    </p>
+    <section className="data-card mt-3" aria-labelledby={headingId}>
+      <h3 id={headingId} className="px-3 pt-2.5 pb-1 text-sm font-semibold">
+        Learn more
+      </h3>
+      <ul>
+        {chapters.map((chapter) => (
+          <li key={chapter.href}>
+            <DocLink {...chapter} />
+          </li>
+        ))}
+        <li className="border-brd mt-1 border-t">{typeLink}</li>
+      </ul>
+    </section>
   );
 }
 
@@ -119,7 +150,7 @@ export function IngredientDetailBody({
           </div>
         )}
         <IngredientSpec entry={entry} />
-        <SpecDocLinks entry={entry} />
+        <LearnMore entry={entry} />
       </div>
       <div
         className="flex max-w-65 min-w-50 flex-1 basis-35 flex-col"

@@ -89,10 +89,10 @@ guideShot("detail", async ({ page }) => {
       { label: "B", target: detail.getByTestId("detail-panel-actions"), placement: "top-right" },
       { label: "C", target: detail.getByTestId("ingredient-parts") },
       { label: "D", target: detail.getByTestId("ingredient-spec"), placement: "left" },
-      // The spec's documentation, under the spec
+      // What to read about the spec, under it
       {
         label: "E",
-        target: detail.locator("[data-testid=ingredient-spec] + p"),
+        target: detail.getByRole("region", { name: "Learn more" }),
         placement: "bottom-left",
       },
       {

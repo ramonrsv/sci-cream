@@ -1149,6 +1149,12 @@ body {
     @apply text-link hover:underline;
   }
 
+  /* A link filling a row of a "Learn more" card: its title, over a line on what it covers. */
+  .learn-more-link {
+    @apply block px-3 py-1.5 text-sm;
+    @apply hover:bg-hov focus-visible:bg-hov focus-visible:outline-none;
+  }
+
   /* A link between pages that reads as secondary text until hovered, beside a page's own links. */
   .quiet-link {
     @apply text-txt-sec hover:text-txt-prim text-sm hover:underline;

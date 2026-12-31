@@ -10,12 +10,22 @@ import { verifyDefined } from "@/lib/util";
 /** The crate's rustdoc, which the app hosts for the build it deploys. */
 const DOCS_BASE = "/rustdoc/sci_cream";
 
-/** A documentation link shown beneath an entry's spec */
-export interface SpecDocLink {
-  /** Link text */
-  label: string;
-  /** A page of the hosted rustdoc, or a chapter of the Reference */
+/** A chapter of the Reference, or a section of one, shown beneath an entry's spec */
+export interface SpecDocChapter {
+  /** Its name in plain words, which can differ from its heading */
+  title: string;
+  /** What it covers, in a short line */
+  about: string;
+  /** Its route in the Reference */
   href: string;
+}
+
+/** The documentation shown beneath an entry's spec */
+export interface SpecDocs {
+  /** The entry's spec type, and its page of the hosted rustdoc */
+  type: { kind: string; href: string };
+  /** The Reference chapters on what the entry involves */
+  chapters: SpecDocChapter[];
 }
 
 /**
@@ -42,25 +52,92 @@ const SPEC_TYPE_PAGES: Readonly<Record<string, string>> = {
   SweetenerSpec: "specs/sweetener/struct.SweetenerSpec.html",
 };
 
+/** The value that the entry's spec body holds at the given dotted path, `undefined` if none */
+function valueAt(entry: SpecEntryJson, path: string): unknown {
+  const kind = specKindOf(entry);
+  let node: unknown = kind === undefined ? undefined : (entry as Record<string, unknown>)[kind];
+  for (const segment of path.split(".")) {
+    if (typeof node !== "object" || node === null) return undefined;
+    node = (node as Record<string, unknown>)[segment];
+  }
+  return node;
+}
+
+const LIST_FORMAT = new Intl.ListFormat("en", { type: "conjunction" });
+
+/**
+ * The names that the entry's spec body gives a value at `path`, listed as in a sentence, or
+ * `undefined` if none has a section of the Reference, as `other` has none.
+ */
+function listSections(entry: SpecEntryJson, path: string): string | undefined {
+  const names = Object.keys(valueAt(entry, path) ?? {}).filter((name) => referenceAnchorUrl(name));
+  return names.length === 0 ? undefined : LIST_FORMAT.format(names);
+}
+
+/** A chapter's title, and what it covers, which can name what the entry holds */
+interface ChapterText {
+  title: string;
+  about: string | ((entry: SpecEntryJson) => string);
+}
+
 /**
  * Chapters and sections of the Reference (`sci_cream::docs`), keyed by their headings' anchors.
  * Add one here first, then point a {@link SPEC_DOC_RULES} rule at it.
  */
 const REFERENCE_CHAPTERS = {
-  sweeteners: "Sweeteners",
-  sugars: "Sugars",
-  polyols: "Polyols",
-  "artificial-sweeteners": "Artificial Sweeteners",
-  fibers: "Fibers",
-  "glucose-syrups-and-powders": "Glucose Syrups",
-  dairy: "Dairy",
-  "freezing-point-depression": "Freezing Point Depression",
-  "pac-afp-fpdf-se": "PAC, AFP, FPDF, SE",
-  "absolute-pac": "Absolute PAC",
-  stabilizers: "Stabilizers",
-  emulsifiers: "Emulsifiers",
-  cocoa: "Cocoa",
-} as const satisfies Record<string, string>;
+  sweeteners: { title: "Sweeteners", about: "What they do, and how sweetness is measured" },
+  sugars: {
+    title: "Sugars",
+    about: (entry) => {
+      const names = listSections(entry, "sweeteners.sugars");
+      return names
+        ? `How the common ones differ, including ${names}`
+        : "How the common ones differ";
+    },
+  },
+  polyols: {
+    title: "Polyols",
+    about: (entry) => {
+      const names = listSections(entry, "sweeteners.polyols");
+      return names
+        ? `Sugar alcohols, including ${names}`
+        : "Sugar alcohols, most with fewer calories than sugar";
+    },
+  },
+  "artificial-sweeteners": {
+    title: "Artificial sweeteners",
+    about: (entry) => {
+      const names = listSections(entry, "sweeteners.artificial");
+      return names
+        ? `Sweeteners that add no bulk, including ${names}`
+        : "Sweeteners that add no bulk";
+    },
+  },
+  fibers: { title: "Fibers", about: "Inulin and oligofructose, which can replace fat and sugar" },
+  "glucose-syrups-and-powders": {
+    title: "Glucose syrups",
+    about: "How they're made from starch, and what the DE number means",
+  },
+  dairy: { title: "Dairy", about: "What milk fat and the other milk solids each do" },
+  "freezing-point-depression": {
+    title: "Freezing point depression",
+    about: "How sugars, alcohol, and salts keep some of the water from freezing",
+  },
+  "pac-afp-fpdf-se": {
+    title: "Anti-freezing power (PAC)",
+    about: "Power to lower the freezing point, compared with table sugar",
+  },
+  "absolute-pac": {
+    title: "Absolute PAC",
+    about: "Anti-freezing power relative to the water in a mix",
+  },
+  stabilizers: { title: "Stabilizers", about: "Thickening a mix, and keeping ice crystals small" },
+  emulsifiers: {
+    title: "Emulsifiers",
+    about: "Smaller air cells, a smoother texture, and slower melting",
+  },
+  cocoa: { title: "Cocoa", about: "What cocoa butter and the other cocoa solids each do" },
+} as const satisfies Record<string, ChapterText>;
 
 /** Anchor of a chapter, or section, in {@link REFERENCE_CHAPTERS} */
 type ReferenceAnchor = keyof typeof REFERENCE_CHAPTERS;
@@ -87,15 +164,10 @@ function ofKind(...kinds: string[]): SpecDocRule["when"] {
 
 /** Matches entries whose spec body holds a non-empty value at the given dotted path */
 function hasPath(path: string): SpecDocRule["when"] {
-  const segments = path.split(".");
-  return (entry, kind) => {
-    let node: unknown = kind === undefined ? undefined : (entry as Record<string, unknown>)[kind];
-    for (const segment of segments) {
-      if (typeof node !== "object" || node === null) return false;
-      node = (node as Record<string, unknown>)[segment];
-    }
-    if (node === undefined || node === null) return false;
-    return typeof node !== "object" || Object.keys(node).length > 0;
+  return (entry) => {
+    const value = valueAt(entry, path);
+    if (value === undefined || value === null) return false;
+    return typeof value !== "object" || Object.keys(value).length > 0;
   };
 }
 
@@ -118,7 +190,11 @@ const SPEC_DOC_RULES: readonly SpecDocRule[] = [
   { when: hasPath("sweeteners.sugars"), chapters: ["sugars"] },
   { when: hasPath("sweeteners.polyols"), chapters: ["polyols"] },
   { when: hasPath("sweeteners.artificial"), chapters: ["artificial-sweeteners"] },
-  { when: hasPath("fiber"), chapters: ["fibers"] },
+  {
+    // The chapter is on fibers as ingredients, not those a fruit or nut holds
+    when: (entry, kind) => kind === "SweetenerSpec" && hasPath("fiber")(entry, kind),
+    chapters: ["fibers"],
+  },
   {
     when: nameMatches(/glucose (syrup|powder)|maltodextrin|hfcs|high fructose corn syrup/i),
     chapters: ["glucose-syrups-and-powders"],
@@ -135,23 +211,27 @@ export function specKindOf(entry: SpecEntryJson): string | undefined {
 }
 
 /**
- * Documentation links for an entry: its spec type's rustdoc page, then the Reference chapters
- * every matching {@link SPEC_DOC_RULES} rule contributes. Empty for an unrecognized spec type.
+ * Documentation for an entry: its spec type's rustdoc page, and the Reference chapters every
+ * matching {@link SPEC_DOC_RULES} rule contributes. `undefined` for an unrecognized spec type.
  */
-export function specDocLinks(entry: SpecEntryJson): SpecDocLink[] {
+export function specDocs(entry: SpecEntryJson): SpecDocs | undefined {
   const kind = specKindOf(entry);
   const page = kind === undefined ? undefined : SPEC_TYPE_PAGES[kind];
-  if (kind === undefined || page === undefined) return [];
+  if (kind === undefined || page === undefined) return undefined;
 
-  const chapters = SPEC_DOC_RULES.filter((rule) => rule.when(entry, kind)).flatMap(
+  const anchors = SPEC_DOC_RULES.filter((rule) => rule.when(entry, kind)).flatMap(
     (rule) => rule.chapters,
   );
 
-  return [
-    { label: kind, href: `${DOCS_BASE}/${page}` },
-    ...[...new Set(chapters)].map((anchor) => ({
-      label: REFERENCE_CHAPTERS[anchor],
-      href: referenceHref(anchor),
-    })),
-  ];
+  return {
+    type: { kind, href: `${DOCS_BASE}/${page}` },
+    chapters: [...new Set(anchors)].map((anchor) => {
+      const { title, about }: ChapterText = REFERENCE_CHAPTERS[anchor];
+      return {
+        title,
+        about: typeof about === "string" ? about : about(entry),
+        href: referenceHref(anchor),
+      };
+    }),
+  };
 }

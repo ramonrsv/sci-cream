@@ -70,7 +70,7 @@ does.
 - **B**: the actions: add it to the recipe, open its page, and share it.
 - **C**: what 100 g of it is made of.
 - **D**: how the app defines it.
-- **E**: the documentation of that definition.
+- **E**: what to read about it.
 - **F**: its composition, property by property.
 - **G**: notes on all the ingredients in its group.
 - **H**: notes on this ingredient.
@@ -91,9 +91,10 @@ lists them by name, and the line above the list says what they are of, such as t
 a label's serving. **JSON** shows the same definition in the form the calculator reads. Sweeteners,
 blends, salt and aliases show only their JSON for now.
 
-Under the definition, the links (E) open the documentation of that kind of definition in the
-[API](/rustdoc/sci_cream/index.html), and the chapters of the [Reference](/docs/reference) on what
-it holds, such as sugars or cocoa.
+**Learn more** (E) leads to the documentation: the chapters of the
+[Reference](/docs/reference) on what the definition holds, such as sugars or cocoa, each with a line
+on what it covers, and last, every field of that kind of definition in the
+[API](/rustdoc/sci_cream/index.html).
 
 The composition (F) is everything the app works out from the definition, from energy to PAC, per
 100 g of the ingredient: amounts in grams, and energy in kcal. Its gear chooses which properties it

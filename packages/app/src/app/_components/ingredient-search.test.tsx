@@ -256,7 +256,7 @@ describe("IngredientSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Fructose/ }));
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
 
-      const typeLink = within(detailPanel).getByRole("link", { name: "SweetenerSpec" });
+      const typeLink = within(detailPanel).getByRole("link", { name: /SweetenerSpec/ });
       expect(typeLink).toHaveAttribute(
         "href",
         "/rustdoc/sci_cream/specs/sweetener/struct.SweetenerSpec.html",
@@ -264,9 +264,20 @@ describe("IngredientSearch", () => {
       // Both are in the app shell, the API docs in its frame, so both open in place
       expect(typeLink).not.toHaveAttribute("target");
 
-      const chapterLink = within(detailPanel).getByRole("link", { name: "Sweeteners" });
+      const learnMore = within(detailPanel).getByRole("region", { name: "Learn more" });
+      const chapterLink = within(learnMore).getByRole("link", { name: /^Sweeteners/ });
+      expect(chapterLink).toHaveTextContent("What they do, and how sweetness is measured");
       expect(chapterLink).toHaveAttribute("href", "/docs/reference/sweeteners");
       expect(chapterLink).not.toHaveAttribute("target");
+    });
+
+    it("shows the spec type's link alone when no chapter applies", () => {
+      const { container } = render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /Whole Milk/ }));
+      const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
+
+      expect(within(detailPanel).getByRole("link", { name: /AliasSpec/ })).toBeVisible();
+      expect(within(detailPanel).queryByText("Learn more")).not.toBeInTheDocument();
     });
 
     it("renders the CompositionView alongside the spec", () => {
