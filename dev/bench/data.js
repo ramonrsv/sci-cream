@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798687426305,
+  "lastUpdate": 1798687579429,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1123592,6 +1123592,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "29dd23151e34407e6c70f0bcd7a36a51e875a81d",
+          "message": "Wait for images in the docs visual tests\n\nGrowing the viewport brings lazy images into view, and the capture\ndidn't wait for them. On a busy machine, the first frame of the Getting\nStarted page could miss one, leaving no time for two stable frames.\n\nWait until each visible image is decoded, except the masked badges,\nwhich depend on outside hosts.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:09:54-05:00",
+          "tree_id": "6bf4c0c45597ac32a116b1b63b090dcd32919d46",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/29dd23151e34407e6c70f0bcd7a36a51e875a81d"
+        },
+        "date": 1798687577987,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.9,
+            "range": "11.34",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.67,
+            "range": "7.41",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.65,
+            "range": "7.41",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162,
+            "range": "15.87",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162,
+            "range": "15.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 75.5,
+            "range": "11.24",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.84,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6561.3,
+            "range": "9.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1336.33,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6728,
+            "range": "9.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7549.2,
+            "range": "32.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1589.84,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "37.85",
             "unit": "ms"
           }
         ]
