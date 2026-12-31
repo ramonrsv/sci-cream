@@ -31,6 +31,12 @@ export const RAIL_NAV_ICON_SIZE = 14;
 /** Icon size (px) for a data file intro's disclosure chevron, under its `text-sm` label. */
 export const FILE_INTRO_ICON_SIZE = 14;
 
+/**
+ * Least width of a tile of an ingredient's figures on its page, so short ones like PAC and Fats
+ * come out even. Five this wide stay on one line in the 294px a 360px phone leaves them.
+ */
+export const INGREDIENT_FIGURE_MIN_W = "*:min-w-13";
+
 /** Icon size (px) for the arrows and marks in the bar over a phone's full-screen side. */
 export const PHONE_BAR_ICON_SIZE = 18;
 

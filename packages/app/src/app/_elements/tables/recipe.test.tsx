@@ -31,6 +31,7 @@ import { RetainedStateContext } from "@/lib/hooks/use-retained-state";
 
 import {
   Category,
+  type CompKey,
   TsCategory,
   Ingredient,
   into_ingredient_from_spec,
@@ -349,25 +350,23 @@ describe("RecipeEditor", () => {
   }
 
   /**
-   * A stand-in for a resolved WASM `Ingredient`, with the built-in `name`'s category, and a fresh
-   * copy of its composition on each read, as the real getter gives; `free` is a no-op.
+   * A stand-in for a resolved WASM `Ingredient`, with the built-in `name`'s category and the values
+   * of its composition; `free` is a no-op.
    */
   const stubIngredient = (name: string) => {
-    /** Reads `field` of the built-in, freeing it after */
-    const read = <K extends "category" | "composition">(field: K): Ingredient[K] => {
+    /** What `read` gives for the built-in, freeing it after */
+    const readBuiltIn = <T,>(read: (builtIn: Ingredient) => T): T => {
       const builtIn = wasmResources.wasmBridge.get_ingredient_by_name(name);
       try {
-        return builtIn[field];
+        return read(builtIn);
       } finally {
         builtIn.free();
       }
     };
     return {
       name,
-      category: read("category"),
-      get composition() {
-        return read("composition");
-      },
+      category: readBuiltIn((builtIn) => builtIn.category),
+      get_comp: (key: CompKey) => readBuiltIn((builtIn) => builtIn.get_comp(key)),
       free: () => {},
     } as unknown as Ingredient;
   };

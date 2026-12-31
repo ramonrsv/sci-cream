@@ -44,7 +44,10 @@ const EMULSIFIER_PARTS = [
   CompKey.Polysorbate80,
 ] as const;
 
-/** The figures a row's details show per 100 g of its ingredient, by its category, in order */
+/**
+ * The figures a row's details show per 100 g of its ingredient, by its category, in order.
+ * The ingredient's page shows the same ones.
+ */
 export const ROW_DETAIL_KEYS: Record<Category, readonly RowDetailEntry[]> = {
   [Category.Dairy]: [
     CompKey.TotalFats,

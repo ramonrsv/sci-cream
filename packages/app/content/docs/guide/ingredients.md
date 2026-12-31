@@ -85,6 +85,10 @@ alcohol and water. It shows only the parts the ingredient has, and milk's own su
 solids, not as sweeteners. Here 30% Milk Chocolate is milk solids, cocoa solids and sweeteners, and
 2% other solids.
 
+Under the bar are a few of its figures per 100 g, the same ones as in
+[a recipe row's details](/docs/guide/recipe-editor#row-details), chosen for its category. Hovering
+over a figure shows its full name.
+
 The definition (D) is the ingredient as the app holds it: a few figures, such as a milk's fat, or a
 chocolate's cocoa and milk solids and its sugars, from which the app works out the rest. **Spec**
 lists them by name, and the line above the list says what they are of, such as the total weight, or

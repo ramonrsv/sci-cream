@@ -14,15 +14,13 @@ import {
   Trash2,
 } from "lucide-react";
 
-import { CompKey, comp_key_as_long_str, comp_key_as_short_str } from "@workspace/sci-cream";
-
 import { CategoryDot, ingredientCategory } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
+import { FigureTiles, ingredientFigures } from "@/app/_elements/ingredient-figures";
 import { IngredientPicker } from "@/app/_elements/ingredient-picker";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { formatCompositionValue } from "@/lib/comp-value-format";
 import { IngredientRow, isLockable } from "@/lib/recipe/recipe";
-import { rowDetailKeys } from "@/lib/recipe/row-detail-keys";
 import { ShareLine } from "@/app/_elements/share-bar";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { RECIPE_EDITOR_ICON_SIZE } from "@/lib/styles/sizes";
@@ -441,41 +439,19 @@ function EditorRowDetails({
 
 /**
  * A few of the row ingredient's figures per 100 g, from its WASM `Composition`, the figures that
- * matter most for its category, see {@link rowDetailKeys}, each with its full name on hover.
+ * matter most for its category, see {@link ingredientFigures}, each with its full name on hover.
  */
 function RowDetailFigures({ row }: { row: IngredientRow }) {
-  const [figures] = useState(() => {
-    // The getter hands back a copy of the WASM object, so it is read once and freed.
-    const ingredient = row.ingredient;
-    if (ingredient === undefined) return [];
-    const composition = ingredient.composition;
-    try {
-      const get = (key: CompKey) => composition.get(key);
-      return rowDetailKeys(ingredientCategory(ingredient), get).map((key) => ({
-        key,
-        label: comp_key_as_short_str(key),
-        name: comp_key_as_long_str(key),
-        value: formatCompositionValue(get(key)),
-      }));
-    } finally {
-      composition.free();
-    }
-  });
+  const [figures] = useState(() => (row.ingredient ? ingredientFigures(row.ingredient) : []));
 
   if (figures.length === 0) return null;
   return (
     <div>
-      <div
-        className="grid grid-cols-5 gap-1 text-xs"
-        data-testid={`recipe-row-${row.index}-figures`}
-      >
-        {figures.map(({ key, label, name, value }) => (
-          <div key={key} className="bg-surface rounded-md px-1.5 py-1" title={name}>
-            <div className="text-secondary truncate">{label}</div>
-            <div className="text-txt-prim font-mono">{value.trim()}</div>
-          </div>
-        ))}
-      </div>
+      <FigureTiles
+        figures={figures}
+        className="grid grid-cols-5"
+        testId={`recipe-row-${row.index}-figures`}
+      />
       <div className="text-secondary mt-1 text-xs">Per 100 g of the ingredient</div>
     </div>
   );

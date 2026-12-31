@@ -14,6 +14,7 @@ import {
 
 import { CategoryTag } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
+import { IngredientFigures } from "@/app/_elements/ingredient-figures";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { IngredientSpec, aliasTarget } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
@@ -110,8 +111,9 @@ function LearnMore({ entry }: { entry: SpecEntryJson }) {
 }
 
 /**
- * Shared body of an ingredient detail view: what 100 g of it is made of over its spec, beside the
- * resolved composition. Used by the ingredient-search detail panel and the share viewer.
+ * Shared body of an ingredient detail view: what 100 g of it is made of and a few of its figures,
+ * over its spec, beside the resolved composition. Used by the ingredient-search detail panel and
+ * the share viewer.
  */
 export function IngredientDetailBody({
   entry,
@@ -140,7 +142,10 @@ export function IngredientDetailBody({
     <div className="@container flex flex-wrap items-start gap-6">
       <div className="min-w-50 flex-1 basis-65">
         {ingredient ? (
-          <IngredientParts composition={ingredient.composition} />
+          <>
+            <IngredientParts composition={ingredient.composition} />
+            <IngredientFigures ingredient={ingredient} />
+          </>
         ) : (
           /* Reserve the adjacent view's toolbar height so the spec lines up with it. */
           <div className="hidden @[484px]:block">
