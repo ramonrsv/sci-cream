@@ -88,9 +88,13 @@ guideShot("detail", async ({ page }) => {
       { label: "A", target: metaRow(detail).locator("> *").first() },
       { label: "B", target: detail.getByTestId("detail-panel-actions"), placement: "top-right" },
       { label: "C", target: detail.getByTestId("ingredient-parts") },
-      { label: "D", target: detail.locator(".json-view"), placement: "left" },
+      { label: "D", target: detail.getByTestId("ingredient-spec"), placement: "left" },
       // The spec's documentation, under the spec
-      { label: "E", target: detail.locator(".json-view + p"), placement: "bottom-left" },
+      {
+        label: "E",
+        target: detail.locator("[data-testid=ingredient-spec] + p"),
+        placement: "bottom-left",
+      },
       {
         label: "F",
         target: detail.getByTestId("ingredient-composition-frame"),

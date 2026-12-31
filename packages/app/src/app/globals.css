@@ -1467,6 +1467,11 @@ body {
   @apply border-brd bg-surface;
 }
 
+/* In a panel, which frames it, only a line sets it off from the header. */
+.data-card > .json-view {
+  @apply mt-1 rounded-none border-0 border-t;
+}
+
 /* One step per level; `ch` is one monospace character, so 2ch matches `JSON.stringify(…, 2)`. */
 .json-view [role="treeitem"] {
   padding: 0 0 0 2ch;

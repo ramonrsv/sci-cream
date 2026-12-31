@@ -22,6 +22,7 @@ export const STORAGE_KEYS = {
   calculatorProfile: "calculator-profile",
   groupBy: "group-by",
   batchSize: "batch-size", // Set in the recipe editor, kept by Balance
+  ingredientSpecShownAs: "ingredient-spec-shown-as", // List or JSON, for every ingredient's details
   recentIngredients: "recent-ingredients", // Names picked last in the recipe editor, newest first
   trackingOptOut: "tracking-opt-out", // Caches the signed-in user's opt-out of Vercel's analytics
 

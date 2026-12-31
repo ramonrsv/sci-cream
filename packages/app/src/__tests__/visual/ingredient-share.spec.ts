@@ -24,7 +24,7 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
 test.describe("Visual Regression: Ingredient Share Viewer", () => {
   test("built-in ingredient page", async ({ page }) => {
     await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
-    await expect(page.getByTestId("panel-title")).toHaveText("Composition");
+    await expect(page.getByTestId("panel-title")).toHaveText(["Spec", "Composition"]);
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect
@@ -39,7 +39,8 @@ test.describe("Visual Regression: Ingredient Share Viewer", () => {
       if (dark) await page.emulateMedia({ colorScheme: "dark" });
       await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
 
-      const header = page.getByTestId("panel-header");
+      const composition = page.getByTestId("ingredient-composition-frame");
+      const header = composition.getByTestId("panel-header");
       await expect.soft(header).toHaveScreenshot(`ingredient-page-composition-header${theme}.png`);
 
       await header.getByTestId("panel-settings-button").click();

@@ -25,6 +25,7 @@ describe("IngredientShareViewer", () => {
 
     expect(html).toContain("Cocoa Powder, 10/12% Fat");
     expect(html).toContain(">Cocoa Butter</td>");
+    expect(html).toContain("<dt>Cocoa butter</dt>");
     expect(html).not.toContain("No composition available.");
   });
 
@@ -41,10 +42,11 @@ describe("IngredientShareViewer", () => {
   });
 
   it("shows its spec, its composition, and its notes", () => {
-    const { container } = render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+    render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
 
-    expect(container).toHaveTextContent("cocoa_butter");
-    expect(screen.getByTestId("panel-title")).toHaveTextContent("Composition");
+    expect(screen.getByTestId("spec-list")).toHaveTextContent("Cocoa butter");
+    const composition = screen.getByTestId("ingredient-composition-frame");
+    expect(within(composition).getByTestId("panel-title")).toHaveTextContent("Composition");
     expect(screen.getByText(/a typical grade used in commercial products/)).toBeVisible();
   });
 

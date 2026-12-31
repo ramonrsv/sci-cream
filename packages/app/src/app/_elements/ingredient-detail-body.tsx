@@ -2,7 +2,6 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { JsonView } from "react-json-view-lite";
 
 import {
   allSpecEntries,
@@ -16,13 +15,13 @@ import {
 import { CategoryTag } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
+import { IngredientSpec } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { builtInIngredientPath } from "@/lib/entry-paths";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
-import { JSON_VIEW_PROPS } from "@/lib/styles/json-view";
 import { specDocLinks } from "@/lib/sci-cream/spec-docs";
 
 /** Resolve an alias's target category from the embedded data, or `undefined` if not found */
@@ -66,19 +65,6 @@ export function IngredientMetaTags({ entry }: { entry: SpecEntryJson }) {
 }
 
 /**
- * Strip an entry down to what the spec view shows: the EntitySearch `_source` tag is internal, and
- * the `comments` field renders separately under the spec via `Markdown`.
- */
-function displayEntry(entry: SpecEntryJson): object {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { _source, comments, ...display } = entry as SpecEntryJson & {
-    _source?: unknown;
-    comments?: unknown;
-  };
-  return display;
-}
-
-/**
  * Crate documentation for the entry's spec type and the topics it involves; empty if unmapped.
  * The spec type's rustdoc page and the Reference's chapters both open in place.
  */
@@ -98,8 +84,8 @@ function SpecDocLinks({ entry }: { entry: SpecEntryJson }) {
 }
 
 /**
- * Shared body of an ingredient detail view: what 100 g of it is made of over its JSON spec, beside
- * the resolved composition. Used by the ingredient-search detail panel and the share viewer.
+ * Shared body of an ingredient detail view: what 100 g of it is made of over its spec, beside the
+ * resolved composition. Used by the ingredient-search detail panel and the share viewer.
  */
 export function IngredientDetailBody({
   entry,
@@ -127,12 +113,12 @@ export function IngredientDetailBody({
         {ingredient ? (
           <IngredientParts composition={ingredient.composition} />
         ) : (
-          /* Reserve the adjacent view's toolbar height so the JSON spec lines up with it. */
+          /* Reserve the adjacent view's toolbar height so the spec lines up with it. */
           <div className="hidden @[484px]:block">
             <ToolbarSpacer />
           </div>
         )}
-        <JsonView data={displayEntry(entry)} {...JSON_VIEW_PROPS} />
+        <IngredientSpec entry={entry} />
         <SpecDocLinks entry={entry} />
       </div>
       <div

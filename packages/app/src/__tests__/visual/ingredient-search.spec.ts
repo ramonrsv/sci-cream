@@ -40,7 +40,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
       .toHaveScreenshot("ingredient-search-active-list-item.png");
   });
 
-  test("ingredient selected - detail panel with JSON spec and composition", async ({ page }) => {
+  test("ingredient selected - detail panel with spec and composition", async ({ page }) => {
     await goToIngredientsPage(page);
     await selectIngredientByName(page, "Sealtest 3.25% Milk");
 
@@ -49,7 +49,7 @@ test.describe("Visual Regression: Ingredient Search", () => {
 
     const detailPanel = page.locator(".search-detail-panel");
     // The 'comments' field is removed; the full text renders as a paragraph below
-    await expect(detailPanel.getByRole("tree")).not.toContainText("comments");
+    await expect(detailPanel.getByTestId("ingredient-spec")).not.toContainText("comments");
     // The reference footnote links its title. Scoped to the comments prose because the
     // spec's rustdoc links sit in the same panel.
     await expect(detailPanel.locator(".prose").getByRole("link")).toBeVisible();

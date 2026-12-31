@@ -69,10 +69,13 @@ const savedFructose: IngredientSpecJson = {
 };
 
 /**
- * The detail panel's JSON spec viewer. Its `textContent` runs the tokens together;
- * `"name":"x"`with no space — since the viewer spaces them with margins rather than text.
+ * The detail panel's JSON spec viewer, picked first where the spec opens as a list. Its
+ * `textContent` runs the tokens together; `"name":"x"`with no space — since the viewer spaces them
+ * with margins rather than text.
  */
 function specTree(container: HTMLElement): HTMLElement {
+  const jsonButton = screen.queryByRole("radio", { name: "JSON" });
+  if (jsonButton) fireEvent.click(jsonButton);
   return container.querySelector(".search-detail-panel [role='tree']") as HTMLElement;
 }
 
@@ -266,12 +269,24 @@ describe("IngredientSearch", () => {
       expect(chapterLink).not.toHaveAttribute("target");
     });
 
-    it("renders the CompositionView alongside the JSON spec", () => {
+    it("renders the CompositionView alongside the spec", () => {
       const { container } = render(<IngredientSearch />);
       fireEvent.click(screen.getByRole("button", { name: /1% Milk/ }));
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
       // CompositionView heads its table with a panel header named Composition
-      expect(within(detailPanel).getByTestId("panel-title")).toHaveTextContent("Composition");
+      const frame = within(detailPanel).getByTestId("ingredient-composition-frame");
+      expect(within(frame).getByTestId("panel-title")).toHaveTextContent("Composition");
+    });
+
+    it("keeps the spec's list or JSON, as picked, from one entry to the next", () => {
+      render(<IngredientSearch />);
+      fireEvent.click(screen.getByRole("button", { name: /1% Milk/ }));
+      expect(screen.getByTestId("spec-list")).toHaveTextContent("Fat1 %");
+
+      fireEvent.click(screen.getByRole("radio", { name: "JSON" }));
+      fireEvent.click(screen.getByRole("button", { name: /70% Dark Chocolate/ }));
+      expect(screen.queryByTestId("spec-list")).not.toBeInTheDocument();
+      expect(screen.getByTestId("ingredient-spec")).toHaveTextContent('"cocoa_solids":70');
     });
   });
 
@@ -643,7 +658,8 @@ describe("IngredientSearch", () => {
 
       // Composition table re-rendered, proving the read hit a live object.
       const detailPanel = document.querySelector(".search-detail-panel") as HTMLElement;
-      expect(within(detailPanel).getByTestId("panel-title")).toHaveTextContent("Composition");
+      const frame = within(detailPanel).getByTestId("ingredient-composition-frame");
+      expect(within(frame).getByTestId("panel-title")).toHaveTextContent("Composition");
     });
   });
 });
