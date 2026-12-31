@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798724419917,
+  "lastUpdate": 1798724425078,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1193021,6 +1193021,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/08f7bf83634e77cca0ba798acd3949b39a6eae40"
         },
         "date": 1798723747949,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 844.46,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2938.54,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8a9861ba75578915b0661c788ba8f580b768c9bb",
+          "message": "Test how each kind of ingredient spec looks\n\nA screenshot of the spec's card on the page of one built-in ingredient\nof each spec type, and of an alias. A blend and a sweetener have one for\neach way that their list is laid out. The JSON has one as well, since\nthe other screenshots now show the list.\n\nA test checks that every spec type has an example, so that a new type\nfails it until it has one.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T08:19:19-05:00",
+          "tree_id": "6a74a828cfd2efaee12fc41c3ad7761dbaad5a00",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8a9861ba75578915b0661c788ba8f580b768c9bb"
+        },
+        "date": 1798724424211,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
