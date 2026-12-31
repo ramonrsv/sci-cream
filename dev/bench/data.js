@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798683602369,
+  "lastUpdate": 1798683607564,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1183461,6 +1183461,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2908.8,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd1da3f62f9db7d861cba6d219cca45bac9a076b",
+          "message": "Serve each spec field's label, unit, and default\n\nThe app can't show a spec's fields well from their names alone. Their\nlabels, units, bases, and defaults are in the JSON schema of the specs,\nbut most of it only validates or documents them, too much for a page.\n\n`gen:spec-fields` cuts the schema down to those, by type and field, as\n`specTypes` in a new entry of the package, `./spec-fields`, that loads\nno WASM. It reads the schema's tracked snapshot, so needs no compiling.\nA label it can't find, or an unknown unit or basis, is an error.\n\n`gen:spec-fields:check` runs in CI, and a test finds how to show every\nfield of the built-in ingredients.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:01:26-05:00",
+          "tree_id": "8578431ac00ab1c2548c2b3064166ed5c87c0d6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd1da3f62f9db7d861cba6d219cca45bac9a076b"
+        },
+        "date": 1798683606662,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 843.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2937.09,
             "unit": "KB"
           }
         ]
