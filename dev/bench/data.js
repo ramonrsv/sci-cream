@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798679000580,
+  "lastUpdate": 1798679074784,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1055541,6 +1055541,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 21.63,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2b15ff9b105e488c91bce64d5904a2ab1088ccdc",
+          "message": "Show a recipe's parts as tabs on phones\n\nAn open recipe stacked its ingredients, its properties and its\ncomments in one column on a phone, about two screens of scrolling to\nget from one to another. Each part now has a tab, in a bar that stays\nat the top. Recipes look the same as before on wider screens, and so\ndo the embeds of shared recipes, but for 4 px more between a built-in\nrecipe's intro and its comments.\n\nThe open tab stays from one recipe to the next, so they can be\ncompared. The Comments tab is grayed out when there are none, and\ncarries a dot while a saved recipe's comments have unsaved edits.\nTheir box now fills the screen.\n\n`RecipeDetailBody` shows the tabs on a phone unless `phoneTabs` is\nfalse, as in an embed, whose frame can fit both columns. It still\nrenders all three parts at every width and hides the others with CSS,\nso what is typed in the comments stays, and resizing remounts nothing.\n`RecipeTab` names the tabs, for the browser tests as well.\n\nThe new `TabBar` and `tabPanelProps`, in `_elements/tabs.tsx`, hold no\nrecipe logic, so other pages can use them. A newly picked part starts\nat its top, as the parts share one scroll position.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T19:51:35-05:00",
+          "tree_id": "b1da57acb64224f6352c741741fe7f3c1f33a2f5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2b15ff9b105e488c91bce64d5904a2ab1088ccdc"
+        },
+        "date": 1798679073542,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 872.38,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1039.86,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 843.66,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1011.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 900.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1068.12,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 819.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.47,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.6,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.08,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1292.82,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 21.91,
             "unit": "KB"
           },
           {
