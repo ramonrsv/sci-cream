@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798684568551,
+  "lastUpdate": 1798687396336,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -972606,6 +972606,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.23%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "29dd23151e34407e6c70f0bcd7a36a51e875a81d",
+          "message": "Wait for images in the docs visual tests\n\nGrowing the viewport brings lazy images into view, and the capture\ndidn't wait for them. On a busy machine, the first frame of the Getting\nStarted page could miss one, leaving no time for two stable frames.\n\nWait until each visible image is decoded, except the masked badges,\nwhich depend on outside hosts.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:09:54-05:00",
+          "tree_id": "6bf4c0c45597ac32a116b1b63b090dcd32919d46",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/29dd23151e34407e6c70f0bcd7a36a51e875a81d"
+        },
+        "date": 1798687395574,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68696,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 585915,
+            "range": "±0.54%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53358,
+            "range": "±0.15%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1166876,
+            "range": "±0.13%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
           }
         ]
       }
