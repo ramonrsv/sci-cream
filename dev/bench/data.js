@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798723749202,
+  "lastUpdate": 1798723826026,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1130925,6 +1130925,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "15.08",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "08f7bf83634e77cca0ba798acd3949b39a6eae40",
+          "message": "List a blend's ingredients as its spec\n\nA row for each ingredient in the blend, linked to its page, with its\npercentage, or its parts and the percentage they come to, over a line\nfor its share in its category's color. One given by its own spec, with\nno name, has that spec's list under it.\n\nA saved blend can name the user's own specs, which stand in for\nbuilt-ins of the same name, so those aren't linked to the built-in's\npage.\n\nEvery spec type now has a list; only a spec that the app can't read\nshows its JSON alone.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T07:55:27-05:00",
+          "tree_id": "a1651f6afe2e2f725d45fee3509cc048632bce96",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/08f7bf83634e77cca0ba798acd3949b39a6eae40"
+        },
+        "date": 1798723824637,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.28,
+            "range": "4.93",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.61,
+            "range": "4.25",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.6,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 123,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 123,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.9,
+            "range": "5.03",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.23,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6518.3,
+            "range": "11.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1343.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6652,
+            "range": "11.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7490.5,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1596.85,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "9.43",
             "unit": "ms"
           }
         ]
