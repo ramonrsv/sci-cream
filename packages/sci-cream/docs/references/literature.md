@@ -367,3 +367,5 @@
 [^190]: Guo, E., Zeng, G., Kazantsev, D., Rockett, P., Bent, J., Kirkland, M., Van Dalen, G., Eastwood, D. S., StJohn, D., & Lee, P. D. (2017, March). [_Synchrotron X-ray tomographic quantification of microstructural evolution in ice cream – a multi-phase soft solid_](https://doi.org/10.1039/c7ra00642j). RSC Advances, 7, 15561-15573.
 
 [^191]: Goff, H. D., & Jordan, W. K. (1989, January). [_Action of Emulsifiers in Promoting Fat Destabilization During the Manufacture of Ice Cream_](https://doi.org/10.3168/jds.S0022-0302%2889%2979075-5). Journal of Dairy Science, 72(1), 18-29.
+
+[^192]: Goff, H. D., Liboff, M., Jordan, W. K., & Kinsella, J. E. (1987). [_The Effects of Polysorbate 80 on the Fat Emulsion in Ice Cream Mix: Evidence from Transmission Electron Microscopy Studies_](https://digitalcommons.usu.edu/foodmicrostructure/vol6/iss2/11). Food Microstructure, 6(2), 193-198.

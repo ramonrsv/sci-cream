@@ -3,6 +3,15 @@
 The images in this folder are by Ramon Sibello, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for those listed here.
 
+## `fat-globules-emulsifier.png`
+
+- **Authors**: H. D. Goff, M. Liboff, W. K. Jordan, and J. E. Kinsella
+- **Source**: "The Effects of Polysorbate 80 on the Fat Emulsion in Ice Cream Mix: Evidence from
+  Transmission Electron Microscopy Studies", Food Microstructure, 1987, 6(2), 193-198,
+  <https://digitalcommons.usu.edu/foodmicrostructure/vol6/iss2/11>
+- **License**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- **Changes**: Fig. 4, cropped from the scanned page.
+
 ## `ice-cream-microstructure.jpg` and `ice-crystal-growth.png`
 
 - **Authors**: Enyu Guo, Guang Zeng, Daniil Kazantsev, Peter Rockett, Julian Bent, Mark Kirkland,

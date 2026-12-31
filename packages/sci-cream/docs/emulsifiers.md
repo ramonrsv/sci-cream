@@ -18,6 +18,18 @@ stability of the fat globule allowing partial coalescence during the whipping an
 In a sense, emulsifiers are used to _weaken_ or _destabilize_ the emulsion (Goff & Hartel, 2025,
 p. 84)[^20], (Raphaelson, 2023, January)[^38].
 
+<!-- app-only: <figure>
+<img src="/images/reference/fat-globules-emulsifier.png" alt="Two micrographs of round, gray fat
+globules in ice cream mix. Without emulsifier, small dark casein micelles dot the edge of the
+globule. With polysorbate 80, the edge is nearly bare, and the micelles are mostly in the liquid
+around it.">
+<figcaption>Fat globules (F) in ice cream mix, magnified: without emulsifier (4a), and with 0.08%
+polysorbate 80 (4b), at least twice the usual dose. The dark dots are casein micelles (C). Nearly
+twice as many were counted on the globules without emulsifier. The bars are 1 µm (Goff et al., 1987,
+Fig. 4 and Table 3, p. 195)[^192]. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+4.0</a>, cropped.</figcaption>
+</figure> -->
+
 The effect of emulsifiers noted above serves several purposes in ice cream formulations. They
 promote fat nucleation during aging (reducing aging time), improve whipping quality by stabilizing
 the air interface for smaller, more homogeneous air cells, and enhance fat structuring. This fat
