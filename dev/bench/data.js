@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798726175430,
+  "lastUpdate": 1798726180551,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1194459,6 +1194459,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2938.54,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c98e1ed6d1d61679883b8e9108ea5cdd553f076b",
+          "message": "Chart how sweet artificial sweeteners are\n\nThe Artificial Sweeteners chapter now has a chart, in the app alone, of\nhow many times as sweet as sucrose each one is: the value the crate\nuses, as a dot, over the range that sources report, as a band.\n\nThe ranges are new constants in `constants::pod`, such as\n`SUCRALOSE_RANGE`, each with a doctest that its sweetener's value is\ninside it. `gen:figures` draws the chart from them. The docs of each\nvalue and range now cite every source found for it, and note where they\ndiffer. The values themselves are unchanged.\n\nIn the chapter, cyclamate is 30 times as sweet as sucrose, not 30 to 50,\nas its sources say, and the steviosides are 210 to 450 times, a range,\nwith the page of the 450 corrected.\n\n\"Monkfruit\" is now \"monk fruit\" throughout, as its source and the\nSplenda entry spell it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T08:33:39-05:00",
+          "tree_id": "d3207ce891afd0d1ff76248164daabed02a7c5d2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c98e1ed6d1d61679883b8e9108ea5cdd553f076b"
+        },
+        "date": 1798726179608,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 845.63,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2944.43,
             "unit": "KB"
           }
         ]
