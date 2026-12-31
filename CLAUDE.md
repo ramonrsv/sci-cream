@@ -50,6 +50,7 @@ pnpm doc                 # cargo doc --all-features
 pnpm doc:site            # Clean public docs under the site's icon, for the app's /rustdoc/
 pnpm gen:all             # Every codegen step, in dependency order — the one to reach for
 pnpm gen:constants       # Write src/constants/ as the TypeScript of the ./constants entry
+pnpm gen:spec-fields     # Write the specs' labels, units, and defaults as the ./spec-fields entry
 pnpm gen:figures         # Draw the Reference's charts of the crate's constants
 pnpm gen:data            # Resolve data/**/*.md into generated/{full,min}/*.json, via the site docs
 pnpm gen:reference       # Cut the site docs into the app's Reference chapters, after gen:data
@@ -398,6 +399,8 @@ and `dist/`. Notable helpers:
   (`@workspace/sci-cream/enums`) that loads no WASM; see below.
 - **`constants.ts`** — the crate's `constants`, an object per module, `pac.GLUCOSE`, a separate vite
   entry (`@workspace/sci-cream/constants`) that loads no WASM; see below.
+- **`spec-fields.ts`** — `specTypes`, how to show each field of a spec, a separate vite entry
+  (`@workspace/sci-cream/spec-fields`) that loads no WASM; see below.
 
 #### Constants in TypeScript
 
@@ -409,6 +412,18 @@ getter, as `wasm_bindgen` can't export a `const`, nor by copying its value.
 them; any other is a hard error. A new constant or module is exported without being listed. The
 script omits `balancing` and `tolerances`, internal to the crate, and `DEFAULT_FPD_METHOD`, an enum
 with data. `build:package` runs it, and CI's `gen_check` runs `gen:constants:check`.
+
+#### Spec fields in TypeScript
+
+TS takes a spec field's label, unit, basis, and default from `@workspace/sci-cream/spec-fields`,
+never from a copy of its own. They are annotations on the crate's spec types, which its JSON schema
+carries; `specs/schema.rs` documents them.
+
+`gen:spec-fields` writes that entry from the schema's tracked snapshot in `src/specs/snapshots/`,
+without compiling the crate (`lib/spec-fields.ts`), so after changing a spec type, accept the new
+snapshot (`INSTA_UPDATE=always cargo test --all-features schema`) before generating it. It drops
+what only validates or documents a spec, most of the schema. `build:package` runs it, and CI's
+`gen_check` runs `gen:spec-fields:check`.
 
 #### Enums across the WASM boundary
 

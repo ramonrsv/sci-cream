@@ -110,6 +110,9 @@ jobs:
       - name: Run constants generation check
         run: pnpm run gen:constants:check
 
+      - name: Run spec fields generation check
+        run: pnpm run gen:spec-fields:check
+
       - name: Run figures generation check
         run: pnpm run gen:figures:check
 

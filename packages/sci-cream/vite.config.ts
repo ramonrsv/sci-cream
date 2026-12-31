@@ -15,6 +15,8 @@ export default defineConfig({
         bibliography: path.resolve(import.meta.dirname, "src/ts/bibliography.ts"),
         // Apart from the main entry, which loads the WASM, for code that needs only the values
         constants: path.resolve(import.meta.dirname, "src/ts/constants.ts"),
+        // Apart from the main entry, which loads the WASM, for pages that only show a spec
+        "spec-fields": path.resolve(import.meta.dirname, "src/ts/spec-fields.ts"),
         // Apart from the main entry, which loads the WASM, for code that can't load it
         enums: path.resolve(import.meta.dirname, "src/ts/enums.ts"),
       },

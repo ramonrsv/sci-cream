@@ -22,6 +22,10 @@
       "types": "./dist/constants.d.ts",
       "import": "./dist/constants.js"
     },
+    "./spec-fields": {
+      "types": "./dist/spec-fields.d.ts",
+      "import": "./dist/spec-fields.js"
+    },
     "./enums": {
       "types": "./dist/enums.d.ts",
       "import": "./dist/enums.js",
@@ -45,11 +49,13 @@
     "gen:reference:check": "node --import tsx scripts/gen-reference.ts --check",
     "gen:constants": "node --import tsx scripts/gen-constants.ts",
     "gen:constants:check": "node --import tsx scripts/gen-constants.ts --check",
+    "gen:spec-fields": "node --import tsx scripts/gen-spec-fields.ts",
+    "gen:spec-fields:check": "node --import tsx scripts/gen-spec-fields.ts --check",
     "gen:figures": "pnpm gen:constants && node --import tsx scripts/gen-figures.ts",
     "gen:figures:check": "pnpm gen:constants && node --import tsx scripts/gen-figures.ts --check",
-    "gen:all": "pnpm gen:footnotes && pnpm gen:constants && pnpm gen:figures && pnpm gen:data && pnpm gen:reference",
-    "gen:all:check": "pnpm gen:footnotes:check && pnpm gen:constants:check && pnpm gen:figures:check && pnpm gen:data:check && pnpm gen:reference:check",
-    "build:package": "pnpm gen:constants && pnpm gen:data && pnpm gen:reference && pnpm build:wasm && pnpm build:js",
+    "gen:all": "pnpm gen:footnotes && pnpm gen:constants && pnpm gen:spec-fields && pnpm gen:figures && pnpm gen:data && pnpm gen:reference",
+    "gen:all:check": "pnpm gen:footnotes:check && pnpm gen:constants:check && pnpm gen:spec-fields:check && pnpm gen:figures:check && pnpm gen:data:check && pnpm gen:reference:check",
+    "build:package": "pnpm gen:constants && pnpm gen:spec-fields && pnpm gen:data && pnpm gen:reference && pnpm build:wasm && pnpm build:js",
     "build:wasm": "pnpm set-crate-type:cdylib && pnpm build:wasm-pack && pnpm set-crate-type:rlib",
     "build:wasm-pack": "wasm-pack build --out-dir wasm --out-name index -- --features \"wasm,data,database\"",
     "set-crate-type:cdylib": "./scripts/set-crate-type.sh ./Cargo.toml cdylib",

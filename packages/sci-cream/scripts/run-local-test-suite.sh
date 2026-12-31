@@ -40,6 +40,7 @@ export RUSTDOCFLAGS="-D warnings"
 
 execute pnpm gen:footnotes:check
 execute pnpm gen:constants:check
+execute pnpm gen:spec-fields:check
 execute pnpm gen:figures:check
 execute pnpm gen:data:check
 execute pnpm gen:reference:check
