@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798675246724,
+  "lastUpdate": 1798678652026,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -969909,6 +969909,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b198f7f979b7dbd7cc470271d7d8b397c88d3a2b",
+          "message": "Fix where polysorbate 80 acts in the Reference\n\nThe Emulsifiers chapter put it at the fat and air interface in one\nsection and at the fat and water interface in another. It's the\nlatter, as measured by Goff and Jordan (1989), added to the\nbibliography. Plain sorbitan esters did no better than monoglycerides\nthere, so the claim names polysorbate 80 instead of \"Sorbitan\".\n\nAlso hedge where mono- and diglycerides act in both sections, call the\ncombination common instead of very common, and correct the page of two\nClarke citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T18:37:57-05:00",
+          "tree_id": "df1ab3b9934ceae42d437196a34de8c56260d37f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b198f7f979b7dbd7cc470271d7d8b397c88d3a2b"
+        },
+        "date": 1798678650609,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 52554,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 467945,
+            "range": "±0.71%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 40744,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 910994,
+            "range": "±0.24%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
