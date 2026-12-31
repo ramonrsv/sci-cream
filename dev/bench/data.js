@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798679530105,
+  "lastUpdate": 1798680001145,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -906656,6 +906656,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 734.63,
             "range": "30.15",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "b198f7f979b7dbd7cc470271d7d8b397c88d3a2b",
+          "message": "Fix where polysorbate 80 acts in the Reference\n\nThe Emulsifiers chapter put it at the fat and air interface in one\nsection and at the fat and water interface in another. It's the\nlatter, as measured by Goff and Jordan (1989), added to the\nbibliography. Plain sorbitan esters did no better than monoglycerides\nthere, so the claim names polysorbate 80 instead of \"Sorbitan\".\n\nAlso hedge where mono- and diglycerides act in both sections, call the\ncombination common instead of very common, and correct the page of two\nClarke citations.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T18:37:57-05:00",
+          "tree_id": "df1ab3b9934ceae42d437196a34de8c56260d37f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/b198f7f979b7dbd7cc470271d7d8b397c88d3a2b"
+        },
+        "date": 1798679999777,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 41.88,
+            "range": "4.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.13,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 74.75,
+            "range": "2.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2736.25,
+            "range": "81.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 423.5,
+            "range": "10.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 435.25,
+            "range": "6.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 825.13,
+            "range": "11.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39536.75,
+            "range": "308.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 56.35,
+            "range": "0.96",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.66,
+            "range": "4.22",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 57.82,
+            "range": "44.14",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 780.88,
+            "range": "18.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 138.75,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 77.38,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 13.63,
+            "range": "2.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 15.63,
+            "range": "3.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 102.13,
+            "range": "6.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 140,
+            "range": "3.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 62.3,
+            "range": "3.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 40.5,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 875.63,
+            "range": "34.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 990.75,
+            "range": "34.12",
             "unit": "ms"
           }
         ]
