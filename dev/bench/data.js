@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798725877021,
+  "lastUpdate": 1798726053652,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1132436,6 +1132436,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] App Hydration (approx)",
             "value": 7468.5,
             "range": "3.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1596.9,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "1.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c98e1ed6d1d61679883b8e9108ea5cdd553f076b",
+          "message": "Chart how sweet artificial sweeteners are\n\nThe Artificial Sweeteners chapter now has a chart, in the app alone, of\nhow many times as sweet as sucrose each one is: the value the crate\nuses, as a dot, over the range that sources report, as a band.\n\nThe ranges are new constants in `constants::pod`, such as\n`SUCRALOSE_RANGE`, each with a doctest that its sweetener's value is\ninside it. `gen:figures` draws the chart from them. The docs of each\nvalue and range now cite every source found for it, and note where they\ndiffer. The values themselves are unchanged.\n\nIn the chapter, cyclamate is 30 times as sweet as sucrose, not 30 to 50,\nas its sources say, and the steviosides are 210 to 450 times, a range,\nwith the page of the 450 corrected.\n\n\"Monkfruit\" is now \"monk fruit\" throughout, as its source and the\nSplenda entry spell it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T08:33:39-05:00",
+          "tree_id": "d3207ce891afd0d1ff76248164daabed02a7c5d2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c98e1ed6d1d61679883b8e9108ea5cdd553f076b"
+        },
+        "date": 1798726052645,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 57.78,
+            "range": "5.58",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.34,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.28,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 118,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 118,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.06,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.63,
+            "range": "0.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6510.7,
+            "range": "5.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1343.4,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6624,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7483.4,
+            "range": "6.73",
             "unit": "ms"
           },
           {
