@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798680315153,
+  "lastUpdate": 1798683233583,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -971707,6 +971707,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.42%",
             "unit": "ops/sec",
             "extra": "95 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd1da3f62f9db7d861cba6d219cca45bac9a076b",
+          "message": "Serve each spec field's label, unit, and default\n\nThe app can't show a spec's fields well from their names alone. Their\nlabels, units, bases, and defaults are in the JSON schema of the specs,\nbut most of it only validates or documents them, too much for a page.\n\n`gen:spec-fields` cuts the schema down to those, by type and field, as\n`specTypes` in a new entry of the package, `./spec-fields`, that loads\nno WASM. It reads the schema's tracked snapshot, so needs no compiling.\nA label it can't find, or an unknown unit or basis, is an error.\n\n`gen:spec-fields:check` runs in CI, and a test finds how to show every\nfield of the built-in ingredients.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:01:26-05:00",
+          "tree_id": "8578431ac00ab1c2548c2b3064166ed5c87c0d6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd1da3f62f9db7d861cba6d219cca45bac9a076b"
+        },
+        "date": 1798683232396,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66186,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 499449,
+            "range": "±0.79%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53914,
+            "range": "±0.98%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1007756,
+            "range": "±0.23%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
