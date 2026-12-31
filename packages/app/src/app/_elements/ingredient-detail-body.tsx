@@ -90,7 +90,10 @@ function LearnMore({ entry }: { entry: SpecEntryJson }) {
       title="Every field of this spec"
       about={
         <>
-          Technical reference, <code>{type.kind}</code>
+          Technical reference,{" "}
+          <code className="border-brd bg-page text-txt-prim rounded border px-0.75">
+            {type.kind}
+          </code>
         </>
       }
     />
