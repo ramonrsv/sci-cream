@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798689368431,
+  "lastUpdate": 1798689924823,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -975303,6 +975303,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.36%",
             "unit": "ops/sec",
             "extra": "98 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "484b34f86ae9f1d4d107532557e6a508bef6e7e3",
+          "message": "Say what each link under a spec covers\n\nThe links under an ingredient's spec were bare names, such as\n\"PAC, AFP, FPDF, SE\" and \"SweetenerSpec\". They are now a \"Learn more\"\ncard: each Reference chapter with a short line on what it covers, then\nthe spec type's page, as \"Every field of this spec\".\n\nThe lines on sugars and artificial sweeteners name those that the entry\nhas. An entry with no chapters, such as an alias, shows only the link to\nits spec type, with no heading.\n\nTwo chapters are now \"Anti-freezing power (PAC)\" and \"Freezing point\ndepression\" here, in plain words and sentence case like the rest.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T22:41:06-05:00",
+          "tree_id": "323055862682bd576afa99603f5f4813ca94e595",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/484b34f86ae9f1d4d107532557e6a508bef6e7e3"
+        },
+        "date": 1798689923548,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 62670,
+            "range": "±0.97%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 505351,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 48498,
+            "range": "±0.38%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 924255,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
           }
         ]
       }
