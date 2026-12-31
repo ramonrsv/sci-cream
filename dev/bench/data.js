@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798683616653,
+  "lastUpdate": 1798684568551,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -907659,6 +907659,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 789.5,
             "range": "44.70",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd1da3f62f9db7d861cba6d219cca45bac9a076b",
+          "message": "Serve each spec field's label, unit, and default\n\nThe app can't show a spec's fields well from their names alone. Their\nlabels, units, bases, and defaults are in the JSON schema of the specs,\nbut most of it only validates or documents them, too much for a page.\n\n`gen:spec-fields` cuts the schema down to those, by type and field, as\n`specTypes` in a new entry of the package, `./spec-fields`, that loads\nno WASM. It reads the schema's tracked snapshot, so needs no compiling.\nA label it can't find, or an unknown unit or basis, is an error.\n\n`gen:spec-fields:check` runs in CI, and a test finds how to show every\nfield of the built-in ingredients.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:01:26-05:00",
+          "tree_id": "8578431ac00ab1c2548c2b3064166ed5c87c0d6d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd1da3f62f9db7d861cba6d219cca45bac9a076b"
+        },
+        "date": 1798684567159,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.5,
+            "range": "4.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 45.13,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 69.88,
+            "range": "2.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2661.25,
+            "range": "87.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 414.13,
+            "range": "11.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 423.88,
+            "range": "2.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 826.63,
+            "range": "5.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38972.13,
+            "range": "296.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.09,
+            "range": "1.14",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 77.69,
+            "range": "31.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 72.42,
+            "range": "43.37",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 738.5,
+            "range": "20.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 119.25,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.25,
+            "range": "3.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9.88,
+            "range": "2.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 12.75,
+            "range": "2.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 87.88,
+            "range": "12.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 123.63,
+            "range": "8.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.65,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 35.57,
+            "range": "0.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 802.13,
+            "range": "28.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 867,
+            "range": "32.37",
             "unit": "ms"
           }
         ]
