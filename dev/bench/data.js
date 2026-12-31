@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798680001145,
+  "lastUpdate": 1798680315153,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -906812,6 +906812,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 990.75,
             "range": "34.12",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2b15ff9b105e488c91bce64d5904a2ab1088ccdc",
+          "message": "Show a recipe's parts as tabs on phones\n\nAn open recipe stacked its ingredients, its properties and its\ncomments in one column on a phone, about two screens of scrolling to\nget from one to another. Each part now has a tab, in a bar that stays\nat the top. Recipes look the same as before on wider screens, and so\ndo the embeds of shared recipes, but for 4 px more between a built-in\nrecipe's intro and its comments.\n\nThe open tab stays from one recipe to the next, so they can be\ncompared. The Comments tab is grayed out when there are none, and\ncarries a dot while a saved recipe's comments have unsaved edits.\nTheir box now fills the screen.\n\n`RecipeDetailBody` shows the tabs on a phone unless `phoneTabs` is\nfalse, as in an embed, whose frame can fit both columns. It still\nrenders all three parts at every width and hides the others with CSS,\nso what is typed in the comments stays, and resizing remounts nothing.\n`RecipeTab` names the tabs, for the browser tests as well.\n\nThe new `TabBar` and `tabPanelProps`, in `_elements/tabs.tsx`, hold no\nrecipe logic, so other pages can use them. A newly picked part starts\nat its top, as the parts share one scroll position.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T19:51:35-05:00",
+          "tree_id": "b1da57acb64224f6352c741741fe7f3c1f33a2f5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2b15ff9b105e488c91bce64d5904a2ab1088ccdc"
+        },
+        "date": 1798680313868,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 36.75,
+            "range": "3.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.63,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 72.13,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2374.25,
+            "range": "66.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 309.38,
+            "range": "7.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 319.75,
+            "range": "5.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 613.75,
+            "range": "10.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 28434.25,
+            "range": "789.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.46,
+            "range": "0.84",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 20.02,
+            "range": "6.50",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 71.38,
+            "range": "29.66",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 710.75,
+            "range": "14.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 104.38,
+            "range": "6.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 63.5,
+            "range": "5.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11,
+            "range": "2.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.63,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 67.75,
+            "range": "8.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 118,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 50.59,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 33.45,
+            "range": "0.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 751,
+            "range": "20.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 789.5,
+            "range": "44.70",
             "unit": "ms"
           }
         ]
