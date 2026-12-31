@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798727099689,
+  "lastUpdate": 1798749686482,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -980695,6 +980695,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 1012574,
             "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "02acbc8081977e9aefa589c200eb873f738f23cf",
+          "message": "Show key figures on an ingredient's page\n\nUnder the bar of what 100 g of it is made of, a tile for each of the\nfew figures that matter most for its category, the same ones that a\nrecipe row's details show. The tiles are as wide as their labels, so\nnone is cut short on a phone. An ingredient whose figures are all zero,\nsuch as water or an essential oil, shows none.\n\nThe page and the recipe row now read and draw their figures with the\nsame code. The recipe row looks as it did.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:38:57-05:00",
+          "tree_id": "4e8895df82dc885476ac88d72008dc9127d8916b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/02acbc8081977e9aefa589c200eb873f738f23cf"
+        },
+        "date": 1798749685366,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 98912,
+            "range": "±1.04%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 756738,
+            "range": "±1.02%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 69580,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1471237,
+            "range": "±0.48%",
             "unit": "ops/sec",
             "extra": "96 samples"
           }
