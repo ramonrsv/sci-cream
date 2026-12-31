@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798691019764,
+  "lastUpdate": 1798691025825,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1149062,6 +1149062,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/484b34f86ae9f1d4d107532557e6a508bef6e7e3"
         },
         "date": 1798689942212,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7acb1385ae21313c7e52f07fc0f9d0d2d5d8c6ad",
+          "message": "Show the spec type's name as a code chip\n\nIn the \"Learn more\" card, the name of an ingredient's spec type, such as\n`SweetenerSpec`, was set apart only by its font, and Geist Mono at 12px\nin the same gray barely differs from the Geist Sans around it. It now\nhas a faint fill, a thin border, and the main text color, as the gray\nwould be under 4.5:1 on the fill in the light theme.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T23:02:36-05:00",
+          "tree_id": "1b68581cfea9d6c600b8b5ff06d42776bd3a1dd8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7acb1385ae21313c7e52f07fc0f9d0d2d5d8c6ad"
+        },
+        "date": 1798691024821,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
