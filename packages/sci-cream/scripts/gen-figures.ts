@@ -11,13 +11,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { pac, pod } from "../src/ts/constants";
+import { artificialSweeteners } from "./lib/artificial-sweeteners";
 import { APP_PUBLIC_ROOT } from "./lib/reference";
 import { sweetenerMap } from "./lib/sweetener-map";
 
 const OUT_DIR = path.join(APP_PUBLIC_ROOT, "images/reference");
 
 /** Each chart's file name, and what draws it. */
-const FIGURES: Record<string, string> = { "sweetener-map.svg": sweetenerMap({ pod, pac }) };
+const FIGURES: Record<string, string> = {
+  "artificial-sweeteners.svg": artificialSweeteners(pod),
+  "sweetener-map.svg": sweetenerMap({ pod, pac }),
+};
 
 const count = `${Object.keys(FIGURES).length} figure(s)`;
 

@@ -52,7 +52,7 @@ See the linked page for more details on each group and their common members.
 - [**Artificial Sweeteners**](crate::docs#artificial-sweeteners), in this library, refer to
   non-saccharide high-intensity sweeteners typically ranging from 10s to 100s of thousands of times
   sweeter than sucrose. They can be produced synthetically (e.g. aspartame, sucralose) or extracted
-  from natural sources (e.g. stevia and monkfruit extracts). In ice cream formulations their sole
+  from natural sources (e.g. stevia and monk fruit extracts). In ice cream formulations their sole
   purpose is to provide sweetness without contributing to any other functional properties.
 - [**Fibers**](crate::docs#fibers) (dietary) are a diverse group of compounds, including complex
   carbohydrates, which cannot be digested by human enzymes in the small intestine. Consumption of

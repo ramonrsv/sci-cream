@@ -1173,7 +1173,7 @@ expression: "serde_json::to_string_pretty(&spec_entry_schema()).unwrap()"
           "x-label": "Steviosides"
         },
         "mogrosides": {
-          "description": "Mogrosides are the main active sweetening compounds in monkfruit extract",
+          "description": "Mogrosides are the main active sweetening compounds in monk fruit extract",
           "type": "number",
           "format": "double",
           "default": 0.0,

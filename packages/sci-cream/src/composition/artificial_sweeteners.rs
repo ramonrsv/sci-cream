@@ -52,7 +52,7 @@ pub struct ArtificialSweeteners {
     ///
     /// See the [steviosides documentation](crate::docs#steviosides) for more information.
     pub steviosides: f64,
-    /// Mogrosides are the main active sweetening compounds in monkfruit extract
+    /// Mogrosides are the main active sweetening compounds in monk fruit extract
     ///
     /// See the [mogrosides documentation](crate::docs#mogrosides) for more information.
     pub mogrosides: f64,
