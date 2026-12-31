@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798723362742,
+  "lastUpdate": 1798723368844,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1151542,6 +1151542,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/9889ddb1f744ffd86d327dabf093112cb830d596"
         },
         "date": 1798691373177,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "08f7bf83634e77cca0ba798acd3949b39a6eae40",
+          "message": "List a blend's ingredients as its spec\n\nA row for each ingredient in the blend, linked to its page, with its\npercentage, or its parts and the percentage they come to, over a line\nfor its share in its category's color. One given by its own spec, with\nno name, has that spec's list under it.\n\nA saved blend can name the user's own specs, which stand in for\nbuilt-ins of the same name, so those aren't linked to the built-in's\npage.\n\nEvery spec type now has a list; only a spec that the app can't read\nshows its JSON alone.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T07:55:27-05:00",
+          "tree_id": "a1651f6afe2e2f725d45fee3509cc048632bce96",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/08f7bf83634e77cca0ba798acd3949b39a6eae40"
+        },
+        "date": 1798723367735,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
