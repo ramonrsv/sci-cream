@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798687781127,
+  "lastUpdate": 1798687787080,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1184819,6 +1184819,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cd1da3f62f9db7d861cba6d219cca45bac9a076b"
         },
         "date": 1798683606662,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 843.85,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2937.09,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "29dd23151e34407e6c70f0bcd7a36a51e875a81d",
+          "message": "Wait for images in the docs visual tests\n\nGrowing the viewport brings lazy images into view, and the capture\ndidn't wait for them. On a busy machine, the first frame of the Getting\nStarted page could miss one, leaving no time for two stable frames.\n\nWait until each visible image is decoded, except the masked badges,\nwhich depend on outside hosts.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:09:54-05:00",
+          "tree_id": "6bf4c0c45597ac32a116b1b63b090dcd32919d46",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/29dd23151e34407e6c70f0bcd7a36a51e875a81d"
+        },
+        "date": 1798687785894,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
