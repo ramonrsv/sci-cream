@@ -79,12 +79,21 @@ const DOCS_PAGES: DocsPageCase[] = [
  *
  * Growing the viewport can bring a heading into the band the contents track, which marks it only
  * after an observer callback and a render, so a page with an `activeHeading` waits for its mark.
+ *
+ * It also brings lazy images into view, so each visible one is waited for until it's decoded, and a
+ * broken one fails the test. Badges aren't, since they're masked and depend on outside hosts.
  */
 async function shootDocsPage(page: Page, doc: DocsPageCase, dark: boolean) {
   if (dark) await page.emulateMedia({ colorScheme: "dark" });
   await goToPageAndWaitFor(page, doc.url);
   if (!doc.index) await waitForCommentThread(page);
   await setViewportHeightForAllAppContentScreenshot(page);
+  await page.evaluate(async () => {
+    const images = [...document.images].filter(
+      (image) => image.checkVisibility() && !image.closest(".badges"),
+    );
+    await Promise.all(images.map((image) => image.decode()));
+  });
   if (doc.activeHeading) {
     await expect(page.locator('[aria-current="location"]')).toHaveText(doc.activeHeading);
   }
