@@ -2,11 +2,14 @@ import { test, expect, type Page } from "@playwright/test";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import {
+  getRecipeTab,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   parkCursor,
   selectRecipeByName,
 } from "@/__tests__/e2e/util";
+import { RecipeTab } from "@/lib/recipe/tab";
+import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "./assets";
 import { appContent, captureFullContent, getOverflow } from "./util";
 
 const RECIPES_URL = "/recipes";
@@ -277,5 +280,42 @@ test.describe("Visual Regression: Recipe Search", () => {
     await expect(popup.getByRole("button", { name: "Save details" })).toBeVisible();
 
     await expect.soft(popup).toHaveScreenshot("recipe-search-version-details-popup.png");
+  });
+});
+
+// The ingredients, the first tab, are in the layout shots of the recipes page
+test.describe("Visual Regression: Recipe Tabs on a Phone", () => {
+  const { viewport, hasTouch } = VIEWPORT_MOBILE_SMALL_PORTRAIT;
+  test.use({ viewport, hasTouch });
+
+  test("properties", async ({ page }) => {
+    await goToRecipesPage(page);
+    await selectRecipeByName(page, "Standard Base");
+    await getRecipeTab(page, RecipeTab.Properties).click();
+
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
+    await expect.soft(page).toHaveScreenshot("recipe-tabs-phone-properties.png");
+  });
+
+  test("comments", async ({ page }) => {
+    await goToRecipesPage(page);
+    await selectRecipeByName(page, "Standard Base");
+    await getRecipeTab(page, RecipeTab.Comments).click();
+
+    await expect(page.getByText("About Underbelly Recipes")).toBeVisible();
+    await expect.soft(page).toHaveScreenshot("recipe-tabs-phone-comments.png");
+  });
+
+  test("comments, of a saved recipe, with unsaved edits", async ({ page }) => {
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    await goToRecipesPage(page);
+    await page.getByRole("radio", { name: "Saved" }).click();
+    await selectRecipeByName(page, "Sugar-Free Base");
+    await getRecipeTab(page, RecipeTab.Comments).click();
+
+    await page.getByLabel("Recipe comments").click();
+    await page.keyboard.type("Less sugar.");
+    await expect(getRecipeTab(page, RecipeTab.Comments)).toHaveAccessibleName(/Unsaved changes$/);
+    await expect.soft(page).toHaveScreenshot("recipe-tabs-phone-comments-unsaved.png");
   });
 });

@@ -5,13 +5,16 @@ import type { LightRecipe } from "@workspace/sci-cream";
 import { RecipeID, getLightRecipe } from "@/__tests__/assets";
 import {
   fillRecipeAndWaitForUpdate,
+  getRecipeTab,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   selectRecipeByName,
 } from "@/__tests__/e2e/util";
+import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "@/__tests__/visual/assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { encodeSharePayload, makeSharePayload } from "@/lib/recipe/share";
+import { RecipeTab } from "@/lib/recipe/tab";
 
 /** Encode the given recipe into a share link and open it, waiting for the viewer to render. */
 async function goToShareLink(
@@ -71,6 +74,14 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect
       .soft(page.getByTestId("share-viewer"))
       .toHaveScreenshot("share-viewer-unresolved.png");
+  });
+
+  test("share viewer - on a phone, with no comments", async ({ page }) => {
+    await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
+    await goToShareLink(page, "Shared Main", getLightRecipe(RecipeID.Main));
+    await expect(getRecipeTab(page, RecipeTab.Comments)).toBeDisabled();
+
+    await expect.soft(page.getByTestId("share-viewer")).toHaveScreenshot("share-viewer-phone.png");
   });
 
   test("share embed - compact layout", async ({ page }) => {

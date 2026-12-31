@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import {
@@ -34,7 +34,11 @@ import { FileIntro } from "@/app/_elements/file-intro";
 import { RecipeComments, RecipeDetailBody } from "@/app/_elements/recipe-detail-body";
 import { bridgeIngredientCategory } from "@/app/_elements/category-dot";
 import { ShareRecipeAction } from "@/app/_elements/recipe-share-dialog";
-import { DETAIL_PANEL_ACTION_ICON_SIZE, LIST_ITEM_MARKER_ICON_SIZE } from "@/lib/styles/sizes";
+import {
+  DETAIL_PANEL_ACTION_ICON_SIZE,
+  LIST_ITEM_MARKER_ICON_SIZE,
+  RECIPE_COMMENTS_BOX_H,
+} from "@/lib/styles/sizes";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { useSessionResources } from "@/lib/resources/session";
@@ -233,6 +237,8 @@ function makeRecipeFromRows(
  * version via {@link useResetOnChange} rather than by remounting, so the persisted selects and rows
  * in {@link PropertiesView} keep their restored values instead of flashing defaults. The selected
  * version is retained across navigation, until a new version or another entry resets it.
+ *
+ * On a phone, the open tab stays from one recipe to the next, so they can be compared.
  */
 function RecipeDetailPanel({
   entry,
@@ -263,6 +269,7 @@ function RecipeDetailPanel({
     leafKey(STORAGE_KEYS.recipeSearch, "version"),
   );
   const selectedVersion = entry.versions[selectedVersionIdx] ?? entry.versions[latestIdx];
+  const [unsavedComments, setUnsavedComments] = useState(false);
 
   // Newest first: keep each option's index into `entry.versions`, only reverse display order.
   const versionOptions: SelectOption<number>[] = entry.versions
@@ -297,6 +304,7 @@ function RecipeDetailPanel({
   const modVerEnabled = isSaved && !!selectedVersion;
   const deleteVersionEnabled = modVerEnabled && hasMultipleVersions && !!onDeleteSavedRecipeVersion;
   const editVersionEnabled = modVerEnabled && !!onUpdateSavedRecipeVersion;
+  const hasNotes = !!entry.intro || !!selectedVersion?.comments;
 
   /** Validate a typed version name: empty clears it; else grammar, then per-recipe uniqueness. */
   const validateVersionNameField = (value: string): string | undefined => {
@@ -433,8 +441,9 @@ function RecipeDetailPanel({
               key={`${entry.id}-v${selectedVersion.version}`}
               initialValue={selectedVersion.comments ?? ""}
               ariaLabel="Recipe comments"
-              boxClassName="min-h-47"
+              boxClassName={RECIPE_COMMENTS_BOX_H}
               persistKey={STORAGE_KEYS.recipeSearchComments}
+              onUnsavedChange={setUnsavedComments}
               onSave={(value) =>
                 onUpdateSavedRecipeVersion(entry, selectedVersion, {
                   comments: value === "" ? null : value,
@@ -442,13 +451,17 @@ function RecipeDetailPanel({
               }
             />
           ) : (
-            <>
-              {/* Keyed by entry, so one left open won't push the next entry's comments down */}
-              {entry.intro && <FileIntro key={entry.id} intro={entry.intro} />}
-              {selectedVersion?.comments && <RecipeComments text={selectedVersion.comments} />}
-            </>
+            hasNotes && (
+              <>
+                {/* Keyed by entry, so one left open won't push the next entry's comments down */}
+                {entry.intro && <FileIntro key={entry.id} intro={entry.intro} />}
+                {selectedVersion?.comments && <RecipeComments text={selectedVersion.comments} />}
+              </>
+            )
           )
         }
+        tabRetainKey={leafKey(STORAGE_KEYS.recipeSearch, "tab")}
+        unsavedComments={editVersionEnabled && unsavedComments}
       />
     </>
   );

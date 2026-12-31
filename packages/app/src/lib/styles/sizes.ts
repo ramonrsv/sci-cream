@@ -34,6 +34,13 @@ export const FILE_INTRO_ICON_SIZE = 14;
 /** Icon size (px) for the arrows and marks in the bar over a phone's full-screen side. */
 export const PHONE_BAR_ICON_SIZE = 18;
 
+/**
+ * Height of the box a saved recipe's comments are edited in. On a phone, where the comments have a
+ * tab to themselves, it fills the screen under the header, the recipe's name, and the tabs, with
+ * room for the Save button below it.
+ */
+export const RECIPE_COMMENTS_BOX_H = "min-h-47 max-md:min-h-[max(11.75rem,calc(100dvh-27rem))]";
+
 /** Icon size (px) used in the header. */
 export const HEADER_ICON_SIZE = 20;
 /** Icon size (px) used in the navbar. */

@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { Calculator, Maximize2, Pencil, Trash } from "lucide-react";
 
@@ -153,6 +153,7 @@ export function EditableComments({
   placeholder = "Add comments…",
   boxClassName = "min-h-20",
   persistKey,
+  onUnsavedChange,
 }: {
   initialValue: string;
   onSave: (value: string) => void | Promise<void>;
@@ -162,8 +163,13 @@ export function EditableComments({
   boxClassName?: string;
   /** Persistence root for the field's rich/source mode; see {@link MarkdownField}. */
   persistKey?: string;
+  /** Called with whether there are edits to save, on mounting and as that changes. */
+  onUnsavedChange?: (unsaved: boolean) => void;
 }) {
   const [edited, setEdited] = useState<string>(initialValue);
+  const unsaved = edited !== initialValue;
+  useEffect(() => onUnsavedChange?.(unsaved), [onUnsavedChange, unsaved]);
+
   return (
     <div className="flex flex-col gap-2">
       <MarkdownField

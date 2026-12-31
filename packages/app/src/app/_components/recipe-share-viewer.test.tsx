@@ -262,6 +262,32 @@ describe("ShareViewer", () => {
     });
   });
 
+  // Under jsdom's viewport, which reads as a phone
+  describe("tabs on a phone", () => {
+    it("opens on the ingredients, with the properties and the comments in tabs", async () => {
+      const payload = makeSharePayload("With Notes", ROWS, undefined, "Ripen overnight.");
+      renderWithHash(await encodeSharePayload(payload));
+
+      expect(await screen.findByRole("tab", { selected: true })).toHaveTextContent("Ingredients");
+      fireEvent.click(screen.getByRole("tab", { name: "Comments" }));
+      const comments = screen.getByRole("tabpanel", { name: "Comments" });
+      expect(within(comments).getByText("Ripen overnight.")).toBeInTheDocument();
+    });
+
+    it("grays out the comments when the recipe has none", async () => {
+      renderWithHash(await encodeSharePayload(makeSharePayload("Shared Base", ROWS)));
+      expect(await screen.findByRole("tab", { name: "Comments" })).toBeDisabled();
+    });
+
+    it("has no tabs in an embed, whose frame can fit both columns", async () => {
+      const payload = makeSharePayload("Embedded", ROWS, undefined, "Ripen overnight.");
+      renderWithHash(await encodeSharePayload(payload), <ShareViewer embed />);
+
+      expect(await screen.findByText("Ripen overnight.")).toBeVisible();
+      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+    });
+  });
+
   describe("embed variant", () => {
     it("replaces the calculator handoff with a full-view link", async () => {
       const encoded = await encodeSharePayload(makeSharePayload("Embedded", ROWS));

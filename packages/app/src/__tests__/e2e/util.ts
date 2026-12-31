@@ -20,6 +20,7 @@ import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { DeltaToggle } from "@/app/_elements/selects/delta-toggle-select";
 import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
+import { RecipeTab } from "@/lib/recipe/tab";
 
 import { verify } from "@/lib/util";
 
@@ -287,8 +288,21 @@ export function getPropertiesPanelKeyFilterSelectBox(page: Page) {
  */
 const PROPERTIES_VIEW = "#properties-view";
 
+/** An open recipe's `tab`, which only a phone has. */
+export function getRecipeTab(page: Page, tab: RecipeTab) {
+  return page.getByRole("tab", { name: tab });
+}
+
+/** With a recipe open, show the part of `tab`, which a phone keeps in a tab; wider, all show. */
+export async function showRecipeTab(page: Page, tab: RecipeTab) {
+  await waitForHydration(page);
+  const button = getRecipeTab(page, tab);
+  if (await button.isVisible()) await button.click();
+}
+
 /** On a recipe's page, show its properties as the table rather than the Overview */
 export async function showRecipePropertiesAsTable(page: Page) {
+  await showRecipeTab(page, RecipeTab.Properties);
   await page.getByTestId("properties-shown-as-table").click();
   await expect(page.getByTestId("properties-table-pane")).toBeVisible();
 }

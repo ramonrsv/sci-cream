@@ -1013,6 +1013,23 @@ body {
     @apply border-brd text-txt-sec;
   }
 
+  /* Tabs: a row of labels over a rule, the picked one underlined. The bar stays at the top as its
+     panel scrolls, so a panel scrolled into view stops below it. */
+  .tab-bar {
+    @apply border-brd border-b;
+  }
+
+  .tab-button {
+    @apply -mb-px cursor-pointer border-b-2 border-transparent text-sm font-medium;
+    @apply text-txt-sec hover:text-txt-prim aria-selected:border-txt-prim aria-selected:text-txt-prim;
+    @apply focus-visible:ring-foc focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset;
+    @apply disabled:hover:text-txt-sec disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .tab-panel {
+    @apply scroll-mt-14;
+  }
+
   .meta-tag {
     @apply rounded px-1.5 py-0.5 text-xs;
     @apply bg-hov text-txt-sec;

@@ -4,8 +4,10 @@ import {
   goToPageAndWaitFor,
   selectIngredientByName,
   selectRecipeByName,
+  showRecipeTab,
   waitForHydration,
 } from "@/__tests__/e2e/util";
+import { RecipeTab } from "@/lib/recipe/tab";
 
 /** A built-in recipe, its page, and its page's embed, and its author's page. */
 const RECIPE = "Standard Base";
@@ -51,6 +53,7 @@ test.describe("Pages of built-in recipes", () => {
     const viewer = page.getByTestId("share-viewer");
     await expect(viewer.getByRole("heading", { name: RECIPE })).toBeVisible();
     await expect(viewer.getByText("Underbelly", { exact: true })).toBeVisible();
+    await showRecipeTab(page, RecipeTab.Comments);
     await expect(viewer.getByText("About Underbelly Recipes")).toBeVisible();
     await expect(page.locator('#sidebar a[href="/recipes"]')).toHaveClass(/sidebar-item-active/);
   });

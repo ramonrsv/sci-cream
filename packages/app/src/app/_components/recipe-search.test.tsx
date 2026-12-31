@@ -211,7 +211,8 @@ describe("adaptEmbeddedToGrouped", () => {
 // ---------------------------------------------------------------------------
 
 describe("RecipeSearch", () => {
-  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search
+  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search,
+  // and "tabs on a phone" the open recipe's own
   beforeEach(stubWideViewport);
   afterEach(unstubWideViewport);
 
@@ -460,6 +461,134 @@ describe("RecipeSearch", () => {
       fireEvent.click(screen.getByRole("button", { name: /Light Variation/ }));
       const intro = within(detailPanel).getByText("About Underbelly Recipes").closest("details");
       expect(intro).not.toHaveAttribute("open");
+    });
+  });
+
+  describe("tabs on a phone", () => {
+    beforeEach(unstubWideViewport);
+
+    /** The recipes as the phone lists them, in the order the arrows step through. */
+    const CHOCOLATE = "Chocolate Mix";
+    const FRENCH = "French Variation";
+    const LIGHT = "Light Variation";
+    const STANDARD = "Standard Base";
+
+    const open = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${name}`) }));
+    const step = (way: "Next" | "Previous") =>
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${way}: `) }));
+    const tab = (name: string | RegExp) => screen.getByRole("tab", { name });
+    const selectedTab = () => screen.getByRole("tab", { selected: true }).textContent;
+
+    /** The tabs whose part CSS leaves showing on a phone; jsdom applies none of it. */
+    const shownParts = () =>
+      screen
+        .getAllByRole("tabpanel")
+        .filter((panel) => !panel.closest("[class~='max-md:hidden']"))
+        .map(
+          (panel) => document.getElementById(panel.getAttribute("aria-labelledby")!)?.textContent,
+        );
+
+    it("gives the ingredients, the properties and the comments a tab each", () => {
+      render(<RecipeSearch />);
+      open(STANDARD);
+
+      expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual([
+        "Ingredients",
+        "Properties",
+        "Comments",
+      ]);
+      for (const name of ["Ingredients", "Properties", "Comments"]) {
+        fireEvent.click(tab(name));
+        expect(shownParts()).toEqual([name]);
+      }
+      expect(
+        within(screen.getByRole("tabpanel", { name: "Comments" })).getByText(
+          "A classic base recipe.",
+        ),
+      ).toBeInTheDocument();
+    });
+
+    it("has no tabs in two columns", () => {
+      stubWideViewport();
+      render(<RecipeSearch />);
+      open(STANDARD);
+      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+      expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
+    });
+
+    it("grays out the comments of a recipe with none", () => {
+      render(<RecipeSearch />);
+      open(CHOCOLATE);
+      expect(tab("Comments")).toBeDisabled();
+    });
+
+    it("opens the comments for a data file's intro alone", () => {
+      render(<RecipeSearch />);
+      open(LIGHT);
+      expect(tab("Comments")).toBeEnabled();
+    });
+
+    it("keeps the tab through the arrows, and in a recipe opened from the list", () => {
+      render(<RecipeSearch />);
+      open(FRENCH);
+      fireEvent.click(tab("Properties"));
+
+      step("Next");
+      expect(screen.getByRole("heading", { name: LIGHT })).toBeInTheDocument();
+      expect(selectedTab()).toBe("Properties");
+
+      open(STANDARD);
+      expect(screen.getByRole("heading", { name: STANDARD })).toBeInTheDocument();
+      expect(selectedTab()).toBe("Properties");
+    });
+
+    it("shows the ingredients of a recipe with no comments, then the next one's comments", () => {
+      render(<RecipeSearch />);
+      open(FRENCH);
+      fireEvent.click(tab("Comments"));
+
+      step("Previous");
+      expect(screen.getByRole("heading", { name: CHOCOLATE })).toBeInTheDocument();
+      expect(selectedTab()).toBe("Ingredients");
+      expect(shownParts()).toEqual(["Ingredients"]);
+
+      step("Next");
+      expect(selectedTab()).toBe("Comments");
+    });
+
+    it("keeps the tab after leaving and returning", () => {
+      const { leaveAndReturn } = renderWithRetainedState(<RecipeSearch />);
+      open(FRENCH);
+      fireEvent.click(tab("Properties"));
+
+      leaveAndReturn();
+
+      expect(selectedTab()).toBe("Properties");
+    });
+
+    it("marks the comments tab while a saved recipe's edits aren't saved, and keeps them", () => {
+      localStorage.setItem(`${STORAGE_KEYS.recipeSearchComments}:mode`, JSON.stringify("source"));
+      const savedRecipe: SavedRecipeJson = {
+        id: 42,
+        name: "Strawberry Gelato",
+        versions: [
+          { version: 1, recipe: [["Whole Milk", 300]], createdAt: "2026-05-01T00:00:00.000Z" },
+        ],
+      };
+      render(<RecipeSearch savedRecipes={[savedRecipe]} onUpdateSavedRecipeVersion={vi.fn()} />);
+      open("Strawberry Gelato");
+      // Enabled with no comments yet, as this is where they are written
+      fireEvent.click(tab("Comments"));
+      const commentsBox = () => screen.getByLabelText<HTMLTextAreaElement>("Recipe comments");
+      fireEvent.change(commentsBox(), { target: { value: "Less sugar." } });
+
+      fireEvent.click(tab("Ingredients"));
+      expect(tab(/^Comments\s*Unsaved changes$/)).toBeInTheDocument();
+      expect(commentsBox().value).toBe("Less sugar.");
+
+      fireEvent.change(commentsBox(), { target: { value: "" } });
+      expect(tab("Comments")).toBeInTheDocument();
     });
   });
 

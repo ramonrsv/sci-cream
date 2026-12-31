@@ -41,7 +41,8 @@ interface LayoutOptions {
  * - `"stitch"`: scroll the page's scroller in viewport-sized steps and stitch the frames together.
  *   Faithful to what a user sees while scrolling at the natural viewport size; required for pages
  *   with viewport-adaptive components. The scroller is `#app-content`, or on a phone the open
- *   entry's panel, which scrolls inside the page there (`ListDetailShell`).
+ *   entry's panel, which scrolls inside the page there (`ListDetailShell`). A recipe's tabs, which
+ *   stay at the panel's top, show once.
  */
 async function takeViewportAndFullContentScreenshots(
   page: Page,
@@ -70,7 +71,9 @@ async function takeViewportAndFullContentScreenshots(
   if ((await getOverflow(scroller)) === 0) return;
 
   if (fullContent === "stitch") {
-    expect(await captureFullContent(page, scroller)).toMatchSnapshot(
+    const tabBar = scroller.getByTestId("tab-bar");
+    const stickyHeader = (await tabBar.isVisible()) ? tabBar : undefined;
+    expect(await captureFullContent(page, scroller, { stickyHeader })).toMatchSnapshot(
       `${screenshot}-all-content-stitched.png`,
     );
   } else {

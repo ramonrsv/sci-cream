@@ -47,7 +47,7 @@ export const STORAGE_KEYS = {
   makeRecipeNotes: "make-recipe-notes",
 
   // ---- Search roots: ${root}:source; retained :query | :entry -----------------------------------
-  recipeSearch: "recipe-search", // Also :favourites | :rating; retained :version
+  recipeSearch: "recipe-search", // Also :favourites | :rating; retained :version | :tab
   ingredientSearch: "ingredient-search", // Also retained :categories
 
   // ---- Make-recipe ------------------------------------------------------------------------------

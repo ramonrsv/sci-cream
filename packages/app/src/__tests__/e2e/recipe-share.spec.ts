@@ -9,9 +9,11 @@ import {
   getRecipeEditorSelectedSlot,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
+  showRecipeTab,
 } from "@/__tests__/e2e/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { encodeSharePayload, makeSharePayload, type SharePayload } from "@/lib/recipe/share";
+import { RecipeTab } from "@/lib/recipe/tab";
 
 // Filling recipes involves many UI updates; generous timeout for parallel/underpowered runs.
 const EXPECT_TIMEOUT_MS = 12000;
@@ -60,7 +62,9 @@ test.describe("Recipe Share Links", () => {
     await expect(page.getByTitle("Grams of water evaporated during preparation")).toContainText(
       "50",
     );
+    await showRecipeTab(page, RecipeTab.Properties);
     await expect(page.getByTestId("overview-rows")).toBeVisible();
+    await showRecipeTab(page, RecipeTab.Comments);
     await expect(page.getByText("Ripen overnight before churning.")).toBeVisible();
     await expect(page.getByTestId("share-unresolved-warning")).toHaveCount(0);
   });
@@ -72,13 +76,14 @@ test.describe("Recipe Share Links", () => {
     ];
     await goToPageAndWaitFor(page, await makeShareLink("Partly Unknown", rows));
 
-    // Properties are still shown, calculated from the rows that resolve (like the editor)
     await expect(page.getByTestId("share-unresolved-warning")).toBeVisible();
-    await expect(page.getByTestId("overview-rows")).toBeVisible();
     // The unknown row is still listed, flagged with the invalid-ingredient styling
     const unknownCell = page.getByRole("cell", { name: "Not A Real Ingredient" });
     await expect(unknownCell).toBeVisible();
     await expect(unknownCell).toHaveClass(/outline-red-400/);
+    // Properties are still shown, calculated from the rows that resolve (like the editor)
+    await showRecipeTab(page, RecipeTab.Properties);
+    await expect(page.getByTestId("overview-rows")).toBeVisible();
   });
 
   test("invalid and unknown-version links surface a friendly error", async ({ page }) => {
@@ -119,6 +124,7 @@ test.describe("Recipe Share Links", () => {
 
     await expect(page.getByRole("heading", { name: "Dialog Shared" })).toBeVisible();
     await expectIngredientCells(page, getLightRecipe(RecipeID.Main));
+    await showRecipeTab(page, RecipeTab.Properties);
     await expect(page.getByTestId("overview-rows")).toBeVisible();
   });
 
@@ -146,7 +152,9 @@ test.describe("Recipe Share Links", () => {
 
     // With the spec inlined, the full recipe resolves and the warning disappears
     await goToPageAndWaitFor(page, withSpec);
+    await expect(page.getByTestId("share-viewer")).toBeVisible();
     await expect(page.getByTestId("share-unresolved-warning")).toHaveCount(0);
+    await showRecipeTab(page, RecipeTab.Properties);
     await expect(page.getByTestId("overview-rows")).toBeVisible();
   });
 

@@ -168,6 +168,7 @@ export function ShareViewer({
     ? builtInRecipePath(source.entry)
     : makeShareUrl(source.encoded, "");
   const intro = isBuiltIn ? recipeEntryIntro(source.entry) : undefined;
+  const hasNotes = !!intro || !!payload.c;
 
   // The link's own specs replace the built-ins of the same name in its bridge (`makeSharedRecipe`)
   const userDefinedNames = new Set(
@@ -244,11 +245,15 @@ export function ShareViewer({
         persistKey={embed ? undefined : STORAGE_KEYS.recipeSharePropertiesView}
         linksInNewTab={embed}
         comments={
-          <>
-            {intro && <FileIntro intro={intro} linksInNewTab={embed} />}
-            {payload.c && <RecipeComments text={payload.c} linksInNewTab={embed} />}
-          </>
+          hasNotes && (
+            <>
+              {intro && <FileIntro intro={intro} linksInNewTab={embed} />}
+              {payload.c && <RecipeComments text={payload.c} linksInNewTab={embed} />}
+            </>
+          )
         }
+        // An embed is always as narrow as a phone, but shows both columns where its frame fits them
+        phoneTabs={!embed}
       />
     </div>
   );

@@ -1,13 +1,17 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 
 import {
+  getRecipeTab,
   goToPageAndWaitFor,
+  loginAsTestUserWithCredentials,
   selectIngredientByName,
   selectRecipeByName,
   showBatchEditor,
   showSearchList,
   waitForHydration,
 } from "@/__tests__/e2e/util";
+import { TEST_USER_B } from "@/__tests__/seed-assets";
+import { RecipeTab } from "@/lib/recipe/tab";
 
 /** The search pages on a phone, where one side at a time fills the screen. */
 
@@ -145,5 +149,87 @@ test.describe("Search pages on a phone", () => {
     await expect(searchInput(page)).toBeVisible();
     await expect(detailPanel(page)).toBeVisible();
     await expect(page.getByTestId("phone-entry-bar")).toBeHidden();
+  });
+});
+
+test.describe("A recipe's tabs on a phone", () => {
+  test("its ingredients, its properties and its comments take turns", async ({ page }) => {
+    await openSearch(page, "/recipes");
+    await selectRecipeByName(page, "Standard Base");
+    const panel = detailPanel(page);
+    const ingredient = panel.getByRole("link", { name: "Skimmed Milk Powder", exact: true });
+    const properties = panel.getByTestId("overview-rows");
+    const intro = panel.getByText("About Underbelly Recipes");
+
+    await expect(getRecipeTab(page, RecipeTab.Ingredients)).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(ingredient).toBeVisible();
+    await expect(properties).toBeHidden();
+    await expect(intro).toBeHidden();
+
+    await getRecipeTab(page, RecipeTab.Properties).click();
+    await expect(properties).toBeInViewport();
+    await expect(ingredient).toBeHidden();
+
+    await getRecipeTab(page, RecipeTab.Comments).click();
+    await expect(intro).toBeInViewport();
+    await expect(properties).toBeHidden();
+
+    // The tabs are no steps of the history, so one Back leaves the recipe
+    await page.goBack();
+    await expect(searchInput(page)).toBeVisible();
+  });
+
+  test("the tabs stay in view, and a part opens at its top", async ({ page }) => {
+    await openSearch(page, "/recipes");
+    await selectRecipeByName(page, "Standard Base");
+    const panel = detailPanel(page);
+    await getRecipeTab(page, RecipeTab.Comments).click();
+    await panel.getByText("About Underbelly Recipes").click();
+    await panel.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+
+    const tab = getRecipeTab(page, RecipeTab.Ingredients);
+    await expect(tab).toBeInViewport({ ratio: 1 });
+    await tab.click();
+
+    await expect(panel.getByRole("columnheader").first()).toBeInViewport({ ratio: 1 });
+  });
+
+  test("the tab stays through the arrows, and in a recipe from the list", async ({ page }) => {
+    await openSearch(page, "/recipes");
+    await selectRecipeByName(page, "Standard Base");
+    await getRecipeTab(page, RecipeTab.Properties).click();
+
+    await page.getByTestId("phone-next").click();
+    await expect(getRecipeTab(page, RecipeTab.Properties)).toHaveAttribute("aria-selected", "true");
+    await expect(detailPanel(page).getByTestId("overview-rows")).toBeVisible();
+
+    await selectRecipeByName(page, "Standard Base");
+    await expect(getRecipeTab(page, RecipeTab.Properties)).toHaveAttribute("aria-selected", "true");
+    await expect(detailPanel(page).getByTestId("overview-rows")).toBeVisible();
+  });
+
+  test("unsaved comments mark their tab, and stay through a look at another", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/calculator");
+    await loginAsTestUserWithCredentials(page, TEST_USER_B);
+    await openSearch(page, "/recipes");
+    await page.getByRole("radio", { name: "Saved", exact: true }).click();
+    await selectRecipeByName(page, "Sugar-Free Base");
+    await getRecipeTab(page, RecipeTab.Comments).click();
+
+    // The box fills the screen, with its button still in view
+    const comments = page.getByLabel("Recipe comments");
+    await expect(comments).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Save comments" })).toBeInViewport({ ratio: 1 });
+
+    await comments.click();
+    await page.keyboard.type("Less sugar.");
+    await getRecipeTab(page, RecipeTab.Ingredients).click();
+    await expect(getRecipeTab(page, RecipeTab.Comments)).toHaveAccessibleName(/Unsaved changes$/);
+
+    await getRecipeTab(page, RecipeTab.Comments).click();
+    await expect(comments).toContainText("Less sugar.");
   });
 });
