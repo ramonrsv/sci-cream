@@ -275,7 +275,10 @@ test.describe("Links from one built-in entry to another", () => {
     await waitForHydration(page);
     const viewer = page.getByTestId("ingredient-share-viewer");
 
-    await viewer.getByRole("link", { name: "3.25% Milk", exact: true }).click();
+    // Beside its "Alias" badge, and again over its spec
+    const links = viewer.getByRole("link", { name: "3.25% Milk", exact: true });
+    await expect(links).toHaveCount(2);
+    await links.first().click();
 
     await expect(page).toHaveURL(/\/ingredients\/3-25-milk$/);
     await expect(viewer.getByRole("heading", { name: "3.25% Milk" })).toBeVisible();

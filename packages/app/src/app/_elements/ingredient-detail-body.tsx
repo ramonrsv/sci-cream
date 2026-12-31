@@ -4,7 +4,6 @@ import { useId, useMemo, type ReactNode } from "react";
 import Link from "next/link";
 
 import {
-  allSpecEntries,
   Category,
   Ingredient,
   SpecEntryJson,
@@ -15,7 +14,7 @@ import {
 import { CategoryTag } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
-import { IngredientSpec } from "@/app/_elements/ingredient-spec";
+import { IngredientSpec, aliasTarget } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { builtInIngredientPath } from "@/lib/entry-paths";
@@ -24,17 +23,9 @@ import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
 import { specDocs } from "@/lib/sci-cream/spec-docs";
 
-/** Resolve an alias's target category from the embedded data, or `undefined` if not found */
-function aliasTargetCategory(target: string): Category | undefined {
-  for (const e of allSpecEntries) {
-    if (!isSpecEntryAlias(e) && e.name === target) return e.category;
-  }
-  return undefined;
-}
-
 /** The entry's category: a spec's own, an alias's target's, or `undefined` if not found */
 export function ingredientCategory(entry: SpecEntryJson): Category | undefined {
-  return isSpecEntryAlias(entry) ? aliasTargetCategory(entry.for) : entry.category;
+  return isSpecEntryAlias(entry) ? aliasTarget(entry.for)?.category : entry.category;
 }
 
 /** Extract a non-empty `comments` string from an entry, or `undefined` if absent/empty */

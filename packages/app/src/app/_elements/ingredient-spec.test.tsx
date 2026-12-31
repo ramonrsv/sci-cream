@@ -3,7 +3,12 @@ import "@testing-library/jest-dom/vitest";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
-import { type SpecEntryJson, allSpecEntries, specEntryName } from "@workspace/sci-cream";
+import {
+  type SpecEntryJson,
+  allSpecEntries,
+  isSpecEntryAlias,
+  specEntryName,
+} from "@workspace/sci-cream";
 
 import { specKindOf } from "@/lib/sci-cream/spec-docs";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
@@ -36,12 +41,26 @@ function rows(entry: SpecEntryJson): string[] {
 }
 
 /** Spec types that have no list yet, and show only their JSON */
-const JSON_ONLY_KINDS = ["SweetenerSpec", "CompositeSpec", "MicroSpec", "AliasSpec"];
+const JSON_ONLY_KINDS = ["CompositeSpec"];
 
 /** How many values `value` holds at any depth, an empty object in it counting as one */
 function countValues(value: unknown): number {
   if (typeof value !== "object" || value === null) return 1;
   return Object.values(value).reduce<number>((sum, inner) => sum + (countValues(inner) || 1), 0);
+}
+
+/** The spec that `entry` shows, its own or its target's, with its type */
+function shownSpec(entry: SpecEntryJson): { kind: string; spec: unknown } {
+  const shown = isSpecEntryAlias(entry) ? builtIn(entry.for) : entry;
+  const kind = specKindOf(shown)!;
+  return { kind, spec: (shown as unknown as Record<string, unknown>)[kind] };
+}
+
+/** Each section's name and what its numbers are of, e.g. "Its dry solids % of dry weight" */
+function sections(): string[] {
+  return screen
+    .getAllByRole("heading", { level: 3 })
+    .map((title) => [title.textContent, title.nextElementSibling?.textContent].join(" ").trim());
 }
 
 describe("IngredientSpec", () => {
@@ -99,6 +118,78 @@ describe("IngredientSpec", () => {
     ]);
   });
 
+  it("splits a sweetener given by dry weight into the whole, its solids, and its strengths", () => {
+    expect(rows(builtIn("High Fructose Corn Syrup 42"))).toEqual([
+      "Solids 77 %",
+      "Glucose 52 %",
+      "Fructose 42 %",
+      "Maltose 4 %",
+      "Other carbohydrates 2 %",
+      "Sweetening power (POD) 95",
+      "Anti-freezing power (PAC) as molar mass 190 g/mol",
+    ]);
+    expect(sections()).toEqual([
+      "The whole ingredient % of total weight",
+      "Its dry solids % of dry weight",
+      "Sweetness and freezing of the dry solids",
+    ]);
+    expect(screen.queryByTestId("panel-caption")).not.toBeInTheDocument();
+  });
+
+  it("lists a sweetener given by total weight in one run, water last", () => {
+    expect(rows(builtIn("Honey"))).toEqual([
+      "Glucose 36 %",
+      "Fructose 41 %",
+      "Galactose 1.5 %",
+      "Sucrose 2 %",
+      "Maltose 1.5 %",
+      "Other solids 1 %",
+      "Water 17 %",
+    ]);
+    expect(screen.getByTestId("panel-caption")).toHaveTextContent("% of total weight");
+    expect(screen.queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
+  });
+
+  it("says what each of a sweetener's strengths is of where they differ", () => {
+    expect(rows(builtIn("Stevia In The Raw (Bakers Bag)")).slice(-2)).toEqual([
+      "Sweetening power (POD) 775",
+      "Anti-freezing power (PAC) of the dry solids, as molar mass 1800 g/mol",
+    ]);
+    expect(sections()).toEqual(["Sweetness and freezing of the whole"]);
+    cleanup();
+    expect(rows(builtIn("Splenda (Sucralose)"))).toContain("Anti-freezing power (PAC) 112.6 g");
+  });
+
+  it("lists salt by its name alone", () => {
+    expect(rows(builtIn("Salt"))).toEqual(["Micro component Salt"]);
+  });
+
+  it("lists an alias as the ingredient it names, with a link to it", () => {
+    expect(rows(builtIn("Whole Milk"))).toEqual(["Fat 3.25 %"]);
+    expect(screen.getByTestId("panel-caption")).toHaveTextContent("% of total weight");
+    expect(screen.getByText(/Another name for/)).toHaveTextContent(
+      "Another name for 3.25% Milk, whose spec is:",
+    );
+    expect(screen.getByRole("link", { name: "3.25% Milk" })).toHaveAttribute(
+      "href",
+      "/ingredients/3-25-milk",
+    );
+
+    fireEvent.click(screen.getByRole("radio", { name: "JSON" }));
+    expect(screen.getByRole("tree")).toHaveTextContent('"alias"');
+  });
+
+  it("shows only the JSON of an alias of nothing built in, or of a type it doesn't know", () => {
+    const odd = [{ alias: "Mine", for: "Nothing" } as SpecEntryJson, saved("NewSpec", { fat: 1 })];
+    for (const entry of odd) {
+      render(<IngredientSpec entry={entry} />);
+      expect(screen.queryByTestId("spec-list")).not.toBeInTheDocument();
+      expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
+      expect(screen.getByRole("tree")).toBeInTheDocument();
+      cleanup();
+    }
+  });
+
   it("says so when a spec, or a group in it, gives no field", () => {
     expect(rows(builtIn("USDA Anhydrous Butter Oil"))).toContain("Sugars None");
     cleanup();
@@ -115,7 +206,7 @@ describe("IngredientSpec", () => {
 
   it("lists every built-in spec but those of a type with only its JSON", () => {
     for (const entry of allSpecEntries) {
-      const kind = specKindOf(entry)!;
+      const { kind, spec } = shownSpec(entry);
       render(<IngredientSpec entry={entry} />);
       const list = screen.queryByTestId("spec-list");
       if (JSON_ONLY_KINDS.includes(kind)) {
@@ -124,7 +215,7 @@ describe("IngredientSpec", () => {
         expect(screen.getByRole("tree")).toBeInTheDocument();
       } else {
         // A row per value, named by its label: a name of the JSON's would have an underscore
-        const values = countValues((entry as unknown as Record<string, unknown>)[kind]);
+        const values = countValues(spec);
         expect(list!.querySelectorAll("dd:not(:has(dl))"), specEntryName(entry)).toHaveLength(
           values,
         );

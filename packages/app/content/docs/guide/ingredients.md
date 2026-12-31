@@ -88,8 +88,9 @@ solids, not as sweeteners. Here 30% Milk Chocolate is milk solids, cocoa solids 
 The definition (D) is the ingredient as the app holds it: a few figures, such as a milk's fat, or a
 chocolate's cocoa and milk solids and its sugars, from which the app works out the rest. **Spec**
 lists them by name, and the line above the list says what they are of, such as the total weight, or
-a label's serving. **JSON** shows the same definition in the form the calculator reads. Sweeteners,
-blends, salt and aliases show only their JSON for now.
+a label's serving. A sweetener's are often of its dry weight, with its solids given apart, and an
+alias shows the definition of the ingredient it names. **JSON** shows the same definition in the
+form the calculator reads. Blends show only their JSON for now.
 
 **Learn more** (E) leads to the documentation: the chapters of the
 [Reference](/docs/reference) on what the definition holds, such as sugars or cocoa, each with a line

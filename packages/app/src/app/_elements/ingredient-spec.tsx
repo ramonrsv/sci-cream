@@ -3,16 +3,24 @@
 import { type ReactNode } from "react";
 import { JsonView } from "react-json-view-lite";
 
-import { type SpecEntryJson } from "@workspace/sci-cream";
+import {
+  type IngredientSpecJson,
+  type SpecEntryJson,
+  allSpecEntries,
+  isSpecEntryAlias,
+} from "@workspace/sci-cream";
 import {
   type SpecBasis,
   type SpecField,
+  type SpecType,
   type SpecUnit,
   specTypes,
 } from "@workspace/sci-cream/spec-fields";
 
+import { EntryLink } from "@/app/_elements/entry-link";
 import { PanelHeader } from "@/app/_elements/panel-header";
 import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
+import { builtInIngredientPath } from "@/lib/entry-paths";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { specKindOf } from "@/lib/sci-cream/spec-docs";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
@@ -57,8 +65,11 @@ function innerNumbers(outer: Numbers, own: Numbers | undefined): Numbers {
   };
 }
 
+/** Types of a field that is of the whole ingredient or of its dry solids, as its way to give it */
+const SCALING_TYPES: readonly string[] = ["Scaling_of_double", "Scaling_of_Unit"];
+
 /** Types of a field given in one of several ways, e.g. a weight or a volume: they take one row */
-const ONE_OF_TYPES: readonly string[] = ["Unit", "AddedSalt", "DeclaredSolids"];
+const ONE_OF_TYPES: readonly string[] = ["Unit", "AddedSalt", "DeclaredSolids", ...SCALING_TYPES];
 
 /**
  * Fields that are part of another, e.g. a label's saturated fat, which is in its total fat. They
@@ -79,6 +90,7 @@ const PART_OF: Readonly<Record<string, readonly string[]>> = {
 function basisText({ unit, basis }: Numbers, serving: string): string | undefined {
   if (unit === null) return undefined;
   if (basis === "whole") return unit === "%" ? "of total weight" : "per 100 g";
+  if (basis === "solids") return unit === "%" ? "of dry weight" : "per 100 g of dry solids";
   if (basis === "serving") return serving;
   return undefined;
 }
@@ -100,8 +112,8 @@ function Value({ value, field, unit }: { value: unknown; field?: SpecField; unit
   } else text = isNumber ? String(value) : JSON.stringify(value);
 
   return (
-    <dd className="flex min-w-0 items-baseline gap-1">
-      <span className={`text-right wrap-anywhere ${isNumber ? "font-mono" : ""}`}>{text}</span>{" "}
+    <dd className={`flex items-baseline gap-1 ${isNumber ? "shrink-0" : "min-w-0"}`}>
+      <span className={`text-right ${isNumber ? "font-mono" : "wrap-anywhere"}`}>{text}</span>{" "}
       <span className="text-txt-sec w-8 shrink-0 text-xs">{isNumber && unit}</span>
     </dd>
   );
@@ -113,6 +125,34 @@ interface ListContext {
   caption: string | undefined;
   /** The spec's serving, in words */
   serving: string;
+  /** Whether a group's fields follow on from those around it, with no name for the group */
+  flat?: boolean;
+}
+
+/** A field's value, past the one way it's given in, e.g. as a weight, if it's of such a type */
+interface GivenValue {
+  value: unknown;
+  field: SpecField | undefined;
+  numbers: Numbers;
+  /** Which way it's given, in words, unless its unit says it */
+  notes: (string | undefined)[];
+}
+
+/** `given`, past the way it's given in, and any inside that, e.g. of the solids, as a molar mass */
+function pastOneOf(given: GivenValue): GivenValue {
+  const { value, field, numbers, notes } = given;
+  if (!ONE_OF_TYPES.includes(field?.type ?? "") || !isJsonObject(value)) return given;
+  const ways = Object.entries(value);
+  const way = ways.length === 1 ? specTypes[field!.type!]?.fields?.[ways[0][0]] : undefined;
+  if (way === undefined) return given;
+
+  let note: string | undefined = way.label.toLowerCase();
+  // A unit says that it's a weight, but not that the value is worked out from a molar mass
+  if (field!.type === "Unit") note = way.unit === "g/mol" ? `as ${note}` : undefined;
+  const inner = innerNumbers(numbers, way);
+  // Of a scaled value, the way says what it's of
+  if (SCALING_TYPES.includes(field!.type!)) inner.basis = null;
+  return pastOneOf({ value: ways[0][1], field: way, numbers: inner, notes: [...notes, note] });
 }
 
 /** One field, by name: its value and unit on a row, or its own fields in a list a step in */
@@ -134,51 +174,41 @@ function FieldRow({
 }) {
   const label = field?.label ?? name;
   const type = field?.type === undefined ? undefined : specTypes[field.type];
-  const fields = field?.fields ?? type?.fields;
   const numbers = innerNumbers(innerNumbers(outer, type), field);
+  const given = pastOneOf({ value, field, numbers, notes: [] });
+  const fields = field?.fields ?? type?.fields;
 
-  if (isJsonObject(value) && fields) {
-    const set = Object.entries(value);
-    if (set.length === 0) {
+  if (given.field === field && isJsonObject(value) && fields) {
+    if (Object.keys(value).length === 0) {
       return (
         <Row label={label} indented={indented} notes={[]}>
           <Value value="None" />
         </Row>
       );
     }
-    const only = set.length === 1 ? fields[set[0][0]] : undefined;
-    if (only === undefined || !ONE_OF_TYPES.includes(field?.type ?? "")) {
-      return (
-        <div className={indented ? "pl-4" : undefined}>
-          <dt className="px-3 py-0.75">{label}</dt>
-          <dd className="pl-4">
-            <FieldList value={value} fields={fields} outer={numbers} context={context} />
-          </dd>
-        </div>
-      );
+    if (context.flat) {
+      return <FieldRows value={value} fields={fields} outer={numbers} context={context} />;
     }
-    const inner = innerNumbers(numbers, only);
-    // A unit's own names, e.g. weight, are said by the unit; others say which way it's given
-    const way = field?.type === "Unit" ? undefined : only.label.toLowerCase();
     return (
-      <Row label={label} indented={indented} notes={[way, noteOf(inner, context)]}>
-        <Value value={set[0][1]} field={only} unit={inner.unit} />
-      </Row>
+      <div className={indented ? "pl-4" : undefined}>
+        <dt className="px-3 py-0.75">{label}</dt>
+        <dd className="pl-4">
+          <FieldList value={value} fields={fields} outer={numbers} context={context} />
+        </dd>
+      </div>
     );
   }
 
-  const note = field && typeof value === "number" ? noteOf(numbers, context) : undefined;
+  const ofWhat =
+    field && typeof given.value === "number"
+      ? basisText(given.numbers, context.serving)
+      : undefined;
+  const notes = [...given.notes, ofWhat].filter((note) => note !== context.caption);
   return (
-    <Row label={label} indented={indented} notes={[note]}>
-      <Value value={value} field={field} unit={field && numbers.unit} />
+    <Row label={label} indented={indented} notes={notes}>
+      <Value value={given.value} field={given.field} unit={field && given.numbers.unit} />
     </Row>
   );
-}
-
-/** What `numbers` are of, where that isn't what the header's caption says */
-function noteOf(numbers: Numbers, { caption, serving }: ListContext): string | undefined {
-  const text = basisText(numbers, serving);
-  return text === caption ? undefined : text;
 }
 
 /** A row: a name, any quiet notes after it, and its value at the right end */
@@ -209,28 +239,26 @@ function Row({
   );
 }
 
-/**
- * The fields that `value` gives, in the order of `fields`, then any that aren't in it. One it gives
- * as `null` is left out, as if it weren't given.
- */
-function FieldList({
-  value,
-  fields,
-  outer,
-  context,
-}: {
+/** Props for {@link FieldRows} and {@link FieldList} */
+interface FieldListProps {
   value: JsonObject;
   fields: Record<string, SpecField>;
   outer: Numbers;
   context: ListContext;
-}) {
+}
+
+/**
+ * The fields that `value` gives, in the order of `fields`, then any that aren't in it. One it gives
+ * as `null` is left out, as if it weren't given.
+ */
+function FieldRows({ value, fields, outer, context }: FieldListProps) {
   const given = Object.keys(value).filter((name) => value[name] !== null);
   const names = [
     ...Object.keys(fields).filter((name) => given.includes(name)),
     ...given.filter((name) => !Object.hasOwn(fields, name)),
   ];
   return (
-    <dl>
+    <>
       {names.map((name) => (
         <FieldRow
           key={name}
@@ -242,25 +270,187 @@ function FieldList({
           indented={PART_OF[name]?.some((whole) => given.includes(whole)) ?? false}
         />
       ))}
+    </>
+  );
+}
+
+/** A list of {@link FieldRows} */
+function FieldList(props: FieldListProps) {
+  return (
+    <dl>
+      <FieldRows {...props} />
     </dl>
   );
 }
 
-/**
- * The entry's spec, with how to show it, if it can be a list: one of a type whose numbers are all
- * of the whole ingredient, or of a serving, but where a field says otherwise.
- *
- * @todo The rest show only their JSON: a sweetener, whose numbers can be of its dry solids, a
- *   blend of other ingredients, salt, which is only a name, and an alias.
- */
-function listedSpec(entry: SpecEntryJson) {
-  const kind = specKindOf(entry);
-  const type = kind === undefined ? undefined : specTypes[kind];
-  if (kind === undefined || type?.fields === undefined) return undefined;
-  if (type.basis !== "whole" && type.basis !== "serving") return undefined;
+/** A part of a spec whose numbers are of something else than the rest, under a line saying what */
+function Section({
+  title,
+  caption,
+  children,
+}: {
+  title: string;
+  caption: string | undefined;
+  children: ReactNode;
+}) {
+  return (
+    <section className="not-first:border-brd not-first:mt-1.5 not-first:border-t not-first:pt-1.5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-3 py-0.75">
+        <h3 className="text-xs font-semibold">{title}</h3>
+        <span className="text-txt-sec text-xs">{caption}</span>
+      </div>
+      {children}
+    </section>
+  );
+}
 
-  const spec = (entry as JsonObject)[kind];
-  return isJsonObject(spec) ? { spec, type, fields: type.fields } : undefined;
+/** What a sweetener has if given by dry weight: how much of it is solids. The rest have water */
+const DRY_WEIGHT_FIELD = "ByDryWeight";
+
+/** Fields of a sweetener on a scale of their own, each of the whole ingredient or of its solids */
+const SCALED_FIELDS = ["pod", "pac"];
+
+/**
+ * A sweetener: what it's made of, sugars, polyols and the rest in one run, then its strengths, if
+ * given. One given by dry weight starts with how much of it is solids, apart from what they hold.
+ */
+function SweetenerList({ spec, type, fields }: { spec: JsonObject } & ListedType) {
+  const pick = (names: string[]) =>
+    Object.fromEntries(Object.entries(spec).filter(([name]) => names.includes(name)));
+
+  const isDry = DRY_WEIGHT_FIELD in spec;
+  const scaled = pick(SCALED_FIELDS);
+  const whole = pick(isDry ? [DRY_WEIGHT_FIELD] : []);
+  const apart = [...Object.keys(scaled), ...Object.keys(whole)];
+  const made = pick(Object.keys(spec).filter((name) => !apart.includes(name)));
+
+  const numbers: Numbers = { unit: type.unit, basis: isDry ? "solids" : "whole" };
+  const list = (value: JsonObject, caption: string | undefined) => (
+    <FieldList
+      value={value}
+      fields={fields}
+      outer={numbers}
+      context={{ caption, serving: "", flat: true }}
+    />
+  );
+  // What the first of the strengths is of, which a row's note says only for one that differs
+  const [first] = SCALED_FIELDS.filter((name) => name in scaled).map(
+    (name) => pastOneOf({ value: scaled[name], field: fields[name], numbers, notes: [] }).notes[0],
+  );
+
+  return (
+    <>
+      {isDry ? (
+        <>
+          <Section title="The whole ingredient" caption="% of total weight">
+            {list(whole, "of total weight")}
+          </Section>
+          <Section title="Its dry solids" caption="% of dry weight">
+            {list(made, "of dry weight")}
+          </Section>
+        </>
+      ) : (
+        <div>{list(made, "of total weight")}</div>
+      )}
+      {Object.keys(scaled).length > 0 && (
+        <Section title="Sweetness and freezing" caption={first}>
+          {list(scaled, first)}
+        </Section>
+      )}
+    </>
+  );
+}
+
+/** A spec type and its fields, for one that has any */
+interface ListedType {
+  type: SpecType;
+  fields: Record<string, SpecField>;
+}
+
+/** How a spec is listed: its rows, and what its numbers are of, for the header */
+interface ListedSpec {
+  caption?: string;
+  list: ReactNode;
+}
+
+/**
+ * How to list `spec`, of the type `kind`, or `undefined` if it can only be shown as JSON: one of a
+ * type that the app doesn't know, or that isn't as its type has it.
+ *
+ * @todo So is a blend of other ingredients, a `CompositeSpec`.
+ */
+function listSpec(kind: string, spec: unknown): ListedSpec | undefined {
+  const type = specTypes[kind];
+  if (type === undefined) return undefined;
+
+  if (typeof spec === "string") {
+    // One that is only a name, such as salt
+    const field = { label: specTypes.TaggedSpec?.fields?.[kind]?.label ?? kind, type: kind };
+    const context = { caption: undefined, serving: "" };
+    return {
+      list: (
+        <FieldList
+          value={{ [kind]: spec }}
+          fields={{ [kind]: field }}
+          outer={{}}
+          context={context}
+        />
+      ),
+    };
+  }
+  if (!isJsonObject(spec) || type.fields === undefined) return undefined;
+  const { fields } = type;
+
+  if (kind === "SweetenerSpec") {
+    return {
+      caption: DRY_WEIGHT_FIELD in spec ? undefined : "% of total weight",
+      list: <SweetenerList spec={spec} type={type} fields={fields} />,
+    };
+  }
+  if (kind === "CompositeSpec") return undefined;
+
+  const serving = servingText(spec);
+  const caption = basisText(type, serving);
+  return {
+    caption: caption && type.unit === "%" ? `% ${caption}` : caption,
+    list:
+      Object.keys(spec).length === 0 ? (
+        <p className="text-txt-sec px-3 py-0.75">No fields given, so each has its default.</p>
+      ) : (
+        <FieldList value={spec} fields={fields} outer={type} context={{ caption, serving }} />
+      ),
+  };
+}
+
+/** The built-in ingredient that an alias is another name `for`, or `undefined` if not found */
+export function aliasTarget(target: string): IngredientSpecJson | undefined {
+  return allSpecEntries.find(
+    (entry): entry is IngredientSpecJson => !isSpecEntryAlias(entry) && entry.name === target,
+  );
+}
+
+/** How to list the entry's spec: its own, or for an alias, that of the ingredient it names */
+function listEntry(entry: SpecEntryJson): ListedSpec | undefined {
+  if (!isSpecEntryAlias(entry)) {
+    const kind = specKindOf(entry);
+    return kind === undefined ? undefined : listSpec(kind, (entry as unknown as JsonObject)[kind]);
+  }
+
+  const target = aliasTarget(entry.for);
+  const listed = target && listEntry(target);
+  if (listed === undefined) return undefined;
+  return {
+    caption: listed.caption,
+    list: (
+      <>
+        <p className="px-3 py-0.75">
+          Another name for{" "}
+          <EntryLink href={builtInIngredientPath(entry.for)}>{entry.for}</EntryLink>, whose spec is:
+        </p>
+        <div>{listed.list}</div>
+      </>
+    ),
+  };
 }
 
 /**
@@ -279,7 +469,7 @@ function displayEntry(entry: SpecEntryJson): object {
 /**
  * An ingredient's spec: a list of the fields it gives, by name and with their units, or its JSON,
  * picked by a toggle at the right end of the header. The choice holds for every ingredient, and is
- * remembered. A spec that has no list yet shows its JSON alone; see {@link listedSpec}.
+ * remembered. A spec that has no list shows its JSON alone; see {@link listSpec}.
  */
 export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
   const [shownAs, setShownAs] = usePersistedState<SpecShownAs>(
@@ -289,19 +479,16 @@ export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
   );
 
   const json = <JsonView data={displayEntry(entry)} {...JSON_VIEW_PROPS} />;
-  const listed = listedSpec(entry);
+  const listed = listEntry(entry);
   if (listed === undefined) return <div data-testid="ingredient-spec">{json}</div>;
 
-  const { spec, type, fields } = listed;
-  const serving = servingText(spec);
-  const caption = basisText(type, serving);
   const showsList = shownAs === SpecShownAs.List;
 
   return (
     <div className="data-card" data-testid="ingredient-spec">
       <PanelHeader
         title="Spec"
-        caption={showsList && type.unit === "%" ? `% ${caption}` : showsList ? caption : undefined}
+        caption={showsList ? listed.caption : undefined}
         trailing={
           <SegmentedToggle
             ariaLabel="Show spec as"
@@ -319,11 +506,7 @@ export function IngredientSpec({ entry }: { entry: SpecEntryJson }) {
       />
       {showsList ? (
         <div className="pt-0.5 pb-2 text-sm" data-testid="spec-list">
-          {Object.keys(spec).length === 0 ? (
-            <p className="text-txt-sec px-3 py-0.75">No fields given, so each has its default.</p>
-          ) : (
-            <FieldList value={spec} fields={fields} outer={type} context={{ caption, serving }} />
-          )}
+          {listed.list}
         </div>
       ) : (
         json

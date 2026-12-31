@@ -80,6 +80,9 @@ describe("IngredientShareViewer", () => {
     const header = screen.getByRole("heading", { name: "Whole Milk" }).parentElement!;
     expect(within(header).getByText("Alias")).toBeVisible();
     expect(within(header).getByText("Dairy")).toBeVisible();
-    expect(screen.getByTestId("panel-title")).toHaveTextContent("Composition");
+    expect(screen.getAllByTestId("panel-title").map((title) => title.textContent)).toEqual([
+      "Spec",
+      "Composition",
+    ]);
   });
 });
