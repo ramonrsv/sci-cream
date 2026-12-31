@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798688231605,
+  "lastUpdate": 1798688236409,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1186800,6 +1186800,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.98,
             "range": "0.17",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e3ef5f2c112199803a89ad4d47387f7d3ab2ea34",
+          "message": "Show an emulsifier's effect in the Reference\n\nThe Emulsifiers chapter gets two electron micrographs of fat globules\nin ice cream mix, without emulsifier and with polysorbate 80, from Goff\net al. (1987), under CC BY 4.0. They show what its second paragraph\nsays, that emulsifiers displace milk protein from the fat.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:12:45-05:00",
+          "tree_id": "f468630d81eae73ccd66961cca3246f3c6f2c9b4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e3ef5f2c112199803a89ad4d47387f7d3ab2ea34"
+        },
+        "date": 1798688235704,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 23.25,
+            "range": "1.47",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 21.68,
+            "range": "0.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 44.6,
+            "range": "1.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.84,
+            "range": "0.16",
             "unit": "x"
           }
         ]
