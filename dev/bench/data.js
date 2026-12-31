@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798688506338,
+  "lastUpdate": 1798688513411,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1126143,6 +1126143,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d70af9b4340fa42f2437cf7c666d76f4665277f9",
+          "message": "Show an ingredient's spec as a list by default\n\nAn ingredient's details showed its spec as JSON. Most now open as a\nlist of the fields given, by name and with their units, headed by\nwhat the numbers are of, such as the total weight or a label's\nserving. A toggle in the header shows the JSON, and the choice is\nkept for every ingredient.\n\nThe names and units come from the crate's spec-fields table. A field\nthe table doesn't have is shown as it is in the JSON. Sweeteners,\nblends, salt and aliases still show only their JSON, for now.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T21:09:59-05:00",
+          "tree_id": "94224d6a824c7ee979167e2aceac8235b8bc6d68",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d70af9b4340fa42f2437cf7c666d76f4665277f9"
+        },
+        "date": 1798688508394,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.15,
+            "range": "4.96",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.85,
+            "range": "4.11",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.8,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 132.5,
+            "range": "11.74",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 132.5,
+            "range": "11.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.09,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.85,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6531.9,
+            "range": "5.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.33,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6668,
+            "range": "13.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7491.3,
+            "range": "7.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1594.84,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "13.20",
             "unit": "ms"
           }
         ]
