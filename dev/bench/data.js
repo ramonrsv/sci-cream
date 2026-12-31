@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798679463125,
+  "lastUpdate": 1798679469070,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1182682,6 +1182682,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "Cold start / Node boot",
             "value": 2.93,
+            "range": "0.14",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2b15ff9b105e488c91bce64d5904a2ab1088ccdc",
+          "message": "Show a recipe's parts as tabs on phones\n\nAn open recipe stacked its ingredients, its properties and its\ncomments in one column on a phone, about two screens of scrolling to\nget from one to another. Each part now has a tab, in a bar that stays\nat the top. Recipes look the same as before on wider screens, and so\ndo the embeds of shared recipes, but for 4 px more between a built-in\nrecipe's intro and its comments.\n\nThe open tab stays from one recipe to the next, so they can be\ncompared. The Comments tab is grayed out when there are none, and\ncarries a dot while a saved recipe's comments have unsaved edits.\nTheir box now fills the screen.\n\n`RecipeDetailBody` shows the tabs on a phone unless `phoneTabs` is\nfalse, as in an embed, whose frame can fit both columns. It still\nrenders all three parts at every width and hides the others with CSS,\nso what is typed in the comments stays, and resizing remounts nothing.\n`RecipeTab` names the tabs, for the browser tests as well.\n\nThe new `TabBar` and `tabPanelProps`, in `_elements/tabs.tsx`, hold no\nrecipe logic, so other pages can use them. A newly picked part starts\nat its top, as the parts share one scroll position.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T19:51:35-05:00",
+          "tree_id": "b1da57acb64224f6352c741741fe7f3c1f33a2f5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2b15ff9b105e488c91bce64d5904a2ab1088ccdc"
+        },
+        "date": 1798679467854,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 34.4,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 32.27,
+            "range": "2.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 66.6,
+            "range": "2.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.33,
             "range": "0.14",
             "unit": "x"
           }
