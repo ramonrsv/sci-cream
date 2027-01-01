@@ -313,6 +313,7 @@ export function MarkdownField({
   onChange,
   ariaLabel = "Comments",
   placeholder = "Add comments…",
+  className = "",
   boxClassName = "min-h-20",
   testId,
   persistKey,
@@ -321,6 +322,8 @@ export function MarkdownField({
   onChange: (value: string) => void;
   ariaLabel?: string;
   placeholder?: string;
+  /** Extra classes merged onto the field, e.g. `markdown-field-fill`. */
+  className?: string;
   /** Extra classes merged onto the editing box in either mode; callers use this to tune height. */
   boxClassName?: string;
   /** `data-testid` for the editing box in either mode. */
@@ -348,7 +351,7 @@ export function MarkdownField({
   const shownEditor = source ? undefined : editor;
 
   return (
-    <div className="markdown-field flex flex-col">
+    <div className={`markdown-field flex flex-col ${className}`}>
       <MarkdownToolbar
         editor={shownEditor}
         active={shownEditor === undefined ? NO_ACTIVE_FORMATS : active}

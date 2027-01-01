@@ -1,8 +1,18 @@
 import { test, expect, type Page } from "@playwright/test";
 
-import { addRecipeToBatch, goToPageAndWaitFor } from "@/__tests__/e2e/util";
+import {
+  addRecipeToBatch,
+  getBatchTab,
+  goToPageAndWaitFor,
+  navigateViaSidebar,
+  showBatchEditor,
+  showBatchNotes,
+  showSidebarItems,
+  waitForHydration,
+} from "@/__tests__/e2e/util";
 import type { Batch } from "@/lib/batch/batch";
 import { encodeBatchPayload, makeBatchPayload } from "@/lib/batch/share";
+import { BatchTab } from "@/lib/batch/tab";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 
 /** Two recipes sharing "Sucrose", so the merged row and per-recipe cells are always exercised. */
@@ -236,5 +246,117 @@ test.describe("Make-Recipe Checklist", () => {
     // The generated link renders the same amounts it was built from
     await goToPageAndWaitFor(page, await link.inputValue());
     await expect(page.getByTestId("checklist-cell-0-Strawberry")).toHaveText("300");
+  });
+});
+
+/** A laptop's window, with room in the editor for two recipes and the whole of their checklist */
+const WIDE_VIEWPORT = { width: 1280, height: 900 };
+
+test.describe("The batch editor's tabs", () => {
+  test.use({ viewport: WIDE_VIEWPORT, hasTouch: false });
+
+  /** Open owner mode with both of the seeded recipes in the batch. */
+  async function openWithTwoRecipes(page: Page) {
+    await seedCalculatorSlots(page);
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await addRecipeToBatch(page, "slot:0");
+    await addRecipeToBatch(page, "slot:1");
+  }
+
+  test("the checklist and the notes take turns under the recipes, and keep what's in them", async ({
+    page,
+  }) => {
+    await openWithTwoRecipes(page);
+    const builder = page.getByTestId("batch-builder");
+    const checklist = page.getByTestId("batch-checklist");
+    const notes = page.getByTestId("batch-notes");
+
+    await expect(getBatchTab(page, BatchTab.Checklist)).toHaveAttribute("aria-selected", "true");
+    await expect(checklist).toBeInViewport({ ratio: 0.99 });
+    await expect(notes).toBeHidden();
+    await page.getByTestId("checklist-cell-1-Whole Milk").click();
+
+    await getBatchTab(page, BatchTab.Notes).click();
+    await expect(checklist).toBeHidden();
+    await expect(builder).toBeInViewport({ ratio: 0.99 });
+    await notes.fill("Churn cold.");
+
+    await getBatchTab(page, BatchTab.Checklist).click();
+    await expect(notes).toBeHidden();
+    await expect(page.getByTestId("checklist-cell-1-Whole Milk")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+
+    await getBatchTab(page, BatchTab.Notes).click();
+    await expect(notes).toHaveText("Churn cold.");
+  });
+
+  // The box's height comes down through the editor's own wrappers, which only a browser lays out
+  test("the notes fill the editor, and scroll inside their box when they're long", async ({
+    page,
+  }) => {
+    await openWithTwoRecipes(page);
+    await showBatchNotes(page);
+    const editor = page.getByTestId("batch-editor");
+    const notes = page.getByTestId("batch-notes");
+
+    /** How far the bottom of the notes' box is above the bottom of the editor */
+    const gapBelowNotes = async () => {
+      const [editorBox, notesBox] = [await editor.boundingBox(), await notes.boundingBox()];
+      return editorBox!.y + editorBox!.height - (notesBox!.y + notesBox!.height);
+    };
+    await expect.poll(gapBelowNotes).toBeLessThan(24); // The editor's padding, and the borders
+    await expect.poll(gapBelowNotes).toBeGreaterThan(0);
+
+    await notes.fill("Churn cold. ".repeat(500));
+    const overflow = (el: Element) => el.scrollHeight - el.clientHeight;
+    await expect.poll(() => notes.evaluate(overflow)).toBeGreaterThan(0);
+    await expect.poll(() => editor.evaluate(overflow)).toBe(0);
+  });
+
+  test("a short window scrolls the editor, rather than squash the open tab", async ({ page }) => {
+    await openWithTwoRecipes(page);
+    await page.setViewportSize({ ...WIDE_VIEWPORT, height: 420 });
+
+    const editor = page.getByTestId("batch-editor");
+    await expect
+      .poll(() => editor.evaluate((el) => el.scrollHeight - el.clientHeight))
+      .toBeGreaterThan(0);
+    await showBatchNotes(page);
+    await expect
+      .poll(async () => (await page.getByTestId("batch-notes").boundingBox())!.height)
+      .toBeGreaterThan(100);
+  });
+
+  test("the tab stays through a visit to another page, but not a reload", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await showSidebarItems(page);
+    await showBatchNotes(page);
+
+    await navigateViaSidebar(page, "/recipes");
+    await navigateViaSidebar(page, "/make-recipe");
+    await expect(page.getByTestId("batch-notes")).toBeVisible();
+
+    await page.reload();
+    await waitForHydration(page);
+    await expect(getBatchTab(page, BatchTab.Checklist)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("batch-notes")).toBeHidden();
+  });
+
+  test("a narrow window stacks the notes and the checklist, with no tabs", async ({ page }) => {
+    await openWithTwoRecipes(page);
+    await showBatchNotes(page);
+    await page.getByTestId("batch-notes").fill("Churn cold.");
+
+    await page.setViewportSize({ ...WIDE_VIEWPORT, width: 600 });
+    await expect(getBatchTab(page, BatchTab.Notes)).toBeHidden();
+    await showBatchEditor(page);
+    await expect(page.getByTestId("batch-notes")).toHaveText("Churn cold.");
+    await expect(page.getByTestId("batch-checklist")).toBeVisible();
+
+    await page.setViewportSize(WIDE_VIEWPORT);
+    await expect(getBatchTab(page, BatchTab.Notes)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("batch-checklist")).toBeHidden();
   });
 });

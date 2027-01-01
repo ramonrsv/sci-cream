@@ -7,6 +7,7 @@ import { FilePlus2 } from "lucide-react";
 import { DeleteAction } from "@/app/_components/detail-panel";
 import { ShareBatchAction } from "@/app/_elements/batch-share-dialog";
 import { SaveBatchAction } from "@/app/_elements/batch-save-action";
+import { BatchEditorBody } from "@/app/_elements/batch-editor-body";
 import { BatchList, CurrentBatch } from "@/app/_elements/batch-list";
 import { ListCount } from "@/app/_elements/list-count";
 import { FavouriteToggle } from "@/app/_elements/favourite-toggle";
@@ -40,7 +41,6 @@ import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import { verify } from "@/lib/util";
-import { BatchBuilder } from "@/app/_elements/tables/batch-builder";
 import {
   type BatchSelection,
   type AddableRecipe,
@@ -347,19 +347,13 @@ export function MakeRecipeView() {
         </div>
       </div>
       <ActionError error={actionError} messages={DATA_ERROR_MESSAGES} />
-      <BatchBuilder
+      <BatchEditorBody
         selection={selection}
         batch={ownerBatch}
         sources={sources}
         onChange={setSelection}
-      />
-      {/* The panel shrinks its one scroller, the checklist, to fit; this floor keeps it usable.
-          On a phone the panel itself scrolls, so there the checklist keeps its height. */}
-      <BatchChecklist
-        batch={batch}
         checked={checked}
         onToggle={toggle}
-        scrollClassName="max-md:shrink-0 md:min-h-50"
       />
     </div>
   );

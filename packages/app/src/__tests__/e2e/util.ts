@@ -14,6 +14,7 @@ import {
 
 import { Metric } from "@/app/_elements/web-vitals";
 import { APP_CONTENT_ID, HYDRATION_MARK } from "@/lib/app-shell";
+import { BatchTab } from "@/lib/batch/tab";
 import type { GridPanelId } from "@/lib/calculator-grid";
 import { CALCULATOR_TAB_PANELS, CalculatorTab } from "@/lib/calculator-tab";
 import { rustdocFileOf } from "@/lib/rustdoc";
@@ -1058,6 +1059,19 @@ export async function showBatchEditor(page: Page) {
   await expect(editor.or(button).filter({ visible: true })).toBeVisible();
   if (await button.isVisible()) await button.click();
   await expect(editor).toBeVisible();
+}
+
+/** The batch editor's `tab`, which a phone doesn't have. */
+export function getBatchTab(page: Page, tab: BatchTab) {
+  return page.getByRole("tab", { name: tab, exact: true });
+}
+
+/** In the batch editor, already open, show the notes, which a phone always does. */
+export async function showBatchNotes(page: Page) {
+  await expect(page.getByTestId("batch-editor")).toBeVisible();
+  const tab = getBatchTab(page, BatchTab.Notes);
+  if (await tab.isVisible()) await tab.click();
+  await expect(page.getByTestId("batch-notes")).toBeVisible();
 }
 
 /** On the `/recipes` page, select a recipe by its name and wait for the detail panel to appear */

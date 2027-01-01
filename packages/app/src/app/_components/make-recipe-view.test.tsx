@@ -33,6 +33,7 @@ import { getLocalStorage, setLocalStorage } from "@/lib/local-storage";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { CategoryColor } from "@/lib/styles/colors";
 import { selectionFromSavedBatch } from "@/lib/batch/builder";
+import { BatchTab } from "@/lib/batch/tab";
 import { renderWithRetainedState } from "@/__tests__/unit/retained-state";
 import { stubWideViewport, unstubWideViewport } from "@/__tests__/unit/wide-viewport";
 
@@ -1134,6 +1135,96 @@ describe("MakeRecipeView — on a phone", () => {
 
     expect(confirmSpy).toHaveBeenCalledOnce();
     expect(listShows()).toBe(true);
+  });
+});
+
+describe("MakeRecipeView — the editor's tabs", () => {
+  beforeEach(() => {
+    stubWideViewport();
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+    ]);
+  });
+  afterEach(unstubWideViewport);
+
+  const tab = (name: BatchTab) => screen.getByRole("tab", { name });
+
+  /** The panel of the tab `name`, which CSS hides, so jsdom still finds it, unless it's open. */
+  const panel = (name: BatchTab) => screen.getByRole("tabpanel", { name });
+
+  /** Check that `open` is the one tab whose panel shows on a wide screen. */
+  function expectOpenTab(open: BatchTab) {
+    for (const name of Object.values(BatchTab)) {
+      expect(tab(name)).toHaveAttribute("aria-selected", String(name === open));
+      expect(panel(name).classList.contains("md:hidden")).toBe(name !== open);
+    }
+  }
+
+  it("opens on the checklist, with the notes in a tab and the recipes above both", async () => {
+    render(<MakeRecipeView />);
+    const builder = await screen.findByTestId("batch-builder");
+
+    const tabs = within(screen.getByRole("tablist", { name: "Batch" })).getAllByRole("tab");
+    expect(tabs.map(({ textContent }) => textContent)).toEqual(["Checklist", "Notes"]);
+    expectOpenTab(BatchTab.Checklist);
+    expect(panel(BatchTab.Checklist)).toContainElement(screen.getByTestId("checklist-empty"));
+    expect(builder.closest('[role="tabpanel"]')).toBeNull();
+
+    await userEvent.click(tab(BatchTab.Notes));
+    expectOpenTab(BatchTab.Notes);
+  });
+
+  it("keeps the ticks and the notes from one tab to the other", async () => {
+    render(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+    await addRecipe("slot:0");
+    fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
+
+    await userEvent.click(tab(BatchTab.Notes));
+    fireEvent.click(screen.getByRole("button", { name: "Markdown source" }));
+    const notes = screen.getByTestId("batch-notes");
+    expect(panel(BatchTab.Notes)).toContainElement(notes);
+    fireEvent.change(notes, { target: { value: "Churn cold." } });
+    expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
+
+    await userEvent.click(tab(BatchTab.Checklist));
+    expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toBeChecked();
+
+    // The same element, so neither the caret nor the undo history is lost
+    await userEvent.click(tab(BatchTab.Notes));
+    expect(screen.getByTestId("batch-notes")).toBe(notes);
+    expect(notes).toHaveValue("Churn cold.");
+  });
+
+  it("keeps the open tab after leaving and returning, but not after a reload", async () => {
+    const { leaveAndReturn, unmount } = renderWithRetainedState(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+    await userEvent.click(tab(BatchTab.Notes));
+
+    leaveAndReturn();
+    await screen.findByTestId("batch-builder");
+    expectOpenTab(BatchTab.Notes);
+
+    unmount();
+    renderWithRetainedState(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+    expectOpenTab(BatchTab.Checklist);
+  });
+
+  it("has no tabs on a phone, where the notes come before the checklist", async () => {
+    unstubWideViewport();
+    render(<MakeRecipeView />);
+    const builder = await screen.findByTestId("batch-builder");
+
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
+    const [notes, checklist] = [
+      builder.nextElementSibling!,
+      builder.parentElement!.lastElementChild,
+    ];
+    expect(notes).toHaveTextContent("Notes");
+    expect(notes.nextElementSibling).toBe(checklist);
+    expect(checklist).toContainElement(screen.getByTestId("checklist-empty"));
   });
 });
 

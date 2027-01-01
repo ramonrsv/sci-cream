@@ -33,7 +33,6 @@ const TICKED = [
 const BUILDER_TITLE = "Chocolate and sorbet";
 const BUILDER_DATE = "2026-07-25";
 const BUILDER_SAVED_RECIPE = "Chocolate Ice Cream";
-const BUILDER_NOTES = "Age both overnight. Churn the sorbet first.";
 const SLOTS: RecipeStore[] = [
   { name: "Strawberry Sorbet", serializedRows: "Strawberry\t300\nSucrose\t100\nWater\t250" },
   { name: "", serializedRows: "" },
@@ -124,7 +123,6 @@ guideShot("builder", async ({ page }) => {
     .first()
     .click();
   await addRecipeToBatch(page, "slot:0");
-  await page.getByTestId("batch-notes").fill(BUILDER_NOTES);
   await expect(page.getByTestId("builder-row-1")).toBeVisible();
   await clearFocusAndHover(page);
 
@@ -142,7 +140,6 @@ guideShot("builder", async ({ page }) => {
       { label: "E", target: row.locator(".comp-val"), placement: "left" },
       { label: "F", target: page.getByTestId("builder-remove-0"), placement: "right" },
       { label: "G", target: page.getByTestId("batch-add-recipe"), placement: "bottom-left" },
-      { label: "H", target: page.getByTestId("batch-notes"), placement: "bottom-left" },
     ],
   };
 });

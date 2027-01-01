@@ -9,6 +9,7 @@ import {
   loginAsTestUserWithCredentials,
   parkCursor,
   showBatchEditor,
+  showBatchNotes,
 } from "@/__tests__/e2e/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
@@ -50,6 +51,9 @@ const SLOTS = [
   { name: "", serializedRows: "" },
 ];
 
+/** Notes short enough for a line, in the editor and in a shared batch. */
+const BATCH_NOTES = "Age 12 h at 4 °C, then churn cold.";
+
 /** Seed the calculator slots so owner mode has recipes to offer. */
 async function seedSlots(page: Page, slots: RecipeStore[]) {
   await page.addInitScript(
@@ -81,7 +85,7 @@ async function openOwnerPage(
 const SHARED_BATCH: Batch = {
   title: "Friday test batch",
   date: FIXED_DATE,
-  notes: "Age 12 h at 4 °C, then churn cold.",
+  notes: BATCH_NOTES,
   recipes: [
     {
       name: "Strawberry Sorbet",
@@ -305,6 +309,39 @@ test.describe("Visual Regression: Make Recipe", () => {
     await page.emulateMedia({ colorScheme: "dark" });
     await openOwnerPage(page, { recipes: 2 });
     await shootEditor(page, "make-recipe-recipes-dark.png");
+  });
+
+  test("make recipe - notes tab", async ({ page }) => {
+    await openOwnerPage(page, { recipes: 2 });
+    await showBatchNotes(page);
+    await page.getByTestId("batch-notes").fill(BATCH_NOTES);
+    await shootEditor(page, "make-recipe-notes.png");
+  });
+
+  test("make recipe - notes tab - dark", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await openOwnerPage(page, { recipes: 2 });
+    await showBatchNotes(page);
+    await page.getByTestId("batch-notes").fill(BATCH_NOTES);
+    await shootEditor(page, "make-recipe-notes-dark.png");
+  });
+
+  /** With no recipes, open the notes, still empty, and wait for their editor to load. */
+  async function openEmptyNotes(page: Page) {
+    await openOwnerPage(page);
+    await showBatchNotes(page);
+    await expect(page.getByRole("button", { name: "Bold" })).toBeEnabled();
+  }
+
+  test("make recipe - notes tab, empty", async ({ page }) => {
+    await openEmptyNotes(page);
+    await shootEditor(page, "make-recipe-notes-empty.png");
+  });
+
+  test("make recipe - notes tab, empty - dark", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await openEmptyNotes(page);
+    await shootEditor(page, "make-recipe-notes-empty-dark.png");
   });
 
   /** Open the Add recipe picker over a batch holding the second slot, so it lists first */
@@ -691,6 +728,7 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
 
   test("batch share dialog - a link long enough to warn", async ({ page }) => {
     await openOwnerPage(page, { slots: BULK_SLOTS, recipes: 3 });
+    await showBatchNotes(page);
     await page.getByTestId("batch-notes").fill(BULK_NOTES);
     await page.getByTestId("share-batch-button").click();
 

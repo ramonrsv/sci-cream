@@ -3,7 +3,6 @@
 import { Check, Plus, Trash2 } from "lucide-react";
 
 import { RecipeBadge, categoryChipStyle } from "@/app/_elements/tables/batch-checklist";
-import { MarkdownField } from "@/app/_elements/markdown";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { RecipePicker, useRecentRecipes } from "@/app/_elements/recipe-picker";
 import { Select, type SelectOption } from "@/app/_elements/selects/select";
@@ -15,7 +14,6 @@ import {
   batchRecipeLetter,
   displayVersion,
 } from "@/lib/batch/batch";
-import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { formatVersionOption } from "@/lib/recipe/version";
 import { CATEGORY_COLORS, type CategoryColor, categoryColorName } from "@/lib/styles/colors";
 import { colorForPosition, recordColorPick } from "@/lib/batch/colors";
@@ -321,21 +319,6 @@ export function BatchBuilder({
             )}
           </PopupPanel>
         </Popover>
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <span className="text-secondary mb-1 text-xs font-medium tracking-wide uppercase">
-          Notes
-        </span>
-        <MarkdownField
-          value={selection.notes ?? ""}
-          onChange={(notes) => onChange({ ...selection, notes })}
-          ariaLabel="Notes"
-          placeholder="Procedure notes — ageing, churn temperature, observations…"
-          boxClassName="min-h-20 max-h-60 overflow-y-auto"
-          testId="batch-notes"
-          persistKey={STORAGE_KEYS.makeRecipeNotes}
-        />
       </div>
     </div>
   );

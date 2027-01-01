@@ -46,8 +46,9 @@ export function tabPanelProps(id: string, value: string) {
 }
 
 /**
- * A row of underlined tabs, each showing a different part of the page, tall enough to tap. Two
- * views of the same thing, such as a table and its chart, take a `SegmentedToggle` instead.
+ * A row of underlined tabs, each showing a different part of the page, tall enough to tap. They
+ * share out the width of a phone, and from `md` up sit at the start of the row. Two views of the
+ * same thing, such as a table and its chart, take a `SegmentedToggle` instead.
  *
  * It stays at the top as the parts under it scroll, and a newly picked part starts at its top. The
  * arrow keys, Home and End move between the tabs, skipping those disabled. Picking one adds
@@ -96,7 +97,7 @@ export function TabBar<T extends string>({
             <button
               type="button"
               aria-controls={panelId(id, tab.value)}
-              className="tab-button flex h-11 min-w-11 flex-auto items-center justify-center gap-1.5 px-2"
+              className="tab-button flex h-11 min-w-11 flex-auto items-center justify-center gap-1.5 px-2 md:flex-none md:px-4"
               data-testid={`tab-${tab.value}`}
             >
               {tab.label ?? tab.value}

@@ -22,7 +22,7 @@ with whoever is doing the weighing.
 - **A**: the search of your saved batches, and beside it the favourites filter.
 - **B**: **New batch**.
 - **C**: the saved batch open in the editor.
-- **D**: the editor, with the batch's details, its recipes and notes, and its checklist.
+- **D**: the editor, with the batch's details and recipes, and its checklist and notes in tabs.
 
 </div>
 
@@ -38,7 +38,7 @@ batch.
 
 <div class="guide-figure">
 
-![A batch of a saved chocolate ice cream and a strawberry sorbet, its parts lettered A to H](/images/guide/make/builder.png)
+![A batch of a saved chocolate ice cream and a strawberry sorbet, its parts lettered A to G](/images/guide/make/builder.png)
 
 - **A**: the batch's title.
 - **B**: the day it's made.
@@ -47,7 +47,6 @@ batch.
 - **E**: how much the recipe weighs in all, in grams.
 - **F**: removing the recipe from the batch.
 - **G**: **Add recipe**.
-- **H**: notes on the batch.
 
 </div>
 
@@ -74,9 +73,10 @@ checklist. Its color (C) is there to match the bowl or container you mix it in: 
 pick another of ten colors. The app remembers the color you pick for each place, first, second and
 so on, and gives the recipe in that place of a later batch the same color.
 
-The notes (H) are for how you make the batch, such as how long to age the mix and at what
-temperature to churn it, and what you notice. They're in Markdown, with buttons for bold, italics,
-links, lists and quotes, and one to edit the Markdown itself.
+Under the recipes, the **Checklist** and **Notes** tabs take turns in the rest of the editor. The
+notes are for how you make the batch, such as how long to age the mix and at what temperature to
+churn it, and what you notice. They're in Markdown, with buttons for bold, italics, links, lists and
+quotes, and one to edit the Markdown itself.
 
 ## The checklist
 
@@ -156,5 +156,6 @@ links.
 
 On a phone the list of saved batches fills the screen, headed by the batch in the editor. Tap it,
 or **New batch**, or a saved batch, to open the editor over the list, and use **Batches** at the
-top to go back. The checklist leaves out the totals, and with three or more recipes, the ticks; a
+top to go back. There the editor has no tabs: the notes come under the recipes, and the checklist
+under the notes. The checklist leaves out the totals, and with three or more recipes, the ticks; a
 weighed amount is still struck through.

@@ -53,7 +53,8 @@ export const STORAGE_KEYS = {
   ingredientSearch: "ingredient-search", // Also retained :categories
 
   // ---- Make-recipe ------------------------------------------------------------------------------
-  // The owner's working batch; also the batch list's root: ${root}:favourites, retained :query
+  // The owner's working batch; also the root of the batch list, ${root}:favourites, retained
+  // :query, and of the editor's tabs, retained :tab
   makeRecipeBatch: "make-recipe-batch",
   // Per-batch checkoff state: ${root}:h<hash> per batch, plus ${root}:index, the MRU for eviction
   makeRecipeChecklist: "make-recipe-checklist",
