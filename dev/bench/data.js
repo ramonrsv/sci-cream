@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798825597866,
+  "lastUpdate": 1798825603472,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1214844,6 +1214844,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c7deb31666838aca8f547b35f0cc6ab8b77988da"
         },
         "date": 1798823986520,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e9bf925a6201e3bb1c7db249cf2169bd0fd93d01",
+          "message": "Store the CPU that CI's timings ran on\n\nGitHub gives each job one of several CPU models, which move its\ntimings more than most commits do, and nothing recorded which.\n\ngithub-action-benchmark stores only a run's benchmarks, so the new\nadd-cpu-row action adds one named cpu/<model> to a results file, in\nany of the three formats we store. The jobs of the six timing\nsuites run it, but not those of the size suites, which the CPU\ndoesn't affect. Its value never changes, so it can't set off an\nalert.\n\nThe benchmark page on gh-pages hides these rows and names the CPU\nin its tooltips. Push that change first, or each model gets a chart\nof its own.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T12:36:48-05:00",
+          "tree_id": "2379412d782f26e0688d2878dd13349628efb6a4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e9bf925a6201e3bb1c7db249cf2169bd0fd93d01"
+        },
+        "date": 1798825602401,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
