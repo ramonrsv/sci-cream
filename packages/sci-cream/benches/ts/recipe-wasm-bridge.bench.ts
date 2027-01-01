@@ -52,10 +52,9 @@ const typical_targets = getTypicalBalancingKeys().map((key) => [
   getMixProperty(mixProps, key),
 ]) as BalanceTargets;
 
-// These benchmark suite shows that creating new RecipeLine instances from scratch is generally
-// faster (up to ~10x) than cloning existing ones, likely due to the overhead of more JS <-> WASM
-// crossings in the cloning process. Furthermore, using an existing Recipe instance is significantly
-// faster (up to ~10x) than creating a new one from RecipeLines, as expected.
+// These benchmarks show that cloning existing RecipeLine instances is much faster (~8x) than making
+// new ones from specs, which have to be deserialized. Using an existing Recipe instance is faster
+// again than creating a new one from RecipeLines, ~2-3x for cloned lines and ~10x for new ones.
 
 // The new Bridge calls are generally much closer in performance to using an existing Recipe,
 // with about ~2x overhead, which is quite reasonable given the flexibility this provides.

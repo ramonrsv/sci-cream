@@ -32,9 +32,8 @@ export function makeRecipeLines(specLines: SpecLine[]): RecipeLine[] {
 
 /** Clones an array of `RecipeLine` instances by deep-copying their `Ingredient`s. */
 export function cloneRecipeLines(recipeLines: RecipeLine[]): RecipeLine[] {
-  return recipeLines.map(
-    (recipeLine) => new RecipeLine(recipeLine.ingredient.clone(), recipeLine.amount),
-  );
+  // The `ingredient` getter is what copies: it returns a new `Ingredient`, which `RecipeLine` takes
+  return recipeLines.map((recipeLine) => new RecipeLine(recipeLine.ingredient, recipeLine.amount));
 }
 
 /** Builds a `Recipe` from freshly deserialized ingredient spec lines. */
