@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798778403940,
+  "lastUpdate": 1798779033828,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -916976,6 +916976,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 689.38,
             "range": "14.12",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "406f2706c90da50514ba2699ba6c2cf2eb41b395",
+          "message": "Crop the ice cream micrograph in Stabilizers\n\nIt took up a lot of the page for a figure that only sets the scene. The\ncrop is an inline style, so the image file stays whole for a later\nchapter on ice cream structure.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:40:09-05:00",
+          "tree_id": "39cd065a838ea3abaa1a84f88f1eb083ab0be0b2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/406f2706c90da50514ba2699ba6c2cf2eb41b395"
+        },
+        "date": 1798779032803,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 24.25,
+            "range": "2.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 30.38,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 44.13,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1774,
+            "range": "17.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 292.25,
+            "range": "8.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 300.75,
+            "range": "2.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 566.75,
+            "range": "5.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27545.88,
+            "range": "172.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.27,
+            "range": "1.93",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 38.98,
+            "range": "13.38",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 41.92,
+            "range": "116.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 669.88,
+            "range": "10.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 91,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 53.63,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 7.38,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.25,
+            "range": "1.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 51.25,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 100.63,
+            "range": "7.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 33.88,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.39,
+            "range": "0.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 647.63,
+            "range": "37.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 625,
+            "range": "14.76",
             "unit": "ms"
           }
         ]
