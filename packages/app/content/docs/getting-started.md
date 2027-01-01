@@ -41,6 +41,10 @@ The recipe editor shows the Recipe slot, with its eleven ingredients and 923 g i
 
 ## 2. Read the panels
 
+On a phone the panels take turns, a tab each: **Recipe** for the editor, **Overview**, **Balance**
+for Balancing, **Charts** for Compare and Freezing Curves, and **Tables** for Properties; see
+[On a phone](/docs/guide/calculator#on-a-phone).
+
 Every panel already reports on the recipe:
 
 - [Overview](/docs/guide/calculator#overview) grades the mix against the ranges for its style, here
@@ -93,8 +97,8 @@ target (C).
 Before balancing, lock the recipe's three stabilizers: locust bean gum, guar gum and lambda
 carrageenan. They are a blend, used in set proportions, and for now the balancer moves all of a
 recipe's stabilizers into the first of them. Hover over each one's row in the recipe editor and
-click its lock, and it keeps its amount while the rest change; see
-[Locks](/docs/guide/recipe-editor#locks).
+click its lock, or on a touch screen tap its name and use the lock in its details. It keeps its
+amount while the rest change; see [Locks](/docs/guide/recipe-editor#locks).
 
 Then press **Balance** (D). The calculator works out new grams for the recipe's other ingredients
 that bring each property to its target, keeping the recipe's total of 923 g. It changes amounts
