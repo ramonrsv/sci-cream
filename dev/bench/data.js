@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798789334346,
+  "lastUpdate": 1798789771724,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -922058,6 +922058,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 877.88,
             "range": "32.62",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fb7168f8ae2e08bb727b2ad8e1ae40a7b6739760",
+          "message": "Correct four figures in the Stabilizers chapter\n\n- Tapioca starch and cornstarch are compared on the same basis, where\n  their granules gelatinize. The 95°C given for cornstarch was where it\n  thickens.\n- Mixes are heated to at least 68°C, the lowest pasteurization minimum.\n  The 71°C wasn't in the source cited.\n- Most locust bean gum hydrates above 80-85°C, as its two sources say.\n- The 0.25% dose of carrageenan is for iota, which\n  `STABILIZER_STRENGTH_CARRAGEENANS` now notes. Its value is unchanged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:14:43-05:00",
+          "tree_id": "eacf87fcc436366e3664fec37535fec3d8f93ab9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fb7168f8ae2e08bb727b2ad8e1ae40a7b6739760"
+        },
+        "date": 1798789770458,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 31.25,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 40,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 57.38,
+            "range": "7.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2291.75,
+            "range": "133.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 363.5,
+            "range": "6.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 372.75,
+            "range": "3.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 722.5,
+            "range": "8.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 34179.75,
+            "range": "78.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.12,
+            "range": "0.76",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.43,
+            "range": "31.30",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 112.47,
+            "range": "55.97",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 721.63,
+            "range": "16.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 115.88,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 62.63,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11,
+            "range": "3.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 12.5,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 65.38,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 116,
+            "range": "5.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 43.87,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.11,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 733.13,
+            "range": "19.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 802.63,
+            "range": "28.79",
             "unit": "ms"
           }
         ]
