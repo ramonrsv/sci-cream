@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798837284613,
+  "lastUpdate": 1798837429953,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1164439,6 +1164439,155 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "9.98",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c96f091b573efa63375cb6f96dbb3420f381692c",
+          "message": "Benchmark `ingredient` getter against `clone()`\n\n`cloneRecipeLines` now copies ingredients through the\n`RecipeLine.ingredient` getter, which left no benchmark calling\n`Ingredient.clone()`, though JS needs it to copy an ingredient it\nholds, as the app's `makeSciCreamRecipe` does. Time the two side by\nside: both run the same Rust `Clone`, so they should stay alike.\n\nThey add about 10 s to the CI job.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:33:39-05:00",
+          "tree_id": "9b8cd0aededebe4e357211c76d31d4a1da2247a2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c96f091b573efa63375cb6f96dbb3420f381692c"
+        },
+        "date": 1798837428606,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 24.34,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 24.04,
+            "range": "0.30",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 28.1,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.34,
+            "range": "0.07",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 33.39,
+            "range": "1.13",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.43,
+            "range": "5.41",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.45,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.4,
+            "range": "5.21",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162,
+            "range": "6.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.49,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.9,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6584.3,
+            "range": "10.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.13,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6748,
+            "range": "9.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7530.4,
+            "range": "7.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.18,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "20.74",
             "unit": "ms"
           },
           {
