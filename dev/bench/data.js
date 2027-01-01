@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798789208059,
+  "lastUpdate": 1798789334346,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -921902,6 +921902,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 643.38,
             "range": "16.09",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c5418918fc8cf3e22872424d0957347b44fdd8f6",
+          "message": "Chart the temperatures stabilizers hydrate at\n\nThe Stabilizers chapter now has a chart, in the app alone, of the\ntemperature each stabilizer hydrates at, against pasteurization.\n\nThe temperatures are new constants in `constants::stabilization`, such\nas `HYDRATION_TEMP_GELATIN`, each citing every source found for it and\nnoting where they differ. Carboxymethyl cellulose, lambda carrageenan,\nsodium alginate, and low-methoxy pectin are only said to hydrate in cold\nwater, so their numbers are assumed, as guar gum's.\n\n`PASTEURIZATION_TEMP` is from Goff & Hartel, and notes what US law lists\nfor ice cream.\n\nThe colors and rounding that the charts share are now in\n`chart-style.ts`. The other two charts are unchanged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:08:58-05:00",
+          "tree_id": "c3474cc21205d29fcc37585392223a834f938da4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c5418918fc8cf3e22872424d0957347b44fdd8f6"
+        },
+        "date": 1798789333084,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.25,
+            "range": "4.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46.88,
+            "range": "1.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.5,
+            "range": "5.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2760.13,
+            "range": "75.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 409.88,
+            "range": "11.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 430.25,
+            "range": "3.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 819.75,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38943,
+            "range": "112.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.03,
+            "range": "2.14",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.4,
+            "range": "60.86",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 136.62,
+            "range": "53.71",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 746.75,
+            "range": "18.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.63,
+            "range": "6.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 66.25,
+            "range": "2.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 10.75,
+            "range": "1.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 13.13,
+            "range": "2.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 78.88,
+            "range": "19.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 121.13,
+            "range": "1.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.33,
+            "range": "0.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.66,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 837,
+            "range": "29.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 877.88,
+            "range": "32.62",
             "unit": "ms"
           }
         ]
