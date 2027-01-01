@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798837612391,
+  "lastUpdate": 1798837618068,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1229096,6 +1229096,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/70816e8e43d61d7891521eaf79e42de835a558c5"
         },
         "date": 1798836904371,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c96f091b573efa63375cb6f96dbb3420f381692c",
+          "message": "Benchmark `ingredient` getter against `clone()`\n\n`cloneRecipeLines` now copies ingredients through the\n`RecipeLine.ingredient` getter, which left no benchmark calling\n`Ingredient.clone()`, though JS needs it to copy an ingredient it\nholds, as the app's `makeSciCreamRecipe` does. Time the two side by\nside: both run the same Rust `Clone`, so they should stay alike.\n\nThey add about 10 s to the CI job.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:33:39-05:00",
+          "tree_id": "9b8cd0aededebe4e357211c76d31d4a1da2247a2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c96f091b573efa63375cb6f96dbb3420f381692c"
+        },
+        "date": 1798837616859,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
