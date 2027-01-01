@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 import { QtyToggle, QTY_TOGGLE_SHORT_LABELS } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
@@ -41,6 +41,7 @@ import {
   timeExecution,
 } from "@/__benches__/e2e/util";
 
+import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { sleep_ms } from "@/lib/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 
@@ -60,6 +61,15 @@ function doBenchmarkTimeMeasurements(name: string, run: () => Promise<number>) {
   });
 }
 
+/**
+ * Start each load of `page` with an empty recipe editor, so a run doesn't find its result already
+ * restored from the run before. The editor stores its recipes as a page is left, so they can only
+ * be removed once the next one loads.
+ */
+async function forgetRecipesOnLoad(page: Page) {
+  await page.addInitScript((key) => localStorage.removeItem(key), STORAGE_KEYS.recipeStores);
+}
+
 test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   test.setTimeout(10 * 60 * 1000);
 
@@ -73,6 +83,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   });
 
   test("should measure recipe ingredient input responsiveness", async ({ page }) => {
+    await forgetRecipesOnLoad(page);
     await doBenchmarkTimeMeasurements("Ingredient name input", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
@@ -88,6 +99,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   });
 
   test("should measure composition grid ingredient input responsiveness", async ({ page }) => {
+    await forgetRecipesOnLoad(page);
     await doBenchmarkTimeMeasurements("Ingredient name input to composition", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
@@ -115,6 +127,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   });
 
   test("should measure recipe quantity input responsiveness", async ({ page }) => {
+    await forgetRecipesOnLoad(page);
     await doBenchmarkTimeMeasurements("Ingredient quantity input", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
@@ -129,6 +142,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   });
 
   test("should measure properties grid quantity input responsiveness", async ({ page }) => {
+    await forgetRecipesOnLoad(page);
     await doBenchmarkTimeMeasurements("Ingredient quantity input to mix property", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
@@ -149,6 +163,7 @@ test.describe("Recipe Responsiveness Performance Benchmarks", () => {
   test("should measure recipe paste responsiveness", async ({ page, browserName }) => {
     test.skip(browserName === "webkit", "Clipboard API not supported in WebKit/Safari");
 
+    await forgetRecipesOnLoad(page);
     await doBenchmarkTimeMeasurements("Recipe paste", async () => {
       await goToPageAndWaitFor(page, "/calculator");
 
