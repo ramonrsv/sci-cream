@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798788708271,
+  "lastUpdate": 1798788713592,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1204220,6 +1204220,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.07,
             "range": "0.13",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c1ef7e5fde8ea8829508e21cddd7019898bc8b05",
+          "message": "Drop values from the sweetener chart's alt text\n\nThey repeated the constants that the chart is drawn from, so a change to\none would have left the text behind. It gives their order instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:08:58-05:00",
+          "tree_id": "ddcb674dc469adee9d5164a179b40ca3b38c0f7d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c1ef7e5fde8ea8829508e21cddd7019898bc8b05"
+        },
+        "date": 1798788712625,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 22.83,
+            "range": "1.59",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 21.77,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 44.64,
+            "range": "1.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.95,
+            "range": "0.12",
             "unit": "x"
           }
         ]
