@@ -71,6 +71,11 @@
         word-break: break-word;
         text-align: center;
       }
+      .benchmark-scaling {
+        margin: -1.5rem 0 1rem;
+        color: #7a7a7a;
+        text-align: center;
+      }
       .benchmark-graphs {
         display: flex;
         flex-direction: row;
@@ -137,6 +142,14 @@
           </span>
         </div>
         <div class="filter-row">
+          <strong class="header-label">Scale by:</strong>
+          <select id="scale-by">
+            <option value="none">None</option>
+            <option value="suite">Suite average</option>
+            <option value="references">References</option>
+          </select>
+        </div>
+        <div class="filter-row">
           <strong class="header-label">Smoothing:</strong>
           <select id="smooth-method">
             <option value="none">None</option>
@@ -145,7 +158,7 @@
           </select>
           <span id="smooth-fields" class="hidden">
             <label>Window <input id="smooth-window" type="number" min="2" step="1" value="5" /></label>
-            <label><input id="smooth-show-raw" type="checkbox" checked /> Show raw data</label>
+            <label><input id="smooth-show-raw" type="checkbox" checked /> Show unsmoothed data</label>
           </span>
         </div>
         <div class="filter-row">
@@ -183,20 +196,23 @@
           _: '#333333'
         };
 
-        function collectBenchesPerTestCase(entries) {
+        // Results by benchmark name. Those of a benchmark in the scaled map also get their scaled
+        // value, and are dropped where it's null.
+        function collectBenchesPerTestCase(entries, scaled) {
           const map = new Map();
-          for (const entry of entries) {
+          entries.forEach((entry, i) => {
             const {commit, date, tool, benches} = entry;
             for (const bench of benches) {
+              // Added even if this run is dropped, so scaling keeps the order
+              if (!map.has(bench.name)) map.set(bench.name, []);
               const result = { commit, date, tool, bench };
-              const arr = map.get(bench.name);
-              if (arr === undefined) {
-                map.set(bench.name, [result]);
-              } else {
-                arr.push(result);
+              if (scaled.has(bench.name)) {
+                result.scaled = scaled.get(bench.name)[i];
+                if (result.scaled === null) continue;
               }
+              map.get(bench.name).push(result);
             }
-          }
+          });
           return map;
         }
 
@@ -223,9 +239,9 @@
 
         const SMOOTH_METHODS = { mean: 'moving average', median: 'moving median' };
 
-        // Filter and smoothing state is kept in the URL query string so views
-        // can be bookmarked and shared, e.g. ?last=50&smooth=median&window=5
-        // or ?from=2026-06-01&to=2026-07-01
+        // Filter, scaling and smoothing state is kept in the URL query string so views can be
+        // bookmarked and shared, e.g. ?last=50&scale=suite&smooth=median&window=5 or
+        // ?from=2026-06-01&to=2026-07-01
         function readSmoothingFromUrl() {
           const params = new URLSearchParams(window.location.search);
           const method = params.get('smooth');
@@ -234,6 +250,13 @@
             return { method, window: window_, showRaw: params.get('raw') !== '0' };
           }
           return { method: 'none' };
+        }
+
+        function readScaleByFromUrl(canUseReferences) {
+          const scaleBy = new URLSearchParams(window.location.search).get('scale');
+          return scaleBy === 'suite' || (scaleBy === 'references' && canUseReferences)
+            ? scaleBy
+            : 'none';
         }
 
         function readFilterFromUrl() {
@@ -250,7 +273,7 @@
           return { mode: 'all' };
         }
 
-        function writeStateToUrl(filter, smoothing) {
+        function writeStateToUrl(filter, scaleBy, smoothing) {
           const params = new URLSearchParams();
           if (filter.mode === 'last') {
             params.set('last', String(filter.last));
@@ -258,6 +281,7 @@
             if (filter.from) params.set('from', filter.from);
             if (filter.to) params.set('to', filter.to);
           }
+          if (scaleBy !== 'none') params.set('scale', scaleBy);
           if (smoothing.method !== 'none') {
             params.set('smooth', smoothing.method);
             params.set('window', String(smoothing.window));
@@ -299,9 +323,7 @@
         // Centered moving window (so steps line up with the commit that
         // caused them), shrinking at the ends of the series.
         function smooth(values, smoothing) {
-          const reduce = smoothing.method === 'median'
-            ? median
-            : vs => vs.reduce((a, b) => a + b, 0) / vs.length;
+          const reduce = smoothing.method === 'median' ? median : mean;
           const before = Math.floor((smoothing.window - 1) / 2);
           const after = smoothing.window - 1 - before;
           return values.map((_, i) =>
@@ -320,14 +342,120 @@
           return String(Number(value.toPrecision(6)));
         }
 
-        function prepareDataSets(data, filter) {
+        // The units a runner's speed moves: 1 where a larger number is slower, -1 where it's faster
+        const TIMING_UNITS = { 'ns/iter': 1, ms: 1, 'ops/sec': -1 };
+
+        // Benchmarks of code that never changes, for the others to be measured against
+        const REFERENCE_PREFIX = 'reference/';
+
+        // Timings that something other than the CPU sets: a throttled network, or steps of 8 ms
+        const NOT_CPU_BOUND = [/^Cold \//, /^INP$/, /^Initial page load$/];
+
+        // Fewer other timings than this say more about each other than about the runner
+        const MIN_AVERAGED = 3;
+
+        const isReference = name => name.startsWith(REFERENCE_PREFIX);
+        const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+
+        // The log time of each benchmark in a run that scaling can use, by name
+        function logTimes(entry) {
+          const times = new Map();
+          for (const { name, unit, value } of entry.benches) {
+            const sign = TIMING_UNITS[unit];
+            if (sign === undefined || !(value > 0) || NOT_CPU_BOUND.some(re => re.test(name))) continue;
+            times.set(name, sign * Math.log(value));
+          }
+          return times;
+        }
+
+        // How slow each run was, as a log, by the average change of the other benchmarks it shares
+        // with the next run. Chained back from the newest, as few benchmarks are in every run, up
+        // to a run that shares too few. Null for the runs before that.
+        function suiteLevels(runs, name) {
+          const levels = runs.map(() => null);
+          levels[runs.length - 1] = 0;
+          for (let i = runs.length - 2; i >= 0; i--) {
+            const changes = [];
+            for (const [other, time] of runs[i]) {
+              if (other === name || isReference(other) || !runs[i + 1].has(other)) continue;
+              changes.push(time - runs[i + 1].get(other));
+            }
+            if (changes.length < MIN_AVERAGED) break;
+            levels[i] = levels[i + 1] + mean(changes);
+          }
+          return levels;
+        }
+
+        // How slow each run was, as a log, by the references that the newest run has.
+        // Null for a run without all of them.
+        function referenceLevels(runs) {
+          const names = [...runs[runs.length - 1].keys()].filter(isReference);
+          return runs.map(run =>
+            names.length > 0 && names.every(n => run.has(n)) ? mean(names.map(n => run.get(n))) : null);
+        }
+
+        // Scaled values by benchmark name, one per entry, with null for a run that can't be scaled
+        // or doesn't have the benchmark. A benchmark that isn't in the map is drawn as stored. Each
+        // line keeps the geometric mean of the stored values it replaces.
+        function scaleEntries(entries, scaleBy) {
+          const scaled = new Map();
+          if (scaleBy === 'none' || entries.length === 0) return scaled;
+          const runs = entries.map(logTimes);
+          const units = new Map(entries.flatMap(e => e.benches.map(b => [b.name, b.unit])));
+          const byReferences = scaleBy === 'references' ? referenceLevels(runs) : null;
+          for (const name of new Set(runs.flatMap(run => [...run.keys()]))) {
+            if (isReference(name)) continue;
+            const levels = byReferences || suiteLevels(runs, name);
+            const shown = levels.filter((level, i) => level !== null && runs[i].has(name));
+            if (shown.length < 2) continue; // Nothing to compare it with
+            const usual = mean(shown);
+            const sign = TIMING_UNITS[units.get(name)];
+            scaled.set(name, runs.map((run, i) => levels[i] !== null && run.has(name)
+              ? Math.exp(sign * (run.get(name) - levels[i] + usual))
+              : null));
+          }
+          return scaled;
+        }
+
+        // Whether the newest run of any suite has a benchmark to scale the
+        // others by, so that there's a point in offering it
+        function hasReferences(data) {
+          return Object.values(data.entries).some(entries =>
+            entries.length > 0 && entries[entries.length - 1].benches.some(b => isReference(b.name)));
+        }
+
+        // How a suite's shown runs are scaled, for the line under its title
+        function describeScaling(entries, scaled, scaleBy) {
+          if (scaleBy === 'none' || entries.length === 0) return '';
+          if (scaled.size === 0) {
+            const newest = entries[entries.length - 1].benches;
+            if (scaleBy === 'references' && !newest.some(b => isReference(b.name))) {
+              return 'Drawn as stored: no reference benchmarks in the newest run shown';
+            }
+            return 'Drawn as stored: too few timings or runs to scale';
+          }
+          // Left out: a scaled chart has the run, but none of them can draw it
+          const leftOut = entries.filter(({ benches }, i) => {
+            const values = benches.filter(b => scaled.has(b.name)).map(b => scaled.get(b.name)[i]);
+            return values.length > 0 && values.every(value => value === null);
+          }).length;
+          const runs = leftOut === 1 ? '1 run' : leftOut + ' runs';
+          const [by, why] = scaleBy === 'suite'
+            ? ['the average of the suite', 'with too few timings']
+            : ['the reference benchmarks', 'without them'];
+          return 'Timings scaled by ' + by + (leftOut ? '; left out ' + runs + ' ' + why : '');
+        }
+
+        function prepareDataSets(data, filter, scaleBy) {
           return Object.keys(data.entries).map(name => {
             const entries = filterEntries(data.entries[name], filter);
+            const scaled = scaleEntries(entries, scaleBy);
             return {
               name,
               total: data.entries[name].length,
               shown: entries.length,
-              dataSet: collectBenchesPerTestCase(entries),
+              scaling: describeScaling(entries, scaled, scaleBy),
+              dataSet: collectBenchesPerTestCase(entries, scaled),
             };
           });
         }
@@ -342,9 +470,10 @@
             parent.appendChild(canvas);
 
             const color = toolColors[dataset.length > 0 ? dataset[0].tool : '_'];
-            const values = dataset.map(d => d.bench.value);
+            const isScaled = dataset.length > 0 && dataset[0].scaled !== undefined;
+            const values = dataset.map(d => isScaled ? d.scaled : d.bench.value);
             const rawDataset = {
-              label: name,
+              label: isScaled ? name + ' (scaled)' : name,
               data: values,
               borderColor: color,
               backgroundColor: color + '60', // Add alpha for #rrggbbaa
@@ -369,7 +498,7 @@
                 fill: false,
               });
               datasets.unshift({
-                label: name + ' (' + SMOOTH_METHODS[smoothing.method] + ', window ' + smoothing.window + ')',
+                label: name + ' (' + (isScaled ? 'scaled, ' : '') + SMOOTH_METHODS[smoothing.method] + ', window ' + smoothing.window + ')',
                 data: smooth(values, smoothing),
                 isSmoothed: true,
                 borderColor: color,
@@ -398,7 +527,7 @@
                   {
                     scaleLabel: {
                       display: true,
-                      labelString: dataset.length > 0 ? dataset[0].bench.unit : '',
+                      labelString: dataset.length > 0 ? dataset[0].bench.unit + (isScaled ? ', scaled' : '') : '',
                     },
                     ticks: {
                       beginAtZero: true,
@@ -414,15 +543,17 @@
                     return '\n' + data.commit.message + '\n\n' + data.commit.timestamp + ' committed by @' + data.commit.committer.username + '\n';
                   },
                   label: (item, chartData) => {
-                    const { range, unit } = dataset[item.index].bench;
+                    const { range, unit, value } = dataset[item.index].bench;
                     if (chartData.datasets[item.datasetIndex].isSmoothed) {
                       return 'smoothed: ' + formatNumber(Number(item.value)) + ' ' + unit;
                     }
-                    let label = item.value + ' ' + unit;
+                    let label = (isScaled ? 'stored: ' + value : item.value) + ' ' + unit;
                     if (range) {
                       label += ' (' + range + ')';
                     }
-                    return label;
+                    return isScaled
+                      ? ['scaled: ' + formatNumber(Number(item.value)) + ' ' + unit, label]
+                      : label;
                   },
                   afterLabel: (item, chartData) => {
                     if (chartData.datasets[item.datasetIndex].isSmoothed) {
@@ -451,7 +582,7 @@
             }));
           }
 
-          function renderBenchSet(name, benchSet, main) {
+          function renderBenchSet(name, benchSet, scaling, main) {
             const setElem = document.createElement('div');
             setElem.className = 'benchmark-set';
             main.appendChild(setElem);
@@ -467,6 +598,13 @@
               emptyElem.textContent = 'No results match the current filter.';
               setElem.appendChild(emptyElem);
               return;
+            }
+
+            if (scaling) {
+              const scalingElem = document.createElement('div');
+              scalingElem.className = 'benchmark-scaling';
+              scalingElem.textContent = scaling;
+              setElem.appendChild(scalingElem);
             }
 
             const graphsElem = document.createElement('div');
@@ -485,8 +623,8 @@
 
           const main = document.getElementById('main');
           main.textContent = '';
-          for (const {name, dataSet} of dataSets) {
-            renderBenchSet(name, dataSet, main);
+          for (const {name, dataSet, scaling} of dataSets) {
+            renderBenchSet(name, dataSet, scaling, main);
           }
         }
 
@@ -499,6 +637,7 @@
           const lastFields = document.getElementById('filter-last-fields');
           const dateFields = document.getElementById('filter-date-fields');
           const summaryElem = document.getElementById('filter-summary');
+          const scaleByElem = document.getElementById('scale-by');
           const smoothMethodElem = document.getElementById('smooth-method');
           const smoothWindowElem = document.getElementById('smooth-window');
           const smoothShowRawElem = document.getElementById('smooth-show-raw');
@@ -532,8 +671,8 @@
             return { mode: 'all' };
           }
 
-          function apply(filter, smoothing) {
-            const dataSets = prepareDataSets(data, filter);
+          function apply(filter, scaleBy, smoothing) {
+            const dataSets = prepareDataSets(data, filter, scaleBy);
             renderAllChars(dataSets, smoothing);
             const shown = dataSets.reduce((n, d) => n + d.shown, 0);
             const total = dataSets.reduce((n, d) => n + d.total, 0);
@@ -547,6 +686,10 @@
             fromElem.value = initial.from;
             toElem.value = initial.to;
           }
+          const canUseReferences = hasReferences(data);
+          if (!canUseReferences) scaleByElem.querySelector('[value="references"]').remove();
+          const initialScaleBy = readScaleByFromUrl(canUseReferences);
+          scaleByElem.value = initialScaleBy;
           const initialSmoothing = readSmoothingFromUrl();
           smoothMethodElem.value = initialSmoothing.method;
           if (initialSmoothing.method !== 'none') {
@@ -560,12 +703,13 @@
           form.addEventListener('submit', event => {
             event.preventDefault();
             const filter = readForm();
+            const scaleBy = scaleByElem.value;
             const smoothing = readSmoothingForm();
-            writeStateToUrl(filter, smoothing);
-            apply(filter, smoothing);
+            writeStateToUrl(filter, scaleBy, smoothing);
+            apply(filter, scaleBy, smoothing);
           });
 
-          apply(initial, initialSmoothing);
+          apply(initial, initialScaleBy, initialSmoothing);
         }
 
         setupFilter(init()); // Start
