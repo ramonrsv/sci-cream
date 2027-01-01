@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798837618068,
+  "lastUpdate": 1798837637514,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1006576,6 +1006576,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "658d79ed0338733802e22bd183260ccc1e1b163f",
+          "message": "Start each editor benchmark loop with no recipe\n\nSince 44e3c2f3 the editor stores its recipes as a page is left, so each\nloop of these benchmarks began with the recipe of the one before, and\nthe result it waits for already shown. Quantity input and recipe paste\nseemed to get 3-4x faster, timing little but the check itself.\n\nRemove the stored recipes as each page loads, in the five benchmarks\nthat edit a recipe and expect to start from an empty editor. Expect the\nquantity and paste timings to return to what they were before 44e3c2f3.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:44:33-05:00",
+          "tree_id": "0476a8e24b7d9a37f775f70a0c171d1c5edc5abb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/658d79ed0338733802e22bd183260ccc1e1b163f"
+        },
+        "date": 1798837636521,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 35284,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 34331,
+            "range": "±0.50%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 74078,
+            "range": "±0.10%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1262,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68431,
+            "range": "±0.58%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 603402,
+            "range": "±0.40%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 54760,
+            "range": "±0.17%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1196675,
+            "range": "±0.33%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
