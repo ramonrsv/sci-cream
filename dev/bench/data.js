@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798792273382,
+  "lastUpdate": 1798792406097,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1142411,6 +1142411,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4680,
             "range": "19.87",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "2414948bf6369594bffd974dad1d3ca05f7d6731",
+          "message": "Give the test of every built-in spec 20 s\n\nIt renders all 461 built-in entries in one test, which takes about 1 s\nalone and 3 s in a full local run, but can pass Vitest's default limit\nof 5 s when the machine is busy with other work.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T02:17:49-05:00",
+          "tree_id": "78dff0332d5f647e75e03c335ccbe2ec34a55e31",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/2414948bf6369594bffd974dad1d3ca05f7d6731"
+        },
+        "date": 1798792404808,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.99,
+            "range": "6.05",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.59,
+            "range": "4.83",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.55,
+            "range": "4.83",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 155.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 155.5,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 73.21,
+            "range": "6.31",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.03,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6591.8,
+            "range": "3.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.3,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6736,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7527.6,
+            "range": "7.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.36,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "3.77",
             "unit": "ms"
           }
         ]
