@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782146193,
+  "lastUpdate": 1798782395422,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1135769,6 +1135769,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "1.89",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8141f09c1746e06fd54e6c1bd11c7349c277180c",
+          "message": "Show the calculator's panels as tabs on phones\n\nThe calculator stacked its seven panels in one column on a phone, over\nfive screens of scrolling. They now take turns in five tabs, Recipe,\nOverview, Balance, Charts and Tables, each filling the screen and\nscrolling inside. Charts switches between Compare and Freezing Curves,\nand Tables between Properties and Breakdown. Wider screens look the\nsame as before.\n\nThe tab, and the panel picked in Charts and in Tables, stay through a\nvisit to another page, but not a reload.\n\nOn a phone the panels sit in a plain box, outside the grid, and those\nof the other tabs stay mounted, so how they're set stays. Crossing\n768 px, as by turning the phone, mounts the panels afresh. The recipes,\nthe targets and the tab stay.\n\nWith one panel at a time there is no layout to arrange, so Edit layout\nis gone below 768 px, along with its phone styles.\n\nIn the browser tests, the helpers that work a panel first show it,\nwith the new `showCalculatorPanel`, and `showSidebarItems` now works\nat phone width with a mouse too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T22:39:59-05:00",
+          "tree_id": "d31ee697eaf21066c504fce1c4cdaf2af2b7f5da",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8141f09c1746e06fd54e6c1bd11c7349c277180c"
+        },
+        "date": 1798782393881,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 79.3,
+            "range": "7.00",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.5,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.45,
+            "range": "4.67",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 162.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 162.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.12,
+            "range": "6.33",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.61,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6588,
+            "range": "4.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.07,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6748,
+            "range": "3.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7554.8,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.13,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4692,
+            "range": "14.24",
             "unit": "ms"
           }
         ]
