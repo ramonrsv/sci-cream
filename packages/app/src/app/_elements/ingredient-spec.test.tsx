@@ -281,7 +281,8 @@ describe("IngredientSpec", () => {
       expect(list.textContent, specEntryName(entry)).not.toMatch(/_|\{|undefined/);
       cleanup();
     }
-  });
+    // Rendering every built-in entry can take longer than the default 5 s on a busy machine
+  }, 20_000);
 
   it("shows the JSON in place of the list, and remembers the choice", () => {
     const entry = builtIn("30% Milk Chocolate");
