@@ -15,6 +15,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { makeEmptyRecipe, makeLightRecipe } from "@/lib/recipe/recipe";
+import { DEFAULT_SELECTED_PROPERTIES } from "@/lib/sci-cream/sci-cream";
 import { Color } from "@/lib/styles/colors";
 
 import {
@@ -26,6 +27,7 @@ import {
   type BalanceLocks,
   PropKey,
   getMixProperty,
+  getMixScopePropKeys,
   prop_key_as_med_str,
 } from "@workspace/sci-cream";
 
@@ -56,8 +58,7 @@ function BalancingView(
 const MSNF = PropKey.MSNF;
 const TOTAL_SOLIDS = PropKey.TotalSolids;
 const SERVING_TEMP = PropKey.ServingTemp;
-const TOTAL_FATS = PropKey.TotalFats;
-const MILK_FAT = PropKey.MilkFat; // default key, active in the main test recipe
+const TOTAL_FATS = PropKey.TotalFats; // default key, active in the main test recipe
 const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipe)
 const EMULS_PER_FAT = PropKey.EmulsifiersPerFat; // default ratio key
 
@@ -66,6 +67,13 @@ async function chooseKeyFilter(filter: KeyFilter) {
   const user = userEvent.setup();
   await user.click(screen.getByTestId("panel-settings-button"));
   await selectOption(document.body, "#key-filter-select", filter);
+}
+
+/** The property of each row, in order */
+function rowKeys(): string[] {
+  return screen
+    .getAllByTestId(/^balancing-row-[A-Za-z]+$/)
+    .map((row) => row.getAttribute("data-testid")!.replace("balancing-row-", ""));
 }
 
 /** The main recipe's value for `propKey`, rounded as its row shows it */
@@ -376,10 +384,22 @@ describe("BalancingView", () => {
   it("Auto filter hides default keys that are inactive in the recipe", () => {
     const main = makeMockRecipe(RecipeID.Main);
     render(<BalancingView main={main} />);
-    expect(screen.getByTestId(`balancing-row-${String(MILK_FAT)}`)).toBeInTheDocument();
+    expect(screen.getByTestId(`balancing-row-${String(TOTAL_FATS)}`)).toBeInTheDocument();
 
     // NutSNF is a default key but inactive (no nuts in the recipe), so it is filtered out by Auto
     expect(screen.queryByTestId(`balancing-row-${String(NUT_SNF)}`)).not.toBeInTheDocument();
+  });
+
+  it("lists default keys in their order on Auto, in the property order on Custom", async () => {
+    render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
+    const shown = rowKeys();
+    expect(shown.slice(0, 4)).toEqual([TOTAL_FATS, MSNF, TOTAL_SOLIDS, PropKey.POD]);
+    expect(shown).toEqual([...DEFAULT_SELECTED_PROPERTIES].filter((key) => shown.includes(key)));
+
+    await chooseKeyFilter(KeyFilter.Custom);
+    expect(rowKeys()).toEqual(
+      getMixScopePropKeys().filter((key) => DEFAULT_SELECTED_PROPERTIES.has(key)),
+    );
   });
 
   it("Auto filter ignores empty unfiltered ref slots", () => {
@@ -388,7 +408,7 @@ describe("BalancingView", () => {
       <BalancingView main={makeEmptyRecipe(0)} refs={[makeEmptyRecipe(1), makeEmptyRecipe(2)]} />,
     );
     expect(screen.queryByTestId(`balancing-row-${String(EMULS_PER_FAT)}`)).not.toBeInTheDocument();
-    expect(screen.queryByTestId(`balancing-row-${String(MILK_FAT)}`)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(`balancing-row-${String(TOTAL_FATS)}`)).not.toBeInTheDocument();
 
     // Unconditional keys still render so the panel is never blank.
     expect(screen.getByTestId(`balancing-row-${String(TOTAL_SOLIDS)}`)).toBeInTheDocument();
@@ -630,7 +650,7 @@ describe("BalancingView Balance", () => {
     localStorage.setItem(
       STORAGE_KEYS.balancingTargets,
       JSON.stringify({
-        [PropKey.MilkFat]: 14,
+        [TOTAL_FATS]: 14,
         [MSNF]: 10,
         [PropKey.TotalSugars]: 17,
         [TOTAL_SOLIDS]: 41,
@@ -827,8 +847,6 @@ describe("BalancingView Fill from Ref", () => {
 });
 
 describe("BalancingView validation", () => {
-  const MILK_FAT = PropKey.MilkFat;
-
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
@@ -847,46 +865,48 @@ describe("BalancingView validation", () => {
     }) as unknown as WasmBridge;
 
   it("disables Balance and marks the card when validation reports an error", () => {
-    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [TOTAL_FATS]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
-      { severity: Severity.Error, keys: [MILK_FAT], message: "Milk Fat target -2 is negative" },
+      { severity: Severity.Error, keys: [TOTAL_FATS], message: "Fats target -2 is negative" },
     ]);
     render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("balancing-balance-button")).toBeDisabled();
     expect(screen.getByTestId("issues-chip")).toBeInTheDocument();
     expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 error/);
-    const mark = screen.getByTestId(`balancing-row-${String(MILK_FAT)}-issue`);
+    const mark = screen.getByTestId(`balancing-row-${String(TOTAL_FATS)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Error);
   });
 
   it("keeps Balance enabled and marks the card for a warning-only report", () => {
-    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [TOTAL_FATS]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([
       {
         severity: Severity.Warning,
-        keys: [MILK_FAT],
-        message: "Milk Fat target 99 is outside the reachable range [0, 40]",
+        keys: [TOTAL_FATS],
+        message: "Fats target 99 is outside the reachable range [0, 40]",
       },
     ]);
     render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.getByTestId("balancing-balance-button")).not.toBeDisabled();
     expect(screen.getByTestId("issues-chip-toggle")).toHaveAccessibleName(/1 warning/);
-    const mark = screen.getByTestId(`balancing-row-${String(MILK_FAT)}-issue`);
+    const mark = screen.getByTestId(`balancing-row-${String(TOTAL_FATS)}-issue`);
     expect(mark).toHaveAttribute("data-severity", Severity.Warning);
   });
 
   it("shows no issues strip and leaves Balance enabled for an empty report", () => {
-    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [MILK_FAT]: 10 }));
+    localStorage.setItem(STORAGE_KEYS.balancingTargets, JSON.stringify({ [TOTAL_FATS]: 10 }));
     const main = makeMockRecipe(RecipeID.Main);
     const bridge = makeValidatingBridge([]);
     render(<BalancingView main={main} wasmBridge={bridge} onApplyBalancedMain={vi.fn()} />);
 
     expect(screen.queryByTestId("issues-chip")).not.toBeInTheDocument();
-    expect(screen.queryByTestId(`balancing-row-${String(MILK_FAT)}-issue`)).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId(`balancing-row-${String(TOTAL_FATS)}-issue`),
+    ).not.toBeInTheDocument();
     expect(screen.getByTestId("balancing-balance-button")).not.toBeDisabled();
   });
 });

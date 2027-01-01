@@ -3,22 +3,21 @@ source: packages/sci-cream/src/balancing/tests.rs
 expression: "report_balancing_issues(&comps, &fuse_targets(&targets, &[]), None)"
 ---
 targets:
-  MilkFat                15.37
-  MSNF                   11.36
-  CocoaButter             2.00
-  CocoaSNF                6.00
-  NutSNF                  0.00
-  EggSNF                  0.74
-  POD                    12.16
-  TotalSolids            40.24
   TotalFats              16.54
+  MSNF                   11.36
+  TotalSolids            40.24
+  POD                    12.16
   Salt                    0.08
   StabilizersPerWater     0.25
   EmulsifiersPerFat       2.20
-  ABV                     0.00
   ServingTemp           -13.02
+  YolkSolids              1.91
+  CocoaSNF                6.00
+  CocoaButter             2.00
+  NutSNF                  0.00
+  ABV                     0.00
 
 [warning] No ingredient contributes to 'Nut SNF', so its target cannot be affected
 [warning] No ingredient contributes to 'Alcohol', so its target cannot be affected
-[warning] Targets 'Milk Fat' + 'Cocoa Butter' sum to 17.37, exceeding the target for 'Fats' (16.54), but they are parts of 'Fats', so cannot sum above it
-[warning] Target ratio 'Cocoa Butter' : 'Cocoa SNF' (0.33) is outside the range [0.31, 0.31] the ingredients allow
+[warning] Target ratio 'Salt' + 'Cocoa SNF' : 'Cocoa Butter' (3.04) is outside the range [3.22, ∞] the ingredients allow
+[warning] Target ratio 'Cocoa SNF' : 'Cocoa Butter' (3) is outside the range [3.22, 3.22] the ingredients allow

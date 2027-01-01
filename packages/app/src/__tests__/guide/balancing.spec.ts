@@ -88,22 +88,22 @@ guideShot("row", async ({ page, browserName }) => {
   await clearFocusAndHover(page);
 
   // The columns' callouts alternate between the two rows, since a badge in the narrow space between
-  // two cells of one row would sit on its neighbour's box: Milk Fat's badges go above it, over the
-  // column headings, and MSNF's below it
-  const milkFat = `balancing-row-${PropKey.MilkFat}`;
+  // two cells of one row would sit on its neighbour's box: Fats' badges go above it, over the column
+  // headings, and MSNF's below it
+  const fats = `balancing-row-${PropKey.TotalFats}`;
   const msnf = `balancing-row-${PropKey.MSNF}`;
   const header = panel.getByTestId("balancing-rows").locator("> div").first();
   return {
     name: ["balancing", "row"],
-    frame: panel.getByTestId(milkFat),
+    frame: panel.getByTestId(fats),
     include: [header, panel.getByTestId(msnf)],
     callouts: [
       { label: "A", target: priority, placement: "bottom-left" },
-      { label: "B", target: panel.getByTestId(`${milkFat}-value`), placement: "top-left" },
+      { label: "B", target: panel.getByTestId(`${fats}-value`), placement: "top-left" },
       { label: "C", target: panel.getByTestId(`${msnf}-target`), placement: "bottom-left" },
-      { label: "D", target: panel.getByTestId(`${milkFat}-bar`), placement: "top-left" },
+      { label: "D", target: panel.getByTestId(`${fats}-bar`), placement: "top-left" },
       { label: "E", target: panel.getByTestId(`${msnf}-target-delta`), placement: "bottom-left" },
-      { label: "F", target: panel.getByTestId(`${milkFat}-fill-Ref A`), placement: "top-left" },
+      { label: "F", target: panel.getByTestId(`${fats}-fill-Ref A`), placement: "top-left" },
     ],
   };
 });
@@ -121,12 +121,12 @@ guideShot("balanced", async ({ page, browserName }) => {
       { label: "A", target: panel.getByTestId("balancing-banner"), placement: "left" },
       {
         label: "B",
-        target: panel.getByTestId(`balancing-row-${PropKey.CocoaButter}-value`),
+        target: panel.getByTestId(`balancing-row-${PropKey.CocoaSNF}-value`),
         placement: "top-right",
       },
       {
         label: "C",
-        target: panel.getByTestId(`balancing-row-${PropKey.CocoaSNF}-value`),
+        target: panel.getByTestId(`balancing-row-${PropKey.CocoaButter}-value`),
         placement: "bottom-right",
       },
     ],
@@ -145,7 +145,7 @@ guideShot("locked", async ({ page, browserName }) => {
   const priority = getPriority(page, PropKey.TotalSolids);
   for (let i = 0; i < 3; i++) await priority.click();
   await expect(priority).toHaveAttribute("title", /Low/);
-  await expect(panel.getByTestId("balancing-summary")).toContainText("10 of 11");
+  await expect(panel.getByTestId("balancing-summary")).toContainText("9 of 10");
   await clearFocusAndHover(page);
 
   const solids = `balancing-row-${PropKey.TotalSolids}`;

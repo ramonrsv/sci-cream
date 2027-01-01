@@ -66,13 +66,13 @@ updates at once.
 
 ![The Compare panel after the change, two of its rows lettered A and B](/images/guide/getting-started/changed.png)
 
-- **A**: milk fat, now 20% of the mix, its bar past the original's line at 15.4%.
+- **A**: fats, now 21.2% of the mix, the bar past the original's line at 16.5%.
 - **B**: solids, now 44.5% against the original's 40.2%, and graded above the ideal.
 
 </div>
 
-Compare shows what the change did. With 48% cream in place of 36%, the mix has more milk fat (A),
-and so more fat and solids overall (B), richer and denser than the recipe meant.
+Compare shows what the change did. With 48% cream in place of 36%, the mix has more fat (A), and so
+more solids overall (B), richer and denser than the recipe meant.
 
 ## 4. Balance it back
 
@@ -91,7 +91,7 @@ recipe back to the original's figures.
 </div>
 
 Press **A** beside **Fill** (A). Each property's target becomes the original's value, and the panel
-shows how far the recipe is from each one: 4 of the 10 within 5% (B), and milk fat 30% over its
+shows how far the recipe is from each one: 4 of the 9 within 5% (B), and fats 28% over their
 target (C).
 
 Before balancing, lock the recipe's three stabilizers: locust bean gum, guar gum and lambda
@@ -101,21 +101,21 @@ click its lock, or on a touch screen tap its name and use the lock in its detail
 amount while the rest change; see [Locks](/docs/guide/recipe-editor#locks).
 
 Then press **Balance** (D). The calculator works out new grams for the recipe's other ingredients
-that bring each property to its target, keeping the recipe's total of 923 g. It changes amounts
-only: it never adds or removes an ingredient. The panel then shows **Balanced**, with all 10 targets
+that bring each property to its target, keeping the recipe's total near 923 g. It changes amounts
+only: it never adds or removes an ingredient. The panel then shows **Balanced**, with all 9 targets
 within 5%.
 
 <div class="guide-figure">
 
 ![The recipe's ingredients after balancing, with the stabilizers locked, lettered A to C](/images/guide/getting-started/balanced.png)
 
-- **A**: Whole Milk, now 456 g.
-- **B**: Double Cream, now 264 g.
+- **A**: Whole Milk, now 458 g.
+- **B**: Double Cream, now 262 g.
 - **C**: a lock, holding locust bean gum at its 0.8 g, as guar gum and lambda carrageenan are.
 
 </div>
 
-The balanced recipe uses 96 g more milk and 96 g less cream (A and B), with small changes to the
+The balanced recipe uses 98 g more milk and 98 g less cream (A and B), with small changes to the
 milk powder, sugars and salt, and its stabilizers as they were (C).
 
 ## 5. Compare with the original

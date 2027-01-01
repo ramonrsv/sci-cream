@@ -838,10 +838,12 @@ export function BalancingView({
 
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {
+    const keyFilter = propsFilterState[STATE_VAL];
     return getEnabledKeys(
-      propsFilterState[STATE_VAL],
+      keyFilter,
       selectedPropsState[STATE_VAL],
-      getMixScopePropKeys,
+      // Auto's, in the default set's order; only a custom pick can hold others
+      keyFilter === KeyFilter.Custom ? getMixScopePropKeys : () => [...DEFAULT_SELECTED_PROPERTIES],
       isPropEmpty,
       autoHeuristic,
     );

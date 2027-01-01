@@ -52,8 +52,9 @@ test("getAllNativeBalancingKeys does not return keys with proxies", () => {
 
 test("getTypicalBalancingKeys returns valid PropKey values", () => {
   const typicalKeys = getTypicalBalancingKeys();
-  expect(typicalKeys).toContain(PropKey.MilkFat);
+  expect(typicalKeys).toContain(PropKey.TotalFats);
   expect(typicalKeys).toContain(PropKey.MSNF);
+  expect(typicalKeys).toContain(PropKey.YolkSolids);
   expect(typicalKeys).toContain(PropKey.ABV);
   expect(typicalKeys).toContain(PropKey.ServingTemp);
 });

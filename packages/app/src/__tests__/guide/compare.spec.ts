@@ -20,7 +20,7 @@ const VIEWPORT = { width: 1280, height: 2000 };
 const TARGETS: Record<string, number> = {
   [PropKey.TotalSolids]: 40,
   [PropKey.MSNF]: 11,
-  [PropKey.MilkFat]: 14,
+  [PropKey.TotalFats]: 16,
 };
 
 /** The calculator page's recipes, with targets for a few properties. Returns the panel. */
@@ -53,14 +53,14 @@ guideShot("panel", async ({ page, browserName }) => {
       { label: "B", target: msnf.locator('[data-part="bar"]'), placement: "bottom-right" },
       {
         label: "C",
-        target: prop(page, PropKey.EggSNF).locator('[data-part="ref"]').first(),
+        target: prop(page, PropKey.YolkSolids).locator('[data-part="ref"]').first(),
         placement: "right",
         outline: "none",
       },
       {
         label: "D",
         target: msnf.locator('[data-part="target"]'),
-        placement: "top-right",
+        placement: "right",
         outline: "none",
       },
       {

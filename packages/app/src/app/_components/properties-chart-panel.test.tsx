@@ -92,7 +92,7 @@ describe("PropertiesChartPanel", () => {
   describe("Target Threading", () => {
     it("should thread targets through to the chart as target ticks", () => {
       const recipeCtx = makeMockRecipeContext([RecipeID.Main]);
-      const targets = { [PropKey.MilkFat]: 10 };
+      const targets = { [PropKey.TotalFats]: 10 };
       render(
         <PropertiesChartPanel
           recipes={recipeCtx.recipes}
@@ -101,8 +101,8 @@ describe("PropertiesChartPanel", () => {
         />,
       );
       expect(legendLabels()).toContain("Target");
-      const milkFat = document.querySelector(`[data-key="${PropKey.MilkFat}"]`)!;
-      expect(milkFat.querySelector('[data-part="target"]')).toBeInTheDocument();
+      const totalFats = document.querySelector(`[data-key="${PropKey.TotalFats}"]`)!;
+      expect(totalFats.querySelector('[data-part="target"]')).toBeInTheDocument();
     });
 
     it("should draw no target ticks when no targets are given", () => {

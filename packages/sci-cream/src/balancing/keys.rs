@@ -214,22 +214,25 @@ pub fn composition_balance_targets(comp: &Composition, keys: &[BalanceKey]) -> V
 /// recipe should typically succeed in producing a mix that closely matches the reference's key
 /// properties. More complex formulations, e.g. sugar-free, lactose-free, sorbets, etc., likely
 /// require more careful targeting and adjustment, so this is not a one-size-fits-all set.
+///
+/// [`CompKey::MilkFat`] isn't one of them, since a target for it competes with that for the total
+/// fats it's part of. They are in the order to list them: first those of nearly every mix, then
+/// those that depend on its flavor.
 #[must_use]
 pub fn get_typical_balancing_keys() -> Vec<BalanceKey> {
     vec![
-        CompKey::MilkFat.into(),
-        CompKey::MSNF.into(),
-        CompKey::CocoaButter.into(),
-        CompKey::CocoaSNF.into(),
-        CompKey::NutSNF.into(),
-        CompKey::EggSNF.into(),
-        CompKey::POD.into(),
-        CompKey::TotalSolids.into(),
         CompKey::TotalFats.into(),
+        CompKey::MSNF.into(),
+        CompKey::TotalSolids.into(),
+        CompKey::POD.into(),
         CompKey::Salt.into(),
         RatioKey::StabilizersPerWater.into(),
         RatioKey::EmulsifiersPerFat.into(),
-        CompKey::ABV.into(),
         FpdKey::ServingTemp.into(),
+        CompKey::YolkSolids.into(),
+        CompKey::CocoaSNF.into(),
+        CompKey::CocoaButter.into(),
+        CompKey::NutSNF.into(),
+        CompKey::ABV.into(),
     ]
 }

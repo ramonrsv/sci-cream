@@ -106,7 +106,7 @@ guideShot("changed", async ({ page }) => {
     name: ["getting-started", "changed"],
     frame: chart,
     callouts: [
-      { label: "A", target: prop("MilkFat"), placement: "left" },
+      { label: "A", target: prop("TotalFats"), placement: "left" },
       { label: "B", target: prop("TotalSolids"), placement: "left" },
     ],
   };
@@ -125,7 +125,7 @@ guideShot("targets", async ({ page }) => {
     callouts: [
       { label: "A", target: panel.getByTestId("balancing-fill-all-Ref A"), placement: "top-left" },
       { label: "B", target: panel.getByTestId("balancing-summary"), placement: "left" },
-      { label: "C", target: panel.getByTestId("balancing-row-MilkFat"), placement: "left" },
+      { label: "C", target: panel.getByTestId("balancing-row-TotalFats"), placement: "left" },
       { label: "D", target: panel.getByTestId("balancing-balance-button"), placement: "top-right" },
     ],
   };

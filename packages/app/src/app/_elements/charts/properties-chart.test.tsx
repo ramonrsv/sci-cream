@@ -23,7 +23,10 @@ import {
   roundToCompositionValueFormat,
 } from "@/lib/comp-value-format";
 import { getSelectedOptionLabel, openPanelSettings } from "@/__tests__/unit/select";
-import { UNCONDITIONAL_AUTO_PROPERTIES } from "@/lib/sci-cream/sci-cream";
+import {
+  DEFAULT_SELECTED_PROPERTIES,
+  UNCONDITIONAL_AUTO_PROPERTIES,
+} from "@/lib/sci-cream/sci-cream";
 
 import {
   CompKey,
@@ -99,6 +102,11 @@ function readoutLabels(): string[] {
 /** The value the readout shows for each series, in the order of {@link readoutLabels}. */
 function readoutValues(): string[] {
   return screen.getAllByTestId("properties-chart-readout-value").map((v) => v.textContent);
+}
+
+/** Each drawn property's key, in order. */
+function shownKeys(): (string | null)[] {
+  return propGroups().map((g) => g.getAttribute("data-key"));
 }
 
 /** The full name of each drawn property, in order. */
@@ -819,7 +827,7 @@ describe("PropertiesChartView", () => {
       renderViewFromContext([RecipeID.Main]);
       const labels = shownLabels();
       expect(labels.length).toBeGreaterThan(0);
-      expect(labels).toContain(getCompLabel(CompKey.MilkFat));
+      expect(labels).toContain(getCompLabel(CompKey.TotalFats));
     });
 
     it("should show all labels if explicitly selected", async () => {
@@ -836,10 +844,27 @@ describe("PropertiesChartView", () => {
     it("Auto filter hides default keys that are inactive in the recipe", () => {
       renderViewFromContext([RecipeID.Main]);
       const labels = shownLabels();
-      expect(labels).toContain(prop_key_as_short_str(PropKey.MilkFat));
+      expect(labels).toContain(prop_key_as_short_str(PropKey.TotalFats));
 
       // NutSNF is a default key but inactive (no nuts in the main recipe), so it is filtered out.
       expect(labels).not.toContain(prop_key_as_short_str(PropKey.NutSNF));
+    });
+
+    it("draws default keys in their order on Auto, in the property order on Custom", async () => {
+      const { container } = renderViewFromContext([RecipeID.Main]);
+      const shown = shownKeys();
+      expect(shown.slice(0, 4)).toEqual([
+        PropKey.TotalFats,
+        PropKey.MSNF,
+        PropKey.TotalSolids,
+        PropKey.POD,
+      ]);
+      expect(shown).toEqual([...DEFAULT_SELECTED_PROPERTIES].filter((key) => shown.includes(key)));
+
+      await setKeyFilterSelect(container, KeyFilter.Custom);
+      expect(shownKeys()).toEqual(
+        getMixScopePropKeys().filter((key) => DEFAULT_SELECTED_PROPERTIES.has(key)),
+      );
     });
 
     it("Auto filter shows unconditional keys but no inactive keys for an empty recipe", () => {
@@ -848,8 +873,8 @@ describe("PropertiesChartView", () => {
       for (const key of UNCONDITIONAL_AUTO_PROPERTIES) {
         expect(labels).toContain(prop_key_as_short_str(key));
       }
-      // MilkFat is a default key, but inactive in an empty recipe and not unconditional.
-      expect(labels).not.toContain(prop_key_as_short_str(PropKey.MilkFat));
+      // TotalFats is a default key, but inactive in an empty recipe and not unconditional.
+      expect(labels).not.toContain(prop_key_as_short_str(PropKey.TotalFats));
     });
   });
 

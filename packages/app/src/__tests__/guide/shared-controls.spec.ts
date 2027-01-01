@@ -4,15 +4,15 @@ import { PropKey } from "@workspace/sci-cream";
 
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { RecipeID } from "@/__tests__/assets";
-import { getSelectBox, getSelectControl, selectOption } from "@/__tests__/e2e/select";
+import { getSelectBox } from "@/__tests__/e2e/select";
 import {
   clearFocusAndHover,
-  closePanelSettings,
   getBalancingRowTargetInput,
   getKeyFilterCustomPopup,
   getRecipeEditorSlotButton,
   goToPageAndPasteRecipes,
   openPanelSettings,
+  presetBalancingView,
   setPropertiesPanelKeyFilter,
 } from "@/__tests__/e2e/util";
 import { guideShot } from "@/__tests__/guide/shot";
@@ -33,12 +33,16 @@ async function loadRecipes(page: Page, browserName: string) {
 }
 
 guideShot("header", async ({ page, browserName }) => {
+  // Custom properties, among them milk fat, so the gear's dot shows a setting not its default
+  await presetBalancingView(page, [
+    PropKey.MilkFat,
+    PropKey.MSNF,
+    PropKey.TotalSolids,
+    PropKey.TotalFats,
+    PropKey.POD,
+    PropKey.ServingTemp,
+  ]);
   await loadRecipes(page, browserName);
-
-  // Off by in grams, so the gear's dot shows a setting changed from its default
-  await openPanelSettings(page, "#balancing-panel");
-  await selectOption(page, getSelectControl(page, `${OPEN_SETTINGS} #delta-toggle-select`), "Abs");
-  await closePanelSettings(page);
 
   // Targets from Ref A, then two slips: a negative target, an error, and a milk fat target above
   // the fats target, which holds it, a warning

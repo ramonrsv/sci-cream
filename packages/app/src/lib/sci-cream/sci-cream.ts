@@ -43,7 +43,7 @@ export function groupEnabledCompKeys(
  * This is used by {@link PropertiesChartView} and {@link BalancingView} to determine which
  * properties to show by default when the user has not yet selected any custom properties.
  *
- * The set is sci-cream's "typical" balancing keys.
+ * The set is sci-cream's "typical" balancing keys, in their order, which the Auto filter keeps.
  */
 export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set(getTypicalBalancingKeys());
 

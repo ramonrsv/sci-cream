@@ -91,24 +91,24 @@ priority.
 ## Balancing the recipe
 
 Here the recipe is a chocolate ice cream, and Ref A a plain base. Filling from Ref A, as in the
-first image, leaves 3 of its 10 targets within 5%. Pressing **Balance** meets them all:
+first image, leaves 3 of its 9 targets within 5%. Pressing **Balance** meets them all:
 
 <div class="guide-figure">
 
 ![The Balancing panel after Balance, with its Balanced banner and the cocoa rows' new values lettered](/images/guide/balancing/balanced.png)
 
 - **A**: the **Balanced** banner.
-- **B**: cocoa butter, down from 1.05%.
-- **C**: Cocoa SNF, down from 3.39%.
+- **B**: Cocoa SNF, up from 3.39%.
+- **C**: cocoa butter, up from 1.05%.
 
 </div>
 
 Balance writes its new grams into the recipe editor, where every other panel picks them up. If it
 can't balance the recipe, **Balance** is outlined in red, and pointing at it says why.
 
-The recipe now matches the base, and that is the trouble. A plain base has no cocoa, so to meet its
-targets Balance cut the cocoa powder from 28 g to under 9 g, and the vanilla extract to nothing,
-which leaves the ABV row empty. Nothing told it that the chocolate was the point of the recipe.
+The recipe now matches the base, and that is the trouble. A plain base has no cocoa to set a target
+from, so to meet the others Balance raised the cocoa powder from 28 g to 37 g, and the vanilla
+extract from 6 g to 34 g. Nothing told it how much of either the recipe was meant to have.
 
 ## Flavorings: targets and locks
 
@@ -116,7 +116,7 @@ Give a flavoring a target where a property measures it: Cocoa SNF for cocoa and 
 for nuts, ABV for a liqueur. Here, typing the recipe's original 3.39 as the Cocoa SNF target brings
 the cocoa powder back to 28 g, with every target still within 5%.
 
-The vanilla extract, though, goes from 6 g to about 25 g. No property measures its flavor, so
+The vanilla extract, though, still goes up, to 22.5 g. No property measures its flavor, so
 Balance uses it for its water and alcohol alone. Lock an ingredient like that in the
 [recipe editor](/docs/guide/recipe-editor#locks) to keep its grams while the rest are balanced:
 vanilla here, or a spice, coffee or a fruit purée.
@@ -125,10 +125,10 @@ vanilla here, or a spice, coffee or a fruit purée.
 
 <div class="guide-figure">
 
-![The Balancing panel with Auto on and Solids at Low priority, 10 of 11 targets within 5%](/images/guide/balancing/locked.png)
+![The Balancing panel with Auto on and Solids at Low priority, 9 of 10 targets within 5%](/images/guide/balancing/locked.png)
 
 - **A**: **Auto**, on.
-- **B**: the summary, 10 of 11 targets within 5%.
+- **B**: the summary, 9 of 10 targets within 5%.
 - **C**: the Solids row's priority, set to Low.
 - **D**: how far off Solids is, close.
 
@@ -136,7 +136,7 @@ vanilla here, or a spice, coffee or a fruit purée.
 
 With the cocoa target set and the vanilla extract locked, the targets can't all be met, since cocoa
 brings solids a plain base doesn't have. Setting Solids to **Low** (C) lets Balance give it up
-first: it alone stays close (D), at 10 of 11 (B). Setting a row to **High** or **Critical** does the
+first: it alone stays close (D), at 9 of 10 (B). Setting a row to **High** or **Critical** does the
 opposite, and keeps its target closer than the rest.
 
 ## Auto

@@ -855,7 +855,7 @@ test.describe("Visual Regression: Panels, Properties Chart Orientation", () => {
 const CHART_TARGETS: Record<string, number> = {
   [PropKey.TotalSolids]: 40,
   [PropKey.MSNF]: 11,
-  [PropKey.MilkFat]: 14,
+  [PropKey.TotalFats]: 16,
 };
 
 test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", () => {
@@ -890,9 +890,9 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
     await expect.soft(panel).toHaveScreenshot("properties-chart-panel-targets-horizontal.png");
   });
 
-  /** Points at Milk Fat's column or row, so the readout under the chart shows its values. */
-  async function hoverMilkFat(panel: Locator) {
-    await panel.locator(`[data-key="${PropKey.MilkFat}"] [data-part="hit"]`).hover();
+  /** Points at Fats' column or row, so the readout under the chart shows its values. */
+  async function hoverTotalFats(panel: Locator) {
+    await panel.locator(`[data-key="${PropKey.TotalFats}"] [data-part="hit"]`).hover();
   }
 
   test("PropertiesChartPanel readout, one property picked", async ({ page, browserName }) => {
@@ -901,7 +901,7 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-    await hoverMilkFat(panel);
+    await hoverTotalFats(panel);
     await expect.soft(panel).toHaveScreenshot("properties-chart-panel-readout.png");
   });
 
@@ -912,7 +912,7 @@ test.describe("Visual Regression: Panels, Properties Chart Balancing Targets", (
     await goToPageAndPasteRecipes(page, browserName, [RecipeID.Main, RecipeID.RefA, RecipeID.RefB]);
     const panel = await locatePanelAndExpectVisible(page, "#properties-chart-panel");
 
-    await hoverMilkFat(panel);
+    await hoverTotalFats(panel);
     await expect.soft(panel).toHaveScreenshot("properties-chart-panel-readout-dark.png");
   });
 

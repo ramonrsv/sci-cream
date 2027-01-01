@@ -1188,7 +1188,7 @@ fn rounded_self_targets_report(recipe: &OwnedLightRecipe, keys: &[BalanceKey]) -
 
 #[test]
 fn balancing_issues_report_rounded_self_targets() {
-    // A single dairy source pins MSNF:MilkFat and the other milk-sourced ratios to one value no
+    // A single dairy source pins MSNF:TotalFats and the other milk-sourced ratios to one value no
     // rounded self-target can sit on: exact validation flags the drift, the tolerance clears it.
     let recipe: OwnedLightRecipe = vec![
         ("3.25% Milk".into(), 60.0),

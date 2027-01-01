@@ -20,7 +20,7 @@ not, how the recipe stands against its references, and how far it is from Balanc
 
 - **A**: the gear, which opens the panel's settings.
 - **B**: the recipe's bar, here for MSNF, colored by how it stands.
-- **C**: a reference's line, here Ref A's egg SNF.
+- **C**: a reference's line, here Ref A's yolk solids.
 - **D**: Balancing's target for MSNF.
 - **E**: the ideal part of a property's range, here for the fats.
 - **F**: the readout, with the values for the property picked, here MSNF.
@@ -29,7 +29,7 @@ not, how the recipe stands against its references, and how far it is from Balanc
 
 Here the chocolate recipe from the [calculator page](/docs/guide/calculator) is in **Recipe**, with
 two references in **Ref A** and **Ref B**, and targets in [Balancing](/docs/guide/balancing) for
-the solids, the milk fat and the MSNF.
+the solids, the fats and the MSNF.
 
 ## Bars and tracks
 
@@ -45,7 +45,7 @@ On each track:
 - The track is shaded with the property's range, from the profile the
   [Overview](/docs/guide/overview) grades the recipe against: yellow for what is acceptable, and
   green for what is ideal (E). A range with no ideal part is green throughout. A property with no
-  range, such as the egg SNF here, has a plain track.
+  range, such as the ABV here, has a plain track.
 
 Each property is scaled on its own track, so lengths compare within a property, but not from one
 property to the next, and the chart has no axis. Amounts, such as fat or sugars, are given as a
@@ -60,7 +60,7 @@ The recipe's bar and its value are colored by how the property stands:
 - **Gray**: nothing to grade it by, with no range and no target.
 
 With a target, the color follows the target, as **Colors** sets by default. In the figure, the
-recipe's MSNF is red: 8.84, against a target of 11. Its solids and milk fat are close to their
+recipe's MSNF is red: 8.84, against a target of 11. Its solids and fats are close to their
 targets, and green. To raise the MSNF, [Breakdown](/docs/guide/breakdown) shows which ingredients
 bring it.
 

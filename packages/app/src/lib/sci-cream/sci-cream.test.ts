@@ -47,7 +47,7 @@ describe("groupEnabledCompKeys", () => {
 // ---------------------------------------------------------------------------
 
 describe("makeAutoHeuristicFunction", () => {
-  const MILK_FAT = PropKey.MilkFat; // default key, active in every test recipe
+  const TOTAL_FATS = PropKey.TotalFats; // default key, active in every test recipe
   const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipes)
   const STAB_PER_WATER = PropKey.StabilizersPerWater; // default ratio key
   const EMULS_PER_FAT = PropKey.EmulsifiersPerFat; // default ratio key
@@ -55,7 +55,7 @@ describe("makeAutoHeuristicFunction", () => {
   const ABS_PAC = PropKey.AbsPAC; // not a default key (default has AbsNetPAC)
 
   it("fixtures encode the default-set membership the cases below rely on", () => {
-    expect(DEFAULT_SELECTED_PROPERTIES.has(MILK_FAT)).toBe(true);
+    expect(DEFAULT_SELECTED_PROPERTIES.has(TOTAL_FATS)).toBe(true);
     expect(DEFAULT_SELECTED_PROPERTIES.has(NUT_SNF)).toBe(true);
     expect(DEFAULT_SELECTED_PROPERTIES.has(STAB_PER_WATER)).toBe(true);
     expect(DEFAULT_SELECTED_PROPERTIES.has(EMULS_PER_FAT)).toBe(true);
@@ -71,7 +71,7 @@ describe("makeAutoHeuristicFunction", () => {
 
   it("includes a default comp key active in a main-recipe ingredient", () => {
     const heuristic = makeAutoHeuristicFunction(makeMockRecipe(RecipeID.Main), []);
-    expect(heuristic(MILK_FAT)).toBe(true);
+    expect(heuristic(TOTAL_FATS)).toBe(true);
   });
 
   it("includes a default ratio key when both of its part keys are active", () => {
@@ -114,7 +114,7 @@ describe("makeAutoHeuristicFunction", () => {
     ]);
     expect(heuristic(STAB_PER_WATER)).toBe(false);
     expect(heuristic(EMULS_PER_FAT)).toBe(false);
-    expect(heuristic(MILK_FAT)).toBe(false);
+    expect(heuristic(TOTAL_FATS)).toBe(false);
   });
 
   it("excludes a default key that is inactive across the main recipe and refs", () => {
@@ -124,8 +124,8 @@ describe("makeAutoHeuristicFunction", () => {
 
   it("includes a default key active only in a reference recipe", () => {
     const emptyMain = makeEmptyRecipe(0);
-    expect(makeAutoHeuristicFunction(emptyMain, [])(MILK_FAT)).toBe(false);
-    expect(makeAutoHeuristicFunction(emptyMain, [makeMockRecipe(RecipeID.RefA)])(MILK_FAT)).toBe(
+    expect(makeAutoHeuristicFunction(emptyMain, [])(TOTAL_FATS)).toBe(false);
+    expect(makeAutoHeuristicFunction(emptyMain, [makeMockRecipe(RecipeID.RefA)])(TOTAL_FATS)).toBe(
       true,
     );
   });
