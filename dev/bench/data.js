@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798823975077,
+  "lastUpdate": 1798823981740,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1214571,6 +1214571,54 @@ window.BENCHMARK_DATA = {
           {
             "name": "Cold start / Node boot",
             "value": 2.83,
+            "range": "0.17",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c7deb31666838aca8f547b35f0cc6ab8b77988da",
+          "message": "chore: Release sci-cream version 0.0.10",
+          "timestamp": "2027-01-01T12:04:32-05:00",
+          "tree_id": "6551d250cd84731748f93c0705610b26fb3b9b49",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c7deb31666838aca8f547b35f0cc6ab8b77988da"
+        },
+        "date": 1798823980551,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 33.17,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 31.61,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 63.6,
+            "range": "2.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.38,
             "range": "0.17",
             "unit": "x"
           }
