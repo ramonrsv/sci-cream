@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829213652,
+  "lastUpdate": 1798829366074,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1000616,6 +1000616,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8e4cbe66a46166155656668ea3d59cf4f82346c",
+          "message": "Add reference benchmarks to the app's e2e suite\n\nThey're the four of the JS suite, run in a blank page, and\nreference/dom-layout, which builds and lays out 1,000 elements, as\nthe suite's timings include the browser's own work too. None uses\nthe app's code, so the benchmark page can take each CI runner's\nspeed out of the suite's other timings by them.\n\nEach run repeats a reference to take 10 ms or more, as results are\nuploaded to the hundredth. They add a few seconds to the CI job.\n\nmeasureReferences is in a file of its own, for the web vitals suite\nto call as well, since a Playwright spec can't import another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "f9f4ff656fab8da6828cbd00781ceb886c0ce96c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8e4cbe66a46166155656668ea3d59cf4f82346c"
+        },
+        "date": 1798829364584,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 25027,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 22252,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 48584,
+            "range": "±0.48%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1227,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 42006,
+            "range": "±0.80%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 425235,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33430,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 790192,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
