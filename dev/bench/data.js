@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798823087079,
+  "lastUpdate": 1798823093168,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1211585,6 +1211585,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3,
             "range": "0.14",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d",
+          "message": "Put Make's checklist and notes in tabs\n\nOn a wide screen, the batch's notes sat between its recipes and its\nchecklist, so each took height from the other: the notes were kept\nshort, and the checklist scrolled in what was left.\n\nThe title, date and recipes now stay in view, and under them Checklist\nand Notes each get a tab that fills the rest of the editor and scrolls\ninside it. It opens on Checklist, and the open tab is kept while going\naround the app, though not through a reload, as a recipe's is. Both\nparts stay mounted, so ticks and typed notes survive a tab change.\n\nA phone keeps the three parts stacked, in the same order, for now.\n\nThe body of the editor moves to BatchEditorBody, which has the tabs, and\nthe notes move there from BatchBuilder. MarkdownField takes a className,\nand markdown-field-fill lets its box fill the height it's given. From md\nup, a TabBar's tabs sit at the start of the row rather than share it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T11:52:53-05:00",
+          "tree_id": "aa9fc0e61fb21c05c1c9af644e27751dbb6f4198",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d"
+        },
+        "date": 1798823092125,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 30.83,
+            "range": "1.61",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 32.16,
+            "range": "1.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 63.99,
+            "range": "1.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.38,
+            "range": "0.12",
             "unit": "x"
           }
         ]
