@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798836467386,
+  "lastUpdate": 1798836472377,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1185420,6 +1185420,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/76e099c94e0137014c86c4f245b9d7d22a6c997b"
         },
         "date": 1798834390111,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "70816e8e43d61d7891521eaf79e42de835a558c5",
+          "message": "Fix the leak in the crate's cloned-lines benchmarks\n\n`cloneRecipeLines` called `clone()` on `recipeLine.ingredient`, whose\ngetter already returns a copy, and never freed that copy. The\n`makeRecipeFromClonedLines` benchmarks then mostly timed the leaked\nobjects, some runs falling to 1/32 of the usual speed and setting off\nperformance alerts. The `MadeLines` ones, in the same process, spiked\ntoo, likely for the same reason.\n\nLocally, the cloned-lines benchmarks now run about 50-100x faster and\nhold steady, so their charts will step up once.\n\nAlso correct the suite's comment, which concluded from those timings\nthat cloning lines is slower than making them.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:20:45-05:00",
+          "tree_id": "e3a6faeedd54aefc4eed45501a925a687a992e5b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/70816e8e43d61d7891521eaf79e42de835a558c5"
+        },
+        "date": 1798836471360,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
