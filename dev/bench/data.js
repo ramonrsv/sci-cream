@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798822575879,
+  "lastUpdate": 1798822599832,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1078432,6 +1078432,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 22.11,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d",
+          "message": "Put Make's checklist and notes in tabs\n\nOn a wide screen, the batch's notes sat between its recipes and its\nchecklist, so each took height from the other: the notes were kept\nshort, and the checklist scrolled in what was left.\n\nThe title, date and recipes now stay in view, and under them Checklist\nand Notes each get a tab that fills the rest of the editor and scrolls\ninside it. It opens on Checklist, and the open tab is kept while going\naround the app, though not through a reload, as a recipe's is. Both\nparts stay mounted, so ticks and typed notes survive a tab change.\n\nA phone keeps the three parts stacked, in the same order, for now.\n\nThe body of the editor moves to BatchEditorBody, which has the tabs, and\nthe notes move there from BatchBuilder. MarkdownField takes a className,\nand markdown-field-fill lets its box fill the height it's given. From md\nup, a TabBar's tabs sit at the start of the row rather than share it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T11:52:53-05:00",
+          "tree_id": "aa9fc0e61fb21c05c1c9af644e27751dbb6f4198",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d"
+        },
+        "date": 1798822597480,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 876.38,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1043.86,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 851.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1018.62,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 900.24,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1067.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 820.04,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.51,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.13,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1310.67,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 22.16,
             "unit": "KB"
           },
           {
