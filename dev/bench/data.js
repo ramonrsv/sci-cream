@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798788734824,
+  "lastUpdate": 1798788753195,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1140992,6 +1140992,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4680,
             "range": "3.27",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fb7168f8ae2e08bb727b2ad8e1ae40a7b6739760",
+          "message": "Correct four figures in the Stabilizers chapter\n\n- Tapioca starch and cornstarch are compared on the same basis, where\n  their granules gelatinize. The 95°C given for cornstarch was where it\n  thickens.\n- Mixes are heated to at least 68°C, the lowest pasteurization minimum.\n  The 71°C wasn't in the source cited.\n- Most locust bean gum hydrates above 80-85°C, as its two sources say.\n- The 0.25% dose of carrageenan is for iota, which\n  `STABILIZER_STRENGTH_CARRAGEENANS` now notes. Its value is unchanged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:14:43-05:00",
+          "tree_id": "eacf87fcc436366e3664fec37535fec3d8f93ab9",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fb7168f8ae2e08bb727b2ad8e1ae40a7b6739760"
+        },
+        "date": 1798788751883,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 69.34,
+            "range": "8.49",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.6,
+            "range": "6.07",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.59,
+            "range": "6.07",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 139.5,
+            "range": "10.09",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 139.5,
+            "range": "10.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 63.81,
+            "range": "8.26",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.32,
+            "range": "0.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6569.8,
+            "range": "23.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.32,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6720,
+            "range": "17.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7509.2,
+            "range": "23.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.38,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "19.87",
             "unit": "ms"
           }
         ]
