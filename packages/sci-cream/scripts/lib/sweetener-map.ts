@@ -5,6 +5,7 @@
  * Drawn for the app alone, which inlines it (`data-inline`), so its colors and font are the page's.
  */
 import type { pac, pod } from "../../src/ts/constants";
+import { BLUE, GRID, INK, MUTED, ORANGE, round, SURFACE } from "./chart-style";
 
 /** A constant that both modules have. */
 type Constant = keyof typeof pod & keyof typeof pac;
@@ -25,7 +26,7 @@ interface Sweetener {
 const GROUPS: { name: string; color: string; sweeteners: Sweetener[] }[] = [
   {
     name: "Sugars",
-    color: "var(--color-cat-blue, #2a78d6)",
+    color: BLUE,
     sweeteners: [
       { constant: "SUCROSE", side: "below" },
       { constant: "GLUCOSE", side: "above" },
@@ -38,7 +39,7 @@ const GROUPS: { name: string; color: string; sweeteners: Sweetener[] }[] = [
   },
   {
     name: "Polyols",
-    color: "var(--color-cat-orange, #eb6834)",
+    color: ORANGE,
     sweeteners: [
       { constant: "ERYTHRITOL", side: "left" },
       { constant: "MALTITOL", side: "above left" },
@@ -70,15 +71,6 @@ const LABEL: Record<Side, { dx: number; dy: number; anchor: string }> = {
   left: { dx: -11, dy: 4, anchor: "end" },
   right: { dx: 11, dy: 4, anchor: "start" },
 };
-
-/** The page's colors, each with a fallback that reads on light and dark, for the file by itself. */
-const INK = "var(--color-text-primary, #808080)";
-const MUTED = "var(--color-text-secondary, #808080)";
-const GRID = "var(--color-border, #80808040)";
-const SURFACE = "var(--color-bg-page, transparent)";
-
-/** `value` to a tenth, without a trailing zero. */
-const round = (value: number) => String(Math.round(value * 10) / 10);
 
 const xOf = (pod: number) =>
   round(PLOT.left + ((pod - POD.min) / (POD.max - POD.min)) * (PLOT.right - PLOT.left));

@@ -369,3 +369,11 @@
 [^191]: Goff, H. D., & Jordan, W. K. (1989, January). [_Action of Emulsifiers in Promoting Fat Destabilization During the Manufacture of Ice Cream_](https://doi.org/10.3168/jds.S0022-0302%2889%2979075-5). Journal of Dairy Science, 72(1), 18-29.
 
 [^192]: Goff, H. D., Liboff, M., Jordan, W. K., & Kinsella, J. E. (1987). [_The Effects of Polysorbate 80 on the Fat Emulsion in Ice Cream Mix: Evidence from Transmission Electron Microscopy Studies_](https://digitalcommons.usu.edu/foodmicrostructure/vol6/iss2/11). Food Microstructure, 6(2), 193-198.
+
+[^193]: Lersch, M. (Ed.). (2014, February). [_Texture: A hydrocolloid recipe collection_](https://khymos.org/wp-content/2009/02/hydrocolloid-recipe-collection-v3.0.pdf) (v. 3.0). Khymos.
+
+[^194]: EFSA Panel on Food Additives and Nutrient Sources added to Food (ANS), et al. (2018, April). [_Re-evaluation of carrageenan (E 407) and processed Eucheuma seaweed (E 407a) as food additives_](https://doi.org/10.2903/j.efsa.2018.5238). EFSA Journal, 16(4), e05238.
+
+[^195]: Exploratorium. (n.d.). [_How does cornstarch work?_](https://annex.exploratorium.edu/cooking/icooks/10-06-03.html) Science of Cooking: Ask the Inquisitive Cooks.
+
+[^196]: Cape Crystal Brands. (2026, February). [_Hydrocolloid Usage Chart: Percentages, Hydration Temperatures & Functional Properties_](https://www.capecrystalbrands.com/blogs/cape-crystal-brands/hydrocolloid-usage-chart-hydrocolloid-usage-chart).

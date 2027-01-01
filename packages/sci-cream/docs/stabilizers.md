@@ -45,6 +45,20 @@ The detailed breakdown of added stabilizers in a mix is tracked in [`Stabilizers
 content accessible via [`CompKey::TotalStabilizers`]. The strength properties for all stabilizers
 documented here can be found at [`constants::stabilization`](crate::constants::stabilization).
 
+<!-- app-only: <figure>
+<img data-inline src="/images/reference/stabilizer-hydration.svg" alt="Chart of the temperature each
+stabilizer hydrates at, against pasteurization. Guar gum, xanthan gum, carboxymethyl cellulose,
+lambda carrageenan, sodium alginate, and low-methoxy pectin hydrate in cold water. Gelatin, tapioca
+starch, and kappa and iota carrageenan need heat, up to about where pasteurization starts. Tara gum
+hydrates within pasteurization's range, and cornstarch and locust bean gum reach past it.">
+<figcaption>The temperatures reported for each stabilizer's hydration, against pasteurization (Goff
+& Hartel, 2025, Table 6.1, p. 176)[^20]. Those that hydrate in cold water are all drawn at the range
+given for guar and xanthan gum (Goff & Hartel, 2025, pp. 81, 83)[^20]. Cornstarch runs from where
+its granules start to swell (Belitz et al., 2009, Table 4.24, p. 317)[^17] to where it thickens
+(Exploratorium, n.d.)[^195]. Other sources: (Raphaelson, 2023, January)[^37], (Lersch, 2014, pp. 17,
+27, 61)[^193], (EFSA et al., 2018)[^194].</figcaption>
+</figure> -->
+
 ## <a id="stabilizer-egg-yolk-solids"></a>Egg Yolk Solids
 
 **Egg Yolk Solids**, typically in the form of egg custards, which have stabilizing properties. Egg

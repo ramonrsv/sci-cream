@@ -5,6 +5,7 @@
  * Drawn for the app alone, which inlines it (`data-inline`), so its colors and font are the page's.
  */
 import type { pod } from "../../src/ts/constants";
+import { BLUE, GRID, INK, MUTED, round, SURFACE } from "./chart-style";
 
 /** The constants the chart plots. */
 export type SweetnessValues = typeof pod;
@@ -44,16 +45,6 @@ const AXIS = { max: 800, ticks: [0, 200, 400, 600, 800] };
 const DOT_RADIUS = 5;
 const RANGE_HEIGHT = 10;
 
-/** The page's colors, each with a fallback that reads on light and dark, for the file by itself. */
-const INK = "var(--color-text-primary, #808080)";
-const MUTED = "var(--color-text-secondary, #808080)";
-const GRID = "var(--color-border, #80808040)";
-const SURFACE = "var(--color-bg-page, transparent)";
-const DOT = "var(--color-cat-blue, #2a78d6)";
-
-/** `value` to a tenth, without a trailing zero. */
-const round = (value: number) => String(Math.round(value * 10) / 10);
-
 const xOf = (times: number) => round(PLOT.left + (times / AXIS.max) * (PLOT.right - PLOT.left));
 
 /** The name, value, range, and dot of the `i`-th row. */
@@ -67,7 +58,7 @@ function row({ constant, name, from }: Row, i: number, pod: SweetnessValues): st
   const weight = constant === "SUCROSE" ? "; font-weight: 600" : "";
   const source = from ? ` <tspan style="fill: ${MUTED}">(${from})</tspan>` : "";
   const band = range
-    ? `\n<rect x="${xOf(low)}" y="${-RANGE_HEIGHT / 2}" width="${round(Number(xOf(high)) - Number(xOf(low)))}" height="${RANGE_HEIGHT}" rx="${RANGE_HEIGHT / 2}" style="fill: ${DOT}; fill-opacity: 0.4"/>`
+    ? `\n<rect x="${xOf(low)}" y="${-RANGE_HEIGHT / 2}" width="${round(Number(xOf(high)) - Number(xOf(low)))}" height="${RANGE_HEIGHT}" rx="${RANGE_HEIGHT / 2}" style="fill: ${BLUE}; fill-opacity: 0.4"/>`
     : "";
   const given = range ? `; reported from ${round(low)} to ${round(high)}` : "";
   return `<g transform="translate(0 ${y})">
@@ -75,7 +66,7 @@ function row({ constant, name, from }: Row, i: number, pod: SweetnessValues): st
 <rect y="${-ROW_HEIGHT / 2}" width="${WIDTH}" height="${ROW_HEIGHT}" style="fill: transparent"/>
 <text y="4.5" style="fill: ${INK}${weight}">${name}${source}</text>
 <text x="${PLOT.left - 16}" y="4.5" text-anchor="end" style="fill: ${INK}; font-variant-numeric: tabular-nums${weight}">${round(times)}×</text>${band}
-<circle cx="${xOf(times)}" r="${DOT_RADIUS}" style="fill: ${DOT}; stroke: ${SURFACE}; stroke-width: 2; paint-order: stroke"/>
+<circle cx="${xOf(times)}" r="${DOT_RADIUS}" style="fill: ${BLUE}; stroke: ${SURFACE}; stroke-width: 2; paint-order: stroke"/>
 </g>`;
 }
 
