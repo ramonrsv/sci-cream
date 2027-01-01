@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782522322,
+  "lastUpdate": 1798782634544,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1136720,6 +1136720,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4692,
             "range": "14.24",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "92179a0bcc02372e14928d7064894bcc16ec0d75",
+          "message": "Write the guide's Make page\n\nThe third page of the guide's section on the app's other pages:\nbuilding a batch from the calculator's slots and saved recipes, its\nweighing checklist and how its ticks are kept, saving a batch,\nsharing its checklist as a link, and the page on a phone.\n\nIts three shots show the page with a saved batch open, the batch's\nbuilder, and its checklist part weighed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T23:36:17-05:00",
+          "tree_id": "cdab39daf55c21cbc7dca8dfff0cfd4a72bcb19b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/92179a0bcc02372e14928d7064894bcc16ec0d75"
+        },
+        "date": 1798782633220,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.86,
+            "range": "7.34",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.93,
+            "range": "4.08",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.9,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 132,
+            "range": "7.21",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 132,
+            "range": "7.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 59.85,
+            "range": "6.97",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.38,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6556.2,
+            "range": "6.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.18,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6688,
+            "range": "10.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7495,
+            "range": "3.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.24,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "5.66",
             "unit": "ms"
           }
         ]
