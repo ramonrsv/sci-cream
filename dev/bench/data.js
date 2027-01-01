@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798825226753,
+  "lastUpdate": 1798825336661,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -995081,6 +995081,65 @@ window.BENCHMARK_DATA = {
             "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e9bf925a6201e3bb1c7db249cf2169bd0fd93d01",
+          "message": "Store the CPU that CI's timings ran on\n\nGitHub gives each job one of several CPU models, which move its\ntimings more than most commits do, and nothing recorded which.\n\ngithub-action-benchmark stores only a run's benchmarks, so the new\nadd-cpu-row action adds one named cpu/<model> to a results file, in\nany of the three formats we store. The jobs of the six timing\nsuites run it, but not those of the size suites, which the CPU\ndoesn't affect. Its value never changes, so it can't set off an\nalert.\n\nThe benchmark page on gh-pages hides these rows and names the CPU\nin its tooltips. Push that change first, or each model gets a chart\nof its own.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T12:36:48-05:00",
+          "tree_id": "2379412d782f26e0688d2878dd13349628efb6a4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e9bf925a6201e3bb1c7db249cf2169bd0fd93d01"
+        },
+        "date": 1798825334910,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68808,
+            "range": "±0.92%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 507825,
+            "range": "±0.60%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50246,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1000786,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
           }
         ]
       }
