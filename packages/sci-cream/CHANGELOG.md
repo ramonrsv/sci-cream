@@ -13,14 +13,97 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- `STANDARD_HARDNESS_X_AXIS` (70..80), hardness zone, 5 points either side of `SERVING_TEMP_X_AXIS`
-- WASM getters for the `*_X_AXIS` family of constants, for different hardness points and zones
-- `HOME_FREEZER_TEMP` (-18°C) and `STORAGE_FREEZER_TEMP` (-25°C) constants, with WASM getters
+- Acceptable property ranges by profile, for ice cream, gelato, frozen yogurt, sherbet, and sorbet:
+  - `profiles::Profile`: a `Style`, its tier and base, e.g. `Premium` and `Custard`, and `Flavor`s.
+  - `compose_ranges`, giving a `PropRange` per key, and a `ProfileIssue` where its rules conflict.
+  - `detect_profile`, reading a mix's base and flavors, e.g. custard from 2.5% yolk solids.
+  - `RecipeEntry::profile`, set for every embedded recipe, as its source describes it.
+  - `FacetAsStr`, the display labels of styles, tiers, bases, and flavors, e.g. "Super-Premium".
+  - TS `composeRanges`, `detectProfile`, `Profile` types, and labels, e.g. `styleAsStr`.
+- Corvitto's AFP method, `FpdMethod::Corvitto`, by `FPD::compute_with` or `compute_afp_corvitto`.
+- `FpdKey::DrawTemp`, the temperature at 50% hardness, alongside `ServingTemp`, at 75%.
+- `CurveKey` and `Curves::{get, x_axis_at_temp, temp_at_x_axis}`, for reading the FPD curves.
+- `STANDARD_HARDNESS_X_AXIS` (70..80), hardness zone, 5 points either side of `SERVING_TEMP_X_AXIS`.
+- `HOME_FREEZER_TEMP` (-18°C) and `STORAGE_FREEZER_TEMP` (-25°C) constants.
+- Glycerin as a polyol, `Polyols::glycerin` and `CompKey::Glycerin`, with POD 65 and PAC 371.
+- Propylene glycol esters (E477), a `Stabilizers` field and `CompKey`, strength 67, counted as fat.
+- `CompKey::WhiteSolids` and `CompKey::YolkSolids`, the total solids of each part of the egg.
+- `to_array`, `from_array`, and `FIELD_COUNT` on composition structs whose fields are all `f64`.
+- `target_domain` on `RatioKey`, `FpdKey`, and `PropKey`, as on `CompKey` and `BalanceKey`.
+- `constants::pod::*_RANGE`, the sweetness that sources report for each artificial sweetener.
+- `constants::stabilization::HYDRATION_TEMP_*`, for 12 stabilizers, and `PASTEURIZATION_TEMP`.
+- `schema` feature, with `spec_entry_schema`, the specs' JSON schema, incl. labels and units.
+- New ingredients, now 390 specs and 71 aliases: glycerin, PGMS, and MEXT's matcha powder.
+- Underbelly's revised Standard Base recipe, with glycerin in place of the invert sugar.
+- New entries of the JS package, none of which load the WASM:
+  - `./constants`, the crate's `constants`, as an object per module, e.g. `pac.GLUCOSE`.
+  - `./enums`, the enums that cross the WASM boundary by name, e.g. `PropKey.MilkFat`.
+  - `./spec-fields`, the label, unit, basis, and default of every spec's fields.
+  - `./reference`, the crate's docs as HTML chapters, for `referenceAnchorUrl` to link into.
+  - `./bibliography`, the docs' references, and `citeBibliography`, for citing them by number.
+- WASM `get_comp` and `get_ratio` on `MixProperties` and `Ingredient`, reading without copies.
+- WASM `MixProperties::get_fpd` and `get_fpd_curve*`, reading the FPD and its curves likewise.
+- TS `specEntryIntro` and `recipeEntryIntro`, the notes a data file gives on all its entries.
+- TS `entrySlug`, the URL slug of an embedded entry's name.
+- Docs on sweeteners, POD, and Absolute POD, the crate's term for POD relative to a mix's water.
+- Cold-start benchmark of the JS package: importing it and seeding its first database.
 
 ### Changed
 
+- Rework the FPD methods, with the default's results unchanged:
+  - `FpdCurvesMethod` is `FpdMethod`, whose variants carry any `PacToFpdMethod` they use.
+  - `Error::UnsupportedFpdCurvesMethod` is `UnsupportedFpdMethod`.
+  - `ModifiedGoffHartelCorvitto` is `SciCream`, the crate's own method, and still the default.
+  - `DEFAULT_FPD_METHOD` replaces `DEFAULT_PAC_TO_FPD_METHOD` and `DEFAULT_FPD_CURVES_METHOD`.
+  - `GoffHartel` counts salt and alcohol as the book does, and gives a hardness curve, not NaN.
+  - `get_serving_temp_from_pac_corvitto` is `_from_afp_corvitto`, taking AFP in points per kg.
+  - `SERVING_TEMP_X_AXIS` is an `f64`, read as an x value, not an index.
+  - `compute_fpd_curve_step_*` take their method's `*FpdCurveInputs`, not a `Composition`.
+- `EggSolids` is now a struct of `white` and `yolk`, each a `SimpleSolids`; its JSON changes too.
+- `EggSpec` puts a whole egg's fat in its yolk, and errors if fat and protein overfill the yolk.
 - `Bridge::validate_recipe_targets` takes an optional `total_amount`, as `balance_recipe` does.
 - `Recipe::deevaporate` and `Bridge::deevaporate_recipe` take locked lines, as balancing does.
+- Speed up the main calculations by avoiding allocations and copies:
+  - Mix properties, ~25x natively and ~2x from JS.
+  - Converting specs to compositions, ~8-15x, and balancing recipes, ~3x, both natively.
+  - TS `getMixProperty` and `makeMixPropValueMap`, over 100x.
+- `Severity` moves from `balancing` to `validate`, as it also grades `ProfileIssue`s.
+- TS `Severity`, of `Error`, `Warning`, and `Info`, replaces `IssueSeverity`'s lowercase names.
+- TS `IssueView`, for balancing and profiles alike, replaces `BalancingIssueView`.
+- WASM `Recipe::validate_targets` returns a `BalancingReportView`, as the bridge's method does.
+- TS `Category` members are names, e.g. "Dairy", not numbers, which `TsCategory`'s are.
+- TS `IngredientSpecJson.category` is a `Category`, not any string.
+- TS `isCompKey`, `isRatioKey`, and `isFpdKey` narrow a `PropKey` to that kind's names.
+- Deprecate the WASM `MixProperties.fpd` getter, which copies both curves, for `get_fpd*`.
+- Notes on embedded entries link the other entries they name.
+- Links in TS data `comments` are paths on <www.sci-cream.ca>, e.g. `/rustdoc/`, not docs.rs URLs.
+- Docs give each sugar, polyol, sweetener, fiber, stabilizer, and emulsifier its own section.
+- Docs cover every `pac` and `molar_mass` constant, and mark nine placeholder strengths as such.
+- README and crate docs introduce the Sci-Cream app, <www.sci-cream.ca>, as built on the crate.
+
+### Fixed
+
+- API docs' links to fields, mostly `CompKey`'s, went to the fields' update methods instead.
+- Some API docs' PAC links went to a missing anchor, most expanding PAC as "Anti-Cristallizzante".
+- docs.rs lacked the `wasm` feature's items, such as `wasm::Bridge`, which the crate docs link to.
+- Raw HTML in some TS data `comments`: `<code>` tags and lint directives.
+- Errors in the docs' figures and citations:
+  - Fructose is 1.7x as sweet as sucrose, not 1.25x, dextrose 0.8x, not 0.75x, and cyclamate 30x.
+  - Polysorbate 80 is most active between fat and water, not between fat and air.
+  - Tapioca starch and cornstarch are compared by where both gelatinize, not where one thickens.
+  - Mixes pasteurize from 68°C, not 71°C.
+  - Corvitto balances for 75% frozen water at serving temperature, not 70%.
+  - Citations by the wrong number, author, or year, e.g. for carrageenans and lecithin.
+
+### Removed
+
+- `EggProteins` struct, as `EggSolids`'s `white` and `yolk` now hold their own proteins.
+- `FpdKey::HardnessAt14C`, as `Curves::x_axis_at_temp` reads the hardness at any temperature.
+- `TARGET_SERVING_TEMP_14C`, the temperature of `HardnessAt14C`.
+- `get_x_axis_at_fpd`, replaced by `Curves::x_axis_at_temp`.
+- `iter()` of the composition structs, and `util`'s field helpers, along with `struct_iterable`.
+- TS `PropKeyObj`, replaced by `PropKey`, and `getAcceptablePropertyRange`, by `composeRanges`.
+- JS package's `./schema-category` entry, replaced by the `Category` of `./enums`.
 
 ## [0.0.9] - 2026-11-27
 
