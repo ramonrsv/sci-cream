@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798778394336,
+  "lastUpdate": 1798778398983,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1198013,6 +1198013,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.34,
             "range": "0.15",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "406f2706c90da50514ba2699ba6c2cf2eb41b395",
+          "message": "Crop the ice cream micrograph in Stabilizers\n\nIt took up a lot of the page for a figure that only sets the scene. The\ncrop is an inline style, so the image file stays whole for a later\nchapter on ice cream structure.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:40:09-05:00",
+          "tree_id": "39cd065a838ea3abaa1a84f88f1eb083ab0be0b2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/406f2706c90da50514ba2699ba6c2cf2eb41b395"
+        },
+        "date": 1798778398171,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 20.34,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 20.25,
+            "range": "1.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 40.75,
+            "range": "1.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.02,
+            "range": "0.14",
             "unit": "x"
           }
         ]
