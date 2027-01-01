@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798783047117,
+  "lastUpdate": 1798783247199,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -919205,6 +919205,162 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 625,
             "range": "14.76",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8141f09c1746e06fd54e6c1bd11c7349c277180c",
+          "message": "Show the calculator's panels as tabs on phones\n\nThe calculator stacked its seven panels in one column on a phone, over\nfive screens of scrolling. They now take turns in five tabs, Recipe,\nOverview, Balance, Charts and Tables, each filling the screen and\nscrolling inside. Charts switches between Compare and Freezing Curves,\nand Tables between Properties and Breakdown. Wider screens look the\nsame as before.\n\nThe tab, and the panel picked in Charts and in Tables, stay through a\nvisit to another page, but not a reload.\n\nOn a phone the panels sit in a plain box, outside the grid, and those\nof the other tabs stay mounted, so how they're set stays. Crossing\n768 px, as by turning the phone, mounts the panels afresh. The recipes,\nthe targets and the tab stay.\n\nWith one panel at a time there is no layout to arrange, so Edit layout\nis gone below 768 px, along with its phone styles.\n\nIn the browser tests, the helpers that work a panel first show it,\nwith the new `showCalculatorPanel`, and `showSidebarItems` now works\nat phone width with a mouse too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T22:39:59-05:00",
+          "tree_id": "d31ee697eaf21066c504fce1c4cdaf2af2b7f5da",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8141f09c1746e06fd54e6c1bd11c7349c277180c"
+        },
+        "date": 1798783245647,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 30.25,
+            "range": "3.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.13,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 58.13,
+            "range": "7.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2122.13,
+            "range": "42.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 357,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 370.38,
+            "range": "6.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 700.5,
+            "range": "9.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 33541,
+            "range": "84.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.46,
+            "range": "1.37",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 57.12,
+            "range": "44.98",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 135.23,
+            "range": "112.15",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 718.63,
+            "range": "8.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 113.5,
+            "range": "8.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 63.25,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 16.75,
+            "range": "4.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11.88,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 60.38,
+            "range": "6.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 115.25,
+            "range": "4.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 42.55,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 28.88,
+            "range": "0.75",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 714.25,
+            "range": "18.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 793.75,
+            "range": "32.64",
             "unit": "ms"
           }
         ]
