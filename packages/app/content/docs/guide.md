@@ -30,3 +30,5 @@ How to use the app, a page for each part of it. For the science behind what it c
   your saved ones.
 - [Ingredients](/docs/guide/ingredients): looking up an ingredient, what it's made of and how it's
   defined, and adding it to the recipe.
+- [Make](/docs/guide/make): turning recipes into a weighing checklist, ticking it off, and saving
+  or sharing the batch.
