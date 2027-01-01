@@ -12,6 +12,7 @@ import {
   formatWebVitalResultForUpload,
   writeBenchmarkResultsToFile,
 } from "@/__benches__/util";
+import { measureReferences } from "@/__benches__/e2e/reference";
 
 declare global {
   interface Window {
@@ -196,6 +197,11 @@ test.describe("Web Vitals Benchmarks", () => {
   const results: BenchmarkResultForUpload[] = [];
 
   test.afterAll(() => writeBenchmarkResultsToFile(results, OUTPUT_FILENAME));
+
+  // This suite's own, as its CI job runs on a different machine from that of `bench:e2e`
+  test("should time code that never changes", async ({ page }) => {
+    results.push(...(await measureReferences(page)));
+  });
 
   test("should track web vitals values", async ({ page }) => {
     test.setTimeout(5 * 60 * 1000);
