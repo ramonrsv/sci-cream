@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798836479857,
+  "lastUpdate": 1798836619248,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1163353,6 +1163353,155 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "20.74",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "70816e8e43d61d7891521eaf79e42de835a558c5",
+          "message": "Fix the leak in the crate's cloned-lines benchmarks\n\n`cloneRecipeLines` called `clone()` on `recipeLine.ingredient`, whose\ngetter already returns a copy, and never freed that copy. The\n`makeRecipeFromClonedLines` benchmarks then mostly timed the leaked\nobjects, some runs falling to 1/32 of the usual speed and setting off\nperformance alerts. The `MadeLines` ones, in the same process, spiked\ntoo, likely for the same reason.\n\nLocally, the cloned-lines benchmarks now run about 50-100x faster and\nhold steady, so their charts will step up once.\n\nAlso correct the suite's comment, which concluded from those timings\nthat cloning lines is slower than making them.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:20:45-05:00",
+          "tree_id": "e3a6faeedd54aefc4eed45501a925a687a992e5b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/70816e8e43d61d7891521eaf79e42de835a558c5"
+        },
+        "date": 1798836617859,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 24.18,
+            "range": "0.81",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 24.22,
+            "range": "0.40",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 27.56,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.61,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 35.14,
+            "range": "1.82",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.01,
+            "range": "7.33",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 21.11,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 21.07,
+            "range": "7.19",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 171,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 171,
+            "range": "8.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.34,
+            "range": "7.25",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.66,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6609,
+            "range": "6.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.17,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6780,
+            "range": "12.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7532.2,
+            "range": "7.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.22,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "9.98",
             "unit": "ms"
           },
           {
