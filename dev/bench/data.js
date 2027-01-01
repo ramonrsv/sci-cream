@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829433990,
+  "lastUpdate": 1798829439951,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1221952,6 +1221952,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/5bcc0afabec37baf0effb0d09464be73ab58b57f"
         },
         "date": 1798829011483,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8e4cbe66a46166155656668ea3d59cf4f82346c",
+          "message": "Add reference benchmarks to the app's e2e suite\n\nThey're the four of the JS suite, run in a blank page, and\nreference/dom-layout, which builds and lays out 1,000 elements, as\nthe suite's timings include the browser's own work too. None uses\nthe app's code, so the benchmark page can take each CI runner's\nspeed out of the suite's other timings by them.\n\nEach run repeats a reference to take 10 ms or more, as results are\nuploaded to the hundredth. They add a few seconds to the CI job.\n\nmeasureReferences is in a file of its own, for the web vitals suite\nto call as well, since a Playwright spec can't import another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "f9f4ff656fab8da6828cbd00781ceb886c0ce96c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8e4cbe66a46166155656668ea3d59cf4f82346c"
+        },
+        "date": 1798829438765,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
