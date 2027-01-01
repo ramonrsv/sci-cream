@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798822605621,
+  "lastUpdate": 1798822759645,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1146683,6 +1146683,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d",
+          "message": "Put Make's checklist and notes in tabs\n\nOn a wide screen, the batch's notes sat between its recipes and its\nchecklist, so each took height from the other: the notes were kept\nshort, and the checklist scrolled in what was left.\n\nThe title, date and recipes now stay in view, and under them Checklist\nand Notes each get a tab that fills the rest of the editor and scrolls\ninside it. It opens on Checklist, and the open tab is kept while going\naround the app, though not through a reload, as a recipe's is. Both\nparts stay mounted, so ticks and typed notes survive a tab change.\n\nA phone keeps the three parts stacked, in the same order, for now.\n\nThe body of the editor moves to BatchEditorBody, which has the tabs, and\nthe notes move there from BatchBuilder. MarkdownField takes a className,\nand markdown-field-fill lets its box fill the height it's given. From md\nup, a TabBar's tabs sit at the start of the row rather than share it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T11:52:53-05:00",
+          "tree_id": "aa9fc0e61fb21c05c1c9af644e27751dbb6f4198",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/beac7c6eaa92c09ac4c366af9b06fa6192bf6d4d"
+        },
+        "date": 1798822758109,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 74.75,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.77,
+            "range": "4.04",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.76,
+            "range": "4.05",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 158,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 158,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 68.5,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.55,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6592.9,
+            "range": "5.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6752,
+            "range": "7.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7545.5,
+            "range": "5.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.14,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "9.98",
             "unit": "ms"
           }
         ]
