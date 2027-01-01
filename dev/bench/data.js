@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782501935,
+  "lastUpdate": 1798782522322,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -983238,6 +983238,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.74%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "92179a0bcc02372e14928d7064894bcc16ec0d75",
+          "message": "Write the guide's Make page\n\nThe third page of the guide's section on the app's other pages:\nbuilding a batch from the calculator's slots and saved recipes, its\nweighing checklist and how its ticks are kept, saving a batch,\nsharing its checklist as a link, and the page on a phone.\n\nIts three shots show the page with a saved batch open, the batch's\nbuilder, and its checklist part weighed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T23:36:17-05:00",
+          "tree_id": "cdab39daf55c21cbc7dca8dfff0cfd4a72bcb19b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/92179a0bcc02372e14928d7064894bcc16ec0d75"
+        },
+        "date": 1798782520862,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68324,
+            "range": "±1.13%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 497147,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 53287,
+            "range": "±0.86%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1003067,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
           }
         ]
       }
