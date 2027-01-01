@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798783008593,
+  "lastUpdate": 1798783013771,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1201133,6 +1201133,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.87,
             "range": "0.16",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc5b1c61898e2e1ac676fa095030d7e0966f80b4",
+          "message": "Write the guide's Sharing page\n\nThe guide said what Share does in passing, on Recipes, Ingredients,\nthe recipe editor and Make, but nowhere what goes into a link, what\nwhoever opens it sees, or what comes into the calculator from it.\n\nThe new page covers a recipe's share options and its link and embed, a\nbuilt-in's choice between a link by name and a self-contained one, and\nthe page a shared recipe opens on. Sharing an ingredient or a\nchecklist gets a line each, pointing to their own pages, which now\nlink back to it.\n\nIts spec serves the app at the production origin, so the shots show\nthe links a reader would get.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T00:44:42-05:00",
+          "tree_id": "cd07022687df7767fe6386fad990918fd39d41cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc5b1c61898e2e1ac676fa095030d7e0966f80b4"
+        },
+        "date": 1798783012828,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 20,
+            "range": "1.63",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 18.75,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 37.91,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.96,
+            "range": "0.11",
             "unit": "x"
           }
         ]
