@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827653530,
+  "lastUpdate": 1798827658282,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1216939,6 +1216939,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/1f5a5252c2f5e206dea1b21e5ea898e5a33b7333"
         },
         "date": 1798827365112,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a",
+          "message": "Show a batch's parts as tabs on phones\n\nOn a phone the batch editor stacked its recipes, its notes and its\nchecklist, so weighing meant scrolling past the first two, and the\nnotes' box was held to a part of the screen.\n\nSetup, Checklist and Notes now take turns, one tab each, under the\nbatch's title and progress. Setup has the title, the day and the\nrecipes, and the notes fill the screen. Coming from the list, a batch\nopens on its checklist, or on Setup while it has no recipes. A wide\nscreen stays as it was, with the recipes above two tabs, and shows the\nchecklist if Setup was the tab open.\n\nThe open tab moves up to MakeRecipeView, which picks it on opening the\neditor. A part not shown has the hidden attribute, in place of a class\nat one width, and markdown-field-fill now applies at every width. The\nguide's Make page follows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "0bebb88383c37ff53cf15856191d9914cfeda6c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a"
+        },
+        "date": 1798827657541,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
