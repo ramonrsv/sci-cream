@@ -28,15 +28,15 @@ function ArticleLink({ href, ...attributes }: ComponentProps<"a">) {
 
 /**
  * An image of the article: a Next `Image` for one the build sized (`isOptimizedImageSrc`), so each
- * screen gets a copy resized and re-encoded for it, lazily. It shows at its width or the screen's,
- * if narrower, which `sizes` tells the browser before layout. Any other, such as an SVG, a GIF, or
- * a guide shot, stays a plain `<img>`.
+ * screen gets a copy resized and re-encoded for it, lazily. It shows at the narrowest of its width,
+ * the article's `max-w-5xl`, 64rem, and the screen's, which `sizes` tells the browser before
+ * layout. Any other, such as an SVG, a GIF, or a guide shot, stays a plain `<img>`.
  */
 function ArticleImage({ src, alt = "", width, height, ...attributes }: ComponentProps<"img">) {
   if (typeof src === "string" && isOptimizedImageSrc(src) && width && height) {
     return (
       <Image
-        sizes={`min(${width}px, 100vw)`}
+        sizes={`min(${width}px, 64rem, 100vw)`}
         {...attributes}
         src={src}
         alt={alt}

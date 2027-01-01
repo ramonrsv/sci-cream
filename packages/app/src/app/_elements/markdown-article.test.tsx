@@ -91,7 +91,7 @@ describe("MarkdownArticle markup", () => {
 });
 
 describe("MarkdownArticle images", () => {
-  it("serves an image the build sized as a Next Image, at its width or the screen's", () => {
+  it("serves an image the build sized as a Next Image, telling the browser how wide it shows", () => {
     renderArticle('<p><img src="/images/blog/x.png" alt="A chart" width="400" height="200"></p>');
 
     const image = screen.getByRole("img", { name: "A chart" });
@@ -99,7 +99,7 @@ describe("MarkdownArticle images", () => {
     expect(image).toHaveAttribute("src", "/images/blog/x.png");
     expect(image).toHaveAttribute("width", "400");
     expect(image).toHaveAttribute("height", "200");
-    expect(image).toHaveAttribute("sizes", "min(400px, 100vw)");
+    expect(image).toHaveAttribute("sizes", "min(400px, 64rem, 100vw)");
   });
 
   it("keeps an image next/image doesn't serve a plain img, as authored", () => {
