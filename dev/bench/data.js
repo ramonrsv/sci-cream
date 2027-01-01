@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798830290932,
+  "lastUpdate": 1798830296980,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1225886,6 +1225886,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "edbf068e37d8263b3013461835273b099b0ee427",
+          "message": "Add reference benchmarks to the web vitals suite\n\nThey're those of the e2e suite, run in a blank page by the same\nmeasureReferences. This suite needs its own, as its CI job runs on\na different machine and writes its own results file, so the\nbenchmark page can take that runner's speed out of its timings.\n\nThey add a few seconds to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "cf35eaa1fde9d2b4cf3fbbecff691362e5dbd8f5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/edbf068e37d8263b3013461835273b099b0ee427"
+        },
+        "date": 1798830295730,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 31.53,
+            "range": "1.37",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 29.63,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 60.66,
+            "range": "1.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.12,
+            "range": "0.19",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
             "value": 1,
             "unit": "cpu/run"
           }
