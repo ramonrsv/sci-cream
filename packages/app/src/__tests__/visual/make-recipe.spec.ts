@@ -9,7 +9,7 @@ import {
   loginAsTestUserWithCredentials,
   parkCursor,
   showBatchEditor,
-  showBatchNotes,
+  showBatchTab,
 } from "@/__tests__/e2e/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
@@ -19,6 +19,7 @@ import {
   VIEWPORT_TABLET_PORTRAIT,
 } from "@/__tests__/visual/assets";
 import { encodeBatchPayload, makeBatchPayload } from "@/lib/batch/share";
+import { BatchTab } from "@/lib/batch/tab";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { CategoryColor } from "@/lib/styles/colors";
 
@@ -313,7 +314,7 @@ test.describe("Visual Regression: Make Recipe", () => {
 
   test("make recipe - notes tab", async ({ page }) => {
     await openOwnerPage(page, { recipes: 2 });
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await page.getByTestId("batch-notes").fill(BATCH_NOTES);
     await shootEditor(page, "make-recipe-notes.png");
   });
@@ -321,7 +322,7 @@ test.describe("Visual Regression: Make Recipe", () => {
   test("make recipe - notes tab - dark", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await openOwnerPage(page, { recipes: 2 });
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await page.getByTestId("batch-notes").fill(BATCH_NOTES);
     await shootEditor(page, "make-recipe-notes-dark.png");
   });
@@ -329,7 +330,7 @@ test.describe("Visual Regression: Make Recipe", () => {
   /** With no recipes, open the notes, still empty, and wait for their editor to load. */
   async function openEmptyNotes(page: Page) {
     await openOwnerPage(page);
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await expect(page.getByRole("button", { name: "Bold" })).toBeEnabled();
   }
 
@@ -402,6 +403,28 @@ test.describe("Visual Regression: Make Recipe", () => {
       await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
       await openPickerWithRecent(page);
       await expect.soft(page).toHaveScreenshot("recipe-picker-recent-mobile-small-portrait.png");
+    });
+  });
+
+  // Shot with the page, as each tab's part fills the phone's screen under the editor's header
+  test.describe("make recipe - tabs - small phone", () => {
+    test.use({ hasTouch: VIEWPORT_MOBILE_SMALL_PORTRAIT.hasTouch });
+
+    test("setup, checklist and notes", async ({ page }) => {
+      await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
+      await openOwnerPage(page);
+      await addRecipeToBatch(page, "slot:0");
+      await addRecipeToBatch(page, "slot:1");
+      await showBatchTab(page, BatchTab.Notes);
+      await page.getByTestId("batch-notes").fill(BATCH_NOTES);
+
+      for (const tab of Object.values(BatchTab)) {
+        await showBatchTab(page, tab);
+        await clearFocusAndHover(page);
+        await expect
+          .soft(page)
+          .toHaveScreenshot(`make-recipe-${tab.toLowerCase()}-mobile-small-portrait.png`);
+      }
     });
   });
 
@@ -728,7 +751,7 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
 
   test("batch share dialog - a link long enough to warn", async ({ page }) => {
     await openOwnerPage(page, { slots: BULK_SLOTS, recipes: 3 });
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await page.getByTestId("batch-notes").fill(BULK_NOTES);
     await page.getByTestId("share-batch-button").click();
 

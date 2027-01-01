@@ -209,10 +209,11 @@ export function getIngredientPickerInput(page: Page) {
 
 /**
  * Add the recipe behind `sourceId` (`slot:<n>` or `recipe:<id>`) to the make-recipe batch: open
- * Add recipe and click its option, which is in view since a batch's sources are few.
+ * Add recipe and click its option, in view since a batch's sources are few. Leaves a phone on Setup
  */
 export async function addRecipeToBatch(page: Page, sourceId: string) {
   await showBatchEditor(page);
+  await showBatchTab(page, BatchTab.Setup);
   await page.getByTestId("batch-add-recipe").click();
   const input = page.getByTestId("recipe-picker-input");
   await expect(input).toBeFocused();
@@ -1061,17 +1062,16 @@ export async function showBatchEditor(page: Page) {
   await expect(editor).toBeVisible();
 }
 
-/** The batch editor's `tab`, which a phone doesn't have. */
+/** The batch editor's `tab`. Only a phone has Setup, which a wider screen always shows. */
 export function getBatchTab(page: Page, tab: BatchTab) {
   return page.getByRole("tab", { name: tab, exact: true });
 }
 
-/** In the batch editor, already open, show the notes, which a phone always does. */
-export async function showBatchNotes(page: Page) {
+/** In the batch editor, already open, show the part of `tab`. */
+export async function showBatchTab(page: Page, tab: BatchTab) {
   await expect(page.getByTestId("batch-editor")).toBeVisible();
-  const tab = getBatchTab(page, BatchTab.Notes);
-  if (await tab.isVisible()) await tab.click();
-  await expect(page.getByTestId("batch-notes")).toBeVisible();
+  const button = getBatchTab(page, tab);
+  if (await button.isVisible()) await button.click();
 }
 
 /** On the `/recipes` page, select a recipe by its name and wait for the detail panel to appear */

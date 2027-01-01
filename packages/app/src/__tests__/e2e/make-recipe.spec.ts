@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { devices, test, expect, type Page } from "@playwright/test";
 
 import {
   addRecipeToBatch,
@@ -6,7 +6,8 @@ import {
   goToPageAndWaitFor,
   navigateViaSidebar,
   showBatchEditor,
-  showBatchNotes,
+  showBatchTab,
+  showSearchList,
   showSidebarItems,
   waitForHydration,
 } from "@/__tests__/e2e/util";
@@ -70,6 +71,29 @@ async function expectWhiteFill(page: Page) {
   await expect(cell).toHaveCSS("color", "rgb(25, 25, 23)");
 }
 
+/**
+ * With the Notes tab open, check that their box reaches the bottom of the batch editor, and that
+ * long notes scroll inside it. The box's height comes down through the Markdown editor's own
+ * wrappers, which only a browser lays out.
+ */
+async function expectNotesFillEditor(page: Page) {
+  const editor = page.getByTestId("batch-editor");
+  const notes = page.getByTestId("batch-notes");
+
+  /** How far the bottom of the notes' box is above the bottom of the editor */
+  const gapBelowNotes = async () => {
+    const [editorBox, notesBox] = [await editor.boundingBox(), await notes.boundingBox()];
+    return editorBox!.y + editorBox!.height - (notesBox!.y + notesBox!.height);
+  };
+  await expect.poll(gapBelowNotes).toBeLessThan(24); // The editor's padding, and the borders
+  await expect.poll(gapBelowNotes).toBeGreaterThan(0);
+
+  await notes.fill("Churn cold. ".repeat(500));
+  const overflow = (el: Element) => el.scrollHeight - el.clientHeight;
+  await expect.poll(() => notes.evaluate(overflow)).toBeGreaterThan(0);
+  await expect.poll(() => editor.evaluate(overflow)).toBe(0);
+}
+
 test.describe("Make-Recipe Checklist", () => {
   test("owner builds a merged checklist from two calculator slots", async ({ page }) => {
     await seedCalculatorSlots(page);
@@ -79,6 +103,8 @@ test.describe("Make-Recipe Checklist", () => {
 
     await addRecipeToBatch(page, "slot:0");
     await addRecipeToBatch(page, "slot:1");
+
+    await showBatchTab(page, BatchTab.Checklist);
 
     // The shared ingredient merges into one row carrying the summed total and both recipes' cells
     await expect(page.getByTestId("checklist-total-Sucrose")).toHaveText("220");
@@ -102,6 +128,7 @@ test.describe("Make-Recipe Checklist", () => {
     // painted solid rather than tinted, so both facts have to survive the round trip.
     await page.getByTestId("builder-color-button").click();
     await page.getByTestId("builder-color-White").click();
+    await showBatchTab(page, BatchTab.Checklist);
     await expectWhiteFill(page);
 
     await page.getByTestId("share-batch-button").click();
@@ -125,6 +152,7 @@ test.describe("Make-Recipe Checklist", () => {
     await page.getByTestId("builder-color-button").first().click();
     await page.getByTestId("builder-color-White").click();
 
+    await showBatchTab(page, BatchTab.Checklist);
     for (const name of ["Strawberry", "Sucrose"]) {
       await page.getByTestId(`checklist-cell-0-${name}`).click();
     }
@@ -292,27 +320,12 @@ test.describe("The batch editor's tabs", () => {
     await expect(notes).toHaveText("Churn cold.");
   });
 
-  // The box's height comes down through the editor's own wrappers, which only a browser lays out
   test("the notes fill the editor, and scroll inside their box when they're long", async ({
     page,
   }) => {
     await openWithTwoRecipes(page);
-    await showBatchNotes(page);
-    const editor = page.getByTestId("batch-editor");
-    const notes = page.getByTestId("batch-notes");
-
-    /** How far the bottom of the notes' box is above the bottom of the editor */
-    const gapBelowNotes = async () => {
-      const [editorBox, notesBox] = [await editor.boundingBox(), await notes.boundingBox()];
-      return editorBox!.y + editorBox!.height - (notesBox!.y + notesBox!.height);
-    };
-    await expect.poll(gapBelowNotes).toBeLessThan(24); // The editor's padding, and the borders
-    await expect.poll(gapBelowNotes).toBeGreaterThan(0);
-
-    await notes.fill("Churn cold. ".repeat(500));
-    const overflow = (el: Element) => el.scrollHeight - el.clientHeight;
-    await expect.poll(() => notes.evaluate(overflow)).toBeGreaterThan(0);
-    await expect.poll(() => editor.evaluate(overflow)).toBe(0);
+    await showBatchTab(page, BatchTab.Notes);
+    await expectNotesFillEditor(page);
   });
 
   test("a short window scrolls the editor, rather than squash the open tab", async ({ page }) => {
@@ -323,7 +336,7 @@ test.describe("The batch editor's tabs", () => {
     await expect
       .poll(() => editor.evaluate((el) => el.scrollHeight - el.clientHeight))
       .toBeGreaterThan(0);
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await expect
       .poll(async () => (await page.getByTestId("batch-notes").boundingBox())!.height)
       .toBeGreaterThan(100);
@@ -332,7 +345,7 @@ test.describe("The batch editor's tabs", () => {
   test("the tab stays through a visit to another page, but not a reload", async ({ page }) => {
     await goToPageAndWaitFor(page, "/make-recipe");
     await showSidebarItems(page);
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
 
     await navigateViaSidebar(page, "/recipes");
     await navigateViaSidebar(page, "/make-recipe");
@@ -344,19 +357,79 @@ test.describe("The batch editor's tabs", () => {
     await expect(page.getByTestId("batch-notes")).toBeHidden();
   });
 
-  test("a narrow window stacks the notes and the checklist, with no tabs", async ({ page }) => {
+  test("a narrow window gives the recipes a tab too, until it's wide again", async ({ page }) => {
     await openWithTwoRecipes(page);
-    await showBatchNotes(page);
+    await showBatchTab(page, BatchTab.Notes);
     await page.getByTestId("batch-notes").fill("Churn cold.");
 
     await page.setViewportSize({ ...WIDE_VIEWPORT, width: 600 });
-    await expect(getBatchTab(page, BatchTab.Notes)).toBeHidden();
     await showBatchEditor(page);
+    await expect(page.getByTestId("batch-builder")).toBeHidden();
+    await showBatchTab(page, BatchTab.Notes);
     await expect(page.getByTestId("batch-notes")).toHaveText("Churn cold.");
-    await expect(page.getByTestId("batch-checklist")).toBeVisible();
+    await showBatchTab(page, BatchTab.Setup);
+    await expect(page.getByTestId("batch-builder")).toBeVisible();
 
     await page.setViewportSize(WIDE_VIEWPORT);
-    await expect(getBatchTab(page, BatchTab.Notes)).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByTestId("batch-checklist")).toBeHidden();
+    await expect(getBatchTab(page, BatchTab.Setup)).toHaveCount(0);
+    await expect(getBatchTab(page, BatchTab.Checklist)).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByTestId("batch-builder")).toBeVisible();
+    await expect(page.getByTestId("batch-checklist")).toBeVisible();
+  });
+});
+
+test.describe("The batch editor's tabs on a phone", () => {
+  const { viewport, hasTouch } = devices["Pixel 5"];
+  test.use({ viewport, hasTouch });
+
+  test("the recipes, the checklist and the notes take turns, and keep what's in them", async ({
+    page,
+  }) => {
+    await seedCalculatorSlots(page);
+    await goToPageAndWaitFor(page, "/make-recipe");
+    const builder = page.getByTestId("batch-builder");
+    const checklist = page.getByTestId("batch-checklist");
+    const notes = page.getByTestId("batch-notes");
+
+    // With no recipes yet it opens on Setup, and adding them stays there
+    await showBatchEditor(page);
+    await expect(page.getByRole("tablist", { name: "Batch" }).getByRole("tab")).toHaveText(
+      Object.values(BatchTab),
+    );
+    await expect(getBatchTab(page, BatchTab.Setup)).toHaveAttribute("aria-selected", "true");
+    await addRecipeToBatch(page, "slot:0");
+    await addRecipeToBatch(page, "slot:1");
+    await expect(builder).toBeInViewport({ ratio: 0.99 });
+    await expect(checklist).toBeHidden();
+    await expect(notes).toBeHidden();
+
+    await getBatchTab(page, BatchTab.Checklist).click();
+    await expect(builder).toBeHidden();
+    await page.getByTestId("checklist-cell-1-Whole Milk").click();
+    await expect(page.getByTestId("batch-progress")).toContainText("1 of 4 weighed");
+
+    await getBatchTab(page, BatchTab.Notes).click();
+    await expect(checklist).toBeHidden();
+    await notes.fill("Churn cold.");
+
+    // With recipes to weigh, it opens on the checklist
+    await showSearchList(page);
+    await showBatchEditor(page);
+    await expect(checklist).toBeInViewport({ ratio: 0.99 });
+    await expect(page.getByTestId("checklist-cell-1-Whole Milk")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await getBatchTab(page, BatchTab.Notes).click();
+    await expect(notes).toHaveText("Churn cold.");
+  });
+
+  test("the notes fill the screen under the tabs, and scroll inside their box", async ({
+    page,
+  }) => {
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await showBatchEditor(page);
+    await showBatchTab(page, BatchTab.Notes);
+    await expectNotesFillEditor(page);
   });
 });

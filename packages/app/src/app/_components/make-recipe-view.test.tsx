@@ -108,6 +108,28 @@ async function addRecipe(sourceId: string) {
   await waitFor(() => expect(screen.queryByTestId("recipe-picker-input")).toBeNull());
 }
 
+/** The batch editor's tab `name` */
+const getTab = (name: BatchTab) => screen.getByRole("tab", { name });
+
+/** The panel of the tab `name`, shown or not */
+const getPanel = (name: BatchTab) =>
+  document.getElementById(getTab(name).getAttribute("aria-controls")!)!;
+
+/** Check that the batch editor has `tabs`, in order, and shows the panel of `open` alone. */
+function expectTabs(tabs: BatchTab[], open: BatchTab) {
+  const list = screen.getByRole("tablist", { name: "Batch" });
+  expect(
+    within(list)
+      .getAllByRole("tab")
+      .map(({ textContent }) => textContent),
+  ).toEqual(tabs);
+
+  for (const name of tabs) {
+    expect(getTab(name)).toHaveAttribute("aria-selected", String(name === open));
+    expect(getPanel(name).hidden).toBe(name !== open);
+  }
+}
+
 /** A two-recipe batch sharing "Sucrose", so merging is exercised by default. */
 const BATCH: Batch = {
   title: "Test batch",
@@ -390,6 +412,7 @@ describe("MakeRecipeView — owner mode", () => {
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 
     // The notes' markdown source is a plain textarea, which jsdom can type into
+    await userEvent.click(getTab(BatchTab.Notes));
     fireEvent.click(screen.getByRole("button", { name: "Markdown source" }));
     fireEvent.change(screen.getByTestId("batch-notes"), { target: { value: "Churn cold." } });
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
@@ -885,12 +908,15 @@ describe("MakeRecipeView — adding a saved recipe", () => {
   }
 
   beforeEach(() => {
+    stubWideViewport(); // Shows the recipes and the checklist at once
     setSessionEmail("owner@example.com");
     setSavedBatches(
       [],
       [savedRecipe(1, "My Gelato", [1, 2, 3]), savedRecipe(2, "Lone Sorbet", [1])],
     );
   });
+
+  afterEach(unstubWideViewport);
 
   /** Render, then add the recipe behind `sourceId` to the batch. */
   async function renderAndAdd(sourceId: string) {
@@ -1110,6 +1136,46 @@ describe("MakeRecipeView — on a phone", () => {
     expect(screen.getByTestId("batch-open-7")).toBeInTheDocument();
   });
 
+  const PHONE_TABS = [BatchTab.Setup, BatchTab.Checklist, BatchTab.Notes];
+
+  it("gives the recipes, the checklist and the notes a tab each", async () => {
+    await renderList();
+    openEditor("batch-open-7");
+    expectTabs(PHONE_TABS, BatchTab.Checklist);
+    expect(getPanel(BatchTab.Setup)).toContainElement(screen.getByTestId("batch-builder"));
+    expect(getPanel(BatchTab.Checklist)).toContainElement(screen.getByTestId("batch-checklist"));
+    expect(getPanel(BatchTab.Notes)).toContainElement(screen.getByTestId("batch-notes"));
+
+    await userEvent.click(getTab(BatchTab.Notes));
+    expectTabs(PHONE_TABS, BatchTab.Notes);
+  });
+
+  it("opens a batch on its checklist, or on Setup while it has no recipes", async () => {
+    setLocalStorage(STORAGE_KEYS.recipeStores, [
+      { name: "My Gelato", serializedRows: "Whole Milk\t500" },
+    ]);
+    await renderList();
+    openEditor("current-batch-open");
+    expectTabs(PHONE_TABS, BatchTab.Setup);
+
+    // Adding the first recipe leaves Setup open, to add another
+    await addRecipe("slot:0");
+    expectTabs(PHONE_TABS, BatchTab.Setup);
+
+    await backToList();
+    openEditor("current-batch-open");
+    expectTabs(PHONE_TABS, BatchTab.Checklist);
+
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    await backToList();
+    openEditor("new-batch-button");
+    expectTabs(PHONE_TABS, BatchTab.Setup);
+
+    await backToList();
+    openEditor("batch-open-7");
+    expectTabs(PHONE_TABS, BatchTab.Checklist);
+  });
+
   it("comes back as it was left after a reload", async () => {
     const first = await renderList();
     openEditor("batch-open-7");
@@ -1139,6 +1205,8 @@ describe("MakeRecipeView — on a phone", () => {
 });
 
 describe("MakeRecipeView — the editor's tabs", () => {
+  const WIDE_TABS = [BatchTab.Checklist, BatchTab.Notes];
+
   beforeEach(() => {
     stubWideViewport();
     setLocalStorage(STORAGE_KEYS.recipeStores, [
@@ -1147,31 +1215,16 @@ describe("MakeRecipeView — the editor's tabs", () => {
   });
   afterEach(unstubWideViewport);
 
-  const tab = (name: BatchTab) => screen.getByRole("tab", { name });
-
-  /** The panel of the tab `name`, which CSS hides, so jsdom still finds it, unless it's open. */
-  const panel = (name: BatchTab) => screen.getByRole("tabpanel", { name });
-
-  /** Check that `open` is the one tab whose panel shows on a wide screen. */
-  function expectOpenTab(open: BatchTab) {
-    for (const name of Object.values(BatchTab)) {
-      expect(tab(name)).toHaveAttribute("aria-selected", String(name === open));
-      expect(panel(name).classList.contains("md:hidden")).toBe(name !== open);
-    }
-  }
-
   it("opens on the checklist, with the notes in a tab and the recipes above both", async () => {
     render(<MakeRecipeView />);
     const builder = await screen.findByTestId("batch-builder");
 
-    const tabs = within(screen.getByRole("tablist", { name: "Batch" })).getAllByRole("tab");
-    expect(tabs.map(({ textContent }) => textContent)).toEqual(["Checklist", "Notes"]);
-    expectOpenTab(BatchTab.Checklist);
-    expect(panel(BatchTab.Checklist)).toContainElement(screen.getByTestId("checklist-empty"));
+    expectTabs(WIDE_TABS, BatchTab.Checklist);
+    expect(getPanel(BatchTab.Checklist)).toContainElement(screen.getByTestId("checklist-empty"));
     expect(builder.closest('[role="tabpanel"]')).toBeNull();
 
-    await userEvent.click(tab(BatchTab.Notes));
-    expectOpenTab(BatchTab.Notes);
+    await userEvent.click(getTab(BatchTab.Notes));
+    expectTabs(WIDE_TABS, BatchTab.Notes);
   });
 
   it("keeps the ticks and the notes from one tab to the other", async () => {
@@ -1180,18 +1233,18 @@ describe("MakeRecipeView — the editor's tabs", () => {
     await addRecipe("slot:0");
     fireEvent.click(screen.getByTestId("checklist-cell-0-Whole Milk"));
 
-    await userEvent.click(tab(BatchTab.Notes));
+    await userEvent.click(getTab(BatchTab.Notes));
     fireEvent.click(screen.getByRole("button", { name: "Markdown source" }));
     const notes = screen.getByTestId("batch-notes");
-    expect(panel(BatchTab.Notes)).toContainElement(notes);
+    expect(getPanel(BatchTab.Notes)).toContainElement(notes);
     fireEvent.change(notes, { target: { value: "Churn cold." } });
     expect(screen.getByTestId("batch-progress")).toHaveTextContent("1 of 1 weighed");
 
-    await userEvent.click(tab(BatchTab.Checklist));
+    await userEvent.click(getTab(BatchTab.Checklist));
     expect(screen.getByTestId("checklist-cell-0-Whole Milk")).toBeChecked();
 
     // The same element, so neither the caret nor the undo history is lost
-    await userEvent.click(tab(BatchTab.Notes));
+    await userEvent.click(getTab(BatchTab.Notes));
     expect(screen.getByTestId("batch-notes")).toBe(notes);
     expect(notes).toHaveValue("Churn cold.");
   });
@@ -1199,32 +1252,28 @@ describe("MakeRecipeView — the editor's tabs", () => {
   it("keeps the open tab after leaving and returning, but not after a reload", async () => {
     const { leaveAndReturn, unmount } = renderWithRetainedState(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    await userEvent.click(tab(BatchTab.Notes));
+    await userEvent.click(getTab(BatchTab.Notes));
 
     leaveAndReturn();
     await screen.findByTestId("batch-builder");
-    expectOpenTab(BatchTab.Notes);
+    expectTabs(WIDE_TABS, BatchTab.Notes);
 
     unmount();
     renderWithRetainedState(<MakeRecipeView />);
     await screen.findByTestId("batch-builder");
-    expectOpenTab(BatchTab.Checklist);
+    expectTabs(WIDE_TABS, BatchTab.Checklist);
   });
 
-  it("has no tabs on a phone, where the notes come before the checklist", async () => {
+  it("shows the checklist once the window is wide, where Setup has no tab", async () => {
     unstubWideViewport();
-    render(<MakeRecipeView />);
-    const builder = await screen.findByTestId("batch-builder");
+    const { leaveAndReturn } = renderWithRetainedState(<MakeRecipeView />);
+    await screen.findByTestId("batch-builder");
+    await userEvent.click(getTab(BatchTab.Setup));
 
-    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-    expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
-    const [notes, checklist] = [
-      builder.nextElementSibling!,
-      builder.parentElement!.lastElementChild,
-    ];
-    expect(notes).toHaveTextContent("Notes");
-    expect(notes.nextElementSibling).toBe(checklist);
-    expect(checklist).toContainElement(screen.getByTestId("checklist-empty"));
+    stubWideViewport();
+    leaveAndReturn();
+    expect(await screen.findByTestId("batch-builder")).toBeVisible();
+    expectTabs(WIDE_TABS, BatchTab.Checklist);
   });
 });
 

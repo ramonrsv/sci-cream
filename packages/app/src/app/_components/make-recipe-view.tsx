@@ -29,6 +29,7 @@ import {
   makeBatchFromPayload,
 } from "@/lib/batch/share";
 import { type Batch, batchChecklistKey, todayIsoDate, touchChecklist } from "@/lib/batch/batch";
+import { BatchTab } from "@/lib/batch/tab";
 import { deleteUserBatch, setUserBatchFavourite, type SavedBatchJson } from "@/lib/data/batches";
 import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
 import { DETAIL_PANEL_ACTION_ICON_SIZE, NEW_BATCH_ICON_SIZE } from "@/lib/styles/sizes";
@@ -115,6 +116,10 @@ export function MakeRecipeView() {
   );
   const favouritesFilterState = useFavouritesFilterState(STORAGE_KEYS.makeRecipeBatch);
   const isNarrow = useIsNarrow();
+  const [batchTab, setBatchTab] = useRetainedState<BatchTab>(
+    leafKey(STORAGE_KEYS.makeRecipeBatch, "tab"),
+    BatchTab.Checklist,
+  );
   /** The editor, which on a phone opens over the saved-batch list. */
   const editorLayer = useHistoryLayer("batch-editor");
   const [favouritesOnly] = favouritesFilterState;
@@ -174,11 +179,19 @@ export function MakeRecipeView() {
     !batchHasUnsavedChanges(ownerBatch, selection.savedBatchId, savedBatches) ||
     window.confirm(`Discard unsaved changes and ${next}?`);
 
+  /** On a phone, open the editor over the list: on the checklist, or on Setup without recipes. */
+  const openEditor = ({ items }: BatchSelection) => {
+    if (!isNarrow) return;
+    setBatchTab(items.length > 0 ? BatchTab.Checklist : BatchTab.Setup);
+    editorLayer.open();
+  };
+
   /** Discard the working selection and start an empty batch, confirming first if work is lost. */
   const handleNewBatch = () => {
     if (!confirmDiscard("start a new batch")) return;
-    setSelection(makeEmptySelection());
-    if (isNarrow) editorLayer.open();
+    const next = makeEmptySelection();
+    setSelection(next);
+    openEditor(next);
   };
 
   /**
@@ -187,8 +200,9 @@ export function MakeRecipeView() {
    */
   const loadBatch = (saved: SavedBatchJson) => {
     if (!confirmDiscard(`open "${saved.title || "Untitled batch"}"`)) return;
-    setSelection(selectionFromSavedBatch(saved));
-    if (isNarrow) editorLayer.open();
+    const next = selectionFromSavedBatch(saved);
+    setSelection(next);
+    openEditor(next);
   };
 
   /** Delete the saved batch being edited; unbind the draft but keep its rows for re-saving. */
@@ -354,6 +368,8 @@ export function MakeRecipeView() {
         onChange={setSelection}
         checked={checked}
         onToggle={toggle}
+        tab={batchTab}
+        onTabChange={setBatchTab}
       />
     </div>
   );
@@ -375,7 +391,7 @@ export function MakeRecipeView() {
                 favourite={boundBatch?.favourite}
                 titleMark={boundStateKnown && <SaveStatusDot bound dirty={batchDirty} />}
                 progress={progress}
-                onOpen={editorLayer.open}
+                onOpen={() => openEditor(selection)}
               />
             )}
             <button

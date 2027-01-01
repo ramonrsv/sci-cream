@@ -431,17 +431,15 @@ body {
     @apply block w-full bg-transparent focus:outline-none;
   }
 
-  /* A field that, on a wide screen, fills the height its flex parent leaves it: the box takes what
-     the toolbar doesn't, through the two wrappers Milkdown puts around it, and scrolls. */
-  @variant md {
-    .markdown-field-fill,
-    .markdown-field-fill > :not(.markdown-toolbar) {
-      @apply min-h-0 flex-1;
-    }
+  /* A field that fills the height its flex parent leaves it: the box takes what the toolbar
+     doesn't, through the two wrappers Milkdown puts around it, and scrolls. */
+  .markdown-field-fill,
+  .markdown-field-fill > :not(.markdown-toolbar) {
+    @apply min-h-0 flex-1;
+  }
 
-    .markdown-field-fill :is(.milkdown, .markdown-editor) {
-      @apply h-full;
-    }
+  .markdown-field-fill :is(.milkdown, .markdown-editor) {
+    @apply h-full;
   }
 
   /* The field's formatting row: a rule under it, and quiet buttons that fill while pressed. */

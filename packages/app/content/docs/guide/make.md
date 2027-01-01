@@ -156,6 +156,7 @@ links.
 
 On a phone the list of saved batches fills the screen, headed by the batch in the editor. Tap it,
 or **New batch**, or a saved batch, to open the editor over the list, and use **Batches** at the
-top to go back. There the editor has no tabs: the notes come under the recipes, and the checklist
-under the notes. The checklist leaves out the totals, and with three or more recipes, the ticks; a
-weighed amount is still struck through.
+top to go back. There the batch's title, day and recipes have a tab too, **Setup**, before
+**Checklist** and **Notes**. A batch opens on its checklist, or on Setup while it has no recipes.
+The checklist leaves out the totals, and with three or more recipes, the ticks; a weighed amount is
+still struck through.
