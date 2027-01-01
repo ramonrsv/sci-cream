@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798783018927,
+  "lastUpdate": 1798783024350,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1138164,6 +1138164,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "5.66",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cc5b1c61898e2e1ac676fa095030d7e0966f80b4",
+          "message": "Write the guide's Sharing page\n\nThe guide said what Share does in passing, on Recipes, Ingredients,\nthe recipe editor and Make, but nowhere what goes into a link, what\nwhoever opens it sees, or what comes into the calculator from it.\n\nThe new page covers a recipe's share options and its link and embed, a\nbuilt-in's choice between a link by name and a self-contained one, and\nthe page a shared recipe opens on. Sharing an ingredient or a\nchecklist gets a line each, pointing to their own pages, which now\nlink back to it.\n\nIts spec serves the app at the production origin, so the shots show\nthe links a reader would get.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T00:44:42-05:00",
+          "tree_id": "cd07022687df7767fe6386fad990918fd39d41cc",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cc5b1c61898e2e1ac676fa095030d7e0966f80b4"
+        },
+        "date": 1798783021739,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 58.47,
+            "range": "5.77",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.3,
+            "range": "3.53",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.27,
+            "range": "3.51",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 121,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 121,
+            "range": "7.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 53.35,
+            "range": "6.11",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.62,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6541.5,
+            "range": "14.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.31,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6660,
+            "range": "13.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7480.5,
+            "range": "12.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.37,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "11.31",
             "unit": "ms"
           }
         ]
