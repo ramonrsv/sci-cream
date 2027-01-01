@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798830105908,
+  "lastUpdate": 1798830249415,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -935063,6 +935063,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8e4cbe66a46166155656668ea3d59cf4f82346c",
+          "message": "Add reference benchmarks to the app's e2e suite\n\nThey're the four of the JS suite, run in a blank page, and\nreference/dom-layout, which builds and lays out 1,000 elements, as\nthe suite's timings include the browser's own work too. None uses\nthe app's code, so the benchmark page can take each CI runner's\nspeed out of the suite's other timings by them.\n\nEach run repeats a reference to take 10 ms or more, as results are\nuploaded to the hundredth. They add a few seconds to the CI job.\n\nmeasureReferences is in a file of its own, for the web vitals suite\nto call as well, since a Playwright spec can't import another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "f9f4ff656fab8da6828cbd00781ceb886c0ce96c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8e4cbe66a46166155656668ea3d59cf4f82346c"
+        },
+        "date": 1798830248131,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.13,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 57.38,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2247.13,
+            "range": "50.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 331.13,
+            "range": "7.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 350,
+            "range": "2.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 668.88,
+            "range": "11.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 31586.75,
+            "range": "96.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.26,
+            "range": "1.66",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 19.53,
+            "range": "12.15",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 127.36,
+            "range": "37.32",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 689.25,
+            "range": "10.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 101.13,
+            "range": "5.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 59.88,
+            "range": "3.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 10.13,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 10.63,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 62.5,
+            "range": "7.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 117,
+            "range": "1.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 46.5,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.41,
+            "range": "0.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 740.25,
+            "range": "35.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 815.25,
+            "range": "44.07",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 18.51,
+            "range": "0.34",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 18.47,
+            "range": "0.21",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 19.38,
+            "range": "0.07",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 16.31,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 25.79,
+            "range": "1.21",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
