@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829001799,
+  "lastUpdate": 1798829007476,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1222774,6 +1222774,59 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.84,
             "range": "0.24",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5bcc0afabec37baf0effb0d09464be73ab58b57f",
+          "message": "Add reference benchmarks to the app's JS suite\n\nLike those of the crate's suites, their code uses none of the\napp's and never changes, so the benchmark page can take each CI\nrunner's speed out of the suite's other timings by them. They're\nthe same four: floating-point math, copies of objects,\nallocations and hashing, and a sort.\n\nEach is a self-contained function, for the browser suites to run\nthe same code in a page. They run first, as the suite shares one\nprocess, and add about 22 s to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "b55a7ad2b54cf2a0437a90cb737001a6ab5bdeb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5bcc0afabec37baf0effb0d09464be73ab58b57f"
+        },
+        "date": 1798829006081,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 21.74,
+            "range": "1.70",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 21.43,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 43.85,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.81,
+            "range": "0.17",
             "unit": "x"
           },
           {
