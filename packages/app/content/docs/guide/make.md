@@ -144,7 +144,8 @@ Signed out, you can build a batch, weigh it and share its checklist, but not sav
 The link holds the whole checklist, so nothing of it is stored on the app's server, and it works
 whether or not they're signed in. If any recipe shows a version, **Include version labels** adds
 those to the link, which otherwise leaves them out. A long link, from a batch of many recipes or
-long notes, comes with a warning that some chat apps may cut it short.
+long notes, comes with a warning that some chat apps may cut it short. A checklist too big for a
+link gets a note in its place.
 
 Opened, the link shows the checklist with its title, day, notes and recipes, marked "shared
 checklist". Whoever opens it can tick it off on their own device. Their ticks stay there, and yours

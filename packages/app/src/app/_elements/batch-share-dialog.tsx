@@ -8,16 +8,34 @@ import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { type Batch, displayVersion } from "@/lib/batch/batch";
 import {
   BATCH_URL_WARN_CHARS,
+  BatchErrorKind,
   encodeBatchPayload,
+  findBatchLinkProblem,
   makeBatchPayload,
   makeBatchUrl,
 } from "@/lib/batch/share";
 import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 
+/**
+ * What the dialog says in place of a link that wouldn't open: too big, or a title, name, version
+ * or amount past the link's caps, which the app doesn't impose when it saves a batch.
+ */
+const LINK_PROBLEM_MESSAGES = {
+  tooLarge:
+    "This checklist is too big for a link. Sharing fewer recipes at once, or shorter notes, " +
+    "makes the link shorter.",
+  other:
+    "This checklist can't go in a link: its title, a name or a version label is too long, or " +
+    "an amount too large.",
+};
+
 /** Dialog body: builds the handoff link for the current batch and offers it for copying. */
 function BatchShareDialogBody({ batch }: { batch: Batch }) {
   // The encoded payload is kept beside the link: it, not the link, is what the size budget caps.
-  const [link, setLink] = useState<{ url: string; encoded: string } | undefined>(undefined);
+  // A link that wouldn't open carries its problem in place of the URL, for the dialog to explain
+  const [link, setLink] = useState<
+    { url: string; encoded: string } | { problem: BatchErrorKind } | undefined
+  >(undefined);
   // Version labels are opt-in: only the recipe name and rows are shared until this is checked.
   const [includeVersions, setIncludeVersions] = useState(false);
   const hasVersions = batch.recipes.some((recipe) => displayVersion(recipe.version) !== undefined);
@@ -26,8 +44,15 @@ function BatchShareDialogBody({ batch }: { batch: Batch }) {
   useEffect(() => {
     let cancelled = false;
     const build = async () => {
-      const encoded = await encodeBatchPayload(makeBatchPayload(batch, { includeVersions }));
-      if (!cancelled) setLink({ url: makeBatchUrl(encoded, window.location.origin), encoded });
+      const payload = makeBatchPayload(batch, { includeVersions });
+      const encoded = await encodeBatchPayload(payload);
+      if (cancelled) return;
+      const problem = findBatchLinkProblem(payload, encoded);
+      setLink(
+        problem === undefined
+          ? { url: makeBatchUrl(encoded, window.location.origin), encoded }
+          : { problem },
+      );
     };
     void build();
     return () => {
@@ -58,6 +83,12 @@ function BatchShareDialogBody({ batch }: { batch: Batch }) {
       {/* The blurb stays put while the link builds, so the panel does not resize in place */}
       {link === undefined ? (
         <p className="text-secondary text-sm">Building link…</p>
+      ) : "problem" in link ? (
+        <p className="msg-warning p-2 text-xs" data-testid="batch-share-link-problem">
+          {link.problem === BatchErrorKind.TooLarge
+            ? LINK_PROBLEM_MESSAGES.tooLarge
+            : LINK_PROBLEM_MESSAGES.other}
+        </p>
       ) : (
         <>
           <CopyableField

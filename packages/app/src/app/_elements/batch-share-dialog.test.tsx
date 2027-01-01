@@ -5,7 +5,11 @@ import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/re
 
 import { ShareBatchAction } from "./batch-share-dialog";
 import type { Batch } from "@/lib/batch/batch";
-import { BATCH_URL_WARN_CHARS, encodeBatchPayload } from "@/lib/batch/share";
+import {
+  BATCH_URL_WARN_CHARS,
+  MAX_BATCH_ENCODED_CHARS,
+  encodeBatchPayload,
+} from "@/lib/batch/share";
 
 // The payload size is what the budget caps, so the tests drive it directly rather than trying to
 // coax the real encoder onto a boundary that depends on how well a batch happens to compress.
@@ -45,6 +49,30 @@ describe("ShareBatchAction length warning", () => {
 
     const warning = screen.getByTestId("batch-share-length-warning");
     expect(warning).toHaveTextContent(`${String(input.value.length)} characters`);
+  });
+});
+
+describe("ShareBatchAction on a link that wouldn't open", () => {
+  afterEach(cleanup);
+
+  /** Open the dialog and wait for its note in place of the link. */
+  async function openDialogForProblem(batch: Batch): Promise<HTMLElement> {
+    render(<ShareBatchAction batch={batch} />);
+    fireEvent.click(screen.getByTestId("share-batch-button"));
+    const problem = await screen.findByTestId("batch-share-link-problem");
+    expect(screen.queryByTestId("batch-share-link")).not.toBeInTheDocument();
+    return problem;
+  }
+
+  it("says the checklist is too big, in place of a link past the size cap", async () => {
+    vi.mocked(encodeBatchPayload).mockResolvedValue("A".repeat(MAX_BATCH_ENCODED_CHARS + 1));
+    expect(await openDialogForProblem(BATCH)).toHaveTextContent(/too big for a link/);
+  });
+
+  it("says what is too long, in place of a link with a title past its cap", async () => {
+    vi.mocked(encodeBatchPayload).mockResolvedValue("A");
+    const batch = { ...BATCH, title: "x".repeat(201) };
+    expect(await openDialogForProblem(batch)).toHaveTextContent(/title, a name .* too long/);
   });
 });
 

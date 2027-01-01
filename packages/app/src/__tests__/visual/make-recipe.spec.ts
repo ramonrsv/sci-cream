@@ -605,9 +605,9 @@ test.describe("Visual Regression: Make Recipe", () => {
 });
 
 /**
- * Ingredients for the oversized batch. What has to clear the length budget is the deflated
- * payload, not the batch, so these names are long and all different — repeated text costs it
- * almost nothing.
+ * Ingredients for the oversized batch, as many as a recipe holds, so its link still opens. What has
+ * to clear the length budget is the deflated payload, not the batch, so these names are long and
+ * all different — repeated text costs it almost nothing.
  */
 const BULK_INGREDIENTS = [
   "Shoei Sicilian Pistachio Paste, unsalted",
@@ -630,11 +630,6 @@ const BULK_INGREDIENTS = [
   "Chaokoh toasted coconut cream, unsweetened",
   "Lavazza espresso concentrate, double strength",
   "Meyer lemon juice, freshly pressed",
-  "Boiron raspberry purée, 10% added sugar",
-  "Galbani mascarpone, full fat",
-  "Straus Family Creamery 36% heavy cream",
-  "Modernist Pantry lambda carrageenan",
-  "Palsgaard mono- and diglycerides 0291",
 ];
 
 /** Notes for the oversized batch; a non-repeating passage, entropy for the same reason. */

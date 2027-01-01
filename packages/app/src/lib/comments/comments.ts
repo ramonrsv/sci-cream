@@ -6,8 +6,8 @@ import { DataError, DATA_ERROR_MESSAGES, type Result } from "@/lib/result";
  */
 
 /**
- * Longest body accepted, matching `MAX_SHARE_COMMENT_CHARS`. The database repeats the cap as a
- * `check` constraint; this one exists to refuse the write with a message instead of an exception.
+ * Longest body accepted. The database repeats the cap as a `check` constraint; this one exists to
+ * refuse the write with a message instead of an exception.
  */
 export const MAX_COMMENT_BODY_CHARS = 2000;
 

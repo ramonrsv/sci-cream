@@ -51,7 +51,8 @@ The link (C) opens the recipe's page. The embed (D) is a piece of HTML that show
 frame in a web page of your own, 600 by 675 pixels.
 
 The link holds the whole recipe, so it gets longer with more ingredients, comments and saved
-ingredients. One that holds too much opens with a note instead of the recipe.
+ingredients. When the recipe is too big for a link, the dialog says so in place of C and D.
+Leaving out its comments or custom ingredients makes the link shorter.
 
 ### A built-in recipe
 

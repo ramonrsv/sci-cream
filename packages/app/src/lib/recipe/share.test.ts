@@ -7,7 +7,6 @@ import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import {
   MAX_DECODED_BYTES,
   MAX_ENCODED_CHARS,
-  MAX_SHARE_COMMENT_CHARS,
   MAX_SHARE_NAME_CHARS,
   MAX_SHARE_SPECS,
   MAX_SHARE_VERSION_CHARS,
@@ -16,6 +15,7 @@ import {
   ShareErrorKind,
   decodeSharePayload,
   encodeSharePayload,
+  findShareLinkProblem,
   findUserDefinedShareNames,
   makeEmbedSnippet,
   makeSharePayload,
@@ -33,6 +33,18 @@ const ROWS: LightRecipe = [
   ["3.25% Milk", 500],
   ["Sucrose", 100],
 ];
+
+/** Comments far past the 2,000 characters a link once capped them at, as saved ones can be. */
+const LONG_COMMENTS = "Let the mix ripen overnight, then churn it as cold as it goes. ".repeat(160);
+
+/** `length` letters that deflate hardly at all, from a fixed seed so every run is the same. */
+function incompressibleText(length: number): string {
+  let seed = 1;
+  return Array.from({ length }, () => {
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    return String.fromCharCode(33 + ((seed >>> 16) % 94));
+  }).join("");
+}
 
 describe("makeSharePayload", () => {
   it("omits zero evaporation, empty comments, and empty spec lists", () => {
@@ -179,7 +191,6 @@ describe("encodeSharePayload / decodeSharePayload", () => {
       { v: 1, n: "A", r: ROWS, e: -1 }, // negative evaporation
       { v: 1, n: "A", r: ROWS, e: "5" }, // non-numeric evaporation
       { v: 1, n: "A", r: ROWS, c: 42 }, // comments not a string
-      { v: 1, n: "A", r: ROWS, c: "x".repeat(MAX_SHARE_COMMENT_CHARS + 1) }, // comments too long
       { v: 1, n: "A", r: ROWS, s: {} }, // specs not an array
       { v: 1, n: "A", r: ROWS, s: Array.from({ length: MAX_SHARE_SPECS + 1 }, () => ({})) },
       { v: 1, n: "A", r: ROWS, vn: 42 }, // version label not a string
@@ -209,6 +220,12 @@ describe("encodeSharePayload / decodeSharePayload", () => {
     });
   });
 
+  it("round-trips comments of any length within the size caps", async () => {
+    expect(LONG_COMMENTS.length).toBeGreaterThan(2000);
+    const payload = makeSharePayload("A", ROWS, undefined, LONG_COMMENTS);
+    await expect(decodeSharePayload(await encodeSharePayload(payload))).resolves.toEqual(payload);
+  });
+
   it("rejects payloads that inflate beyond the decoded-size cap as TooLarge", async () => {
     // Highly compressible: far larger than MAX_DECODED_BYTES raw, tiny once deflated.
     const bomb = { v: 1, n: "A", r: ROWS, s: ["y".repeat(MAX_DECODED_BYTES * 4)] };
@@ -217,6 +234,52 @@ describe("encodeSharePayload / decodeSharePayload", () => {
     await expect(decodeSharePayload(encoded)).rejects.toMatchObject({
       kind: ShareErrorKind.TooLarge,
     });
+  });
+});
+
+describe("findShareLinkProblem", () => {
+  /** The problem, if any, with the link for `payload`, encoded for real. */
+  async function problemOf(payload: SharePayload) {
+    return findShareLinkProblem(payload, await encodeSharePayload(payload));
+  }
+
+  it("finds none for a link that opens, long comments included", async () => {
+    await expect(problemOf(makeSharePayload("A", ROWS))).resolves.toBeUndefined();
+    const payload = makeSharePayload("A", ROWS, undefined, LONG_COMMENTS);
+    await expect(problemOf(payload)).resolves.toBeUndefined();
+  });
+
+  it("finds a link too long to open TooLarge, as decoding it does", async () => {
+    const payload = makeSharePayload("A", ROWS, undefined, incompressibleText(MAX_ENCODED_CHARS));
+    const encoded = await encodeSharePayload(payload);
+    expect(findShareLinkProblem(payload, encoded)).toBe(ShareErrorKind.TooLarge);
+    await expect(decodeSharePayload(encoded)).rejects.toMatchObject({
+      kind: ShareErrorKind.TooLarge,
+    });
+  });
+
+  it("finds a payload that inflates past the decoded-size cap TooLarge", async () => {
+    const payload = makeSharePayload("A", ROWS, undefined, "y".repeat(MAX_DECODED_BYTES));
+    await expect(problemOf(payload)).resolves.toBe(ShareErrorKind.TooLarge);
+  });
+
+  it("finds a name or version past its cap Invalid, as decoding it does", async () => {
+    const longName = makeSharePayload("x".repeat(MAX_SHARE_NAME_CHARS + 1), ROWS);
+    const longVersion = makeSharePayload(
+      "A",
+      ROWS,
+      undefined,
+      undefined,
+      undefined,
+      "1".repeat(40),
+    );
+    for (const payload of [longName, longVersion]) {
+      const encoded = await encodeSharePayload(payload);
+      expect(findShareLinkProblem(payload, encoded)).toBe(ShareErrorKind.Invalid);
+      await expect(decodeSharePayload(encoded)).rejects.toMatchObject({
+        kind: ShareErrorKind.Invalid,
+      });
+    }
   });
 });
 

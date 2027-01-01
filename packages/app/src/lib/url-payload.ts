@@ -104,6 +104,26 @@ export async function encodeUrlPayload(payload: unknown): Promise<string> {
   return bytesToBase64Url(await transformBytes(json, new CompressionStream("deflate-raw")));
 }
 
+/** Size caps of an encoded payload, as {@link decodeUrlPayload} enforces them. */
+export type UrlPayloadCaps = Pick<
+  DecodeUrlPayloadOptions<unknown>,
+  "maxEncodedChars" | "maxDecodedBytes"
+>;
+
+/**
+ * Whether `payload`, encoded by {@link encodeUrlPayload} as `encoded`, is within `caps`, so that
+ * {@link decodeUrlPayload} will inflate it. Lets the app check a link it builds without decoding
+ * it.
+ */
+export function isWithinUrlPayloadCaps(
+  payload: unknown,
+  encoded: string,
+  caps: UrlPayloadCaps,
+): boolean {
+  const decodedBytes = new TextEncoder().encode(JSON.stringify(payload)).length;
+  return encoded.length <= caps.maxEncodedChars && decodedBytes <= caps.maxDecodedBytes;
+}
+
 /**
  * Decode and strictly validate an encoded payload (the reverse of {@link encodeUrlPayload}). The
  * input is untrusted; anything that fails size caps, decoding, or `validate` throws — no partial

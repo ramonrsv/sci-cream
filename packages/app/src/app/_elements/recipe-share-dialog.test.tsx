@@ -8,7 +8,13 @@ import type { LightRecipe } from "@workspace/sci-cream";
 import { ShareRecipeAction } from "./recipe-share-dialog";
 import { useSessionResources, type SessionResources } from "@/lib/resources/session";
 import { USER_DEFINED_FRUCTOSE_SPEC } from "@/__tests__/seed-assets";
-import { SHARE_PAYLOAD_VERSION, decodeSharePayload, type SharePayload } from "@/lib/recipe/share";
+import {
+  MAX_ENCODED_CHARS,
+  MAX_SHARE_NAME_CHARS,
+  SHARE_PAYLOAD_VERSION,
+  decodeSharePayload,
+  type SharePayload,
+} from "@/lib/recipe/share";
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -191,6 +197,54 @@ describe("ShareRecipeAction", () => {
       await waitFor(() => expect(link.value).not.toBe(before));
 
       await expect(decodeLink(link)).resolves.not.toHaveProperty("c");
+    });
+
+    it("carries comments past 2,000 characters in a link that opens", async () => {
+      const comments = "Let the mix ripen overnight, then churn it cold. ".repeat(200);
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments={comments} />);
+      const link = await openDialog();
+
+      await expect(decodeLink(link)).resolves.toMatchObject({ c: comments });
+      expect(screen.queryByTestId("share-link-problem")).not.toBeInTheDocument();
+    });
+  });
+
+  describe("a link that wouldn't open", () => {
+    /** Open the dialog and wait for its note in place of the links. */
+    async function openDialogForProblem(): Promise<HTMLElement> {
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+      const problem = await screen.findByTestId("share-link-problem");
+      expect(screen.queryByTestId("share-link")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("share-embed")).not.toBeInTheDocument();
+      return problem;
+    }
+
+    it("says the recipe is too big, in place of a link past the size caps", async () => {
+      // Letters that hardly deflate, from a fixed seed, so the link passes the encoded-size cap
+      let seed = 1;
+      const comments = Array.from({ length: MAX_ENCODED_CHARS }, () => {
+        seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+        return String.fromCharCode(33 + ((seed >>> 16) % 94));
+      }).join("");
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments={comments} />);
+
+      expect(await openDialogForProblem()).toHaveTextContent(/too big for a link/);
+    });
+
+    it("offers the link again once the comments that made it too big are left out", async () => {
+      const comments = "y".repeat(80_000); // Deflates small, but inflates past the byte cap
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments={comments} />);
+      await openDialogForProblem();
+
+      fireEvent.click(screen.getByTestId("share-include-comments"));
+      const link = await screen.findByTestId<HTMLInputElement>("share-link");
+      await expect(decodeLink(link)).resolves.not.toHaveProperty("c");
+    });
+
+    it("says what is too long, in place of a link with a name past its cap", async () => {
+      render(<ShareRecipeAction name={"x".repeat(MAX_SHARE_NAME_CHARS + 1)} rows={ROWS} />);
+
+      expect(await openDialogForProblem()).toHaveTextContent(/name .* too long/);
     });
   });
 

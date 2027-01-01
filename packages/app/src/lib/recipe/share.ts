@@ -14,6 +14,7 @@ import {
   comparePayloadVersion,
   decodeUrlPayload,
   encodeUrlPayload,
+  isWithinUrlPayloadCaps,
 } from "@/lib/url-payload";
 
 /**
@@ -40,9 +41,6 @@ export const MAX_SHARE_NAME_CHARS = 200;
 /** Maximum accepted number of inlined ingredient specs. */
 export const MAX_SHARE_SPECS = 20;
 
-/** Maximum accepted length of the recipe comments. */
-export const MAX_SHARE_COMMENT_CHARS = 2000;
-
 /** Maximum accepted length of the (already-resolved) version display label. */
 export const MAX_SHARE_VERSION_CHARS = 32;
 
@@ -62,7 +60,10 @@ export interface SharePayload {
   r: LightRecipe;
   /** Grams of water evaporated during preparation; omitted when zero. */
   e?: number;
-  /** Recipe comments (from the shared saved version), rendered read-only by the viewer. */
+  /**
+   * Recipe comments (from the shared saved version), rendered read-only by the viewer. As saved
+   * comments have no length cap, only the payload's size caps bound them.
+   */
   c?: string;
   /** Inlined user-ingredient spec JSONs (opt-in at share time; embeds full composition data). */
   s?: unknown[];
@@ -130,6 +131,26 @@ export async function decodeSharePayload(encoded: string): Promise<SharePayload>
   });
 }
 
+/**
+ * Why the link for `payload`, encoded by {@link encodeSharePayload} as `encoded`, would fail to
+ * open, as {@link decodeSharePayload} would refuse it; `undefined` when it opens. The share dialog
+ * checks each link it builds, to explain one that can't work instead of offering it.
+ */
+export function findShareLinkProblem(
+  payload: SharePayload,
+  encoded: string,
+): ShareErrorKind | undefined {
+  const caps = { maxEncodedChars: MAX_ENCODED_CHARS, maxDecodedBytes: MAX_DECODED_BYTES };
+  if (!isWithinUrlPayloadCaps(payload, encoded, caps)) return ShareErrorKind.TooLarge;
+  try {
+    validateSharePayload(payload);
+  } catch (err) {
+    if (err instanceof ShareError) return err.kind;
+    throw err;
+  }
+  return undefined;
+}
+
 /** Narrow untrusted parsed JSON to a {@link SharePayload}; throws {@link ShareError} otherwise. */
 function validateSharePayload(parsed: unknown): SharePayload {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
@@ -174,10 +195,7 @@ function validateSharePayload(parsed: unknown): SharePayload {
     throw new ShareError(ShareErrorKind.Invalid);
   }
 
-  if (
-    comments !== undefined &&
-    (typeof comments !== "string" || comments.length > MAX_SHARE_COMMENT_CHARS)
-  ) {
+  if (comments !== undefined && typeof comments !== "string") {
     throw new ShareError(ShareErrorKind.Invalid);
   }
 

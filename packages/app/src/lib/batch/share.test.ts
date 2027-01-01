@@ -4,11 +4,7 @@ import type { LightRecipe } from "@workspace/sci-cream";
 
 import type { Batch } from "@/lib/batch/batch";
 import { MAX_BATCH_RECIPES } from "@/lib/batch/batch";
-import {
-  MAX_SHARE_COMMENT_CHARS,
-  MAX_SHARE_NAME_CHARS,
-  MAX_SHARE_VERSION_CHARS,
-} from "@/lib/recipe/share";
+import { MAX_SHARE_NAME_CHARS, MAX_SHARE_VERSION_CHARS } from "@/lib/recipe/share";
 import { CategoryColor } from "@/lib/styles/colors";
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import {
@@ -16,11 +12,13 @@ import {
   BATCH_URL_WARN_CHARS,
   BatchError,
   BatchErrorKind,
+  MAX_BATCH_DECODED_BYTES,
   MAX_BATCH_ENCODED_CHARS,
   MAX_BATCH_QUANTITY,
   type BatchPayload,
   decodeBatchPayload,
   encodeBatchPayload,
+  findBatchLinkProblem,
   isIsoDate,
   makeBatchFromPayload,
   makeBatchPayload,
@@ -175,7 +173,6 @@ describe("encodeBatchPayload / decodeBatchPayload", () => {
     const long = (n: number) => "x".repeat(n);
     const cases: unknown[] = [
       { v: 1, d: "2026-07-18", t: long(MAX_SHARE_NAME_CHARS + 1), b: [{ n: "A", r: ROWS }] },
-      { v: 1, d: "2026-07-18", o: long(MAX_SHARE_COMMENT_CHARS + 1), b: [{ n: "A", r: ROWS }] },
       { v: 1, d: "2026-07-18", b: [{ n: long(MAX_SHARE_NAME_CHARS + 1), r: ROWS }] },
       { v: 1, d: "2026-07-18", b: [{ n: "A", r: [[long(MAX_SHARE_NAME_CHARS + 1), 1]] }] },
       {
@@ -202,6 +199,13 @@ describe("encodeBatchPayload / decodeBatchPayload", () => {
     );
   });
 
+  it("round-trips notes of any length within the size caps", async () => {
+    const notes = "Weigh the gums into the sugar before they go in. ".repeat(200);
+    expect(notes.length).toBeGreaterThan(2000);
+    const payload = makeBatchPayload(makeBatch({ notes }));
+    await expect(decodeBatchPayload(await encodeBatchPayload(payload))).resolves.toEqual(payload);
+  });
+
   it("accepts a batch at exactly the recipe and row caps", async () => {
     const recipes = Array.from({ length: MAX_BATCH_RECIPES }, (_, r) => ({
       name: `R${String(r)}`,
@@ -212,6 +216,37 @@ describe("encodeBatchPayload / decodeBatchPayload", () => {
     }));
     const payload = makeBatchPayload(makeBatch({ recipes }));
     await expect(decodeBatchPayload(await encodeBatchPayload(payload))).resolves.toEqual(payload);
+  });
+});
+
+describe("findBatchLinkProblem", () => {
+  /** The problem, if any, with the link for `payload`, encoded for real. */
+  async function problemOf(payload: BatchPayload) {
+    return findBatchLinkProblem(payload, await encodeBatchPayload(payload));
+  }
+
+  it("finds none for a link that opens, long notes included", async () => {
+    await expect(problemOf(makeBatchPayload(makeBatch()))).resolves.toBeUndefined();
+    const notes = "Weigh the gums into the sugar. ".repeat(200);
+    await expect(problemOf(makeBatchPayload(makeBatch({ notes })))).resolves.toBeUndefined();
+  });
+
+  it("finds a payload past the size caps TooLarge, as decoding it does", async () => {
+    const payload = makeBatchPayload(makeBatch({ notes: "y".repeat(MAX_BATCH_DECODED_BYTES) }));
+    const encoded = await encodeBatchPayload(payload);
+    expect(findBatchLinkProblem(payload, encoded)).toBe(BatchErrorKind.TooLarge);
+    await expect(decodeBatchPayload(encoded)).rejects.toMatchObject({
+      kind: BatchErrorKind.TooLarge,
+    });
+  });
+
+  it("finds a title past its cap Invalid, as decoding it does", async () => {
+    const payload = makeBatchPayload(makeBatch({ title: "x".repeat(MAX_SHARE_NAME_CHARS + 1) }));
+    const encoded = await encodeBatchPayload(payload);
+    expect(findBatchLinkProblem(payload, encoded)).toBe(BatchErrorKind.Invalid);
+    await expect(decodeBatchPayload(encoded)).rejects.toMatchObject({
+      kind: BatchErrorKind.Invalid,
+    });
   });
 });
 

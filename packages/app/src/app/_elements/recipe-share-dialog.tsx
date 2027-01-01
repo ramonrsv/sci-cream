@@ -15,12 +15,26 @@ import {
 import { useSessionResources } from "@/lib/resources/session";
 import { DETAIL_PANEL_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 import {
+  ShareErrorKind,
   encodeSharePayload,
+  findShareLinkProblem,
   findUserDefinedShareNames,
   makeEmbedSnippet,
   makeSharePayload,
   makeShareUrl,
 } from "@/lib/recipe/share";
+
+/**
+ * What the dialog says in place of a self-contained link that wouldn't open: too big, or too long
+ * a name or version for the link's caps, which the app doesn't impose when it saves them.
+ */
+const LINK_PROBLEM_MESSAGES = {
+  tooLarge:
+    "This recipe is too big for a link. Leaving out its comments or custom ingredients makes " +
+    "the link shorter.",
+  other:
+    "This recipe can't go in a link: its name, an ingredient's name or its version is too long.",
+};
 
 /** A recipe to share, as its self-contained links encode it. */
 interface ShareableRecipe {
@@ -112,7 +126,10 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
   const [includeComments, setIncludeComments] = useState(true);
   // Version labels are opt-in: only the recipe name and rows are shared until this is checked.
   const [includeVersion, setIncludeVersion] = useState(false);
-  const [urls, setUrls] = useState<{ share: string; embed: string } | undefined>(undefined);
+  // A link that wouldn't open carries its problem in place of the URLs, for the dialog to explain
+  const [urls, setUrls] = useState<
+    { share: string; embed: string } | { problem: ShareErrorKind } | undefined
+  >(undefined);
 
   /** Toggle whether the named ingredient's spec is inlined into the link. */
   const toggleIncluded = (ingredientName: string) => {
@@ -132,17 +149,21 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
       const specs = userIngredientSpecs
         .filter((spec) => includedNames.has(spec.name))
         .map((spec) => spec.spec);
-      const encoded = await encodeSharePayload(
-        makeSharePayload(
-          name,
-          rows,
-          evaporation,
-          includeComments ? comments : undefined,
-          specs,
-          includeVersion ? versionName : undefined,
-        ),
+      const payload = makeSharePayload(
+        name,
+        rows,
+        evaporation,
+        includeComments ? comments : undefined,
+        specs,
+        includeVersion ? versionName : undefined,
       );
+      const encoded = await encodeSharePayload(payload);
       if (cancelled) return;
+      const problem = findShareLinkProblem(payload, encoded);
+      if (problem !== undefined) {
+        setUrls({ problem });
+        return;
+      }
       setUrls({
         share: makeShareUrl(encoded, window.location.origin),
         embed: makeShareUrl(encoded, window.location.origin, true),
@@ -224,7 +245,15 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
         </label>
       )}
 
-      {urls && (
+      {urls && "problem" in urls && (
+        <p className="msg-warning p-2 text-xs" data-testid="share-link-problem">
+          {urls.problem === ShareErrorKind.TooLarge
+            ? LINK_PROBLEM_MESSAGES.tooLarge
+            : LINK_PROBLEM_MESSAGES.other}
+        </p>
+      )}
+
+      {urls && "share" in urls && (
         <>
           <CopyableField
             label="Link"

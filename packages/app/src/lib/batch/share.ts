@@ -2,11 +2,7 @@ import type { LightRecipe, LightRecipeLine } from "@workspace/sci-cream";
 
 import type { Batch, BatchRecipe } from "@/lib/batch/batch";
 import { MAX_BATCH_RECIPES, displayVersion } from "@/lib/batch/batch";
-import {
-  MAX_SHARE_COMMENT_CHARS,
-  MAX_SHARE_NAME_CHARS,
-  MAX_SHARE_VERSION_CHARS,
-} from "@/lib/recipe/share";
+import { MAX_SHARE_NAME_CHARS, MAX_SHARE_VERSION_CHARS } from "@/lib/recipe/share";
 import { categoryColorFromName, categoryColorName } from "@/lib/styles/colors";
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import {
@@ -14,6 +10,7 @@ import {
   comparePayloadVersion,
   decodeUrlPayload,
   encodeUrlPayload,
+  isWithinUrlPayloadCaps,
 } from "@/lib/url-payload";
 
 /**
@@ -55,7 +52,10 @@ export interface BatchPayload {
   t?: string;
   /** Calendar day, `YYYY-MM-DD`. */
   d: string;
-  /** Batch notes; `o` because `n` is taken by the per-recipe name. */
+  /**
+   * Batch notes; `o` because `n` is taken by the per-recipe name.
+   * As saved notes have no length cap, only the payload's size caps bound them.
+   */
   o?: string;
   /** Recipes in batch order; order drives the badge letter and hue. */
   b: BatchPayloadRecipe[];
@@ -185,6 +185,29 @@ export async function decodeBatchPayload(encoded: string): Promise<BatchPayload>
   });
 }
 
+/**
+ * Why the link for `payload`, encoded by {@link encodeBatchPayload} as `encoded`, would fail to
+ * open, as {@link decodeBatchPayload} would refuse it; `undefined` when it opens. The share dialog
+ * checks each link it builds, to explain one that can't work instead of offering it.
+ */
+export function findBatchLinkProblem(
+  payload: BatchPayload,
+  encoded: string,
+): BatchErrorKind | undefined {
+  const caps = {
+    maxEncodedChars: MAX_BATCH_ENCODED_CHARS,
+    maxDecodedBytes: MAX_BATCH_DECODED_BYTES,
+  };
+  if (!isWithinUrlPayloadCaps(payload, encoded, caps)) return BatchErrorKind.TooLarge;
+  try {
+    validateBatchPayload(payload);
+  } catch (err) {
+    if (err instanceof BatchError) return err.kind;
+    throw err;
+  }
+  return undefined;
+}
+
 /** Narrow untrusted parsed JSON to a {@link BatchPayload}; throws {@link BatchError} otherwise. */
 function validateBatchPayload(parsed: unknown): BatchPayload {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
@@ -210,7 +233,7 @@ function validateBatchPayload(parsed: unknown): BatchPayload {
   if (!isOptionalStringWithin(title, MAX_SHARE_NAME_CHARS)) {
     throw new BatchError(BatchErrorKind.Invalid);
   }
-  if (!isOptionalStringWithin(notes, MAX_SHARE_COMMENT_CHARS)) {
+  if (notes !== undefined && typeof notes !== "string") {
     throw new BatchError(BatchErrorKind.Invalid);
   }
 
