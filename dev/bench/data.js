@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798830950315,
+  "lastUpdate": 1798830955627,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1182704,6 +1182704,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/edbf068e37d8263b3013461835273b099b0ee427"
         },
         "date": 1798829975748,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f1b5359c6cdb8b91246b5a0ffcbbef4c7cc6daa1",
+          "message": "Add phone tabs to the guide's Getting Started\n\nThe walkthrough moves between the calculator's panels, which a phone\nnow shows one at a time in tabs. Reading the panels now opens with\nwhich tab holds each one, linking to the calculator page's section on\nphones. Locking the stabilizers also says how on a touch screen,\nwhere the lock shows in an ingredient's details instead of on hover.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:17:46-05:00",
+          "tree_id": "9042c15e783b794ab2ea69d120e726372a3916fe",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f1b5359c6cdb8b91246b5a0ffcbbef4c7cc6daa1"
+        },
+        "date": 1798830954636,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
