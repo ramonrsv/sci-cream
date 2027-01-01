@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798818002650,
+  "lastUpdate": 1798818008610,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1166310,6 +1166310,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d396b4776ec346cc1836b595f6f3e51aa0943baa"
         },
         "date": 1798792653225,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3da4c1d6e7c87e46bd54293100e38ee2168c4d4c",
+          "message": "Show cocoa and its products in the Reference\n\nAdd three figures of photos to the Cocoa chapter, in the app alone: an\nopened pod, chocolate liquor beside the cocoa butter and powder it's\npressed into, and Dutched beside natural powder. They're from Wikimedia\nCommons, under CC BY 2.0 and, for the butter, CC BY-SA 3.0, credited in\ntheir captions and in CREDITS.md.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T10:36:24-05:00",
+          "tree_id": "e351621de6f759f09ac04b4a1d54a7e0b3315082",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3da4c1d6e7c87e46bd54293100e38ee2168c4d4c"
+        },
+        "date": 1798818007464,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
