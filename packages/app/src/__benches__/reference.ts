@@ -7,7 +7,7 @@
  * its input, and returns the function to time. It refers to nothing outside itself, as the browser
  * suites send its source to a page.
  */
-export const REFERENCE_BENCHMARKS: Record<string, () => () => unknown> = {
+export const REFERENCE_BENCHMARKS = {
   // Floating-point math: the sum of a polynomial of each number
   "reference/float-math": () => {
     const numbers = Array.from({ length: 2000 }, (_, i) => (i + 0.5) / 2000);
@@ -80,4 +80,4 @@ export const REFERENCE_BENCHMARKS: Record<string, () => () => unknown> = {
       return numbers;
     };
   },
-};
+} satisfies Record<string, () => () => unknown>;
