@@ -31,6 +31,10 @@ const recipeLines = makeRecipeLines(specLines);
 const recipe = makeRecipeFromMadeLines(specLines);
 const bridge = new Bridge(new_ingredient_database_seeded_from_embedded_data());
 
+// The `ingredient` getter copies with the same `Clone` as `clone()`, so the two should time alike
+const line = recipeLines[0];
+const ingredient = line.ingredient;
+
 const mixProps = recipe.calculate_mix_properties();
 
 const priorities = new Map<PropKey, Priority>([
@@ -64,6 +68,12 @@ const suite = new Benchmark.Suite(
 );
 
 suite
+  .add("recipeLine.ingredient", () => {
+    line.ingredient.free();
+  })
+  .add("ingredient.clone", () => {
+    ingredient.clone().free();
+  })
   .add("cloneRecipeLines", () => {
     cloneRecipeLines(recipeLines).forEach((line) => line.free());
   })
