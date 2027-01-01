@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798793061316,
+  "lastUpdate": 1798793066394,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1206263,6 +1206263,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/2414948bf6369594bffd974dad1d3ca05f7d6731"
         },
         "date": 1798792626892,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 848.18,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2956.82,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d396b4776ec346cc1836b595f6f3e51aa0943baa",
+          "message": "Let long recipe comments go in share links\n\nSaved recipe comments and batch notes have no length cap, but a\nshare link refused comments or notes over 2,000 characters, so the\ndialog offered a link that opened with an error. Only the link's\nsize caps bound them now, and links already sent keep opening.\n\nBoth share dialogs now check each link they build as the viewer\nwould, and say why in place of one that wouldn't open: a recipe or\nchecklist too big for a link, or a name, title or version label\npast its cap.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T03:27:58-05:00",
+          "tree_id": "048b02a0110ac5e937aa40fda6025b91017c697a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d396b4776ec346cc1836b595f6f3e51aa0943baa"
+        },
+        "date": 1798793065494,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
