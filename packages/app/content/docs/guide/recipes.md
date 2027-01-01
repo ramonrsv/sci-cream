@@ -148,3 +148,8 @@ code, links, lists and quotes, or switch to their Markdown source with the butto
 
 On a phone the list fills the screen. Tap a recipe to open its details over it, and use the bar at
 the top to go back to the list, or to step to the previous or next recipe.
+
+The details come in three tabs: **Ingredients**, **Properties** and **Comments**. The tab you're on
+stays open as you step to the next recipe, to compare the same part of each. **Comments** also holds
+a built-in recipe's notes, and is grayed out for one with neither. It carries a dot while a saved
+recipe's comments have edits you haven't saved.
