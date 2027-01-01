@@ -196,6 +196,15 @@
           _: '#333333'
         };
 
+        // Not a benchmark: the row that names the CPU a run was on
+        const CPU_PREFIX = 'cpu/';
+
+        // The model of CPU that a run was on, or undefined for a run that didn't store it
+        function cpuModel(entry) {
+          const row = entry.benches.find(bench => bench.name.startsWith(CPU_PREFIX));
+          return row && row.name.slice(CPU_PREFIX.length);
+        }
+
         // Results by benchmark name. Those of a benchmark in the scaled map also get their scaled
         // value. Where it's null, the suite average draws them as stored, since it keeps to that
         // scale, and references, which don't, drop them.
@@ -203,10 +212,12 @@
           const map = new Map();
           entries.forEach((entry, i) => {
             const {commit, date, tool, benches} = entry;
+            const cpu = cpuModel(entry);
             for (const bench of benches) {
+              if (bench.name.startsWith(CPU_PREFIX)) continue;
               // Added even if this run is dropped, so scaling keeps the order
               if (!map.has(bench.name)) map.set(bench.name, []);
-              const result = { commit, date, tool, bench };
+              const result = { commit, date, tool, cpu, bench };
               if (scaled.has(bench.name)) {
                 result.scaled = scaled.get(bench.name)[i];
                 if (result.scaled === null && scaleBy === 'references') continue;
@@ -572,7 +583,8 @@
                   afterTitle: items => {
                     const {index} = items[0];
                     const data = dataset[index];
-                    return '\n' + data.commit.message + '\n\n' + data.commit.timestamp + ' committed by @' + data.commit.committer.username + '\n';
+                    const cpu = data.cpu ? 'Ran on ' + data.cpu + '\n' : '';
+                    return '\n' + data.commit.message + '\n\n' + data.commit.timestamp + ' committed by @' + data.commit.committer.username + '\n' + cpu;
                   },
                   label: (item, chartData) => {
                     const { range, unit, value } = dataset[item.index].bench;
