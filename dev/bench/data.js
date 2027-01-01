@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798783749879,
+  "lastUpdate": 1798788036709,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -985192,6 +985192,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.35%",
             "unit": "ops/sec",
             "extra": "99 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c5418918fc8cf3e22872424d0957347b44fdd8f6",
+          "message": "Chart the temperatures stabilizers hydrate at\n\nThe Stabilizers chapter now has a chart, in the app alone, of the\ntemperature each stabilizer hydrates at, against pasteurization.\n\nThe temperatures are new constants in `constants::stabilization`, such\nas `HYDRATION_TEMP_GELATIN`, each citing every source found for it and\nnoting where they differ. Carboxymethyl cellulose, lambda carrageenan,\nsodium alginate, and low-methoxy pectin are only said to hydrate in cold\nwater, so their numbers are assumed, as guar gum's.\n\n`PASTEURIZATION_TEMP` is from Goff & Hartel, and notes what US law lists\nfor ice cream.\n\nThe colors and rounding that the charts share are now in\n`chart-style.ts`. The other two charts are unchanged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:08:58-05:00",
+          "tree_id": "c3474cc21205d29fcc37585392223a834f938da4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c5418918fc8cf3e22872424d0957347b44fdd8f6"
+        },
+        "date": 1798788035402,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45707,
+            "range": "±1.35%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 431982,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32976,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 788076,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
           }
         ]
       }
