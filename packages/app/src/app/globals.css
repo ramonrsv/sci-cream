@@ -1423,6 +1423,16 @@ body {
   @apply mx-auto max-w-xl;
 }
 
+/* A small photo beside its section's text, or above it where that would leave the text too narrow.
+   The next section starts below it. */
+.prose figure.figure-aside {
+  @apply my-6 w-60 lg:float-right lg:mt-1.5 lg:mr-0 lg:mb-4 lg:ml-8;
+}
+
+.prose figure.figure-aside ~ :is(h2, h3, .footnotes) {
+  @apply clear-both;
+}
+
 /* Markdown callouts, authored as GitHub alert blockquotes (`> [!NOTE]`). These names win the
    plugin stylesheet's `var()` fallbacks, so its `prefers-color-scheme` palette never applies. */
 .markdown-alert {

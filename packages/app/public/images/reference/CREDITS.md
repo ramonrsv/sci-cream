@@ -3,6 +3,14 @@
 The images in this folder are by Ramon Sibello, under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except for those listed here.
 
+## `carob-pods.jpg`
+
+- **Author**: Adrian Pingstone
+- **Source**: "Carob pods and leaves in majorca arp", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Carob_pods_and_leaves_in_majorca_arp.jpg>
+- **License**: public domain, released by its author
+- **Changes**: resized.
+
 ## `chocolate-liquor.jpg`
 
 - **Author**: John Lodder
@@ -45,6 +53,22 @@ The images in this folder are by Ramon Sibello, under
 - **License**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Changes**: Fig. 4, cropped from the scanned page.
 
+## `guar-seeds.jpg`
+
+- **Author**: Ton Rulkens
+- **Source**: "Guar seeds", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Guar_seeds_(7856427394).jpg>
+- **License**: [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- **Changes**: resized.
+
+## `gum-arabic.jpg`
+
+- **Author**: Simon A. Eugster
+- **Source**: "Gummi arabicum pieces and powder", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Gummi_arabicum_pieces_and_powder.jpg>
+- **License**: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- **Changes**: resized.
+
 ## `ice-cream-microstructure.jpg` and `ice-crystal-growth.png`
 
 - **Authors**: Enyu Guo, Guang Zeng, Daniil Kazantsev, Peter Rockett, Julian Bent, Mark Kirkland,
@@ -55,3 +79,28 @@ The images in this folder are by Ramon Sibello, under
 - **License**: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - **Changes**: the first is Fig. 1(a), cropped, without its scale bar. The second is Fig. 4(d) and
   (f), cropped and set side by side.
+
+## `irish-moss.jpg`
+
+- **Author**: Ryan Hodnett
+- **Source**: "Irish Moss (Chondrus crispus) - Tor Bay Provincial Park, Nova Scotia 2022-07-27
+  (01)", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Irish_Moss_(Chondrus_crispus)_-_Tor_Bay_Provincial_Park,_Nova_Scotia_2022-07-27_(01).jpg>
+- **License**: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- **Changes**: resized.
+
+## `monk-fruit.jpg`
+
+- **Author**: Fumikas Sagisavas
+- **Source**: "Dried monk fruit", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Dried_monk_fruit.jpg>
+- **License**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Changes**: resized.
+
+## `stevia-leaves.jpg`
+
+- **Author**: Robert Lynch
+- **Source**: "Stevia plant", Wikimedia Commons,
+  <https://commons.wikimedia.org/wiki/File:Stevia_plant.jpg>
+- **License**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Changes**: resized.

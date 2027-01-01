@@ -83,6 +83,14 @@ This component is tracked in [`field@ArtificialSweeteners::sucralose`].
 
 ### Steviosides
 
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/stevia-leaves.jpg" sizes="240px"
+alt="The top of a stevia plant, its bright green leaves with lightly toothed edges.">
+<figcaption>Stevia leaves. <a
+href="https://commons.wikimedia.org/wiki/File:Stevia_plant.jpg">Photo</a>
+by Robert Lynch.</figcaption>
+</figure> -->
+
 **Steviosides** — Steviol glycosides are the main active sweetening compounds in stevia extract.
 Stevioside and rebaudioside are ent-kaurene-type diterpene glycosides based on the aglycone steviol
 isolated from the leaves of Stevia rebaudiana (commonly known as candyleaf, sweetleaf, or
@@ -94,6 +102,14 @@ extract, a common low-calorie sugar substitute.
 This component is tracked in [`field@ArtificialSweeteners::steviosides`].
 
 ### Mogrosides
+
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/monk-fruit.jpg" sizes="240px"
+alt="A pile of dried monk fruits, round, brown, and hard-shelled, one with a hole in its shell.">
+<figcaption>Dried monk fruit. <a
+href="https://commons.wikimedia.org/wiki/File:Dried_monk_fruit.jpg">Photo</a>
+by Fumikas Sagisavas.</figcaption>
+</figure> -->
 
 **Mogrosides** are the main active sweetening compounds in monk fruit extract. They are
 cucurbitane-type triterpenoid glycosides isolated from the fruits of Siraitia grosvenorii (commonly

@@ -13,7 +13,7 @@ widespread use in the food industry, with each hydrocolloid having unique functi
 ice cream?")[^42], (Carl, 2024, April)[^43].
 
 <!-- app-only: <figure>
-<img src="/images/reference/ice-cream-microstructure.jpg"
+<img src="/images/reference/ice-cream-microstructure.jpg" loading="eager"
 style="aspect-ratio: 926 / 420; object-fit: cover; object-position: top"
 alt="Magnified ice cream, colored. Round purple air cells and larger, irregular blue ice crystals,
 some touching, are packed close together, with a thin green matrix filling the gaps between them.">
@@ -163,6 +163,14 @@ This component is tracked in [`field@Stabilizers::gelatin`].
 
 ## Locust Bean Gum
 
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/carob-pods.jpg" sizes="240px"
+alt="Two long, green carob pods, with a sprig of glossy, rounded leaves between them.">
+<figcaption>Unripe carob pods, whose seeds locust bean gum comes from. <a
+href="https://commons.wikimedia.org/wiki/File:Carob_pods_and_leaves_in_majorca_arp.jpg">Photo</a>
+by Adrian Pingstone.</figcaption>
+</figure> -->
+
 **Locust Bean Gum (LBG)**, also known as Carob Bean Gum, is a very common gum stabilizer. Locust
 Bean Gum (E410) is a polysaccharide derived from the seeds of the Mediterranean Ceratonia siliqua
 tree, more commonly known as the carob tree. LBG solutions are highly viscous at low concentrations,
@@ -197,8 +205,17 @@ This component is tracked in [`field@Stabilizers::locust_bean_gum`].
 
 ## Guar Gum
 
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/guar-seeds.jpg" sizes="240px"
+alt="A close-up of a pile of round, slightly flattened, gray-beige guar seeds.">
+<figcaption>Guar seeds. <a
+href="https://commons.wikimedia.org/wiki/File:Guar_seeds_(7856427394).jpg">Photo</a>
+by Ton Rulkens, <a
+href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
+</figure> -->
+
 **Guar Gum** is a common gum stabilizer, often used in combination with Locust Bean Gum. Guar Gum
-(E412) is extracted from the seeds of Cyamposis tetragonolobus, an annual crop grown in the Indian
+(E412) is extracted from the seeds of Cyamopsis tetragonolobus, an annual crop grown in the Indian
 subcontinent, and is chemically similar to Locust Bean Gum. Although it is not quite as effective as
 LBG at ice crystal suppression, its solutions have a higher viscosity than those of LBG at similar
 concentrations (Clarke, 2004, p. 52)[^4], (The European Commission, 2025, E412)[^10], (Goff &
@@ -229,6 +246,16 @@ synergistic effects (Cree, 2017, Guar Gum, p. 73)[^6], (Goff & Hartel, 2025, p. 
 This component is tracked in [`field@Stabilizers::guar_gum`].
 
 ## Carrageenans
+
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/irish-moss.jpg" sizes="240px"
+alt="A piece of Irish moss on sand, its thin, dark stem fanning out into frilly, yellow-green
+fronds.">
+<figcaption>Irish moss, the original source of carrageenans. <a
+href="https://commons.wikimedia.org/wiki/File:Irish_Moss_(Chondrus_crispus)_-_Tor_Bay_Provincial_Park,_Nova_Scotia_2022-07-27_(01).jpg">Photo</a>
+by Ryan Hodnett, <a
+href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure> -->
 
 **Carrageenans** are a family of polysaccharides commonly used as stabilizers. Carrageenans (E407)
 are complex polysaccharides of esters of galactose. They are derived from an extract of red algal
@@ -299,8 +326,8 @@ glucose, lactose, or sucrose. It is a very versatile stabilizer, soluble in cold
 its solutions have uniform viscosity over a wide temperature and pH range, it produces high
 viscosity at low concentrations, it can tolerate alcohol, freeze-thaw cycles, etc. These properties
 make it a very commonly used stabilizer in a wide variety of applications, including ice cream
-(Clarke, 2004, p. 53)[^4], (The European Commission, 2025, E415)[^10], (Goff & Hartel, 2025, p.
-83)[^20], (Raphaelson, 2023, January)[^37].
+(Clarke, 2004, p. 53)[^4], (The European Commission, 2025, E415)[^10], (Goff & Hartel, 2025,
+p. 83)[^20], (Raphaelson, 2023, January)[^37].
 
 Solutions of Xanthan Gum have a high degree of pseudoplasticity, meaning that their viscosity
 decreases with shear, but quickly recovers once the shear is removed. This property is useful in
@@ -357,8 +384,8 @@ At 0.3%, it has been shown to significantly decrease ice crystal sizes, both bef
 shock, when added to ice cream mixes frozen in a traditional scraped-surface freezer, but not in
 quiescently frozen systems. As an emulsifier, PGMS also produces smaller fat globules and enhanced
 partial coalescence, albeit at a much lower level than glycerol monostearate, despite their
-molecular similarity (The European Commission, 2025, E477)[^10], (Goff & Hartel, 2025, pp. 82,
-362)[^20].
+molecular similarity (The European Commission, 2025, E477)[^10], (Goff & Hartel, 2025,
+pp. 82, 362)[^20].
 
 PGMS does not affect mix viscosity, so it would be complementary to hydrocolloid gums to provide
 full stabilization, rather than a replacement (Goff & Hartel, 2025, p. 82)[^20].

@@ -111,6 +111,15 @@ This component is tracked in [`field@Emulsifiers::lecithin`].
 
 ## Gum Arabic
 
+<!-- app-only: <figure class="figure-aside">
+<img src="/images/reference/gum-arabic.jpg" sizes="240px"
+alt="Three translucent, amber to dark red lumps of gum arabic beside a small heap of pale powder.">
+<figcaption>Raw gum arabic, in pieces and as powder. <a
+href="https://commons.wikimedia.org/wiki/File:Gummi_arabicum_pieces_and_powder.jpg">Photo</a>
+by Simon A. Eugster, <a
+href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure> -->
+
 **Gum Arabic**, also known as Gum Acacia, is an all natural emulsifier derived from two types of
 acacia trees in sub-Saharan Africa, Acacia Senegal and Acacia Seyal. It consists mainly of high
 molecular weight polysaccharides and their salts; it's a dietary fiber with little caloric value.
