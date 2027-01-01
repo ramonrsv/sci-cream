@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798834397881,
+  "lastUpdate": 1798834527622,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1162080,6 +1162080,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "76e099c94e0137014c86c4f245b9d7d22a6c997b",
+          "message": "Raise timing benchmarks' alert threshold to 275%\n\nThe default, 200%, is within what runners alone differ by. Each run is\ncompared with the one before, and the same code can take about 2.6x as\nlong on one CI CPU model as on another. Replaying the last 60 days of\nresults, the Rust and app JS suites post no alerts at 275%, against 51\nand 21 at 200%.\n\nA 3x slowdown in one benchmark is now flagged about two times in three,\nand one of 5x or more almost always, but a 2x one seldom.\n\nThe web vitals, cold start, and size suites keep the default.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:09:02-05:00",
+          "tree_id": "7675e0d825a4e041c180abb376127b0e808a95b8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/76e099c94e0137014c86c4f245b9d7d22a6c997b"
+        },
+        "date": 1798834526351,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 23.16,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 23.69,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 27.78,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.27,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 33.76,
+            "range": "1.76",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 80.8,
+            "range": "7.75",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20.1,
+            "range": "6.17",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 20.08,
+            "range": "6.19",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "6.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.34,
+            "range": "7.97",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.6,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6593.7,
+            "range": "6.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.15,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6748,
+            "range": "13.60",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7535.1,
+            "range": "19.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.2,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "20.74",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
