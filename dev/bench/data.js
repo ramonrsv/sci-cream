@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798840825479,
+  "lastUpdate": 1798840868624,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -941734,6 +941734,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe4989a24b49ec242549a0b3f31efd5d8c28b835",
+          "message": "Balance cocoa by target in the Balancing guide\n\nThe page's example locked the cocoa powder as a flavoring, but Cocoa\nSNF measures cocoa, so a chocolate recipe should set a target for it.\nLocks are for flavorings no property measures, like vanilla extract.\n\n\"Locks and priorities\" is now two sections. The first says which\nflavorings take a target and which a lock: with a Cocoa SNF target\nalone, every target is within 5% but the vanilla extract goes from 6 g\nto about 25 g. Nut pastes and liqueurs move from locks to targets too,\nas Nut SNF and ABV measure them. The second keeps the Solids example.\n\nThe problem the example shows now leads straight into its solution,\nwith the paragraph that came between them moved above it. Also name\nthe Cocoa SNF row as the panel does, not \"cocoa solids\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:57:09-05:00",
+          "tree_id": "63754b9ad3c07839ffedfefce2f998b4562fac6f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe4989a24b49ec242549a0b3f31efd5d8c28b835"
+        },
+        "date": 1798840866812,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 42,
+            "range": "4.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 50.88,
+            "range": "2.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 81.38,
+            "range": "4.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2868.75,
+            "range": "133.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 419.38,
+            "range": "11.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 433.63,
+            "range": "3.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 852.5,
+            "range": "10.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39461.38,
+            "range": "400.21",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.43,
+            "range": "2.39",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.88,
+            "range": "10.22",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 155,
+            "range": "68.24",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 751,
+            "range": "16.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 130.25,
+            "range": "5.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 78.88,
+            "range": "1.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 46.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 44,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 295.5,
+            "range": "8.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 142.63,
+            "range": "5.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 58.24,
+            "range": "3.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 38.03,
+            "range": "1.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 886.25,
+            "range": "30.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 958.38,
+            "range": "44.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 23.89,
+            "range": "0.53",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 23.74,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 26.66,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.28,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 35.28,
+            "range": "2.12",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
