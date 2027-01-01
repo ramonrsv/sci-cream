@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829012841,
+  "lastUpdate": 1798829082226,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -933592,6 +933592,167 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 884.75,
             "range": "26.32",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd5f27f8b87bb9341c279f71c4dcddb3ddf60607",
+          "message": "Add reference benchmarks to the Rust suite\n\nCI's timings move by about 25% between runs of the same code, as\neach job gets one of several CPU models. The benchmark page can\nscale a suite by its `reference/` benchmarks, whose code never\nchanges, so their timings tell how fast the runner is.\n\nAdd four, as no CPU is faster by the same factor at everything:\nfloating-point math, copies of large structs, allocations and\nhashing, and a sort, for branches that are hard to predict. They\nadd about a minute to the CI job. Once CI has stored about 30\nruns, those that don't help can go.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "9086b95dccf21c492d9c874e0383b5be2bbfdbe2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd5f27f8b87bb9341c279f71c4dcddb3ddf60607"
+        },
+        "date": 1798829080983,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 35.38,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46,
+            "range": "1.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 72,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2703.63,
+            "range": "87.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 413.25,
+            "range": "8.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 427.38,
+            "range": "9.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 817,
+            "range": "8.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 38792.88,
+            "range": "95.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.73,
+            "range": "1.49",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": -20.12,
+            "range": "72.57",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 140.73,
+            "range": "87.81",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 740,
+            "range": "13.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 120.75,
+            "range": "3.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.63,
+            "range": "3.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 11.88,
+            "range": "2.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 12.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 73.25,
+            "range": "11.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 122.63,
+            "range": "5.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 52.97,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.54,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 836.13,
+            "range": "20.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 920.63,
+            "range": "39.95",
             "unit": "ms"
           },
           {
