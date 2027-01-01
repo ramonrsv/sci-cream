@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798818008610,
+  "lastUpdate": 1798818156400,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1144625,6 +1144625,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4676,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3da4c1d6e7c87e46bd54293100e38ee2168c4d4c",
+          "message": "Show cocoa and its products in the Reference\n\nAdd three figures of photos to the Cocoa chapter, in the app alone: an\nopened pod, chocolate liquor beside the cocoa butter and powder it's\npressed into, and Dutched beside natural powder. They're from Wikimedia\nCommons, under CC BY 2.0 and, for the butter, CC BY-SA 3.0, credited in\ntheir captions and in CREDITS.md.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T10:36:24-05:00",
+          "tree_id": "e351621de6f759f09ac04b4a1d54a7e0b3315082",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3da4c1d6e7c87e46bd54293100e38ee2168c4d4c"
+        },
+        "date": 1798818154988,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.46,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.9,
+            "range": "6.08",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.86,
+            "range": "6.05",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "5.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.27,
+            "range": "6.16",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.5,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6597.5,
+            "range": "3.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.7,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6756,
+            "range": "5.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7532.4,
+            "range": "26.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.76,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "26.40",
             "unit": "ms"
           }
         ]
