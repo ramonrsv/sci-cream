@@ -197,8 +197,9 @@
         };
 
         // Results by benchmark name. Those of a benchmark in the scaled map also get their scaled
-        // value, and are dropped where it's null.
-        function collectBenchesPerTestCase(entries, scaled) {
+        // value. Where it's null, the suite average draws them as stored, since it keeps to that
+        // scale, and references, which don't, drop them.
+        function collectBenchesPerTestCase(entries, scaled, scaleBy) {
           const map = new Map();
           entries.forEach((entry, i) => {
             const {commit, date, tool, benches} = entry;
@@ -208,7 +209,7 @@
               const result = { commit, date, tool, bench };
               if (scaled.has(bench.name)) {
                 result.scaled = scaled.get(bench.name)[i];
-                if (result.scaled === null) continue;
+                if (result.scaled === null && scaleBy === 'references') continue;
               }
               map.get(bench.name).push(result);
             }
@@ -354,6 +355,15 @@
         // Fewer other timings than this say more about each other than about the runner
         const MIN_AVERAGED = 3;
 
+        // A benchmark's usual time is its median over this many runs on each side
+        const RUNS_AROUND = 7;
+
+        // A timing further than this from its usual had its code changed, as runners differ by less
+        const MAX_RUNNER_FACTOR = 2;
+
+        // Passes over the runs' speeds, each finding the usual times with the last one's taken out
+        const SPEED_PASSES = 3;
+
         const isReference = name => name.startsWith(REFERENCE_PREFIX);
         const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
 
@@ -368,22 +378,43 @@
           return times;
         }
 
-        // How slow each run was, as a log, by the average change of the other benchmarks it shares
-        // with the next run. Chained back from the newest, as few benchmarks are in every run, up
-        // to a run that shares too few. Null for the runs before that.
-        function suiteLevels(runs, name) {
-          const levels = runs.map(() => null);
-          levels[runs.length - 1] = 0;
-          for (let i = runs.length - 2; i >= 0; i--) {
-            const changes = [];
-            for (const [other, time] of runs[i]) {
-              if (other === name || isReference(other) || !runs[i + 1].has(other)) continue;
-              changes.push(time - runs[i + 1].get(other));
+        // How slow each timing of each run was against its usual, as a log, by name. Runners vary
+        // from run to run, but a change to the code lasts, so it soon becomes the usual. Until
+        // then, one too large to be the runner is left out.
+        function offsetsFromUsual(runs) {
+          const runsWith = new Map();
+          runs.forEach((run, i) => {
+            for (const name of run.keys()) {
+              if (isReference(name)) continue;
+              if (!runsWith.has(name)) runsWith.set(name, []);
+              runsWith.get(name).push(i);
             }
-            if (changes.length < MIN_AVERAGED) break;
-            levels[i] = levels[i + 1] + mean(changes);
+          });
+          let levels = runs.map(() => 0);
+          let offsets;
+          for (let pass = 0; pass < SPEED_PASSES; pass++) {
+            offsets = runs.map(() => new Map());
+            for (const [name, indexes] of runsWith) {
+              const times = indexes.map(i => runs[i].get(name) - levels[i]);
+              indexes.forEach((i, k) => {
+                const usual = median(times.slice(Math.max(0, k - RUNS_AROUND), k + RUNS_AROUND + 1));
+                const offset = runs[i].get(name) - usual;
+                if (Math.abs(offset) <= Math.log(MAX_RUNNER_FACTOR)) offsets[i].set(name, offset);
+              });
+            }
+            levels = offsets.map(run => run.size > 0 ? mean([...run.values()]) : 0);
           }
-          return levels;
+          return offsets;
+        }
+
+        // How slow each run was, as a log, by how far the other benchmarks were from their usual.
+        // Null for a run with too few of them.
+        function suiteLevels(offsets, name) {
+          return offsets.map(run => {
+            const others = [];
+            for (const [other, offset] of run) if (other !== name) others.push(offset);
+            return others.length < MIN_AVERAGED ? null : mean(others);
+          });
         }
 
         // How slow each run was, as a log, by the references that the newest run has.
@@ -403,9 +434,10 @@
           const runs = entries.map(logTimes);
           const units = new Map(entries.flatMap(e => e.benches.map(b => [b.name, b.unit])));
           const byReferences = scaleBy === 'references' ? referenceLevels(runs) : null;
+          const offsets = scaleBy === 'suite' ? offsetsFromUsual(runs) : null;
           for (const name of new Set(runs.flatMap(run => [...run.keys()]))) {
             if (isReference(name)) continue;
-            const levels = byReferences || suiteLevels(runs, name);
+            const levels = byReferences || suiteLevels(offsets, name);
             const shown = levels.filter((level, i) => level !== null && runs[i].has(name));
             if (shown.length < 2) continue; // Nothing to compare it with
             const usual = mean(shown);
@@ -434,16 +466,16 @@
             }
             return 'Drawn as stored: too few timings or runs to scale';
           }
-          // Left out: a scaled chart has the run, but none of them can draw it
-          const leftOut = entries.filter(({ benches }, i) => {
+          // Unscaled: the run is in a scaled chart, but has no scaled value in any of them
+          const unscaled = entries.filter(({ benches }, i) => {
             const values = benches.filter(b => scaled.has(b.name)).map(b => scaled.get(b.name)[i]);
             return values.length > 0 && values.every(value => value === null);
           }).length;
-          const runs = leftOut === 1 ? '1 run' : leftOut + ' runs';
-          const [by, why] = scaleBy === 'suite'
-            ? ['the average of the suite', 'with too few timings']
-            : ['the reference benchmarks', 'without them'];
-          return 'Timings scaled by ' + by + (leftOut ? '; left out ' + runs + ' ' + why : '');
+          const runs = unscaled === 1 ? '1 run' : unscaled + ' runs';
+          const [by, rest] = scaleBy === 'suite'
+            ? ['the average of the suite', runs + ' with too few timings drawn as stored']
+            : ['the reference benchmarks', 'left out ' + runs + ' without them'];
+          return 'Timings scaled by ' + by + (unscaled ? '; ' + rest : '');
         }
 
         function prepareDataSets(data, filter, scaleBy) {
@@ -455,7 +487,7 @@
               total: data.entries[name].length,
               shown: entries.length,
               scaling: describeScaling(entries, scaled, scaleBy),
-              dataSet: collectBenchesPerTestCase(entries, scaled),
+              dataSet: collectBenchesPerTestCase(entries, scaled, scaleBy),
             };
           });
         }
@@ -471,7 +503,7 @@
 
             const color = toolColors[dataset.length > 0 ? dataset[0].tool : '_'];
             const isScaled = dataset.length > 0 && dataset[0].scaled !== undefined;
-            const values = dataset.map(d => isScaled ? d.scaled : d.bench.value);
+            const values = dataset.map(d => d.scaled ?? d.bench.value);
             const rawDataset = {
               label: isScaled ? name + ' (scaled)' : name,
               data: values,
@@ -551,7 +583,7 @@
                     if (range) {
                       label += ' (' + range + ')';
                     }
-                    return isScaled
+                    return isScaled && dataset[item.index].scaled !== null
                       ? ['scaled: ' + formatNumber(Number(item.value)) + ' ' + unit, label]
                       : label;
                   },
