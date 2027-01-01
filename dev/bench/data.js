@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798840868624,
+  "lastUpdate": 1798840988944,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1168507,6 +1168507,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5499c59bf2d93eac5cd6cb009f57b6f0081d23fc",
+          "message": "Cap article images' `sizes` at the article's width\n\nAn article is at most `max-w-5xl` wide, 64rem, but `sizes` gave its\nimages the narrower of their own width and the screen's. On a wide\nscreen, the browser then picked a copy larger than it shows: for the\nwelcome post's first screenshot, shown at 1008 px, the 1920 px one of\n137 KB rather than the 1080 px one of 55 KB.\n\nOver slow 4G, this takes the welcome post's LCP from 4.7 s to 3.7 s.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T16:37:30-05:00",
+          "tree_id": "87b0b2bed2c11114364f0a8e341eea3f25093efa",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5499c59bf2d93eac5cd6cb009f57b6f0081d23fc"
+        },
+        "date": 1798840987952,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 14.67,
+            "range": "0.17",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 16.14,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.83,
+            "range": "0.05",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.17,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 21.85,
+            "range": "1.52",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.13,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 13.49,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 13.45,
+            "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 118,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 118,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.67,
+            "range": "5.32",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6549.7,
+            "range": "6.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.16,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6660,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6978.9,
+            "range": "1.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1494.34,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
             "value": 1,
             "unit": "cpu/run"
           }
