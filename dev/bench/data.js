@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798826980476,
+  "lastUpdate": 1798827173671,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1152410,6 +1152410,125 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1f5a5252c2f5e206dea1b21e5ea898e5a33b7333",
+          "message": "Update the home page's visual snapshots\n\nThe release of sci-cream 0.0.10, c7deb3166, missed them. The footer's\nrelease badge is masked in the screenshots, but the version is a digit\nlonger than 0.0.9, which widens the mask and fails the visual tests in\nCI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:01:55-05:00",
+          "tree_id": "378d7be38371414480bbb274e41ea0235ca526a8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1f5a5252c2f5e206dea1b21e5ea898e5a33b7333"
+        },
+        "date": 1798827172274,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.51,
+            "range": "10.28",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 23.72,
+            "range": "9.30",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 23.69,
+            "range": "9.31",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 163,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 15,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 163,
+            "range": "11.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.86,
+            "range": "9.93",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.15,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6584.7,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6728,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7526.9,
+            "range": "11.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.14,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4684,
+            "range": "11.31",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
             "value": 1,
             "unit": "cpu/run"
           }
