@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782815998,
+  "lastUpdate": 1798782820961,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1198865,6 +1198865,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/8141f09c1746e06fd54e6c1bd11c7349c277180c"
         },
         "date": 1798782482157,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 845.67,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2944.51,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "92179a0bcc02372e14928d7064894bcc16ec0d75",
+          "message": "Write the guide's Make page\n\nThe third page of the guide's section on the app's other pages:\nbuilding a batch from the calculator's slots and saved recipes, its\nweighing checklist and how its ticks are kept, saving a batch,\nsharing its checklist as a link, and the page on a phone.\n\nIts three shots show the page with a saved batch open, the batch's\nbuilder, and its checklist part weighed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T23:36:17-05:00",
+          "tree_id": "cdab39daf55c21cbc7dca8dfff0cfd4a72bcb19b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/92179a0bcc02372e14928d7064894bcc16ec0d75"
+        },
+        "date": 1798782820006,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
