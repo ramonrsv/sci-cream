@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827354739,
+  "lastUpdate": 1798827360277,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1218018,6 +1218018,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1f5a5252c2f5e206dea1b21e5ea898e5a33b7333",
+          "message": "Update the home page's visual snapshots\n\nThe release of sci-cream 0.0.10, c7deb3166, missed them. The footer's\nrelease badge is masked in the screenshots, but the version is a digit\nlonger than 0.0.9, which widens the mask and fails the visual tests in\nCI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:01:55-05:00",
+          "tree_id": "378d7be38371414480bbb274e41ea0235ca526a8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1f5a5252c2f5e206dea1b21e5ea898e5a33b7333"
+        },
+        "date": 1798827359412,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 22,
+            "range": "1.53",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 20.05,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 41.69,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.94,
+            "range": "0.18",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
