@@ -214,6 +214,12 @@ jobs:
           pnpm run bench:unit | tee bench_output_js.txt
 
       - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "benchmarkjs"
+          file: packages/app/bench_output_js.txt
+
+      - if: github.actor != 'nektos/act'
         uses: ./.github/actions/fetch-gh-pages
 
       - if: github.actor != 'nektos/act'
@@ -315,6 +321,12 @@ jobs:
         run: PORT=3002 pnpm bench:e2e
 
       - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "customSmallerIsBetter"
+          file: packages/app/bench-results/bench_output_e2e.json
+
+      - if: github.actor != 'nektos/act'
         uses: ./.github/actions/fetch-gh-pages
 
       - if: github.actor != 'nektos/act'
@@ -358,6 +370,12 @@ jobs:
 
       - name: Run app web vitals benchmarks
         run: PORT=3003 pnpm bench:web-vitals
+
+      - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "customSmallerIsBetter"
+          file: packages/app/bench-results/bench_output_web_vitals.json
 
       - if: github.actor != 'nektos/act'
         uses: ./.github/actions/fetch-gh-pages

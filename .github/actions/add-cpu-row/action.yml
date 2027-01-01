@@ -1,0 +1,32 @@
+name: "Add CPU row"
+description: "Name the runner's CPU in a file of benchmark results, for the benchmark page to show"
+inputs:
+  tool:
+    description: "The file's format, as github-action-benchmark names it"
+    required: true
+  file:
+    description: "The results file, relative to the root of the repository"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    # A job gets one of several CPU models, which move its timings more than most commits do.
+    # github-action-benchmark stores only benchmarks, so the model is the name of one.
+    - name: Add the CPU as a benchmark
+      shell: bash
+      env:
+        TOOL: ${{ inputs.tool }}
+        FILE: ${{ inputs.file }}
+      run: |
+        cpu=$(lscpu | sed -n 's/^ *Model name: *//p')
+        name="cpu/${cpu:?lscpu names no model}"
+        echo "$name"
+        case "$TOOL" in
+          cargo) echo "test $name ... bench: 1 cpu/run (+/- 0)" >> "$FILE" ;;
+          benchmarkjs) echo "$name x 1 cpu/run ±0% (1 runs sampled)" >> "$FILE" ;;
+          customSmallerIsBetter)
+            rows=$(jq --arg name "$name" '. + [{ $name, unit: "cpu/run", value: 1 }]' "$FILE")
+            echo "$rows" > "$FILE"
+            ;;
+          *) echo "No row format for $TOOL" >&2; exit 1 ;;
+        esac

@@ -198,6 +198,12 @@ jobs:
           cargo criterion --all-features --output-format bencher 2>&1 | tee bench_output_rust.txt
 
       - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "cargo"
+          file: packages/sci-cream/bench_output_rust.txt
+
+      - if: github.actor != 'nektos/act'
         uses: ./.github/actions/fetch-gh-pages
 
       - if: github.actor != 'nektos/act'
@@ -235,6 +241,18 @@ jobs:
         run: |
           set -o pipefail
           pnpm run bench:js | tee bench_output_js.txt
+
+      - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "benchmarkjs"
+          file: packages/sci-cream/bench_output_js.txt
+
+      - if: github.actor != 'nektos/act'
+        uses: ./.github/actions/add-cpu-row
+        with:
+          tool: "customSmallerIsBetter"
+          file: packages/sci-cream/bench-results/bench_output_cold_start.json
 
       - if: github.actor != 'nektos/act'
         uses: ./.github/actions/fetch-gh-pages
