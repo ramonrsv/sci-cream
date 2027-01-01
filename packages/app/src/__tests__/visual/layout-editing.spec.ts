@@ -6,7 +6,6 @@ import {
   setTheme,
   startEditingLayout,
 } from "@/__tests__/e2e/util";
-import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "@/__tests__/visual/assets";
 
 /**
  * Open the calculator in the given theme and start editing its layout, then wait for the hint and
@@ -53,34 +52,5 @@ test.describe("Visual Regression: Calculator Layout Editing", () => {
     await openCalculatorEditingLayout(page, "Light");
 
     await expect.soft(page.locator("#header")).toHaveScreenshot("header-layout-editing.png");
-  });
-});
-
-test.describe("Visual Regression: Calculator Layout Editing, Mobile", () => {
-  // Emulate touch so the header renders its hamburger and the phone's icon-only buttons, as in
-  // `navbar.spec.ts`; the visual project is Desktop Chrome (a mouse) otherwise.
-  test.use({ hasTouch: VIEWPORT_MOBILE_SMALL_PORTRAIT.hasTouch });
-
-  test.beforeEach(async ({ page }) => {
-    await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
-  });
-
-  test("header while editing the layout", async ({ page }) => {
-    await openCalculatorEditingLayout(page, "Light");
-
-    // Every header button stays inside the screen, Sign in included, on one line
-    const header = page.locator("#header");
-    const headerBox = (await header.boundingBox())!;
-    const signInBox = (await page.locator("#sign-in-button").boundingBox())!;
-    expect(signInBox.x + signInBox.width).toBeLessThanOrEqual(headerBox.x + headerBox.width);
-
-    await expect.soft(header).toHaveScreenshot("header-layout-editing-mobile.png");
-  });
-
-  test("calculator while editing the layout", async ({ page }) => {
-    await openCalculatorEditingLayout(page, "Light");
-    await expectOutlineClearOfHeaderAndSidebar(page);
-
-    await expect.soft(page).toHaveScreenshot("calculator-layout-editing-mobile.png");
   });
 });

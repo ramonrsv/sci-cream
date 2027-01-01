@@ -46,7 +46,10 @@ const NavbarContext = createContext<{
   isNarrow: boolean;
   /** Primary pointer can hover (mouse/trackpad); drives hover-vs-tap peek interaction. */
   canHover: boolean;
-  /** Whether the calculator's panels can be moved and resized; off until Edit layout is pressed */
+  /**
+   * Whether the calculator's panels can be moved and resized; off until Edit layout is pressed,
+   * and always off while in a narrow viewport, as the panels are in tabs there, e.g. on mobile.
+   */
   editingLayout: boolean;
   setEditingLayout: (editing: boolean) => void;
 }>({
@@ -163,7 +166,7 @@ export function Navbar({ children }: { children: React.ReactNode }) {
         closePeek,
         isNarrow,
         canHover,
-        editingLayout,
+        editingLayout: editingLayout && !isNarrow,
         setEditingLayout,
       }}
     >
@@ -266,7 +269,7 @@ export function Header() {
           {pageTitle}
         </h1>
         <div className="flex items-center gap-1">
-          {onCalculator && (
+          {onCalculator && !isNarrow && (
             <LayoutEditControls editing={editingLayout} onEditingChange={setEditingLayout} />
           )}
           <NotificationBell />

@@ -58,6 +58,7 @@ test.describe("Calculator Layout Persistence", () => {
   test("'Edit layout' is only on the calculator route, and 'Reset layout' only while editing", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1600, height: 1000 });
     await goToPageAndWaitFor(page, "/recipes");
     await expect(getEditLayoutButton(page)).toHaveCount(0);
     await expect(page.locator("#reset-layout-button")).toHaveCount(0);

@@ -14,6 +14,8 @@ import {
 
 import { Metric } from "@/app/_elements/web-vitals";
 import { APP_CONTENT_ID, HYDRATION_MARK } from "@/lib/app-shell";
+import type { GridPanelId } from "@/lib/calculator-grid";
+import { CALCULATOR_TAB_PANELS, CalculatorTab } from "@/lib/calculator-tab";
 import { rustdocFileOf } from "@/lib/rustdoc";
 import { formatCompositionValue, applyQtyToggleAndFormat } from "@/lib/comp-value-format";
 import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
@@ -95,17 +97,21 @@ export async function showHeaderActionButtons(page: Page) {
 
 /**
  * Make the sidebar nav items reachable. Hover devices already show the rail (no-op) - may need to
- * move mouse. Touch devices hide the rail, so tap the menu to peek, then pin so the rail persists.
+ * move mouse - unless as narrow as a phone. There, and on touch devices, peek with the menu button,
+ * or by hovering the logo that stands in its place, then pin so the rail persists.
  */
 export async function showSidebarItems(page: Page) {
   const hamburger = page.locator("#peek-sidebar-button");
+  const sidebar = page.locator("#sidebar");
   await page.locator("#pin-sidebar-button").waitFor({ state: "attached" });
 
-  if (await hamburger.count()) {
-    await hamburger.click();
-    await page.locator("#pin-sidebar-button").click();
-    await expect(page.locator("#sidebar")).toBeVisible();
-  }
+  const hasHamburger = (await hamburger.count()) > 0;
+  if (!hasHamburger && (await sidebar.isVisible())) return;
+
+  if (hasHamburger) await hamburger.click();
+  else await page.locator("#header a").first().hover();
+  await page.locator("#pin-sidebar-button").click();
+  await expect(sidebar).toBeVisible();
 }
 
 /**
@@ -125,6 +131,36 @@ export async function navigateViaSidebar(page: Page, path: string) {
   await sidebar.evaluate(async (el) => {
     await Promise.all(el.getAnimations().map((animation) => animation.finished));
   });
+}
+
+/** The calculator's `tab`, which only a phone has. */
+export function getCalculatorTab(page: Page, tab: CalculatorTab) {
+  return page.getByRole("tab", { name: tab, exact: true });
+}
+
+/** The button that shows `panel` in the switch of the calculator's `tab`, on a phone. */
+export function getCalculatorTabSwitch(page: Page, tab: CalculatorTab, panel: GridPanelId) {
+  const { label } = CALCULATOR_TAB_PANELS[tab].find(({ value }) => value === panel)!;
+  const switchGroup = page.getByRole("radiogroup", { name: tab, exact: true });
+  return switchGroup.getByRole("radio", { name: label, exact: true });
+}
+
+/**
+ * On the calculator, show `panel`, which a phone keeps in a tab, maybe behind its switch; wider,
+ * all show. One already shown takes no click.
+ */
+export async function showCalculatorPanel(page: Page, panel: GridPanelId) {
+  await waitForHydration(page);
+  const tab = Object.values(CalculatorTab).find((tab) =>
+    CALCULATOR_TAB_PANELS[tab].some(({ value }) => value === panel),
+  )!;
+  const tabButton = getCalculatorTab(page, tab);
+  if (!(await tabButton.isVisible())) return;
+
+  if ((await tabButton.getAttribute("aria-selected")) !== "true") await tabButton.click();
+  if (CALCULATOR_TAB_PANELS[tab].length === 1) return;
+  const switchButton = getCalculatorTabSwitch(page, tab, panel);
+  if ((await switchButton.getAttribute("aria-checked")) !== "true") await switchButton.click();
 }
 
 /** Get `RecipeEditorPanel`'s `RecipeSlotToggle`, the Recipe / Ref A / Ref B radio group */
@@ -149,6 +185,7 @@ export async function getRecipeEditorSelectedSlot(page: Page) {
  * already checked takes no click, so a page still settling after load needs no pointer input.
  */
 export async function selectRecipeEditorSlot(page: Page, label: string) {
+  await showCalculatorPanel(page, "recipe");
   const button = getRecipeEditorSlotButton(page, label);
   if ((await button.getAttribute("aria-checked")) !== "true") await button.click();
   await expect(button).toHaveAttribute("aria-checked", "true");
@@ -261,6 +298,7 @@ async function setPanelSetting(
 
 /** Open `PropertiesPanel`'s settings, behind the gear in its header, where its selects sit */
 export async function openPropertiesPanelSettings(page: Page) {
+  await showCalculatorPanel(page, "properties");
   await openPanelSettings(page, "#properties-panel");
 }
 
@@ -309,16 +347,19 @@ export async function showRecipePropertiesAsTable(page: Page) {
 
 /** Choose the properties view's properties filter, through its settings */
 export async function setPropertiesPanelKeyFilter(page: Page, keyFilter: KeyFilter) {
+  await showCalculatorPanel(page, "properties");
   await setPanelSetting(page, PROPERTIES_VIEW, "#key-filter-select", keyFilter);
 }
 
 /** Choose the properties view's units by their short label, through its settings */
 export async function setPropertiesPanelQtyToggle(page: Page, label: string) {
+  await showCalculatorPanel(page, "properties");
   await setPanelSetting(page, PROPERTIES_VIEW, "#qty-toggle-select", label);
 }
 
 /** Choose how the properties view compares references, by short label, through its settings */
 export async function setPropertiesPanelDeltaToggle(page: Page, label: string) {
+  await showCalculatorPanel(page, "properties");
   await setPanelSetting(page, PROPERTIES_VIEW, "#delta-toggle-select", label);
 }
 
@@ -407,6 +448,7 @@ export function getCompositionBreakdownPanelRecipeSelector(page: Page) {
 
 /** Open `CompositionBreakdownPanel`'s settings, behind the gear in its header */
 export async function openCompositionBreakdownPanelSettings(page: Page) {
+  await showCalculatorPanel(page, "composition");
   await openPanelSettings(page, "#composition-breakdown-panel");
 }
 
@@ -430,6 +472,7 @@ export function getCompositionBreakdownPanelKeyFilterSelectInput(page: Page) {
 
 /** Choose `CompositionBreakdownPanel`'s properties filter, through its settings */
 export async function setCompositionBreakdownPanelKeyFilter(page: Page, keyFilter: KeyFilter) {
+  await showCalculatorPanel(page, "composition");
   await setPanelSetting(page, "#composition-breakdown-panel", "#key-filter-select", keyFilter);
 }
 
@@ -448,11 +491,13 @@ export async function setCompositionBreakdownPanelRecipe(page: Page, label: stri
 
 /** Choose `CompositionBreakdownPanel`'s units by their short label, through its settings */
 export async function setCompositionBreakdownPanelQtyToggle(page: Page, label: string) {
+  await showCalculatorPanel(page, "composition");
   await setPanelSetting(page, "#composition-breakdown-panel", "#qty-toggle-select", label);
 }
 
 /** Choose `PropertiesChartPanel`'s meter scale by its short label, through its settings */
 export async function setPropertiesChartPanelNormMode(page: Page, label: string) {
+  await showCalculatorPanel(page, "props-chart");
   await setPanelSetting(page, "#properties-chart-panel", "#normalize-toggle-select", label);
 }
 
@@ -616,11 +661,12 @@ export async function getRecipeUpdateCheckElements(
   return { ingIdx, ingName, ingQtyInput, propServingTemp, ingCompPac };
 }
 
-/** Helper function to set up components for recipe update checks */
+/** Helper function to set up components for recipe update checks; a phone is left on the recipe */
 export async function configureComponentsForRecipeUpdateCheck(page: Page, recipeId: RecipeID) {
   await selectRecipeEditorSlot(page, recipeIdToOption(recipeId));
   await setCompositionBreakdownPanelKeyFilter(page, KeyFilter.All);
   await setCompositionBreakdownPanelRecipe(page, recipeIdToOption(recipeId));
+  await showCalculatorPanel(page, "recipe");
 }
 
 /** Expected values for a recipe update after paste or quantity change */
@@ -1095,6 +1141,7 @@ export async function presetBalancingTargets(page: Page, targets: Record<string,
 
 /** Locate a Balancing row by its `PropKey` and assert that it is visible. */
 export async function locateBalancingRowByKeyAndExpectVisible(page: Page, propKey: PropKey) {
+  await showCalculatorPanel(page, "balancing");
   const card = page.locator(`[data-testid="balancing-row-${propKey}"]`);
   await expect(card).toBeVisible();
   return card;
@@ -1143,6 +1190,7 @@ const BALANCING_KEY_FILTER_SELECT = `${OPEN_PANEL_SETTINGS} #key-filter-select`;
 
 /** Open `BalancingPanel`'s settings, behind the gear in its header, where its selects sit */
 export async function openBalancingPanelSettings(page: Page) {
+  await showCalculatorPanel(page, "balancing");
   await openPanelSettings(page, "#balancing-panel");
 }
 

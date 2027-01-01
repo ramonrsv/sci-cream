@@ -84,10 +84,19 @@ describe("Header — edit layout buttons", () => {
     vi.clearAllMocks();
     localStorage.clear();
     mockPathname = "/calculator";
+    stubViewport({ wide: true, hover: true });
   });
 
   afterEach(() => {
     cleanup();
+    Reflect.deleteProperty(window, "matchMedia");
+  });
+
+  it("shows no layout buttons on a phone, where the calculator's panels are in tabs", async () => {
+    stubViewport({ wide: false, hover: false });
+    await renderNavbar();
+
+    expect(screen.queryByRole("button", { name: "Edit layout" })).toBeNull();
   });
 
   it("shows no layout buttons on non-calculator routes", async () => {

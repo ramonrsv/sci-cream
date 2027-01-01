@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ResponsiveGridLayout,
   ResponsiveLayouts,
@@ -24,6 +24,8 @@ import {
 } from "@/lib/recipe/recipe";
 import { RecipeEditorPanel } from "@/app/_components/recipe-editor-panel";
 import { LAYOUT_EDIT_HINT } from "@/app/_elements/layout-edit-controls";
+import { SegmentedToggle } from "@/app/_elements/selects/segmented-toggle";
+import { TabBar, tabPanelProps } from "@/app/_elements/tabs";
 import { useNavbarContext } from "@/app/navbar";
 import { GridDebugBar, GridDebugLabel } from "@/app/_elements/grid-debug";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
@@ -36,8 +38,11 @@ import {
   type GridPanelId,
 } from "@/lib/calculator-grid";
 import { loadStoredLayouts, onLayoutReset, saveLayouts } from "@/lib/calculator-layout";
-import { STORAGE_KEYS } from "@/lib/storage-keys";
+import { CALCULATOR_TAB_PANELS, CalculatorTab } from "@/lib/calculator-tab";
+import { leafKey, STORAGE_KEYS } from "@/lib/storage-keys";
+import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
+import { useRetainedState } from "@/lib/hooks/use-retained-state";
 import {
   DEFAULT_PROFILE_SETTING,
   getComposedRanges,
@@ -57,6 +62,10 @@ import { STATE_VAL, STATE_SET } from "@/lib/util";
  * Panels stay put until the header's Edit layout is pressed. While editing, each can be moved
  * by its grip and resized horizontally and vertically; Done or Esc ends it.
  *
+ * On a phone the panels take turns in tabs instead, each filling the screen and scrolling inside.
+ * There is no grid there, and the other tabs' panels stay mounted, so how they're set stays too.
+ * Crossing between the two layouts mounts the panels afresh, keeping only what is held here.
+ *
  * `RecipeEditor`'s slot toggle opens on the slot retained for it, default 0 ('Recipe'). Loading
  * a recipe into a slot from another route sets it first, see `useOpenCalculator`.
  */
@@ -72,6 +81,19 @@ export function CalculatorView() {
 
   // Moving and resizing is off until the header's Edit layout turns it on.
   const { editingLayout: editing } = useNavbarContext();
+
+  const id = useId();
+  const isNarrow = useIsNarrow();
+  const [tab, setTab] = useRetainedState<CalculatorTab>(
+    leafKey(STORAGE_KEYS.calculatorTabs, "tab"),
+    CalculatorTab.Recipe,
+  );
+  // The panel each tab was last switched to, by tab; one that never was shows its first
+  const [pickedPanels, setPickedPanels] = useRetainedState<
+    Partial<Record<CalculatorTab, GridPanelId>>
+  >(leafKey(STORAGE_KEYS.calculatorTabs, "panels"), {});
+  const tabPanels = CALCULATOR_TAB_PANELS[tab];
+  const shownPanel = pickedPanels[tab] ?? tabPanels[0].value;
 
   const recipeCtxState = useState(() => makeEmptyRecipeContext());
   const [recipeContext, setRecipeContext] = recipeCtxState;
@@ -159,7 +181,7 @@ export function CalculatorView() {
   const breakpoint = getBreakpointFromWidth(GRID_BREAKPOINTS, width);
   const layout = layouts[breakpoint] ?? [];
 
-  /** Each grid panel, in render order */
+  /** Each panel, in render order */
   // prettier-ignore
   const panels: Record<GridPanelId, ReactNode> = {
     "recipe":      <RecipeEditorPanel {...recipeEditorPanelProps} />,
@@ -171,12 +193,44 @@ export function CalculatorView() {
     "overview":    <PropertiesOverviewPanel {...overviewPanelProps} />,
   };
 
+  const panelEntries = Object.entries(panels) as [GridPanelId, ReactNode][];
+
   return (
     <div
       ref={containerRef}
       className={`page-gutters page-margins calculator-grid ${editing ? "layout-editing" : ""}`}
     >
-      {mounted && gridDebug && (
+      {isNarrow && (
+        // Server-rendered as if narrow, so this hides the tabs on wider screens until hydration
+        <div className="page-fill flex flex-col gap-3 md:hidden">
+          <TabBar
+            id={id}
+            value={tab}
+            onChange={setTab}
+            tabs={Object.values(CalculatorTab).map((value) => ({ value }))}
+            ariaLabel="Calculator"
+          />
+          <div {...tabPanelProps(id, tab)} className="tab-panel flex min-h-0 flex-1 flex-col gap-3">
+            {tabPanels.length > 1 && (
+              <SegmentedToggle
+                value={shownPanel}
+                onChange={(panel) => setPickedPanels((prev) => ({ ...prev, [tab]: panel }))}
+                options={tabPanels}
+                ariaLabel={tab}
+                surface="raised"
+                className="*:h-9 *:flex-1 *:justify-center"
+              />
+            )}
+            {mounted &&
+              panelEntries.map(([i, panel]) => (
+                <div key={i} className={i === shownPanel ? "min-h-0 flex-1" : "hidden"}>
+                  {panel}
+                </div>
+              ))}
+          </div>
+        </div>
+      )}
+      {!isNarrow && mounted && gridDebug && (
         <GridDebugBar
           breakpoint={breakpoint}
           cols={GRID_COLS[breakpoint]}
@@ -184,7 +238,7 @@ export function CalculatorView() {
           layout={layout}
         />
       )}
-      {mounted && (
+      {!isNarrow && mounted && (
         <ResponsiveGridLayout
           breakpoints={GRID_BREAKPOINTS}
           width={width}
@@ -197,7 +251,7 @@ export function CalculatorView() {
           dragConfig={{ enabled: editing, handle: ".drag-handle" }}
           resizeConfig={{ enabled: editing }}
         >
-          {(Object.entries(panels) as [GridPanelId, ReactNode][]).map(([i, panel]) => (
+          {panelEntries.map(([i, panel]) => (
             <div key={i}>
               {panel}
               {gridDebug && <GridDebugLabel i={i} layout={layout} />}

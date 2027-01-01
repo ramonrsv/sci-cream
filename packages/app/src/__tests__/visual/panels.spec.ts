@@ -44,6 +44,7 @@ import {
   goToPageAndPasteRecipes,
   parkCursor,
   presetBalancingTargets,
+  showCalculatorPanel,
   waitForRecipeEditorHydrationReady,
 } from "@/__tests__/e2e/util";
 import { captureFullContent } from "@/__tests__/visual/util";
@@ -222,6 +223,7 @@ const FPD_RANGE_LABELS: Record<ChartRange, string> = {
 /** Paste the recipes, then locate the Freezing Curves panel and scroll it into view */
 async function goToFpdGraphPanel(page: Page, browserName: string, recipeIds: RecipeID[]) {
   await goToPageAndPasteRecipes(page, browserName, recipeIds);
+  await showCalculatorPanel(page, "fpd-graph");
   const panel = await locatePanelAndExpectVisible(page, "#fpd-graph-panel");
   await panel.scrollIntoViewIfNeeded();
   return panel;

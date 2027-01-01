@@ -139,6 +139,11 @@ outlined, and you can:
 - press **Reset** to go back to the default layout, after confirming;
 - press **Done**, or Esc, to finish.
 
-The calculator has a layout for each range of window widths, from one column on a phone to four
-across on a wide screen, and keeps each one you arrange in your browser. A panel too small for its
-content scrolls.
+The calculator has a layout for each range of window widths, up to four panels across on a wide
+screen, and keeps each one you arrange in your browser. A panel too small for its content scrolls.
+
+## On a phone
+
+A phone shows one panel at a time, filling the screen, with five tabs above it: **Recipe**,
+**Overview**, **Balance**, **Charts** and **Tables**. Charts switches between Compare and Freezing
+Curves, and Tables between Properties and Breakdown. There is no layout to arrange there.

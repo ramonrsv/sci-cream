@@ -132,7 +132,7 @@ test.describe("Session Resources", () => {
       const elements = await getRecipeUpdateCheckElements(page, recipeId);
       await expect(elements.ingName).toHaveText(expected.ingName);
       await expect(elements.ingQtyInput).toHaveValue(expected.ingQty);
-      await expect(elements.propServingTemp).toBeVisible();
+      await expect(elements.propServingTemp).toBeAttached();
       await expect(elements.propServingTemp).not.toHaveText(expected.servingTemp);
     }
     const pasteTime = Date.now() - stallStart;

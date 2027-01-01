@@ -20,6 +20,7 @@ export const STORAGE_KEYS = {
   sidebarPinned: "sidebar-pinned",
   calculatorLayouts: "calculator-layouts",
   calculatorProfile: "calculator-profile",
+  calculatorTabs: "calculator-tabs", // Root of its phone tabs: retained :tab | :panels
   groupBy: "group-by",
   batchSize: "batch-size", // Set in the recipe editor, kept by Balance
   ingredientSpecShownAs: "ingredient-spec-shown-as", // List or JSON, for every ingredient's details

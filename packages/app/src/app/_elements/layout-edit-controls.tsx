@@ -19,6 +19,7 @@ function resetLayout() {
 /**
  * The header's calculator layout buttons: Edit layout at rest, which lets panels be moved and
  * resized, then Reset and Done while editing. A divider separates them from the buttons after.
+ * A phone has none of them, as its panels are in tabs.
  */
 export function LayoutEditControls({
   editing,
@@ -31,7 +32,7 @@ export function LayoutEditControls({
     <>
       {editing ? (
         <>
-          <span className="text-txt-sec mr-1 hidden items-center gap-1.5 text-sm font-medium sm:flex">
+          <span className="text-txt-sec mr-1 flex items-center gap-1.5 text-sm font-medium">
             <span className="size-1.75 rounded-full bg-blue-500" aria-hidden />
             Editing layout
           </span>
@@ -44,7 +45,7 @@ export function LayoutEditControls({
             onClick={resetLayout}
           >
             <RotateCcw size={LAYOUT_EDIT_ICON_SIZE} aria-hidden />
-            <span className="hidden sm:inline">Reset</span>
+            Reset
           </button>
           <button
             type="button"
@@ -55,7 +56,7 @@ export function LayoutEditControls({
             onClick={() => onEditingChange(false)}
           >
             <Check size={LAYOUT_EDIT_ICON_SIZE} strokeWidth={2.5} aria-hidden />
-            <span className="hidden sm:inline">Done</span>
+            Done
           </button>
         </>
       ) : (
@@ -68,7 +69,7 @@ export function LayoutEditControls({
           onClick={() => onEditingChange(true)}
         >
           <LayoutDashboard size={LAYOUT_EDIT_ICON_SIZE} aria-hidden />
-          <span className="hidden sm:inline">Edit layout</span>
+          Edit layout
         </button>
       )}
       <span className="header-divider" aria-hidden />
