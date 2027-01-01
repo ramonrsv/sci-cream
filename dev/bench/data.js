@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782107262,
+  "lastUpdate": 1798782140042,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1068658,6 +1068658,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static CSS (gzip)",
             "value": 22.09,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8141f09c1746e06fd54e6c1bd11c7349c277180c",
+          "message": "Show the calculator's panels as tabs on phones\n\nThe calculator stacked its seven panels in one column on a phone, over\nfive screens of scrolling. They now take turns in five tabs, Recipe,\nOverview, Balance, Charts and Tables, each filling the screen and\nscrolling inside. Charts switches between Compare and Freezing Curves,\nand Tables between Properties and Breakdown. Wider screens look the\nsame as before.\n\nThe tab, and the panel picked in Charts and in Tables, stay through a\nvisit to another page, but not a reload.\n\nOn a phone the panels sit in a plain box, outside the grid, and those\nof the other tabs stay mounted, so how they're set stays. Crossing\n768 px, as by turning the phone, mounts the panels afresh. The recipes,\nthe targets and the tab stay.\n\nWith one panel at a time there is no layout to arrange, so Edit layout\nis gone below 768 px, along with its phone styles.\n\nIn the browser tests, the helpers that work a panel first show it,\nwith the new `showCalculatorPanel`, and `showSidebarItems` now works\nat phone width with a mouse too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T22:39:59-05:00",
+          "tree_id": "d31ee697eaf21066c504fce1c4cdaf2af2b7f5da",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8141f09c1746e06fd54e6c1bd11c7349c277180c"
+        },
+        "date": 1798782138715,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 876.15,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1043.63,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 851.08,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1018.55,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 900,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1067.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 820.02,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.5,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.64,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.11,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1309.99,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 22.05,
             "unit": "KB"
           },
           {
