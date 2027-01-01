@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798788434406,
+  "lastUpdate": 1798788441291,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1140041,6 +1140041,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "54.36",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c1ef7e5fde8ea8829508e21cddd7019898bc8b05",
+          "message": "Drop values from the sweetener chart's alt text\n\nThey repeated the constants that the chart is drawn from, so a change to\none would have left the text behind. It gives their order instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:08:58-05:00",
+          "tree_id": "ddcb674dc469adee9d5164a179b40ca3b38c0f7d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c1ef7e5fde8ea8829508e21cddd7019898bc8b05"
+        },
+        "date": 1798788424184,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 77.24,
+            "range": "7.16",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.05,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19,
+            "range": "4.82",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 153,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 153,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.21,
+            "range": "7.28",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.09,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6596.2,
+            "range": "14.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.25,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6744,
+            "range": "27.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7531.1,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.3,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4680,
+            "range": "3.27",
             "unit": "ms"
           }
         ]
