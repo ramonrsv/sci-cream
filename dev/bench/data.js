@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798826968276,
+  "lastUpdate": 1798826973676,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1174240,6 +1174240,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/e9bf925a6201e3bb1c7db249cf2169bd0fd93d01"
         },
         "date": 1798825225663,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1f5a5252c2f5e206dea1b21e5ea898e5a33b7333",
+          "message": "Update the home page's visual snapshots\n\nThe release of sci-cream 0.0.10, c7deb3166, missed them. The footer's\nrelease badge is masked in the screenshots, but the version is a digit\nlonger than 0.0.9, which widens the mask and fails the visual tests in\nCI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:01:55-05:00",
+          "tree_id": "378d7be38371414480bbb274e41ea0235ca526a8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1f5a5252c2f5e206dea1b21e5ea898e5a33b7333"
+        },
+        "date": 1798826972613,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
