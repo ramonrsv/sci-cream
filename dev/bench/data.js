@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827702431,
+  "lastUpdate": 1798827820226,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -997524,6 +997524,65 @@ window.BENCHMARK_DATA = {
             "range": "±0.45%",
             "unit": "ops/sec",
             "extra": "96 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd5f27f8b87bb9341c279f71c4dcddb3ddf60607",
+          "message": "Add reference benchmarks to the Rust suite\n\nCI's timings move by about 25% between runs of the same code, as\neach job gets one of several CPU models. The benchmark page can\nscale a suite by its `reference/` benchmarks, whose code never\nchanges, so their timings tell how fast the runner is.\n\nAdd four, as no CPU is faster by the same factor at everything:\nfloating-point math, copies of large structs, allocations and\nhashing, and a sort, for branches that are hard to predict. They\nadd about a minute to the CI job. Once CI has stored about 30\nruns, those that don't help can go.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "9086b95dccf21c492d9c874e0383b5be2bbfdbe2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd5f27f8b87bb9341c279f71c4dcddb3ddf60607"
+        },
+        "date": 1798827818993,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45808,
+            "range": "±1.07%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 431701,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 32559,
+            "range": "±0.51%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 795849,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
