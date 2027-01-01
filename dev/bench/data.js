@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798839518115,
+  "lastUpdate": 1798839538175,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1096773,6 +1096773,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "/docs/[...slug] first-load JS (gzip)",
             "value": 989.12,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1310.75,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 22.14,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe4989a24b49ec242549a0b3f31efd5d8c28b835",
+          "message": "Balance cocoa by target in the Balancing guide\n\nThe page's example locked the cocoa powder as a flavoring, but Cocoa\nSNF measures cocoa, so a chocolate recipe should set a target for it.\nLocks are for flavorings no property measures, like vanilla extract.\n\n\"Locks and priorities\" is now two sections. The first says which\nflavorings take a target and which a lock: with a Cocoa SNF target\nalone, every target is within 5% but the vanilla extract goes from 6 g\nto about 25 g. Nut pastes and liqueurs move from locks to targets too,\nas Nut SNF and ABV measure them. The second keeps the Solids example.\n\nThe problem the example shows now leads straight into its solution,\nwith the paragraph that came between them moved above it. Also name\nthe Cocoa SNF row as the panel does, not \"cocoa solids\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:57:09-05:00",
+          "tree_id": "63754b9ad3c07839ffedfefce2f998b4562fac6f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe4989a24b49ec242549a0b3f31efd5d8c28b835"
+        },
+        "date": 1798839536781,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 876.38,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1043.86,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 851.14,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1018.62,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 900.25,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1067.72,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 820.04,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.51,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.13,
             "unit": "KB"
           },
           {
