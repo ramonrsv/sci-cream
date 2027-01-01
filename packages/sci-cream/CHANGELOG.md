@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+## [0.0.10] - 2027-01-01
+
 ### Added
 
 - Acceptable property ranges by profile, for ice cream, gelato, frozen yogurt, sherbet, and sorbet:
@@ -447,7 +449,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- next-url -->
 
-[Unreleased]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.9...HEAD
+[Unreleased]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.10...HEAD
+[0.0.10]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.9...sci-cream-v0.0.10
 [0.0.9]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.8...sci-cream-v0.0.9
 [0.0.8]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.7...sci-cream-v0.0.8
 [0.0.7]: https://github.com/ramonrsv/sci-cream/compare/sci-cream-v0.0.6...sci-cream-v0.0.7
