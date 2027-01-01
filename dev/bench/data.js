@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798837776307,
+  "lastUpdate": 1798837781623,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1187942,6 +1187942,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c96f091b573efa63375cb6f96dbb3420f381692c"
         },
         "date": 1798837276874,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "658d79ed0338733802e22bd183260ccc1e1b163f",
+          "message": "Start each editor benchmark loop with no recipe\n\nSince 44e3c2f3 the editor stores its recipes as a page is left, so each\nloop of these benchmarks began with the recipe of the one before, and\nthe result it waits for already shown. Quantity input and recipe paste\nseemed to get 3-4x faster, timing little but the check itself.\n\nRemove the stored recipes as each page loads, in the five benchmarks\nthat edit a recipe and expect to start from an empty editor. Expect the\nquantity and paste timings to return to what they were before 44e3c2f3.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:44:33-05:00",
+          "tree_id": "0476a8e24b7d9a37f775f70a0c171d1c5edc5abb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/658d79ed0338733802e22bd183260ccc1e1b163f"
+        },
+        "date": 1798837780640,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
