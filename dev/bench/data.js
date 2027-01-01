@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798793056062,
+  "lastUpdate": 1798793061316,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1207841,6 +1207841,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.34,
             "range": "0.16",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d396b4776ec346cc1836b595f6f3e51aa0943baa",
+          "message": "Let long recipe comments go in share links\n\nSaved recipe comments and batch notes have no length cap, but a\nshare link refused comments or notes over 2,000 characters, so the\ndialog offered a link that opened with an error. Only the link's\nsize caps bound them now, and links already sent keep opening.\n\nBoth share dialogs now check each link they build as the viewer\nwould, and say why in place of one that wouldn't open: a recipe or\nchecklist too big for a link, or a name, title or version label\npast its cap.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T03:27:58-05:00",
+          "tree_id": "048b02a0110ac5e937aa40fda6025b91017c697a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d396b4776ec346cc1836b595f6f3e51aa0943baa"
+        },
+        "date": 1798793060372,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 24.06,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 23.39,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 47.27,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.89,
+            "range": "0.18",
             "unit": "x"
           }
         ]
