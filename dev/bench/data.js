@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829970947,
+  "lastUpdate": 1798829977004,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1181150,6 +1181150,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/c8e4cbe66a46166155656668ea3d59cf4f82346c"
         },
         "date": 1798829377723,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "edbf068e37d8263b3013461835273b099b0ee427",
+          "message": "Add reference benchmarks to the web vitals suite\n\nThey're those of the e2e suite, run in a blank page by the same\nmeasureReferences. This suite needs its own, as its CI job runs on\na different machine and writes its own results file, so the\nbenchmark page can take that runner's speed out of its timings.\n\nThey add a few seconds to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "cf35eaa1fde9d2b4cf3fbbecff691362e5dbd8f5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/edbf068e37d8263b3013461835273b099b0ee427"
+        },
+        "date": 1798829975748,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
