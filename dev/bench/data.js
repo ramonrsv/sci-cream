@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798828310127,
+  "lastUpdate": 1798828317040,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1177660,6 +1177660,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/bd5f27f8b87bb9341c279f71c4dcddb3ddf60607"
         },
         "date": 1798827928749,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "aee13a9438c8af5f704d2ad779e5ccdc3f243d0d",
+          "message": "Add reference benchmarks to the crate's JS suite\n\nLike the Rust suite's, their code uses none of the package's and\nnever changes, so the benchmark page can take each CI runner's\nspeed out of the suite's other timings by them. They're the same\nfour: floating-point math, copies of objects, allocations and\nhashing, and a sort.\n\nThey run first, as the suite shares one process, where the other\nbenchmarks' garbage and optimized code could affect them. They\nadd about 25 s to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "7bb35f86e0a23b439e1d9edeb800191310cb2a2e",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/aee13a9438c8af5f704d2ad779e5ccdc3f243d0d"
+        },
+        "date": 1798828316040,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
