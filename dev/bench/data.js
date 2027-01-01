@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798839538175,
+  "lastUpdate": 1798839543947,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1189453,6 +1189453,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/658d79ed0338733802e22bd183260ccc1e1b163f"
         },
         "date": 1798837780640,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "fe4989a24b49ec242549a0b3f31efd5d8c28b835",
+          "message": "Balance cocoa by target in the Balancing guide\n\nThe page's example locked the cocoa powder as a flavoring, but Cocoa\nSNF measures cocoa, so a chocolate recipe should set a target for it.\nLocks are for flavorings no property measures, like vanilla extract.\n\n\"Locks and priorities\" is now two sections. The first says which\nflavorings take a target and which a lock: with a Cocoa SNF target\nalone, every target is within 5% but the vanilla extract goes from 6 g\nto about 25 g. Nut pastes and liqueurs move from locks to targets too,\nas Nut SNF and ABV measure them. The second keeps the Solids example.\n\nThe problem the example shows now leads straight into its solution,\nwith the paragraph that came between them moved above it. Also name\nthe Cocoa SNF row as the panel does, not \"cocoa solids\".\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T15:57:09-05:00",
+          "tree_id": "63754b9ad3c07839ffedfefce2f998b4562fac6f",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/fe4989a24b49ec242549a0b3f31efd5d8c28b835"
+        },
+        "date": 1798839542808,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
