@@ -108,10 +108,11 @@ This component is tracked in [`field@Stabilizers::cornstarch`].
 
 **Tapioca starch**, a polysaccharide derived from cassava root, is a common stabilizer. Tapioca
 starch has similar properties to cornstarch, but with various advantages. It hydrates at a lower
-temperature than cornstarch - 60°C (140°F) vs 95°C (203°F). It can absorb more water than
-cornstarch, and so can be used at lower concentrations, it performs better in the freeze-thaw cycle,
-and it doesn't lose strength when frozen. It is typically used in concentrations of 0.5% by weight
-(Cree, 2017, Tapioca Starch, p. 71)[^6], (Raphaelson, 2023, January)[^37], (Chin, 2024)[^40].
+temperature than cornstarch, 52-64°C (126-147°F) vs 62-70°C (144-158°F) (Belitz et al., 2009, Table
+4.24, p. 317)[^17]. It can absorb more water than cornstarch, and so can be used at lower
+concentrations, it performs better in the freeze-thaw cycle, and it doesn't lose strength when
+frozen. It is typically used in concentrations of 0.5% by weight (Cree, 2017, Tapioca Starch,
+p. 71)[^6], (Raphaelson, 2023, January)[^37], (Chin, 2024)[^40].
 
 Tapioca starch generally gives better flavor release than custard, but not as good as gums
 (Raphaelson, 2023, January)[^37].
@@ -155,8 +156,8 @@ The strength of gelatin available on the market can vary significantly, so it ma
 trial and error to find the right concentration for a formulation. A common starting point is 0.4%
 by weight (Cree, 2017, Gelatin, p. 76)[^6]. Gelatin hydrates when cooked to a temperature of 60°C
 (140°F) or higher. This is not a problem for ice cream formulations, which are typically heated to
-at least 71°C (160°F), but it presents complications for no-cook formulations, particularly
-sorbets (Raphaelson, 2023, January)[^37].
+at least 68°C (155°F) (Goff & Hartel, 2025, Table 6.1, p. 176)[^20], but it presents complications
+for no-cook formulations, particularly sorbets (Raphaelson, 2023, January)[^37].
 
 This component is tracked in [`field@Stabilizers::gelatin`].
 
@@ -182,8 +183,8 @@ reduce or prevent wheying off (Clarke, 2004, p. 51, 145)[^4], (Goff & Hartel, 20
 ice cream?")[^42].
 
 Another issue with LBG is its poor solubility in water, requiring high temperatures to fully
-dissolve. Most varieties of LBG require heating above 80°C (176°F) to fully hydrate, which is
-higher than ideal for many ice cream processes, although some varieties can hydrate at lower
+dissolve. Most varieties of LBG require heating above 80-85°C (176-185°F) to fully hydrate, which
+is higher than ideal for many ice cream processes, although some varieties can hydrate at lower
 temperatures. This makes LBG largely incompatible with no-cook formulations, particularly sorbets
 (Clarke, 2004, p. 52)[^4], (Raphaelson, 2023, January)[^37].
 
@@ -258,9 +259,9 @@ stabilizers used in ice cream?")[^42].
 Carrageenans are almost exclusively used in combination with other stabilizers, usually Locust
 Bean Gum and Guar Gum, due to their synergistic effects (Clarke, 2004, p. 51, 145)[^4], (Goff &
 Hartel, 2025, p. 80)[^20], (Raphaelson, 2023, January)[^37]. As such, a recommended concentration
-of Carrageenans along has little practical meaning, but for the purposes of calculating relative
-strength, 0.25% by weight has been sited as a possible concentration for ice cream formulations
-(Cree, 2017, Carrageenans, p. 74)[^6].
+of Carrageenans alone has little practical meaning, but for the purposes of calculating relative
+strength, 0.25% by weight has been cited as a possible concentration of iota Carrageenan for ice
+cream formulations (Cree, 2017, Carrageenans, p. 74)[^6].
 
 This component is tracked in [`field@Stabilizers::carrageenans`].
 

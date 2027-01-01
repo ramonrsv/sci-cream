@@ -111,8 +111,8 @@ pub const STABILIZER_STRENGTH_GUAR_GUM: f64 = 200.0;
 
 /// Stabilizer strength for Carrageenans, expressed as a percentage relative to a reference
 ///
-/// Carrageenans, with a recommended dosage of ~2.5g/kg, has a stabilizer strength of ~80 (Cree,
-/// 2017, Carrageenans, p. 74)[^6].
+/// Iota carrageenan, with a recommended dosage of ~2.5g/kg, has a stabilizer strength of ~80 (Cree,
+/// 2017, Carrageenans, p. 74)[^6], taken here for all carrageenans.
 #[doc = include_str!("../../docs/references/index/6.md")]
 pub const STABILIZER_STRENGTH_CARRAGEENANS: f64 = 80.0;
 
