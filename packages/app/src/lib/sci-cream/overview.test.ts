@@ -12,17 +12,24 @@ import {
   HARDNESS_SCALE_MARKS,
   HARDNESS_TRACK,
   HARDNESS_ZONES,
+  OVERVIEW_CORE_PROPERTIES,
   STATUS_COUNT_WORDS,
   countStatuses,
   getHardnessZone,
+  getOverviewAutoKeys,
+  gradeProperty,
   hardnessReadingTemp,
   isGradableRange,
   rangeStatus,
 } from "@/lib/sci-cream/overview";
+import { roundToCompositionValueFormat } from "@/lib/comp-value-format";
+import { makeEmptyRecipe } from "@/lib/recipe/recipe";
 import { getComposedRanges } from "@/lib/sci-cream/profile";
 import { Color } from "@/lib/styles/colors";
 import { verifyDefined } from "@/lib/util";
 
+import { RecipeID } from "@/__tests__/assets";
+import { ICE_CREAM_RANGES, makeMockRecipe } from "@/__tests__/unit/util";
 import { WASM_BRIDGE } from "@/__tests__/util";
 
 const WITH_IDEAL: PropRange = { acceptable: { min: 10, max: 20 }, ideal: { min: 13, max: 17 } };
@@ -105,6 +112,89 @@ describe("rangeStatus without a range", () => {
       word: "No range",
       short: "No range",
     });
+  });
+});
+
+describe("gradeProperty", () => {
+  it("grades a property's value, rounded as displayed, against its range", () => {
+    const { mixProperties } = makeMockRecipe(RecipeID.Main);
+    const value = roundToCompositionValueFormat(getMixProperty(mixProperties, PropKey.POD));
+    const range = ICE_CREAM_RANGES.get(PropKey.POD);
+    expect(gradeProperty(mixProperties, PropKey.POD, ICE_CREAM_RANGES)).toEqual({
+      propKey: PropKey.POD,
+      range,
+      value,
+      status: rangeStatus(value, range),
+    });
+  });
+
+  it("leaves a property without a range ungraded", () => {
+    const { mixProperties } = makeMockRecipe(RecipeID.Main);
+    const { range, status } = gradeProperty(mixProperties, PropKey.Water, ICE_CREAM_RANGES);
+    expect(range).toBeUndefined();
+    expect(status.color).toBe(Color.GraphGray);
+  });
+});
+
+describe("getOverviewAutoKeys", () => {
+  const main = makeMockRecipe(RecipeID.Main);
+
+  /** A range `key`'s value in the main recipe falls within, `offset` moving it off the value */
+  const rangeAround = (key: PropKey, offset = 0): [PropKey, PropRange] => {
+    const value = getMixProperty(main.mixProperties, key) + offset;
+    return [key, { acceptable: { min: value - 1, max: value + 1 }, ideal: null }];
+  };
+
+  const autoKeys = (...ranges: [PropKey, PropRange][]) => [
+    ...getOverviewAutoKeys(main, new Map(ranges)),
+  ];
+
+  it("shows a core property in range, and leaves out any other", () => {
+    expect(
+      autoKeys(
+        rangeAround(PropKey.Lactose),
+        rangeAround(PropKey.MSNF),
+        rangeAround(PropKey.TotalSNF),
+        rangeAround(PropKey.TotalFats),
+      ),
+    ).toEqual([PropKey.MSNF, PropKey.TotalFats]);
+  });
+
+  it("shows any property off its range, in the ranges' order", () => {
+    expect(
+      autoKeys(
+        rangeAround(PropKey.Lactose, 10),
+        rangeAround(PropKey.MSNF),
+        rangeAround(PropKey.TotalSNF, -10),
+        rangeAround(PropKey.TotalFats, 10),
+      ),
+    ).toEqual([PropKey.Lactose, PropKey.MSNF, PropKey.TotalSNF, PropKey.TotalFats]);
+  });
+
+  it("shows a property in range but off its ideal band", () => {
+    const [key, { acceptable }] = rangeAround(PropKey.Lactose);
+    const ideal = { min: acceptable.min, max: acceptable.min + 0.5 };
+    expect(autoKeys([key, { acceptable, ideal }])).toEqual([key]);
+  });
+
+  it("leaves out a core property the recipe has none of, unless that is off", () => {
+    expect(getMixProperty(main.mixProperties, PropKey.NutSNF)).toBe(0);
+    const from = (min: number): PropRange => ({ acceptable: { min, max: 8 }, ideal: null });
+    expect(autoKeys([PropKey.NutSNF, from(0)])).toEqual([]);
+    expect(autoKeys([PropKey.NutSNF, from(2)])).toEqual([PropKey.NutSNF]);
+  });
+
+  it("leaves out an off Egg Fat beside an off Yolk Solids, and shows it alone", () => {
+    const eggFat = rangeAround(PropKey.EggFat, 10);
+    expect(autoKeys(rangeAround(PropKey.YolkSolids, 10), eggFat)).toEqual([PropKey.YolkSolids]);
+    expect(autoKeys(rangeAround(PropKey.YolkSolids), eggFat)).toContain(PropKey.EggFat);
+  });
+
+  it("shows the core properties with a range for an empty recipe", () => {
+    const empty = makeEmptyRecipe(0);
+    expect([...getOverviewAutoKeys(empty, ICE_CREAM_RANGES)]).toEqual(
+      [...ICE_CREAM_RANGES.keys()].filter((key) => OVERVIEW_CORE_PROPERTIES.has(key)),
+    );
   });
 });
 

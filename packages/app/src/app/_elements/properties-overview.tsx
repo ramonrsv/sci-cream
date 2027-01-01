@@ -5,7 +5,6 @@ import { ReactNode } from "react";
 import {
   CurveKey,
   PropKey,
-  getMixProperty,
   getMixScopePropKeys,
   groupEnabledKeys,
   isPropKeyQuantity,
@@ -36,9 +35,11 @@ import { isRecipeEmpty, type RecipeSummary } from "@/lib/recipe/recipe";
 import {
   STATUS_COUNT_WORDS,
   countStatuses,
+  getOverviewAutoKeys,
+  gradeProperty,
   hardnessReadingTemp,
   isGradableRange,
-  rangeStatus,
+  type GradedProperty,
   type RangeStatus,
 } from "@/lib/sci-cream/overview";
 import { profileSummary, resolveProfile } from "@/lib/sci-cream/profile";
@@ -51,17 +52,7 @@ import { STATE_VAL } from "@/lib/util";
  * beside a meter of its range, where it has one. Off its ideal, the tile takes a faint tint of its
  * status color and the value its ink; the status in full shows in the tile's tooltip.
  */
-function OverviewTile({
-  propKey,
-  range,
-  value,
-  status,
-}: {
-  propKey: PropKey;
-  range: PropRange | undefined;
-  value: number | undefined;
-  status: RangeStatus;
-}) {
+function OverviewTile({ propKey, range, value, status }: GradedProperty) {
   const ungraded = status.color === Color.GraphGray;
   const quiet = ungraded || status.color === Color.GraphGreen;
   const name = prop_key_as_med_str(propKey);
@@ -206,18 +197,23 @@ const TILE_GRID =
   "grid min-h-0 flex-1 grid-cols-[repeat(auto-fill,minmax(145px,1fr))] content-start gap-1.5 " +
   "overflow-y-auto scrollbar-gutter-stable px-3 pt-2 pb-3 text-sm";
 
-/** The filters the overview offers: auto, the properties the profile ranges, or a custom pick */
-const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Custom] = [KeyFilter.Auto, KeyFilter.Custom];
+/** The filters the overview offers: auto, every property the profile ranges, or a custom pick */
+const OVERVIEW_KEY_FILTERS: [KeyFilter.Auto, KeyFilter.Ranged, KeyFilter.Custom] = [
+  KeyFilter.Auto,
+  KeyFilter.Ranged,
+  KeyFilter.Custom,
+];
 
 /**
  * The main recipe's overview. Its header holds `toolbarPrefix`, such as a panel's drag handle, its
- * name, a gear opening which properties to show (on auto those the profile gives a range, in the
- * profile's order), then a chip of the issues composing the profile's ranges, if any. Under it, the
- * profile the recipe is graded against folds down to a summary: one the reader sets, or a recipe's
- * own, shown read-only. Then, where the profile ranges the serving temperature, the recipe's
- * hardness at the middle of that range, among zones from soft to hard; a row counting the
- * properties at each status; and a tile per property, with its value, status and range meter, as
- * many across as fit; a property picked without a range shows its value alone, ungraded.
+ * name, a gear opening which properties to show (on auto those {@link getOverviewAutoKeys} picks of
+ * the ones the profile gives a range, in the profile's order), then a chip of the issues composing
+ * the profile's ranges, if any. Under it, the profile the recipe is graded against folds down to a
+ * summary: one the reader sets, or a recipe's own, shown read-only. Then, where the profile ranges
+ * the serving temperature, the recipe's hardness at the middle of that range, among zones from soft
+ * to hard; a row counting the properties at each status; and a tile per property, with its value,
+ * status and range meter, as many across as fit; a property picked without a range shows its value
+ * alone, ungraded.
  *
  * `trailing` goes at the header line's right end, such as a recipe page's toggle to the table.
  * `profileDefaultOpen` says whether the profile starts unfolded, as it does by default.
@@ -242,33 +238,28 @@ export function PropertiesOverviewView({
   profileDefaultOpen?: boolean;
   persistKey?: string;
 }) {
-  const ranged = (key: PropKey) => ranges.has(key);
+  const autoKeys = getOverviewAutoKeys(main, ranges);
+  const autoHeuristic = (key: PropKey) => autoKeys.has(key);
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
   const { keyFilterState, selectedKeysState, supportedKeyFilters } = useKeyFilterState(persistKey, {
-    defaultSelected: new Set(ranges.keys()),
+    defaultSelected: autoKeys,
     getKeys: getMixScopePropKeys,
     supportedKeyFilters: OVERVIEW_KEY_FILTERS,
   });
-  const auto = keyFilterState[STATE_VAL] === KeyFilter.Auto;
-  const keys = auto
-    ? [...ranges.keys()]
-    : getEnabledKeys(
-        KeyFilter.Custom,
-        selectedKeysState[STATE_VAL],
-        getMixScopePropKeys,
-        () => false,
-      );
+  const keyFilter = keyFilterState[STATE_VAL];
+  const keys = getEnabledKeys(
+    keyFilter,
+    selectedKeysState[STATE_VAL],
+    // The profile's own, in its order; only a custom pick can hold others
+    keyFilter === KeyFilter.Custom ? getMixScopePropKeys : () => [...ranges.keys()],
+    () => false,
+    autoHeuristic,
+    (key) => ranges.has(key),
+  );
 
   const empty = isRecipeEmpty(main);
 
-  // Values are already % of the mix; grade them rounded, as the row shows and Balancing does.
-  const rows = empty
-    ? []
-    : keys.map((propKey) => {
-        const range = ranges.get(propKey);
-        const value = roundToCompositionValueFormat(getMixProperty(main.mixProperties, propKey));
-        return { propKey, range, value, status: rangeStatus(value, range) };
-      });
+  const rows = empty ? [] : keys.map((key) => gradeProperty(main.mixProperties, key, ranges));
 
   const graded = rows.flatMap(({ range }) => (range && isGradableRange(range) ? [range] : []));
 
@@ -294,8 +285,8 @@ export function PropertiesOverviewView({
         keyFilterState={keyFilterState}
         selectedKeysState={selectedKeysState}
         getKeys={getMixScopePropKeys}
-        defaultSelected={new Set(ranges.keys())}
-        autoHeuristic={ranged}
+        defaultSelected={autoKeys}
+        autoHeuristic={autoHeuristic}
         key_as_med_str={prop_key_as_med_str}
         orderKeys={orderKeys}
       />
@@ -307,7 +298,7 @@ export function PropertiesOverviewView({
       <PanelHeader
         title="Overview"
         toolbarPrefix={toolbarPrefix}
-        settings={{ content: settings, changed: !auto }}
+        settings={{ content: settings, changed: keyFilter !== KeyFilter.Auto }}
         trailing={trailing}
         fold={{
           label: "Profile",

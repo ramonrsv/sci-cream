@@ -1,6 +1,8 @@
-import type { PropRange } from "@workspace/sci-cream";
+import { PropKey, getMixProperty, type MixProperties, type PropRange } from "@workspace/sci-cream";
 import { fpd } from "@workspace/sci-cream/constants";
 
+import { roundToCompositionValueFormat } from "@/lib/comp-value-format";
+import { isRecipeEmpty, type RecipeSummary } from "@/lib/recipe/recipe";
 import { Color, getRangeColor } from "@/lib/styles/colors";
 
 /** Where a value sits in its range: the status color {@link getRangeColor} grades it, and why */
@@ -49,6 +51,79 @@ export function rangeStatus(value: number | undefined, range: PropRange | undefi
         ? { color, word: "Below range", short: "Too low" }
         : { color, word: "Above range", short: "Too high" };
   }
+}
+
+/** A property of a mix, graded against the range a profile gives it, if any */
+export interface GradedProperty {
+  propKey: PropKey;
+  range: PropRange | undefined;
+  /** The value, rounded as it's displayed */
+  value: number | undefined;
+  status: RangeStatus;
+}
+
+/** `propKey` of `mix` with its status in `ranges`, graded rounded, as shown, like in Balancing */
+export function gradeProperty(
+  mix: MixProperties,
+  propKey: PropKey,
+  ranges: ReadonlyMap<PropKey, PropRange>,
+): GradedProperty {
+  const range = ranges.get(propKey);
+  const value = roundToCompositionValueFormat(getMixProperty(mix, propKey));
+  return { propKey, range, value, status: rangeStatus(value, range) };
+}
+
+/** The properties the Overview shows on auto even in range; any other only when off */
+export const OVERVIEW_CORE_PROPERTIES: ReadonlySet<PropKey> = new Set([
+  PropKey.TotalFats,
+  PropKey.MilkFat,
+  PropKey.MSNF,
+  PropKey.TotalSolids,
+  PropKey.POD,
+  PropKey.Salt,
+  PropKey.StabilizersPerWater,
+  PropKey.EmulsifiersPerFat,
+  PropKey.ServingTemp,
+  PropKey.YolkSolids,
+  PropKey.CocoaSNF,
+  PropKey.NutSNF,
+  PropKey.Alcohol,
+]);
+
+/**
+ * The properties the Overview shows on auto, in the order of `ranges`, the profile's: each off its
+ * ideal band or range, and each of {@link OVERVIEW_CORE_PROPERTIES} the recipe has any of. An empty
+ * recipe, with nothing to grade, gets the core ones in `ranges`.
+ */
+export function getOverviewAutoKeys(
+  main: RecipeSummary,
+  ranges: ReadonlyMap<PropKey, PropRange>,
+): Set<PropKey> {
+  const ranged = [...ranges.keys()];
+  if (isRecipeEmpty(main)) {
+    return new Set(ranged.filter((key) => OVERVIEW_CORE_PROPERTIES.has(key)));
+  }
+
+  const graded = ranged.map((key) => gradeProperty(main.mixProperties, key, ranges));
+  const off = new Set(
+    graded
+      .filter(({ status: { color } }) => color !== Color.GraphGreen && color !== Color.GraphGray)
+      .map(({ propKey }) => propKey),
+  );
+
+  // @todo Remove once Egg Fat's range, calculated from Yolk Solids', is dropped from the crate
+  if (off.has(PropKey.YolkSolids)) off.delete(PropKey.EggFat);
+
+  const isPresent = (value: number | undefined) =>
+    value !== undefined && !Number.isNaN(value) && value !== 0;
+  return new Set(
+    graded
+      .filter(
+        ({ propKey, value }) =>
+          off.has(propKey) || (OVERVIEW_CORE_PROPERTIES.has(propKey) && isPresent(value)),
+      )
+      .map(({ propKey }) => propKey),
+  );
 }
 
 /**

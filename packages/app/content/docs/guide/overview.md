@@ -9,8 +9,8 @@ hardness, how many properties are in range, and a tile for each property."
 # Overview
 
 The Overview grades the recipe in the **Recipe** slot against a profile: the style of frozen
-dessert you're making, with its tier, base and flavors. Each property the profile gives a range
-gets a tile, with the recipe's value and where it sits in that range. The references aren't graded
+dessert you're making, with its tier, base and flavors. Each property shown gets a tile, with the
+recipe's value and where it sits in the range the profile gives it. The references aren't graded
 here; the other panels show them beside the recipe.
 
 ## The panel
@@ -31,10 +31,16 @@ here; the other panels show them beside the recipe.
 Here the chocolate recipe from the [calculator page](/docs/guide/calculator) is graded as Premium
 ice cream. Its fat is too high for Premium, and its solids a little low.
 
-The panel's one setting (A), **Properties**, chooses its tiles. **Auto** shows every property the
-profile gives a range, in the profile's order. **Custom** shows the ones you pick; a property the
-profile gives no range shows its value alone, marked **No range**.
-[Shared controls](/docs/guide/shared-controls#properties) describes both.
+The panel's one setting (A), **Properties**, chooses its tiles:
+
+- **Auto** shows the main properties, such as fats, MSNF, solids, POD and serving temperature, less
+  any the recipe has none of. The others the profile gives a range, such as lactose, show only when
+  they need a look: outside their ideal band, or out of range.
+- **Ranged** shows every property the profile gives a range.
+- **Custom** shows the ones you pick. A property the profile gives no range shows its value alone,
+  marked **No range**.
+
+[Shared controls](/docs/guide/shared-controls#properties) describes the setting on every panel.
 
 The profile (B) folds down to one line, such as "Ice Cream · Premium · Normal · Chocolate". Press
 the line to open the profile or fold it again; the panel remembers which.

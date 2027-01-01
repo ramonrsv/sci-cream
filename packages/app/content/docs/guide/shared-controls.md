@@ -74,13 +74,13 @@ again, the close button, or Esc to close the list.
 Each panel offers the settings that make sense for it, and only some of the choices in each. The
 table below lists them, the default first.
 
-| Panel      | Properties          | Units                   | Compared             |
-| ---------- | ------------------- | ----------------------- | -------------------- |
-| Overview   | Auto, Custom        |                         |                      |
-| Compare    | Auto, Custom        |                         |                      |
-| Balancing  | Auto, Custom        |                         | Off by: Rel, Abs     |
-| Properties | Active, All, Custom | Qty (%), Qty (g)        | Delta: Rel, Abs, Off |
-| Breakdown  | Active, All, Custom | Qty (g), Qty (%), Comp. |                      |
+| Panel      | Properties           | Units                   | Compared             |
+| ---------- | -------------------- | ----------------------- | -------------------- |
+| Overview   | Auto, Ranged, Custom |                         |                      |
+| Compare    | Auto, Custom         |                         |                      |
+| Balancing  | Auto, Custom         |                         | Off by: Rel, Abs     |
+| Properties | Active, All, Custom  | Qty (%), Qty (g)        | Delta: Rel, Abs, Off |
+| Breakdown  | Active, All, Custom  | Qty (g), Qty (%), Comp. |                      |
 
 Breakdown also has a **Recipe** setting, and [Compare](/docs/guide/compare#settings) has settings of
 its own for its bars. A recipe's page and an ingredient's page have some of these settings too, for
@@ -90,11 +90,13 @@ their properties and composition.
 
 **Properties** chooses which properties the panel shows:
 
-- **Auto** shows the properties that matter for the recipe. On the Overview, these are the
-  properties its profile gives a range. On Compare and Balancing, they are a standard set, less any
-  that no recipe has, so cocoa butter shows only when a recipe holds cocoa.
+- **Auto** shows the properties that matter for the recipe. On the Overview, these are the main
+  ones its profile gives a range, and any other that is off its range or ideal band. On Compare and
+  Balancing, they are a standard set, less any that no recipe has, so cocoa butter shows only when a
+  recipe holds cocoa.
 - **Active** shows every property that any recipe shown has, leaving out those that are zero.
 - **All** shows every property, zero or not.
+- **Ranged** shows every property the recipe's profile gives a range.
 - **Custom** shows the properties you pick.
 
 ### Custom properties

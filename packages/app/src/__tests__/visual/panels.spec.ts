@@ -976,7 +976,7 @@ test.describe("Visual Regression: Panels, Properties Chart Normalization Modes",
 
 /** The profiles the Overview tests grade Main against, picked for the statuses they give it */
 const OVERVIEW_PROFILES = {
-  // All four statuses: 12 good, 1 acceptable, 2 just out of range and 1 out of range, of 16.
+  // All four statuses on auto: 7 good, 1 acceptable, 2 just out of range and 1 out, of 11.
   iceCreamLight: { style: Style.IceCream, tier: IceCreamTier.Light, base: "auto", flavors: "auto" },
   // All four statuses again, on a style without a base, so the profile editor is a row shorter.
   frozenYogurt: { style: Style.FrozenYogurt, flavors: "auto" },
@@ -1014,6 +1014,16 @@ async function presetOverviewCustomKeys(page: Page, propKeys: PropKey[]) {
       localStorage.setItem(selectedKey, JSON.stringify(keys));
     },
     [`${root}:filter`, `${root}:selected`, propKeys.map(String)] as const,
+  );
+}
+
+/** Store the Overview's property filter before navigation */
+async function presetOverviewKeyFilter(page: Page, keyFilter: KeyFilter) {
+  await page.addInitScript(
+    ([k, filter]) => {
+      localStorage.setItem(k, JSON.stringify(filter));
+    },
+    [`${STORAGE_KEYS.propertiesOverviewPanelView}:filter`, keyFilter] as const,
   );
 }
 
@@ -1073,6 +1083,7 @@ test.describe("Visual Regression: Panels, Overview States", () => {
   });
 
   test("Overview all rows, scrolled through", async ({ page, browserName }) => {
+    await presetOverviewKeyFilter(page, KeyFilter.Ranged);
     const panel = await goToOverviewWithMain(page, browserName);
 
     const rows = panel.getByTestId("overview-rows");

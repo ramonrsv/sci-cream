@@ -20,6 +20,8 @@ export enum KeyFilter {
   Active = "Active",
   /// Show all keys regardless of value
   All = "All",
+  /// Show only keys that the mix's profile gives a range
+  Ranged = "Ranged",
   /// Show only keys that the user has manually selected
   Custom = "Custom",
 }
@@ -30,6 +32,7 @@ export enum KeyFilter {
  * - `All` — every key returned by `getKeys`
  * - `Auto` — keys passing `autoHeuristic`; throws without one
  * - `Active` — keys for which `isKeyEmpty` returns `false`
+ * - `Ranged` — keys passing `isKeyRanged`; throws without one
  * - `Custom` — only keys present in `selectedKeysState`
  */
 export function getEnabledKeys<Key>(
@@ -38,6 +41,7 @@ export function getEnabledKeys<Key>(
   getKeys: () => Key[],
   isKeyEmpty: (key: Key) => boolean,
   autoHeuristic?: (key: Key) => boolean,
+  isKeyRanged?: (key: Key) => boolean,
 ): Key[] {
   /** Returns `true` when the given key is in the current custom selection */
   const isKeySelected = (key: Key) => {
@@ -52,6 +56,9 @@ export function getEnabledKeys<Key>(
       return getKeys().filter((key) => autoHeuristic(key));
     case KeyFilter.Active:
       return getKeys().filter((key) => !isKeyEmpty(key));
+    case KeyFilter.Ranged:
+      verifyDefined(isKeyRanged, "KeyFilter.Ranged requires an isKeyRanged");
+      return getKeys().filter((key) => isKeyRanged(key));
     case KeyFilter.Custom:
       return getKeys().filter((key) => isKeySelected(key));
   }

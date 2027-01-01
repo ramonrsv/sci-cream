@@ -101,10 +101,28 @@ describe("getEnabledKeys", () => {
     expect(result).toEqual([]);
   });
 
+  it("returns keys passing isKeyRanged for KeyFilter.Ranged", () => {
+    const result = getEnabledKeys(
+      KeyFilter.Ranged,
+      new Set<TestKey>(),
+      getAllKeys,
+      isKeyEmpty,
+      autoHeuristic,
+      (key) => key === TestKey.Sugar || key === TestKey.Water,
+    );
+    expect(result).toEqual([TestKey.Sugar, TestKey.Water]);
+  });
+
   it("throws for KeyFilter.Auto without an autoHeuristic", () => {
     expect(() =>
       getEnabledKeys(KeyFilter.Auto, new Set<TestKey>(), getAllKeys, isKeyEmpty),
     ).toThrow("KeyFilter.Auto requires an autoHeuristic");
+  });
+
+  it("throws for KeyFilter.Ranged without an isKeyRanged", () => {
+    expect(() =>
+      getEnabledKeys(KeyFilter.Ranged, new Set<TestKey>(), getAllKeys, isKeyEmpty, autoHeuristic),
+    ).toThrow("KeyFilter.Ranged requires an isKeyRanged");
   });
 });
 

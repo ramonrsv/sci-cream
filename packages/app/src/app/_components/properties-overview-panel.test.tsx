@@ -18,10 +18,11 @@ import {
 
 import { PropertiesOverviewPanel } from "@/app/_components/properties-overview-panel";
 import type { ProfileProps } from "@/app/_elements/profile-editor";
+import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { DEFAULT_PROFILE_SETTING } from "@/lib/sci-cream/profile";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { formatCompositionValue, roundToCompositionValueFormat } from "@/lib/comp-value-format";
-import { getHardnessZone, rangeStatus } from "@/lib/sci-cream/overview";
+import { getHardnessZone, getOverviewAutoKeys, rangeStatus } from "@/lib/sci-cream/overview";
 import { Color } from "@/lib/styles/colors";
 
 import { RecipeID } from "@/__tests__/assets";
@@ -118,6 +119,11 @@ describe("PropertiesOverviewPanel", () => {
     const main = makeMockRecipeContext([RecipeID.Main]).recipes[0];
     const renderMain = () =>
       render(<PropertiesOverviewPanel {...EMPTY_PROPS} main={main} issues={[]} />);
+    const presetFilter = (filter: KeyFilter) =>
+      localStorage.setItem(
+        `${STORAGE_KEYS.propertiesOverviewPanelView}:filter`,
+        JSON.stringify(filter),
+      );
 
     it("should show a hint and no rows or counts for an empty recipe", () => {
       const { container } = render(<PropertiesOverviewPanel {...EMPTY_PROPS} issues={[]} />);
@@ -126,8 +132,22 @@ describe("PropertiesOverviewPanel", () => {
       expect(container.querySelector('[data-testid="overview-counts"]')).not.toBeInTheDocument();
     });
 
-    it("should show a row for each graded property, in the profile's order", () => {
+    it("should show a row for each of the auto properties, in the profile's order", () => {
       const { container } = renderMain();
+      const auto = getOverviewAutoKeys(main, ICE_CREAM_RANGES);
+      expect(auto.size).toBeLessThan(ICE_CREAM_RANGES.size);
+      const rows = Array.from(container.querySelectorAll('[data-testid^="overview-row-"]'));
+      expect(rows.map((row) => row.getAttribute("data-testid"))).toEqual(
+        [...ICE_CREAM_RANGES.keys()]
+          .filter((key) => auto.has(key))
+          .map((key) => `overview-row-${key}`),
+      );
+    });
+
+    it("should show a row for each graded property on Ranged, in the profile's order", () => {
+      presetFilter(KeyFilter.Ranged);
+      const { container } = renderMain();
+      expect(screen.getByTestId("panel-settings-changed")).toBeInTheDocument();
       const rows = Array.from(container.querySelectorAll('[data-testid^="overview-row-"]'));
       expect(rows.map((row) => row.getAttribute("data-testid"))).toEqual(
         [...ICE_CREAM_RANGES.keys()].map((key) => `overview-row-${key}`),
@@ -136,6 +156,7 @@ describe("PropertiesOverviewPanel", () => {
     });
 
     it("should show each property's value and grade it against its range", () => {
+      presetFilter(KeyFilter.Ranged);
       const { container } = renderMain();
       for (const [key, range] of ICE_CREAM_RANGES) {
         const raw = getMixProperty(main.mixProperties, key);
@@ -232,13 +253,14 @@ describe("PropertiesOverviewPanel", () => {
       expect(stored).toBe("false");
     });
 
-    it("should offer auto and custom properties behind the gear, on auto by default", () => {
+    it("should offer auto, ranged and custom properties behind the gear, auto by default", () => {
       renderMain();
       expect(screen.queryByRole("combobox", { name: "Properties shown" })).not.toBeInTheDocument();
       fireEvent.click(screen.getByTestId("panel-settings-button"));
       const select = screen.getByRole("combobox", { name: "Properties shown" });
       expect(Array.from(select.querySelectorAll("option"), (o) => o.textContent)).toEqual([
         "Auto",
+        "Ranged",
         "Custom",
       ]);
       expect(select).toHaveDisplayValue("Auto");
@@ -262,7 +284,7 @@ describe("PropertiesOverviewPanel", () => {
     it("should show picked properties, one without a range ungraded and uncounted", () => {
       const unranged = getMixScopePropKeys().find((key) => !ICE_CREAM_RANGES.has(key))!;
       const root = STORAGE_KEYS.propertiesOverviewPanelView;
-      localStorage.setItem(`${root}:filter`, JSON.stringify("Custom"));
+      presetFilter(KeyFilter.Custom);
       localStorage.setItem(`${root}:selected`, JSON.stringify([PropKey.MSNF, unranged]));
       const { container } = renderMain();
 
@@ -325,6 +347,7 @@ describe("PropertiesOverviewPanel", () => {
     });
 
     it("should give each status a short word, in full in the tile's tooltip", () => {
+      presetFilter(KeyFilter.Ranged);
       const { container } = renderMain();
       for (const [key, range] of ICE_CREAM_RANGES) {
         const raw = getMixProperty(main.mixProperties, key);
