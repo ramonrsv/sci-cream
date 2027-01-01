@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827999024,
+  "lastUpdate": 1798828004980,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1219961,6 +1219961,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "bd5f27f8b87bb9341c279f71c4dcddb3ddf60607",
+          "message": "Add reference benchmarks to the Rust suite\n\nCI's timings move by about 25% between runs of the same code, as\neach job gets one of several CPU models. The benchmark page can\nscale a suite by its `reference/` benchmarks, whose code never\nchanges, so their timings tell how fast the runner is.\n\nAdd four, as no CPU is faster by the same factor at everything:\nfloating-point math, copies of large structs, allocations and\nhashing, and a sort, for branches that are hard to predict. They\nadd about a minute to the CI job. Once CI has stored about 30\nruns, those that don't help can go.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "9086b95dccf21c492d9c874e0383b5be2bbfdbe2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/bd5f27f8b87bb9341c279f71c4dcddb3ddf60607"
+        },
+        "date": 1798828003920,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 26.36,
+            "range": "1.38",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 26.63,
+            "range": "1.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 53.51,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.09,
+            "range": "0.14",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
