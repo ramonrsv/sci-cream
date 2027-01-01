@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829007476,
+  "lastUpdate": 1798829012841,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1220600,6 +1220600,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/aee13a9438c8af5f704d2ad779e5ccdc3f243d0d"
         },
         "date": 1798828652833,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5bcc0afabec37baf0effb0d09464be73ab58b57f",
+          "message": "Add reference benchmarks to the app's JS suite\n\nLike those of the crate's suites, their code uses none of the\napp's and never changes, so the benchmark page can take each CI\nrunner's speed out of the suite's other timings by them. They're\nthe same four: floating-point math, copies of objects,\nallocations and hashing, and a sort.\n\nEach is a self-contained function, for the browser suites to run\nthe same code in a page. They run first, as the suite shares one\nprocess, and add about 22 s to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "b55a7ad2b54cf2a0437a90cb737001a6ab5bdeb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5bcc0afabec37baf0effb0d09464be73ab58b57f"
+        },
+        "date": 1798829011483,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
