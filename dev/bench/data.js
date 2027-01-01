@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798782472149,
+  "lastUpdate": 1798782477707,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1199261,6 +1199261,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 3.02,
             "range": "0.14",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "8141f09c1746e06fd54e6c1bd11c7349c277180c",
+          "message": "Show the calculator's panels as tabs on phones\n\nThe calculator stacked its seven panels in one column on a phone, over\nfive screens of scrolling. They now take turns in five tabs, Recipe,\nOverview, Balance, Charts and Tables, each filling the screen and\nscrolling inside. Charts switches between Compare and Freezing Curves,\nand Tables between Properties and Breakdown. Wider screens look the\nsame as before.\n\nThe tab, and the panel picked in Charts and in Tables, stay through a\nvisit to another page, but not a reload.\n\nOn a phone the panels sit in a plain box, outside the grid, and those\nof the other tabs stay mounted, so how they're set stays. Crossing\n768 px, as by turning the phone, mounts the panels afresh. The recipes,\nthe targets and the tab stay.\n\nWith one panel at a time there is no layout to arrange, so Edit layout\nis gone below 768 px, along with its phone styles.\n\nIn the browser tests, the helpers that work a panel first show it,\nwith the new `showCalculatorPanel`, and `showSidebarItems` now works\nat phone width with a mouse too.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T22:39:59-05:00",
+          "tree_id": "d31ee697eaf21066c504fce1c4cdaf2af2b7f5da",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/8141f09c1746e06fd54e6c1bd11c7349c277180c"
+        },
+        "date": 1798782476790,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 23.9,
+            "range": "1.57",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 24.84,
+            "range": "1.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 49.65,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.07,
+            "range": "0.15",
             "unit": "x"
           }
         ]
