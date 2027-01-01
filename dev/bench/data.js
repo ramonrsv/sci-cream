@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798828114230,
+  "lastUpdate": 1798828187349,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -931986,6 +931986,167 @@ window.BENCHMARK_DATA = {
             "name": "Refresh to paste, with user-defined ings",
             "value": 635.13,
             "range": "26.30",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a",
+          "message": "Show a batch's parts as tabs on phones\n\nOn a phone the batch editor stacked its recipes, its notes and its\nchecklist, so weighing meant scrolling past the first two, and the\nnotes' box was held to a part of the screen.\n\nSetup, Checklist and Notes now take turns, one tab each, under the\nbatch's title and progress. Setup has the title, the day and the\nrecipes, and the notes fill the screen. Coming from the list, a batch\nopens on its checklist, or on Setup while it has no recipes. A wide\nscreen stays as it was, with the recipes above two tabs, and shows the\nchecklist if Setup was the tab open.\n\nThe open tab moves up to MakeRecipeView, which picks it on opening the\neditor. A part not shown has the hidden attribute, in place of a class\nat one width, and markdown-field-fill now applies at every width. The\nguide's Make page follows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "0bebb88383c37ff53cf15856191d9914cfeda6c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a"
+        },
+        "date": 1798828185930,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 28.38,
+            "range": "2.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 34.25,
+            "range": "2.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 47.75,
+            "range": "3.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1868.13,
+            "range": "32.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 244.63,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 263.38,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 466.5,
+            "range": "8.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22216.38,
+            "range": "169.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.86,
+            "range": "2.95",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 10.79,
+            "range": "20.63",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 83.61,
+            "range": "14.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 677.88,
+            "range": "24.94",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 92.75,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50,
+            "range": "4.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 9.5,
+            "range": "1.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9,
+            "range": "1.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 54.13,
+            "range": "8.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 102.88,
+            "range": "2.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 37.87,
+            "range": "1.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.77,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 695.13,
+            "range": "14.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 664.63,
+            "range": "14.15",
             "unit": "ms"
           },
           {
