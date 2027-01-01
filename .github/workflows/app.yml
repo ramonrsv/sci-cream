@@ -233,6 +233,8 @@ jobs:
           auto-push: true
           # Track-only until CodSpeed and Bencher supersede it: runner noise trips false alerts.
           fail-on-alert: false
+          # Above the ~2.6x that runners alone differ by
+          alert-threshold: "275%"
           comment-on-alert: true
           alert-comment-cc-users: "@ramonrsv"
 
@@ -340,6 +342,8 @@ jobs:
           auto-push: true
           # Track-only until CodSpeed and Bencher supersede it: runner noise trips false alerts.
           fail-on-alert: false
+          # Above the ~2.6x that runners alone differ by
+          alert-threshold: "275%"
           comment-on-alert: true
           alert-comment-cc-users: "@ramonrsv"
 
