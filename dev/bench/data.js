@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798831322999,
+  "lastUpdate": 1798831327858,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1224972,6 +1224972,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/edbf068e37d8263b3013461835273b099b0ee427"
         },
         "date": 1798830301665,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.61,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.13,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "f1b5359c6cdb8b91246b5a0ffcbbef4c7cc6daa1",
+          "message": "Add phone tabs to the guide's Getting Started\n\nThe walkthrough moves between the calculator's panels, which a phone\nnow shows one at a time in tabs. Reading the panels now opens with\nwhich tab holds each one, linking to the calculator page's section on\nphones. Locking the stabilizers also says how on a touch screen,\nwhere the lock shows in an ingredient's details instead of on hover.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:17:46-05:00",
+          "tree_id": "9042c15e783b794ab2ea69d120e726372a3916fe",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/f1b5359c6cdb8b91246b5a0ffcbbef4c7cc6daa1"
+        },
+        "date": 1798831327001,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
