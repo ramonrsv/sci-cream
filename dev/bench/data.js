@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798828452109,
+  "lastUpdate": 1798828605972,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -998690,6 +998690,93 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 887226,
             "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5bcc0afabec37baf0effb0d09464be73ab58b57f",
+          "message": "Add reference benchmarks to the app's JS suite\n\nLike those of the crate's suites, their code uses none of the\napp's and never changes, so the benchmark page can take each CI\nrunner's speed out of the suite's other timings by them. They're\nthe same four: floating-point math, copies of objects,\nallocations and hashing, and a sort.\n\nEach is a self-contained function, for the browser suites to run\nthe same code in a page. They run first, as the suite shares one\nprocess, and add about 22 s to the CI job.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "b55a7ad2b54cf2a0437a90cb737001a6ab5bdeb4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5bcc0afabec37baf0effb0d09464be73ab58b57f"
+        },
+        "date": 1798828604573,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 24024,
+            "range": "±0.91%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 24614,
+            "range": "±1.80%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 54728,
+            "range": "±0.53%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 949,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 50154,
+            "range": "±0.74%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 410655,
+            "range": "±1.86%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38862,
+            "range": "±0.32%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 886311,
+            "range": "±0.58%",
             "unit": "ops/sec",
             "extra": "97 samples"
           },
