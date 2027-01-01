@@ -6,9 +6,23 @@ cleaned and shelled, leaving the cotyledons, known as "nibs" (Belitz et al., 200
 which are ground into chocolate liquor after roasting (Goff & Hartel, 2025, p. 104)[^20]. Cocoa
 butter can be separated from hot chocolate liquor through the use of hydraulic presses, producing
 free cocoa butter and cocoa cakes that are ground into cocoa powder (Goff & Hartel, 2025,
-p. 105)[^20]. The cocoa components of these products have different effects and uses in the
-manufacturing of chocolate products and ice creams, and are described in standards, specification
-sheets, and the literature:
+p. 105)[^20].
+
+<!-- app-only: <figure>
+<img src="/images/reference/cocoa-pod.jpg" sizes="min(576px, 100vw)" loading="eager"
+style="aspect-ratio: 11 / 5; object-fit: cover; object-position: 50% 62%"
+alt="Two hands holding a green and yellow cocoa pod, its upper half cut away to show rows of beans
+covered in white pulp.">
+<figcaption>An opened cocoa pod. Its 30-40 beans sit in a sweet, white pulp, which is fermented with
+them after harvest (Goff & Hartel, 2025, p. 103)[^20]. <a
+href="https://commons.wikimedia.org/wiki/File:Raymond_Vava_holding_a_cracked_open_cocoa_pod._(10716454435).jpg">Photo</a>
+by Irene Scott/AusAID, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>,
+cropped.</figcaption>
+</figure> -->
+
+The cocoa components of these products have different effects and uses in the manufacturing of
+chocolate products and ice creams, and are described in standards, specification sheets, and the
+literature:
 
 - **Cocoa solids**: Everything in a product that comes from the cocoa bean, including cocoa butter.
   Codex and Canadian standards call them _"total cocoa solids"_ (Codex, CXS 87-1981, §2.1.1)[^135],
@@ -57,6 +71,28 @@ sheets, and the literature:
 
   This value is specified in [`Composition`], accessible via [`CompKey::CocoaSNF`].
 
+<!-- app-only: <figure>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem">
+<img src="/images/reference/chocolate-liquor.jpg" sizes="min(187px, 33vw)"
+style="margin: 0; aspect-ratio: 1200 / 1020; object-fit: cover"
+alt="Dark brown disks of chocolate liquor.">
+<img src="/images/reference/cocoa-butter.jpg" sizes="min(187px, 33vw)" style="margin: 0"
+alt="A pale yellow block of cocoa butter.">
+<img src="/images/reference/cocoa-powder-natural.jpg" sizes="min(187px, 33vw)"
+style="margin: 0; aspect-ratio: 1200 / 1020; object-fit: cover"
+alt="Reddish brown natural cocoa powder.">
+</div>
+<figcaption>Chocolate liquor, left, is pressed into cocoa butter, middle, and a cake that's ground
+into cocoa powder, right, which is mostly cocoa solids non-fat (Goff & Hartel, 2025,
+p. 105-106)[^20]. Photos: <a
+href="https://commons.wikimedia.org/wiki/File:100%5E_chocolate_-_Flickr_-_jlodder.jpg">liquor</a>
+by John Lodder, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped; <a
+href="https://commons.wikimedia.org/wiki/File:Cocoa_butter_p1410148.JPG">butter</a> by David
+Monniaux, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a
+href="https://commons.wikimedia.org/wiki/File:Dutch_process_and_natural_cocoa.jpg">powder</a> by
+F_A, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</figcaption>
+</figure> -->
+
 Chocolate liquor, also cocoa mass or cocoa paste, is often listed as an ingredient, containing both
 the non-fat cocoa solids and the cocoa butter ("Cocoa solids", 2026)[^137], (U.S. FDA, CFR 21,
 163.111)[^86]. As in the standards, sheets, and labels above, unqualified "cocoa solids" means the
@@ -86,3 +122,12 @@ oxide"_ permitted (U.S. FDA, CFR 21, 163.110(b)(1))[^86]. Dutch processing is a 
 natural cocoa powders have an extractable pH of 5.3-5.8, and alkalized cocoa powders can be grouped
 into lightly treated (pH 6.50-7.20), medium treated (pH 7.21-7.60), and heavily treated (pH 7.61 and
 higher) (Miller et al., 2008)[^85].
+
+<!-- app-only: <figure>
+<img src="/images/reference/cocoa-powder-dutched-natural.jpg" sizes="min(576px, 100vw)"
+style="aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 48%"
+alt="Two heaps of cocoa powder on white, the left one a much darker, redder brown than the right.">
+<figcaption>Dutched cocoa powder, left, and natural, right. <a
+href="https://commons.wikimedia.org/wiki/File:Dutch_process_and_natural_cocoa.jpg">Photo</a> by
+F_A, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</figcaption>
+</figure> -->
