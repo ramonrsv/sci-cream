@@ -4,7 +4,12 @@
 console.log("Starting TypeScript benchmarks for packages/app\n");
 
 void (async () => {
-  for (const bench of ["key-as-str.bench.ts"]) {
+  for (const bench of [
+    // Run first, so that the others' garbage and optimized code can't affect it
+    "reference.bench.ts",
+
+    "key-as-str.bench.ts",
+  ]) {
     try {
       console.log(`Running ${bench} benchmarks...`);
       console.log("=".repeat(60));
