@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798825591835,
+  "lastUpdate": 1798825597866,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1216759,6 +1216759,59 @@ window.BENCHMARK_DATA = {
             "value": 3.38,
             "range": "0.17",
             "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e9bf925a6201e3bb1c7db249cf2169bd0fd93d01",
+          "message": "Store the CPU that CI's timings ran on\n\nGitHub gives each job one of several CPU models, which move its\ntimings more than most commits do, and nothing recorded which.\n\ngithub-action-benchmark stores only a run's benchmarks, so the new\nadd-cpu-row action adds one named cpu/<model> to a results file, in\nany of the three formats we store. The jobs of the six timing\nsuites run it, but not those of the size suites, which the CPU\ndoesn't affect. Its value never changes, so it can't set off an\nalert.\n\nThe benchmark page on gh-pages hides these rows and names the CPU\nin its tooltips. Push that change first, or each model gets a chart\nof its own.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T12:36:48-05:00",
+          "tree_id": "2379412d782f26e0688d2878dd13349628efb6a4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e9bf925a6201e3bb1c7db249cf2169bd0fd93d01"
+        },
+        "date": 1798825596784,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 26.22,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 28.28,
+            "range": "1.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 55.35,
+            "range": "2.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.85,
+            "range": "0.17",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "unit": "cpu/run"
           }
         ]
       }
