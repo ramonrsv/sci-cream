@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798844587277,
+  "lastUpdate": 1798844592819,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1237340,6 +1237340,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d3cf75f761035145a705d889ad7b3258d56be386",
+          "message": "Show fewer properties in the Overview on Auto\n\nAuto showed a tile for every property the profile gives a range, 10 to\n16 for the built-in recipes, and some are rarely of use, like Other\nFats. It now shows the main ones, such as fats, MSNF, solids, POD, and\nserving temperature, less any the recipe has none of, and the others,\nsuch as Lactose, only when they're off their ideal band or range. The\nbuilt-in recipes get 6 to 11 tiles, 9.1 on average rather than 13.8.\n\nEgg Fat's range is calculated from Yolk Solids', so Auto leaves it out\nwhen both are off, until its range is dropped from the crate.\n\nA new filter, Ranged, shows every property the profile gives a range,\nas Auto did. The tests that expect them all now use it. Custom's picks\nstart from, and reset to, Auto's shorter list.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T17:30:49-05:00",
+          "tree_id": "1cac1700462741938366c5359a0a66644aaf7a33",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d3cf75f761035145a705d889ad7b3258d56be386"
+        },
+        "date": 1798844591515,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 20.49,
+            "range": "1.61",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 19.22,
+            "range": "1.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 38.73,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.96,
+            "range": "0.14",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
