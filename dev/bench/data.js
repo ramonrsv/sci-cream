@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798788042925,
+  "lastUpdate": 1798788048507,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1160630,6 +1160630,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cc5b1c61898e2e1ac676fa095030d7e0966f80b4"
         },
         "date": 1798782851896,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c5418918fc8cf3e22872424d0957347b44fdd8f6",
+          "message": "Chart the temperatures stabilizers hydrate at\n\nThe Stabilizers chapter now has a chart, in the app alone, of the\ntemperature each stabilizer hydrates at, against pasteurization.\n\nThe temperatures are new constants in `constants::stabilization`, such\nas `HYDRATION_TEMP_GELATIN`, each citing every source found for it and\nnoting where they differ. Carboxymethyl cellulose, lambda carrageenan,\nsodium alginate, and low-methoxy pectin are only said to hydrate in cold\nwater, so their numbers are assumed, as guar gum's.\n\n`PASTEURIZATION_TEMP` is from Goff & Hartel, and notes what US law lists\nfor ice cream.\n\nThe colors and rounding that the charts share are now in\n`chart-style.ts`. The other two charts are unchanged.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T01:08:58-05:00",
+          "tree_id": "c3474cc21205d29fcc37585392223a834f938da4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c5418918fc8cf3e22872424d0957347b44fdd8f6"
+        },
+        "date": 1798788047076,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
