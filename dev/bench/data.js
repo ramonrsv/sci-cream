@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798778024690,
+  "lastUpdate": 1798778030739,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1156086,6 +1156086,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/02acbc8081977e9aefa589c200eb873f738f23cf"
         },
         "date": 1798749745704,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "406f2706c90da50514ba2699ba6c2cf2eb41b395",
+          "message": "Crop the ice cream micrograph in Stabilizers\n\nIt took up a lot of the page for a figure that only sets the scene. The\ncrop is an inline style, so the image file stays whole for a later\nchapter on ice cream structure.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T15:40:09-05:00",
+          "tree_id": "39cd065a838ea3abaa1a84f88f1eb083ab0be0b2",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/406f2706c90da50514ba2699ba6c2cf2eb41b395"
+        },
+        "date": 1798778029439,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
