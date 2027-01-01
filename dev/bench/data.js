@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798818352866,
+  "lastUpdate": 1798818359197,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1209047,6 +1209047,54 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.89,
             "range": "0.18",
+            "unit": "x"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "3da4c1d6e7c87e46bd54293100e38ee2168c4d4c",
+          "message": "Show cocoa and its products in the Reference\n\nAdd three figures of photos to the Cocoa chapter, in the app alone: an\nopened pod, chocolate liquor beside the cocoa butter and powder it's\npressed into, and Dutched beside natural powder. They're from Wikimedia\nCommons, under CC BY 2.0 and, for the butter, CC BY-SA 3.0, credited in\ntheir captions and in CREDITS.md.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T10:36:24-05:00",
+          "tree_id": "e351621de6f759f09ac04b4a1d54a7e0b3315082",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/3da4c1d6e7c87e46bd54293100e38ee2168c4d4c"
+        },
+        "date": 1798818358117,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 31.87,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 32.28,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 64.26,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.28,
+            "range": "0.12",
             "unit": "x"
           }
         ]
