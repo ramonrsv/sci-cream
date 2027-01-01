@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798837429953,
+  "lastUpdate": 1798837456721,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -938847,6 +938847,197 @@ window.BENCHMARK_DATA = {
             "name": "reference/dom-layout",
             "value": 19.86,
             "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6973P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "70816e8e43d61d7891521eaf79e42de835a558c5",
+          "message": "Fix the leak in the crate's cloned-lines benchmarks\n\n`cloneRecipeLines` called `clone()` on `recipeLine.ingredient`, whose\ngetter already returns a copy, and never freed that copy. The\n`makeRecipeFromClonedLines` benchmarks then mostly timed the leaked\nobjects, some runs falling to 1/32 of the usual speed and setting off\nperformance alerts. The `MadeLines` ones, in the same process, spiked\ntoo, likely for the same reason.\n\nLocally, the cloned-lines benchmarks now run about 50-100x faster and\nhold steady, so their charts will step up once.\n\nAlso correct the suite's comment, which concluded from those timings\nthat cloning lines is slower than making them.\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+          "timestamp": "2027-01-01T15:20:45-05:00",
+          "tree_id": "e3a6faeedd54aefc4eed45501a925a687a992e5b",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/70816e8e43d61d7891521eaf79e42de835a558c5"
+        },
+        "date": 1798837455318,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 28.38,
+            "range": "2.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 32.38,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 43.75,
+            "range": "1.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1979.25,
+            "range": "49.02",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 286.13,
+            "range": "5.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 291.5,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 580,
+            "range": "16.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27155.13,
+            "range": "215.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.31,
+            "range": "1.53",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 28.04,
+            "range": "12.20",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 188.25,
+            "range": "103.44",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 683.38,
+            "range": "13.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 98.25,
+            "range": "1.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 52.88,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.75,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 9.75,
+            "range": "1.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 63.13,
+            "range": "4.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 103.13,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 39.03,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 25.76,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 712.88,
+            "range": "38.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 719.88,
+            "range": "24.28",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 15.35,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 15.35,
+            "range": "0.15",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.09,
+            "range": "0.06",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 18.14,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 21.19,
+            "range": "0.97",
             "unit": "ms"
           },
           {
