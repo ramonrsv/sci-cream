@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798829439951,
+  "lastUpdate": 1798829449108,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1158646,6 +1158646,125 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c8e4cbe66a46166155656668ea3d59cf4f82346c",
+          "message": "Add reference benchmarks to the app's e2e suite\n\nThey're the four of the JS suite, run in a blank page, and\nreference/dom-layout, which builds and lays out 1,000 elements, as\nthe suite's timings include the browser's own work too. None uses\nthe app's code, so the benchmark page can take each CI runner's\nspeed out of the suite's other timings by them.\n\nEach run repeats a reference to take 10 ms or more, as results are\nuploaded to the hundredth. They add a few seconds to the CI job.\n\nmeasureReferences is in a file of its own, for the web vitals suite\nto call as well, since a Playwright spec can't import another.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "f9f4ff656fab8da6828cbd00781ceb886c0ce96c",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c8e4cbe66a46166155656668ea3d59cf4f82346c"
+        },
+        "date": 1798829430364,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 76.01,
+            "range": "4.52",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 16.88,
+            "range": "1.74",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 16.81,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 159,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 159,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 69.97,
+            "range": "4.46",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.72,
+            "range": "0.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6596.1,
+            "range": "3.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.16,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6748,
+            "range": "7.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7532.1,
+            "range": "20.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.21,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4688,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
