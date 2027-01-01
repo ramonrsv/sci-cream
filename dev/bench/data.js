@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798819101938,
+  "lastUpdate": 1798822151805,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -990586,6 +990586,58 @@ window.BENCHMARK_DATA = {
             "range": "±0.85%",
             "unit": "ops/sec",
             "extra": "94 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "5ab139e14c48ee7edde61d728fd5a245218c5741",
+          "message": "Show where gums and sweeteners come from\n\nAdd six small photos to the Reference, in the app alone, each beside its\nsection's text: carob pods, guar seeds, and Irish moss in Stabilizers,\nstevia and monk fruit in Artificial Sweeteners, and gum arabic in\nEmulsifiers. They're from Wikimedia Commons, credited in their captions\nand in CREDITS.md. The share-alike ones are shown whole.\n\nA figure with the new `figure-aside` class sits beside the text on a\nwide screen, and above it where the text would be too narrow.\n\nLoad the microstructure photo in Stabilizers eagerly, as it's in view\nwhen the page opens, and correct the spelling of Cyamopsis.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T10:52:53-05:00",
+          "tree_id": "5407d6c16003d3197952d107eaeea7b008b4d168",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/5ab139e14c48ee7edde61d728fd5a245218c5741"
+        },
+        "date": 1798822150628,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 88460,
+            "range": "±2.13%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 653983,
+            "range": "±0.88%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 69023,
+            "range": "±2.10%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1269612,
+            "range": "±0.44%",
+            "unit": "ops/sec",
+            "extra": "91 samples"
           }
         ]
       }
