@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798844258679,
+  "lastUpdate": 1798844275043,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1099062,6 +1099062,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1310.73,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 22.14,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d3cf75f761035145a705d889ad7b3258d56be386",
+          "message": "Show fewer properties in the Overview on Auto\n\nAuto showed a tile for every property the profile gives a range, 10 to\n16 for the built-in recipes, and some are rarely of use, like Other\nFats. It now shows the main ones, such as fats, MSNF, solids, POD, and\nserving temperature, less any the recipe has none of, and the others,\nsuch as Lactose, only when they're off their ideal band or range. The\nbuilt-in recipes get 6 to 11 tiles, 9.1 on average rather than 13.8.\n\nEgg Fat's range is calculated from Yolk Solids', so Auto leaves it out\nwhen both are off, until its range is dropped from the crate.\n\nA new filter, Ranged, shows every property the profile gives a range,\nas Auto did. The tests that expect them all now use it. Custom's picks\nstart from, and reset to, Auto's shorter list.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T17:30:49-05:00",
+          "tree_id": "1cac1700462741938366c5359a0a66644aaf7a33",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d3cf75f761035145a705d889ad7b3258d56be386"
+        },
+        "date": 1798844273707,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.53,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1045.01,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 851.93,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1019.41,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 901.65,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1069.13,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 819.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.45,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.59,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.07,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1299.53,
             "unit": "KB"
           },
           {
