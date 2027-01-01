@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798844281071,
+  "lastUpdate": 1798844370950,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1169798,6 +1169798,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d3cf75f761035145a705d889ad7b3258d56be386",
+          "message": "Show fewer properties in the Overview on Auto\n\nAuto showed a tile for every property the profile gives a range, 10 to\n16 for the built-in recipes, and some are rarely of use, like Other\nFats. It now shows the main ones, such as fats, MSNF, solids, POD, and\nserving temperature, less any the recipe has none of, and the others,\nsuch as Lactose, only when they're off their ideal band or range. The\nbuilt-in recipes get 6 to 11 tiles, 9.1 on average rather than 13.8.\n\nEgg Fat's range is calculated from Yolk Solids', so Auto leaves it out\nwhen both are off, until its range is dropped from the crate.\n\nA new filter, Ranged, shows every property the profile gives a range,\nas Auto did. The tests that expect them all now use it. Custom's picks\nstart from, and reset to, Auto's shorter list.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T17:30:49-05:00",
+          "tree_id": "1cac1700462741938366c5359a0a66644aaf7a33",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d3cf75f761035145a705d889ad7b3258d56be386"
+        },
+        "date": 1798844369649,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 19.04,
+            "range": "0.40",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 18.64,
+            "range": "0.25",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 20.12,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 17.09,
+            "range": "1.42",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 26.58,
+            "range": "0.60",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 64.99,
+            "range": "4.89",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.7,
+            "range": "4.48",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.69,
+            "range": "4.49",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129.5,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129.5,
+            "range": "4.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 60.02,
+            "range": "4.98",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.18,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6557.9,
+            "range": "8.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.35,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6688,
+            "range": "13.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6995.7,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1494.51,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
