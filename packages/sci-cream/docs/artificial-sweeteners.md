@@ -12,9 +12,9 @@ sources (e.g. stevia and monk fruit extracts).
 
 <!-- app-only: <figure>
 <img data-inline src="/images/reference/artificial-sweeteners.svg" alt="Chart of how many times
-sweeter than sucrose each artificial sweetener is, with the range reported for it: sucralose 600,
-saccharin 400, mogrosides 340, steviosides 225, aspartame 200, and cyclamate 30. Saccharin has the
-widest range, from 200 to 800.">
+sweeter than sucrose each artificial sweetener is, with the range reported for it. Sucralose is the
+sweetest, then saccharin, mogrosides, steviosides, aspartame, and cyclamate, by far the least sweet.
+Saccharin has the widest range.">
 <figcaption>Artificial sweeteners against sucrose, weight for weight. The dots are the values this
 library uses, and the bands the ranges reported (Nabors, 2012, pp. 60, 95, 151, 165, 183,
 227)[^48], (Spillane, 2006, p. 212)[^9]. Most of these sweeteners are less potent at higher
