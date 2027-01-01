@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798824079642,
+  "lastUpdate": 1798824161636,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -994559,6 +994559,58 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 911533,
             "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c7deb31666838aca8f547b35f0cc6ab8b77988da",
+          "message": "chore: Release sci-cream version 0.0.10",
+          "timestamp": "2027-01-01T12:04:32-05:00",
+          "tree_id": "6551d250cd84731748f93c0705610b26fb3b9b49",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c7deb31666838aca8f547b35f0cc6ab8b77988da"
+        },
+        "date": 1798824160372,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "comp_key_as_med_str",
+            "value": 68279,
+            "range": "±1.05%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 529111,
+            "range": "±1.09%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52282,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1011198,
+            "range": "±0.41%",
             "unit": "ops/sec",
             "extra": "97 samples"
           }
