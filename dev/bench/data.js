@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798792654302,
+  "lastUpdate": 1798792774115,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1143362,6 +1143362,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4684,
             "range": "3.77",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d396b4776ec346cc1836b595f6f3e51aa0943baa",
+          "message": "Let long recipe comments go in share links\n\nSaved recipe comments and batch notes have no length cap, but a\nshare link refused comments or notes over 2,000 characters, so the\ndialog offered a link that opened with an error. Only the link's\nsize caps bound them now, and links already sent keep opening.\n\nBoth share dialogs now check each link they build as the viewer\nwould, and say why in place of one that wouldn't open: a recipe or\nchecklist too big for a link, or a name, title or version label\npast its cap.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T03:27:58-05:00",
+          "tree_id": "048b02a0110ac5e937aa40fda6025b91017c697a",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d396b4776ec346cc1836b595f6f3e51aa0943baa"
+        },
+        "date": 1798792773405,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 60.69,
+            "range": "5.03",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.18,
+            "range": "5.59",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.15,
+            "range": "5.62",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 117.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 117.5,
+            "range": "6.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 56.4,
+            "range": "4.98",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.56,
+            "range": "0.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6546.4,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1339.69,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6664,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7487.1,
+            "range": "10.25",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1592.75,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
