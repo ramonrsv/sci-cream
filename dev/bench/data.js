@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798827648494,
+  "lastUpdate": 1798827653530,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1218954,6 +1218954,59 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.94,
             "range": "0.18",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a",
+          "message": "Show a batch's parts as tabs on phones\n\nOn a phone the batch editor stacked its recipes, its notes and its\nchecklist, so weighing meant scrolling past the first two, and the\nnotes' box was held to a part of the screen.\n\nSetup, Checklist and Notes now take turns, one tab each, under the\nbatch's title and progress. Setup has the title, the day and the\nrecipes, and the notes fill the screen. Coming from the list, a batch\nopens on its checklist, or on Setup while it has no recipes. A wide\nscreen stays as it was, with the recipes above two tabs, and shows the\nchecklist if Setup was the tab open.\n\nThe open tab moves up to MakeRecipeView, which picks it on opening the\neditor. A part not shown has the hidden attribute, in place of a class\nat one width, and markdown-field-fill now applies at every width. The\nguide's Make page follows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T13:11:28-05:00",
+          "tree_id": "0bebb88383c37ff53cf15856191d9914cfeda6c7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/6d8a3db097d4a1e8b78eb835e3577ae7e8b3104a"
+        },
+        "date": 1798827652767,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 20.95,
+            "range": "1.48",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 18.87,
+            "range": "1.35",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 39.55,
+            "range": "0.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.93,
+            "range": "0.13",
             "unit": "x"
           },
           {
