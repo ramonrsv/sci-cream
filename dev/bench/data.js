@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798825603472,
+  "lastUpdate": 1798826218236,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -929695,6 +929695,167 @@ window.BENCHMARK_DATA = {
             "value": 641.25,
             "range": "24.51",
             "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "e9bf925a6201e3bb1c7db249cf2169bd0fd93d01",
+          "message": "Store the CPU that CI's timings ran on\n\nGitHub gives each job one of several CPU models, which move its\ntimings more than most commits do, and nothing recorded which.\n\ngithub-action-benchmark stores only a run's benchmarks, so the new\nadd-cpu-row action adds one named cpu/<model> to a results file, in\nany of the three formats we store. The jobs of the six timing\nsuites run it, but not those of the size suites, which the CPU\ndoesn't affect. Its value never changes, so it can't set off an\nalert.\n\nThe benchmark page on gh-pages hides these rows and names the CPU\nin its tooltips. Push that change first, or each model gets a chart\nof its own.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T12:36:48-05:00",
+          "tree_id": "2379412d782f26e0688d2878dd13349628efb6a4",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/e9bf925a6201e3bb1c7db249cf2169bd0fd93d01"
+        },
+        "date": 1798826217037,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 29.13,
+            "range": "3.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36,
+            "range": "1.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 41.38,
+            "range": "3.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1942.38,
+            "range": "141.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 239.25,
+            "range": "3.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 251.13,
+            "range": "3.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 497.25,
+            "range": "5.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 23011.88,
+            "range": "283.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 61.22,
+            "range": "3.22",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 26.89,
+            "range": "20.33",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 74.07,
+            "range": "111.86",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 659.88,
+            "range": "5.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 82.63,
+            "range": "9.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 45.88,
+            "range": "3.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 8.75,
+            "range": "1.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 11,
+            "range": "4.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 50.75,
+            "range": "4.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 95.88,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.04,
+            "range": "0.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.09,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 659.13,
+            "range": "23.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 635.13,
+            "range": "26.30",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
           }
         ]
       }
