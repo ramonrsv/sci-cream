@@ -16,8 +16,11 @@ import { guideShot } from "@/__tests__/guide/shot";
 /** The calculator's default layout at this width, as on the calculator page's whole shot. */
 const VIEWPORT = { width: 1280, height: 2000 };
 
-/** The rows of the recipe's flavorings, cocoa powder and vanilla extract, which the page locks. */
-const FLAVORING_IDXS = [2, 9];
+/** The row of the recipe's vanilla extract, which the page locks, as no property measures it. */
+const VANILLA_EXTRACT_IDX = 9;
+
+/** The recipe's own Cocoa SNF, which the page sets as its target, as Ref A has none to fill. */
+const COCOA_SNF_TARGET = "3.39";
 
 /** A recipe in Recipe and two references, the editor back on Recipe, as on the calculator page. */
 async function loadRecipes(page: Page, browserName: string) {
@@ -40,15 +43,13 @@ function getPriority(page: Page, propKey: PropKey) {
   return page.locator("#balancing-panel").getByTestId(`balancing-row-${propKey}-priority`);
 }
 
-/** Lock the recipe's flavorings, so balancing keeps their grams. */
-async function lockFlavorings(page: Page) {
-  for (const idx of FLAVORING_IDXS) {
-    const lock = page
-      .locator("#recipe-editor-panel")
-      .getByTestId(`recipe-row-${String(idx)}-lock-toggle`);
-    await lock.click();
-    await expect(lock).toHaveAttribute("aria-pressed", "true");
-  }
+/** Lock the recipe's vanilla extract, so balancing keeps its grams. */
+async function lockVanillaExtract(page: Page) {
+  const lock = page
+    .locator("#recipe-editor-panel")
+    .getByTestId(`recipe-row-${String(VANILLA_EXTRACT_IDX)}-lock-toggle`);
+  await lock.click();
+  await expect(lock).toHaveAttribute("aria-pressed", "true");
 }
 
 guideShot("panel", async ({ page, browserName }) => {
@@ -134,7 +135,8 @@ guideShot("balanced", async ({ page, browserName }) => {
 
 guideShot("locked", async ({ page, browserName }) => {
   const panel = await loadAndFillFromRefA(page, browserName);
-  await lockFlavorings(page);
+  await panel.getByTestId(`balancing-row-${PropKey.CocoaSNF}-target`).fill(COCOA_SNF_TARGET);
+  await lockVanillaExtract(page);
 
   // Auto on balances at once, then again at each step of Solids' priority, from Normal to Low
   const auto = panel.getByTestId("balancing-auto-balance-toggle");
@@ -143,7 +145,7 @@ guideShot("locked", async ({ page, browserName }) => {
   const priority = getPriority(page, PropKey.TotalSolids);
   for (let i = 0; i < 3; i++) await priority.click();
   await expect(priority).toHaveAttribute("title", /Low/);
-  await expect(panel.getByTestId("balancing-summary")).toContainText("9 of 10");
+  await expect(panel.getByTestId("balancing-summary")).toContainText("10 of 11");
   await clearFocusAndHover(page);
 
   const solids = `balancing-row-${PropKey.TotalSolids}`;
