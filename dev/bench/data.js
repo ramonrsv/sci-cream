@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798823481051,
+  "lastUpdate": 1798823545799,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1148575,6 +1148575,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "9.98",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "a9a59cf078eace76ffbfb4ce56edab54a90483ca",
+          "message": "Add the phone tabs to the guide's Recipes page\n\nOn a phone, an open recipe now shows its ingredients, properties and\ncomments in tabs, but the Recipes page's \"On a phone\" section still\ndescribed the details as one view. It now names the tabs, says the\nopen one stays from one recipe to the next, and says when Comments is\ngrayed out or carries a dot.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T11:52:59-05:00",
+          "tree_id": "1fd68644cedfb9f6a18a932d2f3ab8e03cbec292",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/a9a59cf078eace76ffbfb4ce56edab54a90483ca"
+        },
+        "date": 1798823544480,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.13,
+            "range": "4.94",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.51,
+            "range": "5.13",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.51,
+            "range": "5.13",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127,
+            "range": "8.66",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127,
+            "range": "8.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.45,
+            "range": "4.85",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.04,
+            "range": "0.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6559.9,
+            "range": "13.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.09,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6680,
+            "range": "16.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7503,
+            "range": "6.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.14,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "4.99",
             "unit": "ms"
           }
         ]
