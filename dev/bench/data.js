@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798824161636,
+  "lastUpdate": 1798824167403,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1150539,6 +1150539,120 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 4688,
             "range": "4.99",
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "c7deb31666838aca8f547b35f0cc6ab8b77988da",
+          "message": "chore: Release sci-cream version 0.0.10",
+          "timestamp": "2027-01-01T12:04:32-05:00",
+          "tree_id": "6551d250cd84731748f93c0705610b26fb3b9b49",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/c7deb31666838aca8f547b35f0cc6ab8b77988da"
+        },
+        "date": 1798824164857,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.16,
+            "range": "5.96",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 17.63,
+            "range": "5.53",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 17.6,
+            "range": "5.55",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 122,
+            "range": "12.33",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 122,
+            "range": "12.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 54.8,
+            "range": "6.03",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.38,
+            "range": "1.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6549.9,
+            "range": "1.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.06,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6660,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7482.8,
+            "range": "0.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1593.11,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 4676,
+            "range": "58.45",
             "unit": "ms"
           }
         ]
