@@ -5,6 +5,9 @@ console.log("Starting TypeScript benchmarks for @workspace/sci-cream\n");
 
 void (async () => {
   for (const bench of [
+    // Run first, so that the others' garbage and optimized code can't affect it
+    "reference.bench.ts",
+
     "cold-start.bench.ts",
     "comp-value-as.bench.ts",
     "fpd-curves.bench.ts",
