@@ -89,7 +89,7 @@ recipe's own notes (F) give where it comes from, and anything to know about it.
 The author's name (A) opens their page, with these notes and a list of their recipes. Of the actions
 (B), the first opens the recipe on a page of its own, at an address you can link to, with its
 own buttons to open it in the calculator. **Share** gives links to the recipe, to send or to embed
-in a web page.
+in a web page; see [Sharing](/docs/guide/sharing).
 
 ## Loading a recipe
 

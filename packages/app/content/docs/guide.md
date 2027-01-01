@@ -32,3 +32,5 @@ How to use the app, a page for each part of it. For the science behind what it c
   defined, and adding it to the recipe.
 - [Make](/docs/guide/make): turning recipes into a weighing checklist, ticking it off, and saving
   or sharing the batch.
+- [Sharing](/docs/guide/sharing): sending a recipe as a link or embed, opening one sent to you,
+  and sharing an ingredient or a checklist.

@@ -148,7 +148,8 @@ long notes, comes with a warning that some chat apps may cut it short.
 
 Opened, the link shows the checklist with its title, day, notes and recipes, marked "shared
 checklist". Whoever opens it can tick it off on their own device. Their ticks stay there, and yours
-stay with you: neither sees the other's.
+stay with you: neither sees the other's. [Sharing](/docs/guide/sharing) covers the app's other
+links.
 
 ## On a phone
 

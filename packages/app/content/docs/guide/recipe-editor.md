@@ -52,7 +52,7 @@ The actions (B) act on the recipe in the slot shown:
   same two columns, with or without an `Ingredient` header row. Rows copied from a spreadsheet paste
   the same way. The recipe keeps its name, so a paste over a saved recipe is an edit of it.
 - **Share recipe**: opens a link and an embed for the recipe, which anyone can open without an
-  account.
+  account; see [Sharing](/docs/guide/sharing).
 - **Clear recipe**: empties the slot, its name and evaporation included.
 
 ## Name and saving

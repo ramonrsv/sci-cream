@@ -131,7 +131,8 @@ back to all the ingredients. A recipe's ingredients link to these pages; see
 [A recipe's details](/docs/guide/recipes#a-recipes-details).
 
 **Share**, the last of the actions, gives the ingredient's link to copy. The link goes by the
-ingredient's name, so it shows the ingredient as the app has it when it's opened.
+ingredient's name, so it shows the ingredient as the app has it when it's opened. To share a recipe,
+see [Sharing](/docs/guide/sharing).
 
 ## Your saved ingredients
 
