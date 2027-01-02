@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798850762388,
+  "lastUpdate": 1798850884494,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1171089,6 +1171089,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ef32b26a18f6c350a7bfa7986d2755266b55573e",
+          "message": "Revise the typical balancing keys and their order\n\nDrop MilkFat, as a target for it competes with the one for TotalFats it\nis part of. Balancing each of the built-in recipes to the others' values\nnow leaves total fat off by over 1 point in 69 of 552 pairs, not 172.\nReplace EggSNF with YolkSolids, which the profiles' ranges grade and the\nOverview shows.\n\nThe list now has a meaningful order, like the Overview's: first the keys\nof nearly every mix, then those that depend on its flavor. Balancing and\nCompare list their properties in it on Auto, so a flavor's rows come and\ngo at the end. Custom keeps the `PropKey` order.\n\nWith no target for milk fat, filling a chocolate recipe's targets from a\nplain base now raises its cocoa powder, where it was cut before. Update\nthe guide's examples and figures to match.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T19:42:23-05:00",
+          "tree_id": "ee1ba6af8a96adabc9c3850d9ffa8fa84012609d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ef32b26a18f6c350a7bfa7986d2755266b55573e"
+        },
+        "date": 1798850883118,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 23.31,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 23.97,
+            "range": "0.34",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 26.81,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.24,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 34.66,
+            "range": "2.00",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.07,
+            "range": "7.55",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.57,
+            "range": "4.26",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.51,
+            "range": "4.29",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 164,
+            "range": "8.49",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 164,
+            "range": "8.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 71.53,
+            "range": "7.70",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.55,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6607.4,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.43,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6768,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7032.7,
+            "range": "7.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1494.59,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3656,
+            "range": "87.70",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
