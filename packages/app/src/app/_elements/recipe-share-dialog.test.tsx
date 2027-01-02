@@ -7,6 +7,7 @@ import type { LightRecipe } from "@workspace/sci-cream";
 
 import { ShareRecipeAction } from "./recipe-share-dialog";
 import { useSessionResources, type SessionResources } from "@/lib/resources/session";
+import { incompressibleText } from "@/__tests__/assets";
 import { USER_DEFINED_FRUCTOSE_SPEC } from "@/__tests__/seed-assets";
 import {
   MAX_ENCODED_CHARS,
@@ -46,14 +47,6 @@ function mockUserSpecs(specs: { name: string; spec: unknown }[]) {
   vi.mocked(useSessionResources).mockReturnValue({
     userIngredientSpecs: specs,
   } as unknown as SessionResources);
-}
-
-/** `length` letters that deflate hardly at all, from a fixed seed so every run is the same. */
-function incompressibleText(length: number, seed = 1): string {
-  return Array.from({ length }, () => {
-    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-    return String.fromCharCode(33 + ((seed >>> 16) % 94));
-  }).join("");
 }
 
 /** Comments that take a link past the long-link budget, but nowhere near the size caps. */

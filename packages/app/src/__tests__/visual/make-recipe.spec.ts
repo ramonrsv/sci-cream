@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 import type { Batch } from "@/lib/batch/batch";
 import type { RecipeStore } from "@/lib/recipe/recipe";
+import { incompressibleText } from "@/__tests__/assets";
 import {
   addRecipeToBatch,
   clearFocusAndHover,
@@ -18,7 +19,7 @@ import {
   VIEWPORT_MOBILE_SMALL_PORTRAIT,
   VIEWPORT_TABLET_PORTRAIT,
 } from "@/__tests__/visual/assets";
-import { encodeBatchPayload, makeBatchPayload } from "@/lib/batch/share";
+import { MAX_BATCH_ENCODED_CHARS, encodeBatchPayload, makeBatchPayload } from "@/lib/batch/share";
 import { BatchTab } from "@/lib/batch/tab";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { CategoryColor } from "@/lib/styles/colors";
@@ -769,5 +770,29 @@ test.describe("Visual Regression: Batch Share Dialog", () => {
       .toHaveScreenshot("batch-share-dialog-long-link.png", {
         mask: [page.getByTestId("batch-share-link")],
       });
+  });
+
+  test("batch share dialog - too big for a link", async ({ page }) => {
+    await openOwnerPage(page, { recipes: 2 });
+    // Typing this much into the notes editor outlasts the test, so the notes go straight into the
+    // working batch as this device keeps it, and the page opens again to read them.
+    await page.evaluate(
+      ([key, notes]) => {
+        const selection = JSON.parse(window.localStorage.getItem(key) ?? "{}") as object;
+        window.localStorage.setItem(key, JSON.stringify({ ...selection, notes }));
+      },
+      [STORAGE_KEYS.makeRecipeBatch, incompressibleText(MAX_BATCH_ENCODED_CHARS)],
+    );
+    await goToPageAndWaitFor(page, "/make-recipe");
+    await showBatchEditor(page);
+    await expect(page.getByTestId("batch-checklist")).toBeVisible();
+    await page.getByTestId("share-batch-button").click();
+
+    const dialog = page.getByTestId("batch-share-dialog");
+    await expect(dialog).toBeVisible();
+    await expect(page.getByTestId("batch-share-link-problem")).toContainText("too big for a link");
+    await expect(page.getByTestId("batch-share-link")).toHaveCount(0);
+
+    await expect.soft(dialog).toHaveScreenshot("batch-share-dialog-too-big.png");
   });
 });

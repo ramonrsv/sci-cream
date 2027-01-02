@@ -2,19 +2,22 @@ import { test, expect, type Page } from "@playwright/test";
 
 import type { LightRecipe } from "@workspace/sci-cream";
 
-import { RecipeID, getLightRecipe } from "@/__tests__/assets";
+import { RecipeID, getLightRecipe, incompressibleText } from "@/__tests__/assets";
 import {
   fillRecipeAndWaitForUpdate,
   getRecipeTab,
+  getServerActionName,
   goToPageAndWaitFor,
+  isServerAction,
   loginAsTestUserWithCredentials,
   selectRecipeByName,
 } from "@/__tests__/e2e/util";
 import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "@/__tests__/visual/assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
-import { encodeSharePayload, makeSharePayload } from "@/lib/recipe/share";
+import { MAX_ENCODED_CHARS, encodeSharePayload, makeSharePayload } from "@/lib/recipe/share";
 import { RecipeTab } from "@/lib/recipe/tab";
+import { LONG_LINK_WARN_CHARS } from "@/lib/url-payload";
 
 /** Encode the given recipe into a share link and open it, waiting for the viewer to render. */
 async function goToShareLink(
@@ -28,6 +31,52 @@ async function goToShareLink(
   );
   await goToPageAndWaitFor(page, `${options?.embed ? "/share/embed" : "/share"}#${encoded}`);
   await expect(page.getByTestId("share-viewer")).toBeVisible();
+}
+
+/** The latest comments of TEST_USER_B's seeded "Chocolate Ice Cream", as a fetch returns them. */
+const SEEDED_COMMENTS = /Slightly sweeter[^"]*finish\./;
+
+/**
+ * Give TEST_USER_B's seeded "Chocolate Ice Cream" `comments` in place of its latest ones, as the
+ * fetch of saved recipes returns them, so its share link grows long without a write to the
+ * database, whose seeded comments other tests show.
+ */
+async function serveSavedRecipeComments(page: Page, comments: string) {
+  await page.route("**/*", async (route) => {
+    const request = route.request();
+    if (!isServerAction(request) || getServerActionName(request) !== "fetchAllUserSavedRecipes") {
+      await route.fallback();
+      return;
+    }
+
+    const response = await route.fetch();
+    const body = await response.text();
+    expect(body).toMatch(SEEDED_COMMENTS);
+    // The comments sit in a JSON string, so they go in escaped as one
+    const escaped = JSON.stringify(comments).slice(1, -1);
+    // The body is sent decoded, so the headers mustn't claim its original length or encoding
+    const headers = Object.fromEntries(
+      Object.entries(response.headers()).filter(
+        ([name]) => name !== "content-length" && name !== "content-encoding",
+      ),
+    );
+    await route.fulfill({ response, headers, body: body.replace(SEEDED_COMMENTS, () => escaped) });
+  });
+}
+
+/** Open the share dialog of TEST_USER_B's seeded "Chocolate Ice Cream", with `comments` served. */
+async function openSavedRecipeShareDialog(page: Page, comments: string) {
+  await serveSavedRecipeComments(page, comments);
+  await loginAsTestUserWithCredentials(page, TEST_USER_B);
+  await goToPageAndWaitFor(page, "/recipes");
+  // The built-ins have their own "Chocolate Ice Cream"; the Saved filter picks the seeded one
+  await page.getByRole("radio", { name: "Saved", exact: true }).click();
+  await selectRecipeByName(page, "Chocolate Ice Cream");
+
+  await page.getByTestId("search-detail-panel").getByTestId("share-recipe-button").click();
+  const dialog = page.getByTestId("share-dialog");
+  await expect(dialog).toBeVisible();
+  return dialog;
 }
 
 test.describe("Visual Regression: Recipe Share Viewer", () => {
@@ -74,6 +123,13 @@ test.describe("Visual Regression: Recipe Share Viewer", () => {
     await expect
       .soft(page.getByTestId("share-viewer"))
       .toHaveScreenshot("share-viewer-unresolved.png");
+  });
+
+  test("share viewer - invalid link error", async ({ page }) => {
+    await goToPageAndWaitFor(page, "/share#not-a-valid-payload");
+    await expect(page.getByTestId("share-error")).toContainText("invalid or corrupted");
+
+    await expect.soft(page.getByTestId("share-error")).toHaveScreenshot("share-viewer-error.png");
   });
 
   test("share viewer - on a phone, with no comments", async ({ page }) => {
@@ -184,5 +240,32 @@ test.describe("Visual Regression: Share Dialog", () => {
       .toHaveScreenshot("share-dialog-built-in.png", {
         mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
       });
+  });
+
+  test("share dialog - a link long enough to warn", async ({ page }) => {
+    const dialog = await openSavedRecipeShareDialog(
+      page,
+      incompressibleText(2 * LONG_LINK_WARN_CHARS),
+    );
+    await expect(page.getByTestId("share-link")).toHaveValue(/\/share#.+/);
+
+    // Assert the warning: under budget the fixture would quietly snapshot a dialog without one.
+    await expect(page.getByTestId("share-length-warning")).toContainText("comments");
+
+    // The warning prints the link's own length, so these pixels depend on the port's digit count —
+    // four for both 3000 (the local default) and 3002 (CI).
+    await expect
+      .soft(dialog)
+      .toHaveScreenshot("share-dialog-long-link.png", {
+        mask: [page.getByTestId("share-link"), page.getByTestId("share-embed")],
+      });
+  });
+
+  test("share dialog - too big for a link", async ({ page }) => {
+    const dialog = await openSavedRecipeShareDialog(page, incompressibleText(MAX_ENCODED_CHARS));
+    await expect(page.getByTestId("share-link-problem")).toContainText("too big for a link");
+    await expect(page.getByTestId("share-link")).toHaveCount(0);
+
+    await expect.soft(dialog).toHaveScreenshot("share-dialog-too-big.png");
   });
 });

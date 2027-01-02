@@ -146,3 +146,14 @@ export function getLightRecipe(recipeId: RecipeID): LightRecipe {
 export function getRecipeText(recipeId: RecipeID): string {
   return lightRecipeToText(getLightRecipe(recipeId));
 }
+
+/**
+ * `length` printable ASCII characters that hardly deflate, from a fixed `seed` so every run is the
+ * same. Share links deflate their payload, so text to fill one past a budget or cap can't repeat.
+ */
+export function incompressibleText(length: number, seed = 1): string {
+  return Array.from({ length }, () => {
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    return String.fromCharCode(33 + ((seed >>> 16) % 94));
+  }).join("");
+}

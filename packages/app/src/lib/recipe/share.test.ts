@@ -3,6 +3,7 @@ import { deflateRawSync } from "node:zlib";
 
 import type { LightRecipe } from "@workspace/sci-cream";
 
+import { incompressibleText } from "@/__tests__/assets";
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
 import {
   MAX_DECODED_BYTES,
@@ -36,15 +37,6 @@ const ROWS: LightRecipe = [
 
 /** Comments far past the 2,000 characters a link once capped them at, as saved ones can be. */
 const LONG_COMMENTS = "Let the mix ripen overnight, then churn it as cold as it goes. ".repeat(160);
-
-/** `length` letters that deflate hardly at all, from a fixed seed so every run is the same. */
-function incompressibleText(length: number): string {
-  let seed = 1;
-  return Array.from({ length }, () => {
-    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-    return String.fromCharCode(33 + ((seed >>> 16) % 94));
-  }).join("");
-}
 
 describe("makeSharePayload", () => {
   it("omits zero evaporation, empty comments, and empty spec lists", () => {
