@@ -13,7 +13,7 @@ widespread use in the food industry, with each hydrocolloid having unique functi
 ice cream?")[^42], (Carl, 2024, April)[^43].
 
 <!-- app-only: <figure>
-<img src="/images/reference/ice-cream-microstructure.jpg" loading="eager"
+<img src="/images/reference/ice-cream-microstructure.jpg" loading="eager" fetchpriority="high"
 style="aspect-ratio: 926 / 420; object-fit: cover; object-position: top"
 alt="Magnified ice cream, colored. Round purple air cells and larger, irregular blue ice crystals,
 some touching, are packed close together, with a thin green matrix filling the gaps between them.">

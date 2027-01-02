@@ -10,7 +10,7 @@ p. 105)[^20].
 
 <!-- app-only: <figure>
 <img src="/images/reference/cocoa-pod.jpg" sizes="min(576px, 100vw)" loading="eager"
-style="aspect-ratio: 11 / 5; object-fit: cover; object-position: 50% 62%"
+fetchpriority="high" style="aspect-ratio: 11 / 5; object-fit: cover; object-position: 50% 62%"
 alt="Two hands holding a green and yellow cocoa pod, its upper half cut away to show rows of beans
 covered in white pulp.">
 <figcaption>An opened cocoa pod. Its 30-40 beans sit in a sweet, white pulp, which is fermented with
