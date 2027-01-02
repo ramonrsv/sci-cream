@@ -8,7 +8,7 @@
 /**
  * Id of the app shell's scrolling content area, mounted by `navbar.tsx`.
  *
- * The shell is `h-screen`, so this element scrolls rather than the window. Anything measuring or
+ * The shell is `h-dvh`, so this element scrolls rather than the window. Anything measuring or
  * observing the reading area has to resolve against it. `globals.css` selects it by name too.
  */
 export const APP_CONTENT_ID = "app-content";

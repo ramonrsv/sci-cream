@@ -27,7 +27,7 @@ export function SignInForm() {
   const [password, setPassword] = useState("");
 
   return (
-    <div id="signin" className="flex min-h-screen items-center justify-center">
+    <div id="signin" className="flex min-h-full items-center justify-center">
       <div className="signin-container w-full max-w-sm p-8">
         <div className="mb-6 flex flex-col items-center gap-3">
           <Logo size={40} />

@@ -55,7 +55,7 @@ const ADMIN_PAGE_CASES: AdminPageCase[] = [
  * Sign in as the admin, then load a page of the console and screenshot all of it.
  *
  * The report queue and the list of comments fetch on mount, so the shot waits for their
- * placeholders to go. The app shell is `h-screen`, so `fullPage` would capture only the first
+ * placeholders to go. The app shell is `h-dvh`, so `fullPage` would capture only the first
  * screen: the viewport is grown instead.
  */
 async function shootAdminPage(page: Page, { url, mask }: AdminPageCase, screenshot: string) {

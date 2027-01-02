@@ -23,7 +23,7 @@ test.describe("Visual Regression: Home", () => {
     test(`home${dark ? " - dark" : ""}`, async ({ page }) => {
       if (dark) await page.emulateMedia({ colorScheme: "dark" });
       await goToPageAndWaitFor(page, HOME);
-      // The app shell is `h-screen`, so `fullPage` would capture only the first screen
+      // The app shell is `h-dvh`, so `fullPage` would capture only the first screen
       await setViewportHeightForAllAppContentScreenshot(page);
       await expect
         .soft(page)

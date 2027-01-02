@@ -68,7 +68,7 @@ const DOCS_PAGES: DocsPageCase[] = [
  * Load a docs route and screenshot the whole page.
  *
  * The cursor is parked on load so no link renders a hover state, and the viewport is grown to the
- * content height: the app shell is `h-screen`, so `fullPage` would capture only the first screen.
+ * content height: the app shell is `h-dvh`, so `fullPage` would capture only the first screen.
  *
  * Badge rows are masked whole: shields.io bakes its text into the art, so each image's width moves
  * with it. The `.badges` wrapper is a full-width block, so its box is stable. Comment metadata rows

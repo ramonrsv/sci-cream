@@ -82,7 +82,7 @@ export async function expandToFullHeight(page: Page, locator: Locator) {
 /**
  * Sets the viewport height to fit all content for a full-page screenshot.
  *
- * `Navbar` sets the whole app shell as `h-screen` and the page content renders inside it, so
+ * `Navbar` sets the whole app shell as `h-dvh` and the page content renders inside it, so
  * `fullPage: true` screenshots only capture the viewport height. This function manually grows the
  * viewport by the content area's vertical overflow to replicate Playwright's full-page screenshot
  * behavior, allowing us to capture the entire page content without relying on `fullPage: true`.

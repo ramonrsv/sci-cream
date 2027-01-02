@@ -170,7 +170,8 @@ export function Navbar({ children }: { children: React.ReactNode }) {
         setEditingLayout,
       }}
     >
-      <div className="flex h-screen flex-col">
+      {/* `dvh` as `vh` ignores a phone's address bar, so the window would scroll by its height */}
+      <div className="flex h-dvh flex-col">
         <Header />
         {/* `relative` anchors the sidebar drawer, which overlays the content when peeking. */}
         <div className="relative flex min-h-0 flex-1">

@@ -910,7 +910,7 @@ body {
   .doc-toc {
     @apply border-brd bg-page sticky top-0 z-10 shrink-0 border-b py-2 md:pt-(--article-pad);
     @apply md:z-auto md:w-44 md:self-start md:overflow-y-auto md:border-b-0 md:pb-0;
-    @apply md:max-h-[calc(100vh-var(--header-h)-var(--article-pad))];
+    @apply md:max-h-[calc(100dvh-var(--header-h)-var(--article-pad))];
   }
 
   /* The pinned bar would cover what the browser scrolls to: a fragment, or the new page when

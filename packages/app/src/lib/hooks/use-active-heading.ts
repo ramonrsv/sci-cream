@@ -19,7 +19,7 @@ const KEY_SEP = "\n";
 /**
  * Track which of `ids` is the heading currently being read, in document order.
  *
- * Observed against the app's scrolling content area, not the viewport: the shell is `h-screen`, so
+ * Observed against the app's scrolling content area, not the viewport: the shell is `h-dvh`, so
  * the window never scrolls and a viewport root would never fire.
  *
  * `scope` names the page the ids belong to; the observer and the result both key on it. Two pages
