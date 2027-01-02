@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798855985040,
+  "lastUpdate": 1798855990893,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1240168,6 +1240168,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d20efe58a601c43b93a54420587a3035de65c0d6"
         },
         "date": 1798854641872,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.62,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c940b82164b4e7c950ea1299b58993b70d303ef",
+          "message": "Title an ingredient's spec \"Specification\"\n\nIt reads better beside \"Composition\", and is clearer to those who don't\nknow the short form. Its tab on a phone takes the longer name too. The\ncard's toggle now offers List or JSON, so that the word isn't there\ntwice.\n\nBoth are cut to \"Spec\" where the longer name doesn't fit: the card\nwhere it would crowd out what its numbers are of, and the tab on the\nsmallest phones, where the three names would nearly touch. Each goes by\nits width alone, so that neither changes from one ingredient to the\nnext.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:03:53-05:00",
+          "tree_id": "5bb04a667ad4b46e5abc371d9a36d3443f7afeff",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c940b82164b4e7c950ea1299b58993b70d303ef"
+        },
+        "date": 1798855989545,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
