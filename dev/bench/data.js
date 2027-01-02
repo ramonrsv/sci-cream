@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798855690526,
+  "lastUpdate": 1798855730925,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1174958,6 +1174958,155 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 3644,
             "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6973P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c940b82164b4e7c950ea1299b58993b70d303ef",
+          "message": "Title an ingredient's spec \"Specification\"\n\nIt reads better beside \"Composition\", and is clearer to those who don't\nknow the short form. Its tab on a phone takes the longer name too. The\ncard's toggle now offers List or JSON, so that the word isn't there\ntwice.\n\nBoth are cut to \"Spec\" where the longer name doesn't fit: the card\nwhere it would crowd out what its numbers are of, and the tab on the\nsmallest phones, where the three names would nearly touch. Each goes by\nits width alone, so that neither changes from one ingredient to the\nnext.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:03:53-05:00",
+          "tree_id": "5bb04a667ad4b46e5abc371d9a36d3443f7afeff",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c940b82164b4e7c950ea1299b58993b70d303ef"
+        },
+        "date": 1798855729427,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 16.86,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 15.54,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.33,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 18.3,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 20.69,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 62.83,
+            "range": "5.79",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.5,
+            "range": "5.28",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.46,
+            "range": "5.31",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 127.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 127.5,
+            "range": "5.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.13,
+            "range": "5.83",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 4.18,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6557.8,
+            "range": "14.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6668,
+            "range": "19.14",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6986,
+            "range": "12.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.26,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "0.00",
             "unit": "ms"
           },
           {
