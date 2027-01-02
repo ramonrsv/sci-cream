@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869086926,
+  "lastUpdate": 1798869100415,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -954997,6 +954997,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "096ecb66fb10658e95a93870ac70cbdc58f588ea",
+          "message": "Say when saved recipes are still loading\n\nOn a reload with the Saved tab, or a star or rating filter, left on,\na signed-in user's recipe or ingredient list said nothing was found\nuntil their saved entries arrived. An empty list now says they are\nloading, except under Built-in, where saved entries never show.\n\nThe session resources now say when the saved recipes have loaded, as\nthey do for the ingredients and batches.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:16:00-05:00",
+          "tree_id": "0857a07b00c2adf17c8eed577e484b07db7cb6f7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/096ecb66fb10658e95a93870ac70cbdc58f588ea"
+        },
+        "date": 1798869099003,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 29.63,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 36.25,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.75,
+            "range": "4.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2011.75,
+            "range": "53.47",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 252.88,
+            "range": "6.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 251.88,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 479.63,
+            "range": "7.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 22942.13,
+            "range": "348.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.02,
+            "range": "1.28",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.73,
+            "range": "66.58",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 56.14,
+            "range": "30.28",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 672.25,
+            "range": "14.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 85,
+            "range": "6.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 51.25,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 27.75,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.88,
+            "range": "1.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 186.38,
+            "range": "13.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 101.25,
+            "range": "4.52",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.83,
+            "range": "1.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.7,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 699.63,
+            "range": "22.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 676.63,
+            "range": "27.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 11.12,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 13.81,
+            "range": "0.15",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.88,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 14.71,
+            "range": "0.35",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 20.42,
+            "range": "1.06",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
