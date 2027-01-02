@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798858978101,
+  "lastUpdate": 1798865286402,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1018518,6 +1018518,93 @@ window.BENCHMARK_DATA = {
             "name": "propKeyAsMedStr",
             "value": 780070,
             "range": "±0.19%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d57b646c4f0c90dbafbe3c9cb9763f662d42c3dd",
+          "message": "Snapshot the share dialogs' link messages\n\nOnly some of the share dialogs' messages about a link had a visual\ntest. Four more now do: a recipe's long-link warning, a recipe too\nbig for a link, a checklist too big for a link, and the error a\nshared recipe link shows when it won't open.\n\nThe recipe tests serve the seeded saved recipe with long comments\nin place of its own, so nothing is written to the database that\nother tests read. The checklist's notes go into the working batch\nas the device keeps it, as typing that much outlasts the test.\n\nThe text that fills a link past its budget or caps, made so it\nhardly deflates, moves to the test assets, so each test takes it\nfrom one place.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:41:27-05:00",
+          "tree_id": "759360543d2121abf54fefdc626fb43fd8da9fbd",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d57b646c4f0c90dbafbe3c9cb9763f662d42c3dd"
+        },
+        "date": 1798865284900,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 29890,
+            "range": "±0.49%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 28863,
+            "range": "±0.82%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 64178,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1442,
+            "range": "±0.16%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 65509,
+            "range": "±1.26%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 502473,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 51180,
+            "range": "±0.49%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1000786,
+            "range": "±0.82%",
             "unit": "ops/sec",
             "extra": "96 samples"
           },
