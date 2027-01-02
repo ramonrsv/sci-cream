@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798852578891,
+  "lastUpdate": 1798852584088,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1194733,6 +1194733,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/ef32b26a18f6c350a7bfa7986d2755266b55573e"
         },
         "date": 1798850761222,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7d2a4f5933b885816eef18e7c671b4e03d569447",
+          "message": "Show an ingredient's parts as tabs on phones\n\nOn a phone an open ingredient stacked its figures and spec, its links\nto read, its composition and its comments, so the last two sat well\nbelow the first screen, and comparing ingredients meant scrolling anew\nin each.\n\nSpec, Composition and Comments now take turns, one tab each, as a\nrecipe's parts do. The open tab stays from one ingredient to the next,\nComments holds the data file's intro too, and is grayed out for an\ningredient with neither. The composition has the tab to itself, so it\nfills the width and shows all its rows. An ingredient's own page gets\nthe tabs too, and opens on Spec. Wider screens stay as they were.\n\nIngredientDetailBody now takes the comments, as RecipeDetailBody does,\nand hides the other parts with CSS. The guide's Ingredients page\nfollows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:12:43-05:00",
+          "tree_id": "147aa9145f2ed6fca5aa0f07b4ced320c850fdf8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7d2a4f5933b885816eef18e7c671b4e03d569447"
+        },
+        "date": 1798852583159,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
