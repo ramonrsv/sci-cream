@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798854281406,
+  "lastUpdate": 1798854352050,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1173671,6 +1173671,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20efe58a601c43b93a54420587a3035de65c0d6",
+          "message": "Warn of long recipe share links\n\nA recipe's self-contained link can grow long enough for some chat\napps to cut it short, as a checklist's can, but only the checklist\ndialog said so. The recipe dialog now warns under the link past the\nsame 1,800-character budget, now shared as LONG_LINK_WARN_CHARS,\nwith the same warning, drawn by one component for both dialogs.\n\nIts advice names only what the link holds, comments or custom\ningredients, as the note on a recipe too big for a link now does. A\nbuilt-in recipe's link by name is short and never warns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:16:39-05:00",
+          "tree_id": "2742fbf9d59587f3eaabf97c83f6903c551c7aeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20efe58a601c43b93a54420587a3035de65c0d6"
+        },
+        "date": 1798854350680,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 15.16,
+            "range": "0.21",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 15.26,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 13.96,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 17.82,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 20.34,
+            "range": "0.83",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 59.64,
+            "range": "3.47",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.38,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.35,
+            "range": "1.09",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 118,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 118,
+            "range": "6.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 55.03,
+            "range": "3.39",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.94,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6554.7,
+            "range": "4.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.06,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6664,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6987.5,
+            "range": "3.18",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.22,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6973P-C",
             "value": 1,
             "unit": "cpu/run"
           }
