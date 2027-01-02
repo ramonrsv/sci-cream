@@ -197,7 +197,7 @@ export function IngredientDetailBody({
               <IngredientFigures ingredient={ingredient} />
             </>
           )}
-          <IngredientSpec entry={entry} userSpecs={userSpecs} />
+          <IngredientSpec entry={entry} ingredient={ingredient} userSpecs={userSpecs} />
           <LearnMore entry={entry} />
         </div>
         {/* In a tab of its own there is nothing to keep the composition short or narrow for */}

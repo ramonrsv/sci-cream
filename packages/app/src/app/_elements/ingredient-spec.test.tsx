@@ -1,9 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import {
+  type Bridge,
   Category,
   type IngredientSpecJson,
   type SpecEntryJson,
@@ -283,6 +284,54 @@ describe("IngredientSpec", () => {
     }
     // Rendering every built-in entry can take longer than the default 5 s on a busy machine
   }, 20_000);
+
+  describe("with the ingredient made from it", () => {
+    let bridge: Bridge;
+
+    beforeAll(async () => {
+      const { Bridge, new_ingredient_database_seeded_from_embedded_data } =
+        await import("@workspace/sci-cream");
+      bridge = new Bridge(new_ingredient_database_seeded_from_embedded_data());
+    });
+
+    /** The rows of what was filled in for the built-in `name`, each as its text */
+    function filledIn(name: string): string[] {
+      const ingredient = bridge.get_ingredient_by_name(name);
+      render(<IngredientSpec entry={builtIn(name)} ingredient={ingredient} />);
+      const filled = screen.queryByTestId("spec-filled-in");
+      return [...(filled?.querySelectorAll("dl > div") ?? [])].map((row) => row.textContent.trim());
+    }
+
+    it("lists the values that the app filled in under those the spec gives", () => {
+      expect(filledIn("3.25% Milk")).toEqual(["Milk solids non-fat8.71 %", "Protein3.27 %"]);
+      expect(sections()).toEqual(["Filled in worked out by the app"]);
+    });
+
+    it("lists an alias's as its target's", () => {
+      expect(filledIn("Whole Milk")).toEqual(["Milk solids non-fat8.71 %", "Protein3.27 %"]);
+    });
+
+    it("gives a label's per its serving, and says of what where the header doesn't", () => {
+      expect(filledIn("Sealtest 3.25% Milk")).toEqual(["Carbohydrates13 g"]);
+      cleanup();
+      expect(filledIn("Lindt Classic White Chocolate")).toEqual([
+        expect.stringMatching(/^Cocoa solids of total weight[\d.]+ %$/),
+        expect.stringMatching(/^Milk solids of total weight[\d.]+ %$/),
+      ]);
+    });
+
+    it("says what a sweetener's are of", () => {
+      expect(filledIn("Dextrose")).toEqual([
+        "Sweetening power (POD) of the whole73.6",
+        "Anti-freezing power (PAC) of the whole174.8 g",
+      ]);
+    });
+
+    it("adds nothing where the spec leaves out nothing that matters", () => {
+      expect(filledIn("40% ABV Spirit")).toEqual([]);
+      expect(screen.queryByText("Filled in")).not.toBeInTheDocument();
+    });
+  });
 
   it("shows the JSON in place of the list, and remembers the choice", () => {
     const entry = builtIn("30% Milk Chocolate");

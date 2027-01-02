@@ -5,6 +5,7 @@ import { JsonView } from "react-json-view-lite";
 
 import {
   type Category,
+  type Ingredient,
   type IngredientSpecJson,
   type SpecEntryJson,
   allSpecEntries,
@@ -25,6 +26,7 @@ import { ShareLine, formatSharePercent } from "@/app/_elements/share-bar";
 import { builtInIngredientPath } from "@/lib/entry-paths";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { specKindOf } from "@/lib/sci-cream/spec-docs";
+import { filledInFields } from "@/lib/sci-cream/spec-filled-in";
 import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { getCssColor, ingredientColor } from "@/lib/styles/colors";
 import { JSON_VIEW_PROPS } from "@/lib/styles/json-view";
@@ -586,6 +588,31 @@ function listEntry(
 }
 
 /**
+ * The fields that the entry's spec leaves out, with the values that the app worked out for them, in
+ * gray under those it gives. Renders nothing where there are none; see {@link filledInFields}.
+ */
+function FilledIn({ entry, ingredient }: { entry: SpecEntryJson; ingredient: Ingredient }) {
+  const shown = isSpecEntryAlias(entry) ? aliasTarget(entry.for) : entry;
+  const kind = shown && specKindOf(shown);
+  const spec = kind === undefined ? undefined : (shown as unknown as JsonObject)[kind];
+  const type = kind === undefined ? undefined : specTypes[kind];
+  if (kind === undefined || !isJsonObject(spec) || type?.fields === undefined) return null;
+
+  const filled = filledInFields(kind, spec, ingredient);
+  if (Object.keys(filled).length === 0) return null;
+  const serving = servingText(spec);
+  // A row says what its number is of only where that isn't what the header says
+  const context = { caption: basisText(type, serving), serving };
+  return (
+    <Section title="Filled in" caption="worked out by the app">
+      <div className="text-txt-sec" data-testid="spec-filled-in">
+        <FieldList value={filled} fields={type.fields} outer={type} context={context} />
+      </div>
+    </Section>
+  );
+}
+
+/**
  * Strip an entry down to what its JSON shows: the EntitySearch `_source` tag is internal, and the
  * `comments` field renders separately under the spec via `Markdown`.
  */
@@ -599,15 +626,19 @@ function displayEntry(entry: SpecEntryJson): object {
 }
 
 /**
- * An ingredient's spec: a list of the fields it gives, by name and with their units, or its JSON,
- * picked by a toggle at the right end of the header. The choice holds for every ingredient, and is
- * remembered. A spec that has no list shows its JSON alone; see {@link listSpec}.
+ * An ingredient's spec: a list of the fields it gives, by name and with their units, then of those
+ * that the app filled in, or its JSON, picked by a toggle at the right end of the header. The choice
+ * holds for every ingredient, and is remembered. A spec that has no list shows its JSON alone; see
+ * {@link listSpec}.
  */
 export function IngredientSpec({
   entry,
+  ingredient,
   userSpecs = [],
 }: {
   entry: SpecEntryJson;
+  /** The ingredient made from it, if any, for the values of the fields that it leaves out */
+  ingredient?: Ingredient;
   /** The user's own specs that a blend can name; none for a built-in, made only of built-ins */
   userSpecs?: readonly IngredientSpecJson[];
 }) {
@@ -648,6 +679,7 @@ export function IngredientSpec({
       {showsList ? (
         <div className="@container pt-0.5 pb-2 text-sm" data-testid="spec-list">
           {listed.list}
+          {ingredient && <FilledIn entry={entry} ingredient={ingredient} />}
         </div>
       ) : (
         json
