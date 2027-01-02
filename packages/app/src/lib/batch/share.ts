@@ -41,9 +41,6 @@ export const MAX_BATCH_QUANTITY = 1_000_000;
 /** Path of the make-recipe checklist route; the payload rides in the URL fragment. */
 export const MAKE_RECIPE_PATH = "/make-recipe";
 
-/** Encoded length above which a link is likely to be mangled by conservative chat clients. */
-export const BATCH_URL_WARN_CHARS = 1800;
-
 /** Wire shape of a batch handoff link. Field names are single letters to keep URLs short. */
 export interface BatchPayload {
   /** Format version; see {@link BATCH_PAYLOAD_VERSION}. */

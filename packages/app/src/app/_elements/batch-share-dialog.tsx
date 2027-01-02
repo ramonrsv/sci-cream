@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 
 import { CopyableField } from "@/app/_elements/copyable-field";
+import { LongLinkWarning } from "@/app/_elements/long-link-warning";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import { type Batch, displayVersion } from "@/lib/batch/batch";
 import {
-  BATCH_URL_WARN_CHARS,
   BatchErrorKind,
   encodeBatchPayload,
   findBatchLinkProblem,
@@ -97,12 +97,11 @@ function BatchShareDialogBody({ batch }: { batch: Batch }) {
             copyLabel="Copy"
             testId="batch-share-link"
           />
-          {link.encoded.length > BATCH_URL_WARN_CHARS && (
-            <p className="msg-warning p-2 text-xs" data-testid="batch-share-length-warning">
-              This link is long ({link.url.length} characters) and some chat apps may truncate it.
-              Consider sharing fewer recipes at once.
-            </p>
-          )}
+          <LongLinkWarning
+            link={link}
+            advice="Consider sharing fewer recipes at once."
+            testId="batch-share-length-warning"
+          />
         </>
       )}
     </div>

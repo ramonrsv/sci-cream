@@ -7,9 +7,9 @@ import { MAX_BATCH_RECIPES } from "@/lib/batch/batch";
 import { MAX_SHARE_NAME_CHARS, MAX_SHARE_VERSION_CHARS } from "@/lib/recipe/share";
 import { CategoryColor } from "@/lib/styles/colors";
 import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
+import { LONG_LINK_WARN_CHARS } from "@/lib/url-payload";
 import {
   BATCH_PAYLOAD_VERSION,
-  BATCH_URL_WARN_CHARS,
   BatchError,
   BatchErrorKind,
   MAX_BATCH_DECODED_BYTES,
@@ -111,7 +111,7 @@ describe("encodeBatchPayload / decodeBatchPayload", () => {
       rows: names.map((n, i) => [n, 100 + i + r] as LightRecipe[number]),
     }));
     const encoded = await encodeBatchPayload(makeBatchPayload(makeBatch({ recipes })));
-    expect(encoded.length).toBeLessThan(BATCH_URL_WARN_CHARS);
+    expect(encoded.length).toBeLessThan(LONG_LINK_WARN_CHARS);
   });
 
   it("drops unknown extra fields on decode, at both levels", async () => {

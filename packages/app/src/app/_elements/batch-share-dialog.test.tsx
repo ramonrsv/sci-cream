@@ -5,11 +5,8 @@ import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/re
 
 import { ShareBatchAction } from "./batch-share-dialog";
 import type { Batch } from "@/lib/batch/batch";
-import {
-  BATCH_URL_WARN_CHARS,
-  MAX_BATCH_ENCODED_CHARS,
-  encodeBatchPayload,
-} from "@/lib/batch/share";
+import { MAX_BATCH_ENCODED_CHARS, encodeBatchPayload } from "@/lib/batch/share";
+import { LONG_LINK_WARN_CHARS } from "@/lib/url-payload";
 
 // The payload size is what the budget caps, so the tests drive it directly rather than trying to
 // coax the real encoder onto a boundary that depends on how well a batch happens to compress.
@@ -37,15 +34,15 @@ describe("ShareBatchAction length warning", () => {
   afterEach(cleanup);
 
   it("stays quiet at the budget, which caps the payload rather than the whole link", async () => {
-    const input = await openDialogWithPayload(BATCH_URL_WARN_CHARS);
+    const input = await openDialogWithPayload(LONG_LINK_WARN_CHARS);
 
     // The origin and route push the link itself past the number the payload just meets
-    expect(input.value.length).toBeGreaterThan(BATCH_URL_WARN_CHARS);
+    expect(input.value.length).toBeGreaterThan(LONG_LINK_WARN_CHARS);
     expect(screen.queryByTestId("batch-share-length-warning")).not.toBeInTheDocument();
   });
 
   it("warns once the payload passes the budget, reporting the link's own length", async () => {
-    const input = await openDialogWithPayload(BATCH_URL_WARN_CHARS + 1);
+    const input = await openDialogWithPayload(LONG_LINK_WARN_CHARS + 1);
 
     const warning = screen.getByTestId("batch-share-length-warning");
     expect(warning).toHaveTextContent(`${String(input.value.length)} characters`);

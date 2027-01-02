@@ -6,6 +6,7 @@ import { Share2 } from "lucide-react";
 import type { LightRecipe } from "@workspace/sci-cream";
 
 import { CopyableField } from "@/app/_elements/copyable-field";
+import { LongLinkWarning } from "@/app/_elements/long-link-warning";
 import { Popover, PopoverButton, PopupPanel } from "@/app/_elements/popup";
 import {
   builtInRecipeEmbedUrl,
@@ -25,16 +26,25 @@ import {
 } from "@/lib/recipe/share";
 
 /**
- * What the dialog says in place of a self-contained link that wouldn't open: too big, or too long
- * a name or version for the link's caps, which the app doesn't impose when it saves them.
+ * What the dialog says in place of a self-contained link that wouldn't open, besides the advice
+ * from {@link shorterLinkAdvice} when it's too big: too big, or too long a name or version for the
+ * link's caps, which the app doesn't impose when it saves them.
  */
 const LINK_PROBLEM_MESSAGES = {
-  tooLarge:
-    "This recipe is too big for a link. Leaving out its comments or custom ingredients makes " +
-    "the link shorter.",
+  tooLarge: "This recipe is too big for a link.",
   other:
     "This recipe can't go in a link: its name, an ingredient's name or its version is too long.",
 };
+
+/**
+ * How to make a self-contained link shorter, naming only what the link holds: its comments, its
+ * custom ingredients, or both; `undefined` when it holds neither, and only its rows make it long.
+ */
+function shorterLinkAdvice(hasComments: boolean, hasSpecs: boolean): string | undefined {
+  const parts = [hasComments && "comments", hasSpecs && "custom ingredients"].filter(Boolean);
+  if (parts.length === 0) return undefined;
+  return `Leaving out its ${parts.join(" or ")} makes the link shorter.`;
+}
 
 /** A recipe to share, as its self-contained links encode it. */
 interface ShareableRecipe {
@@ -126,9 +136,12 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
   const [includeComments, setIncludeComments] = useState(true);
   // Version labels are opt-in: only the recipe name and rows are shared until this is checked.
   const [includeVersion, setIncludeVersion] = useState(false);
-  // A link that wouldn't open carries its problem in place of the URLs, for the dialog to explain
+  // A link that wouldn't open carries its problem in place of the URLs, for the dialog to explain.
+  // The encoded payload is kept beside them: it, not the link, is what the long-link budget caps.
   const [urls, setUrls] = useState<
-    { share: string; embed: string } | { problem: ShareErrorKind } | undefined
+    | { share: string; embed: string; encoded: string; advice?: string }
+    | { problem: ShareErrorKind; advice?: string }
+    | undefined
   >(undefined);
 
   /** Toggle whether the named ingredient's spec is inlined into the link. */
@@ -160,13 +173,16 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
       const encoded = await encodeSharePayload(payload);
       if (cancelled) return;
       const problem = findShareLinkProblem(payload, encoded);
+      const advice = shorterLinkAdvice(payload.c !== undefined, payload.s !== undefined);
       if (problem !== undefined) {
-        setUrls({ problem });
+        setUrls({ problem, advice });
         return;
       }
       setUrls({
         share: makeShareUrl(encoded, window.location.origin),
         embed: makeShareUrl(encoded, window.location.origin, true),
+        encoded,
+        advice,
       });
     };
 
@@ -247,9 +263,11 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
 
       {urls && "problem" in urls && (
         <p className="msg-warning p-2 text-xs" data-testid="share-link-problem">
-          {urls.problem === ShareErrorKind.TooLarge
-            ? LINK_PROBLEM_MESSAGES.tooLarge
-            : LINK_PROBLEM_MESSAGES.other}
+          {urls.problem !== ShareErrorKind.TooLarge
+            ? LINK_PROBLEM_MESSAGES.other
+            : urls.advice === undefined
+              ? LINK_PROBLEM_MESSAGES.tooLarge
+              : `${LINK_PROBLEM_MESSAGES.tooLarge} ${urls.advice}`}
         </p>
       )}
 
@@ -260,6 +278,12 @@ function PayloadLinkFields({ name, rows, evaporation, comments, versionName }: S
             value={urls.share}
             copyLabel="Copy link"
             testId="share-link"
+          />
+          {/* Under the link it's about: an embed goes into a page's HTML, not a chat */}
+          <LongLinkWarning
+            link={{ url: urls.share, encoded: urls.encoded }}
+            advice={urls.advice}
+            testId="share-length-warning"
           />
           <CopyableField
             label="Embed"

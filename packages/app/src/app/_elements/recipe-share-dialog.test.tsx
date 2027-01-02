@@ -15,6 +15,8 @@ import {
   decodeSharePayload,
   type SharePayload,
 } from "@/lib/recipe/share";
+import { RECIPE_TOTAL_ROWS } from "@/lib/styles/sizes";
+import { LONG_LINK_WARN_CHARS } from "@/lib/url-payload";
 
 // ---------------------------------------------------------------------------
 // Mocks
@@ -45,6 +47,17 @@ function mockUserSpecs(specs: { name: string; spec: unknown }[]) {
     userIngredientSpecs: specs,
   } as unknown as SessionResources);
 }
+
+/** `length` letters that deflate hardly at all, from a fixed seed so every run is the same. */
+function incompressibleText(length: number, seed = 1): string {
+  return Array.from({ length }, () => {
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    return String.fromCharCode(33 + ((seed >>> 16) % 94));
+  }).join("");
+}
+
+/** Comments that take a link past the long-link budget, but nowhere near the size caps. */
+const LONG_LINK_COMMENTS = incompressibleText(2 * LONG_LINK_WARN_CHARS);
 
 /** Open the dialog and wait for the share link field to be populated. */
 async function openDialog(): Promise<HTMLInputElement> {
@@ -220,15 +233,14 @@ describe("ShareRecipeAction", () => {
     }
 
     it("says the recipe is too big, in place of a link past the size caps", async () => {
-      // Letters that hardly deflate, from a fixed seed, so the link passes the encoded-size cap
-      let seed = 1;
-      const comments = Array.from({ length: MAX_ENCODED_CHARS }, () => {
-        seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-        return String.fromCharCode(33 + ((seed >>> 16) % 94));
-      }).join("");
+      const comments = incompressibleText(MAX_ENCODED_CHARS);
       render(<ShareRecipeAction name="Base" rows={ROWS} comments={comments} />);
 
-      expect(await openDialogForProblem()).toHaveTextContent(/too big for a link/);
+      const problem = await openDialogForProblem();
+      expect(problem).toHaveTextContent(
+        "This recipe is too big for a link. Leaving out its comments makes the link shorter.",
+      );
+      expect(screen.queryByTestId("share-length-warning")).not.toBeInTheDocument();
     });
 
     it("offers the link again once the comments that made it too big are left out", async () => {
@@ -245,6 +257,88 @@ describe("ShareRecipeAction", () => {
       render(<ShareRecipeAction name={"x".repeat(MAX_SHARE_NAME_CHARS + 1)} rows={ROWS} />);
 
       expect(await openDialogForProblem()).toHaveTextContent(/name .* too long/);
+    });
+  });
+
+  describe("long-link warning", () => {
+    it("stays quiet for a link within the budget", async () => {
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments="Ripen overnight." />);
+      await openDialog();
+      expect(screen.queryByTestId("share-length-warning")).not.toBeInTheDocument();
+    });
+
+    it("warns under the link once its payload passes the budget, giving its length", async () => {
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments={LONG_LINK_COMMENTS} />);
+      const link = await openDialog();
+
+      const warning = await screen.findByTestId("share-length-warning");
+      expect(link.value.split("#")[1].length).toBeGreaterThan(LONG_LINK_WARN_CHARS);
+      expect(warning).toHaveTextContent(
+        `This link is long (${String(link.value.length)} characters) and some chat apps may ` +
+          "truncate it. Leaving out its comments makes the link shorter.",
+      );
+      // Between the link it is about and the embed, which goes in a page's HTML, not a chat
+      const embed = screen.getByTestId("share-embed");
+      expect(link.compareDocumentPosition(warning) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        warning.compareDocumentPosition(embed) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    });
+
+    it("goes once the comments that made the link long are left out", async () => {
+      render(<ShareRecipeAction name="Base" rows={ROWS} comments={LONG_LINK_COMMENTS} />);
+      await openDialog();
+      await screen.findByTestId("share-length-warning");
+
+      fireEvent.click(screen.getByTestId("share-include-comments"));
+      await waitFor(() =>
+        expect(screen.queryByTestId("share-length-warning")).not.toBeInTheDocument(),
+      );
+    });
+
+    it("names the custom ingredients too, once one is in the link", async () => {
+      mockUserSpecs([{ name: USER_SPEC_NAME, spec: USER_DEFINED_FRUCTOSE_SPEC }]);
+      render(
+        <ShareRecipeAction name="Base" rows={ROWS_WITH_USER_SPEC} comments={LONG_LINK_COMMENTS} />,
+      );
+      await openDialog();
+      fireEvent.click(screen.getByRole("checkbox", { name: USER_SPEC_NAME }));
+
+      await waitFor(() =>
+        expect(screen.getByTestId("share-length-warning")).toHaveTextContent(
+          "Leaving out its comments or custom ingredients makes the link shorter.",
+        ),
+      );
+    });
+
+    it("gives no advice when only the ingredients make the link long", async () => {
+      const rows: LightRecipe = Array.from({ length: RECIPE_TOTAL_ROWS }, (_, i) => [
+        incompressibleText(MAX_SHARE_NAME_CHARS, i + 1),
+        100,
+      ]);
+      render(<ShareRecipeAction name="Base" rows={rows} />);
+      await openDialog();
+
+      const warning = await screen.findByTestId("share-length-warning");
+      expect(warning).toHaveTextContent(/some chat apps may truncate it\.$/);
+    });
+
+    it("stays off a built-in's short link by name, until the self-contained one", async () => {
+      const builtIn = { name: "Vanilla", author: "Dana Cree" };
+      render(
+        <ShareRecipeAction
+          name="Vanilla"
+          builtIn={builtIn}
+          rows={ROWS}
+          comments={LONG_LINK_COMMENTS}
+        />,
+      );
+      fireEvent.click(screen.getByTestId("share-recipe-button"));
+      await screen.findByTestId("share-link");
+      expect(screen.queryByTestId("share-length-warning")).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "Self-contained" }));
+      await screen.findByTestId("share-length-warning");
     });
   });
 

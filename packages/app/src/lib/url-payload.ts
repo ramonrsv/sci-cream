@@ -4,6 +4,12 @@
  * belong to callers (`recipe-share.ts`, `batch-share.ts`), never here.
  */
 
+/**
+ * Encoded length above which a link is likely to be mangled by conservative chat clients. Share
+ * dialogs warn past it, though the link still opens wherever it arrives whole.
+ */
+export const LONG_LINK_WARN_CHARS = 1800;
+
 /** Failure modes the transport itself can detect; callers map these onto their branded errors. */
 export enum PayloadErrorKind {
   /** Not base64url, not deflate, or not JSON. */
