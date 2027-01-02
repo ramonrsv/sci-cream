@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798855294112,
+  "lastUpdate": 1798855667500,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1014331,6 +1014331,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c940b82164b4e7c950ea1299b58993b70d303ef",
+          "message": "Title an ingredient's spec \"Specification\"\n\nIt reads better beside \"Composition\", and is clearer to those who don't\nknow the short form. Its tab on a phone takes the longer name too. The\ncard's toggle now offers List or JSON, so that the word isn't there\ntwice.\n\nBoth are cut to \"Spec\" where the longer name doesn't fit: the card\nwhere it would crowd out what its numbers are of, and the tab on the\nsmallest phones, where the three names would nearly touch. Each goes by\nits width alone, so that neither changes from one ingredient to the\nnext.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:03:53-05:00",
+          "tree_id": "5bb04a667ad4b46e5abc371d9a36d3443f7afeff",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c940b82164b4e7c950ea1299b58993b70d303ef"
+        },
+        "date": 1798855666036,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 25147,
+            "range": "±0.87%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 23035,
+            "range": "±0.62%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 49318,
+            "range": "±0.45%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1231,
+            "range": "±0.26%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 45386,
+            "range": "±1.00%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 422647,
+            "range": "±0.70%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 33026,
+            "range": "±0.35%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 794227,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
