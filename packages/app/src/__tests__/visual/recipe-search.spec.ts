@@ -94,6 +94,9 @@ test.describe("Visual Regression: Recipe Search", () => {
     await goToRecipesPage(page);
 
     await page.getByRole("radio", { name: "Saved" }).click();
+    // TEST_USER_B is seeded with this recipe, which no built-in shares the name of
+    await expect(page.getByText("Standard Base (with user-defined)")).toBeVisible();
+
     await expect
       .soft(page.locator("#recipe-search"))
       .toHaveScreenshot("recipe-search-source-saved.png");
