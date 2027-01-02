@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798868212030,
+  "lastUpdate": 1798868221267,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1183808,6 +1183808,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "096ecb66fb10658e95a93870ac70cbdc58f588ea",
+          "message": "Say when saved recipes are still loading\n\nOn a reload with the Saved tab, or a star or rating filter, left on,\na signed-in user's recipe or ingredient list said nothing was found\nuntil their saved entries arrived. An empty list now says they are\nloading, except under Built-in, where saved entries never show.\n\nThe session resources now say when the saved recipes have loaded, as\nthey do for the ingredients and batches.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:16:00-05:00",
+          "tree_id": "0857a07b00c2adf17c8eed577e484b07db7cb6f7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/096ecb66fb10658e95a93870ac70cbdc58f588ea"
+        },
+        "date": 1798868219754,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 15.52,
+            "range": "0.23",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 15.21,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 13.97,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 17.73,
+            "range": "0.06",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 19.77,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 56.02,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.75,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.72,
+            "range": "0.51",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 115.5,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 115.5,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 51.69,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.94,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6552.6,
+            "range": "3.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.28,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6660,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6974.7,
+            "range": "7.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.45,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3652,
+            "range": "8.22",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6973P-C",
             "value": 1,
             "unit": "cpu/run"
           }
