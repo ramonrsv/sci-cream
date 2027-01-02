@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798858376966,
+  "lastUpdate": 1798858381978,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1244129,6 +1244129,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/cd3288bfbea4bf9cd045b4f64bfa6727395d41fd"
         },
         "date": 1798857876896,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.62,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "05b9a3213b119cc5a097d03b36efb241662d6809",
+          "message": "Pass `getEnabledKeys` the Auto and Ranged keys\n\nAuto and Ranged each show a list in its own order, but `getEnabledKeys`\ntook them as predicates over one shared list. To keep their order,\nBalancing, Compare, and the Overview each swapped that list by filter.\n\nIt now takes the lists, `autoKeys` and `rangedKeys`, and returns them as\nthey are. `isKeyEmpty` is an option beside them, for Active alone, so\nBalancing and Compare, which don't offer Active, drop theirs.\n\n`getDefaultAutoKeys` replaces `makeAutoHeuristicFunction`, returning the\nactive default keys in order, as `getOverviewAutoKeys` does for the\nOverview. `KeyFilterSelect` takes `autoKeys` too, so a reset picks just\nwhat Auto shows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:26:03-05:00",
+          "tree_id": "506a2122e2e26155c730cdd68a1a9520871f23d0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/05b9a3213b119cc5a097d03b36efb241662d6809"
+        },
+        "date": 1798858381036,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
