@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798854631181,
+  "lastUpdate": 1798854637285,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1241651,6 +1241651,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20efe58a601c43b93a54420587a3035de65c0d6",
+          "message": "Warn of long recipe share links\n\nA recipe's self-contained link can grow long enough for some chat\napps to cut it short, as a checklist's can, but only the checklist\ndialog said so. The recipe dialog now warns under the link past the\nsame 1,800-character budget, now shared as LONG_LINK_WARN_CHARS,\nwith the same warning, drawn by one component for both dialogs.\n\nIts advice names only what the link holds, comments or custom\ningredients, as the note on a recipe too big for a link now does. A\nbuilt-in recipe's link by name is short and never warns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:16:39-05:00",
+          "tree_id": "2742fbf9d59587f3eaabf97c83f6903c551c7aeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20efe58a601c43b93a54420587a3035de65c0d6"
+        },
+        "date": 1798854635817,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 32.87,
+            "range": "1.53",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 31.67,
+            "range": "2.04",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 63.51,
+            "range": "1.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.42,
+            "range": "0.14",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
