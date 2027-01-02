@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869100415,
+  "lastUpdate": 1798869421065,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1186390,6 +1186390,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0",
+          "message": "Load articles' opening images first\n\nThe first image of the welcome post, Cocoa, and Stabilizers shows as\nthe page opens. Next loads images lazily by default, and browsers fetch\nthem after scripts, so give each `loading=\"eager\"`, which the two\nchapters' had, and `fetchpriority=\"high\"`.\n\nOver slow 4G, this takes the welcome post's LCP from 3.7 s to 1.9 s.\nThe chapters' weren't measured.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:20:11-05:00",
+          "tree_id": "205df43ec12bc809aca948b4f3b08b7620a33dc5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0"
+        },
+        "date": 1798869419612,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 24.1,
+            "range": "0.50",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 24.09,
+            "range": "0.46",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 24.93,
+            "range": "0.15",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 21.24,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 34.69,
+            "range": "2.91",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 83.76,
+            "range": "9.68",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 22.49,
+            "range": "6.96",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 22.45,
+            "range": "6.98",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 165.5,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 165.5,
+            "range": "10.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 77.39,
+            "range": "9.35",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.78,
+            "range": "0.48",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6601.9,
+            "range": "3.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.26,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6768,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7024.1,
+            "range": "1.64",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.48,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 1916,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
