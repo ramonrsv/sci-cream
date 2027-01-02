@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798856650166,
+  "lastUpdate": 1798856656740,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1015379,6 +1015379,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "062ef11c0350f5f17845877f267c3d745c47b165",
+          "message": "Drop the spacer above an unresolved ingredient\n\nAn ingredient that can't be resolved had a blank line above its spec on\nwide screens, the height of a toolbar, to line the spec up with the\ncomposition beside it. With no composition there is no toolbar there\neither, just \"No composition available.\", so the spec was pushed down\nto line up with nothing. It now starts at the top, level with that line.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:05:02-05:00",
+          "tree_id": "b3e1cc1c1d35782e85ed96adcc7c89e3aef50dde",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/062ef11c0350f5f17845877f267c3d745c47b165"
+        },
+        "date": 1798856649754,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 29496,
+            "range": "±1.18%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 29043,
+            "range": "±0.37%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 64538,
+            "range": "±0.19%",
+            "unit": "ops/sec",
+            "extra": "100 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1440,
+            "range": "±0.21%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 66959,
+            "range": "±1.24%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 506638,
+            "range": "±0.27%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 50437,
+            "range": "±0.22%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1007767,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
