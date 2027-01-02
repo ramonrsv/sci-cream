@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798856588479,
+  "lastUpdate": 1798856650166,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1176166,6 +1176166,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/Intel(R) Xeon(R) 6973P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "062ef11c0350f5f17845877f267c3d745c47b165",
+          "message": "Drop the spacer above an unresolved ingredient\n\nAn ingredient that can't be resolved had a blank line above its spec on\nwide screens, the height of a toolbar, to line the spec up with the\ncomposition beside it. With no composition there is no toolbar there\neither, just \"No composition available.\", so the spec was pushed down\nto line up with nothing. It now starts at the top, level with that line.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:05:02-05:00",
+          "tree_id": "b3e1cc1c1d35782e85ed96adcc7c89e3aef50dde",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/062ef11c0350f5f17845877f267c3d745c47b165"
+        },
+        "date": 1798856648973,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 18.51,
+            "range": "0.33",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 19.23,
+            "range": "0.22",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 19.28,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 16.38,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 25.61,
+            "range": "1.28",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.08,
+            "range": "5.02",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 15.59,
+            "range": "3.41",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 15.51,
+            "range": "3.40",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129,
+            "range": "7.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.3,
+            "range": "5.00",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.32,
+            "range": "0.44",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6574.4,
+            "range": "7.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.13,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6708,
+            "range": "9.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6988.7,
+            "range": "3.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.29,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
