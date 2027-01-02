@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798852975554,
+  "lastUpdate": 1798853592838,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -945574,6 +945574,197 @@ window.BENCHMARK_DATA = {
             "name": "reference/dom-layout",
             "value": 20.8,
             "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7d2a4f5933b885816eef18e7c671b4e03d569447",
+          "message": "Show an ingredient's parts as tabs on phones\n\nOn a phone an open ingredient stacked its figures and spec, its links\nto read, its composition and its comments, so the last two sat well\nbelow the first screen, and comparing ingredients meant scrolling anew\nin each.\n\nSpec, Composition and Comments now take turns, one tab each, as a\nrecipe's parts do. The open tab stays from one ingredient to the next,\nComments holds the data file's intro too, and is grayed out for an\ningredient with neither. The composition has the tab to itself, so it\nfills the width and shows all its rows. An ingredient's own page gets\nthe tabs too, and opens on Spec. Wider screens stay as they were.\n\nIngredientDetailBody now takes the comments, as RecipeDetailBody does,\nand hides the other parts with CSS. The guide's Ingredients page\nfollows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:12:43-05:00",
+          "tree_id": "147aa9145f2ed6fca5aa0f07b4ced320c850fdf8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7d2a4f5933b885816eef18e7c671b4e03d569447"
+        },
+        "date": 1798853591547,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 33.88,
+            "range": "2.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 41,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 50.5,
+            "range": "3.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2170.75,
+            "range": "26.39",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 278.25,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 292.25,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 559.25,
+            "range": "10.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 25687.38,
+            "range": "399.73",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.06,
+            "range": "1.95",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 18.39,
+            "range": "57.47",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 128.28,
+            "range": "63.75",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 709.88,
+            "range": "15.84",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 111.25,
+            "range": "9.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 70.75,
+            "range": "7.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.5,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 42.63,
+            "range": "8.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 235,
+            "range": "10.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 109.88,
+            "range": "9.74",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 44.31,
+            "range": "1.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 32.27,
+            "range": "1.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 730.25,
+            "range": "25.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 761.75,
+            "range": "40.69",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 11.97,
+            "range": "0.16",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 13.5,
+            "range": "0.18",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.84,
+            "range": "0.15",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 15.56,
+            "range": "0.32",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 22.31,
+            "range": "0.94",
             "unit": "ms"
           },
           {
