@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869478110,
+  "lastUpdate": 1798869484116,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1252560,6 +1252560,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "npm package tarball (unpacked)",
             "value": 2962.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0",
+          "message": "Load articles' opening images first\n\nThe first image of the welcome post, Cocoa, and Stabilizers shows as\nthe page opens. Next loads images lazily by default, and browsers fetch\nthem after scripts, so give each `loading=\"eager\"`, which the two\nchapters' had, and `fetchpriority=\"high\"`.\n\nOver slow 4G, this takes the welcome post's LCP from 3.7 s to 1.9 s.\nThe chapters' weren't measured.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:20:11-05:00",
+          "tree_id": "205df43ec12bc809aca948b4f3b08b7620a33dc5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0"
+        },
+        "date": 1798869482748,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.66,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.23,
             "unit": "KB"
           }
         ]
