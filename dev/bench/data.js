@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798868221267,
+  "lastUpdate": 1798868332719,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -953262,6 +953262,197 @@ window.BENCHMARK_DATA = {
             "name": "reference/dom-layout",
             "value": 28.07,
             "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e",
+          "message": "Fit the app shell to the visible screen on phones\n\nThe shell was `h-screen`, and `100vh` on a phone ignores the browser's\naddress bar, so while the bar showed, every page was taller than the\nscreen and could be swiped up, even those that scroll inside\nthemselves, like the calculator's tabs. It is now `h-dvh`, as is the\nheight limit of the docs' contents rail.\n\nThe sign-in and sign-up forms were a full screen tall below the header,\nso they scrolled by its height on any device. They now fill the content\narea instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:15:31-05:00",
+          "tree_id": "30358fca43f11afc4a53ae86185c2e3710c55f51",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
+        },
+        "date": 1798868331181,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 37.13,
+            "range": "4.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 43.63,
+            "range": "3.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 58.75,
+            "range": "2.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2281,
+            "range": "71.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 366,
+            "range": "12.38",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 377.38,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 726.13,
+            "range": "5.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 34639.88,
+            "range": "123.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 58.15,
+            "range": "3.14",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 39.71,
+            "range": "54.95",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 120.4,
+            "range": "59.55",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 744.63,
+            "range": "16.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 118.5,
+            "range": "6.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 68.88,
+            "range": "6.31",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 37.5,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 38.88,
+            "range": "2.26",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 262.63,
+            "range": "14.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 120.25,
+            "range": "2.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 46.27,
+            "range": "1.32",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 31.31,
+            "range": "1.17",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 757.5,
+            "range": "14.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 800,
+            "range": "20.52",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 19.69,
+            "range": "0.37",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 20.99,
+            "range": "0.39",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 19.33,
+            "range": "0.15",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 24.81,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 28.74,
+            "range": "1.52",
             "unit": "ms"
           },
           {
