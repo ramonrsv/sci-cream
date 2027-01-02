@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798867533754,
+  "lastUpdate": 1798867579973,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -953075,6 +953075,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "efab56917d4bdead7c660856839c7a1b5f1c3626",
+          "message": "Give Compare its own Auto keys, with Milk Fat\n\nBalancing leaves Milk Fat out, since its target competes with Total\nFats', but profiles give it a range, which Compare draws. Compare's\ndefault keys are now Balancing's with Milk Fat after Total Fats.\n\nEach panel's keys are in its own file and named for it, like the\nOverview's: `getBalancingAutoKeys` in `balancing.ts`, in place of\n`getDefaultAutoKeys`, and `getCompareAutoKeys` in `compare.ts`. Both\nuse `filterActiveKeys`, which stays in `sci-cream.ts`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:03:25-05:00",
+          "tree_id": "941fea772776e24e8d6c8444dcd30a4eecb67f08",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/efab56917d4bdead7c660856839c7a1b5f1c3626"
+        },
+        "date": 1798867578600,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 32,
+            "range": "2.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 39.88,
+            "range": "4.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 62,
+            "range": "5.15",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2102.25,
+            "range": "45.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 350.75,
+            "range": "8.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 366.88,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 710.38,
+            "range": "5.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 32965.38,
+            "range": "345.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.07,
+            "range": "1.57",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.25,
+            "range": "40.92",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 69.18,
+            "range": "85.43",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 724.25,
+            "range": "14.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 110.25,
+            "range": "3.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 64.13,
+            "range": "3.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 34.38,
+            "range": "0.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 35.63,
+            "range": "1.22",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 243,
+            "range": "19.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 118.5,
+            "range": "2.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 45.16,
+            "range": "1.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 29.88,
+            "range": "1.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 739.38,
+            "range": "19.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 807.38,
+            "range": "23.21",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 18.63,
+            "range": "0.17",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 20.06,
+            "range": "0.29",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 18.48,
+            "range": "0.23",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 23.4,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 28.07,
+            "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
             "value": 1,
             "unit": "cpu/run"
           }
