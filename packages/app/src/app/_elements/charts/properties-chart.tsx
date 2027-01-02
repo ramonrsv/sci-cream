@@ -2,7 +2,7 @@
 
 import { ReactNode, useState } from "react";
 
-import { Recipe, RecipeSummary, isRecipeEmpty } from "@/lib/recipe/recipe";
+import { Recipe, RecipeSummary } from "@/lib/recipe/recipe";
 import type { TargetsMap } from "@/app/_elements/balancing/balancing";
 import { PanelHeader } from "@/app/_elements/panel-header";
 import { PropertiesPlot, plotHeight, type PropMeter } from "@/app/_elements/charts/properties-plot";
@@ -30,7 +30,7 @@ import { applyQtyToggle, roundToCompositionValueFormat } from "@/lib/comp-value-
 import { useElementSize } from "@/lib/hooks/use-element-size";
 import { STATE_VAL } from "@/lib/util";
 
-import { DEFAULT_SELECTED_PROPERTIES, makeAutoHeuristicFunction } from "@/lib/sci-cream/sci-cream";
+import { DEFAULT_SELECTED_PROPERTIES, getDefaultAutoKeys } from "@/lib/sci-cream/sci-cream";
 import { resolveMeterDomain, valueToMeterPct, isUsableNumber } from "@/app/_elements/range-meter";
 
 import {
@@ -252,38 +252,16 @@ export function PropertiesChartView({
 
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
 
-  /** Returns `true` when every recipe has a zero/NaN value for the given property key */
-  const isPropEmpty = (propKey: PropKey) => {
-    const recipes = [main, ...refs];
-    if (recipes.every((r) => isRecipeEmpty(r))) return true;
-
-    for (const recipe of recipes) {
-      const propVal = getMixProperty(recipe.mixProperties, propKey);
-      if (!(propVal === 0 || Number.isNaN(propVal))) {
-        return false;
-      }
-    }
-    return true;
-  };
-
-  /**
-   * Auto-filter heuristic: returns all active keys from `DEFAULT_SELECTED_PROPERTIES`.
-   *
-   * A key is active if it has a non-zero value in any reference recipe, or any ingredient in the
-   * main recipe; see {@link makeAutoHeuristicFunction}. Kept in sync with {@link BalancingView}.
-   */
-  const autoHeuristic = makeAutoHeuristicFunction(main, refs);
+  /** The properties shown on Auto; see {@link getDefaultAutoKeys} */
+  const autoKeys = getDefaultAutoKeys(main, refs);
 
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {
-    const keyFilter = propsFilterState[STATE_VAL];
     return getEnabledKeys(
-      keyFilter,
+      propsFilterState[STATE_VAL],
       selectedPropsState[STATE_VAL],
-      // Auto's, in the default set's order; only a custom pick can hold others
-      keyFilter === KeyFilter.Custom ? getMixScopePropKeys : () => [...DEFAULT_SELECTED_PROPERTIES],
-      isPropEmpty,
-      autoHeuristic,
+      getMixScopePropKeys,
+      { autoKeys },
     );
   };
 
@@ -302,7 +280,7 @@ export function PropertiesChartView({
         selectedKeysState={selectedPropsState}
         getKeys={getMixScopePropKeys}
         defaultSelected={defaultSelected}
-        autoHeuristic={autoHeuristic}
+        autoKeys={autoKeys}
         key_as_med_str={prop_key_as_med_str}
         orderKeys={orderKeys}
       />

@@ -299,7 +299,7 @@ export function PropertiesView({
       propsFilterState[STATE_VAL],
       selectedPropsState[STATE_VAL],
       getMixScopePropKeys,
-      isPropEmpty,
+      { isKeyEmpty: isPropEmpty },
     );
   };
 

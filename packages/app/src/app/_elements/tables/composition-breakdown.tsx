@@ -283,12 +283,9 @@ export function CompositionBreakdownView({
 
   /** Returns the list of composition keys to display, based on the current filter and selection */
   const getEnabledComps = () => {
-    return getEnabledKeys(
-      compsFilterState[STATE_VAL],
-      selectedCompsState[STATE_VAL],
-      getCompKeys,
-      isPropEmpty,
-    );
+    return getEnabledKeys(compsFilterState[STATE_VAL], selectedCompsState[STATE_VAL], getCompKeys, {
+      isKeyEmpty: isPropEmpty,
+    });
   };
 
   /** Recipes enabled in RecipeSelect: main + non-empty refs + the currently selected recipe */

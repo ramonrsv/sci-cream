@@ -239,7 +239,6 @@ export function PropertiesOverviewView({
   persistKey?: string;
 }) {
   const autoKeys = getOverviewAutoKeys(main, ranges);
-  const autoHeuristic = (key: PropKey) => autoKeys.has(key);
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
   const { keyFilterState, selectedKeysState, supportedKeyFilters } = useKeyFilterState(persistKey, {
     defaultSelected: autoKeys,
@@ -247,15 +246,10 @@ export function PropertiesOverviewView({
     supportedKeyFilters: OVERVIEW_KEY_FILTERS,
   });
   const keyFilter = keyFilterState[STATE_VAL];
-  const keys = getEnabledKeys(
-    keyFilter,
-    selectedKeysState[STATE_VAL],
-    // The profile's own, in its order; only a custom pick can hold others
-    keyFilter === KeyFilter.Custom ? getMixScopePropKeys : () => [...ranges.keys()],
-    () => false,
-    autoHeuristic,
-    (key) => ranges.has(key),
-  );
+  const keys = getEnabledKeys(keyFilter, selectedKeysState[STATE_VAL], getMixScopePropKeys, {
+    autoKeys,
+    rangedKeys: ranges.keys(),
+  });
 
   const empty = isRecipeEmpty(main);
 
@@ -286,7 +280,7 @@ export function PropertiesOverviewView({
         selectedKeysState={selectedKeysState}
         getKeys={getMixScopePropKeys}
         defaultSelected={autoKeys}
-        autoHeuristic={autoHeuristic}
+        autoKeys={autoKeys}
         key_as_med_str={prop_key_as_med_str}
         orderKeys={orderKeys}
       />

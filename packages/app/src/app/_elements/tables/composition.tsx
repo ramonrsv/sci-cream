@@ -158,12 +158,9 @@ export function CompositionView({
 
   /** Returns the list of composition keys to display, based on the current filter and selection */
   const getEnabledComps = () => {
-    return getEnabledKeys(
-      compsFilterState[STATE_VAL],
-      selectedCompsState[STATE_VAL],
-      getCompKeys,
-      isPropEmpty,
-    );
+    return getEnabledKeys(compsFilterState[STATE_VAL], selectedCompsState[STATE_VAL], getCompKeys, {
+      isKeyEmpty: isPropEmpty,
+    });
   };
 
   const enabledComps = getEnabledComps();

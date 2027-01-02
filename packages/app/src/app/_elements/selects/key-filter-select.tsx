@@ -30,18 +30,23 @@ export enum KeyFilter {
  * Return the subset of keys that should be displayed, based on the active `KeyFilter`.
  *
  * - `All` — every key returned by `getKeys`
- * - `Auto` — keys passing `autoHeuristic`; throws without one
+ * - `Auto` — `autoKeys`, in their own order
  * - `Active` — keys for which `isKeyEmpty` returns `false`
- * - `Ranged` — keys passing `isKeyRanged`; throws without one
+ * - `Ranged` — `rangedKeys`, in their own order
  * - `Custom` — only keys present in `selectedKeysState`
+ *
+ * `All`, `Active`, and `Custom` keep the order of `getKeys`. Throws if the option that `Auto`,
+ * `Active`, or `Ranged` reads is missing.
  */
 export function getEnabledKeys<Key>(
   keyFilterState: KeyFilter,
   selectedKeysState: Set<Key>,
   getKeys: () => Key[],
-  isKeyEmpty: (key: Key) => boolean,
-  autoHeuristic?: (key: Key) => boolean,
-  isKeyRanged?: (key: Key) => boolean,
+  {
+    isKeyEmpty,
+    autoKeys,
+    rangedKeys,
+  }: { isKeyEmpty?: (key: Key) => boolean; autoKeys?: Iterable<Key>; rangedKeys?: Iterable<Key> },
 ): Key[] {
   /** Returns `true` when the given key is in the current custom selection */
   const isKeySelected = (key: Key) => {
@@ -52,13 +57,14 @@ export function getEnabledKeys<Key>(
     case KeyFilter.All:
       return getKeys();
     case KeyFilter.Auto:
-      verifyDefined(autoHeuristic, "KeyFilter.Auto requires an autoHeuristic");
-      return getKeys().filter((key) => autoHeuristic(key));
+      verifyDefined(autoKeys, "KeyFilter.Auto requires autoKeys");
+      return [...autoKeys];
     case KeyFilter.Active:
+      verifyDefined(isKeyEmpty, "KeyFilter.Active requires an isKeyEmpty");
       return getKeys().filter((key) => !isKeyEmpty(key));
     case KeyFilter.Ranged:
-      verifyDefined(isKeyRanged, "KeyFilter.Ranged requires an isKeyRanged");
-      return getKeys().filter((key) => isKeyRanged(key));
+      verifyDefined(rangedKeys, "KeyFilter.Ranged requires rangedKeys");
+      return [...rangedKeys];
     case KeyFilter.Custom:
       return getKeys().filter((key) => isKeySelected(key));
   }
@@ -124,22 +130,22 @@ export function useKeyFilterState<Key, const Filters extends [KeyFilter, ...KeyF
  */
 const KEY_FILTER_LABEL = "Properties shown";
 
-/** {@link KeyFilterSelect}'s `autoHeuristic`: required where `Filters` has `Auto`, else refused */
-type AutoHeuristicProp<
+/** {@link KeyFilterSelect}'s `autoKeys`: required where `Filters` has `Auto`, else refused */
+type AutoKeysProp<
   Key,
   Filters extends readonly KeyFilter[],
 > = KeyFilter.Auto extends Filters[number]
   ? {
-      /** Same heuristic the `Auto` filter uses, and the reset target */
-      autoHeuristic: (key: Key) => boolean;
+      /** The keys the `Auto` filter shows, and the reset target */
+      autoKeys: ReadonlySet<Key>;
     }
-  : { autoHeuristic?: never };
+  : { autoKeys?: never };
 
 /**
  * Select element for choosing a `KeyFilter` mode, with an optional settings popup for `Custom`.
  *
- * `supportedKeyFilters` defaults to all `KeyFilter` values. `autoHeuristic` is a compile-time
- * error to omit where they include `Auto`, and to pass where they don't.
+ * `supportedKeyFilters` defaults to all `KeyFilter` values. `autoKeys` is a compile-time error to
+ * omit where they include `Auto`, and to pass where they don't.
  */
 export function KeyFilterSelect<Key, const Filters extends readonly KeyFilter[] = KeyFilter[]>({
   supportedKeyFilters = Object.values(KeyFilter) as unknown as Filters,
@@ -147,7 +153,7 @@ export function KeyFilterSelect<Key, const Filters extends readonly KeyFilter[] 
   selectedKeysState,
   getKeys,
   defaultSelected,
-  autoHeuristic,
+  autoKeys,
   key_as_med_str,
   orderKeys,
 }: {
@@ -163,7 +169,7 @@ export function KeyFilterSelect<Key, const Filters extends readonly KeyFilter[] 
    * and emphasizing roll-ups. When absent, the list renders flat in `getKeys` order.
    */
   orderKeys?: (keys: Key[]) => { key: Key; depth: number; isRollup: boolean }[];
-} & AutoHeuristicProp<Key, Filters>) {
+} & AutoKeysProp<Key, Filters>) {
   const [keyFilter, setKeyFilter] = keyFilterState;
   const [selectedKeys, setSelectedKeys] = selectedKeysState;
   const allKeysSelected = getKeys().every((key) => selectedKeys.has(key));
@@ -192,7 +198,7 @@ export function KeyFilterSelect<Key, const Filters extends readonly KeyFilter[] 
   /** Keys the `Auto` filter would show, or `defaultSelected` where `Auto` is unsupported */
   const getResetKeys = () => {
     return supportedKeyFilters.includes(KeyFilter.Auto)
-      ? new Set(getKeys().filter((key) => autoHeuristic!(key)))
+      ? new Set(autoKeys)
       : new Set(defaultSelected);
   };
 

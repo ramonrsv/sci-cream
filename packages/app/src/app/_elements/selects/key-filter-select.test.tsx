@@ -35,8 +35,12 @@ const ALL_KEYS: TestKey[] = [TestKey.Fat, TestKey.Sugar, TestKey.Water, TestKey.
 const getAllKeys = () => ALL_KEYS;
 /** Returns `true` for keys that should be treated as empty/zero (Water) */
 const isKeyEmpty = (key: TestKey) => key === TestKey.Water;
-/** Returns `true` for keys selected by the Auto heuristic (Fat, Sugar) */
-const autoHeuristic = (key: TestKey) => key === TestKey.Fat || key === TestKey.Sugar;
+/** The keys `Auto` shows, in an order other than `ALL_KEYS`'s */
+const AUTO_KEYS: ReadonlySet<TestKey> = new Set([TestKey.Sugar, TestKey.Fat]);
+/** The keys `Ranged` shows, in an order other than `ALL_KEYS`'s */
+const RANGED_KEYS: ReadonlySet<TestKey> = new Set([TestKey.Water, TestKey.Sugar]);
+/** What every filter reads, so each test shows its filter reads its own */
+const OPTIONS = { isKeyEmpty, autoKeys: AUTO_KEYS, rangedKeys: RANGED_KEYS };
 /** Converts a `TestKey` to its capitalised display string */
 const key_as_med_str = (key: TestKey) => key.charAt(0).toUpperCase() + key.slice(1);
 
@@ -46,35 +50,17 @@ const key_as_med_str = (key: TestKey) => key.charAt(0).toUpperCase() + key.slice
 
 describe("getEnabledKeys", () => {
   it("returns all keys for KeyFilter.All", () => {
-    const result = getEnabledKeys(
-      KeyFilter.All,
-      new Set<TestKey>(),
-      getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
-    );
+    const result = getEnabledKeys(KeyFilter.All, new Set<TestKey>(), getAllKeys, OPTIONS);
     expect(result).toEqual(ALL_KEYS);
   });
 
-  it("returns keys passing autoHeuristic for KeyFilter.Auto", () => {
-    const result = getEnabledKeys(
-      KeyFilter.Auto,
-      new Set<TestKey>(),
-      getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
-    );
-    expect(result).toEqual([TestKey.Fat, TestKey.Sugar]);
+  it("returns autoKeys, in their own order, for KeyFilter.Auto", () => {
+    const result = getEnabledKeys(KeyFilter.Auto, new Set<TestKey>(), getAllKeys, OPTIONS);
+    expect(result).toEqual([TestKey.Sugar, TestKey.Fat]);
   });
 
   it("returns non-empty keys for KeyFilter.Active", () => {
-    const result = getEnabledKeys(
-      KeyFilter.Active,
-      new Set<TestKey>(),
-      getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
-    );
+    const result = getEnabledKeys(KeyFilter.Active, new Set<TestKey>(), getAllKeys, OPTIONS);
     // "Water" is considered empty by isKeyEmpty, so it is excluded
     expect(result).toEqual([TestKey.Fat, TestKey.Sugar, TestKey.Protein]);
   });
@@ -84,45 +70,28 @@ describe("getEnabledKeys", () => {
       KeyFilter.Custom,
       new Set<TestKey>([TestKey.Fat, TestKey.Protein]),
       getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
+      OPTIONS,
     );
     expect(result).toEqual([TestKey.Fat, TestKey.Protein]);
   });
 
   it("returns empty array for KeyFilter.Custom with no selection", () => {
-    const result = getEnabledKeys(
-      KeyFilter.Custom,
-      new Set<TestKey>(),
-      getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
-    );
+    const result = getEnabledKeys(KeyFilter.Custom, new Set<TestKey>(), getAllKeys, OPTIONS);
     expect(result).toEqual([]);
   });
 
-  it("returns keys passing isKeyRanged for KeyFilter.Ranged", () => {
-    const result = getEnabledKeys(
-      KeyFilter.Ranged,
-      new Set<TestKey>(),
-      getAllKeys,
-      isKeyEmpty,
-      autoHeuristic,
-      (key) => key === TestKey.Sugar || key === TestKey.Water,
-    );
-    expect(result).toEqual([TestKey.Sugar, TestKey.Water]);
+  it("returns rangedKeys, in their own order, for KeyFilter.Ranged", () => {
+    const result = getEnabledKeys(KeyFilter.Ranged, new Set<TestKey>(), getAllKeys, OPTIONS);
+    expect(result).toEqual([TestKey.Water, TestKey.Sugar]);
   });
 
-  it("throws for KeyFilter.Auto without an autoHeuristic", () => {
-    expect(() =>
-      getEnabledKeys(KeyFilter.Auto, new Set<TestKey>(), getAllKeys, isKeyEmpty),
-    ).toThrow("KeyFilter.Auto requires an autoHeuristic");
-  });
-
-  it("throws for KeyFilter.Ranged without an isKeyRanged", () => {
-    expect(() =>
-      getEnabledKeys(KeyFilter.Ranged, new Set<TestKey>(), getAllKeys, isKeyEmpty, autoHeuristic),
-    ).toThrow("KeyFilter.Ranged requires an isKeyRanged");
+  it.each([
+    [KeyFilter.Auto, "autoKeys", "KeyFilter.Auto requires autoKeys"],
+    [KeyFilter.Active, "isKeyEmpty", "KeyFilter.Active requires an isKeyEmpty"],
+    [KeyFilter.Ranged, "rangedKeys", "KeyFilter.Ranged requires rangedKeys"],
+  ] as const)("throws for KeyFilter.%s without %s", (filter, option, message) => {
+    const options = { ...OPTIONS, [option]: undefined };
+    expect(() => getEnabledKeys(filter, new Set<TestKey>(), getAllKeys, options)).toThrow(message);
   });
 });
 
@@ -170,7 +139,7 @@ describe("KeyFilterSelect", () => {
         selectedKeysState={[selectedKeys, setSelectedKeys]}
         getKeys={getAllKeys}
         defaultSelected={defaultSelected}
-        autoHeuristic={autoHeuristic}
+        autoKeys={AUTO_KEYS}
         key_as_med_str={key_as_med_str}
         orderKeys={orderKeys}
       />
@@ -218,7 +187,7 @@ describe("KeyFilterSelect", () => {
     expect(await getSelectOptionLabels(container, "#key-filter-select")).toEqual(supported);
   });
 
-  it("takes autoHeuristic exactly where Auto is a supported filter", async () => {
+  it("takes autoKeys exactly where Auto is a supported filter", async () => {
     const props = {
       keyFilterState: [KeyFilter.Active, () => {}] as [KeyFilter, () => void],
       selectedKeysState: [new Set<TestKey>(), () => {}] as [Set<TestKey>, () => void],
@@ -227,12 +196,11 @@ describe("KeyFilterSelect", () => {
       key_as_med_str,
     };
     const noAuto = [KeyFilter.Active, KeyFilter.All, KeyFilter.Custom] as const;
-    const heuristic = autoHeuristic;
 
-    // @ts-expect-error: `Auto` is supported by default, so `autoHeuristic` is required
+    // @ts-expect-error: `Auto` is supported by default, so `autoKeys` are required
     void (<KeyFilterSelect {...props} />);
-    // @ts-expect-error: without `Auto`, `autoHeuristic` has nothing to apply to
-    void (<KeyFilterSelect {...props} supportedKeyFilters={noAuto} autoHeuristic={heuristic} />);
+    // @ts-expect-error: without `Auto`, `autoKeys` have nothing to apply to
+    void (<KeyFilterSelect {...props} supportedKeyFilters={noAuto} autoKeys={AUTO_KEYS} />);
 
     const { container } = render(<KeyFilterSelect {...props} supportedKeyFilters={noAuto} />);
     expect(await getSelectOptionLabels(container, "#key-filter-select")).toEqual(noAuto);
@@ -461,7 +429,7 @@ describe("KeyFilterSelect", () => {
     const popup = document.querySelector(".popup") as HTMLElement;
     fireEvent.click(within(popup).getByTestId("key-filter-reset"));
 
-    // autoHeuristic passes Fat and Sugar; defaultSelected (Water) is not used here
+    // AUTO_KEYS holds Fat and Sugar; defaultSelected (Water) is not used here
     expect(currentSelectedKeys).toEqual(new Set([TestKey.Fat, TestKey.Sugar]));
     const [, fatCb, sugarCb, waterCb, proteinCb] = within(popup).getAllByRole("checkbox");
     expect(fatCb).toBeChecked();

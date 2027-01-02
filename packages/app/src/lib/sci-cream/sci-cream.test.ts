@@ -4,7 +4,7 @@ import { CompKey, PropKey } from "@workspace/sci-cream";
 
 import {
   groupEnabledCompKeys,
-  makeAutoHeuristicFunction,
+  getDefaultAutoKeys,
   DEFAULT_SELECTED_PROPERTIES,
   UNCONDITIONAL_AUTO_PROPERTIES,
 } from "./sci-cream";
@@ -43,10 +43,10 @@ describe("groupEnabledCompKeys", () => {
 });
 
 // ---------------------------------------------------------------------------
-// makeAutoHeuristicFunction
+// getDefaultAutoKeys
 // ---------------------------------------------------------------------------
 
-describe("makeAutoHeuristicFunction", () => {
+describe("getDefaultAutoKeys", () => {
   const TOTAL_FATS = PropKey.TotalFats; // default key, active in every test recipe
   const NUT_SNF = PropKey.NutSNF; // default key, inactive (no nuts in the recipes)
   const STAB_PER_WATER = PropKey.StabilizersPerWater; // default ratio key
@@ -63,23 +63,23 @@ describe("makeAutoHeuristicFunction", () => {
     expect(DEFAULT_SELECTED_PROPERTIES.has(ABS_PAC)).toBe(false);
   });
 
-  it("returns false for keys outside DEFAULT_SELECTED_PROPERTIES even when active", () => {
-    const heuristic = makeAutoHeuristicFunction(makeMockRecipe(RecipeID.Main), []);
-    expect(heuristic(WATER)).toBe(false);
-    expect(heuristic(ABS_PAC)).toBe(false);
+  it("excludes keys outside DEFAULT_SELECTED_PROPERTIES even when active", () => {
+    const keys = getDefaultAutoKeys(makeMockRecipe(RecipeID.Main), []);
+    expect(keys.has(WATER)).toBe(false);
+    expect(keys.has(ABS_PAC)).toBe(false);
   });
 
   it("includes a default comp key active in a main-recipe ingredient", () => {
-    const heuristic = makeAutoHeuristicFunction(makeMockRecipe(RecipeID.Main), []);
-    expect(heuristic(TOTAL_FATS)).toBe(true);
+    const keys = getDefaultAutoKeys(makeMockRecipe(RecipeID.Main), []);
+    expect(keys.has(TOTAL_FATS)).toBe(true);
   });
 
   it("includes a default ratio key when both of its part keys are active", () => {
-    const heuristic = makeAutoHeuristicFunction(makeMockRecipe(RecipeID.Main), []);
+    const keys = getDefaultAutoKeys(makeMockRecipe(RecipeID.Main), []);
     // Stab./Water's parts come from different ingredients in the main recipe, both active
-    expect(heuristic(STAB_PER_WATER)).toBe(true);
+    expect(keys.has(STAB_PER_WATER)).toBe(true);
     // "Egg Yolk" has both emulsifiers and fat
-    expect(heuristic(EMULS_PER_FAT)).toBe(true);
+    expect(keys.has(EMULS_PER_FAT)).toBe(true);
   });
 
   it("excludes a default ratio key when one of its part keys is inactive", () => {
@@ -88,52 +88,49 @@ describe("makeAutoHeuristicFunction", () => {
     noStabilizer.ingredientRows = noStabilizer.ingredientRows.filter(
       (row) => row.name !== "Stabilizer Blend",
     );
-    const heuristic = makeAutoHeuristicFunction(noStabilizer, []);
-    expect(heuristic(STAB_PER_WATER)).toBe(false);
+    const keys = getDefaultAutoKeys(noStabilizer, []);
+    expect(keys.has(STAB_PER_WATER)).toBe(false);
 
     // Drop the only emulsifier source: fat stays active, but the emulsifier num goes to zero
     const noEmulsifier = makeMockRecipe(RecipeID.Main);
     noEmulsifier.ingredientRows = noEmulsifier.ingredientRows.filter(
       (row) => row.name !== "Egg Yolk",
     );
-    const heuristic2 = makeAutoHeuristicFunction(noEmulsifier, []);
-    expect(heuristic2(EMULS_PER_FAT)).toBe(false);
+    const keys2 = getDefaultAutoKeys(noEmulsifier, []);
+    expect(keys2.has(EMULS_PER_FAT)).toBe(false);
   });
 
   it("excludes a default ratio key if both its part keys are inactive", () => {
     const emptyMain = makeEmptyRecipe(0);
-    const heuristic = makeAutoHeuristicFunction(emptyMain, []);
-    expect(heuristic(STAB_PER_WATER)).toBe(false);
-    expect(heuristic(EMULS_PER_FAT)).toBe(false);
+    const keys = getDefaultAutoKeys(emptyMain, []);
+    expect(keys.has(STAB_PER_WATER)).toBe(false);
+    expect(keys.has(EMULS_PER_FAT)).toBe(false);
   });
 
   it("treats empty reference slots as inactive (zero/NaN ref values are not active)", () => {
-    const heuristic = makeAutoHeuristicFunction(makeEmptyRecipe(0), [
-      makeEmptyRecipe(1),
-      makeEmptyRecipe(2),
-    ]);
-    expect(heuristic(STAB_PER_WATER)).toBe(false);
-    expect(heuristic(EMULS_PER_FAT)).toBe(false);
-    expect(heuristic(TOTAL_FATS)).toBe(false);
+    const keys = getDefaultAutoKeys(makeEmptyRecipe(0), [makeEmptyRecipe(1), makeEmptyRecipe(2)]);
+    expect(keys.has(STAB_PER_WATER)).toBe(false);
+    expect(keys.has(EMULS_PER_FAT)).toBe(false);
+    expect(keys.has(TOTAL_FATS)).toBe(false);
   });
 
   it("excludes a default key that is inactive across the main recipe and refs", () => {
-    const heuristic = makeAutoHeuristicFunction(makeMockRecipe(RecipeID.Main), []);
-    expect(heuristic(NUT_SNF)).toBe(false);
+    const keys = getDefaultAutoKeys(makeMockRecipe(RecipeID.Main), []);
+    expect(keys.has(NUT_SNF)).toBe(false);
   });
 
   it("includes a default key active only in a reference recipe", () => {
     const emptyMain = makeEmptyRecipe(0);
-    expect(makeAutoHeuristicFunction(emptyMain, [])(TOTAL_FATS)).toBe(false);
-    expect(makeAutoHeuristicFunction(emptyMain, [makeMockRecipe(RecipeID.RefA)])(TOTAL_FATS)).toBe(
+    expect(getDefaultAutoKeys(emptyMain, []).has(TOTAL_FATS)).toBe(false);
+    expect(getDefaultAutoKeys(emptyMain, [makeMockRecipe(RecipeID.RefA)]).has(TOTAL_FATS)).toBe(
       true,
     );
   });
 
   it("includes UNCONDITIONAL_AUTO_PROPERTIES keys for an empty main and no refs", () => {
-    const heuristic = makeAutoHeuristicFunction(makeEmptyRecipe(0), []);
+    const keys = getDefaultAutoKeys(makeEmptyRecipe(0), []);
     for (const key of UNCONDITIONAL_AUTO_PROPERTIES) {
-      expect(heuristic(key)).toBe(true);
+      expect(keys.has(key)).toBe(true);
     }
   });
 });

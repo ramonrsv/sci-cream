@@ -61,20 +61,17 @@ export const UNCONDITIONAL_AUTO_PROPERTIES: Set<PropKey> = new Set([
 ]);
 
 /**
- * Make a function that returns `true` for all active keys in `DEFAULT_SELECTED_PROPERTIES`.
+ * The active keys of {@link DEFAULT_SELECTED_PROPERTIES}, in its order.
  *
- * This can be used to create an `autoHeuristic` function for {@link getEnabledKeys} that will
- * filter out inactive keys from the default selection, to avoid cluttering the UI. A key is active
- * if it has a non-zero value in any reference recipe, or in any ingredient in the main recipe.
+ * These are the `autoKeys` for {@link getEnabledKeys}, which leave the inactive keys out of the
+ * default selection, to avoid cluttering the UI. A key is active if it has a non-zero value in any
+ * reference recipe, or in any ingredient in the main recipe.
  * {@link RatioKey}s are also considered active if the numerator and denominator keys are active.
  * Keys in {@link UNCONDITIONAL_AUTO_PROPERTIES} are always unconditionally considered active.
  *
  * See {@link PropertiesChartView} and {@link BalancingView} for current users of this function.
  */
-export function makeAutoHeuristicFunction(
-  main: Recipe,
-  refs: RecipeSummary[],
-): (propKey: PropKey) => boolean {
+export function getDefaultAutoKeys(main: Recipe, refs: RecipeSummary[]): Set<PropKey> {
   const isActiveValue = (value: number) => !Number.isNaN(value) && value !== 0;
 
   const isCompKeyActive = (propKey: PropKey) =>
@@ -99,7 +96,5 @@ export function makeAutoHeuristicFunction(
     );
   };
 
-  return (propKey: PropKey) => {
-    return DEFAULT_SELECTED_PROPERTIES.has(propKey) && isActive(propKey);
-  };
+  return new Set([...DEFAULT_SELECTED_PROPERTIES].filter(isActive));
 }

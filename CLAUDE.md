@@ -528,7 +528,7 @@ to keep the word. Each file drops only its own directory's word: the batch-build
   utilities — no JSX, no React. `Recipe extends RecipeSummary` so display components that only
   need `id`/`name`/`mixProperties` can take the slim shape.
 - **`lib/sci-cream/sci-cream.ts`** — small helpers around `@workspace/sci-cream` types
-  (`groupEnabledCompKeys`, `makeAutoHeuristicFunction`, `DEFAULT_SELECTED_PROPERTIES`).
+  (`groupEnabledCompKeys`, `getDefaultAutoKeys`, `DEFAULT_SELECTED_PROPERTIES`).
 - **`lib/sci-cream/profile.ts`** — the calculator's `ProfileSetting`, the profile it grades the
   main recipe against, its base and flavors either chosen or `"auto"`, read from the recipe:
   `resolveProfile` gives the crate's `Profile`, and `getComposedRanges` its ranges, composed once.
