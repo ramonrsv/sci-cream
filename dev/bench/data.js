@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798858411160,
+  "lastUpdate": 1798858520734,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -950188,6 +950188,197 @@ window.BENCHMARK_DATA = {
             "name": "reference/dom-layout",
             "value": 21.14,
             "range": "0.69",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd3288bfbea4bf9cd045b4f64bfa6727395d41fd",
+          "message": "Enlarge the text of ingredient figures\n\nOn an ingredient's page, the figures' labels and values are now the\nsize of the spec list below them. In a recipe row's details only the\nvalues grow: the labels match the text around them, and larger ones\nwould be cut short in the five equal columns.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:19:09-05:00",
+          "tree_id": "27329cdeb12a8d4f7b44dbd45a87d0a09e1dcc57",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd3288bfbea4bf9cd045b4f64bfa6727395d41fd"
+        },
+        "date": 1798858519306,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 30.13,
+            "range": "3.85",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 34.88,
+            "range": "2.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.75,
+            "range": "3.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1913.5,
+            "range": "46.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 290.5,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 302.63,
+            "range": "2.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 572.88,
+            "range": "6.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27556,
+            "range": "70.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.37,
+            "range": "1.68",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.71,
+            "range": "10.99",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 85.1,
+            "range": "28.85",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 669.88,
+            "range": "15.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 93.88,
+            "range": "7.96",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 50,
+            "range": "2.55",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 28,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 28.5,
+            "range": "0.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 206.25,
+            "range": "15.13",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 90.63,
+            "range": "10.11",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.55,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 22.9,
+            "range": "0.72",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 723,
+            "range": "24.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 663.25,
+            "range": "34.02",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 14.73,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 16.11,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 15.02,
+            "range": "0.17",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.02,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 21.49,
+            "range": "0.79",
             "unit": "ms"
           },
           {
