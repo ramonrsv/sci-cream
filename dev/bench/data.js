@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869832354,
+  "lastUpdate": 1798869949700,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -956728,6 +956728,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ee56dd1ae8a8c996793d0b943c4146eedf97ae1c",
+          "message": "Wait for saved recipes before their screenshot\n\nThe visual test of the Saved tab took its screenshot without waiting\nfor the recipes to be fetched, so updating the snapshots could have\nsaved the list while it was loading. It now waits for a seeded\nrecipe, as the ingredient test does.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:17:02-05:00",
+          "tree_id": "cabd5e55b79c6050930b8aaeeef9b5d8377fea48",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ee56dd1ae8a8c996793d0b943c4146eedf97ae1c"
+        },
+        "date": 1798869948330,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 39,
+            "range": "4.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 46,
+            "range": "2.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 67.63,
+            "range": "6.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 2444,
+            "range": "79.97",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 404,
+            "range": "9.95",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 430.5,
+            "range": "8.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 822.25,
+            "range": "5.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 39374.88,
+            "range": "209.76",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 57.35,
+            "range": "2.11",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 12.62,
+            "range": "24.53",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 136.09,
+            "range": "57.63",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 756.13,
+            "range": "23.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 115.88,
+            "range": "7.59",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 69.88,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 39.5,
+            "range": "1.58",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 43.5,
+            "range": "5.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 293,
+            "range": "10.05",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 123.63,
+            "range": "6.36",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 51.12,
+            "range": "0.63",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 34.99,
+            "range": "0.88",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 831.63,
+            "range": "37.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 880.88,
+            "range": "41.43",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 23.63,
+            "range": "0.43",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 25.03,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 28.56,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.56,
+            "range": "0.27",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 34,
+            "range": "1.49",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
