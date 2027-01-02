@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798857915944,
+  "lastUpdate": 1798857923132,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1106865,6 +1106865,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "Total static JS (gzip)",
             "value": 1300.24,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static CSS (gzip)",
+            "value": 22.14,
+            "unit": "KB"
+          },
+          {
+            "name": "Total fonts (raw)",
+            "value": 252.57,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "05b9a3213b119cc5a097d03b36efb241662d6809",
+          "message": "Pass `getEnabledKeys` the Auto and Ranged keys\n\nAuto and Ranged each show a list in its own order, but `getEnabledKeys`\ntook them as predicates over one shared list. To keep their order,\nBalancing, Compare, and the Overview each swapped that list by filter.\n\nIt now takes the lists, `autoKeys` and `rangedKeys`, and returns them as\nthey are. `isKeyEmpty` is an option beside them, for Active alone, so\nBalancing and Compare, which don't offer Active, drop theirs.\n\n`getDefaultAutoKeys` replaces `makeAutoHeuristicFunction`, returning the\nactive default keys in order, as `getOverviewAutoKeys` does for the\nOverview. `KeyFilterSelect` takes `autoKeys` too, so a reset picks just\nwhat Auto shows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:26:03-05:00",
+          "tree_id": "506a2122e2e26155c730cdd68a1a9520871f23d0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/05b9a3213b119cc5a097d03b36efb241662d6809"
+        },
+        "date": 1798857917863,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Shared framework JS (gzip)",
+            "value": 167.48,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator route-only JS (gzip)",
+            "value": 877.79,
+            "unit": "KB"
+          },
+          {
+            "name": "/calculator first-load JS (gzip)",
+            "value": 1045.26,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients route-only JS (gzip)",
+            "value": 855.71,
+            "unit": "KB"
+          },
+          {
+            "name": "/ingredients first-load JS (gzip)",
+            "value": 1023.19,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes route-only JS (gzip)",
+            "value": 901.99,
+            "unit": "KB"
+          },
+          {
+            "name": "/recipes first-load JS (gzip)",
+            "value": 1069.46,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] route-only JS (gzip)",
+            "value": 819.97,
+            "unit": "KB"
+          },
+          {
+            "name": "/blog/[slug] first-load JS (gzip)",
+            "value": 987.45,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] route-only JS (gzip)",
+            "value": 821.59,
+            "unit": "KB"
+          },
+          {
+            "name": "/docs/[...slug] first-load JS (gzip)",
+            "value": 989.07,
+            "unit": "KB"
+          },
+          {
+            "name": "Total static JS (gzip)",
+            "value": 1300.18,
             "unit": "KB"
           },
           {
