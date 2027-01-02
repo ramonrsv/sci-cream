@@ -47,7 +47,6 @@
 - [ ] There are some `react-grid-layout` layout shifts on page refresh; it's worse on mobile.
 - [ ] Add tests to verify `/recipes` & `/ingredients`' handling of slow fetches of user content.
 - [ ] Consider adding e2e benches for `/recipes` & `/ingredients`, inc. web vitals, first-load, etc.
-- [ ] On mobile, change ingredients comp table height to fit, with max, and move comments below it.
 - [ ] Double check the calculator mobile layouts, `FpdGraphPanel` looks too tall on Pixel 8 Pro.
 - [ ] Look into how layouts make tables too narrow or too wide, and consider setting maximum table
       widths so that they don't look too wide on some layouts; may look bad in narrow scrollable?
@@ -160,6 +159,7 @@
 
 ## Completed
 
+- [x] On mobile, change ingredients comp table height to fit, with max, and move comments below it.
 - [x] Make the batch page (`/make-recipe`) list+editor responsive: list beside the editor on
       desktop, a `Saved batches` / `Editor` toggle on mobile. Shared components, one render tree,
       CSS-driven so nothing remounts on resize; opening a batch on mobile switches to the editor.

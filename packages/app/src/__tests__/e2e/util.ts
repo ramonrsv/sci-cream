@@ -23,6 +23,7 @@ import { QtyToggle } from "@/app/_elements/selects/qty-toggle-select";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { DeltaToggle } from "@/app/_elements/selects/delta-toggle-select";
 import { GroupBy, GROUP_BY_LABELS } from "@/lib/group-by";
+import { IngredientTab } from "@/lib/ingredient-tab";
 import { RecipeTab } from "@/lib/recipe/tab";
 
 import { verify } from "@/lib/util";
@@ -337,6 +338,18 @@ export function getRecipeTab(page: Page, tab: RecipeTab) {
 export async function showRecipeTab(page: Page, tab: RecipeTab) {
   await waitForHydration(page);
   const button = getRecipeTab(page, tab);
+  if (await button.isVisible()) await button.click();
+}
+
+/** An open ingredient's `tab`, which only a phone has. */
+export function getIngredientTab(page: Page, tab: IngredientTab) {
+  return page.getByRole("tab", { name: tab });
+}
+
+/** With an ingredient open, show the part of `tab`, as {@link showRecipeTab} does a recipe's. */
+export async function showIngredientTab(page: Page, tab: IngredientTab) {
+  await waitForHydration(page);
+  const button = getIngredientTab(page, tab);
   if (await button.isVisible()) await button.click();
 }
 

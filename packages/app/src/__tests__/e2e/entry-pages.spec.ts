@@ -4,9 +4,11 @@ import {
   goToPageAndWaitFor,
   selectIngredientByName,
   selectRecipeByName,
+  showIngredientTab,
   showRecipeTab,
   waitForHydration,
 } from "@/__tests__/e2e/util";
+import { IngredientTab } from "@/lib/ingredient-tab";
 import { RecipeTab } from "@/lib/recipe/tab";
 
 /** A built-in recipe, its page, and its page's embed, and its author's page. */
@@ -198,6 +200,7 @@ test.describe("Pages of built-in ingredients", () => {
     await expect(viewer.getByRole("heading", { name: INGREDIENT })).toBeVisible();
     await expect(viewer.getByText("Chocolate", { exact: true })).toBeVisible();
     await expect(viewer.getByTestId("panel-title")).toHaveText(["Spec", "Composition"]);
+    await showIngredientTab(page, IngredientTab.Comments);
     await expect(viewer.getByText("About Chocolates")).toBeVisible();
     await expect(page.locator('#sidebar a[href="/ingredients"]')).toHaveClass(
       /sidebar-item-active/,
@@ -289,6 +292,7 @@ test.describe("Links from one built-in entry to another", () => {
     await waitForHydration(page);
     const viewer = page.getByTestId("ingredient-share-viewer");
 
+    await showIngredientTab(page, IngredientTab.Comments);
     await viewer.getByRole("link", { name: "USDA Salted Butter", exact: true }).click();
 
     await expect(page).toHaveURL(/\/ingredients\/usda-salted-butter$/);

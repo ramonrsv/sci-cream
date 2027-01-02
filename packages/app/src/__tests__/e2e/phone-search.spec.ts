@@ -1,6 +1,7 @@
 import { devices, expect, test, type Page } from "@playwright/test";
 
 import {
+  getIngredientTab,
   getRecipeTab,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
@@ -11,6 +12,7 @@ import {
   waitForHydration,
 } from "@/__tests__/e2e/util";
 import { TEST_USER_B } from "@/__tests__/seed-assets";
+import { IngredientTab } from "@/lib/ingredient-tab";
 import { RecipeTab } from "@/lib/recipe/tab";
 
 /** The search pages on a phone, where one side at a time fills the screen. */
@@ -231,5 +233,57 @@ test.describe("A recipe's tabs on a phone", () => {
 
     await getRecipeTab(page, RecipeTab.Comments).click();
     await expect(comments).toContainText("Less sugar.");
+  });
+});
+
+test.describe("An ingredient's tabs on a phone", () => {
+  const INGREDIENT = "Cocoa Powder, 10/12% Fat";
+
+  test("its spec, its composition and its comments take turns", async ({ page }) => {
+    await openSearch(page, "/ingredients");
+    await selectIngredientByName(page, INGREDIENT);
+    const panel = detailPanel(page);
+    const spec = panel.getByTestId("ingredient-spec");
+    const composition = panel.getByTestId("ingredient-composition-frame");
+    const intro = panel.getByText("About Chocolates");
+
+    await expect(getIngredientTab(page, IngredientTab.Spec)).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(spec).toBeVisible();
+    await expect(composition).toBeHidden();
+    await expect(intro).toBeHidden();
+
+    await getIngredientTab(page, IngredientTab.Composition).click();
+    await expect(composition).toBeInViewport();
+    await expect(spec).toBeHidden();
+
+    await getIngredientTab(page, IngredientTab.Comments).click();
+    await expect(intro).toBeInViewport();
+    await expect(composition).toBeHidden();
+
+    // The tabs are no steps of the history, so one Back leaves the ingredient
+    await page.goBack();
+    await expect(searchInput(page)).toBeVisible();
+  });
+
+  test("the tab stays through the arrows, and in one opened from the list", async ({ page }) => {
+    await openSearch(page, "/ingredients");
+    await selectIngredientByName(page, INGREDIENT);
+    const compositionTab = getIngredientTab(page, IngredientTab.Composition);
+    const composition = detailPanel(page).getByTestId("ingredient-composition-frame");
+    await compositionTab.click();
+
+    await page.getByTestId("phone-next").click();
+    await expect(page.getByTestId("phone-previous")).toHaveAccessibleName(
+      `Previous: ${INGREDIENT}`,
+    );
+    await expect(compositionTab).toHaveAttribute("aria-selected", "true");
+    await expect(composition).toBeVisible();
+
+    await selectIngredientByName(page, "Sucrose");
+    await expect(compositionTab).toHaveAttribute("aria-selected", "true");
+    await expect(composition).toBeVisible();
   });
 });

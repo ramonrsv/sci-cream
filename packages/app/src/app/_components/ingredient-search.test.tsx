@@ -132,7 +132,8 @@ describe("countByCategory", () => {
 });
 
 describe("IngredientSearch", () => {
-  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search
+  // The two-column layout; `entity-search.test.tsx` covers the phone one, alike for every search,
+  // and "tabs on a phone" the open ingredient's own
   beforeEach(stubWideViewport);
   afterEach(unstubWideViewport);
 
@@ -411,6 +412,108 @@ describe("IngredientSearch", () => {
       const detailPanel = container.querySelector(".search-detail-panel") as HTMLElement;
       expect(within(detailPanel).getByText("saved")).toBeInTheDocument();
       expect(detailPanel.querySelector("details")).toBeNull();
+    });
+  });
+
+  describe("tabs on a phone", () => {
+    beforeEach(unstubWideViewport);
+
+    /** An ingredient with comments, and its neighbors with none, as the phone lists them. */
+    const MILK = "3.25% Milk";
+    const SEALTEST = "Sealtest 3.25% Milk";
+    const SUCROSE = "Sucrose";
+
+    const open = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${name}`) }));
+    const step = (way: "Next" | "Previous") =>
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${way}: `) }));
+    const tab = (name: string) => screen.getByRole("tab", { name });
+    const selectedTab = () => screen.getByRole("tab", { selected: true }).textContent;
+
+    /** The tabs whose part CSS leaves showing on a phone; jsdom applies none of it. */
+    const shownParts = () =>
+      screen
+        .getAllByRole("tabpanel")
+        .filter((panel) => !panel.closest("[class~='max-md:hidden']"))
+        .map(
+          (panel) => document.getElementById(panel.getAttribute("aria-labelledby")!)?.textContent,
+        );
+
+    it("gives the spec, the composition and the comments a tab each", () => {
+      render(<IngredientSearch />);
+      open(SEALTEST);
+
+      expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual([
+        "Spec",
+        "Composition",
+        "Comments",
+      ]);
+      for (const name of ["Spec", "Composition", "Comments"]) {
+        fireEvent.click(tab(name));
+        expect(shownParts()).toEqual([name]);
+      }
+      const part = (name: string) => within(screen.getByRole("tabpanel", { name }));
+      expect(part("Spec").getByTestId("ingredient-spec")).toBeInTheDocument();
+      expect(part("Composition").getByTestId("ingredient-composition-frame")).toBeInTheDocument();
+      expect(part("Comments").getByText(/Nutrition facts:/)).toBeInTheDocument();
+    });
+
+    it("has no tabs in two columns", () => {
+      stubWideViewport();
+      render(<IngredientSearch />);
+      open(SEALTEST);
+      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
+      expect(screen.queryByRole("tabpanel")).not.toBeInTheDocument();
+    });
+
+    it("grays out the comments of an ingredient with none", () => {
+      render(<IngredientSearch />);
+      open(SUCROSE);
+      expect(tab("Comments")).toBeDisabled();
+    });
+
+    it("opens the comments for a data file's intro alone", () => {
+      render(<IngredientSearch />);
+      open("50% Dark Chocolate");
+      expect(tab("Comments")).toBeEnabled();
+    });
+
+    it("keeps the tab through the arrows, and in an ingredient opened from the list", () => {
+      render(<IngredientSearch />);
+      open(SEALTEST);
+      fireEvent.click(tab("Composition"));
+
+      step("Next");
+      expect(screen.queryByRole("heading", { name: SEALTEST })).not.toBeInTheDocument();
+      expect(selectedTab()).toBe("Composition");
+
+      open(MILK);
+      expect(screen.getByRole("heading", { name: MILK })).toBeInTheDocument();
+      expect(selectedTab()).toBe("Composition");
+    });
+
+    it("shows the spec of an ingredient with no comments, then the next one's comments", () => {
+      render(<IngredientSearch />);
+      open(SEALTEST);
+      fireEvent.click(tab("Comments"));
+
+      step("Next");
+      expect(selectedTab()).toBe("Spec");
+      expect(shownParts()).toEqual(["Spec"]);
+
+      step("Previous");
+      expect(screen.getByRole("heading", { name: SEALTEST })).toBeInTheDocument();
+      expect(selectedTab()).toBe("Comments");
+    });
+
+    it("keeps the tab after leaving and returning", () => {
+      const { leaveAndReturn } = renderWithRetainedState(<IngredientSearch />);
+      open(SEALTEST);
+      fireEvent.click(tab("Composition"));
+
+      leaveAndReturn();
+
+      expect(selectedTab()).toBe("Composition");
     });
   });
 

@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { renderToString } from "react-dom/server";
 import { describe, it, expect, afterEach } from "vitest";
-import { render, screen, cleanup, within } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
 
 import { allSpecEntries, specEntryName } from "@workspace/sci-cream";
 
@@ -84,5 +84,23 @@ describe("IngredientShareViewer", () => {
       "Spec",
       "Composition",
     ]);
+  });
+
+  // Under jsdom's viewport, which reads as a phone
+  describe("tabs on a phone", () => {
+    it("opens on the spec, with the composition and the comments in tabs", () => {
+      render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
+
+      expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("Spec");
+      fireEvent.click(screen.getByRole("tab", { name: "Comments" }));
+      const comments = within(screen.getByRole("tabpanel", { name: "Comments" }));
+      expect(comments.getByText("About Chocolates")).toBeInTheDocument();
+      expect(comments.getByText(/a typical grade used in commercial/)).toBeInTheDocument();
+    });
+
+    it("grays out the comments when the ingredient has none", () => {
+      render(<IngredientShareViewer builtIn={builtIn("3.25% Milk")} />);
+      expect(screen.getByRole("tab", { name: "Comments" })).toBeDisabled();
+    });
   });
 });

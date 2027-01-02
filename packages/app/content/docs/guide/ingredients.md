@@ -166,3 +166,7 @@ marked **Yours**.
 
 On a phone the list fills the screen. Tap an ingredient to open its details over it, and use the bar
 at the top to go back to the list, or to step to the previous or next ingredient.
+
+The details come in three tabs: **Spec**, **Composition** and **Comments**. The tab you're on stays
+open as you step to the next ingredient, to compare the same part of each. **Comments** holds both
+kinds of a built-in ingredient's notes, and is grayed out for an ingredient with neither.

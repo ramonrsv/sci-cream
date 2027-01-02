@@ -53,7 +53,10 @@ export function countByCategory(entries: SpecEntryJson[]): Partial<Record<Catego
   return counts;
 }
 
-/** Full detail panel for an ingredient: header (category/alias meta), body, file intro, comments */
+/**
+ * Full detail panel for an ingredient: header (category/alias meta), body, file intro, comments.
+ * On a phone, the open tab stays from one ingredient to the next, so they can be compared.
+ */
 function IngredientDetailPanel({
   entry,
   savedSpecs,
@@ -63,6 +66,7 @@ function IngredientDetailPanel({
 }) {
   const comments = ingredientComments(entry);
   const intro = entry._source === EntitySource.Embedded ? specEntryIntro(entry) : undefined;
+  const hasNotes = !!intro || !!comments;
 
   return (
     <>
@@ -86,10 +90,17 @@ function IngredientDetailPanel({
         entry={entry}
         userSpecs={entry._source === EntitySource.Saved ? savedSpecs : undefined}
         persistKey={STORAGE_KEYS.ingredientSearchCompositionView}
+        comments={
+          hasNotes && (
+            <>
+              {/* Keyed by entry, so one left open won't push the next entry's comments down */}
+              {intro && <FileIntro key={specEntryName(entry)} intro={intro} />}
+              {comments && <Markdown text={comments} />}
+            </>
+          )
+        }
+        tabRetainKey={leafKey(STORAGE_KEYS.ingredientSearch, "tab")}
       />
-      {/* Keyed by entry, so one left open won't push the next entry's comments down */}
-      {intro && <FileIntro key={specEntryName(entry)} intro={intro} />}
-      {comments && <Markdown text={comments} />}
     </>
   );
 }

@@ -1,12 +1,15 @@
 import { test, expect, type Page } from "@playwright/test";
 
 import { TEST_USER_B } from "@/__tests__/seed-assets";
+import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "@/__tests__/visual/assets";
 import { captureFullContent } from "@/__tests__/visual/util";
 import {
+  getIngredientTab,
   goToPageAndWaitFor,
   loginAsTestUserWithCredentials,
   selectIngredientByName,
 } from "@/__tests__/e2e/util";
+import { IngredientTab } from "@/lib/ingredient-tab";
 
 const INGREDIENTS_URL = "/ingredients";
 
@@ -168,5 +171,29 @@ test.describe("Visual Regression: Ingredient Search", () => {
     await expect
       .soft(page.locator("#ingredient-search"))
       .toHaveScreenshot("ingredient-search-source-saved-empty.png");
+  });
+});
+
+// The spec, the first tab, is in the layout shots of the ingredients page
+test.describe("Visual Regression: Ingredient Tabs on a Phone", () => {
+  const { viewport, hasTouch } = VIEWPORT_MOBILE_SMALL_PORTRAIT;
+  test.use({ viewport, hasTouch });
+
+  test("composition", async ({ page }) => {
+    await goToIngredientsPage(page);
+    await selectIngredientByName(page, "Sealtest 3.25% Milk");
+    await getIngredientTab(page, IngredientTab.Composition).click();
+
+    await expect(page.getByTestId("ingredient-composition-frame")).toBeVisible();
+    await expect.soft(page).toHaveScreenshot("ingredient-tabs-phone-composition.png");
+  });
+
+  test("comments, under the data file's intro", async ({ page }) => {
+    await goToIngredientsPage(page);
+    await selectIngredientByName(page, "Cocoa Powder, 10/12% Fat");
+    await getIngredientTab(page, IngredientTab.Comments).click();
+
+    await expect(page.getByText("About Chocolates")).toBeVisible();
+    await expect.soft(page).toHaveScreenshot("ingredient-tabs-phone-comments.png");
   });
 });

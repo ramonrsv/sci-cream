@@ -18,8 +18,12 @@ import { IngredientFigures } from "@/app/_elements/ingredient-figures";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { IngredientSpec, aliasTarget } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
+import { TabBar, tabPanelProps } from "@/app/_elements/tabs";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { builtInIngredientPath } from "@/lib/entry-paths";
+import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
+import { useRetainedState } from "@/lib/hooks/use-retained-state";
+import { IngredientTab } from "@/lib/ingredient-tab";
 import { STD_COMPONENT_H_PX } from "@/lib/styles/sizes";
 import { useFreeOnReplace, useSeededWasmResources } from "@/lib/resources/wasm";
 import { STATE_VAL } from "@/lib/util";
@@ -112,19 +116,38 @@ function LearnMore({ entry }: { entry: SpecEntryJson }) {
 
 /**
  * Shared body of an ingredient detail view: what 100 g of it is made of and a few of its figures,
- * over its spec, beside the resolved composition. Used by the ingredient-search detail panel and
- * the share viewer.
+ * over its spec, beside the resolved composition, with optional comments below. Used by the
+ * ingredient-search detail panel and the share viewer.
+ *
+ * `comments` renders beneath the body. Leave out when none, which on a phone grays out their tab.
+ *
+ * On a phone, below `md`, the spec, the composition and the comments each get a tab. It is one
+ * render tree at every width: CSS hides the other parts, so resizing remounts nothing.
  */
 export function IngredientDetailBody({
   entry,
   userSpecs,
   persistKey,
+  comments,
+  tabRetainKey,
 }: {
   entry: SpecEntryJson;
   /** The user's own specs that the entry can name, if it's theirs; see {@link IngredientSpec} */
   userSpecs?: readonly IngredientSpecJson[];
   persistKey: string;
+  comments?: ReactNode;
+  /** Key to retain the open tab under across navigation; see `useRetainedState`. */
+  tabRetainKey?: string;
 }) {
+  const id = useId();
+  const isNarrow = useIsNarrow();
+  const [pickedTab, setPickedTab] = useRetainedState<IngredientTab>(
+    tabRetainKey,
+    IngredientTab.Spec,
+  );
+  // The pick stays through an ingredient with no comments, for the next one that has them
+  const shownTab =
+    pickedTab === IngredientTab.Comments && !comments ? IngredientTab.Spec : pickedTab;
   const wasmResources = useSeededWasmResources()[STATE_VAL];
 
   // Keyed on `wasmResources` to rerun on reseeds; see `WasmResources`.
@@ -138,40 +161,78 @@ export function IngredientDetailBody({
   // `ingredient.composition` below (see `useFreeOnReplace` for why an effect cleanup is unsafe).
   useFreeOnReplace(ingredient);
 
+  /** Class that hides a part on a phone unless one of `tabs`, those it shows in, is open. */
+  const hiddenClass = (...tabs: IngredientTab[]) =>
+    tabs.includes(shownTab) ? "" : "max-md:hidden";
+  /** Attributes of the part of `tab`: a tab's panel on a phone, and nothing special when wider. */
+  const panelProps = (tab: IngredientTab) => (isNarrow ? tabPanelProps(id, tab) : {});
+
   return (
-    <div className="@container flex flex-wrap items-start gap-6">
-      <div className="min-w-50 flex-1 basis-65">
-        {ingredient ? (
-          <>
-            <IngredientParts composition={ingredient.composition} />
-            <IngredientFigures ingredient={ingredient} />
-          </>
-        ) : (
-          /* Reserve the adjacent view's toolbar height so the spec lines up with it. */
-          <div className="hidden @[484px]:block">
-            <ToolbarSpacer />
-          </div>
-        )}
-        <IngredientSpec entry={entry} userSpecs={userSpecs} />
-        <LearnMore entry={entry} />
-      </div>
+    <>
+      {isNarrow && (
+        <TabBar
+          id={id}
+          value={shownTab}
+          onChange={setPickedTab}
+          tabs={[
+            { value: IngredientTab.Spec },
+            { value: IngredientTab.Composition },
+            { value: IngredientTab.Comments, disabled: !comments },
+          ]}
+          ariaLabel="Ingredient"
+          // Server-rendered as if narrow, so this hides the tabs on wider screens until hydration
+          className="md:hidden"
+        />
+      )}
       <div
-        className="flex max-w-65 min-w-50 flex-1 basis-35 flex-col"
-        style={{ maxHeight: `${STD_COMPONENT_H_PX}px` }}
+        className={`@container flex flex-wrap items-start gap-6 ${hiddenClass(IngredientTab.Spec, IngredientTab.Composition)}`}
       >
-        {ingredient ? (
-          // Framed as a panel, as on a recipe page, apart from the spec beside it; it ends at its
-          // last row, up to the column's cap, past which the view scrolls.
-          <div
-            className="data-card flex min-h-0 flex-col *:min-h-0"
-            data-testid="ingredient-composition-frame"
-          >
-            <CompositionView composition={ingredient.composition} persistKey={persistKey} />
-          </div>
-        ) : (
-          <p className="text-secondary text-sm">No composition available.</p>
-        )}
+        <div
+          {...panelProps(IngredientTab.Spec)}
+          className={`tab-panel min-w-50 flex-1 basis-65 ${hiddenClass(IngredientTab.Spec)}`}
+        >
+          {ingredient ? (
+            <>
+              <IngredientParts composition={ingredient.composition} />
+              <IngredientFigures ingredient={ingredient} />
+            </>
+          ) : (
+            /* Reserve the adjacent view's toolbar height so the spec lines up with it. */
+            <div className="hidden md:@[484px]:block">
+              <ToolbarSpacer />
+            </div>
+          )}
+          <IngredientSpec entry={entry} userSpecs={userSpecs} />
+          <LearnMore entry={entry} />
+        </div>
+        {/* In a tab of its own there is nothing to keep the composition short or narrow for */}
+        <div
+          {...panelProps(IngredientTab.Composition)}
+          className={`tab-panel flex max-w-65 min-w-50 flex-1 basis-35 flex-col max-md:max-h-none! max-md:max-w-none ${hiddenClass(IngredientTab.Composition)}`}
+          style={{ maxHeight: `${STD_COMPONENT_H_PX}px` }}
+        >
+          {ingredient ? (
+            // Framed as a panel, as on a recipe page, apart from the spec beside it; it ends at its
+            // last row, up to the column's cap, past which the view scrolls.
+            <div
+              className="data-card flex min-h-0 flex-col *:min-h-0"
+              data-testid="ingredient-composition-frame"
+            >
+              <CompositionView composition={ingredient.composition} persistKey={persistKey} />
+            </div>
+          ) : (
+            <p className="text-secondary text-sm">No composition available.</p>
+          )}
+        </div>
       </div>
-    </div>
+      {comments && (
+        <div
+          {...panelProps(IngredientTab.Comments)}
+          className={`tab-panel flex flex-col gap-4 ${hiddenClass(IngredientTab.Comments)}`}
+        >
+          {comments}
+        </div>
+      )}
+    </>
   );
 }

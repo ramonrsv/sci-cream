@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-import { goToPageAndWaitFor, selectIngredientByName } from "@/__tests__/e2e/util";
+import { getIngredientTab, goToPageAndWaitFor, selectIngredientByName } from "@/__tests__/e2e/util";
+import { VIEWPORT_MOBILE_SMALL_PORTRAIT } from "@/__tests__/visual/assets";
 import { setViewportHeightForAllAppContentScreenshot } from "@/__tests__/visual/util";
+import { IngredientTab } from "@/lib/ingredient-tab";
 
 test.describe("Visual Regression: Ingredient Share Dialog", () => {
   test("share dialog - built-in ingredient", async ({ page }) => {
@@ -30,6 +32,16 @@ test.describe("Visual Regression: Ingredient Share Viewer", () => {
     await expect
       .soft(page.getByTestId("ingredient-share-viewer"))
       .toHaveScreenshot("ingredient-page.png");
+  });
+
+  test("built-in ingredient page - on a phone, with no comments", async ({ page }) => {
+    await page.setViewportSize(VIEWPORT_MOBILE_SMALL_PORTRAIT.viewport);
+    await goToPageAndWaitFor(page, "/ingredients/3-25-milk");
+    await expect(getIngredientTab(page, IngredientTab.Comments)).toBeDisabled();
+
+    await expect
+      .soft(page.getByTestId("ingredient-share-viewer"))
+      .toHaveScreenshot("ingredient-page-phone.png");
   });
 
   for (const dark of [false, true]) {

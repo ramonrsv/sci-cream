@@ -27,6 +27,7 @@ export function IngredientShareViewer({ builtIn }: { builtIn: SpecEntryJson }) {
   const name = specEntryName(builtIn);
   const intro = specEntryIntro(builtIn);
   const comments = ingredientComments(builtIn);
+  const hasNotes = !!intro || !!comments;
 
   return (
     <div
@@ -47,9 +48,15 @@ export function IngredientShareViewer({ builtIn }: { builtIn: SpecEntryJson }) {
       <IngredientDetailBody
         entry={builtIn}
         persistKey={STORAGE_KEYS.ingredientShareCompositionView}
+        comments={
+          hasNotes && (
+            <>
+              {intro && <FileIntro intro={intro} />}
+              {comments && <Markdown text={comments} />}
+            </>
+          )
+        }
       />
-      {intro && <FileIntro intro={intro} />}
-      {comments && <Markdown text={comments} />}
     </div>
   );
 }
