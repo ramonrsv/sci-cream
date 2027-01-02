@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869990788,
+  "lastUpdate": 1798870272609,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -956919,6 +956919,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0",
+          "message": "Load articles' opening images first\n\nThe first image of the welcome post, Cocoa, and Stabilizers shows as\nthe page opens. Next loads images lazily by default, and browsers fetch\nthem after scripts, so give each `loading=\"eager\"`, which the two\nchapters' had, and `fetchpriority=\"high\"`.\n\nOver slow 4G, this takes the welcome post's LCP from 3.7 s to 1.9 s.\nThe chapters' weren't measured.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:20:11-05:00",
+          "tree_id": "205df43ec12bc809aca948b4f3b08b7620a33dc5",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d13329ec31897f8f4fc8f6e353e3a5a6c4f337c0"
+        },
+        "date": 1798870271649,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 23.88,
+            "range": "1.83",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 29.75,
+            "range": "2.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 46.5,
+            "range": "4.69",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1621.75,
+            "range": "14.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 278.5,
+            "range": "6.80",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 291.13,
+            "range": "2.42",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 558.5,
+            "range": "7.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27082,
+            "range": "119.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.46,
+            "range": "1.16",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 36.58,
+            "range": "28.35",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 130.44,
+            "range": "103.33",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 671.88,
+            "range": "10.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 90.88,
+            "range": "4.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 48.88,
+            "range": "1.90",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30,
+            "range": "2.06",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 29,
+            "range": "1.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 213.38,
+            "range": "17.68",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 100.88,
+            "range": "3.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.16,
+            "range": "0.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.88,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 638.63,
+            "range": "26.98",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 640,
+            "range": "11.70",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 14.76,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 16.09,
+            "range": "0.13",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.99,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.16,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 21.16,
+            "range": "0.97",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
             "value": 1,
             "unit": "cpu/run"
           }
