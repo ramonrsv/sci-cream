@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798868469567,
+  "lastUpdate": 1798868475603,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1249943,6 +1249943,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
         },
         "date": 1798867532754,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.62,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "096ecb66fb10658e95a93870ac70cbdc58f588ea",
+          "message": "Say when saved recipes are still loading\n\nOn a reload with the Saved tab, or a star or rating filter, left on,\na signed-in user's recipe or ingredient list said nothing was found\nuntil their saved entries arrived. An empty list now says they are\nloading, except under Built-in, where saved entries never show.\n\nThe session resources now say when the saved recipes have loaded, as\nthey do for the ingredients and batches.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:16:00-05:00",
+          "tree_id": "0857a07b00c2adf17c8eed577e484b07db7cb6f7",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/096ecb66fb10658e95a93870ac70cbdc58f588ea"
+        },
+        "date": 1798868474544,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
