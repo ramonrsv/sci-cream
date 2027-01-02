@@ -42,7 +42,7 @@ const EXAMPLES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 async function goToSpec(page: Page, name: string) {
   await goToPageAndWaitFor(page, builtInIngredientPath(name));
   const spec = page.getByTestId("ingredient-spec");
-  await expect(spec.getByTestId("panel-title")).toHaveText("Spec");
+  await expect(spec.getByTestId("panel-title")).toHaveText("Specification");
   return spec;
 }
 

@@ -444,16 +444,16 @@ describe("IngredientSearch", () => {
       open(SEALTEST);
 
       expect(screen.getAllByRole("tab").map((el) => el.textContent)).toEqual([
-        "Spec",
+        "Specification",
         "Composition",
         "Comments",
       ]);
-      for (const name of ["Spec", "Composition", "Comments"]) {
+      for (const name of ["Specification", "Composition", "Comments"]) {
         fireEvent.click(tab(name));
         expect(shownParts()).toEqual([name]);
       }
       const part = (name: string) => within(screen.getByRole("tabpanel", { name }));
-      expect(part("Spec").getByTestId("ingredient-spec")).toBeInTheDocument();
+      expect(part("Specification").getByTestId("ingredient-spec")).toBeInTheDocument();
       expect(part("Composition").getByTestId("ingredient-composition-frame")).toBeInTheDocument();
       expect(part("Comments").getByText(/Nutrition facts:/)).toBeInTheDocument();
     });
@@ -498,8 +498,8 @@ describe("IngredientSearch", () => {
       fireEvent.click(tab("Comments"));
 
       step("Next");
-      expect(selectedTab()).toBe("Spec");
-      expect(shownParts()).toEqual(["Spec"]);
+      expect(selectedTab()).toBe("Specification");
+      expect(shownParts()).toEqual(["Specification"]);
 
       step("Previous");
       expect(screen.getByRole("heading", { name: SEALTEST })).toBeInTheDocument();

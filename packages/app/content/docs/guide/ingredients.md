@@ -90,8 +90,8 @@ Under the bar are a few of its figures per 100 g, the same ones as in
 over a figure shows its full name.
 
 The definition (D) is the ingredient as the app holds it: a few figures, such as a milk's fat, or a
-chocolate's cocoa and milk solids and its sugars, from which the app works out the rest. **Spec**
-lists them by name, and the line above the list says what they are of, such as the total weight, or
+chocolate's cocoa and milk solids and its sugars, from which the app works out the rest. **List**
+gives them by name, and the line above the list says what they are of, such as the total weight, or
 a label's serving. A sweetener's are often of its dry weight, with its solids given apart, and an
 alias shows the definition of the ingredient it names. A blend's are how much of each ingredient is
 in it, with links to their pages. **JSON** shows the same definition in the form the calculator
@@ -167,6 +167,6 @@ marked **Yours**.
 On a phone the list fills the screen. Tap an ingredient to open its details over it, and use the bar
 at the top to go back to the list, or to step to the previous or next ingredient.
 
-The details come in three tabs: **Spec**, **Composition** and **Comments**. The tab you're on stays
-open as you step to the next ingredient, to compare the same part of each. **Comments** holds both
-kinds of a built-in ingredient's notes, and is grayed out for an ingredient with neither.
+The details come in three tabs: **Specification**, **Composition** and **Comments**. The tab you're
+on stays open as you step to the next ingredient, to compare the same part of each. **Comments**
+holds both kinds of a built-in ingredient's notes, and is grayed out for an ingredient with neither.

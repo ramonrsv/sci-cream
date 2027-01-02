@@ -16,7 +16,7 @@ import { CategoryTag } from "@/app/_elements/category-dot";
 import { EntryLink } from "@/app/_elements/entry-link";
 import { IngredientFigures } from "@/app/_elements/ingredient-figures";
 import { IngredientParts } from "@/app/_elements/ingredient-parts";
-import { IngredientSpec, aliasTarget } from "@/app/_elements/ingredient-spec";
+import { IngredientSpec, SpecTitle, aliasTarget } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { TabBar, tabPanelProps } from "@/app/_elements/tabs";
 import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
@@ -175,13 +175,14 @@ export function IngredientDetailBody({
           value={shownTab}
           onChange={setPickedTab}
           tabs={[
-            { value: IngredientTab.Spec },
+            // All of the word from where the three labels fit in a row
+            { value: IngredientTab.Spec, label: <SpecTitle fullFrom="@[288px]:inline" /> },
             { value: IngredientTab.Composition },
             { value: IngredientTab.Comments, disabled: !comments },
           ]}
           ariaLabel="Ingredient"
           // Server-rendered as if narrow, so this hides the tabs on wider screens until hydration
-          className="md:hidden"
+          className="@container md:hidden"
         />
       )}
       <div

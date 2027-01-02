@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Tab, TabGroup, TabList } from "@headlessui/react";
 
 import { SaveStatusDot } from "@/app/_elements/save-status-dot";
@@ -10,7 +10,7 @@ export interface TabItem<T extends string> {
   /** The value passed to `onChange` when the tab is picked. */
   value: T;
   /** What the tab reads, `value` by default. */
-  label?: string;
+  label?: ReactNode;
   /** Grays the tab out, as for a part that this entry doesn't have. */
   disabled?: boolean;
   /** Marks the tab with a dot, for edits in its panel that aren't saved. */

@@ -37,9 +37,22 @@ export enum SpecShownAs {
 
 /** The toggle's buttons, in order */
 const SHOWN_AS_LABELS: Record<SpecShownAs, string> = {
-  [SpecShownAs.List]: "Spec",
+  [SpecShownAs.List]: "List",
   [SpecShownAs.Json]: "JSON",
 };
+
+/**
+ * "Specification", cut to "Spec" where it doesn't fit. `fullFrom` is the class that shows all of it
+ * from a width of the container, such as `@[325px]:inline`. It is one element, as the gap of a flex
+ * parent would otherwise split the word.
+ */
+export function SpecTitle({ fullFrom }: { fullFrom: string }) {
+  return (
+    <span>
+      Spec<span className={`hidden ${fullFrom}`}>ification</span>
+    </span>
+  );
+}
 
 /** Whether `value`, read back from storage, is one of {@link SpecShownAs} */
 function isShownAs(value: unknown): value is SpecShownAs {
@@ -611,9 +624,11 @@ export function IngredientSpec({
   const showsList = shownAs === SpecShownAs.List;
 
   return (
-    <div className="data-card" data-testid="ingredient-spec">
+    <div className="data-card @container" data-testid="ingredient-spec">
       <PanelHeader
-        title="Spec"
+        // The width that a built-in's longest caption needs, "per serving of 250 ml". It is the
+        // same for every ingredient, so that the title doesn't change from one to the next.
+        title={<SpecTitle fullFrom="@[325px]:inline" />}
         caption={showsList ? listed.caption : undefined}
         trailing={
           <SegmentedToggle

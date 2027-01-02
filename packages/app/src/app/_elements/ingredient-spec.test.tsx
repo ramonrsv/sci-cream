@@ -288,7 +288,7 @@ describe("IngredientSpec", () => {
     const entry = builtIn("30% Milk Chocolate");
     render(<IngredientSpec entry={entry} />);
     const toggle = screen.getByRole("radiogroup", { name: "Show spec as" });
-    expect(within(toggle).getByRole("radio", { name: "Spec" })).toBeChecked();
+    expect(within(toggle).getByRole("radio", { name: "List" })).toBeChecked();
     expect(screen.queryByRole("tree")).not.toBeInTheDocument();
 
     fireEvent.click(within(toggle).getByRole("radio", { name: "JSON" }));
@@ -300,7 +300,7 @@ describe("IngredientSpec", () => {
     render(<IngredientSpec entry={entry} />);
     expect(screen.getByRole("tree")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("radio", { name: "Spec" }));
+    fireEvent.click(screen.getByRole("radio", { name: "List" }));
     expect(screen.getByTestId("spec-list")).toBeInTheDocument();
   });
 

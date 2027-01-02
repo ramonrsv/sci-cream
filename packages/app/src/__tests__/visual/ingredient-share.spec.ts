@@ -26,7 +26,7 @@ test.describe("Visual Regression: Ingredient Share Dialog", () => {
 test.describe("Visual Regression: Ingredient Share Viewer", () => {
   test("built-in ingredient page", async ({ page }) => {
     await goToPageAndWaitFor(page, "/ingredients/cocoa-powder-10-12-fat");
-    await expect(page.getByTestId("panel-title")).toHaveText(["Spec", "Composition"]);
+    await expect(page.getByTestId("panel-title")).toHaveText(["Specification", "Composition"]);
 
     await setViewportHeightForAllAppContentScreenshot(page);
     await expect

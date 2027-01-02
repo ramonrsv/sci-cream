@@ -81,7 +81,7 @@ describe("IngredientShareViewer", () => {
     expect(within(header).getByText("Alias")).toBeVisible();
     expect(within(header).getByText("Dairy")).toBeVisible();
     expect(screen.getAllByTestId("panel-title").map((title) => title.textContent)).toEqual([
-      "Spec",
+      "Specification",
       "Composition",
     ]);
   });
@@ -91,7 +91,7 @@ describe("IngredientShareViewer", () => {
     it("opens on the spec, with the composition and the comments in tabs", () => {
       render(<IngredientShareViewer builtIn={COCOA_POWDER} />);
 
-      expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("Spec");
+      expect(screen.getByRole("tab", { selected: true })).toHaveTextContent("Specification");
       fireEvent.click(screen.getByRole("tab", { name: "Comments" }));
       const comments = within(screen.getByRole("tabpanel", { name: "Comments" }));
       expect(comments.getByText("About Chocolates")).toBeInTheDocument();

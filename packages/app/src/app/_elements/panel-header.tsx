@@ -12,7 +12,7 @@ import { COMPONENT_ACTION_ICON_SIZE } from "@/lib/styles/sizes";
 /** Props for {@link PanelHeader} */
 export interface PanelHeaderProps {
   /** The panel's name, such as "Overview" */
-  title: string;
+  title: ReactNode;
   /**
    * Leads the header line, such as the panel's drag handle; with none, the line's start is inset
    * instead, so the name doesn't sit flush to the panel's edge, as on a recipe page.
