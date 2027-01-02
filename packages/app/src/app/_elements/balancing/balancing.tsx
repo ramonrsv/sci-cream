@@ -46,10 +46,11 @@ import {
   compositionFormatStep,
   TARGET_FEASIBILITY_REL_TOL,
 } from "@/lib/comp-value-format";
-import { DEFAULT_SELECTED_PROPERTIES, getDefaultAutoKeys } from "@/lib/sci-cream/sci-cream";
 import {
+  BALANCING_DEFAULT_PROPERTIES,
   TARGET_GOOD_PERCENT,
   TARGET_STATUS_LEGEND,
+  getBalancingAutoKeys,
   summarizeTargets,
   targetStatus,
   type TargetStatus,
@@ -763,7 +764,7 @@ export function BalancingView({
   main,
   refs = [],
   toolbarPrefix,
-  defaultSelected = DEFAULT_SELECTED_PROPERTIES,
+  defaultSelected = BALANCING_DEFAULT_PROPERTIES,
   wasmBridge,
   onApplyBalancedMain,
   autoBalanceState,
@@ -814,8 +815,8 @@ export function BalancingView({
   >(undefined);
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
 
-  /** The properties shown on Auto; see {@link getDefaultAutoKeys} */
-  const autoKeys = getDefaultAutoKeys(main, refs);
+  /** The properties shown on Auto; see {@link getBalancingAutoKeys} */
+  const autoKeys = getBalancingAutoKeys(main, refs);
 
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {

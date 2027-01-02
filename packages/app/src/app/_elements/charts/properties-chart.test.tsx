@@ -23,10 +23,8 @@ import {
   roundToCompositionValueFormat,
 } from "@/lib/comp-value-format";
 import { getSelectedOptionLabel, openPanelSettings } from "@/__tests__/unit/select";
-import {
-  DEFAULT_SELECTED_PROPERTIES,
-  UNCONDITIONAL_AUTO_PROPERTIES,
-} from "@/lib/sci-cream/sci-cream";
+import { COMPARE_DEFAULT_PROPERTIES } from "@/lib/sci-cream/compare";
+import { UNCONDITIONAL_AUTO_PROPERTIES } from "@/lib/sci-cream/sci-cream";
 
 import {
   CompKey,
@@ -855,15 +853,15 @@ describe("PropertiesChartView", () => {
       const shown = shownKeys();
       expect(shown.slice(0, 4)).toEqual([
         PropKey.TotalFats,
+        PropKey.MilkFat,
         PropKey.MSNF,
         PropKey.TotalSolids,
-        PropKey.POD,
       ]);
-      expect(shown).toEqual([...DEFAULT_SELECTED_PROPERTIES].filter((key) => shown.includes(key)));
+      expect(shown).toEqual([...COMPARE_DEFAULT_PROPERTIES].filter((key) => shown.includes(key)));
 
       await setKeyFilterSelect(container, KeyFilter.Custom);
       expect(shownKeys()).toEqual(
-        getMixScopePropKeys().filter((key) => DEFAULT_SELECTED_PROPERTIES.has(key)),
+        getMixScopePropKeys().filter((key) => COMPARE_DEFAULT_PROPERTIES.has(key)),
       );
     });
 

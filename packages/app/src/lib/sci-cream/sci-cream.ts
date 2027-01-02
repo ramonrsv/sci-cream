@@ -2,7 +2,6 @@ import {
   CompKey,
   PropKey,
   compToPropKey,
-  getTypicalBalancingKeys,
   getWasmEnums,
   groupEnabledKeys,
   isCompKey,
@@ -14,7 +13,7 @@ import {
   getRatioKeyParts,
 } from "@workspace/sci-cream";
 
-import { Recipe, RecipeSummary } from "@/lib/recipe/recipe";
+import type { Recipe, RecipeSummary } from "@/lib/recipe/recipe";
 
 import type { OrderedKeyRow } from "@/lib/group-by";
 
@@ -38,16 +37,6 @@ export function groupEnabledCompKeys(
 }
 
 /**
- * Default set of property keys shown when the Custom key filter is first initialized.
- *
- * This is used by {@link PropertiesChartView} and {@link BalancingView} to determine which
- * properties to show by default when the user has not yet selected any custom properties.
- *
- * The set is sci-cream's "typical" balancing keys, in their order, which the Auto filter keeps.
- */
-export const DEFAULT_SELECTED_PROPERTIES: Set<PropKey> = new Set(getTypicalBalancingKeys());
-
-/**
  * Keys that are always considered active for the auto heuristic - shown for empty recipes
  *
  * These keys will be shown in the {@link PropertiesChartView} and {@link BalancingView} even if all
@@ -61,17 +50,21 @@ export const UNCONDITIONAL_AUTO_PROPERTIES: Set<PropKey> = new Set([
 ]);
 
 /**
- * The active keys of {@link DEFAULT_SELECTED_PROPERTIES}, in its order.
+ * The active ones of `keys`, in their order.
  *
- * These are the `autoKeys` for {@link getEnabledKeys}, which leave the inactive keys out of the
- * default selection, to avoid cluttering the UI. A key is active if it has a non-zero value in any
- * reference recipe, or in any ingredient in the main recipe.
- * {@link RatioKey}s are also considered active if the numerator and denominator keys are active.
- * Keys in {@link UNCONDITIONAL_AUTO_PROPERTIES} are always unconditionally considered active.
+ * This makes the `autoKeys` for {@link getEnabledKeys} from a panel's default selection, leaving
+ * its inactive keys out, to avoid cluttering the UI. A key is active if it has a non-zero value in
+ * any reference recipe, or in any ingredient in the main recipe. {@link RatioKey}s are also
+ * considered active if the numerator and denominator keys are active. Keys in
+ * {@link UNCONDITIONAL_AUTO_PROPERTIES} are always unconditionally considered active.
  *
- * See {@link PropertiesChartView} and {@link BalancingView} for current users of this function.
+ * See {@link getBalancingAutoKeys} and {@link getCompareAutoKeys} for current users.
  */
-export function getDefaultAutoKeys(main: Recipe, refs: RecipeSummary[]): Set<PropKey> {
+export function filterActiveKeys(
+  keys: Iterable<PropKey>,
+  main: Recipe,
+  refs: RecipeSummary[],
+): Set<PropKey> {
   const isActiveValue = (value: number) => !Number.isNaN(value) && value !== 0;
 
   const isCompKeyActive = (propKey: PropKey) =>
@@ -96,5 +89,5 @@ export function getDefaultAutoKeys(main: Recipe, refs: RecipeSummary[]): Set<Pro
     );
   };
 
-  return new Set([...DEFAULT_SELECTED_PROPERTIES].filter(isActive));
+  return new Set([...keys].filter(isActive));
 }

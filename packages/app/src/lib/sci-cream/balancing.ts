@@ -1,5 +1,17 @@
+import { getTypicalBalancingKeys, type PropKey } from "@workspace/sci-cream";
+
 import { roundToCompositionValueFormat } from "@/lib/comp-value-format";
+import type { Recipe, RecipeSummary } from "@/lib/recipe/recipe";
+import { filterActiveKeys } from "@/lib/sci-cream/sci-cream";
 import { Color, TARGET_COLOR_STEP, getTargetColor } from "@/lib/styles/colors";
+
+/** The properties Balancing shows by default: the crate's typical balancing keys, in their order */
+export const BALANCING_DEFAULT_PROPERTIES: Set<PropKey> = new Set(getTypicalBalancingKeys());
+
+/** The properties Balancing shows on auto: the active {@link BALANCING_DEFAULT_PROPERTIES} */
+export function getBalancingAutoKeys(main: Recipe, refs: RecipeSummary[]): Set<PropKey> {
+  return filterActiveKeys(BALANCING_DEFAULT_PROPERTIES, main, refs);
+}
 
 /** `steps` of {@link TARGET_COLOR_STEP} as a whole percent, such as "5%" for one step */
 function stepsAsPercent(steps: number): string {

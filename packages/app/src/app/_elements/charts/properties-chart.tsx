@@ -30,7 +30,7 @@ import { applyQtyToggle, roundToCompositionValueFormat } from "@/lib/comp-value-
 import { useElementSize } from "@/lib/hooks/use-element-size";
 import { STATE_VAL } from "@/lib/util";
 
-import { DEFAULT_SELECTED_PROPERTIES, getDefaultAutoKeys } from "@/lib/sci-cream/sci-cream";
+import { COMPARE_DEFAULT_PROPERTIES, getCompareAutoKeys } from "@/lib/sci-cream/compare";
 import { resolveMeterDomain, valueToMeterPct, isUsableNumber } from "@/app/_elements/range-meter";
 
 import {
@@ -225,7 +225,7 @@ export function PropertiesChartView({
   ranges,
   targets,
   toolbarPrefix,
-  defaultSelected = DEFAULT_SELECTED_PROPERTIES,
+  defaultSelected = COMPARE_DEFAULT_PROPERTIES,
   persistKey,
 }: {
   main: Recipe;
@@ -252,8 +252,8 @@ export function PropertiesChartView({
 
   const orderKeys = useOrderKeys<PropKey>(groupEnabledKeys);
 
-  /** The properties shown on Auto; see {@link getDefaultAutoKeys} */
-  const autoKeys = getDefaultAutoKeys(main, refs);
+  /** The properties shown on Auto; see {@link getCompareAutoKeys} */
+  const autoKeys = getCompareAutoKeys(main, refs);
 
   /** Returns the list of property keys to display, based on the current filter and selection */
   const getEnabledProps = () => {

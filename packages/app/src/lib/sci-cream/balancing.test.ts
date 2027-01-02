@@ -1,12 +1,48 @@
 import { describe, it, expect } from "vitest";
 
+import { PropKey, getTypicalBalancingKeys } from "@workspace/sci-cream";
+
 import {
+  BALANCING_DEFAULT_PROPERTIES,
   TARGET_STATUS_LEGEND,
+  getBalancingAutoKeys,
   summarizeTargets,
   targetStatus,
   type TargetStatus,
 } from "@/lib/sci-cream/balancing";
 import { Color, getTargetColor } from "@/lib/styles/colors";
+import { makeEmptyRecipe } from "@/lib/recipe/recipe";
+import { makeMockRecipe } from "@/__tests__/unit/util";
+import { RecipeID } from "@/__tests__/assets";
+
+describe("getBalancingAutoKeys", () => {
+  it("draws on the crate's typical balancing keys, in their order", () => {
+    expect([...BALANCING_DEFAULT_PROPERTIES]).toEqual(getTypicalBalancingKeys());
+  });
+
+  it("gives the default keys the recipe has, in their order", () => {
+    const keys = getBalancingAutoKeys(makeMockRecipe(RecipeID.Main), []);
+    expect([...keys]).toEqual([...BALANCING_DEFAULT_PROPERTIES].filter((key) => keys.has(key)));
+    expect(keys.has(PropKey.TotalFats)).toBe(true);
+    // No nuts in the recipe
+    expect(BALANCING_DEFAULT_PROPERTIES.has(PropKey.NutSNF)).toBe(true);
+    expect(keys.has(PropKey.NutSNF)).toBe(false);
+  });
+
+  it("leaves out keys that are not default, even when active", () => {
+    const keys = getBalancingAutoKeys(makeMockRecipe(RecipeID.Main), []);
+    for (const key of [PropKey.MilkFat, PropKey.Water, PropKey.AbsPAC]) {
+      expect(keys.has(key)).toBe(false);
+    }
+  });
+
+  it("includes a default key that only a reference has", () => {
+    const emptyMain = makeEmptyRecipe(0);
+    const refs = [makeMockRecipe(RecipeID.RefA)];
+    expect(getBalancingAutoKeys(emptyMain, []).has(PropKey.TotalFats)).toBe(false);
+    expect(getBalancingAutoKeys(emptyMain, refs).has(PropKey.TotalFats)).toBe(true);
+  });
+});
 
 describe("targetStatus", () => {
   it("is undefined without a target or a value to grade", () => {

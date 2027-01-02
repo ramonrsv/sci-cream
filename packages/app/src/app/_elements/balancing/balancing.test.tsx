@@ -15,7 +15,7 @@ import { STORAGE_KEYS } from "@/lib/storage-keys";
 import { usePersistedState } from "@/lib/hooks/use-persisted-state";
 import { KeyFilter } from "@/app/_elements/selects/key-filter-select";
 import { makeEmptyRecipe, makeLightRecipe } from "@/lib/recipe/recipe";
-import { DEFAULT_SELECTED_PROPERTIES } from "@/lib/sci-cream/sci-cream";
+import { BALANCING_DEFAULT_PROPERTIES } from "@/lib/sci-cream/balancing";
 import { Color } from "@/lib/styles/colors";
 
 import {
@@ -394,11 +394,11 @@ describe("BalancingView", () => {
     render(<BalancingView main={makeMockRecipe(RecipeID.Main)} />);
     const shown = rowKeys();
     expect(shown.slice(0, 4)).toEqual([TOTAL_FATS, MSNF, TOTAL_SOLIDS, PropKey.POD]);
-    expect(shown).toEqual([...DEFAULT_SELECTED_PROPERTIES].filter((key) => shown.includes(key)));
+    expect(shown).toEqual([...BALANCING_DEFAULT_PROPERTIES].filter((key) => shown.includes(key)));
 
     await chooseKeyFilter(KeyFilter.Custom);
     expect(rowKeys()).toEqual(
-      getMixScopePropKeys().filter((key) => DEFAULT_SELECTED_PROPERTIES.has(key)),
+      getMixScopePropKeys().filter((key) => BALANCING_DEFAULT_PROPERTIES.has(key)),
     );
   });
 
@@ -626,7 +626,7 @@ describe("BalancingView Balance", () => {
   });
 
   it("Balance ignores targets for unwatched keys (filtered out of view)", () => {
-    // Energy is a CompKey but not in DEFAULT_SELECTED_PROPERTIES, so the Auto filter hides it; a
+    // Energy is a CompKey but not in BALANCING_DEFAULT_PROPERTIES, so the Auto filter hides it; a
     // target on it from a prior session must not enable Balance, since the user can't see the
     // card and would be surprised by silent inclusion in the balance call.
     const ENERGY = PropKey.Energy;
