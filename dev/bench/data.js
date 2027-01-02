@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798866776725,
+  "lastUpdate": 1798867154582,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1020428,6 +1020428,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e",
+          "message": "Fit the app shell to the visible screen on phones\n\nThe shell was `h-screen`, and `100vh` on a phone ignores the browser's\naddress bar, so while the bar showed, every page was taller than the\nscreen and could be swiped up, even those that scroll inside\nthemselves, like the calculator's tabs. It is now `h-dvh`, as is the\nheight limit of the docs' contents rail.\n\nThe sign-in and sign-up forms were a full screen tall below the header,\nso they scrolled by its height on any device. They now fill the content\narea instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:15:31-05:00",
+          "tree_id": "30358fca43f11afc4a53ae86185c2e3710c55f51",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
+        },
+        "date": 1798867153105,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 25508,
+            "range": "±1.11%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 25115,
+            "range": "±0.58%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 56222,
+            "range": "±0.57%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1268,
+            "range": "±0.29%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 60724,
+            "range": "±1.74%",
+            "unit": "ops/sec",
+            "extra": "88 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 448084,
+            "range": "±0.72%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 46034,
+            "range": "±0.43%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 866564,
+            "range": "±0.36%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
