@@ -653,6 +653,14 @@ describe("IngredientSearch", () => {
       expect(screen.getByText("No ingredients found.")).toBeInTheDocument();
     });
 
+    it("says 'Loading saved ingredients…' instead while the saved ones are pending", () => {
+      render(<IngredientSearch savedSpecsPending />);
+      fireEvent.change(screen.getByPlaceholderText("Search by name or category…"), {
+        target: { value: "zzz-no-match" },
+      });
+      expect(screen.getByText("Loading saved ingredients…")).toBeInTheDocument();
+    });
+
     it("keeps the query after leaving and returning", () => {
       const placeholder = "Search by name or category…";
       const { leaveAndReturn } = renderWithRetainedState(<IngredientSearch />);

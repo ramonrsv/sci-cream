@@ -34,6 +34,8 @@ import { Markdown } from "@/app/_elements/markdown";
 export interface IngredientSearchProps {
   /** User-saved ingredient specs from an external source such as a database */
   savedSpecs?: IngredientSpecJson[];
+  /** Whether `savedSpecs` are yet to load, so that an empty list says so */
+  savedSpecsPending?: boolean;
 }
 
 /** Case-insensitive match against name and, for aliases, the target name; otherwise category */
@@ -110,7 +112,7 @@ function IngredientDetailPanel({
  * of user-saved specs. Built-in entries include aliases; saved entries are independent specs only.
  * Clicking an entry opens its spec alongside its resolved composition in a side panel.
  */
-export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
+export function IngredientSearch({ savedSpecs = [], savedSpecsPending }: IngredientSearchProps) {
   const [categories, setCategories] = useRetainedState<Category[]>(
     leafKey(STORAGE_KEYS.ingredientSearch, "categories"),
     [],
@@ -153,6 +155,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       id={STORAGE_KEYS.ingredientSearch}
       embeddedEntries={allSpecEntries}
       savedEntries={savedSpecs}
+      savedEntriesPending={savedSpecsPending}
       getId={specEntryName}
       matchesQuery={ingredientMatchesQuery}
       matchesFilters={matchesFilters}
@@ -161,6 +164,7 @@ export function IngredientSearch({ savedSpecs = [] }: IngredientSearchProps) {
       listLabel="Ingredients"
       emptyDetailText="Select an ingredient to see details"
       emptyResultsText="No ingredients found."
+      loadingResultsText="Loading saved ingredients…"
       renderListItemSubtitle={renderListItemSubtitle}
       renderDetailPanel={(entry) => <IngredientDetailPanel entry={entry} savedSpecs={savedSpecs} />}
     />

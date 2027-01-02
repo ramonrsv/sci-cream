@@ -27,6 +27,8 @@ export interface SessionResources {
   userIngredientSpecsLoaded: boolean;
   /** The user's saved recipes, fetched once per session and refreshed after mutations. */
   savedRecipes: SavedRecipeJson[];
+  /** Whether {@link savedRecipes} has been fetched once, before which empty isn't "none". */
+  savedRecipesLoaded: boolean;
   /** The user's saved batches, fetched once per session and refreshed after mutations. */
   savedBatches: SavedBatchJson[];
   /**
@@ -63,6 +65,7 @@ export const SessionResourcesContext = createContext<SessionResources>({
   userIngredientSpecs: [],
   userIngredientSpecsLoaded: false,
   savedRecipes: [],
+  savedRecipesLoaded: false,
   savedBatches: [],
   savedBatchesLoaded: false,
   refreshUserIngredients: () => Promise.resolve(),

@@ -65,6 +65,8 @@ export interface EntitySearchProps<E> {
   embeddedEntries: E[];
   /** User-owned entries; keep its identity across renders */
   savedEntries: E[];
+  /** Whether {@link savedEntries} are yet to load, so an empty list may not stay empty */
+  savedEntriesPending?: boolean;
   /** Per-entry id, stable across data refreshes, for React keys (with `_source`) and selection */
   getId: (e: E) => string;
   /** Display name shown as the list-item title; defaults to `getId` */
@@ -91,6 +93,8 @@ export interface EntitySearchProps<E> {
   emptyDetailText?: string;
   /** Optional text shown in the list when no entries match the current query/source */
   emptyResultsText?: string;
+  /** Optional text shown in place of {@link emptyResultsText} while saved entries may yet match */
+  loadingResultsText?: string;
   /** Optional second-line content under each list-item title (e.g. author, category) */
   renderListItemSubtitle?: (e: Tagged<E>) => ReactNode;
   /**
@@ -125,6 +129,7 @@ export interface EntitySearchProps<E> {
 export function EntitySearch<E>({
   embeddedEntries,
   savedEntries,
+  savedEntriesPending = false,
   getId,
   getDisplayName = getId,
   matchesQuery,
@@ -135,6 +140,7 @@ export function EntitySearch<E>({
   listLabel = "List",
   emptyDetailText = "Select an entry to see details",
   emptyResultsText = "No entries found.",
+  loadingResultsText = "Loading saved entries…",
   renderListItemSubtitle,
   renderDetailPanel,
   id,
@@ -217,9 +223,14 @@ export function EntitySearch<E>({
     </div>
   );
 
+  // Saved entries never show under Built-in, so an empty list there is final
+  const mayStillFill = savedEntriesPending && source !== EntitySource.Embedded;
+
   const list =
     filtered.length === 0 ? (
-      <p className="text-secondary text-sm">{emptyResultsText}</p>
+      <p className="text-secondary text-sm">
+        {mayStillFill ? loadingResultsText : emptyResultsText}
+      </p>
     ) : (
       filtered.map((entry) => (
         <button

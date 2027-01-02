@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useSession } from "next-auth/react";
 
 import { RecipeSearch, type GroupedRecipe } from "@/app/_components/recipe-search";
 import { ActionError } from "@/app/_elements/action-error";
 import { RECIPE_ERROR_MESSAGES, RecipeError } from "@/lib/recipe/recipe";
 import type { DataError, Result } from "@/lib/result";
 import { useOpenCalculator } from "@/lib/hooks/use-open-calculator";
-import { useSignedIn } from "@/lib/hooks/use-signed-in";
 import { useSessionResources } from "@/lib/resources/session";
 import { MAX_RECIPES } from "@/lib/styles/sizes";
 
@@ -31,9 +31,10 @@ import {
 /** The recipes browser: load recipes from embedded data and the user's saved versions */
 export function RecipesView() {
   const openCalculator = useOpenCalculator();
-  const { savedRecipes, refreshUserRecipes } = useSessionResources();
+  const { savedRecipes, savedRecipesLoaded, refreshUserRecipes } = useSessionResources();
 
-  const signedIn = useSignedIn();
+  const { status: sessionStatus } = useSession();
+  const signedIn = sessionStatus === "authenticated";
 
   /** Why the last action was refused; cleared as the next one starts. */
   const [actionError, setActionError] = useState<DataError | RecipeError | undefined>(undefined);
@@ -131,6 +132,7 @@ export function RecipesView() {
       <RecipeSearch
         onLoadRecipe={handleLoadRecipe}
         savedRecipes={savedRecipes}
+        savedRecipesPending={sessionStatus !== "unauthenticated" && !savedRecipesLoaded}
         slots={slots}
         onDeleteSavedRecipe={signedIn ? handleDeleteSavedRecipe : undefined}
         onDeleteSavedRecipeVersion={signedIn ? handleDeleteSavedRecipeVersion : undefined}

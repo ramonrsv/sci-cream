@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/react";
+import { useSession } from "next-auth/react";
 
 import { IngredientSearch, type IngredientSearchProps } from "@/app/_components/ingredient-search";
 import { useSessionResources, type SessionResources } from "@/lib/resources/session";
@@ -14,11 +15,15 @@ import { IngredientsView } from "./ingredients-view";
 // Mocks
 // ---------------------------------------------------------------------------
 
+vi.mock("next-auth/react", () => ({ useSession: vi.fn() }));
 vi.mock("@/app/_components/ingredient-search", () => ({ IngredientSearch: vi.fn(() => null) }));
 vi.mock("@/lib/resources/session", () => ({ useSessionResources: vi.fn() }));
 
 /** Drive the page's source of ingredient specs via the (mocked) session-resources context. */
-function mockUserIngredientSpecs(userIngredientSpecs: IngredientTransfer[]) {
+function mockUserIngredientSpecs(
+  userIngredientSpecs: IngredientTransfer[],
+  userIngredientSpecsLoaded = true,
+) {
   vi.mocked(useSessionResources).mockReturnValue({
     wasmResourcesState: [] as unknown as WasmResourcesState,
     savedRecipes: [],
@@ -26,7 +31,8 @@ function mockUserIngredientSpecs(userIngredientSpecs: IngredientTransfer[]) {
     refreshUserRecipes: vi.fn().mockResolvedValue(undefined),
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
     savedBatches: [],
-    userIngredientSpecsLoaded: true,
+    userIngredientSpecsLoaded,
+    savedRecipesLoaded: true,
     savedBatchesLoaded: true,
     refreshUserBatches: vi.fn().mockResolvedValue(undefined),
   } satisfies SessionResources);
@@ -35,6 +41,11 @@ function mockUserIngredientSpecs(userIngredientSpecs: IngredientTransfer[]) {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+/** Mock the session's status, all that the page reads of it. */
+function mockSessionStatus(status: string) {
+  vi.mocked(useSession).mockReturnValue({ status } as ReturnType<typeof useSession>);
+}
 
 /** Returns the props passed to the most recent IngredientSearch render */
 function capturedProps(): IngredientSearchProps {
@@ -49,6 +60,7 @@ describe("IngredientsView", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockUserIngredientSpecs([]);
+    mockSessionStatus("unauthenticated");
   });
 
   afterEach(cleanup);
@@ -62,6 +74,21 @@ describe("IngredientsView", () => {
     render(<IngredientsView />);
     expect(capturedProps().savedSpecs).toEqual([]);
   });
+
+  it.each([
+    { status: "loading", loaded: false, pending: true },
+    { status: "authenticated", loaded: false, pending: true },
+    { status: "authenticated", loaded: true, pending: false },
+    { status: "unauthenticated", loaded: false, pending: false },
+  ])(
+    "passes savedSpecsPending $pending when $status with specs loaded $loaded",
+    ({ status, loaded, pending }) => {
+      mockSessionStatus(status);
+      mockUserIngredientSpecs([], loaded);
+      render(<IngredientsView />);
+      expect(capturedProps().savedSpecsPending).toBe(pending);
+    },
+  );
 
   describe("saved-specs adapter", () => {
     it("passes through specs whose `spec` field is already an object", () => {

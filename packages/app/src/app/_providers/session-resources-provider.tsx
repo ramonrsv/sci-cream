@@ -55,6 +55,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
   const [userIngredientSpecs, setUserIngredientSpecs] = useState<IngredientTransfer[]>([]);
   const [userIngredientSpecsLoaded, setUserIngredientSpecsLoaded] = useState(false);
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipeJson[]>([]);
+  const [savedRecipesLoaded, setSavedRecipesLoaded] = useState(false);
   const [savedBatches, setSavedBatches] = useState<SavedBatchJson[]>([]);
   const [savedBatchesLoaded, setSavedBatchesLoaded] = useState(false);
 
@@ -85,7 +86,10 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
 
   const refreshUserRecipes = useCallback(async () => {
     if (!email) return;
-    await applyFetch("recipes", fetchAllUserSavedRecipes, setSavedRecipes);
+    await applyFetch("recipes", fetchAllUserSavedRecipes, (rows) => {
+      setSavedRecipes(rows);
+      setSavedRecipesLoaded(true);
+    });
   }, [email]);
 
   const refreshUserBatches = useCallback(async () => {
@@ -112,6 +116,7 @@ export function SessionResourcesProvider({ children }: { children: ReactNode }) 
   const value: SessionResources = {
     wasmResourcesState,
     savedRecipes,
+    savedRecipesLoaded,
     savedBatches,
     savedBatchesLoaded,
     userIngredientSpecs,

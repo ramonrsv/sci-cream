@@ -155,6 +155,8 @@ export interface RecipeSearchProps {
   onLoadRecipe?: (entry: GroupedRecipe, version: SavedRecipeVersionJson, slotIndex: number) => void;
   /** User-saved recipes from an external source such as a database */
   savedRecipes?: SavedRecipeJson[];
+  /** Whether `savedRecipes` are yet to load, so that an empty list says so */
+  savedRecipesPending?: boolean;
   /** Enabled slot indices for loading recipes; default 0 if not provided or empty */
   slots?: number[];
   /**
@@ -479,6 +481,7 @@ const getGroupedRecipeId = (entry: GroupedRecipe) => entry.id;
 export function RecipeSearch({
   onLoadRecipe,
   savedRecipes = [],
+  savedRecipesPending,
   slots,
   onDeleteSavedRecipe,
   onDeleteSavedRecipeVersion,
@@ -510,6 +513,7 @@ export function RecipeSearch({
       id={STORAGE_KEYS.recipeSearch}
       embeddedEntries={embeddedGrouped}
       savedEntries={savedGrouped}
+      savedEntriesPending={savedRecipesPending}
       getId={getGroupedRecipeId}
       getDisplayName={(e) => e.name}
       matchesQuery={recipeMatchesQuery}
@@ -519,6 +523,7 @@ export function RecipeSearch({
       listLabel="Recipes"
       emptyDetailText="Select a recipe to see details"
       emptyResultsText="No recipes found."
+      loadingResultsText="Loading saved recipes…"
       renderListItemSubtitle={(entry) => {
         const best = bestRating(entry.versions.map((v) => v.rating));
         const versionCount = entry.versions.length;

@@ -56,11 +56,12 @@ vi.mock("@/app/_components/recipe-search", async (importOriginal) => {
 const refreshUserRecipes = vi.fn().mockResolvedValue(undefined);
 
 /** Drive the page's saved-recipes source via the (mocked) session-resources context. */
-function mockSessionResources(savedRecipes: SavedRecipeJson[] = []) {
+function mockSessionResources(savedRecipes: SavedRecipeJson[] = [], savedRecipesLoaded = true) {
   vi.mocked(useSessionResources).mockReturnValue({
-    // The recipes page only reads `savedRecipes` and `refreshUserRecipes`.
+    // The recipes page only reads the saved recipes, whether loaded, and the refresh.
     wasmResourcesState: [] as unknown as WasmResourcesState,
     savedRecipes,
+    savedRecipesLoaded,
     userIngredientSpecs: [],
     refreshUserRecipes,
     refreshUserIngredients: vi.fn().mockResolvedValue(undefined),
@@ -125,6 +126,21 @@ describe("RecipesView", () => {
     render(<RecipesView />);
     expect(capturedProps().slots).toEqual(Array.from({ length: MAX_RECIPES }, (_, i) => i));
   });
+
+  it.each([
+    { status: "loading", loaded: false, pending: true },
+    { status: "authenticated", loaded: false, pending: true },
+    { status: "authenticated", loaded: true, pending: false },
+    { status: "unauthenticated", loaded: false, pending: false },
+  ])(
+    "passes savedRecipesPending $pending when $status with recipes loaded $loaded",
+    ({ status, loaded, pending }) => {
+      vi.mocked(useSession).mockReturnValue({ status } as ReturnType<typeof useSession>);
+      mockSessionResources([], loaded);
+      render(<RecipesView />);
+      expect(capturedProps().savedRecipesPending).toBe(pending);
+    },
+  );
 
   describe("onDeleteSavedRecipe wiring", () => {
     it("does not pass an onDeleteSavedRecipe when the user is not signed in", () => {

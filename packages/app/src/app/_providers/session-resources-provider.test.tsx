@@ -87,6 +87,16 @@ function BatchesConsumer() {
   );
 }
 
+/** Test consumer that surfaces whether the saved recipes have been fetched yet. */
+function RecipesConsumer() {
+  const { savedRecipes, savedRecipesLoaded } = useSessionResources();
+  return (
+    <p>
+      recipes:{savedRecipes.length}:{savedRecipesLoaded ? "loaded" : "pending"}
+    </p>
+  );
+}
+
 /** Render the provider wrapping the test consumer. */
 function renderProvider() {
   return render(
@@ -164,6 +174,28 @@ describe("SessionResourcesProvider", () => {
 
     resolveFetch({ ok: true, value: [] });
     expect(await screen.findByText("batches:0:loaded")).toBeInTheDocument();
+  });
+
+  it("marks the saved recipes loaded only once their fetch has resolved", async () => {
+    mockSignedIn();
+    type FetchResult = Awaited<ReturnType<typeof fetchAllUserSavedRecipes>>;
+    let resolveFetch: (value: FetchResult) => void = () => {};
+    vi.mocked(fetchAllUserSavedRecipes).mockReturnValue(
+      new Promise((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    render(
+      <SessionResourcesProvider>
+        <RecipesConsumer />
+      </SessionResourcesProvider>,
+    );
+
+    await waitFor(() => expect(fetchAllUserSavedRecipes).toHaveBeenCalled());
+    expect(screen.getByText("recipes:0:pending")).toBeInTheDocument();
+
+    resolveFetch({ ok: true, value: [] });
+    expect(await screen.findByText("recipes:0:loaded")).toBeInTheDocument();
   });
 
   it("leaves the saved batches unloaded when their fetch is refused", async () => {

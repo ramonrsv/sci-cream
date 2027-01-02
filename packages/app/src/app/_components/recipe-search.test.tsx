@@ -387,6 +387,7 @@ describe("RecipeSearch", () => {
         savedBatches: [],
         userIngredientSpecsLoaded: true,
         savedBatchesLoaded: true,
+        savedRecipesLoaded: true,
         refreshUserIngredients: () => Promise.resolve(),
         refreshUserRecipes: () => Promise.resolve(),
         refreshUserBatches: () => Promise.resolve(),
@@ -739,6 +740,14 @@ describe("RecipeSearch", () => {
         target: { value: "zzz-no-match" },
       });
       expect(screen.getByText("No recipes found.")).toBeInTheDocument();
+    });
+
+    it("says 'Loading saved recipes…' instead while the saved ones are pending", () => {
+      render(<RecipeSearch savedRecipesPending />);
+      fireEvent.change(screen.getByPlaceholderText("Search by name, author, or ingredient…"), {
+        target: { value: "zzz-no-match" },
+      });
+      expect(screen.getByText("Loading saved recipes…")).toBeInTheDocument();
     });
 
     it("keeps the query after leaving and returning", () => {

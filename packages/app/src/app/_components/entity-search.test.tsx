@@ -194,6 +194,48 @@ describe("EntitySearch", () => {
     });
   });
 
+  describe("while the saved entries are pending", () => {
+    const EMPTY = "Nothing here.";
+    const LOADING = "On their way…";
+    const texts = { emptyResultsText: EMPTY, loadingResultsText: LOADING };
+
+    it("says an empty list is loading, then that it is empty once they are in", () => {
+      const { rerender } = renderShell({ ...texts, savedEntries: [], savedEntriesPending: true });
+      fireEvent.click(screen.getByRole("radio", { name: "Saved" }));
+      expect(screen.getByText(LOADING)).toBeInTheDocument();
+      expect(screen.queryByText(EMPTY)).not.toBeInTheDocument();
+
+      rerender(shell({ ...texts, savedEntries: [] }));
+      expect(screen.getByText(EMPTY)).toBeInTheDocument();
+      expect(screen.queryByText(LOADING)).not.toBeInTheDocument();
+    });
+
+    it("says so under All too, when no built-in entry passes the filters", () => {
+      renderShell({
+        ...texts,
+        savedEntries: [],
+        savedEntriesPending: true,
+        matchesFilters: (e) => e._source === EntitySource.Saved,
+      });
+      expect(screen.getByText(LOADING)).toBeInTheDocument();
+    });
+
+    it("says an empty list is empty under Built-in, where saved entries never show", () => {
+      renderShell({ ...texts, savedEntries: [], savedEntriesPending: true });
+      fireEvent.click(screen.getByRole("radio", { name: "Built-in" }));
+      fireEvent.change(screen.getByPlaceholderText("Search…"), {
+        target: { value: "no-such-thing" },
+      });
+      expect(screen.getByText(EMPTY)).toBeInTheDocument();
+    });
+
+    it("lists the built-in entries meanwhile", () => {
+      renderShell({ ...texts, savedEntries: [], savedEntriesPending: true });
+      expect(screen.getByRole("button", { name: /Alpha/ })).toBeInTheDocument();
+      expect(screen.queryByText(LOADING)).not.toBeInTheDocument();
+    });
+  });
+
   describe("search and source filtering", () => {
     it("narrows the list to matching entries when the user types", () => {
       renderShell();

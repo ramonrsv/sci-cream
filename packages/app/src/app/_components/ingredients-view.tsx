@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useSession } from "next-auth/react";
 
 import { Category, type IngredientSpecJson } from "@workspace/sci-cream";
 
@@ -39,7 +40,8 @@ function safeJsonParse(value: string): unknown {
 
 /** The ingredients browser: inspect specs from embedded data and the user's saved library */
 export function IngredientsView() {
-  const { userIngredientSpecs } = useSessionResources();
+  const { userIngredientSpecs, userIngredientSpecsLoaded } = useSessionResources();
+  const { status: sessionStatus } = useSession();
 
   const savedSpecs = useMemo(
     () =>
@@ -51,7 +53,10 @@ export function IngredientsView() {
 
   return (
     <div className="page-gutters page-margins mx-auto max-w-5xl">
-      <IngredientSearch savedSpecs={savedSpecs} />
+      <IngredientSearch
+        savedSpecs={savedSpecs}
+        savedSpecsPending={sessionStatus !== "unauthenticated" && !userIngredientSpecsLoaded}
+      />
     </div>
   );
 }

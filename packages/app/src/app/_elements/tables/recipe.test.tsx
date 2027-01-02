@@ -290,6 +290,7 @@ describe("RecipeEditor", () => {
       savedBatches: [],
       userIngredientSpecsLoaded: true,
       savedBatchesLoaded: true,
+      savedRecipesLoaded: true,
       refreshUserBatches: vi.fn().mockResolvedValue(undefined),
     } satisfies SessionResources);
   }
