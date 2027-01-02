@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798856507135,
+  "lastUpdate": 1798856588479,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -947500,6 +947500,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1c940b82164b4e7c950ea1299b58993b70d303ef",
+          "message": "Title an ingredient's spec \"Specification\"\n\nIt reads better beside \"Composition\", and is clearer to those who don't\nknow the short form. Its tab on a phone takes the longer name too. The\ncard's toggle now offers List or JSON, so that the word isn't there\ntwice.\n\nBoth are cut to \"Spec\" where the longer name doesn't fit: the card\nwhere it would crowd out what its numbers are of, and the tab on the\nsmallest phones, where the three names would nearly touch. Each goes by\nits width alone, so that neither changes from one ingredient to the\nnext.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:03:53-05:00",
+          "tree_id": "5bb04a667ad4b46e5abc371d9a36d3443f7afeff",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1c940b82164b4e7c950ea1299b58993b70d303ef"
+        },
+        "date": 1798856587331,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 26.13,
+            "range": "4.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 34,
+            "range": "3.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 47.63,
+            "range": "2.45",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1800.38,
+            "range": "57.16",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 280.25,
+            "range": "10.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 288,
+            "range": "4.09",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 563,
+            "range": "7.07",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 27494.25,
+            "range": "66.82",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 60.91,
+            "range": "1.95",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 31.35,
+            "range": "11.67",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 69,
+            "range": "26.15",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 695.5,
+            "range": "12.01",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 89.5,
+            "range": "6.30",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 53.13,
+            "range": "2.03",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 30.63,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 31.13,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 218.25,
+            "range": "13.70",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 102.63,
+            "range": "2.78",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 35.8,
+            "range": "0.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 26.38,
+            "range": "0.67",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 724.63,
+            "range": "42.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 703.38,
+            "range": "17.77",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 13.09,
+            "range": "0.22",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 15.01,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 16.42,
+            "range": "0.08",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 17.21,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 23.58,
+            "range": "0.54",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
