@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798866406710,
+  "lastUpdate": 1798866412986,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1203695,6 +1203695,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/d57b646c4f0c90dbafbe3c9cb9763f662d42c3dd"
         },
         "date": 1798865319928,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "efab56917d4bdead7c660856839c7a1b5f1c3626",
+          "message": "Give Compare its own Auto keys, with Milk Fat\n\nBalancing leaves Milk Fat out, since its target competes with Total\nFats', but profiles give it a range, which Compare draws. Compare's\ndefault keys are now Balancing's with Milk Fat after Total Fats.\n\nEach panel's keys are in its own file and named for it, like the\nOverview's: `getBalancingAutoKeys` in `balancing.ts`, in place of\n`getDefaultAutoKeys`, and `getCompareAutoKeys` in `compare.ts`. Both\nuse `filterActiveKeys`, which stays in `sci-cream.ts`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:03:25-05:00",
+          "tree_id": "941fea772776e24e8d6c8444dcd30a4eecb67f08",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/efab56917d4bdead7c660856839c7a1b5f1c3626"
+        },
+        "date": 1798866411809,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
