@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798856904021,
+  "lastUpdate": 1798856909240,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1244525,6 +1244525,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "062ef11c0350f5f17845877f267c3d745c47b165",
+          "message": "Drop the spacer above an unresolved ingredient\n\nAn ingredient that can't be resolved had a blank line above its spec on\nwide screens, the height of a toolbar, to line the spec up with the\ncomposition beside it. With no composition there is no toolbar there\neither, just \"No composition available.\", so the spec was pushed down\nto line up with nothing. It now starts at the top, level with that line.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:05:02-05:00",
+          "tree_id": "b3e1cc1c1d35782e85ed96adcc7c89e3aef50dde",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/062ef11c0350f5f17845877f267c3d745c47b165"
+        },
+        "date": 1798856908294,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 22.85,
+            "range": "1.40",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 20.86,
+            "range": "1.28",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 43.71,
+            "range": "1.23",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.91,
+            "range": "0.16",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
             "value": 1,
             "unit": "cpu/run"
           }
