@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798852584088,
+  "lastUpdate": 1798852718024,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1172376,6 +1172376,155 @@ window.BENCHMARK_DATA = {
             "name": "Cold /blog/[slug] LCP",
             "value": 3656,
             "range": "87.70",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "7d2a4f5933b885816eef18e7c671b4e03d569447",
+          "message": "Show an ingredient's parts as tabs on phones\n\nOn a phone an open ingredient stacked its figures and spec, its links\nto read, its composition and its comments, so the last two sat well\nbelow the first screen, and comparing ingredients meant scrolling anew\nin each.\n\nSpec, Composition and Comments now take turns, one tab each, as a\nrecipe's parts do. The open tab stays from one ingredient to the next,\nComments holds the data file's intro too, and is grayed out for an\ningredient with neither. The composition has the tab to itself, so it\nfills the width and shows all its rows. An ingredient's own page gets\nthe tabs too, and opens on Spec. Wider screens stay as they were.\n\nIngredientDetailBody now takes the comments, as RecipeDetailBody does,\nand hides the other parts with CSS. The guide's Ingredients page\nfollows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:12:43-05:00",
+          "tree_id": "147aa9145f2ed6fca5aa0f07b4ced320c850fdf8",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/7d2a4f5933b885816eef18e7c671b4e03d569447"
+        },
+        "date": 1798852716681,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 23.69,
+            "range": "0.62",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 23.88,
+            "range": "0.23",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 26.96,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.27,
+            "range": "0.19",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 34.64,
+            "range": "0.76",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 91.42,
+            "range": "12.56",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 20,
+            "range": "4.73",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.95,
+            "range": "4.75",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 188,
+            "range": "24.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 188,
+            "range": "24.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 82.08,
+            "range": "10.97",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.87,
+            "range": "0.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6614.9,
+            "range": "6.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1340.81,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6780,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7042.2,
+            "range": "3.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1494.97,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3652,
+            "range": "1.89",
             "unit": "ms"
           },
           {
