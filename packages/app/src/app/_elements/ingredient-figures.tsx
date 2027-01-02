@@ -33,7 +33,7 @@ export function ingredientFigures(ingredient: Ingredient): IngredientFigure[] {
 
 /**
  * An ingredient's figures as a tile each, its label over its value, with its full name on hover.
- * `className` lays the tiles out; a label too long for its tile is cut short.
+ * `className` lays the tiles out and sizes the labels; one too long for its tile is cut short.
  */
 export function FigureTiles({
   figures,
@@ -45,11 +45,13 @@ export function FigureTiles({
   testId: string;
 }) {
   return (
-    <div className={`gap-1 text-xs ${className}`} data-testid={testId}>
+    <div className={`gap-1 ${className}`} data-testid={testId}>
       {figures.map(({ key, label, name, value }) => (
         <div key={key} className="bg-surface rounded-md px-1.5 py-1" title={name}>
           <div className="text-secondary truncate">{label}</div>
-          <div className="text-txt-prim font-mono">{formatCompositionValue(value).trim()}</div>
+          <div className="text-txt-prim font-mono text-sm">
+            {formatCompositionValue(value).trim()}
+          </div>
         </div>
       ))}
     </div>
@@ -69,7 +71,7 @@ export function IngredientFigures({ ingredient }: { ingredient: Ingredient }) {
     <div className="mb-3">
       <FigureTiles
         figures={figures}
-        className={`flex flex-wrap ${INGREDIENT_FIGURE_MIN_W}`}
+        className={`flex flex-wrap text-sm ${INGREDIENT_FIGURE_MIN_W}`}
         testId="ingredient-figures"
       />
       <div className="text-secondary mt-1 text-xs">Per 100 g</div>

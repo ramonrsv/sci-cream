@@ -449,7 +449,7 @@ function RowDetailFigures({ row }: { row: IngredientRow }) {
     <div>
       <FigureTiles
         figures={figures}
-        className="grid grid-cols-5"
+        className="grid grid-cols-5 text-xs"
         testId={`recipe-row-${row.index}-figures`}
       />
       <div className="text-secondary mt-1 text-xs">Per 100 g of the ingredient</div>
