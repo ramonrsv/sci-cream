@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798857929066,
+  "lastUpdate": 1798857983969,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1178644,6 +1178644,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "05b9a3213b119cc5a097d03b36efb241662d6809",
+          "message": "Pass `getEnabledKeys` the Auto and Ranged keys\n\nAuto and Ranged each show a list in its own order, but `getEnabledKeys`\ntook them as predicates over one shared list. To keep their order,\nBalancing, Compare, and the Overview each swapped that list by filter.\n\nIt now takes the lists, `autoKeys` and `rangedKeys`, and returns them as\nthey are. `isKeyEmpty` is an option beside them, for Active alone, so\nBalancing and Compare, which don't offer Active, drop theirs.\n\n`getDefaultAutoKeys` replaces `makeAutoHeuristicFunction`, returning the\nactive default keys in order, as `getOverviewAutoKeys` does for the\nOverview. `KeyFilterSelect` takes `autoKeys` too, so a reset picks just\nwhat Auto shows.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:26:03-05:00",
+          "tree_id": "506a2122e2e26155c730cdd68a1a9520871f23d0",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/05b9a3213b119cc5a097d03b36efb241662d6809"
+        },
+        "date": 1798857982821,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 10.74,
+            "range": "0.27",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 13.04,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.09,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 14.81,
+            "range": "0.19",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 20.19,
+            "range": "0.84",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 49.41,
+            "range": "4.84",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 12.44,
+            "range": "0.59",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 12.41,
+            "range": "0.58",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 99,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 99,
+            "range": "6.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 45.41,
+            "range": "4.72",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.05,
+            "range": "0.34",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6532.9,
+            "range": "3.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.02,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6632,
+            "range": "6.53",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6955.9,
+            "range": "8.56",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.18,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3636,
+            "range": "11.78",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
