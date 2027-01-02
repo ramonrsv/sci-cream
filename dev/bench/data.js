@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798857602077,
+  "lastUpdate": 1798857607581,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1199822,6 +1199822,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/062ef11c0350f5f17845877f267c3d745c47b165"
         },
         "date": 1798856506231,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd3288bfbea4bf9cd045b4f64bfa6727395d41fd",
+          "message": "Enlarge the text of ingredient figures\n\nOn an ingredient's page, the figures' labels and values are now the\nsize of the spec list below them. In a recipe row's details only the\nvalues grow: the labels match the text around them, and larger ones\nwould be cut short in the five equal columns.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:19:09-05:00",
+          "tree_id": "27329cdeb12a8d4f7b44dbd45a87d0a09e1dcc57",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd3288bfbea4bf9cd045b4f64bfa6727395d41fd"
+        },
+        "date": 1798857606520,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
