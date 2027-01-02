@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798867167962,
+  "lastUpdate": 1798867174033,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1205102,6 +1205102,35 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/efab56917d4bdead7c660856839c7a1b5f1c3626"
         },
         "date": 1798866411809,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total static media (raw)",
+            "value": 253.97,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e",
+          "message": "Fit the app shell to the visible screen on phones\n\nThe shell was `h-screen`, and `100vh` on a phone ignores the browser's\naddress bar, so while the bar showed, every page was taller than the\nscreen and could be swiped up, even those that scroll inside\nthemselves, like the calculator's tabs. It is now `h-dvh`, as is the\nheight limit of the docs' contents rail.\n\nThe sign-in and sign-up forms were a full screen tall below the header,\nso they scrolled by its height on any device. They now fill the content\narea instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:15:31-05:00",
+          "tree_id": "30358fca43f11afc4a53ae86185c2e3710c55f51",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
+        },
+        "date": 1798867172579,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
