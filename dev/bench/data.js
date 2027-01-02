@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798867522354,
+  "lastUpdate": 1798867528090,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1251747,6 +1251747,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e",
+          "message": "Fit the app shell to the visible screen on phones\n\nThe shell was `h-screen`, and `100vh` on a phone ignores the browser's\naddress bar, so while the bar showed, every page was taller than the\nscreen and could be swiped up, even those that scroll inside\nthemselves, like the calculator's tabs. It is now `h-dvh`, as is the\nheight limit of the docs' contents rail.\n\nThe sign-in and sign-up forms were a full screen tall below the header,\nso they scrolled by its height on any device. They now fill the content\narea instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:15:31-05:00",
+          "tree_id": "30358fca43f11afc4a53ae86185c2e3710c55f51",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
+        },
+        "date": 1798867527076,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 30.25,
+            "range": "1.62",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 30.42,
+            "range": "1.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 60.22,
+            "range": "1.57",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.91,
+            "range": "0.15",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
             "value": 1,
             "unit": "cpu/run"
           }
