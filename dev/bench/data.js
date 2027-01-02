@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798865321256,
+  "lastUpdate": 1798865417691,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1180126,6 +1180126,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d57b646c4f0c90dbafbe3c9cb9763f662d42c3dd",
+          "message": "Snapshot the share dialogs' link messages\n\nOnly some of the share dialogs' messages about a link had a visual\ntest. Four more now do: a recipe's long-link warning, a recipe too\nbig for a link, a checklist too big for a link, and the error a\nshared recipe link shows when it won't open.\n\nThe recipe tests serve the seeded saved recipe with long comments\nin place of its own, so nothing is written to the database that\nother tests read. The checklist's notes go into the working batch\nas the device keeps it, as typing that much outlasts the test.\n\nThe text that fills a link past its budget or caps, made so it\nhardly deflates, moves to the test assets, so each test takes it\nfrom one place.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:41:27-05:00",
+          "tree_id": "759360543d2121abf54fefdc626fb43fd8da9fbd",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d57b646c4f0c90dbafbe3c9cb9763f662d42c3dd"
+        },
+        "date": 1798865416360,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 18.77,
+            "range": "0.52",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 18.48,
+            "range": "0.13",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 19.33,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 16.32,
+            "range": "0.11",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 25.11,
+            "range": "1.03",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 63.59,
+            "range": "9.89",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 14.09,
+            "range": "1.14",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 14.08,
+            "range": "1.11",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 128,
+            "range": "12.00",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 128,
+            "range": "12.00",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 58.69,
+            "range": "9.45",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.66,
+            "range": "0.87",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6566.8,
+            "range": "10.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.03,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6680,
+            "range": "13.20",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6987.8,
+            "range": "9.43",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.2,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "9.80",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
