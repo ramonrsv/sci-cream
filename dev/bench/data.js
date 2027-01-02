@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798869949700,
+  "lastUpdate": 1798869990788,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1188451,6 +1188451,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V74 80-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "34f8f52c00f6e6b9432b4498e2736a6067af8c37",
+          "message": "Show what an ingredient's spec leaves out\n\nUnder the fields that a spec gives, list those that the app filled in,\nin gray, with their values, e.g. a milk's solids non-fat and protein\nwhere its spec gives only the fat. They are read from the ingredient's\ncomposition, and a label's are scaled to its serving.\n\nValues that are zero aren't listed, nor are defaults such as \"not\nlactose-free\". The strength of a stabilizer or an emulsifier isn't\neither, as there's no key to read it with.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:48:24-05:00",
+          "tree_id": "2232a6f3c3c395149a94010cf29f50bf8b613313",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/34f8f52c00f6e6b9432b4498e2736a6067af8c37"
+        },
+        "date": 1798869989284,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 23.98,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 24.04,
+            "range": "0.38",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 27.02,
+            "range": "0.10",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 19.26,
+            "range": "0.12",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 33.64,
+            "range": "1.37",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 81.12,
+            "range": "9.48",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 19.55,
+            "range": "5.19",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 19.5,
+            "range": "5.17",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 163,
+            "range": "11.27",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 163,
+            "range": "11.27",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 74.81,
+            "range": "9.23",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.72,
+            "range": "0.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6610.2,
+            "range": "7.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.89,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6772,
+            "range": "10.50",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 7022.8,
+            "range": "15.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1496.1,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 1912,
+            "range": "1.89",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 7763 64-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
