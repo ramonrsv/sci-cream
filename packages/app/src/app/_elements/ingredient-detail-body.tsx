@@ -19,7 +19,6 @@ import { IngredientParts } from "@/app/_elements/ingredient-parts";
 import { IngredientSpec, SpecTitle, aliasTarget } from "@/app/_elements/ingredient-spec";
 import { CompositionView } from "@/app/_elements/tables/composition";
 import { TabBar, tabPanelProps } from "@/app/_elements/tabs";
-import { ToolbarSpacer } from "@/app/_elements/selects/toolbar-spacer";
 import { builtInIngredientPath } from "@/lib/entry-paths";
 import { useIsNarrow } from "@/lib/hooks/use-is-narrow";
 import { useRetainedState } from "@/lib/hooks/use-retained-state";
@@ -192,16 +191,11 @@ export function IngredientDetailBody({
           {...panelProps(IngredientTab.Spec)}
           className={`tab-panel min-w-50 flex-1 basis-65 ${hiddenClass(IngredientTab.Spec)}`}
         >
-          {ingredient ? (
+          {ingredient && (
             <>
               <IngredientParts composition={ingredient.composition} />
               <IngredientFigures ingredient={ingredient} />
             </>
-          ) : (
-            /* Reserve the adjacent view's toolbar height so the spec lines up with it. */
-            <div className="hidden md:@[484px]:block">
-              <ToolbarSpacer />
-            </div>
           )}
           <IngredientSpec entry={entry} userSpecs={userSpecs} />
           <LearnMore entry={entry} />
