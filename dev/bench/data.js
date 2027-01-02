@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798845234214,
+  "lastUpdate": 1798850739031,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1011187,6 +1011187,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ef32b26a18f6c350a7bfa7986d2755266b55573e",
+          "message": "Revise the typical balancing keys and their order\n\nDrop MilkFat, as a target for it competes with the one for TotalFats it\nis part of. Balancing each of the built-in recipes to the others' values\nnow leaves total fat off by over 1 point in 69 of 552 pairs, not 172.\nReplace EggSNF with YolkSolids, which the profiles' ranges grade and the\nOverview shows.\n\nThe list now has a meaningful order, like the Overview's: first the keys\nof nearly every mix, then those that depend on its flavor. Balancing and\nCompare list their properties in it on Auto, so a flavor's rows come and\ngo at the end. Custom keeps the `PropKey` order.\n\nWith no target for milk fat, filling a chocolate recipe's targets from a\nplain base now raises its cocoa powder, where it was cut before. Update\nthe guide's examples and figures to match.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T19:42:23-05:00",
+          "tree_id": "ee1ba6af8a96adabc9c3850d9ffa8fa84012609d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ef32b26a18f6c350a7bfa7986d2755266b55573e"
+        },
+        "date": 1798850738068,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 35053,
+            "range": "±0.64%",
+            "unit": "ops/sec",
+            "extra": "94 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 33958,
+            "range": "±0.58%",
+            "unit": "ops/sec",
+            "extra": "96 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 69569,
+            "range": "±0.28%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 1253,
+            "range": "±0.20%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 69337,
+            "range": "±0.52%",
+            "unit": "ops/sec",
+            "extra": "99 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 572809,
+            "range": "±0.42%",
+            "unit": "ops/sec",
+            "extra": "92 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 52810,
+            "range": "±0.14%",
+            "unit": "ops/sec",
+            "extra": "98 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 1177968,
+            "range": "±0.18%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
