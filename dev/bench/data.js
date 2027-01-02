@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798851137619,
+  "lastUpdate": 1798851682687,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -944617,6 +944617,197 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "ef32b26a18f6c350a7bfa7986d2755266b55573e",
+          "message": "Revise the typical balancing keys and their order\n\nDrop MilkFat, as a target for it competes with the one for TotalFats it\nis part of. Balancing each of the built-in recipes to the others' values\nnow leaves total fat off by over 1 point in 69 of 552 pairs, not 172.\nReplace EggSNF with YolkSolids, which the profiles' ranges grade and the\nOverview shows.\n\nThe list now has a meaningful order, like the Overview's: first the keys\nof nearly every mix, then those that depend on its flavor. Balancing and\nCompare list their properties in it on Auto, so a flavor's rows come and\ngo at the end. Custom keeps the `PropKey` order.\n\nWith no target for milk fat, filling a chocolate recipe's targets from a\nplain base now raises its cocoa powder, where it was cut before. Update\nthe guide's examples and figures to match.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T19:42:23-05:00",
+          "tree_id": "ee1ba6af8a96adabc9c3850d9ffa8fa84012609d",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/ef32b26a18f6c350a7bfa7986d2755266b55573e"
+        },
+        "date": 1798851681487,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Target validation (auto)",
+            "value": 29.38,
+            "range": "3.24",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (auto)",
+            "value": 32,
+            "range": "1.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (auto)",
+            "value": 49.25,
+            "range": "5.40",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (auto)",
+            "value": 1816.13,
+            "range": "52.62",
+            "unit": "ms"
+          },
+          {
+            "name": "Target validation (worst-case)",
+            "value": 243.88,
+            "range": "7.79",
+            "unit": "ms"
+          },
+          {
+            "name": "Balance operation (worst-case)",
+            "value": 271.38,
+            "range": "5.41",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance re-balance (worst-case)",
+            "value": 497.13,
+            "range": "7.61",
+            "unit": "ms"
+          },
+          {
+            "name": "Auto-balance rapid updates (worst-case)",
+            "value": 24354.63,
+            "range": "193.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Peak memory usage during typical ops",
+            "value": 59.89,
+            "range": "1.28",
+            "unit": "MB"
+          },
+          {
+            "name": "Memory held per loop of typical ops",
+            "value": 34.77,
+            "range": "65.16",
+            "unit": "KB"
+          },
+          {
+            "name": "Memory held per round trip of routes",
+            "value": 102.06,
+            "range": "22.53",
+            "unit": "KB"
+          },
+          {
+            "name": "Initial page load",
+            "value": 654.38,
+            "range": "14.71",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input",
+            "value": 78.38,
+            "range": "2.29",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient name input to composition",
+            "value": 46.25,
+            "range": "1.92",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input",
+            "value": 26.38,
+            "range": "0.99",
+            "unit": "ms"
+          },
+          {
+            "name": "Ingredient quantity input to mix property",
+            "value": 26.88,
+            "range": "0.93",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe paste",
+            "value": 190.75,
+            "range": "13.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Recipe switch",
+            "value": 89.88,
+            "range": "6.86",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, each",
+            "value": 34.2,
+            "range": "0.66",
+            "unit": "ms"
+          },
+          {
+            "name": "Rapid ingredient quantity updates, final",
+            "value": 23.06,
+            "range": "1.12",
+            "unit": "ms"
+          },
+          {
+            "name": "Page refresh to paste from storage",
+            "value": 669.75,
+            "range": "16.37",
+            "unit": "ms"
+          },
+          {
+            "name": "Refresh to paste, with user-defined ings",
+            "value": 650.75,
+            "range": "21.82",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/float-math",
+            "value": 11.97,
+            "range": "0.80",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 13.54,
+            "range": "0.18",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 14.74,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 15.41,
+            "range": "0.14",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 20.8,
+            "range": "0.89",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V45 96-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
