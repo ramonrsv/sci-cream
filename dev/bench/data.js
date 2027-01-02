@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798854637285,
+  "lastUpdate": 1798854643110,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1238784,6 +1238784,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ramonrsv/sci-cream/commit/7d2a4f5933b885816eef18e7c671b4e03d569447"
         },
         "date": 1798852974507,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "WASM binary (raw)",
+            "value": 1410.81,
+            "unit": "KB"
+          },
+          {
+            "name": "WASM binary (gzip)",
+            "value": 421.19,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (raw)",
+            "value": 2207.43,
+            "unit": "KB"
+          },
+          {
+            "name": "npm bundle dist/index.js (gzip)",
+            "value": 677.94,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (raw)",
+            "value": 116.28,
+            "unit": "KB"
+          },
+          {
+            "name": "wasm-bindgen JS glue (gzip)",
+            "value": 23.2,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (packed)",
+            "value": 849.62,
+            "unit": "KB"
+          },
+          {
+            "name": "npm package tarball (unpacked)",
+            "value": 2962.18,
+            "unit": "KB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20efe58a601c43b93a54420587a3035de65c0d6",
+          "message": "Warn of long recipe share links\n\nA recipe's self-contained link can grow long enough for some chat\napps to cut it short, as a checklist's can, but only the checklist\ndialog said so. The recipe dialog now warns under the link past the\nsame 1,800-character budget, now shared as LONG_LINK_WARN_CHARS,\nwith the same warning, drawn by one component for both dialogs.\n\nIts advice names only what the link holds, comments or custom\ningredients, as the note on a recipe too big for a link now does. A\nbuilt-in recipe's link by name is short and never warns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:16:39-05:00",
+          "tree_id": "2742fbf9d59587f3eaabf97c83f6903c551c7aeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20efe58a601c43b93a54420587a3035de65c0d6"
+        },
+        "date": 1798854641872,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
