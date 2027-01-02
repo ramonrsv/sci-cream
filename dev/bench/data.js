@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798853592838,
+  "lastUpdate": 1798854255722,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1013283,6 +1013283,93 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 9V45 96-Core Processor",
+            "value": 1,
+            "range": "±0%",
+            "unit": "cpu/run",
+            "extra": "1 samples"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "d20efe58a601c43b93a54420587a3035de65c0d6",
+          "message": "Warn of long recipe share links\n\nA recipe's self-contained link can grow long enough for some chat\napps to cut it short, as a checklist's can, but only the checklist\ndialog said so. The recipe dialog now warns under the link past the\nsame 1,800-character budget, now shared as LONG_LINK_WARN_CHARS,\nwith the same warning, drawn by one component for both dialogs.\n\nIts advice names only what the link holds, comments or custom\ningredients, as the note on a recipe too big for a link now does. A\nbuilt-in recipe's link by name is short and never warns.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T20:16:39-05:00",
+          "tree_id": "2742fbf9d59587f3eaabf97c83f6903c551c7aeb",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/d20efe58a601c43b93a54420587a3035de65c0d6"
+        },
+        "date": 1798854254407,
+        "tool": "benchmarkjs",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 26207,
+            "range": "±1.18%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 25873,
+            "range": "±0.55%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 53274,
+            "range": "±0.25%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "reference/sort",
+            "value": 964,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "95 samples"
+          },
+          {
+            "name": "comp_key_as_med_str",
+            "value": 49559,
+            "range": "±0.83%",
+            "unit": "ops/sec",
+            "extra": "89 samples"
+          },
+          {
+            "name": "compKeyAsMedStr",
+            "value": 393011,
+            "range": "±1.67%",
+            "unit": "ops/sec",
+            "extra": "93 samples"
+          },
+          {
+            "name": "prop_key_as_med_str",
+            "value": 38155,
+            "range": "±1.30%",
+            "unit": "ops/sec",
+            "extra": "90 samples"
+          },
+          {
+            "name": "propKeyAsMedStr",
+            "value": 907156,
+            "range": "±0.31%",
+            "unit": "ops/sec",
+            "extra": "97 samples"
+          },
+          {
+            "name": "cpu/INTEL(R) XEON(R) PLATINUM 8573C",
             "value": 1,
             "range": "±0%",
             "unit": "cpu/run",
