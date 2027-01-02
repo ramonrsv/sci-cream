@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798857867914,
+  "lastUpdate": 1798857872634,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1245958,6 +1245958,59 @@ window.BENCHMARK_DATA = {
             "name": "Cold start / Node boot",
             "value": 2.91,
             "range": "0.16",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/Intel(R) Xeon(R) 6975P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "cd3288bfbea4bf9cd045b4f64bfa6727395d41fd",
+          "message": "Enlarge the text of ingredient figures\n\nOn an ingredient's page, the figures' labels and values are now the\nsize of the spec list below them. In a recipe row's details only the\nvalues grow: the labels match the text around them, and larger ones\nwould be cut short in the five equal columns.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-01T21:19:09-05:00",
+          "tree_id": "27329cdeb12a8d4f7b44dbd45a87d0a09e1dcc57",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/cd3288bfbea4bf9cd045b4f64bfa6727395d41fd"
+        },
+        "date": 1798857871877,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 22.24,
+            "range": "1.43",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 20.91,
+            "range": "0.81",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 42.99,
+            "range": "1.65",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 2.86,
+            "range": "0.11",
             "unit": "x"
           },
           {
