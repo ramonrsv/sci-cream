@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798866755928,
+  "lastUpdate": 1798866761516,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1250273,6 +1250273,59 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/Intel(R) Xeon(R) 6973P-C",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "efab56917d4bdead7c660856839c7a1b5f1c3626",
+          "message": "Give Compare its own Auto keys, with Milk Fat\n\nBalancing leaves Milk Fat out, since its target competes with Total\nFats', but profiles give it a range, which Compare draws. Compare's\ndefault keys are now Balancing's with Milk Fat after Total Fats.\n\nEach panel's keys are in its own file and named for it, like the\nOverview's: `getBalancingAutoKeys` in `balancing.ts`, in place of\n`getDefaultAutoKeys`, and `getCompareAutoKeys` in `compare.ts`. Both\nuse `filterActiveKeys`, which stays in `sci-cream.ts`.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:03:25-05:00",
+          "tree_id": "941fea772776e24e8d6c8444dcd30a4eecb67f08",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/efab56917d4bdead7c660856839c7a1b5f1c3626"
+        },
+        "date": 1798866760488,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Import",
+            "value": 26.46,
+            "range": "1.54",
+            "unit": "ms"
+          },
+          {
+            "name": "First seed",
+            "value": 24.95,
+            "range": "1.08",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start (import + first seed)",
+            "value": 50.58,
+            "range": "1.10",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold start / Node boot",
+            "value": 3.08,
+            "range": "0.11",
+            "unit": "x"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
