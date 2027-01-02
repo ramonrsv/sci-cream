@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798867174033,
+  "lastUpdate": 1798867277990,
   "repoUrl": "https://github.com/ramonrsv/sci-cream",
   "entries": {
     "sci-cream Rust benchmarks": [
@@ -1182517,6 +1182517,155 @@ window.BENCHMARK_DATA = {
           },
           {
             "name": "cpu/AMD EPYC 7763 64-Core Processor",
+            "value": 1,
+            "unit": "cpu/run"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "committer": {
+            "email": "ramon@sibello.ca",
+            "name": "Ramon Sibello",
+            "username": "ramonrsv"
+          },
+          "distinct": true,
+          "id": "1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e",
+          "message": "Fit the app shell to the visible screen on phones\n\nThe shell was `h-screen`, and `100vh` on a phone ignores the browser's\naddress bar, so while the bar showed, every page was taller than the\nscreen and could be swiped up, even those that scroll inside\nthemselves, like the calculator's tabs. It is now `h-dvh`, as is the\nheight limit of the docs' contents rail.\n\nThe sign-in and sign-up forms were a full screen tall below the header,\nso they scrolled by its height on any device. They now fill the content\narea instead.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2027-01-02T00:15:31-05:00",
+          "tree_id": "30358fca43f11afc4a53ae86185c2e3710c55f51",
+          "url": "https://github.com/ramonrsv/sci-cream/commit/1e8b1e6a00b5d11a25fc941c2e973c480fb9dd4e"
+        },
+        "date": 1798867276679,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "reference/float-math",
+            "value": 18.84,
+            "range": "0.47",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/struct-copies",
+            "value": 18.46,
+            "range": "0.25",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/allocations",
+            "value": 19.11,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/sort",
+            "value": 16.36,
+            "range": "0.09",
+            "unit": "ms"
+          },
+          {
+            "name": "reference/dom-layout",
+            "value": 25.44,
+            "range": "0.98",
+            "unit": "ms"
+          },
+          {
+            "name": "App Hydration (approx)",
+            "value": 66.65,
+            "range": "5.23",
+            "unit": "ms"
+          },
+          {
+            "name": "CLS",
+            "value": 0.001,
+            "range": "0.000",
+            "unit": "score"
+          },
+          {
+            "name": "DOM Content Loaded",
+            "value": 18.34,
+            "range": "5.04",
+            "unit": "ms"
+          },
+          {
+            "name": "DOM Interactive",
+            "value": 18.31,
+            "range": "5.03",
+            "unit": "ms"
+          },
+          {
+            "name": "FCP",
+            "value": 129,
+            "range": "8.19",
+            "unit": "ms"
+          },
+          {
+            "name": "INP",
+            "value": 16,
+            "range": "0.00",
+            "unit": "ms"
+          },
+          {
+            "name": "LCP",
+            "value": 129,
+            "range": "8.19",
+            "unit": "ms"
+          },
+          {
+            "name": "Load Event End",
+            "value": 61.81,
+            "range": "4.99",
+            "unit": "ms"
+          },
+          {
+            "name": "TTFB",
+            "value": 3.27,
+            "range": "0.49",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator App Hydration (approx)",
+            "value": 6563.9,
+            "range": "4.46",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /calculator Downloaded",
+            "value": 1341.06,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /calculator LCP",
+            "value": 6684,
+            "range": "3.77",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] App Hydration (approx)",
+            "value": 6994.6,
+            "range": "3.33",
+            "unit": "ms"
+          },
+          {
+            "name": "Cold /blog/[slug] Downloaded",
+            "value": 1495.23,
+            "range": "0.00",
+            "unit": "KB"
+          },
+          {
+            "name": "Cold /blog/[slug] LCP",
+            "value": 3644,
+            "range": "8.64",
+            "unit": "ms"
+          },
+          {
+            "name": "cpu/AMD EPYC 9V74 80-Core Processor",
             "value": 1,
             "unit": "cpu/run"
           }
